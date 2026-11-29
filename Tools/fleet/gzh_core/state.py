@@ -79,15 +79,19 @@ def infer_stage(d):
     if a["signoff"]:
         return "SIGNED", ["有 SIGNOFF.md"]
     if a["html"] and a["images"] and a["release"]:
-        # 产物齐只是外形；可发还必须过最严那档闸
-        ok, why = _gate(d, need_preset="strict")
-        if ok:
-            return "READY", ["html+images+release+strict 闸过"]
+        # 产物齐只是外形；可发必须两档都过（admission 准入 + strict 打磨）
+        ok_strict, why = _gate(d, need_preset="strict")
+        if ok_strict:
+            return "READY", ["html+images+release+两档闸过"]
+        ok_adm, _ = _gate(d)
+        if ok_adm:
+            return "GATED", ["产物齐但%s" % why]
         return "POLISH", ["产物齐但%s" % why]
     if a["gates"]:
         ok, _why = _gate(d)
         if ok:
-            return "GATED", ["闸过"]
+            return "GATED", ["准入闸过"]
+        return "POLISH", ["准入闸未过"]
     if a["display"]:
         return "POLISH", ["有重排版"]
     if a["draft"]:
@@ -126,20 +130,39 @@ def _title(d):
         return os.path.basename(d)
 
 
+def gate_verdict(d, preset):
+    """读某一档 preset 的结论。返回 (verdict|None, blockers)。
+
+    gates.json 两档并列存（presets），所以读 strict 不会被后跑的 admission 覆盖。
+    老文件只有顶层 verdict/preset，此时按 preset 字段判断是不是同一档。
+    """
+    try:
+        g = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
+    except Exception:
+        return None, []
+    presets = g.get("presets")
+    if isinstance(presets, dict) and preset in presets:
+        e = presets[preset] or {}
+        return e.get("verdict"), e.get("blockers") or []
+    if g.get("preset") == preset:
+        return g.get("verdict"), g.get("blockers") or []
+    return None, []
+
+
 def _gate(d, need_preset=None):
     """读 gates.json。need_preset=strict 时，只有最严那档的 PASS 才算数。
 
     2026-11-29 补洞：此前 READY 只认 verdict=PASS，不问 preset，
     于是"只过了准入"的稿也能被状态机判成可发——把最松的闸当成了发布判据。
     """
-    try:
-        g = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
-    except Exception:
+    if not os.path.exists(os.path.join(d, "gates.json")):
         return False, "缺 gates.json"
-    if g.get("verdict") != "PASS":
-        return False, "闸未过：%s" % (g.get("blockers") or [])[:2]
-    if need_preset and g.get("preset") != need_preset:
-        return False, "只过了 %s，发布需 %s" % (g.get("preset") or "未知", need_preset)
+    preset = need_preset or "admission"
+    verdict, blockers = gate_verdict(d, preset)
+    if verdict is None:
+        return False, "缺 %s 档结论" % preset
+    if verdict != "PASS":
+        return False, "%s 闸未过：%s" % (preset, blockers[:2])
     return True, ""
 
 
@@ -168,15 +191,17 @@ def can(d, target):
         ok, why = _gate(d)
         return ok, [] if ok else [why]
     if target == "READY":
-        ok, why = _gate(d, need_preset="strict")
-        if not ok:
-            return False, [why]
+        for p in ("admission", "strict"):
+            ok, why = _gate(d, need_preset=p)
+            if not ok:
+                return False, [why]
         miss = [k for k in ("html", "images", "release") if not a[k]]
         return (not miss), ["缺 %s" % "、".join(miss)] if miss else []
     if target == "SIGNED":
-        ok, why = _gate(d, need_preset="strict")
-        if not ok:
-            return False, [why]
+        for p in ("admission", "strict"):
+            ok, why = _gate(d, need_preset=p)
+            if not ok:
+                return False, [why]
         return (a["signoff"], [] if a["signoff"] else ["缺 SIGNOFF.md（人签）"])
     return True, []
 
@@ -225,17 +250,29 @@ def self_test():
         chk(td, "POLISH", "有重排版")
         put(td, "gates.json", json.dumps({"verdict": "FAIL", "blockers": [{"seat": "结构"}]}))
         chk(td, "POLISH", "闸未过留在 POLISH")
-        put(td, "gates.json", json.dumps({"verdict": "PASS", "preset": "admission", "blockers": []}))
-        chk(td, "GATED", "只过准入算到达 GATED")
+        put(td, "gates.json", json.dumps(
+            {"verdict": "PASS", "preset": "admission",
+             "presets": {"admission": {"verdict": "PASS", "blockers": []}}}))
+        chk(td, "GATED", "准入过")
         put(td, "draft.wechat.html", "<p>x</p>")
         put(td, "IMAGES.json", "[]")
         put(td, "RELEASE.md", "# 发布包\n")
-        chk(td, "POLISH", "只过准入不许判可发（发布要 strict）")
+        chk(td, "GATED", "只过准入不许判可发（发布要 strict）")
         ok, why = can(td, "READY")
         if ok:
             fails.append("漏洞回归：admission-PASS 被当成可发")
-        put(td, "gates.json", json.dumps({"verdict": "PASS", "preset": "strict", "blockers": []}))
-        chk(td, "READY", "strict 过且产物齐")
+        # 震荡回归：strict 红、admission 过时，阶段必须停在 GATED 而不是退回 POLISH，
+        # 否则 GATED→READY→红→POLISH→GATED 会一直来回跑
+        g0 = {"verdict": "FAIL", "preset": "strict",
+              "presets": {"admission": {"verdict": "PASS", "blockers": []},
+                          "strict": {"verdict": "FAIL",
+                                     "blockers": [{"seat": "好看", "why": "开篇太长"}]}}}
+        put(td, "gates.json", json.dumps(g0, ensure_ascii=False))
+        chk(td, "GATED", "strict 红不许退回 POLISH（会震荡）")
+        put(td, "gates.json", json.dumps(
+            {"presets": {"admission": {"verdict": "PASS", "blockers": []},
+                         "strict": {"verdict": "PASS", "blockers": []}}}, ensure_ascii=False))
+        chk(td, "READY", "两档都过且产物齐")
         put(td, "SIGNOFF.md", "# 人签\n")
         chk(td, "SIGNED", "有人签")
 

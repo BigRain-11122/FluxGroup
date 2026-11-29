@@ -33,7 +33,7 @@ FIX = {
     "事实": "给数字补出处，或改写成量级（一成/两成/差一档）",
     "品牌": "把禁入品牌从标题/正文/配图里删掉，或换题",
     "主张": "补 THESIS.md 五段（主张/机制/反例/代价/自验）",
-    "好看": "重排：段≤110字、首屏≤180字、补两处≤20字短句、小标题≤12字",
+    "好看": "改句子：开篇压到 ≤40 字并放进一个具体物（车顶/门板/中控/屏幕）；段≤110字；补两处≤20字独立短句；小标题≤12字",
     "读者价值": "补一个可照做的自查、一个适用边界、一句明确取舍",
     "合规": "删绝对化用语与贬损，去掉恐惧营销",
 }
@@ -131,8 +131,18 @@ def run(d, preset="admission", write=True):
 
     res["verdict"] = "PASS" if not res["blockers"] else "FAIL"
     if write:
-        json.dump(res, open(os.path.join(d, "gates.json"), "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=1)
+        path = os.path.join(d, "gates.json")
+        # 两档结论并列存：admission 与 strict 是两把不同的尺，后跑的不能覆盖先跑的，
+        # 否则会出现 GATED→READY→strict 红→退回 POLISH→再 GATED 的来回震荡。
+        try:
+            old = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            old = {}
+        presets = old.get("presets") if isinstance(old.get("presets"), dict) else {}
+        presets[preset] = {"verdict": res["verdict"], "blockers": res["blockers"],
+                           "advisories": res["advisories"], "ts": res["ts"]}
+        res["presets"] = presets                       # 顶层仍是最近一次，老读法不至于崩
+        json.dump(res, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return res
 
 

@@ -49,6 +49,9 @@ CASES = [
     # 2026-11-29 重构：状态机与闸收成唯一入口，两者都必须自带正控与负控
     ("L1", "gzh_core.state 八阶段状态机", "gzh_core/state.py", ["--selftest"]),
     ("L1", "gzh_core.gates 唯一闸入口", "gzh_core/gates.py", []),
+    ("L1", "gzh_core.metrics 唯一指标源", "gzh_core/metrics.py", ["--selftest"]),
+    ("L1", "gzh_core.runner 唯一调度", "gzh_core/runner.py", ["--selftest"]),
+    ("L1", "gzh.py CLI 唯一入口", "gzh.py", ["--selftest"]),
     ("L1", "eval_trend 训练趋势账", "eval_trend.py", ["--self-test"]),
     ("L1", "seg_policy 按段车道策略", "seg_policy.py", ["--self-test"]),
     ("L1", "train_pipeline 训练后评测", "train_pipeline.py", ["--self-test"]),

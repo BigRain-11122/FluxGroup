@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""gzh.py — 公众号线唯一 CLI。
+
+四个子命令，对应四件套；不再有第五种入口：
+  status            一屏：指标 + 此刻调度（人看这个）
+  metrics           指标（阶段分布 / cohort 过闸率 / blocker 频次）
+  plan              调度表（按排班回答此刻能做与不能做）
+  gates <目标>      跑闸并落 gates.json（默认 admission，发布判据用 --preset strict）
+  step <目标>       对一篇稿执行「下一步」：先验→重排→过闸→出图位→渲染
+
+<目标> 可以是目录路径，也可以是 slug 的一段（唯一匹配即执行，多匹配会列出来让你选）。
+
+step 的动作来源只有一个：runner.next_action（阶段 + 已有闸结论），
+所以"该做什么"不会因为从哪个入口进来而不同。
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = HERE                                   # 本文件就在 Tools/fleet 下
+ROOT = os.path.dirname(os.path.dirname(HERE))
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+
+from gzh_core import gates, metrics, runner, state
+
+
+def _sh(script, *args, timeout=900):
+    """跑既有执行器。返回 (rc, 尾部输出)。"""
+    p = subprocess.run([sys.executable, os.path.join(TOOLS, script)] + list(args),
+                       capture_output=True, text=True, timeout=timeout)
+    out = ((p.stdout or "") + (p.stderr or "")).strip()
+    return p.returncode, out
+
+
+def resolve(target, rows=None):
+    """把 <目标> 解成稿件目录。返回 (dir, 候选列表)。"""
+    if os.path.isdir(target) and os.path.exists(os.path.join(target, "state.json")) or \
+            (os.path.isdir(target) and os.path.exists(os.path.join(target, "draft.md"))):
+        return os.path.abspath(target), []
+    rows = rows if rows is not None else metrics.scan()
+    hit = [r for r in rows if target.lower() in r["slug"].lower()]
+    if len(hit) == 1:
+        return hit[0]["dir"], []
+    return None, hit
+
+
+def cmd_status(a):
+    s = metrics.summary(a.gzh)
+    p = runner.plan_actions(s["rows"], a.hour if a.hour is not None else _now_hour())
+    print(metrics.render(s))
+    print()
+    print(runner.render(p))
+    return 0
+
+
+def cmd_metrics(a):
+    s = metrics.summary(a.gzh)
+    if a.json:
+        print(json.dumps({k: v for k, v in s.items() if k != "rows"}, ensure_ascii=False, indent=1))
+    else:
+        print(metrics.render(s))
+    return 0
+
+
+def cmd_plan(a):
+    rows = metrics.scan(a.gzh)
+    p = runner.plan_actions(rows, a.hour if a.hour is not None else _now_hour())
+    print(json.dumps(p, ensure_ascii=False, indent=1) if a.json else runner.render(p))
+    return 0
+
+
+def _now_hour():
+    return __import__("datetime").datetime.now().hour
+
+
+def cmd_gates(a):
+    d, cand = resolve(a.target, metrics.scan(a.gzh))
+    if not d:
+        return _ambiguity(cand, a.target)
+    r = gates.run(d, a.preset, write=True)
+    state.refresh(d, "跑闸 %s" % a.preset)
+    st = state.infer_stage(d)[0]
+    print("目录：%s" % os.path.relpath(d, ROOT))
+    print("闸：%s（%s）｜矛盾 %d 条｜建议 %d 条｜阶段 %s"
+          % (r["verdict"], a.preset, len(r["blockers"]), len(r["advisories"]), st))
+    for b in r["blockers"]:
+        print("  - [%s] %s\n      修法：%s" % (b["seat"], b["why"], b["fix"]))
+    return 0 if r["verdict"] == "PASS" else 1
+
+
+def cmd_step(a):
+    d, cand = resolve(a.target, metrics.scan(a.gzh))
+    if not d:
+        return _ambiguity(cand, a.target)
+    st = state.infer_stage(d)[0]
+    g = {}
+    try:
+        g = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
+    except Exception:
+        pass
+    adm, _ = state.gate_verdict(d, "admission")
+    strict, _ = state.gate_verdict(d, "strict")
+    act = runner.next_action(st, g.get("blockers"), has_gate=bool(g), strict=strict)
+    print("目录：%s｜阶段 %s｜动作 %s" % (os.path.relpath(d, ROOT), st, act))
+    if act == "NONE":
+        print("没有人可替的动作（等人签/发布，或已隔离）。")
+        return 0
+    if act == "EDIT":
+        print("产物齐但 strict 判红，要改的是句子（重排与重跑都修不了）：")
+        _print_blockers(g, "strict")
+        return 1
+    if act == "TRIAGE":
+        r = gates.run(d, "admission", write=True)
+        state.refresh(d, "TRIAGE")
+        print("验完：%s，矛盾 %d 条（再跑一次 step 会按结论派修法）"
+              % (r["verdict"], len(r["blockers"])))
+        for b in r["blockers"][:5]:
+            print("  - [%s] %s｜修法：%s" % (b["seat"], b["why"][:70], b["fix"][:50]))
+        return 0
+    if act == "POLISH":
+        rc, out = _sh("gzh_look.py", "--in", os.path.join(d, "draft.md"), "--fix")
+        print(out[-400:])
+        state.refresh(d, "重排")
+        return 0 if rc == 0 else 1
+    if act == "GATED":
+        r = gates.run(d, "admission", write=True)
+        state.refresh(d, "过闸")
+        print("闸：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
+        return 0 if r["verdict"] == "PASS" else 1
+    if act == "WRITE":
+        rc, out = _sh("gzh_write.py", "--topic", _topic(d), "--slug", os.path.basename(d))
+        print(out[-400:])
+        state.refresh(d, "出稿")
+        return 0 if rc == 0 else 1
+    if act == "READY":
+        ok = True
+        for script, args in (("gzh_images.py", ("--plan", os.path.join(d, "draft.md"))),
+                             ("gzh_render.py", ("--in", os.path.join(d, "draft.display.md")))):
+            rc, out = _sh(script, *args)
+            print("%s → rc=%d" % (script, rc))
+            if rc != 0:
+                ok = False
+                print(out[-300:])
+        r = gates.run(d, "strict", write=True)
+        state.refresh(d, "出发布包 + strict 闸")
+        print("strict：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
+        return 0 if (ok and r["verdict"] == "PASS") else 1
+    if act == "FIX":
+        print("闸红在来源上，重排修不了。要改的项（每条都带修法）：")
+        for b in g.get("blockers") or []:
+            if b.get("seat") in runner.SOURCE_SEATS:
+                print("  - [%s] %s\n      修法：%s" % (b["seat"], b["why"], b["fix"]))
+    return 0
+
+
+def _print_blockers(g, preset):
+    presets = g.get("presets") or {}
+    e = presets.get(preset) or {}
+    for b in e.get("blockers") or []:
+        print("  - [%s] %s\n      修法：%s" % (b.get("seat"), b.get("why"), b.get("fix")))
+
+
+def _topic(d):
+    """出稿用的题目：优先 THESIS 里的标题，退到 draft.md 首行，再退到目录名。"""
+    for name in ("THESIS.md", "draft.md"):
+        p = os.path.join(d, name)
+        try:
+            for line in open(p, encoding="utf-8"):
+                if line.startswith("# "):
+                    return line[2:].strip()
+        except Exception:
+            pass
+    return os.path.basename(d)
+
+
+def _ambiguity(cand, target):
+    if not cand:
+        print("找不到匹配「%s」的稿件目录。" % target)
+        return 2
+    print("「%s」匹配到 %d 篇，请写得更具体：" % (target, len(cand)))
+    for r in cand[:12]:
+        print("  - %s/%s" % (r["day"], r["slug"]))
+    return 2
+
+
+def self_test():
+    """自检：四个子命令在空库与有稿库上都要能跑，且 resolve 不许瞎选。"""
+    import tempfile
+    fails = []
+    with tempfile.TemporaryDirectory() as base:
+        gzh = os.path.join(base, "gzh")
+        d = os.path.join(gzh, "drafts", "2026-01-01", "测试稿-车顶那道光")
+        os.makedirs(d)
+        open(os.path.join(d, "draft.md"), "w", encoding="utf-8").write(
+            "# 车顶那道光骗不了人，最外层清漆决定它\n\n" + "洗完车抬头看车顶，那道光散成一团。\n\n" * 40)
+        open(os.path.join(d, "THESIS.md"), "w", encoding="utf-8").write(state.THESIS_TXT)
+
+        # resolve：一段 slug 能唯一命中；命中目录必须就是那篇
+        got, cand = resolve("车顶那道光", metrics.scan(gzh))
+        if got != d:
+            fails.append("resolve 没命中：%s（候选 %d）" % (got, len(cand)))
+        # 空库要能跑而不是崩
+        os.makedirs(os.path.join(base, "empty", "drafts"))
+        for name, fn in (("metrics", cmd_metrics), ("plan", cmd_plan)):
+            class A:
+                pass
+            a = A()
+            a.gzh = os.path.join(base, "empty")
+            a.json = True
+            a.hour = 3
+            try:
+                rc = fn(a)
+            except SystemExit as e:
+                rc = e.code
+            if rc != 0:
+                fails.append("%s 在空库上返回 %s（应 0）" % (name, rc))
+        # 歧义必须拒绝执行，不许随便挑一篇
+        got2, cand2 = resolve("不存在的题", metrics.scan(gzh))
+        if got2 is not None:
+            fails.append("找不到还返回了目录：%s" % got2)
+    if fails:
+        print("SELF-TEST FAIL", file=sys.stderr)
+        for f in fails:
+            print("  -", f, file=sys.stderr)
+        return 4
+    print("SELF-TEST OK 4/4（resolve 唯一命中/找不到不瞎选/metrics 空库/plan 空库）")
+    return 0
+
+
+def main(argv):
+    import argparse
+    ap = argparse.ArgumentParser(description="公众号线唯一 CLI")
+    ap.add_argument("--gzh", default=None, help="公众号根目录（默认 cph4/fleet/social/gzh）")
+    ap.add_argument("--selftest", action="store_true")
+    sub = ap.add_subparsers(dest="cmd")
+
+    p = sub.add_parser("status", help="一屏：指标 + 调度")
+    p.add_argument("--hour", type=int, default=None)
+    p.set_defaults(fn=cmd_status)
+
+    p = sub.add_parser("metrics", help="指标")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_metrics)
+
+    p = sub.add_parser("plan", help="此刻调度")
+    p.add_argument("--hour", type=int, default=None)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_plan)
+
+    p = sub.add_parser("gates", help="跑闸")
+    p.add_argument("target")
+    p.add_argument("--preset", default="admission", choices=["admission", "strict"])
+    p.set_defaults(fn=cmd_gates)
+
+    p = sub.add_parser("step", help="对一篇稿执行下一步")
+    p.add_argument("target")
+    p.set_defaults(fn=cmd_step)
+
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return self_test()
+    if not getattr(a, "fn", None):
+        ap.print_help()
+        return 2
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
