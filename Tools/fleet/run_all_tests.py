@@ -46,6 +46,9 @@ CASES = [
     ("L1", "deai 去AI感闸（104 词分级）", "deai_check.py", ["--self-test"]),
     ("L1", "gzh_topics 选题可兑现判据", "gzh_topics.py", ["--self-test"]),
     ("L1", "gzh_quality 长文质量闸", "gzh_quality.py", ["--self-test"]),
+    # 2026-11-29 重构：状态机与闸收成唯一入口，两者都必须自带正控与负控
+    ("L1", "gzh_core.state 八阶段状态机", "gzh_core/state.py", ["--selftest"]),
+    ("L1", "gzh_core.gates 唯一闸入口", "gzh_core/gates.py", []),
     ("L1", "eval_trend 训练趋势账", "eval_trend.py", ["--self-test"]),
     ("L1", "seg_policy 按段车道策略", "seg_policy.py", ["--self-test"]),
     ("L1", "train_pipeline 训练后评测", "train_pipeline.py", ["--self-test"]),
