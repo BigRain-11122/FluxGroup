@@ -513,10 +513,14 @@ def pick_topic():
 
 SOURCE_MARK = ("据", "来源", "来自", "官方", "实测", "样本", "报告", "白皮书", "标准",
                "GB", "ISO", "SAE", "WCAG", "官网", "说明书", "我们测", "n=", "《")
-STAT_PAT = r"\d+(?:\.\d+)?\s*(?:%|倍|nits?|nit|cm|mm|px|pt|秒|ms)"
+STAT_PAT = (r"\d+(?:\.\d+)?\s*(?:%|倍|nits?|nit|cm|mm|px|pt|秒|ms|"
+            # 2026-11-29 补：原表漏了汽车内容最常见的几种单位，
+            # 于是「17.3 英寸屏」「50 英寸 AR-HUD」这种无出处数字一路放行
+            # （质量闸的负控当场抓到）。
+            r"英寸|寸|K\b|瓦|W\b|单元|扬声器|TOPS|nm|dB)")
 
 
-def unsourced_numbers(text, window=40):
+def unsourced_numbers(text, window=100):
     """找出**没有出处**的统计型数字（百分比/倍数/亮度/尺寸/时间）。
 
     2026-11-28 实锚：加了"必须有具体物"的闸之后，4B 直接开始编数字——
