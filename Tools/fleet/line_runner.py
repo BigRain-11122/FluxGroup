@@ -880,8 +880,10 @@ def h_ops(lane, ctx):
          ["game_submit_pack.py"], 120),                      # C02 产品交付缺口
         ("cph4/fleet/state/model-radar.json", 1440,
          ["model_radar.py", "scan"], 300),                   # A04 模型版本雷达（约 70s）
-        # B02 群控（T15，fleet_control.py）**故意不在此表**：它向机队下发命令，
-        # 属于跨机操作，不该由体检线每 15 分钟自动跑。要动它得有人决定。
+        # B02 群控：只跑 --status（只读刷新五台一屏），**不跑任何下发命令**。
+        # --poke/--sync/--task 会向别的机器下命令，绝不能由体检线自动发。
+        ("cph4/fleet/state/fleet-control.json", 15,
+         ["fleet_control.py", "--status"], 120),             # B02 群控一屏（只读）
     ):
         try:
             a = age_of(os.path.join(ROOT, ev_rel))

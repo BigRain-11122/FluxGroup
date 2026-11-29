@@ -173,7 +173,7 @@
    "gate": "event",
    "freq_s": 300,
    "est_tokens": 700,
-   "max_per_day": 96,
+   "max_per_day": 56,
    "endpoint": "local"
   },
   "V-KF": {
