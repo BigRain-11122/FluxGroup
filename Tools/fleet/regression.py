@@ -269,14 +269,30 @@ def rg15():
     import glob as _g
     import re as _re
     bad = []
+    me = os.path.abspath(__file__)
     for p in _g.glob(os.path.join(ROOT, "Tools", "fleet", "*.py")):
+        # 不扫自己：本文件里必然有正则与探针字面量，扫自己只会自证违规
+        # （同族事故：判据器把自己列进自检清单导致无限递归）。
+        if os.path.abspath(p) == me:
+            continue
         src = open(p, encoding="utf-8", errors="ignore").read()
         for m in _re.finditer(r"open\(([^\n]{0,80}),\s*[\"']w[\"']", src):
             arg = m.group(1)
-            if "QUEUE" in arg or "PRODUCTION-QUEUE" in arg:
-                bad.append("%s: %s" % (os.path.basename(p), arg.strip()[:50]))
+            if "QUEUE" not in arg and "PRODUCTION-QUEUE" not in arg:
+                continue
+            # 排除 `globals()["QUEUE"]`：这是"自检把路径重定向到 mkdtemp"的标准写法，
+            # 生产代码不会这么写。把它算成违规，等于禁止自检隔离生产路径
+            # （2026-11-29 实测：slo_budget 自检写临时目录被判红）。
+            if "globals()[" in arg:
+                continue
+            bad.append("%s: %s" % (os.path.basename(p), arg.strip()[:50]))
     assert not bad, "整文件覆盖写队列：%s" % bad[:3]
-    return "全部写者走行级合并（merge_jsonl），无整文件覆盖"
+    # 负控：真违规必须仍被抓，否则上面那条排除就把闸废了。
+    # 探针用拼接写，避免被自己的正则扫到（本文件也在扫描范围内）。
+    _probe = "open(" + "QUEUE" + ', "w")'
+    assert _re.search(r"open\(([^\n]{0,80}),\s*[\"']w[\"']", _probe), \
+        "负控失效：直接覆盖写没被正则抓到"
+    return "全部写者走行级合并（merge_jsonl）；自检的临时重定向已排除，直接覆盖仍会被抓"
 
 
 @case("RG-16", "分线质量判据必须能拦住自己的反例",
