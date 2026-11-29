@@ -1,7 +1,35 @@
 {
  "node": "bm-m",
- "ts": "2026-11-29T23:02:42",
+ "ts": "2026-11-29T23:17:08",
  "jobs": [
+  {
+   "id": "R-PLAN-BIGGAME-20261129",
+   "title": "Biggame·游戏 线级体检与缺口清单",
+   "cmd": "python Tools/fleet/line_triage.py --line biggame --out cph4/fleet/queue-receipts/triage-biggame-20261129.md",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/triage-biggame-20261129.md",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
+  {
+   "id": "R-PLAN-FLUXVERSE-20261129",
+   "title": "FluxVerse·元宙城 线级体检与缺口清单",
+   "cmd": "python Tools/fleet/line_triage.py --line fluxverse --out cph4/fleet/queue-receipts/triage-fluxverse-20261129.md",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/triage-fluxverse-20261129.md",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
   {
    "id": "R-NEXT-BIGSTREAMM-REBUILD-20261129",
    "title": "MV 合成本片：按 EDL 行表重建成片 v721（缺的是成片，不是闸）",
@@ -17,12 +45,12 @@
    "timeout_s": null
   },
   {
-   "id": "bigstream-mv-gate-2026-11-29",
-   "title": "[MV·爱在西元前（v721 终版）] 交付闸（重复/静止/抖动/闪烁）",
-   "cmd": "python Tools/mv_delivery_gate.py cph4/fleet/mv0001-handover/outbound/krea2/30s-reel-v1/full_mv_v721_60fps_1080p.mp4 --card 38.79:40.21 --card 219.71:223.88 --json cph4/fleet/queue-receipts/mv-gate-v721-2026-11-29.json",
+   "id": "R-PLAN-BIGDOMAIN-20261129",
+   "title": "BigDomain·硅基域商业化 线级体检与缺口清单",
+   "cmd": "python Tools/fleet/line_triage.py --line bigdomain --out cph4/fleet/queue-receipts/triage-bigdomain-20261129.md",
    "cwd": "",
    "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/mv-gate-v721-2026-11-29.json",
+   "deliverable": "cph4/fleet/queue-receipts/triage-bigdomain-20261129.md",
    "need_mb": null,
    "model": "none",
    "prompt": "",
@@ -31,12 +59,12 @@
    "timeout_s": null
   },
   {
-   "id": "R-PLAN-BIGMONEY-20261129",
-   "title": "BigMoney·量化 线级体检与缺口清单",
-   "cmd": "python Tools/fleet/line_triage.py --line bigmoney --out cph4/fleet/queue-receipts/triage-bigmoney-20261129.md",
+   "id": "R-PLAN-RECON-20261129",
+   "title": "RECON·竞品拆解 线级体检与缺口清单",
+   "cmd": "python Tools/fleet/line_triage.py --line recon --out cph4/fleet/queue-receipts/triage-recon-20261129.md",
    "cwd": "",
    "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/triage-bigmoney-20261129.md",
+   "deliverable": "cph4/fleet/queue-receipts/triage-recon-20261129.md",
    "need_mb": null,
    "model": "none",
    "prompt": "",
@@ -45,40 +73,12 @@
    "timeout_s": null
   },
   {
-   "id": "asset-lib-library-check-2026-11-29",
-   "title": "[资产储备（角色 LoRA / 音色库）] 库体检（数量/规格/授权/缺口）",
-   "cmd": "python Tools/fleet/asset_library_check.py --tier p0 --out cph4/fleet/queue-receipts/asset-library-2026-11-29.json",
+   "id": "bigstream-drama-gate-2026-11-29",
+   "title": "[漫剧（关键帧→i2v→装配→闸）] 交付闸（独立复跑，不采信装配器自报）",
+   "cmd": "python Tools/fleet/drama_quality_gate.py --in media/drama-out/drama-2026-11-29.mp4 --subs cph4/fleet/drama-dept-v1/subs/2026-11-29.srt --out cph4/fleet/queue-receipts/drama-gate-2026-11-29.json",
    "cwd": "",
    "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/asset-library-2026-11-29.json",
-   "need_mb": null,
-   "model": "none",
-   "prompt": "",
-   "when_all": [],
-   "llm": null,
-   "timeout_s": null
-  },
-  {
-   "id": "asset-lib-char-prompts-2026-11-29",
-   "title": "[资产储备（角色 LoRA / 音色库）] 角色包出图计划（8 原创角色 × 6 视角提示词包）",
-   "cmd": "python Tools/fleet/char_plan.py",
-   "cwd": "",
-   "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/char-gen-plan-2026-11-29.json",
-   "need_mb": null,
-   "model": "none",
-   "prompt": "",
-   "when_all": [],
-   "llm": null,
-   "timeout_s": null
-  },
-  {
-   "id": "bigstream-drama-manifest-2026-11-29",
-   "title": "[漫剧（关键帧→i2v→装配→闸）] 装配清单（把盘上片段/人声/配乐变成 manifest）",
-   "cmd": "python Tools/fleet/drama_manifest.py --dir media/drama-sample-v2 --out cph4/fleet/queue-receipts/drama-manifest-2026-11-29.json",
-   "cwd": "",
-   "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/drama-manifest-2026-11-29.json",
+   "deliverable": "cph4/fleet/queue-receipts/drama-gate-2026-11-29.json",
    "need_mb": null,
    "model": "none",
    "prompt": "",
@@ -89,5 +89,5 @@
  ],
  "idle_reason": "",
  "lane_ok": true,
- "capacity_note": "ram 13.3/1.0 GB"
+ "capacity_note": "ram 12.4/1.0 GB"
 }
