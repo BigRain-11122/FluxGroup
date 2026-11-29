@@ -54,6 +54,47 @@ TEMPLATE_PAT = (r"适合(追求|喜欢|注重|偏爱)[^。]{0,12}的用户",
 UNSOURCED_DIMS = ("车重", "整备质量", "操控", "空间", "后排腿部", "油耗", "百公里加速",
                   "安全性", "碰撞", "保值率", "保养", "性价比", "销量")
 
+# Q8：切题。题目问什么，文章就得谈什么。
+# 为什么必须有这条：LoRA 训完后，给一个全新题目（"芯片够用几年"）它输出的却是
+# 训练集里那篇讲外观的文章——答非所问，但七条全过（2026-11-29 实测）。
+# 没有切题判据，"背样本"会被当成"学会写"，100% 是假的。
+SURFACE_WORDS = ("值不值得", "到底怎么样", "聊聊", "值不值得等", "这车", "是否值得")
+TOPIC_SYNONYM = {
+    "座舱": ("座舱", "屏", "中控", "仪表", "HUD", "内饰", "界面", "交互"),
+    "内饰": ("内饰", "座舱", "中控", "座椅", "饰板"),
+    "外观": ("外观", "车身", "轮毂", "车门", "姿态", "套件", "侧窗", "宽体"),
+    "芯片": ("芯片", "算力", "SA8295", "处理器", "高通"),
+    "屏幕": ("屏", "显示", "界面", "HUD"),
+    "设计": ("设计", "取向", "分工", "布局", "排布"),
+    "配置": ("配置", "标配", "标配", "版本", "套件"),
+    "三屏": ("三屏", "屏", "HUD", "仪表"),
+    "五屏": ("五屏", "屏", "HUD", "仪表"),
+}
+
+
+def _topic_terms(title):
+    """从题目里抽出"读者真正想问的东西"，去掉车名、客套话与虚词。
+
+    必须用滑动窗口：贪婪匹配 `[汉字]{2,6}` 会把「座舱与外观」当成一个 6 字词，
+    于是文章明明写了「外观」也匹配不上（2026-11-29 实测）。
+    「的/与/和」先去掉，否则会切出「的座舱」这种无意义词去匹配。
+    """
+    import dcd_loop as _D
+    names = _D._car_names()
+    t = title or ""
+    for n in sorted(names, key=len, reverse=True):
+        t = t.replace(n, " ")
+    for w in SURFACE_WORDS:
+        t = t.replace(w, " ")
+    t = re.sub(r"[的与和、，。？?]", " ", t)
+    toks = []
+    for seg in re.findall(r"[\u4e00-\u9fa5]+", t):
+        for n in (2, 3):
+            for i in range(len(seg) - n + 1):
+                toks.append(seg[i:i + n])
+    toks += re.findall(r"[A-Za-z][A-Za-z0-9\-]{1,11}", t)
+    return [x for x in dict.fromkeys(toks) if x.strip()]
+
 
 def _sentences(text):
     parts = re.split(r"[。！？\n]", text or "")
@@ -64,7 +105,7 @@ def _paras(text):
     return [p.strip() for p in re.split(r"\n\s*\n", (text or "").strip()) if p.strip()]
 
 
-def check(text, facts=None):
+def check(text, facts=None, title=""):
     """返回 (ok, hits)。hits 每条是 (代码, 说明)。"""
     t = (text or "").strip()
     hits = []
@@ -118,6 +159,16 @@ def check(text, facts=None):
             if d in t and d not in fact_text:
                 hits.append(("Q7", "断言了事实里没有的维度：%s" % d))
                 break
+    # Q8：切题。题目问的东西，文章里必须真的谈到。
+    if title:
+        terms = _topic_terms(title)
+        if terms:
+            def _on(pool, word):
+                syn = TOPIC_SYNONYM.get(word, (word,))
+                return any(s and s in pool for s in syn)
+            if not any(_on(t, w) for w in terms):
+                hits.append(("Q8", "答非所问：题目问「%s」，文章一处都没谈"
+                             % "/".join(terms[:3])))
     return (not hits), hits
 
 
@@ -157,6 +208,13 @@ def self_test():
     ok, h = check(BAD5, [])
     chk("负控：数字无出处必须红", any(c == "Q6" for c, _ in h), True)
 
+    # Q8 切题：给一个讲外观的文章、问芯片，必须红
+    OUT_OF_TOPIC = GOOD  # GOOD 讲的是屏幕分工
+    ok, h = check(OUT_OF_TOPIC, [], title="Lafa5 的高通芯片够用几年")
+    chk("负控：答非所问必须红", any(c == "Q8" for c, _ in h), True)
+    ok, h = check(OUT_OF_TOPIC, [], title="Lafa5 的屏幕与座舱，值不值得等")
+    chk("正控：切题不误杀", not any(c == "Q8" for c, _ in h), True)
+
     okn = sum(1 for _, c in cases if c)
     for n, c in cases:
         print(("  [PASS] " if c else "  [FAIL] ") + n)
@@ -168,6 +226,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="inp", default="")
     ap.add_argument("--facts", default="")
+    ap.add_argument("--title", default="", help="题目（用于切题判据 Q8）")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -177,7 +236,11 @@ def main():
         return 9
     text = open(a.inp, encoding="utf-8").read()
     facts = json.load(open(a.facts, encoding="utf-8")) if a.facts else None
-    ok, hits = check(text, facts)
+    title = ""
+    m = re.search(r"题目[:：]\s*(.+)", text.split("\n")[0] if text else "")
+    if not title and a.title:
+        title = a.title
+    ok, hits = check(text, facts, title=title)
     if ok:
         print("[quality] PASS：七条全过")
         return 0

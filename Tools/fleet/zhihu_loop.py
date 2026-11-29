@@ -57,23 +57,56 @@ CAR_REQUESTS = os.path.join(DATA, "CAR-REQUESTS.jsonl")
 CAR_REQUESTED = os.path.join(DATA, "CAR-REQUESTS.done.jsonl")
 
 
-def take_requests(n=2):
-    """取出最多 n 个尚未采过的车型请求，并把它们记进 done（避免反复采同一台车）。"""
-    done = set()
+REQ_TRIES_MAX = 3      # 同一台车最多试 3 次
+REQ_COOLDOWN_H = 6     # 两次尝试之间至少隔 6 小时
+
+
+def _req_attempts():
+    """按车型聚合历史尝试：{car: {"tries": n, "last_ts": iso}}。"""
+    agg = {}
     for r in _rows(CAR_REQUESTED):
         c = (r.get("car") or "").strip()
-        if c:
-            done.add(c)
+        if not c:
+            continue
+        a = agg.setdefault(c, {"tries": 0, "last_ts": ""})
+        a["tries"] = max(a["tries"], int(r.get("tries") or 0))
+        a["last_ts"] = max(a["last_ts"], r.get("ts") or "")
+    return agg
+
+
+def take_requests(n=2):
+    """取出最多 n 个**可重试**的车型请求。
+
+    旧实现把车名永久写进 done，一次失败就再也不采。结果：懂车帝每小时追加一条
+    请求、知乎侧因为车在 done 里直接跳过，两边互相等死——2026-11-29 实测空转
+    6 小时、6 条缺料题一条也没补上。少采一次是能力问题，永不重采是死锁。
+    现在按「尝试次数 + 冷却」判：最多 REQ_TRIES_MAX 次，间隔 ≥ REQ_COOLDOWN_H 小时；
+    到上限即 dead-end，不再假装在等料。
+    """
+    agg = _req_attempts()
+    now = time.time()
     picked = []
     for r in _rows(CAR_REQUESTS):
         c = (r.get("car") or "").strip()
-        if not c or c in done or c in picked:
+        if not c or c in picked:
             continue
+        a = agg.get(c) or {"tries": 0, "last_ts": ""}
+        if a["tries"] >= REQ_TRIES_MAX:
+            continue
+        ts = (a.get("last_ts") or "")[:19]
+        if ts:
+            try:
+                age_h = (now - time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%S"))) / 3600
+                if age_h < REQ_COOLDOWN_H:
+                    continue
+            except Exception:
+                pass
         picked.append(c)
         if len(picked) >= n:
             break
     for c in picked:
-        _append(CAR_REQUESTED, {"car": c, "ts": iso()})
+        a = agg.get(c) or {"tries": 0}
+        _append(CAR_REQUESTED, {"car": c, "ts": iso(), "tries": int(a["tries"]) + 1})
     return picked
 
 PROFILE = os.path.expanduser("~/.fluxgroup/browser-zhihu")

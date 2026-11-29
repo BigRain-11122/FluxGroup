@@ -312,18 +312,31 @@ def car_facts(topic=None, limit=8):
     if topic and not toks:
         return []
     scored = []
-    for r in rows:
+    # 两步判主体：先用 claim 自己认车，再把"同一篇文章"里的兄弟句子算进来。
+    # 为什么需要第二步：一篇文章的第二条事实常常不再重复车名（「后排则配了一块
+    # 21.4 英寸 3K 娱乐吸顶屏」），只看 claim 会把它丢掉（2026-11-29 实锚：
+    # 岚图泰山 3 条事实只认得出 1 条）。为什么按 url 而不是按标题：标题兜底会串车
+    # ——「比亚迪海豹」撞上标题写着「比亚迪大汉」的文章（同品牌不同车），负控当场抓到。
+    # 按 url 归属的前提是**同一篇里已经有一句点名这台车**，多车对比稿也因此不会漏料。
+    def usable(r):
         c = (r.get("claim") or "").strip()
-        if not c or not Z._keep_fact(c, is_car=True):
-            continue
-        src = Z._real_source(r)
-        if not src:
-            continue
+        if not c or not Z._keep_fact(c, is_car=True) or not Z._real_source(r):
+            return None
         sc = sum(1 for k in CAR_KWS if k in c)
-        if sc == 0:
+        return (sc, c, Z._real_source(r)) if sc else None
+
+    titled = {}      # url -> 这篇文章里已经点名本车的事实条数
+    cand = []
+    for r in rows:
+        u = usable(r)
+        if not u:
             continue
-        if toks and not _subject_hit(c, toks):
-            continue          # 主体不符：这条讲的是别的车
+        cand.append((r, u))
+        if toks and _subject_hit(u[1], toks):
+            titled[r.get("url") or ""] = titled.get(r.get("url") or "", 0) + 1
+    for r, (sc, c, src) in cand:
+        if toks and not _subject_hit(c, toks) and not titled.get(r.get("url") or ""):
+            continue      # 主体不符，而且同篇没有一句点名本车 → 别的车的事实
         scored.append((sc, c, src))
     scored.sort(key=lambda t: -t[0])
     out, seen = [], set()
@@ -422,14 +435,33 @@ def request_material(car, log=print):
 
     为什么这么做：缺料时停在这里等，等于把"采集通道明明通着"这个条件浪费掉。
     投一行请求，知乎线下拍就会优先搜这台车，事实自动回流。
+
+    但必须去重：每拍都无条件追加，队列会每小时长一行同样两台车（2026-11-29 实测
+    6 小时 14 行、零产出），把"已请求"变成一句自己对自己说的空话。
+
+    返回值只表示"这一拍真的投出了请求"。台账拿它写「已请求补料」——冷却期内没投
+    却照样写"已请求"，就是台账自证（2026-11-29 实测抓到）。
     """
     if not car:
-        return
+        return False
     try:
+        now = time.time()
+        for r in _rows(CAR_REQUESTS)[-20:]:
+            if (r.get("car") or "") != car:
+                continue
+            ts = (r.get("ts") or "")[:19]
+            try:
+                age_h = (now - time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%S"))) / 3600
+            except Exception:
+                age_h = 99
+            if age_h < 6:
+                log("[dcd] 补料请求已在队列（%s，%.1f 小时前），本轮不重复投" % (car, age_h))
+                return False
         _append(CAR_REQUESTS, {"car": car, "from": "dongchedi", "ts": iso()})
         log("[dcd] 已向采集侧请求补料：%s" % car)
+        return True
     except Exception:
-        pass
+        return False
 
 
 def mark_no_material(topic, got, log=print):
@@ -670,17 +702,22 @@ def once(dry=False, log=print):
             # 同时把缺料车型投给采集侧：停在这里等人催，等于把"搜索通道明明通着"
             # 这个条件浪费掉。投一行请求，知乎线下拍就会优先搜这台车。
             opens = [r for r in _rows(TOPICS) if r.get("status") == "open"]
-            asked = []
+            asked, inflight = [], []
             for r in opens[:3]:
                 t = r.get("title") or ""
                 if len(car_facts(t, limit=8)) < MIN_FACTS:
                     car = _topic_car(t)
                     if car:
-                        request_material(car, log=log)
-                        asked.append(car)
-            res.update(status="DEFER",
-                       why="%s%s" % (d["why"],
-                                     ("；已请求补料：" + "/".join(asked)) if asked else ""))
+                        if request_material(car, log=log):
+                            asked.append(car)
+                        elif car not in inflight:
+                            inflight.append(car)
+            tag = ""
+            if asked:
+                tag = "；新投补料：" + "/".join(asked)
+            if inflight:
+                tag += "；补料在途（未重复投）：" + "/".join(inflight)
+            res.update(status="DEFER", why=d["why"] + tag)
         elif d["phase"] == "write":
             # 写稿前顺手把当拍热搜入册：不采就一直吃旧题，池子会干。
             add_topics(hot, log=log)
@@ -753,6 +790,20 @@ def self_test():
                 sys.path.remove(HERE)
             except ValueError:
                 pass
+
+    # 主体归属：句子自己点名，或同篇已有一句点名（url 归属）。
+    _tk = _subject_tokens("岚图泰山")
+    chk("句中不带车名 → 单看句子判不符",
+        not _subject_hit("后排则配了一块 21.4 英寸 3K 娱乐吸顶屏", _tk))
+    chk("句子点名 → 认这台车",
+        _subject_hit("43.99 万元，只有一个配置，岚图泰山纯电版带来了三腔空悬", _tk))
+    chk("别的车 → 判不符（负控）",
+        not _subject_hit("问界内饰搭载鸿蒙座舱 5.0 系统", _tk))
+    chk("只有通用词 → 不认（负控）",
+        not _subject_hit("外观上，QQ 啡车采用了奶油白和阳光橘的双拼色设计",
+                         _subject_tokens("Lafa5")))
+    chk("同品牌不同车不许串（负控：标题兜底已撤）",
+        not _subject_hit("大汉定位 D 级纯电旗舰轿车", _subject_tokens("比亚迪海豹")))
 
     # 选题：短热搜词要补成可写的题
     tmp = TOPICS

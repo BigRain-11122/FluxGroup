@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -61,19 +62,30 @@ def main():
     model, tok = load(MODEL, **kw)
 
     ok_n = 0
+    detail = []
     for i, r in enumerate(rows, 1):
         prompt = r["messages"][0]["content"]
         msgs = [{"role": "user", "content": prompt}]
+        # 必须关思考链：Qwen3.5 默认开 thinking，不关的话输出整篇 "Thinking Process:"
+        # 编号列表，量出来的通过率是 0% 而真实原因是"没在写文章"（2026-11-29 实测）。
         if hasattr(tok, "apply_chat_template"):
-            p = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
+            try:
+                p = tok.apply_chat_template(msgs, add_generation_prompt=True,
+                                            tokenize=False, enable_thinking=False)
+            except TypeError:
+                p = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
         else:
             p = prompt
         out = generate(model, tok, prompt=p, max_tokens=a.max_tokens, verbose=False)
+        out = re.split(r"</?think>|Thinking Process:", out)[-1].strip()
         facts = _facts_from_prompt(prompt)
         ok, hits = Q.check(out, facts)
         if ok:
             ok_n += 1
         head = (r["messages"][0]["content"].split("\n")[0])[:34]
+        detail.append({"i": i, "head": head, "pass": bool(ok),
+                       "fails": [[c, why[:60]] for c, why in hits[:5]],
+                       "output": out.strip()[:800]})
         print("  %-2d %-4s %s" % (i, "PASS" if ok else "FAIL", head))
         if not ok:
             for c, why in hits[:3]:
@@ -83,6 +95,24 @@ def main():
 
     rate = ok_n / len(rows) * 100
     print("\n[eval] 通过率 %d/%d = %.0f%%" % (ok_n, len(rows), rate))
+
+    # 结果必须落盘。只打印到 stdout 的通过率不是证据：换个会话就查不到 2/2 是怎么来的，
+    # 也无法比对两道不同题目的输出是否一字不差（2026-11-29 正是靠这个比对才发现
+    # "100%" 其实是背书）。同时顺手算出重复率，让"背样本"这件事可机检。
+    outs = [d["output"] for d in detail if d["output"]]
+    dup = len(outs) - len(set(outs))
+    tag = "baseline" if (a.baseline or not a.adapter) else "lora"
+    outdir = os.path.join(DATA, "EVALS")
+    os.makedirs(outdir, exist_ok=True)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tag": tag,
+           "adapter": a.adapter, "set": a.set, "model": MODEL,
+           "ok": ok_n, "total": len(rows), "rate": round(rate, 1),
+           "dup_outputs": dup, "detail": detail}
+    p = os.path.join(outdir, "%s-%s-%s.json" % (stamp, a.set, tag))
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+    print("[eval] 结果落盘 %s（不同题目输出重复 %d 组——>0 说明在背书）" % (p, dup))
     return 0 if ok_n == len(rows) else 1
 
 

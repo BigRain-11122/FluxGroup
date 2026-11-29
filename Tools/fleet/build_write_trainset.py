@@ -60,6 +60,7 @@ def user_prompt(title, facts):
 
 
 def build(src=SRC, log=print):
+    import article_quality_check as Q
     samples = parse_samples(src)
     train, valid = [], []
     seen_cars = {}
@@ -68,6 +69,11 @@ def build(src=SRC, log=print):
         if len(facts) < 2:
             log("  跳过（事实不足）：%s %s" % (s["car"], s["angle"]))
             continue
+        # 样本自己必须先过质量闸：坏样本训出坏模型，而且训完才发现是多花 15 分钟。
+        ok, hits = Q.check(s["body"], facts)
+        if not ok:
+            raise SystemExit("样本不合格，拒绝入集：%s %s → %s"
+                             % (s["car"], s["angle"], hits[:2]))
         variants = TITLE_VARIANTS[:2] if s["split"] == "test" else TITLE_VARIANTS
         for vt in variants:
             title = vt.format(car=s["car"])
