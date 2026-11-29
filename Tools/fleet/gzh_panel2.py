@@ -153,6 +153,17 @@ def adv_humor(body):
     return why
 
 
+
+def adv_look(d):
+    """顾问：好看体检（首屏密度/段长/小标题长度/金句独立段）。"""
+    try:
+        import gzh_look
+        md = open(os.path.join(d, "draft.md"), encoding="utf-8").read()
+        ok, why, _st = gzh_look.check(md)
+        return [] if ok else why[:3]
+    except Exception as e:  # noqa: BLE001
+        return ["好看体检跑不起来：%s" % str(e)[:40]]
+
 def adv_form(dirpath):
     """顾问：最近三篇是不是同一个写法（CEO 2026-11-29「写作要多样化」）。"""
     import glob
@@ -393,7 +404,8 @@ def review(d, spec=None, strict=False):
         # 两个纯顾问席（CEO 2026-11-29「有段子 引人」）：只出建议，不拦稿。
         for nm, fn in (("钩子", lambda: adv_hook(title, body)),
                        ("段子", lambda: adv_humor(body)),
-                       ("形式", lambda: adv_form(d))):
+                       ("形式", lambda: adv_form(d)),
+                       ("好看", lambda: adv_look(d))):
             w = fn()
             if w:
                 adv.append("%s：%s" % (nm, "；".join(w)[:100]))
