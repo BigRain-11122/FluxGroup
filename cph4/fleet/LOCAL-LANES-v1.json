@@ -40,10 +40,11 @@
     "{root}/Tools/fleet/mlx_lora_server.sh"
    ],
    "env": {
-    "MLX_LORA_PORT": "8789"
+    "MLX_LORA_PORT": "8788"
    },
-   "keep_alive": true,
-   "why": "公众号线专用模型（4B，8789）：只服务 gzh 的写作/结构学习，与 8788 分开进程与端口。"
+   "keep_alive": false,
+   "why": "2026-11-29 停用：与 bili 共用 8788 一份 4B。原来两线各起一份，白占 3.5GB，叠加训练把 swap 推到 10GB（实测）",
+   "disabled": true
   }
  ],
  "lanes": [
@@ -177,11 +178,12 @@
    "kill_criteria": "连续 8 拍同一条 why 且无产物增长 → 报 CEO 缺料，不刷日志",
    "compute": {
     "kind": "model",
-    "port": 8789,
+    "port": 8788,
     "need": "gpu-model",
     "exclusive": true,
     "queue_timeout_s": 300,
-    "ttl_s": 1800
+    "ttl_s": 1800,
+    "_port_why": "2026-11-29：与 bili 共用一份 4B（8788）。原来 gzh 单开 8789 又吃 3.5GB，两份加训练把 swap 推到 10GB；现在只留一份，适配器在 8788 上按需切"
    },
    "_hours_why": "CEO 2026-11-29「24小时科学运转」：不再按小时关门，改由 PLAN-24H 的时段决定重/轻活（轻时段不写稿）",
    "_hours_before_24h": [

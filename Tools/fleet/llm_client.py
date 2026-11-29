@@ -203,7 +203,9 @@ def generate(prompt, model=None, endpoint=None, timeout=120, cls=None, think=Fal
                 "why": "%s: %s" % (type(e).__name__, str(e)[:80])}
 
 
-# 一线一模型：bili=8788、gzh=8789。车道用 FLUX_LORA_BASE 指定自己的端口，
+# 2026-11-29 改：**只保留一份 mlx server（8788）**。原设计 bili=8788/gzh=8789 各起一份，
+# 同一基座白占 3.5GB（实测：两份 + 训练进程把 swap 推到 10GB）。排班保证两线不同时跑，
+# 适配器由 adapter_router 在 8788 上切换。车道仍用 FLUX_LORA_BASE 指定端口，
 # 不设则回落到 8788（旧行为不变）。
 LORA_BASE = os.environ.get("FLUX_LORA_BASE") or "http://127.0.0.1:8788"
 
