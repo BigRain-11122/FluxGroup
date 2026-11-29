@@ -426,20 +426,78 @@ def draft_today():
 
 
 def pick_topic():
-    """从已采卡片里挑一个最贴专业面的选题（优先含 中控/车机/字体/布局 的标题）。"""
-    pref = ("中控", "车机", "字体", "布局", "对比度", "层级", "图标", "HUD", "交互")
-    cands = []
+    """挑一个**专业面**选题（不是新闻头条）。
+
+    2026-11-28 实锚：原来按「含车机/界面」打分，挑出来的是「王传福终于对车机UI出手了」
+    这种发布会新闻——写出来只能复述＋猜测，正是 4B 最容易编造的题材。
+    正法=新闻词直接排除（不是降权，降权还会漏进来），并要求标题里至少有一个
+    能写方法论的词（解析/原则/为什么/对比/层级/字体…）。
+    """
+    good = ("解析", "原则", "为什么", "对比", "重构", "设计", "思考", "逻辑",
+            "层级", "字体", "图标", "布局", "对比度", "信息架构", "取舍", "误唤醒")
+    newsy = ("曝光", "官宣", "发布会", "网友", "热搜", "王传福", "余承东", "雷军",
+             "终于", "出手", "太强", "炸了", "突传", "刚刚", "快讯")
+    ctx = ("车机", "座舱", "中控", "HMI", "界面", "仪表", "内饰", "屏幕")
+    cands, seen = [], set()
     for r in _rows(ANSWERS):
         c = parse_card(r.get("text"))
         t = (c["title"] or "").strip()
-        if len(t) < 8 or t in [x[0] for x in cands]:
+        if len(t) < 8 or t in seen:
             continue
-        if not any(k in (t + c["body"]) for k in ("车机", "座舱", "中控", "HMI", "界面")):
+        if not any(k in (t + " " + (c["body"] or "")) for k in ctx):
             continue
-        score = sum(1 for k in pref if k in t)
-        cands.append((score, t, c["body"][:120]))
+        seen.add(t)
+        if any(n in t for n in newsy) or t.endswith("！"):
+            continue
+        score = sum(1 for k in good if k in t)
+        if score == 0:
+            continue
+        cands.append((score, t, (c["body"] or "")[:120]))
     cands.sort(key=lambda x: -x[0])
     return cands[0] if cands else None
+
+
+SOURCE_MARK = ("据", "来源", "来自", "官方", "实测", "样本", "报告", "白皮书", "标准",
+               "GB", "ISO", "SAE", "WCAG", "官网", "说明书", "我们测", "n=", "《")
+STAT_PAT = r"\d+(?:\.\d+)?\s*(?:%|倍|nits?|nit|cm|mm|px|pt|秒|ms)"
+
+
+def unsourced_numbers(text, window=40):
+    """找出**没有出处**的统计型数字（百分比/倍数/亮度/尺寸/时间）。
+
+    2026-11-28 实锚：加了"必须有具体物"的闸之后，4B 直接开始编数字——
+    「视线离地低于 12cm」「亮度锁定 30nits」「90% 的疲劳事故源于…」，
+    而严谨闸与权威闸都放行了。编数字比说空话更糟：它看起来可核，实际无从核。
+    所以凡统计型数字，必须在 ±window 字内出现出处标记，否则算未溯源。
+    """
+    import re
+    bad = []
+    t = text or ""
+    for m in re.finditer(STAT_PAT, t):
+        lo, hi = max(0, m.start() - window), min(len(t), m.end() + window)
+        ctx = t[lo:hi]
+        if not any(k in ctx for k in SOURCE_MARK):
+            bad.append(m.group(0).strip())
+    return bad
+
+
+CONCRETE_PAT = (r"\d+\s*(?:mm|cm|px|pt|dp|寸|英寸|步|秒|ms|档|层|项|字|nits?|nit|%)",
+                r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b",
+                r"[一二三四五六七八九十]+(?:步|层|档|项|类|种)")
+
+
+def concrete_items(text):
+    """数稿子里有多少**可核验的具体物**（尺寸/色值/步数/比例）。
+
+    为什么要它：4B 最容易写「优化了视觉层级」「解决了核心痛点」这种无法核对的话。
+    事前要求落地具体物，比事后判红省时间；一个都拿不到就不该出稿。
+    """
+    import re
+    hits = set()
+    for pat in CONCRETE_PAT:
+        for m in re.finditer(pat, text or ""):
+            hits.add(m.group(0).strip())
+    return hits
 
 
 def write_draft(log=print):
@@ -470,8 +528,28 @@ def write_draft(log=print):
     if not r.get("ok"):
         return 1, "模型失败：%s" % str(r.get("why"))[:60]
     text = (r.get("text") or "").strip()
+    # 具体物闸：一类稿子（"优化了视觉层级""解决了核心痛点"）永远无法核对，
+    # 所以要求至少 3 个可核验具体物；不够就带命中情况重写一次，仍不够留空交人。
+    items = concrete_items(text)
+    if len(items) < 3:
+        tighter = prompt + ("\n补充要求：上一版缺可核验的具体物。这一次必须出现至少 3 个"
+                            "可核对的数字或色值（例：48pt 字体 / 1.5 倍行高 / #1A1A1A / 三步操作）。\n")
+        r2 = L.generate(tighter, cls="resident", keep_alive="10m", num_predict=700,
+                        timeout=300, think=False)
+        t2 = ((r2.get("text") or "").strip() if r2.get("ok") else "")
+        if len(concrete_items(t2)) > len(items):
+            text, items = t2, concrete_items(t2)
     if len(text) < 150:
         return 1, "稿子过短（%d 字）" % len(text)
+    if len(items) < 3:
+        # 不硬发：把"具体物不足"如实记下来，留空给人。
+        return 1, "具体物不足（只有 %d 个：%s）——按纪律不出稿" % (
+            len(items), "/".join(sorted(items))[:40])
+    bad = unsourced_numbers(text)
+    if bad:
+        # 编出来的数字比空话更糟：看起来可核、实际无从核。有就整篇不出。
+        return 1, "数字无出处（%d 个：%s）——按纪律不出稿，等接真资料" % (
+            len(bad), "/".join(bad[:5]))
     os.makedirs(DRAFT_DIR, exist_ok=True)
     day = datetime.now().strftime("%Y-%m-%d")
     p = os.path.join(DRAFT_DIR, day + ".md")
@@ -625,6 +703,12 @@ def self_test():
     # 9 样本少 → 先采
     d = decide({"blocked_ts": 0, "consecutive_403": 0}, now=time.time())
     cases.append(("答案不足 20 → 先采", d["phase"] == "collect" or d["phase"] == "learn"))
+    # 10 编造数字必须被抓：这是"具体物闸"引入后的反向风险
+    bad = unsourced_numbers("视线离地低于 12cm，亮度锁定 30nits，90% 的事故源于此。")
+    cases.append(("负控：无出处数字必须被抓", len(bad) >= 2))
+    # 11 有出处的数字放行（不许把真引用也判死）
+    okc = unsourced_numbers("据 GB/T 24552 规定，儿童锁操作不超过 2 步；我们实测 n=12。")
+    cases.append(("正控：带出处的数字放行", okc == []))
     ok = sum(1 for _, v in cases if v)
     for n, v in cases:
         print("  [%s] %s" % ("PASS" if v else "FAIL", n))
