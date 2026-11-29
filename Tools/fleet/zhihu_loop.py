@@ -502,6 +502,9 @@ def concrete_items(text):
 
 
 INDUSTRY = os.path.join(SOCIAL, "gzh", "ARTICLES-INDUSTRY.jsonl")
+# 设计事实库（source_catalog.py 产）：带领域标签的"数字+术语+出处"句子。
+# 写稿时只认这里的 auto/ui 两类；产业语料只做兜底。
+DESIGN_FACTS = os.path.join(SOCIAL, "zhihu", "DESIGN-FACTS.jsonl")
 
 
 def fact_sheet(topic, limit=10):
@@ -513,6 +516,35 @@ def fact_sheet(topic, limit=10):
     每条都带出处，这样"据<出处>"是真能对上的。
     """
     import re
+    # 首选设计事实库（domain=auto/ui），它每条都带出处；没有再退回产业语料。
+    try:
+        frows = [x for x in _rows(DESIGN_FACTS) if x.get("domain") in ("auto", "ui")]
+    except Exception:
+        frows = []
+    if frows:
+        # 只认"界面相关"的词：泛"座舱/设计"会把 LED 灯、自动驾驶平台也拉进来，
+        # 那些数字虽真，却答非所问（2026-11-29 实锚）。
+        # 固定界面词表（**不要跟题目取交集**）：题目里写"界面"，事实里写"中控屏"，
+        # 交集法会返回 0 条，然后悄悄退回产业语料，把 LED 灯的数据当成设计事实。
+        kws2 = ("屏", "中控", "仪表", "界面", "HUD", "车机",
+                "交互", "字号", "触控", "层级", "分辨率")
+        scored = []
+        for x in frows:
+            c = x.get("claim") or ""
+            sc = sum(1 for k in kws2 if k in c)
+            if sc >= 2:            # 至少两个界面词命中，避免一句话蹭上就算相关
+                scored.append((sc, c, (x.get("sources") or ["?"])[0]))
+        scored.sort(key=lambda t: -t[0])
+        out, seen0 = [], set()
+        for _, c, src in scored:
+            if c in seen0:
+                continue
+            seen0.add(c)
+            out.append({"claim": c, "source": src})
+            if len(out) >= limit:
+                break
+        if out:
+            return out
     kws = [k for k in ("车机", "座舱", "屏幕", "中控", "内饰", "设计", "交互",
                        "显示", "销量", "渗透", "芯片", "量产") if k in (topic or "")]
     rows = []

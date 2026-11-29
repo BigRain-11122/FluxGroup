@@ -1,0 +1,151 @@
+{
+ "version": "SOURCES-v1",
+ "created": "2026-11-29T11:56:57",
+ "sources": [
+  {
+   "id": "sspai",
+   "name": "少数派",
+   "url": "https://sspai.com/",
+   "kind": "feed",
+   "yields": "设计/交互长文",
+   "license": "自有版权，仅内部学习引用",
+   "status": "OK",
+   "last_probe": "2026-11-29T11:56:58",
+   "probe": {
+    "feeds": 10,
+    "sitemap": 0,
+    "article": 2663,
+    "why": "feed"
+   },
+   "fail_streak": 0
+  },
+  {
+   "id": "pcauto",
+   "name": "太平洋汽车",
+   "url": "https://www.pcauto.com.cn/",
+   "kind": "feed",
+   "yields": "车型内饰/座舱细节",
+   "license": "媒体稿，引用须标出处",
+   "status": "OK",
+   "last_probe": "2026-11-29T11:57:00",
+   "probe": {
+    "feeds": 100,
+    "sitemap": 0,
+    "article": 884,
+    "why": "feed"
+   },
+   "fail_streak": 0
+  },
+  {
+   "id": "gasgoo",
+   "name": "盖世汽车",
+   "url": "https://auto.gasgoo.com/",
+   "kind": "list",
+   "yields": "产业数据（已在产业语料里）",
+   "license": "媒体稿",
+   "status": "DOWN",
+   "last_probe": "2026-11-29T11:58:30",
+   "probe": {
+    "feeds": 0,
+    "sitemap": 0,
+    "article": 0,
+    "why": "Command '['/Users/junsheng.sun/FluxGroup/.venv-housing/bin/p"
+   },
+   "fail_streak": 1
+  },
+  {
+   "id": "d1ev",
+   "name": "第一电动",
+   "url": "https://www.d1ev.com/",
+   "kind": "list",
+   "yields": "车型参数/内饰",
+   "license": "媒体稿",
+   "status": "DOWN",
+   "last_probe": "2026-11-29T12:00:00",
+   "probe": {
+    "feeds": 0,
+    "sitemap": 0,
+    "article": 0,
+    "why": "Command '['/Users/junsheng.sun/FluxGroup/.venv-housing/bin/p"
+   },
+   "fail_streak": 1
+  },
+  {
+   "id": "autohome",
+   "name": "汽车之家",
+   "url": "https://www.autohome.com.cn/",
+   "kind": "list",
+   "yields": "车型库/内饰图",
+   "license": "版权严，只做检索不入库全文",
+   "status": "DOWN",
+   "last_probe": "2026-11-29T12:01:30",
+   "probe": {
+    "feeds": 0,
+    "sitemap": 0,
+    "article": 0,
+    "why": "Command '['/Users/junsheng.sun/FluxGroup/.venv-housing/bin/p"
+   },
+   "fail_streak": 1
+  },
+  {
+   "id": "42how",
+   "name": "42号车库",
+   "url": "https://www.42how.com/",
+   "kind": "list",
+   "yields": "座舱/智驾深度",
+   "license": "媒体稿",
+   "status": "DOWN",
+   "last_probe": "2026-11-29T12:03:00",
+   "probe": {
+    "feeds": 0,
+    "sitemap": 0,
+    "article": 0,
+    "why": "Command '['/Users/junsheng.sun/FluxGroup/.venv-housing/bin/p"
+   },
+   "fail_streak": 1
+  },
+  {
+   "id": "geekpark",
+   "name": "极客公园",
+   "url": "https://www.geekpark.net/",
+   "kind": "list",
+   "yields": "科技产品设计",
+   "license": "媒体稿",
+   "status": "DOWN",
+   "last_probe": "2026-11-29T12:04:30",
+   "probe": {
+    "feeds": 0,
+    "sitemap": 0,
+    "article": 0,
+    "why": "Command '['/Users/junsheng.sun/FluxGroup/.venv-housing/bin/p"
+   },
+   "fail_streak": 1
+  },
+  {
+   "id": "ifanr",
+   "name": "爱范儿",
+   "url": "https://www.ifanr.com/",
+   "kind": "feed",
+   "yields": "产品设计评论",
+   "license": "媒体稿",
+   "status": "DOWN",
+   "last_probe": "2026-11-29T12:06:00",
+   "probe": {
+    "feeds": 0,
+    "sitemap": 0,
+    "article": 0,
+    "why": "Command '['/Users/junsheng.sun/FluxGroup/.venv-housing/bin/p"
+   },
+   "fail_streak": 1
+  },
+  {
+   "id": "zhihu_search",
+   "name": "知乎搜索页",
+   "url": "https://www.zhihu.com/search?type=content&q=%s",
+   "kind": "search",
+   "yields": "标题+摘要（问题页 403）",
+   "license": "仅标题摘要"
+  }
+ ],
+ "updated": "2026-11-29T12:06:55"
+}

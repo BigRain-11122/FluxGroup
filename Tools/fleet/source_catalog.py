@@ -44,7 +44,9 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-ZDIR = os.path.join(ROOT, "cph4", "fleet", "zhihu")
+# 目录必须与 zhihu_loop 一致（cph4/fleet/social/zhihu）：两边不一致会让
+# "事实库建好了但写作读不到"，2026-11-29 实际踩过一次。
+ZDIR = os.path.join(ROOT, "cph4", "fleet", "social", "zhihu")
 SOURCES = os.path.join(ZDIR, "SOURCES-v1.json")
 ARTICLES = os.path.join(ZDIR, "ARTICLES.jsonl")
 FACTS = os.path.join(ZDIR, "DESIGN-FACTS.jsonl")
@@ -203,6 +205,21 @@ def harvest_all(limit=8, log=print):
     return total
 
 
+DOMAIN_AUTO = ("车", "座舱", "中控", "内饰", "仪表", "方向盘", "座椅", "车机", "HUD")
+DOMAIN_UI = ("界面", "交互", "屏幕", "图标", "字号", "按钮", "层级", "触控")
+
+
+def domain_of(sentence):
+    """给事实打领域标签。为什么必须打：不标领域，写车机题时会引用手机数据，
+    看着有出处、其实答非所问（2026-11-29 实锚：93 条里大半是手机/MacBook）。"""
+    s = sentence or ""
+    if any(k in s for k in DOMAIN_AUTO):
+        return "auto"
+    if any(k in s for k in DOMAIN_UI):
+        return "ui"
+    return "other"
+
+
 def is_design_fact(sentence):
     """一句是不是"设计事实"：必须有设计术语 + 数字单位。缺一个都不算。"""
     s = sentence or ""
@@ -213,9 +230,31 @@ def is_design_fact(sentence):
     return bool(re.search(UNIT_PAT, s))
 
 
+def article_paths():
+    """要读的文章来源（只读，不动别人的产物）。
+
+    采集产物按公司分家口径落 BigLoom（代码在 FluxGroup、内容归 BigLoom），
+    所以这里读共享语料：通用采集 + 风格语料 + 产业语料 + 我自己这条线的。
+    """
+    home = os.path.expanduser("~/BigLoom")
+    return [p for p in (
+        os.path.join(home, "collect", "ARTICLES-GENERIC.jsonl"),
+        os.path.join(home, "gzh", "ARTICLES.jsonl"),
+        os.path.join(home, "gzh", "ARTICLES-INDUSTRY.jsonl"),
+        ARTICLES,
+    ) if os.path.exists(p)]
+
+
+def load_articles():
+    out = []
+    for p in article_paths():
+        out += _rows(p)
+    return out
+
+
 def extract_facts(log=print):
     """从已抓文章抽设计事实。判据见 is_design_fact；同句多源则合并 sources。"""
-    arts = _rows(ARTICLES)
+    arts = load_articles()
     have = {(x.get("claim") or ""): x for x in _rows(FACTS)}
     added = 0
     for a in arts:
@@ -234,12 +273,13 @@ def extract_facts(log=print):
                     srcs.add(src)
                     rec["sources"] = sorted(srcs)
                 continue
-            r = {"claim": s, "sources": [src] if src else [], "url": url,
+            r = {"claim": s, "domain": domain_of(s),
+                 "sources": [src] if src else [], "url": url,
                  "title": title, "ts": now()}
             _append(FACTS, r)
             have[s] = r
             added += 1
-    log("[事实] 文章 %d 篇 → 新增设计事实 %d 条（累计 %d）"
+    log("[事实] 读文章 %d 篇 → 新增设计事实 %d 条（累计 %d）"
         % (len(arts), added, len(have)))
     return added
 
