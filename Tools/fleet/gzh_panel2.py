@@ -414,6 +414,16 @@ def review(d, spec=None, strict=False):
             if w:
                 adv.append("%s：%s" % (nm, "；".join(w)[:100]))
         verdict = "PASS" if all(x["verdict"] == "PASS" for x in g) else "REJECT-FIX"
+        # 把结论写回 manifest：指标（过闸率）必须从产物里读，不能从日志里猜
+        try:
+            mp = os.path.join(d, "manifest.json")
+            man = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
+            man["panel"] = {"verdict": verdict,
+                            "failed": [x["seat"] for x in g if x["verdict"] == "FAIL"]}
+            man["status"] = "PASS" if verdict == "PASS" else "NEEDS-HUMAN"
+            json.dump(man, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
         return {"dir": os.path.relpath(d, DRAFTS), "title": title, "verdict": verdict,
                 "failed": [x["seat"] for x in g if x["verdict"] == "FAIL"],
                 "rounds": [g, [{"group": ["advice"], "level": "NOTE",

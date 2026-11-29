@@ -564,7 +564,8 @@
     21,
     22,
     23
-   ]
+   ],
+   "_agent_why": "智能体另起 launchd（com.fluxgroup.agent.gzh），不塞进 ops 参数里"
   },
   {
    "id": "zhihu",
