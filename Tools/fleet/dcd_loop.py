@@ -333,7 +333,13 @@ def write_draft(login="UNKNOWN", log=print):
     for _ in range(3):
         topic = pick_topic(exclude=tried)
         if not topic:
-            return 6, "没有可用选题（全部 %d 条都试过或已缺料）" % len(tried)
+            # 两种"没题"必须分开说：一种是池子空（该去采热搜），
+            # 一种是池子里的题全缺料（该去补事实）。混成一句会指错方向。
+            n_all = len(_rows(TOPICS))
+            n_nm = len([r for r in _rows(TOPICS) if r.get("status") == "no-material"])
+            if n_nm:
+                return 6, "选题 %d 条里 %d 条缺该车事实——需补料，不是需采热搜" % (n_all, n_nm)
+            return 6, "选题库空（%d 条），先采热搜" % n_all
         title = topic["title"]
         tried.append(title)
         facts = car_facts(title, limit=8)
@@ -421,9 +427,17 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
 # ---------------------------------------------------------------- 一拍
 def decide(st=None):
     st = st if st is not None else load_state()
-    n_open = len([r for r in _rows(TOPICS) if r.get("status") == "open"])
+    rows = _rows(TOPICS)
+    n_open = len([r for r in rows if r.get("status") == "open"])
+    n_nm = len([r for r in rows if r.get("status") == "no-material"])
     if n_open < 5:
-        return {"phase": "collect", "why": "选题库不足 5 条，先采"}
+        # 关键分叉：池子里有题但都缺料，去采热搜是白跑（馆藏热搜就那 10 条，
+        # 反复采只会新增 0 条然后记 OK——这是"采到 0 条也算成功"的假绿）。
+        # 该报的是缺料，让补料有方向。
+        if n_nm >= 5:
+            return {"phase": "need-material",
+                    "why": "选题 %d 条缺该车事实（需补料，采热搜无用）" % n_nm}
+        return {"phase": "collect", "why": "可选选题不足 5 条（缺料 %d），先采热搜" % n_nm}
     # 未登录也能写稿：稿子是本地资产，登录只卡「采语料」和「发布」。
     # 但要把风格未标定如实写进稿子，别让人审时以为这是照平台风格写的。
     if st.get("login") == "NEED-LOGIN":
@@ -447,7 +461,15 @@ def once(dry=False, log=print):
     try:
         if d["phase"] == "collect":
             n = add_topics(hot, log=log)
-            res.update(status="OK", why="%s；新增选题 %d" % (d["why"], n))
+            # 采到 0 条不能记 OK：热搜就那 10 条，反复采必然 0 新增，
+            # 记 OK 就是"采到 0 条也算成功"的假绿。0 新增 → EMPTY。
+            if n > 0:
+                res.update(status="OK", why="%s；新增选题 %d" % (d["why"], n))
+            else:
+                res.update(status="EMPTY", why="%s；热搜无新增（池子已满）" % d["why"])
+        elif d["phase"] == "need-material":
+            # 明确挂在缺料上，而不是伪装成"在采"
+            res.update(status="DEFER", why=d["why"])
         elif d["phase"] == "write":
             # 写稿前顺手把当拍热搜入册：不采就一直吃旧题，池子会干。
             add_topics(hot, log=log)
