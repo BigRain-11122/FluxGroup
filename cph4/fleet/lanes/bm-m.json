@@ -1,23 +1,8 @@
 {
  "node": "bm-m",
- "ts": "2026-11-30T01:44:38",
- "jobs": [
-  {
-   "id": "R-TRIAGE-FLEETOPS-BMM-20261130",
-   "title": "机队运维·端到端自检（平台服务线） 线证据扫描（bm-m 本机可判面）",
-   "cmd": "python Tools/fleet/line_triage.py --line fleet-ops --node bm-m --out cph4/fleet/queue-receipts/triage-fleet-ops-bm-m-20261130.md",
-   "cwd": "",
-   "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/triage-fleet-ops-bm-m-20261130.md",
-   "need_mb": null,
-   "model": "none",
-   "prompt": "",
-   "when_all": [],
-   "llm": null,
-   "timeout_s": null
-  }
- ],
- "idle_reason": "",
+ "ts": "2026-11-30T01:51:37",
+ "jobs": [],
+ "idle_reason": "SELF-DISPATCH: lane scans its own backlog",
  "lane_ok": true,
- "capacity_note": "ram 13.3/1.0 GB"
+ "capacity_note": "ram 11.9/1.0 GB"
 }
