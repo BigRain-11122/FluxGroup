@@ -235,6 +235,24 @@ def merge_bands(voice, gate, arm=None):
     return lo, hi, why
 
 
+def fit_band(text, lo, hi):
+    """把过长的候选截到 [lo,hi] 内，只在标点边界截；截不出来就返回 None。
+
+    为什么不做"截断到 hi 个字符"：那会切出半个词（"老人下压镜头" → "老人下"），
+    比不发更糟。这里只接受在 ，。！？；、 之后断开，且剩下的一段仍 ≥ lo。
+    """
+    t = (text or "").strip()
+    if lo <= len(t) <= hi:
+        return t
+    best = None
+    for i, ch in enumerate(t):
+        if ch in "，。！？；、,":
+            seg = t[:i].strip()
+            if lo <= len(seg) <= hi:
+                best = seg
+    return best
+
+
 def _seg_skip_no_base(lanes, used_lane, lora_base=False):
     """退步段本该走基座却没走成时，本拍不发。纯函数，可被自检直接注入。
 
@@ -1141,6 +1159,16 @@ def main():
         except Exception:
             _lanes = ("lora", "4b")
         t, lane = make_text(p, lanes=_lanes)
+        # 2026-11-29：模型不听"只写 N-M 字"时，只在**标点处**截短（绝不编内容、绝不截半个词）。
+        # 实锚：acct1 的真人带是 5-10 字，模型稳定写 17-18 字，于是整批死在
+        # 「length:17 not in 5-10」。截在逗号/句号上，剩下的第一小句通常正是贴题那句；
+        # 截完还要照常过后面所有闸（贴题/语感/重复），不放宽任何判据。
+        if t and len(t) > _hi:
+            t2 = fit_band(t, _lo, _hi)
+            if t2:
+                log({"action": "trim-band", "why": "截短 %d→%d 字" % (len(t), len(t2)),
+                     "text": t2[:20]})
+                t = t2
         # 退步段本该走基座；但训练期间 8788 里烧的是带 adapter 的模型、ollama 基座又被
         # TRAIN-EXCLUSIVE 挡住，于是会静默回落 lora——退步段照旧发比基座更差的话。
         # 判断：宁可不发。等基座车道可用（或训练追上）再恢复，策略文件已经是基座优先。
@@ -1461,6 +1489,15 @@ def self_test():
         # 负控：把闸带放宽成 21-90，结果才能变成 21-90（证明前面不是恒真）
         check("P 负控：闸本身放宽才允许变宽",
               merge_bands(None, (21, 90), (21, 90))[:2] == (21, 90))
+
+        # 2026-11-29：截短只在标点处，绝不切半个词。
+        check("Q 标点处可截短", fit_band("转场切得干脆，镜头稳如老铁，质感拉满。", 5, 10)
+              == "转场切得干脆")
+        check("R 没有标点就整条放弃（不切半个词）",
+              fit_band("这七个镜头的运镜具体怎么玩出来的？", 5, 10) is None)
+        check("S 已在带内原样返回", fit_band("卡点很带感", 5, 10) == "卡点很带感")
+        check("T 负控：截完不足 lo 也不收",
+              fit_band("好，转场切得干脆利落又很稳", 9, 12) is None)
     finally:
         LEDGER, SCREEN, BLOCKED, STOP_AFTER = saved
         import shutil
