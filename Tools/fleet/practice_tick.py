@@ -212,6 +212,29 @@ def log(rec):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+def merge_bands(voice, gate, arm=None):
+    """把三套字数带（原型 voice / 闸 gate / 臂 arm）收成一个可执行带。
+
+    铁律：**闸带是平台判据，永远不许被放宽**。原型带与臂带只能往里收。
+    2026-11-29 实锚：原实现在"臂带与闸带无交集"时把结果覆盖成臂带（21-90），
+    提示词让模型写 21-90、验收却按闸带 8-13 判——怎么写都拒。
+    日志成对出现 "band-conflict:14-45 vs 8-13" + "length:18 not in 8-13" 就是这条。
+    交集为空时保留当前带并返回冲突说明（留痕，不静默）。
+    """
+    lo, hi = int(gate[0]), int(gate[1])
+    why = []
+    for name, band in (("band-conflict", voice), ("band-vs-arm", arm)):
+        if not band:
+            continue
+        bl, bh = int(band[0]), int(band[1])
+        l2, h2 = max(bl, lo), min(bh, hi)
+        if l2 <= h2:
+            lo, hi = l2, h2
+        else:
+            why.append("%s:%d-%d vs %d-%d" % (name, bl, bh, lo, hi))
+    return lo, hi, why
+
+
 def _seg_skip_no_base(lanes, used_lane, lora_base=False):
     """退步段本该走基座却没走成时，本拍不发。纯函数，可被自检直接注入。
 
@@ -1078,31 +1101,21 @@ def main():
         # 字数带只许有一处：原型带（真人实测）优先，否则人设带。两处都给会互相打架，
         # 模型挑一个执行，长度带命中率掉到 67%（2026-11-22 实测）。
         _vb = lc.voice_band(k, title)
-        # 原型带与闸带取**交集**，不许整条覆盖。
-        # 2026-11-24 实锚：acct1 的形态臂闸是 8-13 字，而原型带是 16-38，覆盖之后
-        # 提示词要 16-38、闸只要 8-13，模型怎么写都被拒——今天 acct1 一条没发就死在这。
-        if _vb:
-            _lo, _hi = max(int(_vb[0]), int(lo)), min(int(_vb[1]), int(hi))
-            if _lo > _hi:                     # 交集为空说明两套标定互相矛盾，退回闸带并留痕
-                _lo, _hi = int(lo), int(hi)
-                log({"action": "skip", "why": "band-conflict:%s-%s vs %s-%s" % (_vb[0], _vb[1], lo, hi)})
-        else:
-            _lo, _hi = int(lo), int(hi)
-        # 2026-11-27 实锚：shallow 段分段带 10-20 与 D 臂闸 21-90 没有交集，
-        # 生成端永远写不到、闸端永远拒——整晚 0 条评论。以**闸带**为准做交集。
         try:
             import arm_probe as _ap
             _a = _ap.ARMS.get(arm) or {}
-            _alo, _ahi = int(_a.get("min_len") or 8), int(_a.get("max_len") or 90)
-            _lo2, _hi2 = max(_lo, _alo), min(_hi, _ahi)
-            if _lo2 > _hi2:
-                log({"action": "skip", "why": "band-vs-arm:%s-%s vs %s-%s"
-                     % (_lo, _hi, _alo, _ahi)})
-                _lo, _hi = _alo, _ahi
-            else:
-                _lo, _hi = _lo2, _hi2
+            _arm_band = (int(_a.get("min_len") or 8), int(_a.get("max_len") or 90))
         except Exception:
-            pass
+            _arm_band = None
+        # 2026-11-29 重写：三套带（原型/闸/臂）收成一个可执行带，**闸带永远不许被放宽**。
+        # 原实现在"臂带与闸带无交集"时把 _lo,_hi 覆盖成臂带（如 21-90），
+        # 于是提示词让模型写 21-90、验收却按闸带 8-13 判——怎么写都拒。
+        # 日志里 "band-conflict:14-45 vs 8-13" 与随后的 "length:18 not in 8-13" 就是这对。
+        _lo, _hi, _band_why = merge_bands(_vb, (lo, hi), _arm_band)
+        for _w in _band_why:
+            log({"action": "skip", "why": _w})
+        # 2026-11-27 实锚：shallow 段分段带 10-20 与 D 臂闸 21-90 没有交集，
+        # 生成端永远写不到、闸端永远拒——整晚 0 条评论。以**闸带**为准做交集。
         p += "只写 %d-%d 字，一句话。" % (_lo, _hi)
         if _tw:
             p += "句子里要自然带上“%s”里的一个词。" % " / ".join(_tw)
@@ -1437,6 +1450,17 @@ def self_test():
               _seg_skip_no_base(("4b", "lora"), "lora", True) is False)
         check("K 退步段: lora 挂适配器时仍拦",
               _seg_skip_no_base(("4b", "lora"), "lora", False) is True)
+
+        # 2026-11-29：字数带合并。闸带永远不许被放宽——原实现会把臂带 21-90
+        # 覆盖回来，提示词要 21-90、验收按 8-13 判，模型怎么写都拒。
+        l_, h_, w_ = merge_bands((14, 45), (8, 13), (21, 90))
+        check("L 带冲突时不放宽（闸 8-13 仍是 8-13）", (l_, h_) == (8, 13))
+        check("M 带冲突要留痕", any("band" in x for x in w_))
+        check("N 臂带更窄时取交集", merge_bands(None, (8, 13), (9, 12))[:2] == (9, 12))
+        check("O 原型带与闸有交集时收窄", merge_bands((10, 30), (8, 13))[:2] == (10, 13))
+        # 负控：把闸带放宽成 21-90，结果才能变成 21-90（证明前面不是恒真）
+        check("P 负控：闸本身放宽才允许变宽",
+              merge_bands(None, (21, 90), (21, 90))[:2] == (21, 90))
     finally:
         LEDGER, SCREEN, BLOCKED, STOP_AFTER = saved
         import shutil
