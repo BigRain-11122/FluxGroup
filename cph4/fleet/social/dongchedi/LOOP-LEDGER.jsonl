@@ -5,3 +5,12 @@
 {"ts": "2026-11-29T13:26:08", "ts_epoch": 1795929968.158423, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "DEFER", "rc": 6, "why": "模型排队/缺料（rc=5）：训练独占中（TRAIN-EXCLUSIVE），本轮不装载模型", "dur_s": 9.8}
 {"ts": "2026-11-29T13:49:55", "ts_epoch": 1795931395.129668, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 18.3}
 {"ts": "2026-11-29T13:51:26", "ts_epoch": 1795931486.248258, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "DEFER", "rc": 6, "why": "试过 3 题，都没有该车材料：比亚迪海豹DM-i上市、方程豹豹5配置信息、奥迪Activesphere概念车亮相", "dur_s": 9.7}
+{"ts": "2026-11-29T13:51:54", "ts_epoch": 1795931514.183166, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "DEFER", "rc": 6, "why": "试过 3 题，都没有该车材料：比亚迪海豹在巴西上市、特斯拉上海工厂第200万辆车下线、丰田回应工厂停产", "dur_s": 9.4}
+{"ts": "2026-11-29T13:52:15", "ts_epoch": 1795931535.944258, "probe": "NEED-LOGIN", "hot": 10, "phase": "collect", "status": "OK", "why": "选题库不足 5 条，先采；新增选题 0", "dur_s": 9.5}
+{"ts": "2026-11-29T13:52:45", "ts_epoch": 1795931565.6986282, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "选题 6 条缺该车事实（需补料，采热搜无用）", "dur_s": 9.4}
+{"ts": "2026-11-29T14:19:40", "ts_epoch": 1795933180.5850618, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "选题 6 条缺该车事实（需补料，采热搜无用）", "dur_s": 19.5}
+{"ts": "2026-11-29T15:20:04", "ts_epoch": 1795936804.365459, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "选题 6 条缺该车事实（需补料，采热搜无用）", "dur_s": 22.1}
+{"ts": "2026-11-29T15:37:13", "ts_epoch": 1795937833.089591, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "选题 6 条缺该车事实（需补料，采热搜无用）", "dur_s": 10.0}
+{"ts": "2026-11-29T15:37:45", "ts_epoch": 1795937865.986762, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "BLOCKED", "rc": 5, "why": "数字无出处（1 个：1880mm）——按纪律不出稿", "dur_s": 19.8}
+{"ts": "2026-11-29T15:38:29", "ts_epoch": 1795937909.179599, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 19.8}
+{"ts": "2026-11-29T15:39:30", "ts_epoch": 1795937970.56452, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 16.3}

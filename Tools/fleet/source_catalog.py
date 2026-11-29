@@ -205,7 +205,11 @@ def harvest_all(limit=8, log=print):
     return total
 
 
-DOMAIN_AUTO = ("车", "座舱", "中控", "内饰", "仪表", "方向盘", "座椅", "车机", "HUD")
+DOMAIN_AUTO = ("车", "座舱", "中控", "内饰", "仪表", "方向盘", "座椅", "车机", "HUD",
+               # 2026-11-29 补：车机语境里极常见、手机语境里罕见。
+               # 实锚：「时速、导航、报警等关键信息的字号至少 20pt」被判成 ui，
+               # 而它其实是最典型的车机设计规范——被判走后车机写稿就用不上。
+               "时速", "行车", "驾驶", "车速", "车道", "泊车", "档位", "油门", "刹车")
 DOMAIN_UI = ("界面", "交互", "屏幕", "图标", "字号", "按钮", "层级", "触控")
 
 
@@ -228,6 +232,29 @@ def is_design_fact(sentence):
     if not any(t in s for t in DESIGN_TERMS):
         return False
     return bool(re.search(UNIT_PAT, s))
+
+
+def clean_sentence(s):
+    """去掉知乎卡片带出来的水印：作者名前缀、话题标签、「阅读全文」尾巴。
+
+    不清洗的后果很实在：抽出的事实长成
+    「半导体显示学长：（7）天马好屏17.3英寸中控…阅读全文」
+    —— 作者名和「阅读全文」都会原样进稿子，读者一眼看出是抓来的。
+    """
+    s = (s or "").strip()
+    # 尾部：「阅读全文」「阅读原文」及之后的一切（含零宽字符）
+    s = re.split(r"阅读全文|阅读原文", s)[0]
+    # 话题标签与 @提及
+    s = re.sub(r"#[^#\s]{1,20}", "", s)
+    s = re.sub(r"@[\w\u4e00-\u9fa5]{1,20}", "", s)
+    # 开头「作者名：」——冒号前不超过 8 字且不含标点，才当作者名去掉
+    m = re.match(r"^([^：:，。！？\s]{1,8})[：:]\s*", s)
+    if m:
+        s = s[m.end():]
+    # 开头括号编号，如「（7）」
+    s = re.sub(r"^[（(]\d{1,2}[)）]\s*", "", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
 
 
 def article_paths():
@@ -279,9 +306,68 @@ def extract_facts(log=print):
             _append(FACTS, r)
             have[s] = r
             added += 1
-    log("[事实] 读文章 %d 篇 → 新增设计事实 %d 条（累计 %d）"
-        % (len(arts), added, len(have)))
+    n_card = facts_from_cards(have, log=log)
+    log("[事实] 读文章 %d 篇 → 新增设计事实 %d 条；卡片再补 %d 条（累计 %d）"
+        % (len(arts), added, n_card, len(have)))
+    return added + n_card
+
+
+# 卡片（知乎搜索结果）是另一条事实通道：摘要里常直接出现规范数值，
+# 例如「关键信息字号至少 20pt，必须高对比度配色」。产业稿里几乎没有这类句子
+# （798 篇只出 5 条），而 339 张卡片一次能出 8 条高质量条目（2026-11-29 实测）。
+CARDS = os.path.join(ZDIR, "ANSWERS.jsonl")
+
+
+def facts_from_cards(have=None, log=print):
+    """从知乎搜索卡片抽设计事实。卡片只有标题+摘要，但摘要常带可核验数值。"""
+    if have is None:
+        have = {(x.get("claim") or ""): x for x in _rows(FACTS)}
+    try:
+        rows = _rows(CARDS)
+    except Exception:
+        return 0
+    added = 0
+    for r in rows:
+        txt = (r.get("text") or "") + " " + (r.get("title") or "")
+        url = r.get("url") or ""
+        title = (r.get("title") or "")[:60]
+        for s in re.split(r"[。！？\n]", txt):
+            s = clean_sentence(s)
+            if not is_design_fact(s):
+                continue
+            if s in have:
+                continue
+            rec = {"claim": s, "domain": domain_of(s),
+                   "sources": [domain_of(s) or "zhihu"], "url": url,
+                   "title": title, "ts": now()}
+            _append(FACTS, rec)
+            have[s] = rec
+            added += 1
     return added
+
+
+def clean_facts(log=print):
+    """把已入库的事实清洗一遍（去水印 + 重判领域 + 去重）。可重复跑。"""
+    rows = _rows(FACTS)
+    out, seen, dropped, redom = [], set(), 0, 0
+    for r in rows:
+        c = clean_sentence(r.get("claim") or "")
+        if not c or c in seen:
+            dropped += 1
+            continue
+        seen.add(c)
+        r["claim"] = c
+        d2 = domain_of(c)
+        if d2 != r.get("domain"):
+            r["domain"] = d2
+            redom += 1
+        out.append(r)
+    with open(FACTS, "w", encoding="utf-8") as f:
+        for r in out:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    log("[事实] 清洗：%d → %d 条（去重/丢弃 %d，重判领域 %d）"
+        % (len(rows), len(out), dropped, redom))
+    return len(out)
 
 
 def status():
@@ -325,6 +411,8 @@ def main():
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--harvest", type=int, default=0)
     ap.add_argument("--facts", action="store_true")
+    ap.add_argument("--clean-facts", action="store_true",
+                    help="清洗已入库事实（去作者名水印/阅读全文、去重）")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--only", default="")
@@ -344,6 +432,9 @@ def main():
         return 0
     if a.facts:
         extract_facts()
+        return 0
+    if a.clean_facts:
+        clean_facts()
         return 0
     print(json.dumps(status(), ensure_ascii=False, indent=1))
     return 0

@@ -193,6 +193,33 @@ CAR_KWS = ("屏", "中控", "仪表", "HUD", "座舱", "车机", "方向盘", "�
 GENERIC_TOPIC_WORDS = {"上市", "全新", "配置", "车型", "销量", "曝光", "命名",
                        "回应", "工厂", "停产", "概念车", "分析", "首周", "信息",
                        "到底", "怎么样", "这车", "新车", "谍照", "挑战", "实测"}
+# 领域通用词：这些词**每条车机事实都会出现**，留着它们等于没有主体过滤。
+# 实锚：题目「小鹏 G9L 座舱屏幕」曾命中冠道那条，只因它以「智能座舱」结尾。
+DOMAIN_COMMON = {"座舱", "屏幕", "中控", "仪表", "车机", "方向盘", "座椅",
+                 "内饰", "续航", "电池", "智驾", "悬架", "轮毂", "大灯",
+                 "轴距", "界面", "交互", "设计", "体验", "尺寸", "系统",
+                 "抬头", "显示", "液晶", "智能", "功能", "芯片", "大屏",
+                 "座舱屏", "舱屏幕", "座舱屏幕",
+                 # 单位与通用搭配：它们出现在几乎每条事实里，留着等于没过滤
+                 # （实锚：「五屏联动」曾因 Lafa5 那句「三屏联动」而误命中）
+                 "英寸", "毫米", "像素", "联动", "屏联", "屏联动", "三屏",
+                 "双屏", "多屏", "全系", "标配", "搭载", "支持", "采用"}
+
+
+def _subject_hit(claim, toks):
+    """claim 是否属于题目里那台车。
+
+    规则：命中至少 2 个主体词，或命中 1 个长度≥3 的词。
+    为什么需要这条：滑动窗口会产出「外观」「三屏」这类 2 字通用词，
+    只要有一条事实碰巧写到「外观上，QQ 啡车…」就会被算成"同一台车"，
+    于是稿子里混进别的车（2026-11-29 实锚，Lafa5 的稿子里出现了 QQ 啡车）。
+    """
+    hits = [t for t in toks if t and t in claim]
+    if not hits:
+        return False
+    if len(hits) >= 2:
+        return True
+    return any(len(t) >= 3 for t in hits)
 
 
 def _subject_tokens(topic):
@@ -212,7 +239,8 @@ def _subject_tokens(topic):
             for i in range(len(seg) - n + 1):
                 toks.add(seg[i:i + n])
     toks |= set(_re.findall(r"[A-Za-z][A-Za-z0-9\-\.]{1,11}", topic or ""))
-    return {t for t in toks if t not in GENERIC_TOPIC_WORDS}
+    drop = GENERIC_TOPIC_WORDS | DOMAIN_COMMON
+    return {t for t in toks if t not in drop}
 
 
 def car_facts(topic=None, limit=8):
@@ -227,6 +255,10 @@ def car_facts(topic=None, limit=8):
         return []
     rows = [r for r in _rows(FACTS) if (r.get("domain") == "auto")]
     toks = _subject_tokens(topic) if topic else set()
+    # 题目里抽不出任何主体（车型/品牌/型号）时，不能放行全库——那正是张冠李戴的入口。
+    # 这种情况下"没有该车材料"就是唯一诚实的答案。
+    if topic and not toks:
+        return []
     scored = []
     for r in rows:
         c = (r.get("claim") or "").strip()
@@ -238,7 +270,7 @@ def car_facts(topic=None, limit=8):
         sc = sum(1 for k in CAR_KWS if k in c)
         if sc == 0:
             continue
-        if toks and not any(t in c for t in toks):
+        if toks and not _subject_hit(c, toks):
             continue          # 主体不符：这条讲的是别的车
         scored.append((sc, c, src))
     scored.sort(key=lambda t: -t[0])
@@ -368,6 +400,9 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
         "1. 开头一句给结论，不要「随着汽车行业的发展」这类开场。\n"
         "2. 全文 250-400 字，3 段，每段不超过 120 字。\n"
         "3. 数字只能出现在上述事实里；事实没有的数字一个都不许写，也不许估算。\n"
+        "   **每写一个数字，必须紧跟括号写出处**，格式照抄这个例子：\n"
+        "   「17.3 英寸 3K 中控屏（据 ifanr.com）」\n"
+        "   不写括号出处就是不合格，宁可不用那个数字。\n"
         "4. 只谈看得见摸得着的东西：屏幕多大、按键怎么排、坐进去什么感觉。不写人生感悟。\n"
         "5. 不编试驾里程、不编价格、不编「我提了这台车」。\n"
         "6. 不做多车对比，不写「比某车更好」，不谈实测数据（平台规则+我们无测试资质）。\n"
@@ -402,6 +437,18 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
             len(items), "/".join(sorted(items))[:40])
     bad = Z.unsourced_numbers(text)
     if bad:
+        # 漏写出处是"模型没照格式写"，不是"内容错"，所以先带提示重写一次再判。
+        r3 = L.generate(prompt + (
+            "\n补充：上一版里有 %d 个数字后面没写括号出处（%s）。"
+            "这一次每个数字后面都必须紧跟「（据 出处）」，否则不要用这个数字。\n"
+            % (len(bad), "/".join(bad[:4]))),
+            cls="resident", keep_alive="10m", num_predict=700, timeout=300, think=False)
+        t3 = ((r3.get("text") or "").strip() if r3.get("ok") else "")
+        if t3 and not Z.unsourced_numbers(t3) and len(Z.concrete_items(t3)) >= 3:
+            text = t3
+            items = Z.concrete_items(t3)
+            bad = []
+    if bad:
         return 5, "数字无出处（%d 个：%s）——按纪律不出稿" % (len(bad), "/".join(bad[:5]))
     os.makedirs(DRAFTS, exist_ok=True)
     day = datetime.now().strftime("%Y-%m-%d")
@@ -428,22 +475,25 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
 def decide(st=None):
     st = st if st is not None else load_state()
     rows = _rows(TOPICS)
-    n_open = len([r for r in rows if r.get("status") == "open"])
+    opens = [r for r in rows if r.get("status") == "open"]
+    n_open = len(opens)
     n_nm = len([r for r in rows if r.get("status") == "no-material"])
-    if n_open < 5:
-        # 关键分叉：池子里有题但都缺料，去采热搜是白跑（馆藏热搜就那 10 条，
-        # 反复采只会新增 0 条然后记 OK——这是"采到 0 条也算成功"的假绿）。
-        # 该报的是缺料，让补料有方向。
-        if n_nm >= 5:
+    # 真正的判据是"有没有**有料**的题"，不是题数。
+    # 只看题数会让一条完全够料的题被"总数不足 5"挡住（2026-11-29 实锚：
+    # Lafa5 有 4 条事实可写，却因为 open 只有 4 条被判"需补料"而不出稿）。
+    writable = [r for r in opens
+                if len(car_facts(r.get("title") or "", limit=8)) >= 4]
+    if not writable:
+        if n_nm >= 5 or n_open >= 3:
+            # 池子里有题但都缺料：去采热搜是白跑（馆藏热搜就那 10 条，
+            # 反复采只会新增 0 条然后记 OK——这是"采到 0 条也算成功"的假绿）。
             return {"phase": "need-material",
-                    "why": "选题 %d 条缺该车事实（需补料，采热搜无用）" % n_nm}
-        return {"phase": "collect", "why": "可选选题不足 5 条（缺料 %d），先采热搜" % n_nm}
-    # 未登录也能写稿：稿子是本地资产，登录只卡「采语料」和「发布」。
-    # 但要把风格未标定如实写进稿子，别让人审时以为这是照平台风格写的。
+                    "why": "有料的可写题 0 条（缺料 %d / 待写 %d）——需补料" % (n_nm, n_open)}
+        return {"phase": "collect", "why": "选题不足（缺料 %d），先采热搜" % n_nm}
     if st.get("login") == "NEED-LOGIN":
         return {"phase": "write",
-                "why": "未登录：只出稿不发布（选题 %d 条）" % n_open}
-    return {"phase": "write", "why": "选题与事实都够，出一稿"}
+                "why": "未登录：只出稿不发布（有料可写 %d 条）" % len(writable)}
+    return {"phase": "write", "why": "有料可写 %d 条，出一稿" % len(writable)}
 
 
 def once(dry=False, log=print):
@@ -578,6 +628,14 @@ def self_test():
         # 负控：不给题目时是全库混合取，所以一定比给题目时多——证明过滤确实生效
         chk("负控：不给题目时取到的更多（证明过滤在起作用）",
             len(car_facts(None, limit=8)) > len(car_facts("比亚迪海豹DM-i上市", limit=8)))
+        # 领域通用词必须被剔：否则「座舱」会让每条事实都算命中
+        t2 = _subject_tokens("小鹏 G9L 座舱屏幕")
+        chk("领域通用词被剔除（座舱/屏幕）", "座舱" not in t2 and "屏幕" not in t2)
+        chk("品牌与型号保留", "小鹏" in t2 and "G9L" in t2)
+        chk("单位词被剔除（英寸）", "英寸" not in _subject_tokens("天际屏 30英寸"))
+        # 题目抽不出主体时不许放行全库——那正是张冠李戴的入口
+        chk("无可识别主体 → 0 条（不放行全库）",
+            len(car_facts("9月首周新能源销量分析", limit=8)) == 0)
     finally:
         try:
             os.remove(globals()["TOPICS"])
