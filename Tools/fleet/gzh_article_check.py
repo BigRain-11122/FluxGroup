@@ -151,7 +151,53 @@ def check(md, mode=None):
         if len(first_sent) > 30:
             warns.append(f"开篇首句 {len(first_sent)} 字，建议 ≤30（实测中位 30）")
 
+    # 题文是否同题（2026-11-29 实锚）
+    # 题材是「清漆」，模型交回来的是一整篇图标/动效/色阶——三道闸全过，因为它测的是形态，
+    # 没有一道在问"你这篇到底在说题目那件事吗"。跑题是最常见的废稿形态，必须单独判。
+    # 判法用标题与正文的**汉字二元组重合**：不需要分词，也不引入同义词猜测。
+    ok_topic, miss = topic_match(title, body)
+    if not ok_topic:
+        fails.append(f"题文不符：标题里的「{'、'.join(miss[:4])}」在正文里几乎不出现"
+                     f"（这篇在讲别的）")
+
     return fails, warns, stats
+
+
+STOP_CH = set("的了是在和与或而这那就都也还很更最不没要有会能可以对把被从到为以及之其所以"
+              "但是如果因此怎么什么为什么多少怎样如何你我他她它们一个这篇那篇它")
+
+
+def title_bigrams(title):
+    """标题里的汉字二元组，去掉停用字构成的那些（"的我"这种不算主题词）。"""
+    s = "".join(ch for ch in (title or "") if "\u4e00" <= ch <= "\u9fff")
+    out = []
+    for i in range(len(s) - 1):
+        bg = s[i:i + 2]
+        if any(ch in STOP_CH for ch in bg):
+            continue
+        out.append(bg)
+    # 去重并保序
+    seen, res = set(), []
+    for bg in out:
+        if bg not in seen:
+            seen.add(bg)
+            res.append(bg)
+    return res
+
+
+def topic_match(title, body):
+    """标题与正文是否同题。返回 (ok, 缺失的主题词)。
+
+    阈值：至少 2 个、且不少于标题主题词的 1/3 出现在正文里。
+    标题过短（<4 个主题词）时按 2 个算——宁严不松，跑题稿不该进库存。
+    """
+    bgs = title_bigrams(title)
+    if len(bgs) < 2:
+        return True, []
+    body_s = body or ""
+    hit = [b for b in bgs if b in body_s]
+    need = max(2, (len(bgs) + 2) // 3)
+    return (len(hit) >= need), [b for b in bgs if b not in body_s]
 
 
 GOOD = """# 秦PLUS 和海豹06 差两万，我把两页配置表叠在一起看
@@ -221,6 +267,9 @@ def self_test():
     expect_red("小标题疑问句", BAD_QHEAD)
     expect_red("数字密度不足", BAD_NUM)
     expect_red("残留 LaTeX", GOOD.replace("3 步", "$3$ 步", 1))
+    # 2026-11-29 实锚：题目是清漆，正文整篇讲图标动效/色阶，三闸全过
+    expect_red("题文不符", GOOD.replace("海豹06", "深色模式").replace("秦PLUS", "色阶")
+               .replace("电池", "图标").replace("配置表", "动效"))
 
     MODES["long"] = saved
 
@@ -240,7 +289,7 @@ def self_test():
     if not f_long:
         fails.append("负控[短评冒充长文] long 模式竟判绿（两模式阈值没分开）")
 
-    print(f"SELF-TEST OK 9/9  (好稿 {s['chars']} 字 / 段中位 {s.get('para_median')} / 数字 {s.get('num_per_k')}/千字)")
+    print(f"SELF-TEST OK 10/10  (好稿 {s['chars']} 字 / 段中位 {s.get('para_median')} / 数字 {s.get('num_per_k')}/千字)")
     return 0
 
 

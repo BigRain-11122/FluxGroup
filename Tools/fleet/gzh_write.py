@@ -40,6 +40,77 @@ DRAFTS = os.path.join(GZH, "drafts")
 OLLAMA = "http://127.0.0.1:11434"
 SEAT = "gzh_writer"
 FREE_NEED_MB = 11500          # 9B@8k 加上浏览器/系统的余量，低于此先卸竞品
+SWAP_ALARM = os.path.join(GZH, "state", "gzh-swap-alarm.json")
+SWAP_POLICY_DEFAULT = {"allow_9b": True, "max_swap_used_gb": 6.0,
+                       "max_growth_mb": 1500}
+
+
+def _swap_used_gb():
+    """当前 swap 已用量（GB）。读不出来就返回 0，别让统计失败挡住出稿。"""
+    try:
+        out = subprocess.run(["sysctl", "-n", "vm.swapusage"],
+                             capture_output=True, text=True, timeout=5).stdout
+        m = re.search(r"used\s*=\s*([\d.]+)M", out)
+        return round(float(m.group(1)) / 1024.0, 2) if m else 0.0
+    except Exception:
+        return 0.0
+
+
+def _swap_policy():
+    """出稿的 swap 宽松度。正身在 GZH-COMPUTE-ALLOCATION-v1.json 的 writer_swap_policy。
+
+    CEO 2026-11-29：「swap可以 不过分就好」。所以判定分两层：
+      ① 用之前看总量：swap 已用超过 max_swap_used_gb 就不上 9B（这叫过分）；
+      ② 用完之后看增量：单篇 swap 增量超过 max_growth_mb 就记一次告警，
+         下一批自动回落 4B（由 _swap_alarm_tripped() 读取）。
+    数字必须写在配置里，不许散在代码里凭手感调。
+    """
+    pol = dict(SWAP_POLICY_DEFAULT)
+    try:
+        p = os.path.join(ROOT, "cph4", "fleet", "GZH-COMPUTE-ALLOCATION-v1.json")
+        d = json.load(open(p, encoding="utf-8"))
+        pol.update({k: v for k, v in (d.get("writer_swap_policy") or {}).items()
+                    if k in SWAP_POLICY_DEFAULT})
+    except Exception:
+        pass
+    if _swap_alarm_tripped():
+        pol["allow_9b"] = False
+    return pol
+
+
+def _swap_alarm_tripped():
+    """上一批单篇 swap 增量**超限**且还新鲜（24 小时内），就先别再用 9B。
+
+    注意判据是 ok=False，不是"文件存在"：在限内的记录也会写这份文件，
+    把"存在"当"超限"会让 9B 被永久封掉（这正是最容易写成假红的地方）。
+    """
+    try:
+        d = json.load(open(SWAP_ALARM, encoding="utf-8"))
+        from datetime import datetime
+        age = (datetime.now() - datetime.fromisoformat(d["ts"])).total_seconds() / 3600
+        return age < 24 and d.get("ok") is False
+    except Exception:
+        return False
+
+
+def _record_swap_growth(before_gb, after_gb, model, slug=None):
+    growth_mb = round((after_gb - before_gb) * 1024)
+    pol = dict(SWAP_POLICY_DEFAULT)
+    try:
+        p = os.path.join(ROOT, "cph4", "fleet", "GZH-COMPUTE-ALLOCATION-v1.json")
+        pol.update(json.load(open(p, encoding="utf-8")).get("writer_swap_policy") or {})
+    except Exception:
+        pass
+    rec = {"ts": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+           "model": model, "slug": slug, "swap_before_gb": before_gb,
+           "swap_after_gb": after_gb, "growth_mb": growth_mb,
+           "limit_mb": pol.get("max_growth_mb"), "ok": growth_mb <= pol.get("max_growth_mb", 1500)}
+    try:
+        os.makedirs(os.path.dirname(SWAP_ALARM), exist_ok=True)
+        json.dump(rec, open(SWAP_ALARM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    return rec
 
 
 # ---------------------------------------------------------------- 算力
@@ -104,14 +175,15 @@ def kind_for(quadrant, kind=None):
     return want if kind in (None, "auto") else kind
 
 
-def exemplar_heads(limit=3):
-    """从真实语料里取几条小标题当"结构参照"，只给小标题不给正文。
+def head_style_profile():
+    """从真实语料统计**小标题的形态**，只给数字不给句子。
 
-    为什么不给整段：2026-11-17 实锚——整句进 prompt 会被照抄。
-    小标题是结构不是句子，风险低；同时在提示词里明写"不许照抄这几条"。
+    2026-11-29 实锚：这里原来把语料里的真实小标题整句拼进提示词（"不许照抄"也写了），
+    9B 照样原样复读——「家用 MPV，不能只对第二排好」出现在一篇讲车漆清漆的稿子里。
+    教训与 2026-11-17 同一条：**整句进 prompt 必被照抄**。所以只给统计量。
     """
     import glob
-    out = []
+    lens, colon, num, n = [], 0, 0, 0
     for f in (os.path.join(GZH, "ARTICLES.jsonl"),
               os.path.join(os.path.expanduser("~"), "BigLoom", "collect",
                            "ARTICLES-GENERIC.jsonl")):
@@ -124,13 +196,38 @@ def exemplar_heads(limit=3):
                 continue
             if (r.get("genre") or "") not in ("review", "feature", "essay"):
                 continue
-            for h in (r.get("heads") or [])[:2]:
+            for h in (r.get("heads") or []):
                 h = str(h).strip()
-                if 6 <= len(h) <= 26 and not h.endswith(("？", "?")):
-                    out.append(h)
-            if len(out) >= limit * 2:
-                break
-    return out[:limit]
+                if not (4 <= len(h) <= 30):
+                    continue
+                n += 1
+                lens.append(len(h))
+                if any(c in h for c in "：:"):
+                    colon += 1
+                if any(ch.isdigit() for ch in h):
+                    num += 1
+    if not n:
+        return ""
+    lens.sort()
+    med = lens[len(lens) // 2]
+    return ("【小标题形态（照这个形态写，不要照抄任何现成句子）】"
+            "实测 %d 条：中位 %d 字（区间 %d-%d 字），%.0f%% 带冒号，%.0f%% 含数字，全部为断言句。\n"
+            % (n, med, lens[0], lens[-1], 100.0 * colon / n, 100.0 * num / n))
+
+
+def _topic_aligned(topic, theme, keywords=None):
+    """题目是否属于这个周主题。按汉字二元组重合判，不猜同义词。
+
+    只要题目与主题/关键词有 ≥2 个共同二元组就算同源（如「深色模式发灰…」对
+    「先说清我凭什么评价一块屏」+关键词深色模式/色阶 → 命中「深色」「色模」）。
+    """
+    t = topic or ""
+    hay = (theme or "") + " " + "、".join(keywords or [])
+    if not t or not hay.strip():
+        return True
+    s = "".join(ch for ch in t if "\u4e00" <= ch <= "\u9fff")
+    bgs = {s[i:i + 2] for i in range(len(s) - 1) if "\u4e00" <= s[i] <= "\u9fff"}
+    return sum(1 for b in bgs if b in hay) >= 2
 
 
 def build_prompt(week, season, topic, quadrant, kind):
@@ -147,15 +244,27 @@ def build_prompt(week, season, topic, quadrant, kind):
         voice = ("【调性（短篇必须遵守）】开篇 30 字内落到一个具体物或具体动作；"
                  "每段只下一个判断，段长 40-90 字；不许铺垫（不写随着/近年来/在…背景下）；"
                  "结尾一句明确取舍，不写总结段；全文只留一个能被记住的句子。\n")
-    heads_ref = exemplar_heads()
-    ref_line = ("【小标题参照（照这个句式与长度，不许照抄原句）】"
-                + "｜".join(heads_ref) + "\n") if heads_ref else ""
+    ref_line = head_style_profile()
+    # 题目与周主题不同源时，**不许把周主题写进提示词**。
+    # 2026-11-29 实锚：手工拿「车漆清漆」的题去跑，而当天周主题是「那块玻璃」，
+    # 9B 两稿都写成深色模式/色阶——因为它同时收到两套主题，权重更大的那套赢了。
+    # 周主题只用来聚拢"这一周写什么"，不该把一个不同母题的题目带跑。
+    aligned = _topic_aligned(topic, week.get("主题") or "", week.get("关键词") or [])
+    if aligned:
+        theme_block = ("【本周主题】%s（%s，%s → %s）\n"
+                       "【本周为什么写这个】%s\n"
+                       "【本周关键词】%s\n"
+                       % (week["主题"], week["week"], week["from"], week["to"],
+                          week.get("为什么这周写这个") or "",
+                          "、".join(week.get("关键词") or [])))
+    else:
+        theme_block = ("【本周主题之外的独立题】本题属于母题「%s」，与本周刊发主题无关。\n"
+                       "全文**只写题目这一件事**：不许出现周主题的相关词，也不许把题目拐回屏与界面。\n"
+                       % (week.get("主题") or ""))
     return (
         "你在给一个汽车 HMI 视觉设计师写公众号长文初稿。作者身份：专职做汽车座舱视觉设计，"
         "只看一块屏——层级、留白、配色、动效、字体、图标、质感。不聊动力、底盘、空间、油耗。\n\n"
-        "【本周主题】%s（%s，%s → %s）\n"
-        "【本周为什么写这个】%s\n"
-        "【本周关键词】%s\n"
+        "%s"
         "【这一篇的题目】%s\n"
         "【类型】%s，篇幅 %s\n\n"
         "%s\n%s%s"
@@ -188,9 +297,7 @@ def build_prompt(week, season, topic, quadrant, kind):
         "15. **数字直接写成 1.5、10%%、3mm 这种普通写法**，不许用任何 LaTeX 或数学标记"
         "（不要写 $1.5$、$3mm$、\\%%）。\n"
         "16. 只输出文章本身：第一行是 Markdown 一级标题，不要任何解释、不要前后缀。\n"
-        % (week["主题"], week["week"], week["from"], week["to"],
-           week.get("为什么这周写这个") or "", "、".join(week.get("关键词") or []),
-           topic, quadrant, spec, voice, ref_line,
+        % (theme_block, topic, quadrant, spec, voice, ref_line,
            "恰好 2 到 3 个，超过 3 个直接判不合格" if kind == "short"
            else "恰好 3 到 4 个，超过 4 个直接判不合格",
            L.gzh_block())
@@ -217,21 +324,32 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
 
     kind = kind_for(quadrant, kind)   # 体裁决定篇幅与闸模式，别一律按长文
     seat_model = L._model_for(SEAT)
-    # 2026-11-27 实锚：9B 在本机（32GB，桌面应用已占十几 GB）加载的那 39 秒里
-    # swap +2100MB、swapouts +135432 页。所以出稿前必须先问内存闸：
-    # 装不下就不许用 9B，降到 4B 出稿（质量差一档，但机器不会换页）。
+    # 2026-11-29 CEO 令：「swap可以 不过分就好」——出稿要的是成句的中文，
+    # 4B 写出来的东西是「电泳说成阳极氧化」这种硬错，省下 854MB swap 换不来可用的稿。
+    # 所以这里不再一见 swap 就降级，改成**按量放行**：单篇 swap 增量超过上限才算"过分"，
+    # 超了就记下来、本批回落 4B。判据是可复算的数字，不是"感觉还能扛"。
+    swap_policy = _swap_policy()
     try:
         import mem_gate
         need_gb = 9.1 if "9b" in str(seat_model).lower() else 3.3
         _d = mem_gate.decide(need_gb)
-        if _d.get("verdict") != "OK":
+        verdict = str(_d.get("verdict") or "")
+        if verdict != "OK" and need_gb >= 9.0 and swap_policy["allow_9b"]:
+            if _swap_used_gb() > swap_policy["max_swap_used_gb"]:
+                log("[算力] 9B 放行条件不满足：swap 已用 %.1fGB > 上限 %.1fGB → 4B"
+                    % (_swap_used_gb(), swap_policy["max_swap_used_gb"]))
+                seat_model = "qwen3.5:4b-mlx"
+            else:
+                log("[算力] 9B：内存闸判 %s，但 CEO 令允许适度 swap（现用 %.1fGB / 上限 %.1fGB）→ 仍用 9B"
+                    % (verdict, _swap_used_gb(), swap_policy["max_swap_used_gb"]))
+        elif verdict != "OK":
             if need_gb >= 9.0:
                 seat_model = "qwen3.5:4b-mlx"
                 log("[算力] 9B 装不下（%s，上限 %.1fGB）→ 降到 4B 出稿"
-                    % (_d.get("note") or _d.get("verdict"), _d.get("model_max_gb") or 0))
+                    % (_d.get("note") or verdict, _d.get("model_max_gb") or 0))
             else:
                 log("[算力] 连 4B 都装不下（%s）→ 本拍不出稿" % (_d.get("note") or ""))
-                return 3, {"why": "内存不足：" + str(_d.get("note") or _d.get("verdict"))}
+                return 3, {"why": "内存不足：" + str(_d.get("note") or verdict)}
     except Exception as e:
         log("[算力] 内存闸不可用（%s）→ 按 4B 保守出稿" % str(e)[:40])
         seat_model = "qwen3.5:4b-mlx"
@@ -250,9 +368,15 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
             if left < 60:
                 log("[预算] 剩 %.0fs，不再重写（宁可交初稿加备注，也不许把时段烧光）" % left)
                 break
+            swap_before = _swap_used_gb()
             r = L.generate(prompt, cls=SEAT, model=seat_model, keep_alive="20m",
                            num_predict=4200,
                            timeout=min(900, int(left)), think=False)
+            swap_after = _swap_used_gb()
+            _g = _record_swap_growth(swap_before, swap_after, seat_model, slug or topic)
+            log("[swap] 本篇 %s：%.2f → %.2fGB（增量 %+dMB，上限 %sMB）"
+                % ("在限内" if _g["ok"] else "超限", swap_before, swap_after,
+                   _g["growth_mb"], _g["limit_mb"]))
             if not r.get("ok"):
                 log("[模型] 第 %d 次失败：%s" % (i, r.get("why")))
                 last = {"why": r.get("why") or "模型失败"}
@@ -611,12 +735,29 @@ def self_test():
     if "我选这个。" not in fixed:
         fails.append("压小标题时把正文删掉了")
 
+    # 6 swap 宽松度：判据必须是"超限"，不是"文件存在"
+    #   2026-11-29 CEO 令「swap可以 不过分就好」→ 在限内照用 9B，超限才回落。
+    import tempfile
+    global SWAP_ALARM
+    _saved_alarm = SWAP_ALARM
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            SWAP_ALARM = os.path.join(td, "alarm.json")
+            r = _record_swap_growth(3.2, 4.1, "qwen3.5:9b-mlx", "自检")
+            if not r["ok"] or _swap_alarm_tripped():
+                fails.append("负控失效：854MB 在 1500MB 限内却被判超限")
+            r = _record_swap_growth(3.2, 5.4, "qwen3.5:9b-mlx", "自检")
+            if r["ok"] or not _swap_alarm_tripped():
+                fails.append("负控失效：2.2GB 增量超限了却没触发回落")
+        finally:
+            SWAP_ALARM = _saved_alarm
+
     if fails:
         print("SELF-TEST FAIL", file=sys.stderr)
         for f in fails:
             print("  -", f, file=sys.stderr)
         return 4
-    print("SELF-TEST OK 5/5（带主题/席位落9B/空白负控/清LaTeX/补写后压回3节）")
+    print("SELF-TEST OK 7/7（带主题/席位落9B/空白负控/清LaTeX/补写后压回3节/swap 限内不误杀/超限会回落）")
     return 0
 
 
@@ -630,6 +771,7 @@ def main():
     ap.add_argument("--quadrant", default=None)
     ap.add_argument("--kind", default="long", choices=["long", "short"])
     ap.add_argument("--date", default=None)
+    ap.add_argument("--slug", default=None, help="一题一目录：给个目录名（默认写当天根目录）")
     ap.add_argument("--attempts", type=int, default=2)
     ap.add_argument("--budget-s", type=int, default=420, help="单篇总预算（写+重写）")
     ap.add_argument("--value", action="store_true",
@@ -687,7 +829,8 @@ def main():
         return 1
 
     print("本周 %s「%s」｜类型 %s｜题：%s" % (week["week"], week["主题"], quadrant, topic))
-    rc, info = write_one(week, topic, quadrant, a.kind, a.attempts, a.budget_s)
+    rc, info = write_one(week, topic, quadrant, a.kind, a.attempts, a.budget_s,
+                         slug=a.slug)
     if rc == 3:
         print("算力没拿到：%s（这不算失败，下一拍再试）" % info.get("why"))
     elif rc in (0, 2):
