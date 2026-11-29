@@ -485,7 +485,11 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
         log("[算力] 内存闸不可用（%s）→ 按 4B 保守出稿" % str(e)[:40])
         seat_model = "qwen3.5:4b-mlx"
     deadline = time.time() + budget_s   # 2026-11-27 实锚：无预算时两轮烧了 59 分钟
+    # 先打印等待意图：acquire 是阻塞的，若前面没输出，外层工具会当成"卡死"直接杀掉
+    # （2026-11-29 实锚：流水跑土星时 5 分钟无输出被 tool 取消，稿子一个字没写）。
+    log("[算力] 申请租约（最长等 420s，训练占用中会排队）…")
     got, why = gpu_lease.acquire("gzh", ttl_s=1500, wait_s=420)
+    log("[算力] 租约：%s %s" % ("拿到" if got else "未拿到", why or ""))
     if not got:
         # 让路：先把别的线按到期时间停住，再等一次租约；本机是训练机，不改结构就会一直抢不到
         q_ok, q_info = quiet_others(minutes=15, why="9B 出稿让路（%s）" % why)
