@@ -400,6 +400,21 @@ def mark_no_material(topic, got, log=print):
     log("[dcd] 标记缺料：%s（只有 %d 条同主体事实）" % (topic.get("title"), got))
 
 
+def mark_status(topic, status, why="", log=print):
+    """改选题状态（written / dropped 等）。"""
+    rows = _rows(TOPICS)
+    for r in rows:
+        if (r.get("title") or "") == (topic.get("title") or "") and r.get("status") == "open":
+            r["status"] = status
+            r["marked_at"] = iso()
+            if why:
+                r["why"] = why[:120]
+    with open(TOPICS, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    log("[dcd] 选题标记 %s：%s" % (status, topic.get("title")))
+
+
 # ---------------------------------------------------------------- 出稿
 def write_draft(login="UNKNOWN", log=print):
     """汽车图文：本地 4B + 只许引用 auto 事实 + 具体物/数字出处两闸。
@@ -429,7 +444,13 @@ def write_draft(login="UNKNOWN", log=print):
             mark_no_material(topic, len(facts), log=log)
             continue
         rc, why = _write_one(title, facts, login=login, log=log)
-        if rc == 0 or rc == 5:
+        if rc == 0:
+            # 出完必须标记，否则下一拍照样选这道题、重新生成、覆盖同一个文件——
+            # 白烧算力，还会把人工改过的稿子盖掉（2026-11-29 复盘实锤：
+            # 台账里连着两条 OK 指向同一个 2026-11-29.md）。
+            mark_status(topic, "written", why=why, log=log)
+            return rc, why
+        if rc == 5:
             return rc, why
         # 模型排队等软失败不换题，直接返回（换题也还是没模型）
         if rc in (1, 4, 6):
@@ -518,7 +539,9 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
     for t in _rows(TOPICS):
         pass
     log("[dcd] 草稿 %d 字 → %s（具体物 %d，事实 %d）" % (len(text), p, len(items), len(facts)))
-    return 0, "草稿已出（NEEDS-HUMAN）"
+    # 返回值必须带产物路径：台账里只写「草稿已出」时，没人能核验它是否真存在，
+    # 于是 OK 变成一个不可查的宣称（2026-11-29 复盘时正是这么发现的）。
+    return 0, "草稿已出（NEEDS-HUMAN）：%s" % p
 
 
 # ---------------------------------------------------------------- 一拍

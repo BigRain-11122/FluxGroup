@@ -14,3 +14,8 @@
 {"ts": "2026-11-29T15:37:45", "ts_epoch": 1795937865.986762, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "BLOCKED", "rc": 5, "why": "数字无出处（1 个：1880mm）——按纪律不出稿", "dur_s": 19.8}
 {"ts": "2026-11-29T15:38:29", "ts_epoch": 1795937909.179599, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 19.8}
 {"ts": "2026-11-29T15:39:30", "ts_epoch": 1795937970.56452, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 16.3}
+{"ts": "2026-11-29T15:40:02", "ts_epoch": 1795938002.292769, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 15.4}
+{"ts": "2026-11-29T16:20:22", "ts_epoch": 1795940422.860576, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 25.5}
+{"ts": "2026-11-29T17:04:48", "ts_epoch": 1795943088.137816, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）：/Users/junsheng.sun/FluxGroup/cph4/fleet/social/dongchedi/drafts/2026-11-29.md", "dur_s": 27.3}
+{"ts": "2026-11-29T17:05:38", "ts_epoch": 1795943138.511852, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）：/Users/junsheng.sun/FluxGroup/cph4/fleet/social/dongchedi/drafts/2026-11-29.md", "dur_s": 30.8}
+{"ts": "2026-11-29T17:06:09", "ts_epoch": 1795943169.548125, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "有料的可写题 0 条（缺料 6 / 待写 3）——需补料", "dur_s": 9.9}
