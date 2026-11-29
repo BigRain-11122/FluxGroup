@@ -791,7 +791,22 @@ def verify_visible(aid, root_rpid, my_rpid, wait_s=120):
 
     2026-11-17 实锚：code=0 不等于公开可见（rpid 324260408320 发送成功但列表查不到）。
     2026-11-19 修正：顶级评论与子回复走**不同接口**，且报错一律 UNKNOWN。
+    2026-11-29：先问常驻底座（底座握着 profile 锁，自己 _launch() 必然"被占用"，
+    于是回验长期全是 null）；底座没有子回复接口时就补了 verify_sub。
     """
+    root0 = str(root_rpid or 0)
+    if root0 not in ("0", "", "None"):
+        hit = _daemon("verify_sub", {"aid": aid, "root": root0, "rpid": my_rpid,
+                                     "pages": 6}, timeout=120)
+        if hit is not None and hit.get("ok"):
+            res = hit.get("res") or {}
+            vis = res.get("visible")
+            if vis is True:
+                LAST_VERIFY["likes"] = int(res.get("likes") or 0)
+                return True, "子回复公开可见（root %s，点赞 %s）" % (root0, res.get("likes"))
+            if vis is False:
+                return False, str(res.get("why") or "root 下未见该 rpid")
+            # visible=None 取不到数：继续走冷启动，不冤枉账号
     from playwright.sync_api import sync_playwright
     deadline = time.time() + wait_s
     last = "未开始"

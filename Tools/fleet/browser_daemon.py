@@ -218,7 +218,8 @@ def _op(payload):
     import social_comment as sc
     kind = payload.get("op")
     if kind not in ("post", "browse", "danmaku", "like", "coin", "fav", "follow",
-                    "verify", "verify_text", "roots", "roots2", "own", "nav", "hot", "aid"):
+                    "verify", "verify_sub", "verify_text", "roots", "roots2", "own",
+                    "nav", "hot", "aid"):
         return {"ok": False, "res": "未知动作 %r" % kind}
     _why = _yield_reason(kind, payload)
     if _why:
@@ -229,6 +230,9 @@ def _op(payload):
         return {"ok": False, "res": "缺 aid"}
     if kind == "verify" and not (payload.get("aid") and payload.get("rpid")):
         return {"ok": False, "res": "缺 aid/rpid"}
+    if kind == "verify_sub" and not (payload.get("aid") and payload.get("root")
+                                     and payload.get("rpid")):
+        return {"ok": False, "res": "缺 aid/root/rpid"}
     if kind == "verify_text" and not (payload.get("aid") and payload.get("text")):
         return {"ok": False, "res": "缺 aid/text"}
     ctx = ctx_for(payload.get("account"), payload.get("profile"))
@@ -534,6 +538,54 @@ def _op(payload):
                                         "why": "接口未返回任何楼（取不到数，不判不可见）"}}
         return {"ok": True, "res": {"visible": False,
                                     "why": "前 %d 页未见该 rpid（审核中或已删）" % pages}}
+    if kind == "verify_sub":
+        # 子回复回验：我们的评论几乎都是挂在 root 评论下的回复，
+        # 顶级列表 /x/v2/reply 里**永远不会**出现它们——用错接口会把正常评论
+        # 判成"不可见"（2026-11-29 实锚：6 条子回复全被判不可见，改用本接口后 3 条可见）。
+        aid = payload.get("aid")
+        root = str(payload.get("root") or "")
+        rpid = str(payload.get("rpid") or "")
+        if not (aid and root and rpid):
+            return {"ok": False, "res": "缺 aid/root/rpid"}
+        # 6 页＝120 条子回复。2026-11-29 实锚：默认 2 页会把今天 12:22 那条判成"不见"，
+        # 加深到 6 页后它是可见的——分页不足会制造假红，假红会让人去"修"正常的东西。
+        pages = int(payload.get("pages") or 6)
+        pg = ctx.pages[0] if ctx.pages else ctx.new_page()
+        # 必须从视频页发起：从首页 fetch 评论接口会 412（无正确 Referer）
+        if ("bilibili.com/video" not in (pg.url or "")) or ("av%s" % aid) not in (pg.url or ""):
+            pg.goto("https://www.bilibili.com/video/av%s" % aid,
+                    wait_until="domcontentloaded", timeout=30000)
+        got_any, hit = False, None
+        for pn in range(1, max(1, pages) + 1):
+            u = ("https://api.bilibili.com/x/v2/reply/reply?oid=%s&root=%s&type=1"
+                 "&pn=%d&ps=20" % (aid, root, pn))
+            try:
+                txt = pg.evaluate(
+                    "async(u)=>{const r=await fetch(u,{credentials:'include'});"
+                    "return await r.text();}", u)
+                d = json.loads(txt or "{}")
+            except Exception:
+                continue
+            if d.get("code") not in (0, None):
+                continue
+            reps = ((d.get("data") or {}).get("replies") or [])
+            if reps:
+                got_any = True
+            for x in reps:
+                if str(x.get("rpid")) == rpid:
+                    hit = {"likes": int(x.get("like") or 0),
+                           "liked": bool(x.get("liked")),
+                           "ctime": x.get("ctime")}
+                    break
+            if hit:
+                break
+        if hit is not None:
+            return {"ok": True, "res": dict(hit, visible=True)}
+        if not got_any:
+            return {"ok": True, "res": {"visible": None,
+                                        "why": "子回复接口未返回楼（取不到数，不判不可见）"}}
+        return {"ok": True, "res": {"visible": False,
+                                    "why": "root %s 前 %d 页未见该 rpid" % (root, pages)}}
     if kind == "verify_text":
         # 回验的正路：B站 /x/v2/reply 已对这台机器返 412（返回的是风控 HTML 页，
         # 登录态本身有效：nav 报 isLogin=true、mid=388497033）。而"读渲染后的评论区"
@@ -635,6 +687,12 @@ def self_test():
     cases["like 缺 aid 直接拒"] = (op({"op": "like"})["ok"] is False)
     cases["verify 已受支持（不被当未知动作）"] = ("未知动作" not in str(op({"op": "verify"})["res"]))
     cases["verify 缺 rpid 直接拒"] = (op({"op": "verify", "aid": 1})["ok"] is False)
+    # 子回复回验：不能用顶级列表代替（我们的评论几乎都挂在 root 下，查错接口会把
+    # 正常评论判成不可见）。缺 root 必须在开浏览器之前就拒。
+    cases["verify_sub 已受支持（不被当未知动作）"] = (
+        "未知动作" not in str(op({"op": "verify_sub"})["res"]))
+    cases["verify_sub 缺 root 直接拒"] = (
+        op({"op": "verify_sub", "aid": 1, "rpid": 2})["ok"] is False)
     # 2026-11-27：让路标记期内，发帖流程自己的 roots 必须放行、采集类必须让路。
     # 实锚：不加这条，practice 每一拍都卡在"第一页没有可用 root 评论"（自己挡自己）。
     # 只测纯函数，不真开浏览器（自检跑在系统 python 上，那里没有 playwright）。

@@ -66,6 +66,12 @@ FAKE_PAT = (
     (re.compile(r"(看完|看了|跟着练|学完|试了|上手了)"), "编造观看经历"),
 )
 ADDRESS_PAT = re.compile(r"([\u4e00-\u9fff]{2,3})这(教程|期|集|视频|波|手)")
+# 常见姓氏：只用来判「老X/小X 是不是在叫人名」，不做别用。
+# 有这张表，"老人/老铁/老虎/老太太/小关键帧"不会被当称呼，而"老张/小李"会被拦。
+SURNAMES = set(
+    "王李张刘陈杨黄赵吴周徐孙马朱胡郭何高林罗郑梁谢宋唐许韩冯邓曹彭曾肖田董袁潘"
+    "于蒋蔡余杜叶程苏魏吕丁任沈姚卢姜崔钟谭陆汪范金石廖贾夏韦付方白邹孟熊秦邱江"
+    "尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵万钱严覃武戴莫孔向汤")
 
 
 def safe_to_send(text, title="", topics=()):
@@ -91,9 +97,12 @@ def safe_to_send(text, title="", topics=()):
     m = ADDRESS_PAT.search(txt)
     if m and m.group(1) not in (title or ""):
         return False, "编造称呼「%s」（标题里没有）" % m.group(1)
-    # 任何 2-3 字人名式称呼（老X/小X/阿X）必须出现在标题里
-    for cand in re.findall(r"[老小阿][\u4e00-\u9fff]{1,2}", txt):
-        if cand not in (title or ""):
+    # 2026-11-29 重写：原规则是「凡出现 老X/小X/阿X 就拦」，成批冤杀——
+    # 实锚「老人下压镜头」→「老人下」、「老太太开飞机」→「老太太」、「稳如老铁」→「老铁」、
+    # 「小关键帧」→「小关键」全被判编造称呼。原意只是不许编造**具体的人名**，
+    # 所以改成「老/小 + 常见姓氏」才算人名；老人/老铁/关键帧这类普通词一律放行。
+    for cand in re.findall(r"[老小][\u4e00-\u9fff]", txt):
+        if len(cand) == 2 and cand[1] in SURNAMES and cand not in (title or ""):
             return False, "编造称呼「%s」" % cand
     # 引流硬拒：CEO 2026-11-21「目前不做引流」。2026-11-22 压测实锚：
     # 「你直接进主页看教程吧」从发送闸漏了出去——DRAIN 只在生成侧用过，发送侧没接。
@@ -313,6 +322,18 @@ def self_test():
     _meta, _ = safe_to_send(
         "标题里那个抽卡环节剪辑得真带感啊", title="剪辑教程：抽卡", topics=())
     cases.append(("元话术（指令泄漏）必须拦", _meta is False))
+    # 2026-11-29 修「凡老X/小X 就拦」的冤杀：普通词必须放行，真人名必须拦。
+    _plain = [
+        ("那个老人在战斗机上怼脸拍确实太刺激了吧", "老人"),
+        ("镜头稳如老铁，质感拉满", "老铁"),
+        ("车窗外的光影把老人剪影拍得很有颗粒感", "老人剪"),
+        ("那个拼贴风的小关键帧，看着真挺有意思", "小关键"),
+    ]
+    for s, tag in _plain:
+        ok_, why_ = safe_to_send(s, title="剪辑教程", topics=("转场",))
+        cases.append(("普通词不误判（%s）" % tag, "编造称呼" not in why_))
+    _name, _nw = safe_to_send("老张这期讲得真清楚", title="剪辑教程", topics=("转场",))
+    cases.append(("真人名仍要拦（老张）", "编造称呼" in _nw))
     ok = 0
     for n, c in cases:
         print("  [%s] %s" % ("PASS" if c else "FAIL", n))

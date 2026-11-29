@@ -182,10 +182,17 @@ def mature_verify(n=5, min_age_s=600, limit=3, quick=False):
             continue
         aid = p.get("aid") or p.get("oid")
         try:
-            # quick：出稿前的补验只准试一次、等 5 秒。默认 3 次 × 45 秒会在
-            # profile 被另一号占着时把出稿拖到两三分钟（2026-11-22 实测）。
-            v, why = sc.verify_comment_browser(
-                aid, rp, tries=1 if quick else 3, wait_s=5 if quick else 45)
+            # 2026-11-29：两处修正。
+            # ①先问常驻底座（底座握着 profile 锁）：原来直接调 verify_comment_browser
+            #   必然撞锁，重建后 10 条回验 visible 全是 null——对"评论有没有人看见"完全瞎着。
+            # ②按 root 选接口：我们的评论几乎都是挂在 root 下的**子回复**，而
+            #   verify_comment 查的是顶级列表，用错必然判"不可见"（会把正常评论冤枉掉）。
+            # quick：只等 5 秒，别把出稿拖成两三分钟（2026-11-22 实测 3×45s 的教训）。
+            root = p.get("root")
+            if root and str(root) not in ("0", "None", ""):
+                v, why = sc.verify_visible(aid, root, rp, wait_s=5 if quick else 300)
+            else:
+                v, why = sc.verify_comment(aid, rp, wait_s=5 if quick else 300)
         except Exception as e:
             log({"action": "verify", "rpid": rp, "visible": None, "mature": True,
                  "why": "复核异常 %s" % type(e).__name__})
