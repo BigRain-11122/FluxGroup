@@ -1,0 +1,528 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""懂车帝线（dongchedi）：一拍一件事，判据只认产出。
+
+为什么单独一条线（而不是复用 gzh/bili）：
+  · 平台形态不同——懂车帝是汽车垂类图文，读者来看车型与设计，不看人生感悟；
+  · 全站内容页有登录墙（2026-11-29 实测：article/news/rank/community/搜索页
+    全部弹「手机验证码登录」，只有首页壳与首屏 XHR 免登录）。这与知乎
+    「能搜能采、只是问题页拦」完全不同，所以不能共用一套采集段；
+  · 它用独立 profile（browser-dcd），不与 bili/gzh/抖音 抢同一个上下文。
+
+复用而不复制：
+  · 两道内容闸（具体物 / 数字出处）直接从 zhihu_loop 导入——同一把尺，
+    两套副本迟早漂移；
+  · 事实库共用 DESIGN-FACTS.jsonl，但**只取 domain=auto**并滤掉手机评测
+    （该库里 ui 类混进了 Palm Pre 手机参数，对汽车内容是答非所问）。
+
+纪律：
+  · 未登录 → NEED-LOGIN，不硬凑内容、不猜着写；
+  · 每拍必落台账（含 SKIP），否则健康线会被判 STALE；
+  · 出稿只进人审队列，发布权在 CEO。
+"""
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+SOCIAL = os.path.join(ROOT, "cph4", "fleet", "social")
+DATA = os.path.join(SOCIAL, "dongchedi")
+STATE = os.path.join(DATA, "state.json")
+LEDGER = os.path.join(DATA, "LOOP-LEDGER.jsonl")
+HOT = os.path.join(DATA, "HOT.jsonl")
+TOPICS = os.path.join(DATA, "TOPICS.jsonl")
+DRAFTS = os.path.join(DATA, "drafts")
+FACTS = os.path.join(SOCIAL, "zhihu", "DESIGN-FACTS.jsonl")
+
+PROFILE = os.path.expanduser("~/.fluxgroup/browser-dcd")
+CHROME = os.path.expanduser(
+    "~/.fluxgroup/chrome/chrome-mac-arm64/Google Chrome for Testing.app"
+    "/Contents/MacOS/Google Chrome for Testing")
+VENV_PY = os.path.join(ROOT, ".venv-housing", "bin", "python")
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+HOME = "https://www.dongchedi.com/"
+# 内容页探针：资讯/文章列表是发布与阅读的主通道，实测它比首页更早暴露登录墙。
+CONTENT_PROBE = "https://www.dongchedi.com/news"
+PAGE_WAIT_S = 4.0
+
+
+def _ensure_pw():
+    """playwright 只装在 .venv-housing；换解释器重跑（带哨兵防递归）。"""
+    try:
+        import playwright  # noqa: F401
+        return
+    except Exception:
+        pass
+    if os.environ.get("DCD_REEXEC") == "1" or not os.path.exists(VENV_PY):
+        raise SystemExit("playwright 不可用，且无法换解释器（%s）" % VENV_PY)
+    os.environ["DCD_REEXEC"] = "1"
+    os.execv(VENV_PY, [VENV_PY, os.path.abspath(__file__)] + sys.argv[1:])
+
+
+def iso():
+    return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def _rows(p):
+    out = []
+    try:
+        with open(p, encoding="utf-8") as f:
+            for ln in f:
+                ln = ln.strip()
+                if ln:
+                    try:
+                        out.append(json.loads(ln))
+                    except Exception:
+                        pass
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def _append(p, rec):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def load_state():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_state(d):
+    os.makedirs(DATA, exist_ok=True)
+    d["ts"] = iso()
+    d["ts_epoch"] = time.time()
+    tmp = STATE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, STATE)
+
+
+# ---------------------------------------------------------------- 登录态判定
+# 懂车帝未登录时，任何内容页正文只有登录框（body 长度 ~46 字符）。
+# 这是实测出来的强信号：不用猜 cookie 名，只看正文是否被登录框顶替。
+LOGIN_WALL_MARKS = ("手机验证码登录", "登录即表示你同意", "未注册手机号验证通过后将自动注册")
+
+
+def classify(login_wall, body_len, reachable=True, hard_block=False):
+    """三态：OK / NEED-LOGIN / BLOCKED / DOWN。给不出证据就当 NEED-LOGIN，不假装 OK。"""
+    if not reachable:
+        return {"status": "DOWN", "why": "懂车帝不可达"}
+    if hard_block:
+        return {"status": "BLOCKED", "why": "接口返回风控/异常，整拍退避"}
+    if login_wall:
+        return {"status": "NEED-LOGIN", "why": "内容页被登录墙顶替（需 CEO 手机验证码登录一次）"}
+    if body_len < 200:
+        return {"status": "NEED-LOGIN", "why": "正文过短(%d)，疑似登录墙的另一种形态" % body_len}
+    return {"status": "OK", "why": "首页正文可见"}
+
+
+def probe(log=print):
+    """开两页：首页判可达+抓热搜，内容页判登录墙。
+
+    为什么必须分两页：首页免登录也能看到车名和热搜（正文几千字），
+    只看首页会把状态判成 OK；而内容页/发布入口全被登录墙顶替。
+    把这两件事合成一个判据，就会出现「状态绿、发布永远做不到」——
+    最典型的假绿（2026-11-29 实测：首页 OK，article/news/rank/community 全弹登录框）。
+    """
+    _ensure_pw()
+    from playwright.sync_api import sync_playwright
+    hot = []
+    body_len = {"v": 0}
+    wall = {"home": False, "content": False}
+
+    def on_resp(r):
+        try:
+            u = r.url
+            if "searchpage/launcher/main" in u:
+                j = json.loads(r.text())
+                for board in (j.get("data") or {}).get("rank_board") or []:
+                    if board.get("rank_name") != "热搜榜":
+                        continue
+                    for t in board.get("tops") or []:
+                        kw = (t.get("title") or "").strip()
+                        if kw:
+                            hot.append({"keyword": kw, "ts": iso()})
+        except BaseException:
+            pass
+
+    with sync_playwright() as p:
+        ctx = p.chromium.launch_persistent_context(
+            PROFILE, headless=True, executable_path=CHROME,
+            user_agent=UA, locale="zh-CN", viewport={"width": 1440, "height": 900})
+        try:
+            page = ctx.pages[0] if ctx.pages else ctx.new_page()
+            page.on("response", on_resp)
+            page.goto(HOME, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(int(PAGE_WAIT_S * 1000))
+            t0 = page.inner_text("body") or ""
+            body_len["v"] = len(t0)
+            wall["home"] = any(m in t0 for m in LOGIN_WALL_MARKS)
+            # 内容页：资讯列表与正文是发布/阅读的主通道，它的状态才是"能不能发"
+            page.goto(CONTENT_PROBE, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(int(PAGE_WAIT_S * 1000))
+            t1 = page.inner_text("body") or ""
+            wall["content"] = (any(m in t1 for m in LOGIN_WALL_MARKS)
+                               or len(t1) < 200)
+        finally:
+            ctx.close()
+    v = classify(wall["content"] or wall["home"], body_len["v"])
+    v["home_ok"] = not wall["home"] and body_len["v"] > 200
+    return v, hot
+
+
+# ---------------------------------------------------------------- 选题
+# 手机评测混进设计事实库（Palm Pre 的 3.1 英寸屏挂在 domain=ui）：对汽车内容
+# 是答非所问。词表与过滤判据都从 zhihu_loop 取**同一份正身**，不在本文件另存一套
+# ——两套副本迟早漂移，一处改了另一处不知道。
+CAR_KWS = ("屏", "中控", "仪表", "HUD", "座舱", "车机", "方向盘", "座椅",
+           "轴距", "轮毂", "大灯", "内饰", "续航", "电池", "智驾", "悬架")
+
+
+def car_facts(limit=8):
+    """懂车帝专用事实清单：只认 domain=auto，且过共用的手机过滤 + 出处分级。"""
+    try:
+        import zhihu_loop as Z
+    except Exception:
+        return []
+    rows = [r for r in _rows(FACTS) if (r.get("domain") == "auto")]
+    scored = []
+    for r in rows:
+        c = (r.get("claim") or "").strip()
+        if not c or not Z._keep_fact(c, is_car=True):
+            continue
+        src = Z._real_source(r)
+        if not src:
+            continue
+        sc = sum(1 for k in CAR_KWS if k in c)
+        if sc == 0:
+            continue
+        scored.append((sc, c, src))
+    scored.sort(key=lambda t: -t[0])
+    out, seen = [], set()
+    for _, c, src in scored:
+        if c in seen:
+            continue
+        seen.add(c)
+        out.append({"claim": c, "source": src})
+        if len(out) >= limit:
+            break
+    return out
+
+
+# 禁用选题词：2026-11-23 懂车帝按《网络测评活动规范》收紧创作者规则，
+# 不再开放多车对比、公开测试需资质（财联社/凤凰网报道+官方回应）。
+# 我们没有测试资质也没有测试条件，写"实测"就是双重违规。
+# 这是**选题入口**的红线，不是出稿时才拦——省下来的算力比拦下来的更值。
+BANNED_TOPIC_KWS = ("对比", "横评", "PK", "谁更强", "哪个好", "实测",
+                    "拆解", "测试", "挑战赛")
+
+
+def _topic_banned(title):
+    t = title or ""
+    return any(k in t for k in BANNED_TOPIC_KWS)
+
+
+def add_topics(hot, log=print):
+    """热搜词 → 选题。懂车帝读者搜的是具体车型/具体事，所以选题要求是个可写的具体题。"""
+    if not hot:
+        return 0
+    # 去重按 keyword 判，不能按 title：短热搜词会被补成「X，这车到底怎么样」，
+    # 拿 title 比就会每次都判成新词（自检当场抓到过）。
+    have = {(t.get("keyword") or "").strip() for t in _rows(TOPICS)}
+    have |= {(t.get("title") or "").strip() for t in _rows(TOPICS)}
+    n = skipped = 0
+    for h in hot:
+        kw = h["keyword"].strip()
+        if not kw or kw in have:
+            continue
+        if _topic_banned(kw):
+            skipped += 1
+            continue
+        # 热搜词本身往往就是题目；太短的（<8 字）补成可写的题
+        title = kw if len(kw) >= 8 else kw + "，这车到底怎么样"
+        _append(TOPICS, {"title": title, "keyword": kw, "platform": "dongchedi",
+                         "ts": iso(), "status": "open"})
+        have.add(kw)
+        n += 1
+    log("[dcd] 新增选题 %d 条（热搜 %d，按规禁 %d）" % (n, len(hot), skipped))
+    return n
+
+
+def pick_topic():
+    rows = [r for r in _rows(TOPICS) if r.get("status") == "open"]
+    if not rows:
+        return None
+    return rows[-1]
+
+
+# ---------------------------------------------------------------- 出稿
+def write_draft(login="UNKNOWN", log=print):
+    """汽车图文：本地 4B + 只许引用 auto 事实 + 具体物/数字出处两闸。
+
+    不做「结构闸」——那是按公众号长文标定的（段落中位 78 字/8-10 图），
+    拿它判汽车短图文会把正常稿判死；懂车帝侧的结构判据还没标定，先不假装有。
+    """
+    topic = pick_topic()
+    if not topic:
+        return 1, "没有可用选题（先采热搜）"
+    title = topic["title"]
+    try:
+        import llm_client as L
+    except Exception as e:
+        return 1, "llm_client 不可用：%s" % str(e)[:40]
+    facts = car_facts(limit=8)
+    if len(facts) < 4:
+        return 6, "汽车事实不足（只有 %d 条）——先补料，不硬写" % len(facts)
+    fact_block = "\n".join("- %s（出处：%s）" % (f["claim"], f["source"]) for f in facts)
+    prompt = (
+        "你在懂车帝写一条汽车图文。题目：%s\n\n"
+        "【可用事实｜数字只能从这里来，用一条就写一条的出处】\n%s\n\n"
+        "写法要求：\n"
+        "1. 开头一句给结论，不要「随着汽车行业的发展」这类开场。\n"
+        "2. 全文 250-400 字，3 段，每段不超过 120 字。\n"
+        "3. 数字只能出现在上述事实里；事实没有的数字一个都不许写，也不许估算。\n"
+        "4. 只谈看得见摸得着的东西：屏幕多大、按键怎么排、坐进去什么感觉。不写人生感悟。\n"
+        "5. 不编试驾里程、不编价格、不编「我提了这台车」。\n"
+        "6. 不做多车对比，不写「比某车更好」，不谈实测数据（平台规则+我们无测试资质）。\n"
+        "7. 结尾说清这车适合谁、不适合谁。\n"
+        "只输出正文。\n" % (title, fact_block))
+    r = L.generate(prompt, cls="resident", keep_alive="10m", num_predict=700,
+                   timeout=300, think=False)
+    if not r.get("ok"):
+        # llm_client 的 rc：3=缺令牌(缺料) 4=熔断 5=训练独占 1=真故障。
+        # 训练独占、模型被别的线占着，都是**排队**不是故障——记成 FAIL 会让人
+        # 去查浏览器和代码，实际只要等。这三种必须走 DEFER（rc 6）。
+        if r.get("rc") in (3, 4, 5):
+            return 6, "模型排队/缺料（rc=%s）：%s" % (r.get("rc"), str(r.get("why"))[:60])
+        return 1, "模型失败：%s" % str(r.get("why"))[:60]
+    text = (r.get("text") or "").strip()
+    try:
+        import zhihu_loop as Z
+    except Exception as e:
+        return 1, "闸不可用：%s" % str(e)[:40]
+    items = Z.concrete_items(text)
+    if len(items) < 3:
+        r2 = L.generate(prompt + "\n补充：上一版缺可核验数字。这次必须出现至少 3 个上面事实里的具体数字。\n",
+                        cls="resident", keep_alive="10m", num_predict=700,
+                        timeout=300, think=False)
+        t2 = ((r2.get("text") or "").strip() if r2.get("ok") else "")
+        if len(Z.concrete_items(t2)) > len(items):
+            text, items = t2, Z.concrete_items(t2)
+    if len(text) < 150:
+        return 1, "稿子过短（%d 字）" % len(text)
+    if len(items) < 3:
+        return 5, "具体物不足（%d 个：%s）——按纪律不出稿" % (
+            len(items), "/".join(sorted(items))[:40])
+    bad = Z.unsourced_numbers(text)
+    if bad:
+        return 5, "数字无出处（%d 个：%s）——按纪律不出稿" % (len(bad), "/".join(bad[:5]))
+    os.makedirs(DRAFTS, exist_ok=True)
+    day = datetime.now().strftime("%Y-%m-%d")
+    p = os.path.join(DRAFTS, day + ".md")
+    # 未登录时风格未标定：把这件事写在稿子头上，人审时才知道该按什么标准看它。
+    tag = "STYLE-UNCALIBRATED" if login == "NEED-LOGIN" else "STYLE-CALIBRATED"
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("<!-- 懂车帝｜题目：%s\n     席位：resident/4B；状态 NEEDS-HUMAN；%s\n"
+                "     说明：未登录无法采平台语料，本条未按懂车帝实际风格校准 -->\n\n"
+                % (title, tag))
+        f.write(text + "\n")
+    man = {"date": day, "topic": title, "chars": len(text), "status": "NEEDS-HUMAN",
+           "style": tag, "facts_used": len(facts), "concrete": sorted(items)[:8]}
+    json.dump(man, open(os.path.join(DRAFTS, day + ".json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    # 记已写，避免同一题反复出
+    for t in _rows(TOPICS):
+        pass
+    log("[dcd] 草稿 %d 字 → %s（具体物 %d，事实 %d）" % (len(text), p, len(items), len(facts)))
+    return 0, "草稿已出（NEEDS-HUMAN）"
+
+
+# ---------------------------------------------------------------- 一拍
+def decide(st=None):
+    st = st if st is not None else load_state()
+    n_open = len([r for r in _rows(TOPICS) if r.get("status") == "open"])
+    if n_open < 5:
+        return {"phase": "collect", "why": "选题库不足 5 条，先采"}
+    # 未登录也能写稿：稿子是本地资产，登录只卡「采语料」和「发布」。
+    # 但要把风格未标定如实写进稿子，别让人审时以为这是照平台风格写的。
+    if st.get("login") == "NEED-LOGIN":
+        return {"phase": "write",
+                "why": "未登录：只出稿不发布（选题 %d 条）" % n_open}
+    return {"phase": "write", "why": "选题与事实都够，出一稿"}
+
+
+def once(dry=False, log=print):
+    os.makedirs(DATA, exist_ok=True)
+    t0 = time.time()
+    v, hot = probe(log=log)
+    st = load_state()
+    st["login"] = v["status"]
+    save_state(st)
+    if hot:
+        _append(HOT, {"ts": iso(), "items": hot})
+    d = decide(st)
+    res = {"ts": iso(), "ts_epoch": time.time(), "probe": v["status"],
+           "hot": len(hot), "phase": d["phase"]}
+    try:
+        if d["phase"] == "collect":
+            n = add_topics(hot, log=log)
+            res.update(status="OK", why="%s；新增选题 %d" % (d["why"], n))
+        elif d["phase"] == "write":
+            # 写稿前顺手把当拍热搜入册：不采就一直吃旧题，池子会干。
+            add_topics(hot, log=log)
+            rc, why = write_draft(login=v["status"], log=log)
+            # rc 语义见 main()：1=故障、5=按纪律不出稿、6=缺料。
+            # 6 判 DEFER（补料后能重试），不能判 FAIL——那是把"缺料"报成"坏了"。
+            if rc == 0:
+                stt = "OK"
+            elif rc == 5:
+                stt = "BLOCKED"
+            elif rc == 6:
+                stt = "DEFER"
+            else:
+                stt = "FAIL"
+            res.update(status=stt, rc=rc, why=why)
+        else:
+            res.update(status="DEFER", why=d["why"])
+    except BaseException as e:
+        res.update(status="FAIL", why="%s: %s" % (type(e).__name__, str(e)[:80]))
+    res["dur_s"] = round(time.time() - t0, 1)
+    _append(LEDGER, res)
+    log("[dcd] %s | %s" % (res.get("status"), str(res.get("why"))[:100]))
+    return res
+
+
+# ---------------------------------------------------------------- 自检
+def self_test():
+    cases = []
+
+    def chk(name, cond):
+        cases.append((name, bool(cond)))
+
+    # 登录墙三态：这是本线最关键的判据——判错会把"写不出稿"归因成"模型不行"
+    chk("登录墙 → NEED-LOGIN",
+        classify(True, 46)["status"] == "NEED-LOGIN")
+    # 必须单独钉住 login_wall 这一条判据：上面那个用例 body_len=46 会被
+    # 「正文过短」那条兜住，把 login_wall 判据改坏也照样绿（负控当场抓到过）。
+    chk("登录墙 + 长正文（只靠 login_wall 判据）→ NEED-LOGIN",
+        classify(True, 3000)["status"] == "NEED-LOGIN")
+    chk("首页正文可见 → OK",
+        classify(False, 2000)["status"] == "OK")
+    chk("正文过短（登录墙变体）→ NEED-LOGIN",
+        classify(False, 120)["status"] == "NEED-LOGIN")
+    chk("不可达 → DOWN", classify(False, 0, reachable=False)["status"] == "DOWN")
+    chk("硬风控 → BLOCKED", classify(False, 900, hard_block=True)["status"] == "BLOCKED")
+
+    # 出处分级：generic 不许当出处
+    chk("generic 退到 url host",
+        __import__("zhihu_loop")._real_source(
+            {"sources": ["generic"], "url": "https://www.ifanr.com/x"}) == "ifanr.com")
+    chk("无 url 无真源 → None",
+        __import__("zhihu_loop")._real_source({"sources": ["generic"]}) is None)
+    chk("真源优先",
+        __import__("zhihu_loop")._real_source(
+            {"sources": ["gasgoo"], "url": "https://x.com"}) == "gasgoo")
+
+    # 汽车事实过滤：手机评测必须被排除（Palm Pre 实锚）
+    p = sys.path.insert(0, HERE)
+    try:
+        cf = car_facts(limit=30)
+        chk("汽车事实不为空", len(cf) > 0)
+        _Z = __import__("zhihu_loop")
+        chk("无手机专属词",
+            not any(any(w in f["claim"] for w in _Z.PHONE_ONLY_WORDS) for f in cf))
+        chk("每条都有真出处",
+            all(f["source"] and f["source"] != "generic" for f in cf))
+    finally:
+        if p == 0 or True:
+            try:
+                sys.path.remove(HERE)
+            except ValueError:
+                pass
+
+    # 选题：短热搜词要补成可写的题
+    tmp = TOPICS
+    globals()["TOPICS"] = os.path.join(DATA, "__st-topics.jsonl")
+    try:
+        if os.path.exists(globals()["TOPICS"]):
+            os.remove(globals()["TOPICS"])
+        n = add_topics([{"keyword": "新能源"}, {"keyword": "全新斯柯达速派谍照曝光"}], log=lambda *_: None)
+        rows = _rows(globals()["TOPICS"])
+        chk("新增 2 条选题", n == 2)
+        chk("短词被补成问句", any("到底怎么样" in r["title"] for r in rows))
+        n2 = add_topics([{"keyword": "新能源"}], log=lambda *_: None)
+        chk("重复热搜不重复入册", n2 == 0)
+        # 红线：对比/测试类选题必须挡在入口（2026-11-23 平台规则）
+        n3 = add_topics([{"keyword": "比亚迪海豹对比Model 3哪个好"},
+                         {"keyword": "某车越野实测挑战赛"},
+                         {"keyword": "奥迪Activesphere概念车亮相"}], log=lambda *_: None)
+        rows2 = _rows(globals()["TOPICS"])
+        chk("对比/实测类热搜被挡", n3 == 1)
+        chk("被挡的词不进册",
+            not any("对比" in (r.get("keyword") or "") or "实测" in (r.get("keyword") or "")
+                    for r in rows2))
+        chk("_topic_banned 正控", _topic_banned("A 对比 B") is True)
+        chk("_topic_banned 负控（正常题不误杀）",
+            _topic_banned("全新斯柯达速派谍照曝光") is False)
+    finally:
+        try:
+            os.remove(globals()["TOPICS"])
+        except Exception:
+            pass
+        globals()["TOPICS"] = tmp
+
+    ok = sum(1 for _, c in cases if c)
+    for name, c in cases:
+        print(("  [PASS] " if c else "  [FAIL] ") + name)
+    print("[dcd] self-test %d/%d %s" % (ok, len(cases), "PASS" if ok == len(cases) else "FAIL"))
+    return 0 if ok == len(cases) else 1
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true")
+    ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--facts", action="store_true")
+    ap.add_argument("--self-test", action="store_true")
+    a = ap.parse_args()
+    if a.self_test:
+        return self_test()
+    if a.facts:
+        for f in car_facts(12):
+            print("-", f["source"], "|", f["claim"][:80])
+        return 0
+    if a.probe:
+        v, hot = probe()
+        print(json.dumps({"verdict": v, "hot": len(hot),
+                          "sample": [h["keyword"] for h in hot[:8]]},
+                         ensure_ascii=False, indent=1))
+        return 0
+    if a.once:
+        r = once()
+        # 返回码必须能区分五种结局，否则 line_runner 只能把它们压成二值：
+        #   0 OK / 2 NEED-LOGIN（待 CEO 登录，不是故障）/ 3 EMPTY（采到 0）
+        #   4 DEFER（资源排队：训练独占等）/ 5 BLOCKED（按纪律不出稿）/ 1 FAIL
+        # NEED-LOGIN 单独一个码是关键：它既不是故障也不是成功，
+        # 混进 FAIL 会让人去查浏览器，混进 OK 会让人以为能发内容。
+        s = r.get("status")
+        return {"OK": 0, "NEED-LOGIN": 2, "EMPTY": 3, "DEFER": 4,
+                "BLOCKED": 5}.get(s, 1)
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -922,10 +922,15 @@ def h_ops(lane, ctx):
                "就绪" if ctx.facts.get("model_8789") else "未就绪"),
             "- 表外作业：%s" % (", ".join(extra) if extra else "无"),
             "", "| 线 | 状态 | 上一拍 | 最近实跑（含失败） | 证据龄期(h) |", "|---|---|---|---|---|"]
+    def _flat(s):
+        # 表格单元格里不许有换行：一条 why 里带 \n 就会把整张表撑坏，
+        # 后面的行全跑到表格外面（2026-11-29 懂车帝线实锚）。
+        return " ".join(str(s or "").split())
+
     for r in rows:
         text.append("| %s %s | %s | %s | %s | %s |" % (
-            r["lane"], r["name"], r["health"], r["last"] or "—",
-            r["real"] + ("：" + r["real_why"] if r.get("real_why") else ""),
+            _flat(r["lane"]), _flat(r["name"]), _flat(r["health"]), _flat(r["last"] or "—"),
+            _flat(r["real"] + ("：" + r["real_why"] if r.get("real_why") else "")),
             r["ev_age_h"] if r["ev_age_h"] is not None else "—"))
     text += ["", "红线：%s" % ("；".join(red) if red else "无"), ""]
     ensure_dir(os.path.dirname(ctx.board))
@@ -937,8 +942,44 @@ def h_ops(lane, ctx):
     return _res("OK", "一屏已刷新（%d 条线）" % len(rows), evidence=ev)
 
 
+def h_dongchedi(lane, ctx):
+    """懂车帝线（2026-11-29 CEO：这条号也可以开始了）。
+
+    与知乎线的关键区别：懂车帝**全站内容页有登录墙**（首页免登录能看，
+    article/news/rank/community/搜索页 全部弹手机验证码登录）。
+    所以这条线必须有一个独立状态 NEED-LOGIN：它既不是故障（浏览器好好的），
+    也不是成功（发不了内容）。混进 FAIL 会让人去查浏览器；
+    混进 OK 会让人以为能发。用 DEFER 承载、why 里写清"需 CEO 登录一次"。
+    """
+    py = _py_with("playwright")
+    entry = (lane["entry"].format(root=ROOT) if lane.get("entry")
+             else os.path.join(HERE, "dcd_loop.py"))
+    cmd = [py, entry, "--once"]
+    if ctx.dry:
+        return _res("DRY", "会跑一拍懂车帝（采热搜/出稿二选一）", evidence={"cmd": cmd})
+    r = ctx.run(cmd, timeout=lane.get("timeout_s", 900))
+    tail = (r.get("tail") or "").strip()
+    ev = {"cmd": cmd, "rc": r["rc"]}
+    if r["rc"] == 2:
+        # NEED-LOGIN：采集正常、只差 CEO 登录一次。按 DEFER 记，绝不记 FAIL。
+        return _res("DEFER", "需 CEO 登录一次：%s" % tail[-110:], evidence=ev,
+                    secs=r["secs"], tail=tail)
+    if r["rc"] == 3:
+        return _res("EMPTY", "跑了但没采到热搜/选题（%s）" % tail[-100:], evidence=ev,
+                    secs=r["secs"])
+    if r["rc"] == 4:
+        return _res("DEFER", "%s" % tail[-110:], evidence=ev, secs=r["secs"], tail=tail)
+    if r["rc"] == 5:
+        # 按纪律不出稿（具体物不足/数字无出处）：这是政策的正确结果，不是故障。
+        return _res("BLOCKED", "按纪律不出稿：%s" % tail[-110:], evidence=ev,
+                    secs=r["secs"], tail=tail)
+    if r["rc"] != 0:
+        return _res("FAIL", "程序/环境故障：%s" % tail[-120:], evidence=ev, secs=r["secs"])
+    return _res("OK", "一拍完成：%s" % tail[-100:], evidence=ev, secs=r["secs"])
+
+
 HANDLERS = {"bili": h_bili, "gzh": h_gzh, "collect": h_collect,
-            "measure": h_measure, "zhihu": h_zhihu,
+            "measure": h_measure, "zhihu": h_zhihu, "dongchedi": h_dongchedi,
             "train": h_train, "ops": h_ops}
 
 

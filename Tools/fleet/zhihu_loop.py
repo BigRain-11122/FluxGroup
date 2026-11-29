@@ -507,6 +507,49 @@ INDUSTRY = os.path.join(SOCIAL, "gzh", "ARTICLES-INDUSTRY.jsonl")
 DESIGN_FACTS = os.path.join(SOCIAL, "zhihu", "DESIGN-FACTS.jsonl")
 
 
+def _real_source(row):
+    """一条事实的可引用出处。
+
+    `sources` 里可能是抽取器抽不到域名时写的占位符 "generic"（93 条里 28 条如此）。
+    把占位符当出处交给模型，稿子就会写「据 generic」——假出处比没出处更糟：
+    读者一查就露底。这里退化到 url 的 host（真实可查），仍拿不到就返回 None，
+    调用方应当**丢掉这条**而不是硬给它编一个来源。
+    """
+    import re as _re
+    for s in (row.get("sources") or []):
+        s = (s or "").strip()
+        if s and s.lower() != "generic":
+            return s
+    u = (row.get("url") or "").strip()
+    m = _re.match(r"https?://([^/]+)", u)
+    if m:
+        host = m.group(1)
+        return host[4:] if host.startswith("www.") else host
+    return None
+
+
+# 手机专属词：设计事实库里 ui 类混进了手机评测（Palm Pre 的 3.1 英寸屏、
+# 「有听筒没有前置摄像头」）。题目问车机界面时引用这些，数字虽真、答非所问。
+PHONE_ONLY_WORDS = ("听筒", "前置摄像头", "机身", "Palm", "iPhone", "安卓机",
+                    "后置摄像", "手机", "5G 手机")
+# 题目里出现这些词 → 判定为汽车题，必须排除手机条目。
+CAR_TOPIC_WORDS = ("车机", "座舱", "车型", "汽车", "驾驶", "中控", "方向盘",
+                   "内饰", "SUV", "轿车", "新能源车")
+
+
+def _topic_is_car(topic):
+    t = topic or ""
+    return any(k in t for k in CAR_TOPIC_WORDS)
+
+
+def _keep_fact(claim, is_car):
+    """汽车题排除手机条目。抽成纯函数是为了能被负控单独测到——
+    写在循环里就只能靠"跑一遍看结果"，测不到"不该删的被删了"这一类错。"""
+    if is_car and any(w in (claim or "") for w in PHONE_ONLY_WORDS):
+        return False
+    return True
+
+
 def fact_sheet(topic, limit=10):
     """从本地产业语料里抽「带数字且带出处」的句子，做成可用事实清单。
 
@@ -528,12 +571,18 @@ def fact_sheet(topic, limit=10):
         # 交集法会返回 0 条，然后悄悄退回产业语料，把 LED 灯的数据当成设计事实。
         kws2 = ("屏", "中控", "仪表", "界面", "HUD", "车机",
                 "交互", "字号", "触控", "层级", "分辨率")
+        is_car = _topic_is_car(topic)
         scored = []
         for x in frows:
             c = x.get("claim") or ""
             sc = sum(1 for k in kws2 if k in c)
             if sc >= 2:            # 至少两个界面词命中，避免一句话蹭上就算相关
-                scored.append((sc, c, (x.get("sources") or ["?"])[0]))
+                if not _keep_fact(c, is_car):
+                    continue       # 汽车题不许引手机参数（Palm Pre 实锚）
+                src = _real_source(x)
+                if not src:        # 无真出处的句子不许进清单（见 _real_source）
+                    continue
+                scored.append((sc, c, src))
         scored.sort(key=lambda t: -t[0])
         out, seen0 = [], set()
         for _, c, src in scored:
@@ -618,6 +667,10 @@ def write_draft(log=print):
     r = L.generate(prompt, cls="resident", keep_alive="10m", num_predict=700,
                    timeout=300, think=False)
     if not r.get("ok"):
+        # llm_client rc：3=缺料 4=熔断 5=训练独占。这三样都是**排队**不是故障，
+        # 报 FAIL 会把人引去查浏览器。返回 4 让调用方记 DEFER。
+        if r.get("rc") in (3, 4, 5):
+            return 4, "模型排队/缺料（rc=%s）：%s" % (r.get("rc"), str(r.get("why"))[:60])
         return 1, "模型失败：%s" % str(r.get("why"))[:60]
     text = (r.get("text") or "").strip()
     # 具体物闸：一类稿子（"优化了视觉层级""解决了核心痛点"）永远无法核对，
@@ -810,6 +863,28 @@ def self_test():
     # 11 有出处的数字放行（不许把真引用也判死）
     okc = unsourced_numbers("据 GB/T 24552 规定，儿童锁操作不超过 2 步；我们实测 n=12。")
     cases.append(("正控：带出处的数字放行", okc == []))
+    # 12 出处分级：generic 占位符不许当出处（93 条里 28 条是它）
+    cases.append(("负控：generic 退到 url host",
+                  _real_source({"sources": ["generic"], "url": "https://www.ifanr.com/x"}) == "ifanr.com"))
+    cases.append(("负控：无 url 的 generic → 丢弃",
+                  _real_source({"sources": ["generic"]}) is None))
+    # 13 汽车题不许引手机参数（Palm Pre 的 3.1 英寸屏混进 ui 类的实锚）
+    def _pick(topic):
+        return fact_sheet(topic, limit=20)
+    car = _pick("汽车车机界面设计：用户体验痛点与设计原则重构")
+    cases.append(("汽车题：事实清单不含手机专属词",
+                  all(not any(w in f["claim"] for w in PHONE_ONLY_WORDS) for f in car)))
+    cases.append(("汽车题：每条都有真出处",
+                  all(f["source"] and f["source"] != "generic" for f in car) if car else False))
+    # 负控：题目不是汽车题时，手机条目**允许**存在（不许把过滤写成无差别删除）
+    cases.append(("负控：非汽车题保留手机条目",
+                  _keep_fact("Palm Pre 有听筒和 3.1 英寸触摸屏", is_car=False) is True))
+    cases.append(("正控：汽车题排除手机条目",
+                  _keep_fact("Palm Pre 有听筒和 3.1 英寸触摸屏", is_car=True) is False))
+    cases.append(("正控：汽车题保留汽车条目",
+                  _keep_fact("全系标配 17.3 英寸 3K 中控屏", is_car=True) is True))
+    cases.append(("题目判定：车机题 → is_car", _topic_is_car("车机界面设计") is True))
+    cases.append(("题目判定：手机题 → 非汽车题", _topic_is_car("Palm Pre 手机评测") is False))
     ok = sum(1 for _, v in cases if v)
     for n, v in cases:
         print("  [%s] %s" % ("PASS" if v else "FAIL", n))
