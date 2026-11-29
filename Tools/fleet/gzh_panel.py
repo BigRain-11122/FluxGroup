@@ -68,6 +68,41 @@ def _text(path):
         return ""
 
 
+def seat_thesis(dirpath, body, title=""):
+    """主张席：这篇有没有一个能被讨论的观点，而不是把平均意见搅匀。
+
+    2026-11-29 CEO「你要有自己的思考 不是拌匀」。规则判三件：
+      ①论点卡五段齐全（主张/机制/反例/代价/自验）——判断由人给；
+      ②正文里能找到反例的那句话；
+      ③正文里能找到代价的那句话。
+    至于主张本身对不对，规则判不了——那是技术正确性席（人签）的事。
+    """
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import gzh_write
+        thesis, miss = gzh_write.load_thesis(dirpath)
+    except Exception as e:  # noqa: BLE001
+        return False, ["论点卡读不出来：%s" % str(e)[:40]]
+    if thesis is None:
+        return False, ["缺论点卡：%s（主张由人给，不由模型凑）" % "、".join(miss)]
+    def _hit(text, n=2):
+        s1 = "".join(ch for ch in text if "\u4e00" <= ch <= "\u9fff")
+        bgs = {s1[i:i + 2] for i in range(len(s1) - 1)}
+        return sum(1 for b in bgs if b in body) >= n
+
+    why = []
+    # 反例与代价按**论点卡里的原话**比对，不靠连接词表。
+    # 2026-11-29 实锚：正文写「素色漆车开十年只是略黄，很多人一辈子看不出差别」，
+    # 那就是反例，但它没有"但是/不过"，只认连接词会把它误判成"只证不伪"。
+    if not (_hit(thesis["反例"], 2) or re.search(r"反例|但是|不过|也有人|相反|有人说", body)):
+        why.append("正文没有反例（论点卡里的反例在正文里找不到）")
+    if not (_hit(thesis["代价"], 2) or re.search(r"代价|牺牲|换来|多花|让掉", body)):
+        why.append("正文没有代价（论点卡里的代价在正文里找不到）")
+    if not _hit(thesis["主张"], 2):
+        why.append("正文几乎没提这个主张")
+    return (not why), why
+
+
 def seat_tech_signoff(dirpath):
     """技术正确性席：只认人签，机器不代签。
 
@@ -154,6 +189,8 @@ def review(dirpath):
     # 的稿子，还进了 stock/INDEX.json。原因不是哪一席判错，而是**六个席没有一席能判断工艺对不对**
     # ——规则闸看得见格式、编造、来源，看不见"这活儿不是这么干的"。
     # 所以这一席不许由规则或模型代判：必须有 draft 目录下的 SIGNOFF.md（人名+日期+一句"技术面我看过"）。
+    ok, why = seat_thesis(dirpath, t, first)
+    seats.append({"seat": "主张席", "ok": ok, "why": why})
     ok, why = seat_tech_signoff(dirpath)
     seats.append({"seat": "技术正确性席(人签)", "ok": ok, "why": why})
 
@@ -224,6 +261,23 @@ def self_test():
     if not ok:
         fails.append("正样被合规席误杀：%s" % why)
 
+    # 主张席：没有论点卡必须红；有卡且正文含反例+代价+主张才绿
+    import tempfile as _tf2
+    with _tf2.TemporaryDirectory() as td:
+        ok, why = seat_thesis(td, "这台车更稳一点。", "题")
+        if ok:
+            fails.append("负控失效：没有论点卡也判过（等于让模型自己凑主张）")
+        open(os.path.join(td, "THESIS.md"), "w", encoding="utf-8").write(
+            "# 论点卡\n\n主张：补漆补不回来的不是颜色，是成膜条件与膜厚。\n"
+            "机制：原厂整板高温成膜，修补只能低温局部成膜。\n"
+            "反例：浅色素色漆几乎看不出差别。\n"
+            "代价：要彻底一样只能整板重喷，报价翻倍。\n"
+            "自验：斜 45 度用手电筒照补漆边缘看接缝。\n")
+        ok, why = seat_thesis(td, "很多人说补漆只差颜色。但是浅色车几乎看不出。"
+                                  "代价是整板重喷要翻倍的钱。", "题")
+        if not ok:
+            fails.append("正样被主张席误杀：%s" % why)
+
     # 技术正确性席：没签字必须红，签了日期与说明才绿（不许机器自签）
     import tempfile
     with tempfile.TemporaryDirectory() as td:
@@ -245,7 +299,7 @@ def self_test():
         for f in fails:
             print("  - " + f, file=sys.stderr)
         return 4
-    print("SELF-TEST OK 7/7（价值席正负控 / 合规席正负控 / 技术签 3 例）")
+    print("SELF-TEST OK 9/9（价值席正负控 / 合规席正负控 / 主张席正负控 / 技术签 3 例）")
     return 0
 
 

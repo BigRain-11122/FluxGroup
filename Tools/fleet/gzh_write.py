@@ -323,6 +323,15 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     import llm_client as L
 
     kind = kind_for(quadrant, kind)   # 体裁决定篇幅与闸模式，别一律按长文
+    # 论点卡是出稿的前置条件（2026-11-29 CEO「要有自己的思考 不是拌匀」）：
+    # 没有主张就不写。宁可当天零篇，也不产出把平均意见搅匀的稿子。
+    _d0 = date.today().isoformat()
+    _outdir0 = os.path.join(DRAFTS, _d0) if not slug else os.path.join(DRAFTS, _d0, slug)
+    thesis, _miss = load_thesis(_outdir0)
+    if thesis is None and os.environ.get("GZH_ALLOW_NO_THESIS") != "1":
+        log("[论点] 缺论点卡（缺 %s）→ 不出稿；先写 %s"
+            % ("、".join(_miss), os.path.join(_outdir0, "THESIS.md")))
+        return 3, {"why": "缺论点卡：" + "、".join(_miss), "thesis_missing": _miss}
     seat_model = L._model_for(SEAT)
     # 2026-11-29 CEO 令：「swap可以 不过分就好」——出稿要的是成句的中文，
     # 4B 写出来的东西是「电泳说成阳极氧化」这种硬错，省下 854MB swap 换不来可用的稿。
@@ -361,7 +370,8 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     try:
         make_room(seat_model, log=log)
         log("[算力] 席位 %s → %s ｜ 可用内存 %dMB" % (SEAT, seat_model, mem_free_mb()))
-        prompt = build_prompt(week, None, topic, quadrant, kind)
+        prompt = (build_thesis_prompt(thesis, topic, quadrant, kind, week)
+                  if thesis else build_prompt(week, None, topic, quadrant, kind))
         last = None
         for i in range(1, attempts + 1):
             left = deadline - time.time()
@@ -441,7 +451,9 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 return 0, man
             last = man
             log("[模型] 第 %d 次未过闸，带上命中项重写" % i)
-            prompt = build_prompt(week, None, topic, quadrant, kind) + (
+            _base = (build_thesis_prompt(thesis, topic, quadrant, kind, week)
+                     if thesis else build_prompt(week, None, topic, quadrant, kind))
+            prompt = _base + (
                 "\n\n【上一版被闸拦下的原因，重写时逐条改掉】\n"
                 + (out_s + out_r + out_a)[-1400:])
         return 2, last or {"why": "未出稿"}
@@ -763,6 +775,61 @@ def self_test():
 
 def _looks_done(text):
     return len((text or "").strip()) >= 400
+
+
+THESIS_LABELS = ("主张", "机制", "反例", "代价", "自验")
+
+
+def load_thesis(dirpath):
+    """读论点卡 THESIS.md。返回 (五段字典或 None, 缺哪些)。
+
+    2026-11-29 CEO「你要有自己的思考 不是拌匀」——这句的落点就是这张卡：
+    **判断由人给，模型只做语言**。没有主张的文章，写得再顺也只是把平均意见搅匀。
+    """
+    f = os.path.join(dirpath, "THESIS.md")
+    if not os.path.exists(f):
+        return None, list(THESIS_LABELS)
+    try:
+        t = open(f, encoding="utf-8").read()
+    except Exception:
+        return None, list(THESIS_LABELS)
+    got = {}
+    for lab in THESIS_LABELS:
+        m = re.search(r"(?m)^\s*[#*>\-\s]*%s[^\n]{0,6}[：:]\s*(.+)$" % lab, t)
+        if m and len(re.sub(r"\s", "", m.group(1))) >= 8:
+            got[lab] = m.group(1).strip()
+    miss = [lab for lab in THESIS_LABELS if lab not in got]
+    return (got or None), miss
+
+
+def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
+    """把论点卡写成提示词：模型只负责把五段话讲成人话，不许自己加事实。"""
+    span = "600-1200" if kind == "short" else "1500-2000"
+    heads = "恰好 2 到 3 个" if kind == "short" else "恰好 3 到 4 个"
+    # 栏目只在题目与它同源时才写进提示词：2026-11-29 实锚，车漆题带着「一块屏」栏目，
+    # 模型第一句就写「先说清我凭什么评价一块屏」——栏目跑进正文比跑题更难发现。
+    wk = ""
+    if week and week.get("主题") and _topic_aligned(topic, week["主题"], week.get("关键词") or []):
+        wk = "【栏目】%s\n" % week["主题"]
+    return (
+        "你在把一位汽车座舱视觉设计师的**已定论点**写成公众号短文。\n"
+        "%s"
+        "【题目】%s\n"
+        "【主张（必须原意保留，可换说法）】%s\n"
+        "【机制（正文必须讲出这一步，不许跳过）】%s\n"
+        "【最强反例（必须写进去，并说明什么条件下仍坚持）】%s\n"
+        "【代价（这个取舍牺牲了什么）】%s\n"
+        "【自验（读者自己怎么做）】%s\n\n"
+        "【任务边界】\n"
+        "1. 只做语言：分节、断句、把术语换成读者能懂的说法。\n"
+        "2. **不许新增任何事实、数字、标准编号、品牌案例**——论点卡里没有的一律不写。\n"
+        "3. 不许写「我摸过/我拆过/我试驾过」这类亲历；要写必须论点卡里已写明。\n"
+        "4. 小标题%s，断言式短句，禁止疑问句；每段 40-90 字。\n"
+        "5. 篇幅 %s 字；结尾一句明确取舍，不写总结段。\n"
+        "6. 只输出文章本身：第一行 Markdown 一级标题，不要解释、不要前后缀。\n"
+        % (wk, topic, thesis["主张"], thesis["机制"], thesis["反例"],
+           thesis["代价"], thesis["自验"], heads, span)
+    )
 
 
 def main():
