@@ -81,6 +81,8 @@ def seat_thesis(dirpath, body, title=""):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import gzh_write
         thesis, miss = gzh_write.load_thesis(dirpath)
+        if miss:
+            thesis = None
     except Exception as e:  # noqa: BLE001
         return False, ["论点卡读不出来：%s" % str(e)[:40]]
     if thesis is None:

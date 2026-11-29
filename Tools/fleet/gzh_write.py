@@ -263,7 +263,12 @@ def build_prompt(week, season, topic, quadrant, kind):
                        % (week.get("主题") or ""))
     return (
         "你在给一个汽车 HMI 视觉设计师写公众号长文初稿。作者身份：专职做汽车座舱视觉设计，"
-        "只看一块屏——层级、留白、配色、动效、字体、图标、质感。不聊动力、底盘、空间、油耗。\n\n"
+        "只看一块屏——层级、留白、配色、动效、字体、图标、质感。不聊动力、底盘、空间、油耗。\n"
+        "【身份边界（2026-11-29 CEO 原话「我只是个设计师」）】你是设计师，不是工艺工程师："
+        "技术只用来做**常识级解释**（这一层是干什么的、为什么观感会变），"
+        "不写工艺参数（温度/压力/膜厚微米/时间秒数）、不写产线流程、不编厂内细节、"
+        "不替供应商算成本账。碰到漆面、玻璃这类表面，写法一律是：从看得见摸得着的观感出发，"
+        "用常识解释它为什么这样，再给设计师能做的取舍。\n\n"
         "%s"
         "【这一篇的题目】%s\n"
         "【类型】%s，篇幅 %s\n\n"
@@ -328,6 +333,8 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     _d0 = date.today().isoformat()
     _outdir0 = os.path.join(DRAFTS, _d0) if not slug else os.path.join(DRAFTS, _d0, slug)
     thesis, _miss = load_thesis(_outdir0)
+    if _miss:
+        thesis = None   # 缺一段就当没有卡，别让半个字典漏到提示词里
     if thesis is None and os.environ.get("GZH_ALLOW_NO_THESIS") != "1":
         log("[论点] 缺论点卡（缺 %s）→ 不出稿；先写 %s"
             % ("、".join(_miss), os.path.join(_outdir0, "THESIS.md")))
@@ -795,7 +802,9 @@ def load_thesis(dirpath):
         return None, list(THESIS_LABELS)
     got = {}
     for lab in THESIS_LABELS:
-        m = re.search(r"(?m)^\s*[#*>\-\s]*%s[^\n]{0,6}[：:]\s*(.+)$" % lab, t)
+        # 标签后面常带括注（"机制（常识级，不涉及参数）：…"），不能只容 6 个字，
+        # 否则解析漏段、提示词里取不到键（2026-11-29 实锚：KeyError: '机制'）。
+        m = re.search(r"(?m)^\s*[#*>\-\s]*%s[^\n：:]{0,40}[：:]\s*(.+)$" % lab, t)
         if m and len(re.sub(r"\s", "", m.group(1))) >= 8:
             got[lab] = m.group(1).strip()
     miss = [lab for lab in THESIS_LABELS if lab not in got]
@@ -820,6 +829,8 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "【最强反例（必须写进去，并说明什么条件下仍坚持）】%s\n"
         "【代价（这个取舍牺牲了什么）】%s\n"
         "【自验（读者自己怎么做）】%s\n\n"
+        "【身份边界】你是设计师，不是工艺工程师：技术只做常识级解释（这一层干什么、"
+        "观感为什么变），不写工艺参数（温度/压力/膜厚微米/秒数）、不写产线流程、不编厂内细节。\n\n"
         "【任务边界】\n"
         "1. 只做语言：分节、断句、把术语换成读者能懂的说法。\n"
         "2. **不许新增任何事实、数字、标准编号、品牌案例**——论点卡里没有的一律不写。\n"
