@@ -254,6 +254,26 @@ def head_style_profile():
             % (n, med, lens[0], lens[-1], 100.0 * colon / n, 100.0 * num / n))
 
 
+
+def load_form(dirpath):
+    """读这一期的写作形式（FORM.json）。没有就返回 None——不强制，但排期器会给。
+
+    CEO 2026-11-29「写作要多样化」：形式跟选题一样要被排期，靠自觉必然回到同一个模子。
+    """
+    f = os.path.join(dirpath, "FORM.json")
+    try:
+        return json.load(open(f, encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def form_block(form):
+    if not form:
+        return ""
+    return ("【本篇写法（必须按这个骨架写，别再用上一期的结构）】%s——%s\n"
+            "注意：%s\n" % (form.get("name"), form.get("骨架"), form.get("注意") or "无"))
+
+
 def brand_block(topic):
     """品牌口径：禁入名单 + 点名纪律。
 
@@ -318,7 +338,7 @@ def _topic_aligned(topic, theme, keywords=None):
     return sum(1 for b in bgs if b in hay) >= 2
 
 
-def build_prompt(week, season, topic, quadrant, kind):
+def build_prompt(week, season, topic, quadrant, kind, form=None):
     import llm_client as L
     kind, span = QUAD_KIND.get(quadrant, ("long", "1200-1800"))
     spec = {
@@ -397,7 +417,7 @@ def build_prompt(week, season, topic, quadrant, kind):
         "15. **数字直接写成 1.5、10%%、3mm 这种普通写法**，不许用任何 LaTeX 或数学标记"
         "（不要写 $1.5$、$3mm$、\\%%）。\n"
         "16. 只输出文章本身：第一行是 Markdown 一级标题，不要任何解释、不要前后缀。\n"
-        % (theme_block, topic, brand_block(topic) + bank_block(topic), quadrant, spec, voice, ref_line,
+        % (theme_block + form_block(form), topic, brand_block(topic) + bank_block(topic), quadrant, spec, voice, ref_line,
            "恰好 2 到 3 个，超过 3 个直接判不合格" if kind == "short"
            else "恰好 3 到 4 个，超过 4 个直接判不合格",
            L.gzh_block())
@@ -477,8 +497,9 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     try:
         make_room(seat_model, log=log)
         log("[算力] 席位 %s → %s ｜ 可用内存 %dMB" % (SEAT, seat_model, mem_free_mb()))
-        prompt = (build_thesis_prompt(thesis, topic, quadrant, kind, week)
-                  if thesis else build_prompt(week, None, topic, quadrant, kind))
+        _form = load_form(_outdir0)
+        prompt = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form)
+                  if thesis else build_prompt(week, None, topic, quadrant, kind, _form))
         last = None
         for i in range(1, attempts + 1):
             left = deadline - time.time()
@@ -558,8 +579,8 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 return 0, man
             last = man
             log("[模型] 第 %d 次未过闸，带上命中项重写" % i)
-            _base = (build_thesis_prompt(thesis, topic, quadrant, kind, week)
-                     if thesis else build_prompt(week, None, topic, quadrant, kind))
+            _base = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form)
+                     if thesis else build_prompt(week, None, topic, quadrant, kind, _form))
             prompt = _base + (
                 "\n\n【上一版被闸拦下的原因，重写时逐条改掉】\n"
                 + (out_s + out_r + out_a)[-1400:])
@@ -918,7 +939,7 @@ def load_thesis(dirpath):
     return (got or None), miss
 
 
-def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
+def build_thesis_prompt(thesis, topic, quadrant, kind, week=None, form=None):
     """把论点卡写成提示词：模型只负责把五段话讲成人话，不许自己加事实。"""
     span = "600-1200" if kind == "short" else "1500-2000"
     heads = "恰好 2 到 3 个" if kind == "short" else "恰好 3 到 4 个"
@@ -931,6 +952,7 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "你在把一位汽车座舱视觉设计师的**已定论点**写成公众号短文。\n"
         "%s"
         "【题目】%s\n"
+        "%s"
         "%s"
         "【主张（必须原意保留，可换说法）】%s\n"
         "【机制（正文必须讲出这一步，不许跳过）】%s\n"
@@ -956,7 +978,7 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "4. 小标题%s，断言式短句，禁止疑问句；每段 40-90 字。\n"
         "5. 篇幅 %s 字；结尾一句明确取舍，不写总结段。\n"
         "6. 只输出文章本身：第一行 Markdown 一级标题，不要解释、不要前后缀。\n"
-        % (wk, topic, brand_block(topic) + bank_block(topic), thesis["主张"], thesis["机制"], thesis["反例"],
+        % (wk, topic, brand_block(topic) + bank_block(topic), form_block(form), thesis["主张"], thesis["机制"], thesis["反例"],
            thesis["代价"], thesis["自验"],
            ("【必须写进正文的段子（原意保留，可换说法）】" + thesis["段子"] + "\n")
            if thesis.get("段子") or thesis.get("自嘲") else "",

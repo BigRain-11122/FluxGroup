@@ -152,6 +152,28 @@ def adv_humor(body):
         why.append("机械玩梗（网络热词代替句子），那是 AI 味不是段子")
     return why
 
+
+def adv_form(dirpath):
+    """顾问：最近三篇是不是同一个写法（CEO 2026-11-29「写作要多样化」）。"""
+    import glob
+    try:
+        files = sorted(glob.glob(os.path.join(DRAFTS, "*", "*", "draft.md")),
+                       key=os.path.getmtime)[-4:]
+    except Exception:
+        return []
+    seq = []
+    for f in files:
+        fj = os.path.join(os.path.dirname(f), "FORM.json")
+        try:
+            seq.append(json.load(open(fj, encoding="utf-8")).get("name"))
+        except Exception:
+            seq.append(None)
+    if len(seq) >= 3 and seq[-3] == seq[-2] == seq[-1] and seq[-1]:
+        return ["最近三篇都是%s——换一种骨架，别让读者觉得是同一个模子" % seq[-1]]
+    if sum(1 for x in seq if not x) >= 3:
+        return ["最近几篇都没有排写法（FORM.json）——排期器没用上，形式会自然趋同"]
+    return []
+
 def gate5(d, body):
     out = []
     for label, fn in GATE5:
@@ -370,7 +392,8 @@ def review(d, spec=None, strict=False):
                 adv.append("%s：%s" % (seat["name"], "；".join(why)[:80]))
         # 两个纯顾问席（CEO 2026-11-29「有段子 引人」）：只出建议，不拦稿。
         for nm, fn in (("钩子", lambda: adv_hook(title, body)),
-                       ("段子", lambda: adv_humor(body))):
+                       ("段子", lambda: adv_humor(body)),
+                       ("形式", lambda: adv_form(d))):
             w = fn()
             if w:
                 adv.append("%s：%s" % (nm, "；".join(w)[:100]))
