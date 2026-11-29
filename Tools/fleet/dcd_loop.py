@@ -186,6 +186,9 @@ def probe(log=print):
 # 手机评测混进设计事实库（Palm Pre 的 3.1 英寸屏挂在 domain=ui）：对汽车内容
 # 是答非所问。词表与过滤判据都从 zhihu_loop 取**同一份正身**，不在本文件另存一套
 # ——两套副本迟早漂移，一处改了另一处不知道。
+# 一篇 250-400 字的车友圈贴，用 3 条同车事实就够；原先拍 4 条会把能写的题挡住。
+# 门槛低不等于质量低：真正的护栏是"同车 + 每个数字带出处"，不是条数。
+MIN_FACTS = 3
 CAR_KWS = ("屏", "中控", "仪表", "HUD", "座舱", "车机", "方向盘", "座椅",
            "轴距", "轮毂", "大灯", "内饰", "续航", "电池", "智驾", "悬架")
 
@@ -206,20 +209,67 @@ DOMAIN_COMMON = {"座舱", "屏幕", "中控", "仪表", "车机", "方向盘", 
                  "双屏", "多屏", "全系", "标配", "搭载", "支持", "采用"}
 
 
+# 品牌与两字车型：两字车名（冠道/问界/泰山/海豹）必须能过闸，
+# 否则「命中≥3 字」这条规则会把它们全部误杀（2026-11-29 复盘实锚：
+# car_facts("冠道") 返回 0 条，而库里明明有「全新冠道…」那条）。
+BRANDS = {
+    "比亚迪", "小鹏", "理想", "蔚来", "问界", "极氪", "特斯拉", "丰田", "本田",
+    "日产", "大众", "奥迪", "宝马", "奔驰", "奇瑞", "长安", "吉利", "领克",
+    "深蓝", "阿维塔", "智己", "传祺", "荣威", "五菱", "长城", "哈弗", "魏牌",
+    "坦克", "捷途", "星途", "红旗", "沃尔沃", "雷克萨斯", "凯迪拉克", "林肯",
+    "福特", "雪佛兰", "别克", "现代", "起亚", "马自达", "斯柯达", "标致",
+    "雪铁龙", "三菱", "铃木", "保时捷", "路虎", "捷豹", "英菲尼迪",
+    # 两字车型（会随事实库增长而补充）
+    "冠道", "海豹", "泰山", "亚洲龙", "凯美瑞", "雅阁", "天籁", "帕萨特",
+    "迈腾", "速腾", "思域", "轩逸", "朗逸", "途观", "探岳", "汉兰达",
+    "星越", "博越", "坦克", "哈弗", "飞度", "缤智", "皓影", "奇骏",
+    "极光", "揽胜", "发现", "锐界", "蒙迪欧", "君威", "君越", "昂科威",
+}
+_CAR_NAMES_CACHE = {"ts": 0, "names": None}
+
+
+def _car_names():
+    """已知车名集合：品牌表 + 事实库学到的 + 含数字的字母型号。
+
+    字母型号只认"含数字"的（Lafa5/G9L/NX7/QQ3），
+    这样 AR-HUD / W-HUD / SA8295P / LED 这类通用缩写不会混进来
+    ——它们在 11 条事实里都有，放进来等于没有主体过滤。
+    """
+    now = time.time()
+    if _CAR_NAMES_CACHE["names"] is not None and now - _CAR_NAMES_CACHE["ts"] < 300:
+        return _CAR_NAMES_CACHE["names"]
+    names = set(BRANDS)
+    for r in _rows(FACTS):
+        if r.get("domain") != "auto":
+            continue
+        c = r.get("claim") or ""
+        for m in re.finditer(r"全新\s*([\u4e00-\u9fa5]{2,4})", c):
+            names.add(m.group(1))
+        for m in re.finditer(r"[A-Za-z][A-Za-z0-9\.\-]{1,11}", c):
+            t = m.group(0)
+            if any(ch.isdigit() for ch in t):     # 含数字才当型号
+                names.add(t)
+    _CAR_NAMES_CACHE.update(ts=now, names=names)
+    return names
+
+
 def _subject_hit(claim, toks):
     """claim 是否属于题目里那台车。
 
-    规则：命中至少 2 个主体词，或命中 1 个长度≥3 的词。
-    为什么需要这条：滑动窗口会产出「外观」「三屏」这类 2 字通用词，
+    规则：命中至少 2 个主体词，或命中 1 个长度≥3 的词，或命中的是已知车名。
+    为什么需要前两条：滑动窗口会产出「外观」「三屏」这类 2 字通用词，
     只要有一条事实碰巧写到「外观上，QQ 啡车…」就会被算成"同一台车"，
     于是稿子里混进别的车（2026-11-29 实锚，Lafa5 的稿子里出现了 QQ 啡车）。
+    为什么需要第三条：只有前两条的话，两字车名（冠道/问界/泰山）会被全部误杀，
+    car_facts 报"0 条"，让人以为没料（复盘时发现的真 bug）。
     """
     hits = [t for t in toks if t and t in claim]
     if not hits:
         return False
     if len(hits) >= 2:
         return True
-    return any(len(t) >= 3 for t in hits)
+    names = _car_names()
+    return any(len(t) >= 3 or t in names for t in hits)
 
 
 def _subject_tokens(topic):
@@ -375,7 +425,7 @@ def write_draft(login="UNKNOWN", log=print):
         title = topic["title"]
         tried.append(title)
         facts = car_facts(title, limit=8)
-        if len(facts) < 4:
+        if len(facts) < MIN_FACTS:
             mark_no_material(topic, len(facts), log=log)
             continue
         rc, why = _write_one(title, facts, login=login, log=log)
@@ -482,7 +532,7 @@ def decide(st=None):
     # 只看题数会让一条完全够料的题被"总数不足 5"挡住（2026-11-29 实锚：
     # Lafa5 有 4 条事实可写，却因为 open 只有 4 条被判"需补料"而不出稿）。
     writable = [r for r in opens
-                if len(car_facts(r.get("title") or "", limit=8)) >= 4]
+                if len(car_facts(r.get("title") or "", limit=8)) >= MIN_FACTS]
     if not writable:
         if n_nm >= 5 or n_open >= 3:
             # 池子里有题但都缺料：去采热搜是白跑（馆藏热搜就那 10 条，
