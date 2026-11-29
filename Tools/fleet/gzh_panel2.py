@@ -158,7 +158,11 @@ def adv_look(d):
     """顾问：好看体检（首屏密度/段长/小标题长度/金句独立段）。"""
     try:
         import gzh_look
-        md = open(os.path.join(d, "draft.md"), encoding="utf-8").read()
+        # 有重排版就看重排版：原稿的分段本来就不适合手机（那是给机器看的）
+        f = os.path.join(d, "draft.display.md")
+        if not os.path.exists(f):
+            f = os.path.join(d, "draft.md")
+        md = open(f, encoding="utf-8").read()
         ok, why, _st = gzh_look.check(md)
         return [] if ok else why[:3]
     except Exception as e:  # noqa: BLE001
