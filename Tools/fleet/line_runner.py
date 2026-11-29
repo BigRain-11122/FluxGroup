@@ -883,9 +883,15 @@ def h_ops(lane, ctx):
         ev_abs = os.path.join(ROOT, ev) if ev and not os.path.isabs(ev) else ev
         ev_age = age_of(ev_abs) if ev_abs else None
         st_age = hours_since(st.get("ts")) if st.get("ts") else None
+        # 卡死判据必须容得下"一拍本来就要跑很久"。
+        # 只用 3×every_s 会把正在干活的长任务判成卡死并触发自愈——自愈会踢进程，
+        # 等于亲手打断生产（2026-11-29 实锚：bili 的 every_s=300 但 timeout_s=2400，
+        # 一场养号会话跑 12 分钟就被判 STALE 并踢了一次，会话白跑）。
+        limit_s = max(float(x.get("every_s") or 600) * 3,
+                      float(x.get("timeout_s") or 0) * 1.5)
         if st_age is None:
             health = "NEW"
-        elif st_age * 3600 > float(x.get("every_s") or 600) * 3:
+        elif st_age * 3600 > limit_s:
             health = "STALE"
             # 只报红不动手＝整夜没人管（2026-11-28 实锚），所以这里踢一次；
             # 限流与边界都在 heal_stale 里，且结果写进这一行的 why，看得见。
