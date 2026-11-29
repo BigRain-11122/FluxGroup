@@ -723,9 +723,55 @@ def social_session_active():
         pass
     try:
         import social_session as ss
-        return bool(ss.current())
+        # 2026-11-28：两个号各有一份日程，旧的"全局单份计划"已退役——
+        # 再拿它判活，会让训练在根本没有会话的空档里一直让路（实测 23:2x 仍被判"会话时段"）。
+        for alias in ("acct1", "acct3"):
+            if ss.current(account=alias):
+                return True
+        return False
     except Exception:
         return False
+
+
+def _plan_has_session(plan, now, minutes=12):
+    """纯函数：这份日程在 now 是否正有会话、或会话在 minutes 内开始。
+
+    单独抽出来是为了能自检——判据本身必须能被合成用例打红，
+    而不是只能靠"今天日志里出现了什么"来相信它。
+    """
+    from datetime import datetime as _dt, timedelta as _td
+    for s in plan.get("sessions") or []:
+        start = _dt.fromisoformat(s["start"])
+        end = start + _td(minutes=float(s["dur_min"]))
+        if start - _td(minutes=minutes) <= now < end:
+            return True
+    return False
+
+
+def session_gap_ok(minutes=12):
+    """训练能不能开跑：返回 (ok, why)。
+
+    真正的 GPU 冲突只有两种——会话**正在跑**，或会话**马上要开**（几分钟内）。
+    2026-11-29 实锚：白天让路原判据是"近 20 分钟有过任意动作"，而两个号现在全天
+    连续动作，于是 9-23 点训练 never 开训（当天日志 53 次 YIELD-DAY）。这跟 CEO
+    「训练为主、实战为否」直接打架，也属于"判据把正常状态判成占用"。
+    所以改成读日程真值：两号任一份 plan 里有会话覆盖 now（或在 minutes 内开始）才让路。
+    """
+    try:
+        import social_session as ss
+        from datetime import datetime as _dt
+        now = _dt.now()
+        for alias in ("acct1", "acct3"):
+            plan = ss.load_plan(now, None, account=alias)
+            for s in plan.get("sessions") or []:
+                if _plan_has_session({"sessions": [s]}, now, minutes):
+                    return False, "%s 会话 %s（%.0f 分钟）已在进行或在 %d 分钟内开始" % (
+                        alias, s.get("start"), float(s["dur_min"]), minutes)
+        return True, "两号都没有进行中/临近的会话"
+    except Exception as e:
+        # 日程读不到时**让路**并写明原因：错误方向要偏保守，但不能静默——
+        # 否则又会变成"看起来无视让路、实际判据坏了"。
+        return False, "日程判据不可用（%s），本轮按让路处理" % str(e)[:60]
 
 
 _TICK_LOCK = {}
@@ -891,41 +937,46 @@ def run_one(a):
     bs = veff.get("batch_size")             # None = 默认 1（默认不开大，免得顶 swap）
     print("[loop] 变体 %s：%s" % (vid, vwhy), flush=True)
 
+    # 出稿与训练的排期口径（2026-11-29 统一）：两道闸都只认同一份真相——
+    # "现在有没有会话在跑、或 12 分钟内要开"。理由：出稿只能发生在会话里，
+    # 没有会话时"出稿超期"让路等于让给空气（实锚：10:22 报"距上帖 58 分钟"，
+    # 而两号 09:20→10:29 之间没有任何会话，训练白让一拍）。
+    _ok_gap, _why_gap = session_gap_ok(12)
+    _sess_busy = not _ok_gap
+
     # 出稿优先（COMPUTE-SCHEDULE.json lanes.publish priority=1）：
-    # 训练一轮 40–50 分钟会连续占住 GPU，而出稿每 30 分钟才要 60 秒。
-    # 所以开训前看一眼"出稿是不是快到期了"：到期就先让这一 tick，让它先跑。
+    # 训练一轮 40–50 分钟会连续占住 GPU，而出稿每 10 分钟才要 60 秒。
+    # within_s 必须远小于出稿间隔：原写 600 而间隔也是 600，`age >= 0` 恒真，
+    # 等于每 25 分钟（冷却）必让一拍。按 docstring 的原意收回 180 秒。
     try:
         import practice_due as _pd
-        _due, _why = _pd.due(within_s=600, mark=True)
+        _due, _why = _pd.due(within_s=180, mark=_sess_busy)
     except Exception:
         _due, _why = False, ""
-    if _due:
-        print("[loop] 让路：出稿到期（%s），本 tick 不开训" % _why)
+    if _due and _sess_busy:
+        print("[loop] 让路：出稿到期且会话在即（%s / %s），本 tick 不开训" % (_why, _why_gap))
         record_fail(seg, task["rows"], "BLOCKED", "让路出稿：" + _why)
         st["segments"][seg] = dict(st["segments"].get(seg) or {}, last_ts=time.time(),
                                    last_rc="YIELD-PUBLISH")
         _save(LOOP_STATE, st)
-        _lane("yield-publish", seg=seg, why=str(_why)[:80])
+        _lane("yield-publish", seg=seg, why=("%s / %s" % (_why, _why_gap))[:80])
         return 0
 
-    # 2026-11-22「快点弄好」：白天训练不许抢出稿。判据两条——
-    #   ①有会话在进行（AGENT-SESSION-*）②近 20 分钟有出稿动作。
-    # 满足任一条就本轮跳过训练（不是故障），把 GPU 留给"像人一样快"的那条线。
+    # 2026-11-22「快点弄好」：白天训练不许抢出稿。
+    # 2026-11-29 改判据：原来两条是"有 AGENT-SESSION-* 哨兵"「近 20 分钟有过任意动作」，
+    # 后者在"两个号全天连续动作"的现实下恒真，等于白天永不开训（当天 53 次让路）。
+    # 现在只认日程真值（会话进行中或 12 分钟内开始），其余时间 GPU 归训练。
     try:
         from datetime import datetime as _dt
         _h = _dt.now().hour
         # 2026-11-23 CEO「训练为主、实战为否」：运维显式让训练优先时跳过白天让路
-        if 9 <= _h < 23 and os.environ.get("FLUX_TRAIN_FORCE") != "1":
-            sd = os.path.join(ROOT, ".codely-cli", "state")
-            busy = any(f.startswith("AGENT-SESSION-") for f in os.listdir(sd))
-            import practice_due as _pd2
-            _age = (time.time() - (_pd2.last_activity_ts() or 0)) / 60
-            if busy or _age < 20:
-                st["segments"][seg] = dict(st["segments"].get(seg) or {},
-                                           last_ts=time.time(), last_rc="YIELD-DAY")
-                _save(LOOP_STATE, st)
-                print("[loop] 白天让路出稿（会话=%s，距上次动作 %.0f 分钟）" % (busy, _age))
-                return 0
+        if 9 <= _h < 23 and os.environ.get("FLUX_TRAIN_FORCE") != "1" and _sess_busy:
+            st["segments"][seg] = dict(st["segments"].get(seg) or {},
+                                       last_ts=time.time(), last_rc="YIELD-DAY")
+            _save(LOOP_STATE, st)
+            print("[loop] 白天让路：%s" % _why_gap)
+            _lane("yield-day", seg=seg, why=str(_why_gap)[:80])
+            return 0
     except Exception:
         pass
 
@@ -1341,6 +1392,23 @@ def self_test():
     cases.append(("电池供电→拒绝开训", power_verdict(False, False)[0] is False))
     cases.append(("低功耗模式→拒绝开训", power_verdict(True, True)[0] is False))
     cases.append(("接电且非低功耗→放行", power_verdict(True, False)[0] is True))
+
+    # 白天让路判据（2026-11-29 改）：必须按日程真值，且要能被打红。
+    from datetime import datetime as _DT, timedelta as _TD
+    _n = _DT(2026, 11, 29, 14, 0, 0)
+    def _p(offset_min, dur=20):
+        st_ = _n + _TD(minutes=offset_min)
+        return {"sessions": [{"start": st_.isoformat(timespec="seconds"), "dur_min": dur}]}
+    cases.append(("会话正在进行→让路", _plan_has_session(_p(-5), _n) is True))
+    cases.append(("会话 8 分钟后开始→让路（12 分钟窗口）",
+                  _plan_has_session(_p(8), _n, 12) is True))
+    cases.append(("会话 30 分钟后开始→放行",
+                  _plan_has_session(_p(30), _n, 12) is False))
+    cases.append(("没有日程→放行", _plan_has_session({"sessions": []}, _n) is False))
+    # 负控：把窗口收到 0，同一份"8 分钟后开始"必须翻成放行——证明不是恒真
+    cases.append(("负控：窗口收 0→同一日程翻成放行",
+                  _plan_has_session(_p(8), _n, 0) is False))
+
     for name, cond in cases:
         print("  [%s] %s" % ("PASS" if cond else "FAIL", name))
         okc += 1 if cond else 0
