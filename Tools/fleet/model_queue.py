@@ -48,6 +48,10 @@ API = "http://127.0.0.1:11434/api/generate"
 SMALL = "qwen3.5:4b-mlx"
 BIG = "qwen3.5:9b-mlx"
 SMALL_CTX, BIG_CTX = 8192, 8192
+# 大档实占（LOCAL-MODEL-POLICY.big.cost_gb=9.5）：内存闸要按"真占多少"判，不按磁盘大小。
+BIG_GB = 9.5
+# 小档空转多久就卸（policy resident.idle_reap_minutes=10；CEO 2026-11-11「不能闲着还常驻」）。
+IDLE_REAP_MIN = 10
 
 
 def _now():
@@ -99,9 +103,89 @@ def mem():
         return 9999, 0            # 读不到就当紧张，保守
 
 
-def pressure():
-    used, free = mem()
-    return (used > 1024 or free < 2048), "swap%.0fMB 空闲%.0fMB" % (used, free)
+def pressure(need_gb=None):
+    """能不能换入大档。判据按 2026-11-29 夜实测标定，不按"残留 swap"。
+
+    实测（zsh 一次性会话语义，4B 已卸）：available 16.8GB 时装载 9B 生成 40 token
+    用 6.6 秒，swapouts/swapins 增量都是 **0**、swap 用量 3.60GB 未变。
+    同一台机器上 available 11.7GB 时 mem_gate.decide() 却给出 cap 3.3GB——
+    因为它把"历史残留 swap"和"窗口内轻微换页"都折进预算，而这两项对"现在能不能装"
+    没有判别力（macOS 不退还 swap）。所以这里用两条直接判据：
+      ①可用内存 ≥ need + 2.0GB 余量（实测余 7.3GB 零换页，2GB 是保守下限）
+      ②近窗口内**正在换页**（≥50 页/秒）时一律不许换入
+    换入前 ensure() 会先卸另一档，available 因此才是有效读数。
+    """
+    need = float(need_gb or BIG_GB)
+    try:
+        import mem_gate as M
+        avail = float(M.available_gb())
+        rate, _d, win = M.swap_rate()
+        hot = rate is not None and rate >= 50
+        ok = (avail >= need + 2.0) and not hot
+        return (not ok), "可用%.1fGB 需%.1fGB+2 换页%s 残留swap%.0fMB" % (
+            avail, need,
+            ("%.0f页/秒" % rate) if rate is not None else "未测",
+            mem()[0])
+    except Exception:
+        used, free = mem()
+        return (used > 1024 or free < 2048), "swap%.0fMB 空闲%.0fMB（闸不可用，保守）" % (used, free)
+
+
+def ensure(model, log=print):
+    """保证目标档独占，并检查内存闸。返回 (ok, why)。
+
+    为什么要"独占"：4B 与 9B 同驻合计 13GB，加浏览器与系统必换页（实测同驻把
+    swap 推到 10GB）。CEO 2026-11-29 令「4B 没干活就卸掉用 9B」——换档第一步
+    是卸另一档，不是并存。
+    """
+    other = SMALL if model != SMALL else BIG
+    if model_size_gb(other) > 0:
+        _stop(other)
+        log("[queue] 先卸 %s，让位给 %s（不同驻）" % (other, model), flush=True)
+    if model != SMALL:
+        tight, why = pressure()
+        if tight:
+            return False, "大档换入被内存闸拦下：%s" % why
+    return True, ""
+
+
+def reap_if_idle(small=None, idle_min=None, log=print):
+    """队列没活就把小档卸掉（CEO 2026-11-11「不能闲着还常驻」＋2026-11-29「4B 没干活就卸掉」）。
+
+    为什么用 `ollama stop` 而不是 keep_alive=0：MLX 别名写 0 会卡在 Stopping
+    且再也加载不上（LOCAL-MODEL-POLICY 已记）。重载 4B 约 0.4s，换回 4.1GB。
+    """
+    small = small or SMALL
+    if idle_min is None:
+        idle_min = IDLE_REAP_MIN
+    pend = [r for r in _read(QUEUE)
+            if r.get("state") == "QUEUED" and int(r.get("prio") or 2) in (1, 2)]
+    if pend:
+        return False
+    last = _last_busy_ts()
+    if last and (time.time() - last) < idle_min * 60:
+        return False
+    if model_size_gb(small) > 0:
+        _stop(small)
+        log("[queue] 空转 %d 分钟 → 卸 %s" % (idle_min, small), flush=True)
+        return True
+    return False
+
+
+def _busy_mark():
+    try:
+        os.makedirs(STATE, exist_ok=True)
+        with open(os.path.join(STATE, "model-queue-last-busy"), "w") as f:
+            f.write(str(time.time()))
+    except Exception:
+        pass
+
+
+def _last_busy_ts():
+    try:
+        return float(open(os.path.join(STATE, "model-queue-last-busy")).read().strip())
+    except Exception:
+        return 0.0
 
 
 def push(kind, payload, prio=2, est_tokens=120):
@@ -197,6 +281,9 @@ def run_batch(tasks, gen=None, small=SMALL, big=BIG, stopper=None):
         return out
     tier3 = all(int(t.get("prio", 2)) == 3 for t in tasks)
     model, ctx = (big, BIG_CTX) if tier3 else (small, SMALL_CTX)
+    if tier3 and model_size_gb(small) > 0:
+        # 大档批窗开跑前先卸小档：同驻即换页（实测两档合计 13GB）。这是"4B 让位 9B"的落点。
+        stopper(small)
     for t in tasks:
         kind = t.get("kind")
         if kind == "classify":
@@ -243,6 +330,13 @@ def stats(extra=None):
          "done_today": len(td),
          "failed_today": sum(1 for r in td if r.get("state") == "FAILED"),
          "swap_mb": mem()[0], "free_mb": mem()[1], "ts": _now()}
+    # free_mb 只是 vm_stat 自由页，不是"还能装多少"——展示层拿它当可用内存会误判
+    # （实锚：自由页 2.5GB 而真实可用 15GB）。能判装载的读数单独给 available_gb。
+    try:
+        import mem_gate as M
+        s["available_gb"] = round(float(M.available_gb()), 1)
+    except Exception:
+        s["available_gb"] = None
     old = {}
     if os.path.exists(STATS):
         try:
@@ -269,16 +363,36 @@ def work_once(min_batch=5, max_batch=12, force_p3=False, gen=None):
         return 0, 0.0, "DEFER_COLLECT"
     batch = pop_batch(min_batch=min_batch, max_batch=max_batch)
     if not batch:
+        # 队列空 = 真空转：把小档卸掉再走，别让 4B 闲着占 4.1GB
+        # （CEO 2026-11-29「4b 没干活就卸掉用 9b」）。空转仍记 IDLE，不造假负载。
+        reap_if_idle(log=lambda *a, **k: None)
         return 0, 0.0, "IDLE"
     if all(int(t.get("prio", 2)) == 3 for t in batch) and not force_p3:
         tight, why = pressure()
         if tight:
             return 0, 0.0, "P3_DEFERRED(%s)" % why
     t0 = time.time()
+    _busy_mark()
     outs = run_batch(batch, gen=gen)
     busy = time.time() - t0
+    _busy_mark()
     finish(batch, outs)
     return len(batch), busy, "OK"
+
+
+def _reap_probe(has_pending, age_min):
+    """自检用：在临时队列上验 reap_if_idle 的两个方向（会卸 / 不许卸）。"""
+    g = globals()
+    saved = (_read, _last_busy_ts, model_size_gb, _stop)
+    try:
+        g["model_size_gb"] = lambda m=None: 4.0 if m == SMALL else 0.0
+        g["_last_busy_ts"] = lambda: time.time() - age_min * 60
+        g["_read"] = lambda p: ([{"id": "p", "prio": 1, "state": "QUEUED"}] if has_pending else [])
+        g["_stop"] = lambda m: None
+        return reap_if_idle(log=lambda *a, **k: None)
+    finally:
+        (g["_read"], g["_last_busy_ts"],
+         g["model_size_gb"], g["_stop"]) = saved
 
 
 def self_test():
@@ -334,14 +448,22 @@ def self_test():
                                    )
     cases.append(("发车成功", n3 == 5 and note3 == "OK"))
 
-    # 6b 批窗跑完必须 stop 大档（注入 stopper 观察调用）
+    # 6b 批窗跑完必须 stop 大档；且小档驻留时必须先让位（CEO：4B 没干活就卸掉换 9B）
     called = []
     for i in range(5):
         push("judge", "w%d" % i, prio=3)
-    run_batch(pop_batch(min_batch=5), gen=lambda *a, **k: ("ok", 5),
-              stopper=lambda m: called.append(m))
-    cases.append(("批窗跑完必须 stop 大档", called == [BIG]))
+    with mock.patch.object(sys.modules[__name__], "model_size_gb",
+                           lambda m=None: 4.0 if m == SMALL else 0.0):
+        run_batch(pop_batch(min_batch=5), gen=lambda *a, **k: ("ok", 5),
+                  stopper=lambda m: called.append(m))
+    cases.append(("小档先让位、批窗跑完 stop 大档", called == [SMALL, BIG]))
     _write(QUEUE, [r for r in _read(QUEUE) if int(r.get("prio", 2)) != 3])
+
+    # 6c 空转超时 → 卸小档；队列有 P1/P2 待办 → 不许卸
+    cases.append(("小档空转超时被卸",
+                  _reap_probe(has_pending=False, age_min=60) is True))
+    cases.append(("有待办不许卸小档",
+                  _reap_probe(has_pending=True, age_min=60) is False))
 
     # 7 落盘：DONE 里 5 条且队列清空
     cases.append(("已完成必须落盘", len(_read(DONE)) == 5

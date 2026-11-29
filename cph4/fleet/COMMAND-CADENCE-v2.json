@@ -582,6 +582,23 @@
    "output": "state/fact-check.json",
    "accept": "每条越界候选有 VERIFIED/STALE 回执",
    "on_fail": "无网一律 UNVERIFIED，不许判假"
+  },
+  {
+   "id": "T33",
+   "domain": "算力",
+   "stage": "modelqueue",
+   "period_s": 300,
+   "phase_s": 120,
+   "actor": "rule",
+   "action": "本地模型排单（独立 launchd 消费者，60s 一拍）：P1/P2 用小档，攒够 P3 先卸小档再上 9B，跑完即卸，空转卸小档",
+   "input": [
+    "state/model-queue.jsonl",
+    "内存闸(可用内存+换页速率)"
+   ],
+   "output": "cph4/fleet/state/model-queue-done.jsonl",
+   "accept": "队列空时记 IDLE 且小档不驻留；P3 跑完大档已 stop",
+   "on_fail": "连两轮 P3_DEFERRED 记 E-MEM；连续失败 3 次进 BLOCKER 台账",
+   "timer": "com.fluxgroup.modelqueue"
   }
  ],
  "schedule_rules": {

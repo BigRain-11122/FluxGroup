@@ -1,5 +1,23 @@
 # 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
 
+- **2026-11-29** # 2026-11-12 运行周报：满负荷规则执行与死角 → [brain-fleet-ops-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-fleet-ops-2026-11-29.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-29** # 2026-11-19 竞品拆解：BigStream 生产线断点预警 → [brain-recon-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-recon-2026-11-29.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-29** # 2026-10-30 推进清单 → [brain-voicebank-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-voicebank-2026-11-29.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-29** # 2026-11-23 漫剧解堵排产令 → [brain-bigstream-drama-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-bigstream-drama-2026-11-29.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-29** # 2026-11-24·短剧线日报 → [brain-bigstream-duanju-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-bigstream-duanju-2026-11-29.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-29** # 2026-11-16 → [brain-bigstream-mv-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-bigstream-mv-2026-11-29.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
 - **2026-11-20** # 2026-11-12 → [brain-fleet-ops-2026-11-20.md](/cph4/fleet/rt/control/receipts/brain-fleet-ops-2026-11-20.md)
 # 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
 

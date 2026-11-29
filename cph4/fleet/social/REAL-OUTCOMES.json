@@ -1,12 +1,12 @@
 {
- "ts": "2026-11-27T22:51:32",
- "posts_with_rpid": 29,
- "visible": 0,
- "invisible": 6,
- "unknown": 23,
- "visible_rate_of_known": 0,
- "likes_total": 0,
- "with_replies": 0,
- "attribution_incomplete": 20,
+ "ts": "2026-11-29T18:31:44",
+ "posts_with_rpid": 58,
+ "visible": 21,
+ "invisible": 33,
+ "unknown": 4,
+ "visible_rate_of_known": 39,
+ "likes_total": 3,
+ "with_replies": 5,
+ "attribution_incomplete": 39,
  "note": "visible_rate 的分母只含 known（判得出的）；unknown 单列，不许当不可见"
 }

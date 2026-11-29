@@ -1,33 +1,33 @@
 {
  "src": "cph4/fleet/social/corpus/human/own_collected.jsonl",
- "src_sha": "d6a6eba3a9bf90a4",
- "train": 787,
- "valid": 87,
- "avg_len": 22.8,
+ "src_sha": "78e46b2821f08605",
+ "train": 809,
+ "valid": 88,
+ "avg_len": 22.7,
  "dropped": {
-  "dup": 239,
-  "len": 8575,
-  "bad": 113,
+  "dup": 9151,
+  "len": 9447,
+  "bad": 121,
   "use": 0,
-  "ai_smell": 2977,
+  "ai_smell": 3022,
   "ai_smell_why": {
-   "AI 腔": 2977
+   "AI 腔": 3022
   },
-  "human": 68379,
-  "taste": 16330,
-  "near_dup": 84,
+  "human": 71112,
+  "taste": 17049,
+  "near_dup": 85,
   "phrase_dull": 0,
-  "seg_over": 1495,
-  "backfill": 248,
-  "short_topup": 257,
-  "voice_topup": 51,
-  "emoji_cap": 34
+  "seg_over": 1634,
+  "backfill": 256,
+  "short_topup": 263,
+  "voice_topup": 52,
+  "emoji_cap": 33
  },
  "seed": 20261117,
  "valid_ratio": 0.1,
  "by_len": {
-  "s": 163,
-  "m": 371,
-  "l": 340
+  "l": 344,
+  "m": 385,
+  "s": 168
  }
 }

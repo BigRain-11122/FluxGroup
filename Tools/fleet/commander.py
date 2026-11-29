@@ -192,6 +192,23 @@ def main():
     L.append("3. 空壳卡累计隔离 %d 张（越少越好，涨了就是造卡器又出错）" % len(defects))
     L.append("")
 
+    # 本地模型排班（CEO 2026-11-29「排队、4b 没干活就卸掉用 9b」）：
+    # 只读 model_queue 自己落的 stats，不在这里重算——展示层不许反过来触发评测。
+    mq = jload(os.path.join(ROOT, ".codely-cli", "state", "model-queue-stats.json"), {}) or {}
+    if mq:
+        L.append("## E2 本地模型（排队 / 谁在干活）")
+        L.append("")
+        bp = mq.get("by_prio") or {}
+        L.append("1. 排队 %d（P1=%s P2=%s P3=%s）｜今日完成 %s 失败 %s"
+                 % (mq.get("queued", 0), bp.get(1, 0), bp.get(2, 0), bp.get(3, 0),
+                    mq.get("done_today", 0), mq.get("failed_today", 0)))
+        L.append("2. 忙时 %ss｜可用内存 %s GB｜swap 残留 %.0fMB（残留不是红线，换页速率才是）"
+                 % (round(float(mq.get("busy_seconds_today") or 0)),
+                    mq.get("available_gb") if mq.get("available_gb") is not None else "?",
+                    float(mq.get("swap_mb") or 0)))
+        L.append("3. 档位规则：P1/P2 用小档；攒够 P3 先卸小档再上 9B；批窗跑完即卸")
+        L.append("")
+
     L.append("## F 需要 CEO 的（≤3 条，其余自决）")
     L.append("")
     ceo = []

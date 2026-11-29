@@ -50,3 +50,14 @@
 {"ts": "2026-11-29T17:00:14", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 27}
 {"ts": "2026-11-29T17:09:13", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 366, "title_median": 21.0, "title_with_num_pct": 36, "title_question_pct": 22, "body_median": 95.0, "top_openers": [["发布", 11], ["回归", 10], ["如何", 10], ["​ ", 8], ["新 ", 8]]}}
 {"ts": "2026-11-29T17:09:46", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 22}
+{"ts": "2026-11-29T17:14:53", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 388, "title_median": 21.0, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95.0, "top_openers": [["发布", 11], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
+{"ts": "2026-11-29T17:45:48", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 2}
+{"ts": "2026-11-29T18:15:50", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 390, "title_median": 21.0, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95.0, "top_openers": [["发布", 12], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
+{"ts": "2026-11-29T18:48:06", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 1}
+{"ts": "2026-11-29T19:18:08", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 391, "title_median": 21, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95, "top_openers": [["发布", 12], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
+{"ts": "2026-11-29T19:49:21", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 1}
+{"ts": "2026-11-29T20:19:23", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 392, "title_median": 21.0, "title_with_num_pct": 34, "title_question_pct": 25, "body_median": 95.0, "top_openers": [["发布", 13], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
+{"ts": "2026-11-29T20:50:18", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 4}
+{"ts": "2026-11-29T21:20:22", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 396, "title_median": 21.0, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95.0, "top_openers": [["发布", 13], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
+{"ts": "2026-11-29T21:51:42", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 1}
+{"ts": "2026-11-29T22:21:47", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 397, "title_median": 21, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95, "top_openers": [["发布", 14], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}

@@ -1,23 +1,23 @@
 {
  "src": "cph4/fleet/social/corpus/human/own_collected.jsonl",
- "src_sha": "d240b1d69543fd6e",
+ "src_sha": "34a4c1395a5ee04d",
  "train": 381,
  "valid": 41,
  "avg_len": 18.5,
  "dropped": {
-  "dup": 8364,
-  "len": 9238,
-  "bad": 120,
+  "dup": 9151,
+  "len": 9475,
+  "bad": 121,
   "use": 0,
-  "ai_smell": 3006,
+  "ai_smell": 3026,
   "ai_smell_why": {
-   "AI 腔": 3006
+   "AI 腔": 3026
   },
-  "human": 70313,
-  "taste": 16892,
+  "human": 71274,
+  "taste": 17087,
   "near_dup": 85,
   "phrase_dull": 0,
-  "seg_over": 1602,
+  "seg_over": 1643,
   "backfill": 50,
   "short_topup": 97,
   "voice_topup": 11

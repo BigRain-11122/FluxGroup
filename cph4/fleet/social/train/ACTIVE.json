@@ -1,7 +1,7 @@
 {
  "run": "",
  "dataset": "",
- "why": "出稿完成，切回基座",
- "switched_at": "2026-11-27T20:17:33",
- "mode": "base"
+ "why": "段 peer_pro 出稿：+7.1 分（n=30）",
+ "switched_at": "2026-11-29T12:51:11",
+ "adapter": "cph4/fleet/social/train/RUNS/20261120-152218/ckpt300"
 }

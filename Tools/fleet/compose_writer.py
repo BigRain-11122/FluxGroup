@@ -47,10 +47,49 @@ def _clean(s, max_len=60):
     return s.strip("，、；： ")
 
 
+# 写作档：默认走大档（9B）。CEO 2026-11-29「4b 没干活就卸掉用 9b」——
+# 4B 在三种打法下都会新增事实外内容（空间/车重/操控），这是能力上限不是 prompt 问题。
+# 大档被内存闸拦下时降回驻留档，但**必须在产物里写明用了哪档**，不许悄悄降级。
+WRITE_SEAT = os.environ.get("WRITE_SEAT", "big")
+_SEAT = {"choice": None, "why": ""}
+
+
+def _seat():
+    """决定这一篇用哪档：优先大档，换不上就降回驻留档并记下原因。"""
+    if _SEAT["choice"]:
+        return _SEAT["choice"], _SEAT["why"]
+    if WRITE_SEAT != "big":
+        _SEAT.update(choice="resident", why="WRITE_SEAT=%s" % WRITE_SEAT)
+        return _SEAT["choice"], _SEAT["why"]
+    try:
+        import model_queue as Q
+        ok, why = Q.ensure(Q.BIG)
+        _SEAT.update(choice="big" if ok else "resident", why=why)
+    except Exception as e:
+        _SEAT.update(choice="resident", why="队列不可用：%s" % str(e)[:40])
+    return _SEAT["choice"], _SEAT["why"]
+
+
+def seat_used():
+    """给上层写台账用：这一篇实际跑的档位与原因。"""
+    return _SEAT["choice"] or WRITE_SEAT, _SEAT["why"]
+
+
+def release():
+    """跑完即卸大档（实测长文会把 runner 从 4.1GB 撑到 12GB，不 stop 不回落）。"""
+    if _SEAT.get("choice") == "big":
+        try:
+            import model_queue as Q
+            Q._stop(Q.BIG)
+        except Exception:
+            pass
+
+
 def _gen(prompt, n=80, model=None):
     import llm_client as L
-    r = L.generate(prompt, cls="resident", keep_alive="10m",
-                   num_predict=n, timeout=180, think=False)
+    seat, _why = _seat()
+    r = L.generate(prompt, cls=seat, keep_alive=("5m" if seat == "big" else "10m"),
+                   num_predict=n, timeout=300 if seat == "big" else 180, think=False)
     if not r.get("ok"):
         return None
     return _clean(r.get("text") or "")
@@ -91,10 +130,19 @@ def dedupe_facts(facts, thresh=0.6):
 
 
 def build(title, facts, log=print):
-    """三句由 4B 写，结构由代码给。失败就返回 None（上层报 DEFICIENT，不硬发）。"""
+    """三句话由本地模型写，结构由代码给。失败就返回 None（上层报 DEFICIENT，不硬发）。"""
     facts = dedupe_facts(facts)
     if len(facts) < 2:
         return None
+    _SEAT.update(choice=None, why="")     # 每篇重新判档，不吃上一篇的缓存
+    try:
+        return _build(title, facts, log)
+    finally:
+        release()                          # 跑完即卸大档，别占着 9.5GB
+        log("[writer] 用档 %s（%s）" % seat_used())
+
+
+def _build(title, facts, log=print):
     fact_lines = ["%s（据 %s）" % (f["claim"], f["source"]) for f in facts]
     ctx = "\n".join("- " + x for x in fact_lines)
 
