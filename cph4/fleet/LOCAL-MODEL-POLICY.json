@@ -51,10 +51,10 @@
    "model": "qwen3.5:9b-mlx",
    "cost_gb": 9.5,
    "num_ctx": 8192,
-   "keep_alive": "2m",
+   "keep_alive": "10m",
    "resident": true,
    "measured_tok_s": "20-24.6",
-   "_keep_alive_why": "MLX 档绝不能写 0（会卡在 Stopping 再也加载不上），常驻用 10m；闲置回收交给 worker 到期与主控脉，不用 0 表达",
+   "_keep_alive_why": "9B 重载约 40 秒；2m 会在批量出稿时反复卸载重载（2026-11-29 实测：四并发 4.6s 但冷启要 39s 级），改 10m",
    "_shape_why": "2026-11-17：32768→8192（长文任务单次请求再抬 ctx），keep_alive 10m→2m。批次窗口用法=一轮里把难任务攒成队列一次换入跑完，摊掉 20-40s 冷加载；滞留 2m 让连续批不重载。判卷质量口径不变（同黄金集 6/6）。"
   },
   "_keepalive_why": "非驻留档必须 keep_alive=0：写 1m 会让 qwen3.5:2b 悄悄占住内存，而 budget.resident_set 只含 resident+big+embedding，同一事实两处判据打架（model_plan E-KEEPALIVE 每轮报红）。MLX 档是唯一例外——它不能用 0（会卡 Stopping），所以 MLX 档一律常驻且写明 keep_alive。",
@@ -63,12 +63,13 @@
    "model": "qwen3.5:9b-mlx",
    "cost_gb": 8.9,
    "num_ctx": 8192,
-   "keep_alive": "20m",
+   "keep_alive": "2m",
    "reserved": true,
    "lane": "gzh",
    "_concurrency": "训练期不可共存：2026-11-18 实锚 9B 一进 9GB 训练就被换出（rss 3.9→0.43GB）。所以本档必须拿 gpu_lease('gzh') 独占窗口再加载，写完即卸或让 20m keep_alive 自然回收。",
    "_yield": "训练侧开训前已判 practice_due 与白天活动让路；gzh 拿不到租约就 DEFER 记原因，不许空转假装写过。",
-   "_measured": "待标定：首次成稿后把 tokens/s 与闸通过率回填这里，没有实测数就不写数。"
+   "_measured": "待标定：首次成稿后把 tokens/s 与闸通过率回填这里，没有实测数就不写数。",
+   "_hold_why": "2026-11-28 实锚：keep_alive=20m 让 9B 常驻 9.13GB，swap 涨到 4.3GB，公众号线的算力闸判定「需 3.3GB / 上限 2.8GB」于是连续排队（00:12 记 QUEUED）。出稿是突发任务，写完就该卸。"
   }
  },
  "accept_upgrade": {
@@ -460,5 +461,82 @@
    "qwen3:8b": "5/6"
   },
   "verdict": "9B 严格优于 8B（质量 +1/6、速度持平），8B 因此退出 big 档；9B 入常驻集，冷加载 20-40s 不再付。"
+ },
+ "unified_memory_plan_32gb": {
+  "_why": "CEO 2026-11-29 问「32G 统一内存装什么模型最聪明能赋能所有需求」。按实测定的组合，不按'越大越好'：9B 在 8192 上下文驻留 8.38GB、单实例默认 4 路并行（2/4 并发总耗时都 ≈ 4.6-4.7s，swap 不涨）；本机系统+应用+训练占 13-14GB，模型区约 17GB。",
+  "_measured_20261129": {
+   "qwen3.5:9b-mlx": {
+    "resident_gb": 8.38,
+    "num_ctx": 8192,
+    "single_s": 4.7,
+    "two_parallel_s": 4.7,
+    "four_parallel_s": 4.6,
+    "swap_delta_gb": 0.0
+   },
+   "max_distinct_9b_copies": 2,
+   "three_copies": "不可行：25GB，必然大量换页"
+  },
+  "steady_state": [
+   {
+    "role": "写稿与复杂问答",
+    "model": "qwen3.5:9b-mlx",
+    "gb": 8.4,
+    "keep_alive": "10m",
+    "num_ctx": 8192,
+    "parallel": 4,
+    "_why": "写稿要成句的中文与按论点卡改写；10 分钟而非 2 分钟——9B 重载约 40 秒，2 分钟会在批量出稿时反复卸载重载"
+   },
+   {
+    "role": "高频轻任务（分类/摘要/回复草稿/打标）",
+    "model": "qwen3.5:4b-mlx",
+    "gb": 3.7,
+    "keep_alive": "10m",
+    "num_ctx": 8192,
+    "parallel": 4,
+    "_why": "量大且要求快；重载只要 0.4 秒，不心疼"
+   },
+   {
+    "role": "语义判重与检索",
+    "model": "qwen3-embedding:0.6b",
+    "gb": 0.6,
+    "keep_alive": "always",
+    "_why": "知识库/品牌册/语料去重都靠它，常驻最划算"
+   }
+  ],
+  "total_gb": 12.7,
+  "headroom_gb": "约 4-5GB 给系统波动与短时峰值",
+  "on_demand": [
+   {
+    "model": "qwen3.5:2b",
+    "when": "9B 与 4B 都忙且只要一句判定时",
+    "gb": 2.9
+   },
+   {
+    "model": "qwen3:4b",
+    "when": "A/B 对照（llamacpp 引擎），不常驻",
+    "gb": 2.3
+   },
+   {
+    "model": "qwen2.5:0.5b",
+    "when": "内存告急时的兜底分类",
+    "gb": 0.4
+   }
+  ],
+  "ram_ladder_when_tight": [
+   "9B + 4B + embedding = 12.7GB（正常）",
+   "9B + embedding = 9.0GB（要跑训练前）",
+   "4B + embedding = 4.3GB（训练中/内存告急）",
+   "embedding only = 0.6GB（只剩判重）"
+  ],
+  "env_recommend": {
+   "OLLAMA_NUM_PARALLEL": "4（实测四并发与其他线并行都够；提到 6-8 会多分 KV，8k 上下文每路约 0.4-0.5GB）",
+   "OLLAMA_MAX_LOADED_MODELS": "3（9B+4B+embedding）",
+   "_note": "改环境变量后必须重启 Ollama.app；它不继承 launchctl setenv，用 ps -E 验证才作数"
+  },
+  "_donot": [
+   "不要为并发装第二份 9B：并行槽已覆盖，第二份只换 swap",
+   "不要常驻 35B-a3b：32GB 装不下（sealed 档仅存档）",
+   "训练与 9B 不同时驻留：训前按 ladder 卸到 4B+embedding"
+  ]
  }
 }
