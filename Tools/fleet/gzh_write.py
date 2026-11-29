@@ -45,6 +45,45 @@ SWAP_POLICY_DEFAULT = {"allow_9b": True, "max_swap_used_gb": 6.0,
                        "max_growth_mb": 1500}
 
 
+QUIET_FILE = os.path.join(ROOT, ".codely-cli", "state", "LANES-QUIET.json")
+
+
+def quiet_others(minutes=15, why="9B 出稿让路"):
+    """上 9B 前让别的线暂停（CEO 2026-11-29「你要上9b的时候可以把别人线线暂停让路」）。
+
+    三条边界：①自带到期时间，崩了也会自动失效；②名单里永不含自己与 ops；
+    ③只写文件不杀进程——正在跑的训练不会被腰斩，只影响下一拍是否开新活。
+    """
+    import datetime as _dt
+    rec = {"lanes": ["bili", "zhihu", "collect", "measure", "train"],
+           "until": (_dt.datetime.now() + _dt.timedelta(minutes=minutes)).isoformat(timespec="seconds"),
+           "by": "gzh", "why": why}
+    try:
+        os.makedirs(os.path.dirname(QUIET_FILE), exist_ok=True)
+        old = None
+        if os.path.exists(QUIET_FILE):
+            try:
+                old = json.load(open(QUIET_FILE, encoding="utf-8"))
+            except Exception:
+                old = None
+        if old and old.get("by") not in (None, "gzh"):
+            return False, "已有他人在让路（%s）" % old.get("by")   # 不抢别人的让路
+        json.dump(rec, open(QUIET_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return True, rec["until"]
+    except Exception as e:  # noqa: BLE001
+        return False, str(e)[:40]
+
+
+def unquiet():
+    """只清理自己写的让路记录。"""
+    try:
+        d = json.load(open(QUIET_FILE, encoding="utf-8"))
+        if d.get("by") == "gzh":
+            os.remove(QUIET_FILE)
+    except Exception:
+        pass
+
+
 def _swap_used_gb():
     """当前 swap 已用量（GB）。读不出来就返回 0，别让统计失败挡住出稿。"""
     try:
@@ -428,8 +467,13 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     deadline = time.time() + budget_s   # 2026-11-27 实锚：无预算时两轮烧了 59 分钟
     got, why = gpu_lease.acquire("gzh", ttl_s=1500, wait_s=420)
     if not got:
-        log("[算力] 让路：%s" % why)
-        return 3, {"why": "算力让路：" + why}
+        # 让路：先把别的线按到期时间停住，再等一次租约；本机是训练机，不改结构就会一直抢不到
+        q_ok, q_info = quiet_others(minutes=15, why="9B 出稿让路（%s）" % why)
+        log("[算力] 让路：%s｜让路文件：%s" % (why, "已写（到 %s）" % q_info if q_ok else q_info))
+        got, why2 = gpu_lease.acquire("gzh", ttl_s=1500, wait_s=180)
+        if not got:
+            log("[算力] 仍拿不到：%s（下一拍再试）" % why2)
+            return 3, {"why": "算力让路：" + why2}
     try:
         make_room(seat_model, log=log)
         log("[算力] 席位 %s → %s ｜ 可用内存 %dMB" % (SEAT, seat_model, mem_free_mb()))
@@ -522,6 +566,7 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
         return 2, last or {"why": "未出稿"}
     finally:
         gpu_lease.release("gzh")
+        unquiet()
 
 
 BOLD_LINE = re.compile(r"^\*\*(.{2,40}?)\*\*\s*$")
@@ -864,6 +909,12 @@ def load_thesis(dirpath):
         if m and len(re.sub(r"\s", "", m.group(1))) >= 8:
             got[lab] = m.group(1).strip()
     miss = [lab for lab in THESIS_LABELS if lab not in got]
+    # 可选段：段子/自嘲（CEO 2026-11-29「有段子」）。不参与五段完整性判定，
+    # 但一旦写了，就进提示词的"必须写进正文"清单——否则模型会把它当参考材料丢掉。
+    for opt in ("段子位", "段子", "自嘲"):
+        m = re.search(r"(?m)^\s*[#*>\-\s]*%s[^\n：:]{0,14}[：:]\s*(.+)$" % opt, t)
+        if m and len(re.sub(r"\s", "", m.group(1))) >= 8:
+            got.setdefault("段子", m.group(1).strip())
     return (got or None), miss
 
 
@@ -885,7 +936,8 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "【机制（正文必须讲出这一步，不许跳过）】%s\n"
         "【最强反例（必须写进去，并说明什么条件下仍坚持）】%s\n"
         "【代价（这个取舍牺牲了什么）】%s\n"
-        "【自验（读者自己怎么做）】%s\n\n"
+        "【自验（读者自己怎么做）】%s\n"
+        "%s\n"
         "【身份边界】你是设计师，不是工艺工程师：技术只做常识级解释（这一层干什么、"
         "观感为什么变），不写工艺参数（温度/压力/膜厚微米/秒数）、不写产线流程、不编厂内细节。\n"
         "【读者】普通车主与准备买车的人。术语一律换成日常说法；每 200 字至少一处"
@@ -893,13 +945,22 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "句子短，一段一件事。深奥＝不合格。\n\n"
         "【任务边界】\n"
         "1. 只做语言：分节、断句、把术语换成读者能懂的说法。\n"
+        "1a. **开篇第一句不超过 30 字，必须落到一个具体物（车顶/门板/中控/屏幕/座椅）并带一个反差**，"
+        "让读者停半秒；不许从背景或年代讲起。\n"
+        "1b. 论点卡里如果有「段子」或「自嘲」那一行，**必须写进正文**，用类比、自嘲或反差三法之一；"
+        "不许堆网络热词。\n"
+        "1c. 结尾**必须**出现一句第一人称判断，句式写死为下面之一："
+        "「我选…，宁可…也不…」「我建议…」「我的看法是…」。没有这一句视为没写完，闸会直接判红。\n"
         "2. **不许新增任何事实、数字、标准编号、品牌案例**——论点卡里没有的一律不写。\n"
         "3. 不许写「我摸过/我拆过/我试驾过」这类亲历；要写必须论点卡里已写明。\n"
         "4. 小标题%s，断言式短句，禁止疑问句；每段 40-90 字。\n"
         "5. 篇幅 %s 字；结尾一句明确取舍，不写总结段。\n"
         "6. 只输出文章本身：第一行 Markdown 一级标题，不要解释、不要前后缀。\n"
         % (wk, topic, brand_block(topic) + bank_block(topic), thesis["主张"], thesis["机制"], thesis["反例"],
-           thesis["代价"], thesis["自验"], heads, span)
+           thesis["代价"], thesis["自验"],
+           ("【必须写进正文的段子（原意保留，可换说法）】" + thesis["段子"] + "\n")
+           if thesis.get("段子") or thesis.get("自嘲") else "",
+           heads, span)
     )
 
 

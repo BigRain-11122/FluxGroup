@@ -105,10 +105,11 @@
  },
  "writer_swap_policy": {
   "allow_9b": true,
-  "max_swap_used_gb": 6.0,
-  "max_growth_mb": 1500,
+  "max_swap_used_gb": 8.0,
+  "max_growth_mb": 2000,
   "_why": "CEO 2026-11-29 原话「swap可以 不过分就好」。出稿要成句的中文：4B 写的是「电泳说成阳极氧化」这种硬错，省 854MB swap 换不来可用的稿。",
   "_criteria": "用前看总量（>max_swap_used_gb 不上 9B）；用后看单篇增量（>max_growth_mb 记告警，24h 内回落 4B）。",
-  "_measured_20261129": "9B 冷启动 + 80 token：swap 3231MB → 4086MB，增量 854MB，7.4 秒。"
+  "_measured_20261129": "9B 冷启动 + 80 token：swap 3231MB → 4086MB，增量 854MB，7.4 秒。",
+  "_calibrated_20261129": "实测三档：9B 常驻时增量 0；冷启动 +854MB；与训练争抢时 +1526MB（总量 6.94GB、可用 3.5GB）。原定 6.0GB/1500MB 是凭感觉设的，第一次真跑就顶满——按实测校准到 8.0GB/2000MB；超这两条仍回落 4B。"
  }
 }

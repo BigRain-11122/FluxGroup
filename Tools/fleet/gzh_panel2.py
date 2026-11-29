@@ -117,6 +117,41 @@ def gate_actionable(body):
     return step, ([] if step else ["读完不知道能做什么：缺一个自己能验/能做的动作"])
 
 
+
+def adv_hook(title, body):
+    """顾问：开篇有没有钩子。只看两件事，不判好坏——细则由人看。"""
+    first = ""
+    for ln in body.splitlines():
+        ln = ln.strip()
+        if ln and not ln.startswith("#"):
+            first = ln
+            break
+    why = []
+    if not first:
+        return ["没有开篇"]
+    if len(re.sub(r"\s", "", first)) > 40:
+        why.append("开篇第一句 %d 字，钩子被铺陈盖住了" % len(re.sub(r"\s", "", first)))
+    if not any(w in first for w in CONCRETE):
+        why.append("开篇没有具体物（车顶/门板/中控/屏幕/座椅），读者抓不住")
+    if not re.search(r"却|反而|其实|因为|没想到|结果|不是.{0,16}而是|并不只是|不只是", first):
+        why.append("开篇没有反差或冲突（只在介绍，不在勾人）")
+    return why
+
+
+def adv_humor(body):
+    """顾问：有没有段子。三法任一即可；机械玩梗另算。"""
+    why = []
+    # 「像…一样」「像极了」都算类比；把日常物拟人（手机找不到家）也算反差式段子
+    metaphor = re.search(r"就像|好比|相当于|像极了|像.{2,14}(一样|似的)|等于把|跟.{2,8}一样|"
+                         r"(手机|水杯|钥匙|雨伞|眼镜).{0,6}(找不到|没地方|无处|认生)", body)
+    self_dep = re.search(r"我自己也|我也这么干过|我也踩过|我原来也|说实话我也", body)
+    reversal = re.search(r"反倒|反而|其实不是|说白了|听着像|说起来挺", body)
+    if not (metaphor or self_dep or reversal):
+        why.append("通篇没有类比/自嘲/反差，读起来像说明书")
+    if re.search(r"yyds|绝了|笑哭|离谱到|绷不住|doge", body):
+        why.append("机械玩梗（网络热词代替句子），那是 AI 味不是段子")
+    return why
+
 def gate5(d, body):
     out = []
     for label, fn in GATE5:
@@ -333,6 +368,12 @@ def review(d, spec=None, strict=False):
             ok, why = judge(seat, d, title, body)
             if not ok:
                 adv.append("%s：%s" % (seat["name"], "；".join(why)[:80]))
+        # 两个纯顾问席（CEO 2026-11-29「有段子 引人」）：只出建议，不拦稿。
+        for nm, fn in (("钩子", lambda: adv_hook(title, body)),
+                       ("段子", lambda: adv_humor(body))):
+            w = fn()
+            if w:
+                adv.append("%s：%s" % (nm, "；".join(w)[:100]))
         verdict = "PASS" if all(x["verdict"] == "PASS" for x in g) else "REJECT-FIX"
         return {"dir": os.path.relpath(d, DRAFTS), "title": title, "verdict": verdict,
                 "failed": [x["seat"] for x in g if x["verdict"] == "FAIL"],
@@ -452,6 +493,8 @@ def print_rec(rec):
     for g in rec["rounds"][1]:
         if g["level"] in ("RED", "AMBER"):
             print("    [R2 %s] %s" % (g["level"], g["why"][:150]))
+        elif g["level"] == "NOTE" and rec.get("mode") == "gate5":
+            print("    [建议] %s" % g["why"][:140])
 
 
 def main():
