@@ -95,7 +95,7 @@
         "port": 8788,
         "need": "gpu-model",
         "exclusive": true,
-        "queue_timeout_s": 600,
+        "queue_timeout_s": 150,
         "ttl_s": 3600
       }
     },

@@ -466,7 +466,7 @@ def h_bili(lane, ctx):
     rows = read_jsonl(UA_LEDGER, 1200)
     due = bili_due(rows)
     if not due:
-        return _res("SKIP", "两个号都不在各自的会话窗口（一天 6-8 场/号，不硬刷）")
+        return _res("SKIP", "两个号都不在各自的会话窗口（每号 10-12 场/天，不硬刷）")
     bad = account_health(rows)
     due = [d for d in due if not bad.get(d["alias"])]
     if not due:
@@ -992,7 +992,7 @@ def tick(lid, dry=False, ctx=None, persist=True):
             ctx.dry = True
         # 不在会话窗口就直接收手：先占槽再判断窗口会让别的线白等（bili 5 分钟一拍）。
         if lid == "bili" and not ctx.session:
-            res = _res("SKIP", "两个号都不在各自的会话窗口（7-9 场/号/天，不硬刷）")
+            res = _res("SKIP", "两个号都不在各自的会话窗口（每号 10-12 场/天，不硬刷）")
             res.update({"lane": lid, "ts": iso(), "dry": bool(ctx.dry),
                         "facts": {k: v for k, v in ctx.facts.items() if k != "why"}})
             if persist:
