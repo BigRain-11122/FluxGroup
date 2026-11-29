@@ -236,6 +236,14 @@ def brand_block(topic):
                 lines.append("本题点名了%s：可用角度=%s；注意=%s；状态=%s"
                              % (b["name"], ang or "（无）", b.get("注意") or "写前核事实",
                                 b.get("状态")))
+        # 消失的品牌不是禁入对象（CEO 2026-11-29「那些消失的品牌可以成为一个系列」）：
+        # 它们是历史题，写事实与设计遗产，不嘲讽、不评财务纠纷。
+        for b in reg.get("defunct") or []:
+            if b.get("name") and b["name"] in (topic or ""):
+                lines.append("本题是历史品牌%s（存续 %s）：设计遗产=%s；写前必核=%s；"
+                             "只写公开可查的事实与设计取舍，不嘲讽、不评财务纠纷、不写内幕。"
+                             % (b["name"], b.get("存续") or "?", b.get("设计遗产") or "（无）",
+                                b.get("写前必核") or "年份与车型"))
         lines.append("年份、创始人、代表车型、销量这类事实，写前必须临场核一次；核不到就不写。")
         return "\n".join(lines) + "\n"
     except Exception:

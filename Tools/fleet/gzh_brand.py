@@ -42,7 +42,7 @@ def load(path=None):
 def brand_names(reg=None):
     reg = reg or load()
     out = []
-    for b in reg.get("brands") or []:
+    for b in (reg.get("brands") or []) + (reg.get("defunct") or []):
         out.append((b["name"], b.get("en") or "", b.get("状态") or "reference"))
     return out
 
