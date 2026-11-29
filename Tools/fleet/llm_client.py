@@ -475,11 +475,16 @@ def lora_comment_prompt(title, desc="", i=0, seg=None, brief=""):
     ins += ("\n这些词最多偶尔带一个（八条里最多一条带，别每条都带）：绝了、氛围感、质感、干货、"
             "拉满、封神、爱了、绝美、高级感。表情符号同理：偶尔一个可以，别堆。"
             "别用\"首先/然后/之后\"这类连接词。")
+    # 2026-11-29：开头词是当前最大单项拒稿（opening-dup，历史 74 次，多为「那个…」）。
+    # 闸的口径是"同开头 2 字在最近 20 条里出现 ≥3 次就丢"，属于反模板的硬伤；
+    # 治法是别让模型习惯性用同一批起手，而不是放宽闸。
+    ins += ("\n不要用「那个」「这波」「这期」开头——最近发过太多次了。"
+            "直接说你看到的那一处：画面、动作、声音、节奏，任选一个开始。")
     ins += _EMOJI_RULE
     # 真实样本（few-shot）：小模型的腔调靠样本改，不靠形容词。样本取自 6 万条真实评论里
     # PASS 的部分，按 B 站自己的分类（提问/夸奖/挑刺/玩梗/共鸣/打卡）分组，按候选序号轮换，
     # 这样 8 条候选不会长成同一个样（2026-11-22 CEO「策略可以多元化…不要这么讲话」）。
-    ins += voice_block(i=i, title=title)
+    ins += voice_block(i=i, title=title, with_band=False)   # 字数由调用方统一给
     # 角度随机：固定 i%8 会让"第 1 条永远说画面、第 8 条永远带表情"，
     # 换条视频还是同序，等于半个模板。用 (标题+序号) 做种子，不同视频取到不同角度。
     import random as _rnd
@@ -615,8 +620,12 @@ def voice_band(i=0, title=""):
     return int(band[0]), int(band[1])
 
 
-def voice_block(i=0, title=""):
-    """按候选序号轮换一个说话原型，给 3 条真实样本 + 字数带。"""
+def voice_block(i=0, title="", with_band=True):
+    """按候选序号轮换一个说话原型，给 3 条真实样本（可选附字数带）。
+
+    2026-11-29：字数带由调用方统一给。lora_comment_prompt 之后再追加"只写 N-M 字"，
+    两处都给会互相打架（模型挑一个执行）：实锚提示词里同时出现"14–45 字"与"5-10 字"。
+    """
     spec = _voice_spec()
     arch = (spec.get("archetypes") or {})
     if not arch:
@@ -627,9 +636,11 @@ def voice_block(i=0, title=""):
     if not samples:
         return ""
     band = a.get("band") or [8, 30]
-    return ("\n下面是这条视频下真实用户的评论，只借用说话方式，不要照抄内容：\n"
-            + "\n".join("- " + s for s in samples)
-            + "\n这次按这个语气写一句，%d–%d 字。" % (int(band[0]), int(band[1])))
+    txt = ("\n下面是这条视频下真实用户的评论，只借用说话方式，不要照抄内容：\n"
+           + "\n".join("- " + s for s in samples))
+    if with_band:
+        txt += "\n这次按这个语气写一句，%d–%d 字。" % (int(band[0]), int(band[1]))
+    return txt
 
 
 def angle_for(title, k):
