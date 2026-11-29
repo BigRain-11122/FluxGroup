@@ -74,6 +74,7 @@ def _ensure_pw():
     os.execv(VENV_PY, [VENV_PY, os.path.abspath(__file__)] + sys.argv[1:])
 
 COOLDOWN_S = 1800          # 一次 403 冷静 30 分钟
+SOURCE_WAIT_S = 6 * 3600   # 被"数字无出处"挡回后，6 小时内不重写同一批料
 STOP_AFTER_403 = 2         # 连续两次 403 就停线报 CEO
 PAGE_WAIT_S = 8.0          # 每页停留（别抢，抢就是送人头）
 MAX_PAGES = 2              # 一拍最多问题页数
@@ -500,6 +501,58 @@ def concrete_items(text):
     return hits
 
 
+INDUSTRY = os.path.join(SOCIAL, "gzh", "ARTICLES-INDUSTRY.jsonl")
+
+
+def fact_sheet(topic, limit=10):
+    """从本地产业语料里抽「带数字且带出处」的句子，做成可用事实清单。
+
+    为什么这么做：4B 一被要求"有具体物"就开始编数字（12cm/30nits/90%）。
+    编数字比说空话更糟——看起来可核、实际无从核。堵不如给：
+    本地已有 326 篇产业语料（2.8MB），从中抽出真实句子，让模型只能引用不能创作；
+    每条都带出处，这样"据<出处>"是真能对上的。
+    """
+    import re
+    kws = [k for k in ("车机", "座舱", "屏幕", "中控", "内饰", "设计", "交互",
+                       "显示", "销量", "渗透", "芯片", "量产") if k in (topic or "")]
+    rows = []
+    try:
+        fh = open(INDUSTRY, encoding="utf-8")
+    except FileNotFoundError:
+        return []
+    with fh:
+        for ln in fh:
+            ln = ln.strip()
+            if not ln:
+                continue
+            try:
+                d = json.loads(ln)
+            except Exception:
+                continue
+            text = d.get("text") or ""
+            if not text:
+                continue
+            src = (d.get("source") or "").strip() or re.sub(
+                r"^https?://([^/]+).*$", r"\1", d.get("url") or "")
+            for s in re.split(r"[。！？\n]", text):
+                s = s.strip()
+                if not (18 <= len(s) <= 90) or not re.search(r"\d", s):
+                    continue
+                score = sum(1 for k in kws if k in s)
+                if score or not kws:
+                    rows.append((score, s, src))
+    rows.sort(key=lambda x: -x[0])
+    out, seen = [], set()
+    for _, s, src in rows:
+        if s in seen:
+            continue
+        seen.add(s)
+        out.append({"claim": s, "source": src})
+        if len(out) >= limit:
+            break
+    return out
+
+
 def write_draft(log=print):
     """写一篇答案草稿：本地 4B 生成 → 严谨闸 + 权威闸 → 落盘进人审。
 
@@ -514,15 +567,22 @@ def write_draft(log=print):
         import llm_client as L
     except Exception as e:
         return 1, "llm_client 不可用：%s" % str(e)[:40]
+    facts = fact_sheet(title, limit=8)
+    fact_block = ""
+    if facts:
+        fact_block = ("\n【可用事实｜只能引用这些数字，且必须写出处，不许自己造数】\n"
+                      + "\n".join("- %s（出处：%s）" % (f["claim"], f["source"]) for f in facts)
+                      + "\n")
     prompt = (
-        "你在知乎回答一个具体问题。问题/参考标题：%s\n参考摘要：%s\n\n"
+        "你在知乎回答一个具体问题。问题/参考标题：%s\n参考摘要：%s\n%s\n"
         "要求：\n"
         "1. 第一句直接给判断，不铺垫、不写「这个问题很好」。\n"
-        "2. 3 段以内，每段不超过 120 字；用具体物和具体数字说话（比例/尺寸/色值/交互步数）。\n"
-        "3. 只写你能负责的内容：不编标准编号、不编实测里程、不编「我曾参与某项目」。\n"
-        "4. 至少一句承认自己可能错在哪。\n"
-        "5. 结尾给明确取舍：什么情况下别听我的。\n"
-        "只输出正文，不要标题以外的解释。\n" % (title, excerpt))
+        "2. 3 段以内，每段不超过 120 字。\n"
+        "3. **数字只能用上面【可用事实】里的**；每用一个就写出处（如「据乘联会数据」「据 gasgoo」）。"
+        "上面没有的数字，一个都不许写。\n"
+        "4. 不编标准编号、不编实测里程、不编「我曾参与某项目」。\n"
+        "5. 至少一句承认自己可能错在哪；结尾给明确取舍：什么情况下别听我的。\n"
+        "只输出正文。\n" % (title, excerpt, fact_block))
     r = L.generate(prompt, cls="resident", keep_alive="10m", num_predict=700,
                    timeout=300, think=False)
     if not r.get("ok"):
@@ -543,12 +603,12 @@ def write_draft(log=print):
         return 1, "稿子过短（%d 字）" % len(text)
     if len(items) < 3:
         # 不硬发：把"具体物不足"如实记下来，留空给人。
-        return 1, "具体物不足（只有 %d 个：%s）——按纪律不出稿" % (
+        return 5, "具体物不足（只有 %d 个：%s）——按纪律不出稿" % (
             len(items), "/".join(sorted(items))[:40])
     bad = unsourced_numbers(text)
     if bad:
         # 编出来的数字比空话更糟：看起来可核、实际无从核。有就整篇不出。
-        return 1, "数字无出处（%d 个：%s）——按纪律不出稿，等接真资料" % (
+        return 5, "数字无出处（%d 个：%s）——按纪律不出稿，等接真资料" % (
             len(bad), "/".join(bad[:5]))
     os.makedirs(DRAFT_DIR, exist_ok=True)
     day = datetime.now().strftime("%Y-%m-%d")
@@ -599,7 +659,12 @@ def decide(st=None, now=None):
         return {"phase": "collect", "why": "选题库 %d/%d：先攒够再谈出稿" % (n_topics, TOPIC_TARGET)}
     if not st.get("learned_n") or st.get("learned_n") != len(_rows(ANSWERS)):
         return {"phase": "learn", "why": "样本变了（%d 条）：重学标题基线" % len(_rows(ANSWERS))}
+    left_src = SOURCE_WAIT_S - (now - float(st.get("source_wait_ts") or 0))
     if not draft_today():
+        if left_src > 0:
+            return {"phase": "idle",
+                    "why": "等真资料（%d 小时前被数字出处闸挡回）：不重试同一批料"
+                           % int((SOURCE_WAIT_S - left_src) // 3600)}
         return {"phase": "write", "why": "今天还没有答案草稿：按选题写一篇（进人审）"}
     if int(st.get("consecutive_403") or 0) == 0 and st.get("answer_ok"):
         return {"phase": "reply", "why": "问题页可用：写回复并送人审"}
@@ -652,9 +717,13 @@ def once(dry=False, log=print):
         return rc
     if d["phase"] == "write":
         rc, why = write_draft(log=log)
+        # rc=5 是"按纪律拒绝出版"（具体物不足/数字无出处），不是故障。
+        # 它也不许每拍重试：同一批料重写只会得到同样编造的数字，白烧 30 分钟一拍。
+        status = {0: "OK", 5: "BLOCKED-SOURCE"}.get(rc, "FAIL")
+        if rc == 5:
+            st["source_wait_ts"] = time.time()
         save_state(st)
-        _append(LEDGER, {"ts": iso(), "phase": "write",
-                         "status": "OK" if rc == 0 else "FAIL", "why": why})
+        _append(LEDGER, {"ts": iso(), "phase": "write", "status": status, "why": why})
         log("[zhihu] %s" % why)
         return rc
     if d["phase"] == "idle":
