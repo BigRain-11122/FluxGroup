@@ -142,6 +142,9 @@ def plan_session(minutes=18, seg="generic", rng=None, n_videos=None):
     steps = []
     t = 0.0
     n_like = n_talk = n_coin = n_fav = n_follow = 0
+    # 2026-11-29 实锚：4 条视频里连出 3 次赞+币+藏，一眼是机器。真人不会连着
+    # 两条都给三连——所以投币/收藏之间至少隔一条视频（i - last >= 2）。
+    last_coin_i = last_fav_i = -9
     for i, d in enumerate(dwells):
         steps.append({"t_min": round(t, 1), "act": "watch", "dwell_min": d, "idx": i + 1})
         t += d
@@ -150,9 +153,11 @@ def plan_session(minutes=18, seg="generic", rng=None, n_videos=None):
             n_like += 1
             steps.append({"t_min": round(t, 1), "act": "like"})
             # 一键三连：资深用户不会条条投币——只在"这条真值"时连投带藏（约两成）。
-            if rng.random() < 0.20 and n_coin < max_coin and n_fav < max_fav:
+            if (rng.random() < 0.20 and n_coin < max_coin and n_fav < max_fav
+                    and (i - last_coin_i) >= 2 and (i - last_fav_i) >= 2):
                 n_coin += 1
                 n_fav += 1
+                last_coin_i = last_fav_i = i
                 steps.append({"t_min": round(t, 1), "act": "coin"})
                 steps.append({"t_min": round(t, 1), "act": "fav"})
         elif r < 0.94 and n_talk < max_talk:
@@ -161,11 +166,13 @@ def plan_session(minutes=18, seg="generic", rng=None, n_videos=None):
             # 全是弹幕没有评论＝只点赞的机器人；之前每场约 1 条评论，太慢。
             steps.append({"t_min": round(t, 1), "act": "danmaku" if rng.random() < 0.55 else "comment"})
         # 单独投币/收藏很少（资深用户的硬币是稀缺资源），关注更少
-        if rng.random() < 0.05 and n_coin < max_coin:
+        if rng.random() < 0.05 and n_coin < max_coin and (i - last_coin_i) >= 2:
             n_coin += 1
+            last_coin_i = i
             steps.append({"t_min": round(t, 1), "act": "coin"})
-        elif rng.random() < 0.06 and n_fav < max_fav:
+        elif rng.random() < 0.06 and n_fav < max_fav and (i - last_fav_i) >= 2:
             n_fav += 1
+            last_fav_i = i
             steps.append({"t_min": round(t, 1), "act": "fav"})
         if rng.random() < 0.03 and n_follow < max_follow:
             n_follow += 1
@@ -1156,6 +1163,21 @@ def self_test():
             break
     else:
         cases.append(("20 个随机计划都满足'看多动少'", True))
+
+    # 三连不许连条：投币之间至少隔一条视频（2026-11-29 实锚：4 条里连出 3 次赞+币+藏）
+    streak = False
+    for seed in range(200):
+        pl = plan_session(18, rng=random.Random(seed))
+        coins, cur = [], None
+        for s in pl["steps"]:
+            if s["act"] == "watch":
+                cur = s["idx"]
+            elif s["act"] == "coin":
+                coins.append(cur)
+        if any(b - a < 2 for a, b in zip(coins, coins[1:])):
+            streak = True
+            break
+    cases.append(("200 个计划里没有连条投币", streak is False))
 
     # 弹幕：必须贴标题、≤20 字、且过合规闸。
     # 2026-11-22 起"标题没词"分两种：纯数字/纯符号标题不发（没有可贴的内容）；
