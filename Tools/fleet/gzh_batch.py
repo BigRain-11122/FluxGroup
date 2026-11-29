@@ -62,7 +62,21 @@ def topic_pool(days_ahead=21):
             seen.add(t)
             out.append({"week": w["week"], "week_theme": w["主题"],
                         "topic": t, "quadrant": p.get("quadrant") or "大众"})
-    # 题材树优先于平铺选题库：一个母题要连续做几周，不能一题一篇跳着来。
+    # 选题由决策器定（CEO 2026-11-29「以后选题都是你负责」）：
+    # 先取 gzh_pick 按五条判据打分且过硬门槛的前几名，再退回题材树原顺序。
+    try:
+        import gzh_pick
+        for c in [x for x in gzh_pick.candidates() if gzh_pick.enforce_gates(x)][:6]:
+            title = (c.get("title") or "").strip()
+            if not title or title in seen:
+                continue
+            seen.add(title)
+            out.append({"week": c.get("tree") or "PICK", "week_theme": c.get("tree") or "",
+                        "topic": title, "quadrant": "大众", "kind": "short",
+                        "tree": c.get("tree"), "ep": c.get("ep"), "why": "选题器 %d 分" % c["score"]})
+    except Exception:
+        pass
+    # 题材树次之：一个母题要连续做几周，不能一题一篇跳着来。
     # CEO 2026-11-28「题材好好做深做透」——树的次序就是"深做"的执行顺序。
     try:
         import gzh_tree
