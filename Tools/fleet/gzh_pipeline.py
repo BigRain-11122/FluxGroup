@@ -92,6 +92,22 @@ def release_md(d, draft_rel):
 """
 
 
+def post(slug, quiet=True):
+    """3-8 步：重排→好看→图位→渲染→门禁→发布包。批量器出稿后调它，避免"写了没做后段"。"""
+    d = dir_of(slug)
+    if not os.path.exists(os.path.join(d, "draft.md")):
+        return 1, "没有 draft.md"
+    r1 = sh("gzh_look.py", "--in", os.path.join(d, "draft.md"), "--fix")[0]
+    r2 = sh("gzh_look.py", "--in", os.path.join(d, "draft.display.md"))[0]
+    r3 = sh("gzh_images.py", "--plan", os.path.join(d, "draft.md"))[0]
+    r4 = sh("gzh_render.py", "--in", os.path.join(d, "draft.display.md"))[0]
+    r5 = sh("gzh_panel2.py", "--dir", d)[0]
+    open(os.path.join(d, "RELEASE.md"), "w", encoding="utf-8").write(
+        release_md(d, os.path.join(d, "draft.md")))
+    ok = all(x == 0 for x in (r2, r3, r4, r5))
+    return (0 if ok else 1), "post: look=%d img=%d render=%d gate=%d" % (r2, r3, r4, r5)
+
+
 def run(slug, topic=None, kind="short", quadrant="大众", skip_write=False, strict=False):
     d = dir_of(slug)
     print("== 目录：%s" % os.path.relpath(d, ROOT))

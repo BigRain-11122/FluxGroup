@@ -173,6 +173,14 @@ def main():
             print("[batch] 算力让路，收工")
             break
         if rc in (0, 2):
+            # 出稿后立刻跑后段（重排/图位/渲染/门禁/发布包）：24 小时无人值守时，
+            # "写了但没做后段"等于没产出——夜里没人会补这一步。
+            try:
+                import gzh_pipeline
+                prc, pwhy = gzh_pipeline.post(slug)
+                print("[post] %s %s" % (slug, pwhy))
+            except Exception as e:  # noqa: BLE001
+                print("[post] 后段没跑起来：%s" % str(e)[:60])
             made.append((slug, rc, info.get("chars"), info.get("gate_rc")))
         else:
             print("[batch] 该篇未出稿：%s" % (info or {}).get("why"))
