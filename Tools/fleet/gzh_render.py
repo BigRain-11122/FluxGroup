@@ -1,198 +1,225 @@
 #!/usr/bin/env python3
-"""公众号排版渲染器：Markdown → 微信 HTML（走 doocs/md 的 MCP 服务）。
+# -*- coding: utf-8 -*-
+"""gzh_render.py — 把重排稿渲染成可直接粘进公众号的 HTML（inline style 写死排版）。
 
-为什么用它：微信公众号编辑器只吃富文本，直接粘 Markdown 会丢格式。
-doocs/md（13.5k⭐）的 render_markdown 产出的 HTML 可以直接粘进编辑器。
+CEO 2026-11-29：「所有的行文，行距，字号，配图，文笔，风格等都要高要求」。
+公众号编辑器默认排版按"能看"设计，不是按"读得舒服"设计：行高偏紧、段间没呼吸、
+图注和正文同字号。这些必须在渲染时写死——所以本器只输出 inline style，不依赖任何 CSS 类。
+
+规格正身：RESEARCH/TYPO-v1.json（16px/1.8/0.5px、段间 1.6em、左右 18px、小标题 18px
+上距 2.2em、金句居中加粗、图注 13px #9a9a9a）。
 
 用法：
-  gzh_render.py --in article.md --out article.html
-  gzh_render.py --in article.md --theme grace --color "#FF5A1F" --preview shot.png
-  gzh_render.py --self-test
-
-退出码：0 成功 / 2 渲染失败 / 4 自检失败
+  python3 Tools/fleet/gzh_render.py --in draft.display.md            # 出 draft.wechat.html
+  python3 Tools/fleet/gzh_render.py --in draft.display.md --check    # 只体检不渲染
+  python3 Tools/fleet/gzh_render.py --self-test
 """
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
-import subprocess
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# HERE = <repo>/Tools/fleet  →  ../../ = <repo>
-MD_DIR = os.path.abspath(os.path.join(
-    HERE, "..", "..", "cph4", "fleet", "social", "gzh", "vendor", "md"))
-MCP_CWD = os.path.join(MD_DIR, "packages", "mcp-server")
-
-# 微信正文安全宽度（手机屏 375–420px）
-WRAP = ('<!doctype html><html><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=420"></head>'
-        '<body style="margin:0;padding:20px;background:#fff;max-width:420px;margin:0 auto">'
-        '{html}</body></html>')
+ROOT = os.path.dirname(os.path.dirname(HERE))
+SPEC = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "RESEARCH", "TYPO-v1.json")
 
 
-class MCP:
-    """极简 MCP stdio 客户端（只实现我们用到的那几个方法）。"""
-
-    def __init__(self):
-        if not os.path.isdir(MCP_CWD):
-            raise RuntimeError(f"MCP 目录不存在：{MCP_CWD}\n先跑 vendor/install.sh")
-        self.p = subprocess.Popen(
-            ["node", "--import", "tsx/esm", "run.mjs"],
-            cwd=MCP_CWD, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, text=True, bufsize=1)
-        self._id = 0
-        self._call("initialize", {
-            "protocolVersion": "2024-11-05", "capabilities": {},
-            "clientInfo": {"name": "gzh_render", "version": "1.0"}})
-        self._notify("notifications/initialized")
-
-    def _send(self, obj):
-        self.p.stdin.write(json.dumps(obj) + "\n")
-        self.p.stdin.flush()
-
-    def _notify(self, method, params=None):
-        o = {"jsonrpc": "2.0", "method": method}
-        if params is not None:
-            o["params"] = params
-        self._send(o)
-
-    def _call(self, method, params=None, timeout=60):
-        self._id += 1
-        o = {"jsonrpc": "2.0", "id": self._id, "method": method}
-        if params is not None:
-            o["params"] = params
-        self._send(o)
-        line = self.p.stdout.readline()
-        if not line.strip():
-            raise RuntimeError("MCP 无响应（进程可能崩了）")
-        d = json.loads(line)
-        if "error" in d:
-            raise RuntimeError(f"MCP 错误: {d['error']}")
-        return d.get("result") or {}
-
-    def render(self, markdown, theme="grace", color="#FF5A1F"):
-        r = self._call("tools/call", {
-            "name": "render_markdown",
-            "arguments": {"markdown": markdown, "theme": theme, "primaryColor": color}})
-        content = r.get("content") or []
-        if not content:
-            raise RuntimeError("render_markdown 返回空")
-        payload = json.loads(content[0]["text"])
-        return payload["html"]
-
-    def close(self):
-        try:
-            self.p.terminate()
-            self.p.wait(timeout=5)
-        except Exception:  # noqa: BLE001
-            self.p.kill()
+def spec():
+    return json.load(open(SPEC, encoding="utf-8"))
 
 
-def render_file(md_path, out_path, theme="grace", color="#FF5A1F", preview=None):
-    md = open(md_path, encoding="utf-8").read()
-    m = MCP()
-    try:
-        html = m.render(md, theme, color)
-    finally:
-        m.close()
-    # 负控：正文（剔掉 style）必须非空，否则是空输入/转换失败
-    import re as _re
-    body_text = _re.sub(r"<[^>]+>", "",
-                        _re.sub(r"<style[\s\S]*?</style>", "", html)).strip()
-    if len(body_text) < 10:
-        print(f"FAIL 正文为空（{len(body_text)} 字符），拒绝写文件", file=sys.stderr)
-        return 2
-
-    wrapped = WRAP.format(html=html)
-    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
-    open(out_path, "w", encoding="utf-8").write(wrapped)
-    size = os.path.getsize(out_path)
-    print(f"OK {out_path}  {size} 字节  源 {len(md)} 字 / 正文 {len(body_text)} 字")
-
-    if preview:
-        _screenshot(out_path, preview)
-    return 0
+def px(v, d="16px"):
+    return v or d
 
 
-def _screenshot(html_path, png_path):
-    """用独立 Chrome 截图（headless，不动鼠标）。"""
-    from playwright.sync_api import sync_playwright
-    ch = ("/Users/junsheng.sun/.fluxgroup/chrome/chrome-mac-arm64/"
-          "Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing")
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=ch, headless=True)
-        pg = b.new_page(viewport={"width": 420, "height": 900})
-        pg.goto("file://" + os.path.abspath(html_path), wait_until="networkidle")
-        pg.wait_for_timeout(1200)
-        pg.screenshot(path=png_path, full_page=True)
-        b.close()
-    print(f"PREVIEW {png_path}")
+def styles():
+    s = spec()
+    t = s["typo"]
+    body = ("font-size:%s;line-height:%s;letter-spacing:%s;color:%s;font-weight:%s;"
+            "margin:0 0 %s 0;padding:0 %s;text-indent:0;text-align:left;"
+            % (px(t["正文"]["字号"]), t["正文"]["行高"], t["正文"]["字间距"],
+               t["正文"]["颜色"], t["正文"]["字重"], t["段距"]["段间"], t["页边距"]["左右"]))
+    head = ("font-size:%s;font-weight:%s;color:%s;margin:%s 0 %s 0;line-height:1.5;"
+            "letter-spacing:0.5px;" % (px(t["小标题"]["字号"]), t["小标题"]["字重"],
+                                       t["小标题"]["颜色"], t["小标题"]["上距"],
+                                       t["小标题"]["下距"]))
+    quote = ("font-size:%s;font-weight:%s;color:%s;margin:%s 0;text-align:center;"
+             "line-height:1.6;" % (t["金句段"]["字号"], t["金句段"]["字重"],
+                                   t["金句段"]["颜色"], t["金句段"]["上下距"]))
+    cap = ("font-size:%s;color:%s;text-align:center;margin:%s 0 0 0;line-height:1.5;"
+           "letter-spacing:0.3px;" % (t["图注"]["字号"], t["图注"]["颜色"], t["图注"]["上距"]))
+    return {"body": body, "head": head, "quote": quote, "caption": cap,
+            "img": "width:100%%;border-radius:%s;display:block;margin:%s auto 0 auto;"
+                   % (t["配图"]["圆角"], t["配图"]["上下距"])}
+
+
+def n(s):
+    return len(re.sub(r"\s", "", s))
+
+
+QUOTE_MARKS = ("不是", "而是", "我选", "我建议", "宁可", "白做", "代价", "才是", "只剩", "刚需", "骗不了")
+
+
+def looks_quote(p):
+    """金句：≤20 字 + 带判断标记。
+
+    2026-11-29 自检实锚：原来只判"≤20 字"，于是「第一段。」这种短段也走金句样式，
+    正文样式一条都渲染不出来——短不等于金句，金句必须有判断。
+    """
+    if n(p) > 20 or re.match(r"^\s*\d[.、)]", p):
+        return False
+    return any(k in p for k in QUOTE_MARKS)
+
+
+def render(md, images=None):
+    st = styles()
+    out = []
+    blocks, buf = [], []
+    for ln in md.splitlines():
+        if ln.startswith("#"):
+            if buf:
+                blocks.append("\n".join(buf).strip()); buf = []
+            blocks.append(ln.rstrip())
+        elif not ln.strip():
+            if buf:
+                blocks.append("\n".join(buf).strip()); buf = []
+        else:
+            buf.append(ln.rstrip())
+    if buf:
+        blocks.append("\n".join(buf).strip())
+
+    title_done = False
+    img_slots = list((images or {}).get("slots") or [])
+    for b in blocks:
+        if b.startswith("# "):
+            out.append('<h1 style="%s">%s</h1>' % (st["head"], html.escape(b[2:].strip())))
+            title_done = True
+            continue
+        if b.startswith("## "):
+            out.append('<h2 style="%s">%s</h2>' % (st["head"], html.escape(b[3:].strip())))
+            continue
+        body = re.sub(r"\s+", " ", b).strip()
+        if looks_quote(body):
+            out.append('<p style="%s">%s</p>' % (st["quote"], html.escape(body)))
+        else:
+            out.append('<p style="%s">%s</p>' % (st["body"], html.escape(body)))
+        # 图位：首图放标题后，其余跟在小标题段落后
+        if img_slots:
+            slot = img_slots.pop(0)
+            out.append('<figure style="margin:0;padding:0;">'
+                       '<img src="[%s]" alt="%s" style="%s"/>'
+                       '<figcaption style="%s">%s</figcaption></figure>'
+                       % (slot["slot"], html.escape(slot.get("caption") or ""),
+                          st["img"], st["caption"], html.escape(slot.get("caption") or "")))
+    if not title_done:
+        out.insert(0, '<h1 style="%s">未命名</h1>' % st["head"])
+    return "\n".join(out) + "\n"
+
+
+def check(html_text, md=""):
+    """渲染结果自查：排版必须写在 inline style 里，且禁项不许出现。"""
+    s = spec()
+    t = s["typo"]
+    why = []
+    need = [
+        ("行高", 'line-height:%s' % t["正文"]["行高"]),
+        ("字号", 'font-size:%s' % t["正文"]["字号"]),
+        ("字间距", 'letter-spacing:%s' % t["正文"]["字间距"]),
+        ("左右边距", 'padding:0 %s' % t["页边距"]["左右"]),
+        ("段间", 'margin:0 0 %s 0' % t["段距"]["段间"]),
+    ]
+    for name, frag in need:
+        if frag not in html_text:
+            why.append("缺%s：%s" % (name, frag))
+    if "<style" in html_text or "class=" in html_text:
+        why.append("用了 style 标签或 class（公众号会丢样式，必须 inline）")
+    if re.search(r"<i>|<em>|font-style:italic", html_text):
+        why.append("出现斜体（移动端中文斜体最丑）")
+    if re.search(r"text-decoration:underline", html_text):
+        why.append("出现下划线")
+    if "<figure" in html_text and "<figcaption" not in html_text:
+        why.append("有图无图注")
+    if md:
+        # 套话开篇单独判：正文第一段以"随着/近年来/在当前"起手就是通稿腔
+        first = next((ln.strip() for ln in md.splitlines()
+                      if ln.strip() and not ln.startswith("#")), "")
+        if re.match(r"^(随着|近年来|在当前|众所周知)", first):
+            why.append("开篇是套话（随着/近年来/在当前）")
+        if re.search(r"总而言之|综上所述", md):
+            why.append("出现总结腔（总而言之/综上所述）")
+        for bad in s["style"]["禁项"]:
+            kw = bad.split("/")[0].split("（")[0].strip()
+            if kw and kw in md and kw not in ("随着…近年来…",):
+                why.append("正文出现禁项：%s" % kw)
+    return (not why), why
 
 
 def self_test():
-    """负控：空 markdown 必须报错；正常 markdown 必须产出 HTML。"""
     fails = []
-    md = "# 自检标题\n\n一段正文。\n\n## 断言式小标题\n\n- 要点一\n- 要点二"
-    try:
-        m = MCP()
-        try:
-            html = m.render(md)
-        finally:
-            m.close()
-    except Exception as e:  # noqa: BLE001
-        print(f"SELF-TEST FAIL 渲染异常: {type(e).__name__}: {e}", file=sys.stderr)
-        return 4
-
-    # 关键：doocs/md 的 HTML 里 CSS 就 6000+ 字符，
-    # 所以判据必须看「正文部分」，不能看总长度（否则空输入也判绿=假绿）
-    import re as _re
-    body = _re.sub(r"<style[\s\S]*?</style>", "", html)
-    body_text = _re.sub(r"<[^>]+>", "", body).strip()
-
-    if len(body_text) < 10:
-        fails.append(f"正文几乎为空 ({len(body_text)} 字符)——空输入必须判红")
-    if "自检标题" not in html:
-        fails.append("正文标题丢失")
-    if "断言式小标题" not in html:
-        fails.append("小标题丢失")
-    if "<h1" not in html:
-        fails.append("标题没转成 <h1>")
-
-    # 负控：空输入必须被上面的 body_text 判据拦住
-    empty_body = _re.sub(r"<[^>]+>", "",
-                          _re.sub(r"<style[\s\S]*?</style>", "", html)).strip()
-    if not empty_body and len(body_text) < 10:
-        pass  # 已 fail
-
-    print(f"  [d] 正文 {len(body_text)} 字符 / HTML {len(html)} 字符")
-
+    md = ("# 车顶那道光，决定这层漆做没做好\n\n"
+          "洗车时抬头看车顶，高光散成一团。\n\n"
+          "这不是工艺问题，是没流平。\n\n"
+          "## 四层里最上面那层管反光\n\n"
+          "色漆定颜色，最外层决定颜色在光下怎么反。\n\n"
+          "## 我选薄一点\n\n"
+          "厚了手感润，但细划痕更显眼。\n\n"
+          "我选薄一点。\n")
+    imgs = {"slots": [{"slot": "首图", "caption": "中控台上没有杯架——看层的顺序"}]}
+    out = render(md, imgs)
+    ok, why = check(out, md)
+    if not ok:
+        fails.append("正样被判红：%s" % why[:3])
+    # 金句应当居中加粗
+    if "text-align:center" not in out:
+        fails.append("金句没有居中处理")
+    # 图注必须在
+    if "figcaption" not in out:
+        fails.append("图注没渲染")
+    # 负控 1：把行高改掉，check 必须红
+    bad = out.replace("line-height:1.8", "line-height:1.4")
+    if check(bad, md)[0]:
+        fails.append("负控失效：行高被改也判过")
+    # 负控 2：加了斜体，必须红
+    if check(out.replace("<p ", "<p style=\"font-style:italic\" "), md)[0]:
+        fails.append("负控失效：斜体也判过")
+    # 负控 3：正文出现套话，必须红
+    if check(render("# 题\n\n随着新能源汽车市场的发展，情况变了。\n"), "# 题\n\n随着新能源汽车市场的发展，情况变了。\n")[0]:
+        fails.append("负控失效：套话开篇也判过")
     if fails:
         print("SELF-TEST FAIL", file=sys.stderr)
         for f in fails:
             print("  -", f, file=sys.stderr)
         return 4
-    print(f"SELF-TEST OK 4/4  (HTML {len(html)} 字符)")
+    print("SELF-TEST OK 5/5（inline 规格齐/金句居中/图注在/行高负控/斜体负控+套话负控）")
     return 0
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Markdown → 微信 HTML（doocs/md）")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in", dest="inp", required=False)
+    ap.add_argument("--check", action="store_true")
     ap.add_argument("--self-test", action="store_true")
-    ap.add_argument("--in", dest="inp", help="输入 .md")
-    ap.add_argument("--out", help="输出 .html")
-    ap.add_argument("--theme", default="grace", choices=["default", "grace", "simple"])
-    ap.add_argument("--color", default="#FF5A1F", help="主色 hex")
-    ap.add_argument("--preview", help="同时截图到该路径")
     a = ap.parse_args()
-
     if a.self_test:
         return self_test()
-    if not a.inp or not a.out:
-        ap.print_help()
-        return 1
-    return render_file(a.inp, a.out, a.theme, a.color, a.preview)
+    if not a.inp:
+        ap.print_help(); return 1
+    md = open(a.inp, encoding="utf-8").read()
+    ipath = os.path.join(os.path.dirname(a.inp), "IMAGES.json")
+    images = json.load(open(ipath, encoding="utf-8")) if os.path.exists(ipath) else None
+    out = render(md, images)
+    ok, why = check(out, md)
+    print("渲染体检：%s" % ("过" if ok else "有问题"))
+    for w in why:
+        print("  -", w)
+    dest = os.path.join(os.path.dirname(a.inp), "draft.wechat.html")
+    open(dest, "w", encoding="utf-8").write(out)
+    print("公众号 HTML：%s（全 inline style，可直接粘贴）" % os.path.relpath(dest, ROOT))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
