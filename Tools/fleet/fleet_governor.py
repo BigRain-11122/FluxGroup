@@ -32,8 +32,11 @@ STATE = os.path.join(ROOT, ".codely-cli", "state", "governor.json")
 OLLAMA = "http://127.0.0.1:11434"
 
 # 护栏阈值（按 2026-11-29 实测校准：9B 8.38GB；系统+应用 12-14GB；能接受但不过分的 swap 8GB）
+# SWAP_RATIO：绝对上限之外的相对上限。阈值必须按本机实际总量收口，
+# 否则像 swap 总量只有 4GB 的机器，8GB 的线永远碰不到，护栏是摆设。
+SWAP_RATIO = 0.8
 LIMIT = {
-    "swap_used_gb": 8.0,      # 超过=过分
+    "swap_used_gb": 8.0,      # 绝对上限（超过=过分）
     "free_mb": 600,           # 空闲页低于此=即将换页
     "wired_gb": 18.0,         # wired 过高说明有东西在硬扛
     "gpu_busy_pct": 85,       # GPU 已经这么忙就别再塞重活
@@ -126,12 +129,28 @@ def metrics():
             "dup_servers": duplicate_servers()}
 
 
+def swap_limit(m):
+    """swap 的实际上限 = min(绝对上限, 总量的比例)。
+
+    2026-11-29 实测缺陷：绝对阈值 8GB 是照着一台能开 8GB swap 的机器定的，
+    而这台机器 swap 总量只有 4.0GB——8GB 永远达不到，护栏等于不存在，
+    于是 swap 已用 3.1/4.0GB（78%）时它还在报 HEAVY-OK。
+    改成认比例（80% 上限）之后，同样的机器形状才会被判越线。
+    """
+    total = float(m.get("swap_total_gb") or 0)
+    if total <= 0:
+        return LIMIT["swap_used_gb"]
+    return min(LIMIT["swap_used_gb"], round(total * SWAP_RATIO, 2))
+
+
 def verdict(m=None):
     """返回 (verdict, 理由)。verdict ∈ OK / UNLOAD / STOP-HEAVY / EMERGENCY。"""
     m = m or metrics()
+    cap = swap_limit(m)
     why = []
-    if m["swap_used_gb"] > LIMIT["swap_used_gb"]:
-        why.append("swap %.1fGB > %.1fGB" % (m["swap_used_gb"], LIMIT["swap_used_gb"]))
+    if m["swap_used_gb"] > cap:
+        why.append("swap %.1fGB > %.1fGB（总量 %.1fGB 的 %d%%）"
+                   % (m["swap_used_gb"], cap, m["swap_total_gb"], int(SWAP_RATIO * 100)))
     if m["free_mb"] < LIMIT["free_mb"]:
         why.append("空闲 %.0fMB < %dMB" % (m["free_mb"], LIMIT["free_mb"]))
     if m["wired_gb"] > LIMIT["wired_gb"]:
@@ -142,7 +161,7 @@ def verdict(m=None):
                                           "、".join("%s:%d" % (d["model"], d["port"]) for d in dup)))
     if not why:
         return "OK", "在限内"
-    hard = m["swap_used_gb"] > LIMIT["swap_used_gb"] + 2 or m["free_mb"] < 200
+    hard = m["swap_used_gb"] > cap + 0.5 or m["free_mb"] < 200
     return ("EMERGENCY" if hard else "UNLOAD"), "；".join(why)
 
 
@@ -231,6 +250,15 @@ def self_test():
     v, _ = verdict(dict(base, swap_used_gb=9.0))
     if v not in ("UNLOAD", "EMERGENCY"):
         fails.append("负控失效：swap 9GB 没判越线")
+    # 2' 本机形状回归：总量 4GB 时，绝对 8GB 线永远达不到，必须靠比例收口
+    #    （2026-11-29 实锚：swap 已用 3.5/4.0GB（88%）时旧口径仍报 HEAVY-OK，护栏形同虚设）
+    v, why = verdict(dict(base, swap_used_gb=3.5, swap_total_gb=4.0))
+    if v == "OK":
+        fails.append("回归失效：4GB 机器 swap 已用 3.5GB（88%）仍判 OK")
+    if swap_limit({"swap_total_gb": 4.0}) >= 8.0:
+        fails.append("比例上限没生效：4GB 机器的上限仍是 %s" % swap_limit({"swap_total_gb": 4.0}))
+    if swap_limit({"swap_total_gb": 32.0}) != 8.0:
+        fails.append("大机器上不该放宽超过绝对上限")
     # 3 空闲极低 → EMERGENCY
     v, _ = verdict(dict(base, free_mb=100))
     if v != "EMERGENCY":
@@ -251,7 +279,8 @@ def self_test():
         for f in fails:
             print("  -", f, file=sys.stderr)
         return 4
-    print("SELF-TEST OK 7/7（干净放行/swap越线/空闲告急/wired过高/GPU忙转CPU/CPU空转派活/允许时放行）")
+    print("SELF-TEST OK 9/9（干净放行/swap越线/小总量必判越线/比例上限不超绝对上限/"
+          "空闲告急/wired过高/GPU忙转CPU/CPU空转派活/允许时放行）")
     return 0
 
 

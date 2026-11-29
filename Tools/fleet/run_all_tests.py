@@ -52,6 +52,8 @@ CASES = [
     ("L1", "gzh_core.metrics 唯一指标源", "gzh_core/metrics.py", ["--selftest"]),
     ("L1", "gzh_core.runner 唯一调度", "gzh_core/runner.py", ["--selftest"]),
     ("L1", "gzh.py CLI 唯一入口", "gzh.py", ["--selftest"]),
+    # 资源护栏：阈值必须按本机 swap 总量收口（4GB 机器上 8GB 的线永远碰不到）
+    ("L1", "fleet governor 资源护栏", "fleet_governor.py", ["--self-test"]),
     ("L1", "eval_trend 训练趋势账", "eval_trend.py", ["--self-test"]),
     ("L1", "seg_policy 按段车道策略", "seg_policy.py", ["--self-test"]),
     ("L1", "train_pipeline 训练后评测", "train_pipeline.py", ["--self-test"]),
