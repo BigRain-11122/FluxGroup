@@ -46,6 +46,31 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 CFG_PATH = os.path.join(ROOT, "cph4", "fleet", "LOCAL-LANES-v1.json")
 STATE_DIR = os.path.join(ROOT, ".codely-cli", "state", "lanes")
 PAUSE = os.path.join(ROOT, ".codely-cli", "state", "LANES-PAUSED")
+# 定向让路：{lanes:[...], until:"ISO", by:"gzh", why:"…"}。到点自动失效，
+# 不靠人去删；这样即使发起方崩了，也不会把别的线永久冻住。
+QUIET = os.path.join(ROOT, ".codely-cli", "state", "LANES-QUIET.json")
+NO_QUIET = ("gzh_line_owner", "ops")   # 发起方与状态页永不让路
+
+
+def quiet_block(lid):
+    """这条线此刻是否在别人的让路名单里。返回记录或 None（含过期自清）。"""
+    try:
+        d = json.load(open(QUIET, encoding="utf-8"))
+    except Exception:
+        return None
+    if lid in NO_QUIET or lid == (d.get("by") or ""):
+        return None
+    lanes = d.get("lanes") or []
+    if lid not in lanes:
+        return None
+    until = d.get("until") or ""
+    try:
+        from datetime import datetime
+        if until and datetime.now() >= datetime.fromisoformat(until):
+            return None      # 已过期：视同没让路，文件留着由发起方清理
+    except Exception:
+        pass
+    return d
 BOARD = os.path.join(ROOT, "cph4", "fleet", "LANES-BOARD.md")
 SOCIAL = os.path.join(ROOT, "cph4", "fleet", "social")
 UA_LEDGER = os.path.join(SOCIAL, "USER-AGENT-LEDGER.jsonl")
@@ -922,6 +947,21 @@ def tick(lid, dry=False, ctx=None, persist=True):
         raise SystemExit("未知车道 %s（可选：%s）" % (lid, ",".join(HANDLERS)))
     if os.path.exists(PAUSE):
         return _res("SKIP", "总开关 LANES-PAUSED 存在：全线停手")
+    # 定向让路：某条线要用大模型时把其它线暂停（CEO 2026-11-29「你要上9b的时候
+    # 可以把别人线线暂停让路」）。与总开关的区别：只暂停名单里的线、自带到期时间、
+    # 且**永远不包含发起线与 ops**——否则谁让路谁自己也被停，或者状态页没人刷新。
+    qz = quiet_block(lid)
+    if qz:
+        res = _res("SKIP", "让路中：%s（到 %s）" % (qz.get("why") or "他线在用大模型",
+                                              qz.get("until") or "?"))
+        res.update({"lane": lid, "ts": iso(), "dry": bool(dry)})
+        if persist:
+            try:
+                atomic_json(state_path(lid), res)
+                append_jsonl(os.path.join(STATE_DIR, lid + ".jsonl"), res)
+            except Exception:
+                pass
+        return res
     h = now().hour
     if lane.get("hours") and h not in lane["hours"]:
         # 2026-11-28 实锚：这条提前返回**没写状态文件**，于是 ops 拿旧的 ts 判 STALE，
