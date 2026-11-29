@@ -863,6 +863,15 @@ def heal_stale(lid, label, st_age_h):
 def h_ops(lane, ctx):
     # 先刷仲裁快照：养号会话读 RES-SLOT.json 判资源降档，快照不新鲜等于没闸。
     ctx.run([_py_with("urllib"), os.path.join(HERE, "res_alloc.py"), "--once"], timeout=120)
+    # F04 磁盘分级（T360）没有独立调度，一直停在 5 天前 → duties_audit 永远报 STALE。
+    # 按"证据超过 6 小时就刷一次"接管，比再开一个 launchd 作业省事且不会漏。
+    try:
+        surv = os.path.join(ROOT, "cph4", "fleet", "state", "storage-survey.json")
+        a = age_of(surv)
+        if a is None or a > 6:
+            ctx.run([sys.executable, os.path.join(HERE, "storage_curator.py")], timeout=180)
+    except BaseException:
+        pass
     cfg = load_cfg()
     allowed = {x["label"] for x in cfg.get("lanes") or []}
     allowed |= {x["label"] for x in cfg.get("base_services") or []}

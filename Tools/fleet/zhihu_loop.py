@@ -51,6 +51,30 @@ LEDGER = os.path.join(DATA, "LOOP-LEDGER.jsonl")
 QUESTIONS = os.path.join(DATA, "QUESTIONS.jsonl")
 ANSWERS = os.path.join(DATA, "ANSWERS.jsonl")
 OUTCOMES = os.path.join(DATA, "OUTCOMES.jsonl")
+# 跨线补料队列：下游（懂车帝等）缺某台车的事实就往这里投一行 {car, ts}。
+# 用文件解耦而不是互相 import——两条线各有各的 profile，import 会把运行时也绑在一起。
+CAR_REQUESTS = os.path.join(DATA, "CAR-REQUESTS.jsonl")
+CAR_REQUESTED = os.path.join(DATA, "CAR-REQUESTS.done.jsonl")
+
+
+def take_requests(n=2):
+    """取出最多 n 个尚未采过的车型请求，并把它们记进 done（避免反复采同一台车）。"""
+    done = set()
+    for r in _rows(CAR_REQUESTED):
+        c = (r.get("car") or "").strip()
+        if c:
+            done.add(c)
+    picked = []
+    for r in _rows(CAR_REQUESTS):
+        c = (r.get("car") or "").strip()
+        if not c or c in done or c in picked:
+            continue
+        picked.append(c)
+        if len(picked) >= n:
+            break
+    for c in picked:
+        _append(CAR_REQUESTED, {"car": c, "ts": iso()})
+    return picked
 
 PROFILE = os.path.expanduser("~/.fluxgroup/browser-zhihu")
 CHROME = os.path.expanduser(
@@ -249,8 +273,15 @@ def collect_search(queries=None, log=print):
     st = load_state()
     cur = int(st.get("q_cursor") or 0)
     all_q = queries or SEARCH_QUERIES
-    picked = [all_q[(cur + i) % len(all_q)] for i in range(2)]
-    st["q_cursor"] = (cur + 2) % len(all_q)
+    # 优先处理"别人缺料"的请求：懂车帝/公众号缺某台车的事实时会往这个队列写车型名。
+    # 缺什么补什么，比按固定词表轮转有用得多（词表轮一遍 39 个词，而真正缺的
+    # 可能只是三台车）。
+    picked = take_requests(2)
+    if picked:
+        st["q_cursor"] = cur  # 有请求时不推进轮转游标，别把固定词表跳着走
+    else:
+        picked = [all_q[(cur + i) % len(all_q)] for i in range(2)]
+        st["q_cursor"] = (cur + 2) % len(all_q)
     save_state(st)
     try:
         from playwright.sync_api import sync_playwright

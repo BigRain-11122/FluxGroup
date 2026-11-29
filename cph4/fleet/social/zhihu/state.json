@@ -1,16 +1,20 @@
 {
  "consecutive_403": 0,
- "ts": "2026-11-29T11:44:21",
+ "ts": "2026-11-29T17:09:46",
  "last_why": "知乎风控 40362：整拍退避，不重试",
- "learned_n": 300,
+ "learned_n": 366,
  "learned": {
   "basis": "search-card（标题+摘要）",
-  "n": 300,
+  "n": 366,
   "title_median": 21.0,
   "title_with_num_pct": 36,
-  "title_question_pct": 20,
+  "title_question_pct": 22,
   "body_median": 95.0,
   "top_openers": [
+   [
+    "发布",
+    11
+   ],
    [
     "回归",
     10
@@ -18,10 +22,6 @@
    [
     "如何",
     10
-   ],
-   [
-    "发布",
-    9
    ],
    [
     "​ ",
@@ -33,5 +33,5 @@
    ]
   ]
  },
- "q_cursor": 8
+ "q_cursor": 10
 }

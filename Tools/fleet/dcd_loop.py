@@ -37,6 +37,8 @@ HOT = os.path.join(DATA, "HOT.jsonl")
 TOPICS = os.path.join(DATA, "TOPICS.jsonl")
 DRAFTS = os.path.join(DATA, "drafts")
 FACTS = os.path.join(SOCIAL, "zhihu", "DESIGN-FACTS.jsonl")
+# 补料请求队列：与 zhihu_loop.CAR_REQUESTS 指向同一个文件（约定，不 import）。
+CAR_REQUESTS = os.path.join(SOCIAL, "zhihu", "CAR-REQUESTS.jsonl")
 
 PROFILE = os.path.expanduser("~/.fluxgroup/browser-dcd")
 CHROME = os.path.expanduser(
@@ -341,11 +343,24 @@ def car_facts(topic=None, limit=8):
 # 这是**选题入口**的红线，不是出稿时才拦——省下来的算力比拦下来的更值。
 BANNED_TOPIC_KWS = ("对比", "横评", "PK", "谁更强", "哪个好", "实测",
                     "拆解", "测试", "挑战赛")
+# 行业事件类热搜：这些题**天生没有可引用的配置事实**，采多少料都写不了。
+# 实锚（2026-11-29）：给「全新斯柯达速派谍照曝光」「奇瑞新SUV命名舒享家」定向采了
+# 21 条卡片，事实库一条没增——谍照/命名/停产这类新闻里没有屏幕尺寸、没有座椅布局。
+# 与其采完才发现写不了，不如在入口就拦掉，把采集额度留给能写的车。
+INDUSTRY_EVENT_KWS = ("销量", "停产", "回应", "下线", "命名", "谍照", "曝光",
+                      "降价", "涨价", "召回", "财报", "股价", "人事", "裁员",
+                      "工厂", "产能", "融资", "合作", "签约", "投诉")
 
 
 def _topic_banned(title):
     t = title or ""
     return any(k in t for k in BANNED_TOPIC_KWS)
+
+
+def _is_industry_event(title):
+    """行业事件类：写不了"看得见摸得着"的车，只写得了新闻。"""
+    t = title or ""
+    return any(k in t for k in INDUSTRY_EVENT_KWS)
 
 
 def add_topics(hot, log=print):
@@ -356,7 +371,7 @@ def add_topics(hot, log=print):
     # 拿 title 比就会每次都判成新词（自检当场抓到过）。
     have = {(t.get("keyword") or "").strip() for t in _rows(TOPICS)}
     have |= {(t.get("title") or "").strip() for t in _rows(TOPICS)}
-    n = skipped = 0
+    n = skipped = industry = 0
     for h in hot:
         kw = h["keyword"].strip()
         if not kw or kw in have:
@@ -364,13 +379,23 @@ def add_topics(hot, log=print):
         if _topic_banned(kw):
             skipped += 1
             continue
+        if _is_industry_event(kw) or _is_industry_event(kw + "，这车到底怎么样"):
+            # 行业事件类不进池：不是"暂时缺料"，是**这类题本质上写不了**。
+            # 记下来（不静默丢）便于回看哪些热搜被挡、为什么。
+            _append(TOPICS, {"title": kw, "keyword": kw, "platform": "dongchedi",
+                             "ts": iso(), "status": "industry-event",
+                             "why": "行业事件类：无配置事实可引用，不写"})
+            have.add(kw)
+            industry += 1
+            continue
         # 热搜词本身往往就是题目；太短的（<8 字）补成可写的题
         title = kw if len(kw) >= 8 else kw + "，这车到底怎么样"
         _append(TOPICS, {"title": title, "keyword": kw, "platform": "dongchedi",
                          "ts": iso(), "status": "open"})
         have.add(kw)
         n += 1
-    log("[dcd] 新增选题 %d 条（热搜 %d，按规禁 %d）" % (n, len(hot), skipped))
+    log("[dcd] 新增选题 %d 条（热搜 %d，按规禁 %d，行业事件 %d）"
+        % (n, len(hot), skipped, industry))
     return n
 
 
@@ -380,6 +405,31 @@ def pick_topic(exclude=()):
     if not rows:
         return None
     return rows[-1]
+
+
+def _topic_car(topic_title):
+    """从题目里认出"是哪台车"，用于向采集侧要料。"""
+    toks = _subject_tokens(topic_title or "")
+    names = _car_names()
+    for t in sorted(toks, key=len, reverse=True):
+        if t in names:
+            return t
+    return None
+
+
+def request_material(car, log=print):
+    """把缺料车型投给知乎线的补料队列（文件解耦，不抢它的 profile）。
+
+    为什么这么做：缺料时停在这里等，等于把"采集通道明明通着"这个条件浪费掉。
+    投一行请求，知乎线下拍就会优先搜这台车，事实自动回流。
+    """
+    if not car:
+        return
+    try:
+        _append(CAR_REQUESTS, {"car": car, "from": "dongchedi", "ts": iso()})
+        log("[dcd] 已向采集侧请求补料：%s" % car)
+    except Exception:
+        pass
 
 
 def mark_no_material(topic, got, log=print):
@@ -398,6 +448,7 @@ def mark_no_material(topic, got, log=print):
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     log("[dcd] 标记缺料：%s（只有 %d 条同主体事实）" % (topic.get("title"), got))
+    request_material(_topic_car(topic.get("title")), log=log)
 
 
 def mark_status(topic, status, why="", log=print):
@@ -591,8 +642,21 @@ def once(dry=False, log=print):
             else:
                 res.update(status="EMPTY", why="%s；热搜无新增（池子已满）" % d["why"])
         elif d["phase"] == "need-material":
-            # 明确挂在缺料上，而不是伪装成"在采"
-            res.update(status="DEFER", why=d["why"])
+            # 明确挂在缺料上，而不是伪装成"在采"。
+            # 同时把缺料车型投给采集侧：停在这里等人催，等于把"搜索通道明明通着"
+            # 这个条件浪费掉。投一行请求，知乎线下拍就会优先搜这台车。
+            opens = [r for r in _rows(TOPICS) if r.get("status") == "open"]
+            asked = []
+            for r in opens[:3]:
+                t = r.get("title") or ""
+                if len(car_facts(t, limit=8)) < MIN_FACTS:
+                    car = _topic_car(t)
+                    if car:
+                        request_material(car, log=log)
+                        asked.append(car)
+            res.update(status="DEFER",
+                       why="%s%s" % (d["why"],
+                                     ("；已请求补料：" + "/".join(asked)) if asked else ""))
         elif d["phase"] == "write":
             # 写稿前顺手把当拍热搜入册：不采就一直吃旧题，池子会干。
             add_topics(hot, log=log)
@@ -674,8 +738,12 @@ def self_test():
             os.remove(globals()["TOPICS"])
         n = add_topics([{"keyword": "新能源"}, {"keyword": "全新斯柯达速派谍照曝光"}], log=lambda *_: None)
         rows = _rows(globals()["TOPICS"])
-        chk("新增 2 条选题", n == 2)
+        # 「谍照曝光」是行业事件类，现在会在入口被挡，所以只新增 1 条。
+        chk("新增 1 条选题（谍照被挡）", n == 1)
         chk("短词被补成问句", any("到底怎么样" in r["title"] for r in rows))
+        chk("行业事件不入可写池",
+            not any(r.get("status") == "open" and "谍照" in (r.get("keyword") or "")
+                    for r in rows))
         n2 = add_topics([{"keyword": "新能源"}], log=lambda *_: None)
         chk("重复热搜不重复入册", n2 == 0)
         # 红线：对比/测试类选题必须挡在入口（2026-11-23 平台规则）

@@ -19,3 +19,5 @@
 {"ts": "2026-11-29T17:04:48", "ts_epoch": 1795943088.137816, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）：/Users/junsheng.sun/FluxGroup/cph4/fleet/social/dongchedi/drafts/2026-11-29.md", "dur_s": 27.3}
 {"ts": "2026-11-29T17:05:38", "ts_epoch": 1795943138.511852, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）：/Users/junsheng.sun/FluxGroup/cph4/fleet/social/dongchedi/drafts/2026-11-29.md", "dur_s": 30.8}
 {"ts": "2026-11-29T17:06:09", "ts_epoch": 1795943169.548125, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "有料的可写题 0 条（缺料 6 / 待写 3）——需补料", "dur_s": 9.9}
+{"ts": "2026-11-29T17:08:12", "ts_epoch": 1795943292.5356128, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "有料的可写题 0 条（缺料 6 / 待写 3）——需补料", "dur_s": 9.7}
+{"ts": "2026-11-29T17:09:09", "ts_epoch": 1795943349.442431, "probe": "NEED-LOGIN", "hot": 10, "phase": "need-material", "status": "DEFER", "why": "有料的可写题 0 条（缺料 6 / 待写 3）——需补料；已请求补料：斯柯达/奇瑞", "dur_s": 9.6}
