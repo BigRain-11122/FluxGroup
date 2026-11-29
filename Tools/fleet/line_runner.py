@@ -863,15 +863,33 @@ def heal_stale(lid, label, st_age_h):
 def h_ops(lane, ctx):
     # 先刷仲裁快照：养号会话读 RES-SLOT.json 判资源降档，快照不新鲜等于没闸。
     ctx.run([_py_with("urllib"), os.path.join(HERE, "res_alloc.py"), "--once"], timeout=120)
-    # F04 磁盘分级（T360）没有独立调度，一直停在 5 天前 → duties_audit 永远报 STALE。
-    # 按"证据超过 6 小时就刷一次"接管，比再开一个 launchd 作业省事且不会漏。
-    try:
-        surv = os.path.join(ROOT, "cph4", "fleet", "state", "storage-survey.json")
-        a = age_of(surv)
-        if a is None or a > 6:
-            ctx.run([sys.executable, os.path.join(HERE, "storage_curator.py")], timeout=180)
-    except BaseException:
-        pass
+    # ── 没人调度的职责，由 ops 按周期接管 ──
+    # 背景：CEO 停用 pulse/drive 之后，一批职责的执行体还在、证据却停在 5 天前，
+    # duties_audit 一直报 STALE。这里按各自的 cad 检查证据龄期，到点就跑一次。
+    # 只收**只读/生成报告**类，写数据或对外的一律不进这张表。
+    for ev_rel, cad_min, argv, tmo in (
+        ("cph4/fleet/state/storage-survey.json", 360,
+         ["storage_curator.py"], 180),                       # F04 磁盘分级
+        ("cph4/fleet/IMPROVE-BACKLOG-v1.json", 360,
+         ["improve_drive.py", "--scan"], 180),               # D03/B06 假完成侦测+阻塞升级
+        ("cph4/fleet/SITUATION-CLOSURE.md", 1440,
+         ["situation_audit.py", "--write"], 120),            # E06 情况台账
+        ("cph4/fleet/state/acceptance-ledger.jsonl", 1440,
+         ["master_patrol.py"], 120),                         # D01 抽检（rc=1 是"有发现"不是故障）
+        ("cph4/fleet/game-v1/SUBMIT-PACK.md", 1440,
+         ["game_submit_pack.py"], 120),                      # C02 产品交付缺口
+        ("cph4/fleet/state/model-radar.json", 1440,
+         ["model_radar.py", "scan"], 300),                   # A04 模型版本雷达（约 70s）
+        # B02 群控（T15，fleet_control.py）**故意不在此表**：它向机队下发命令，
+        # 属于跨机操作，不该由体检线每 15 分钟自动跑。要动它得有人决定。
+    ):
+        try:
+            a = age_of(os.path.join(ROOT, ev_rel))
+            if a is None or a * 60 > cad_min * 1.5:
+                ctx.run([sys.executable, os.path.join(HERE, argv[0])] + argv[1:],
+                        timeout=tmo)
+        except BaseException:
+            pass
     cfg = load_cfg()
     allowed = {x["label"] for x in cfg.get("lanes") or []}
     allowed |= {x["label"] for x in cfg.get("base_services") or []}
