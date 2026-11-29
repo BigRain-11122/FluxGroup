@@ -45,6 +45,95 @@ JARGON = ("光学件 膜厚 交联 折射率 雾度 色阶 亮度预算 视觉�
 PARAM = re.compile(r"\d+\s*(?:℃|°C|微米|μm|um|mm|毫米|MPa|bar|秒|min|小时)\b")
 
 
+# ---------------------------------------------------------------- 门禁：第一性五条
+# CEO 2026-11-29：「也不用这么严，主要还是面对公众号的主力用户群，第一性原理」。
+# 公众号主力读者是普通车主/准车主，手机上读三五分钟。他真正在意的只有五件事：
+#   ①读得下去（不查词、不喘不过气）②读完记得住一句判断 ③跟我自己的车对得上
+#   ④没被编的东西骗 ⑤能给一个自己能做/能查的动作
+# 其余 20 个专业席位是"哪里薄弱"的顾问，不进准入——把顾问当门禁，最后只会把稿子
+# 改成一封给同行的述职报告，没人看。
+GATE5 = [
+    ("读得下去", "readable"),
+    ("有观点", "opinion"),
+    ("跟我有关", "mine"),
+    ("不骗人", "honest"),
+    ("有用", "actionable"),
+]
+
+
+def gate_readable(body):
+    why = []
+    sents = _sents(body)
+    if sents:
+        lens = [len(re.sub(r"\s", "", x)) for x in sents]
+        long_ratio = sum(1 for x in lens if x > 40) / len(lens)
+        if long_ratio > 0.3:
+            why.append("四成以上的句子超过 40 字，手机上读着累（%.0f%%）" % (100 * long_ratio))
+    hits = [w for w in JARGON if w in body]
+    if len(hits) >= 5:
+        why.append("术语 %d 个（%s），普通读者要查词" % (len(hits), "、".join(hits[:3])))
+    if re.search(r"赋能|闭环|抓手|链路", body):
+        why.append("黑话出现（赋能/闭环/抓手/链路）")
+    return (not why), why
+
+
+def gate_opinion(body):
+    why = []
+    if not re.search(r"我(选|建议|宁可|更愿意|觉得|的看法)", body):
+        why.append("全文没有一句明确判断（读者读完记不住你要说什么）")
+    if not re.search(r"代价|牺牲|换来|多花|让掉|白做|才不值得", body):
+        why.append("没有取舍代价（只有好处没有代价，读起来像广告）")
+    return (not why), why
+
+
+def gate_mine(body):
+    """跟我有关：要么一个日常场景，要么三处以上具体物。"""
+    scene = re.search(r"提车|洗车|下雨|停车 |停车，|跑高速|接孩子|倒车|上车|夜里开车", body)
+    n_concrete = sum(1 for w in CONCRETE if w in body)
+    if scene or n_concrete >= 3:
+        return True, []
+    return False, ["读者对不上号：既没有日常场景（提车/洗车/下雨/停车），具体物也只有 %d 处"
+                   % n_concrete]
+
+
+def gate_honest(d):
+    r1 = subprocess.run([sys.executable, os.path.join(HERE, "gzh_authority_check.py"),
+                         "--in", os.path.join(d, "draft.md")],
+                        capture_output=True, text=True, timeout=180)
+    r2 = subprocess.run([sys.executable, os.path.join(HERE, "gzh_fact_check.py"),
+                         "--in", os.path.join(d, "draft.md")],
+                        capture_output=True, text=True, timeout=180)
+    why = []
+    for r, tag in ((r1, "权威闸"), (r2, "事实闸")):
+        if r.returncode != 0:
+            why += [tag + "：" + ln.strip(" -") for ln in (r.stdout or "").splitlines()
+                    if ln.strip().startswith(("FAIL", "- "))][:2]
+    return (not why), why
+
+
+def gate_actionable(body):
+    step = bool(re.search(r"(^|\n)\s*(\d[.、)]|第[一二三四五]步)", body)) or \
+        bool(re.search(r"你可以(自己)?(量|试|查|看|摸)|照着|自己验|下次.{0,6}(看|摸|试)", body))
+    return step, ([] if step else ["读完不知道能做什么：缺一个自己能验/能做的动作"])
+
+
+def gate5(d, body):
+    out = []
+    for label, fn in GATE5:
+        if fn == "readable":
+            ok, why = gate_readable(body)
+        elif fn == "opinion":
+            ok, why = gate_opinion(body)
+        elif fn == "mine":
+            ok, why = gate_mine(body)
+        elif fn == "honest":
+            ok, why = gate_honest(d)
+        else:
+            ok, why = gate_actionable(body)
+        out.append({"seat": label, "verdict": "PASS" if ok else "FAIL", "why": why})
+    return out
+
+
 def load_spec(path=None):
     return json.load(open(path or SPEC, encoding="utf-8"))
 
@@ -214,12 +303,31 @@ def judge(seat, d, title, body):
 
 # ---------------------------------------------------------------- 三轮
 
-def review(d, spec=None):
+def review(d, spec=None, strict=False):
+    """审一篇。默认走**门禁五条**；strict=True 才把 20 席都当门禁（给要打磨的稿用）。"""
     spec = spec or load_spec()
     body = _text(d)
     if not body:
         return {"dir": d, "verdict": "NO-DRAFT", "rounds": []}
     title = _title(body)
+
+    if not strict:
+        g = gate5(d, body)
+        adv = []
+        for seat in spec["seats"]:
+            if seat.get("kind") in ("struct", "gate", "claim", "human"):
+                continue
+            if not _applies(seat, title, body):
+                continue
+            ok, why = judge(seat, d, title, body)
+            if not ok:
+                adv.append("%s：%s" % (seat["name"], "；".join(why)[:80]))
+        verdict = "PASS" if all(x["verdict"] == "PASS" for x in g) else "REJECT-FIX"
+        return {"dir": os.path.relpath(d, DRAFTS), "title": title, "verdict": verdict,
+                "failed": [x["seat"] for x in g if x["verdict"] == "FAIL"],
+                "rounds": [g, [{"group": ["advice"], "level": "NOTE",
+                                "why": w} for w in adv[:6]], {"verdict": verdict}],
+                "mode": "gate5"}
 
     # R1：各席独立判，只出本席问题
     r1 = []
@@ -328,7 +436,8 @@ def print_rec(rec):
         return
     for s in rec["rounds"][0]:
         if s["verdict"] == "FAIL":
-            print("    ✗ %s：%s" % (s["name"], "；".join(s["why"])[:150]))
+            nm = s.get("name") or s.get("seat")
+            print("    ✗ %s：%s" % (nm, "；".join(s["why"])[:150]))
     for g in rec["rounds"][1]:
         if g["level"] in ("RED", "AMBER"):
             print("    [R2 %s] %s" % (g["level"], g["why"][:150]))
@@ -339,6 +448,7 @@ def main():
     ap.add_argument("--dir", default=None)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--quarantine", action="store_true", help="连隔离区一起审（负控）")
+    ap.add_argument("--strict", action="store_true", help="20 席全部当门禁（打磨期用，准入默认不用）")
     ap.add_argument("--json", default=None, help="把全量结果写成 JSON")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
@@ -350,7 +460,7 @@ def main():
         return 1
     recs = []
     for d in dirs:
-        rec = review(d)
+        rec = review(d, strict=a.strict)
         recs.append(rec)
         print_rec(rec)
     passed = [r for r in recs if r["verdict"] == "PASS"]

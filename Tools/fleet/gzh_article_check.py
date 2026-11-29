@@ -197,7 +197,20 @@ def topic_match(title, body):
     body_s = body or ""
     hit = [b for b in bgs if b in body_s]
     need = max(2, (len(bgs) + 2) // 3)
-    return (len(hit) >= need), [b for b in bgs if b not in body_s]
+    if len(hit) >= need:
+        return True, []
+    # 第二判据（第一性原理）：标题里那个"具体的东西"在正文里说到过就算同题。
+    # 2026-11-29 实锚：标题「清漆才是你摸到的那层，底下两层都白做」，正文把四层都讲了、
+    # 每段都在说清漆，只因没写"底下两层"四个字被判跑题——那是把修辞当关键词。
+    cjk = "".join(ch for ch in title if "\u4e00" <= ch <= "\u9fff")
+    for n in (4, 3, 2):
+        for i in range(len(cjk) - n + 1):
+            w = cjk[i:i + n]
+            if any(ch in STOP_CH for ch in w):
+                continue
+            if body_s.count(w) >= 2:
+                return True, []
+    return False, [b for b in bgs if b not in body_s]
 
 
 GOOD = """# 秦PLUS 和海豹06 差两万，我把两页配置表叠在一起看
