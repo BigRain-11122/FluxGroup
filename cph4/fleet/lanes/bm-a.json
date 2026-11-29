@@ -1,8 +1,8 @@
 {
  "node": "bm-a",
- "ts": "2026-11-30T03:00:05",
+ "ts": "2026-11-30T03:08:56",
  "jobs": [],
- "idle_reason": "SELF-DISPATCH: lane scans its own backlog",
- "lane_ok": true,
- "capacity_note": "ram-unknown"
+ "idle_reason": "OFFLINE (hb age Nones, no fresh lane receipt)",
+ "lane_ok": false,
+ "capacity_note": "OFFLINE (hb age Nones, no fresh lane receipt)"
 }
