@@ -532,6 +532,10 @@ def verify_comment(aid, rpid, wait_s=900, step_s=60):
         if vis is False:
             return False, str(res.get("why") or "前几页未见")
         # visible=None → 取不到数，继续走下面带等待的重试，不冤枉账号
+    # 2026-11-29：底座在时不许冷启动——下面 verify_comment_browser 会去抢底座
+    # 手里的 profile 锁，白等几分钟（全量重验卡在第 38 条就是这个）。
+    if hit is None and os.environ.get("FLUX_BROWSER_DAEMON", "1") != "0":
+        return None, "底座不可用/超时（不冷启动抢锁）"
     vis, why = verify_comment_browser(aid, rpid)
     if vis is not None:
         return vis, why
@@ -807,6 +811,11 @@ def verify_visible(aid, root_rpid, my_rpid, wait_s=120):
             if vis is False:
                 return False, str(res.get("why") or "root 下未见该 rpid")
             # visible=None 取不到数：继续走冷启动，不冤枉账号
+    # 2026-11-29 实锚：底座忙/超时（返回 None）时，下面这段冷启动会去抢**底座手里的
+    # profile 锁**，白等几分钟不返回——一次全量重验就卡死在第 38 条。
+    # 底座存在时不许冷启动：直接判"取不到数"，把等待交给底座。
+    if os.environ.get("FLUX_BROWSER_DAEMON", "1") != "0":
+        return None, "底座不可用/超时（不冷启动抢锁）"
     from playwright.sync_api import sync_playwright
     deadline = time.time() + wait_s
     last = "未开始"
