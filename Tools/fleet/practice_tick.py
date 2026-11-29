@@ -1159,12 +1159,14 @@ def main():
         except Exception:
             _lanes = ("lora", "4b")
         t, lane = make_text(p, lanes=_lanes)
-        # 2026-11-29：模型不听"只写 N-M 字"时，只在**标点处**截短（绝不编内容、绝不截半个词）。
-        # 实锚：acct1 的真人带是 5-10 字，模型稳定写 17-18 字，于是整批死在
-        # 「length:17 not in 5-10」。截在逗号/句号上，剩下的第一小句通常正是贴题那句；
-        # 截完还要照常过后面所有闸（贴题/语感/重复），不放宽任何判据。
-        if t and len(t) > _hi:
-            t2 = fit_band(t, _lo, _hi)
+        # 2026-11-29：把"目标"和"验收"分开。
+        # 目标（_lo,_hi）只进提示词，用来防模板化；验收按**这个号真人实际写过的范围**
+        # （human_len_accept）。原实现拿目标当闸：目标=7 时闸变 5-10，而该号 p75=21，
+        # 等于把他四分之一真实评论判成不合规（当天 6 条 13-24 字候选全死在这）。
+        _acc_lo, _acc_hi = lc.human_len_accept()
+        if t and len(t) > _acc_hi:
+            # 只在标点处截短，绝不切半个词、绝不编内容；截完照常过后面所有闸。
+            t2 = fit_band(t, _acc_lo, _acc_hi)
             if t2:
                 log({"action": "trim-band", "why": "截短 %d→%d 字" % (len(t), len(t2)),
                      "text": t2[:20]})
@@ -1178,8 +1180,9 @@ def main():
             print("[tick] %s 段 adapter 弱于基座且基座车道不可用，本拍不发" % seg)
             continue
         t = lc.fix_emoji(t)          # [打 call] → [打call]：写法瑕疵不该整条作废
-        if not t or not (lo <= len(t) <= hi):
-            log({"action": "skip", "why": "length:%d not in %d-%d" % (len(t or ""), lo, hi),
+        if not t or not (_acc_lo <= len(t) <= _acc_hi):
+            log({"action": "skip", "why": "length:%d not in %d-%d（目标 %d-%d）"
+                 % (len(t or ""), _acc_lo, _acc_hi, _lo, _hi),
                  "arm": arm, "text": (t or "")[:20]})
             continue
         # 2026-11-22 实锚：生成时用 ct.gen_gate、发送前用 cg.gate，两套判据打架——
@@ -1489,6 +1492,19 @@ def self_test():
         # 负控：把闸带放宽成 21-90，结果才能变成 21-90（证明前面不是恒真）
         check("P 负控：闸本身放宽才允许变宽",
               merge_bands(None, (21, 90), (21, 90))[:2] == (21, 90))
+
+        # 2026-11-29：目标与验收分开。目标进提示词防模板，验收按真人实际范围。
+        # 原实现拿目标当闸（目标=7 → 闸 5-10），把该号 p75=21 的真实写法判成不合规。
+        _saved_acct = os.environ.get("FLUX_ACCOUNT")
+        os.environ["FLUX_ACCOUNT"] = "acct1"
+        _a = lc.human_len_accept()
+        check("U 验收带按真人范围（acct1 = 4-31）", _a == (4, 31))
+        check("V 21 字在验收带内、不在 5-10 目标带内",
+              (_a[0] <= 21 <= _a[1]) and not (5 <= 21 <= 10))
+        os.environ.pop("FLUX_ACCOUNT", None)
+        check("W 无语料的号退回 5-45", lc.human_len_accept() == (5, 45))
+        if _saved_acct is not None:
+            os.environ["FLUX_ACCOUNT"] = _saved_acct
 
         # 2026-11-29：截短只在标点处，绝不切半个词。
         check("Q 标点处可截短", fit_band("转场切得干脆，镜头稳如老铁，质感拉满。", 5, 10)

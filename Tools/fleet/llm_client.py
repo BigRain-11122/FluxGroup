@@ -318,6 +318,27 @@ def human_persona_block(acct=None):
             "\n照这个口气写：不要更整齐、更完整、更夸张，不要加引号，也不要照抄这几句。")
 
 
+def human_len_accept():
+    """验收带：这个号真人评论**实际出现过**的长度范围；没有语料就 (5,45)。
+
+    2026-11-29 实锚：acct1 亲笔 23 条是 2–63 字（p25=7、median=10、p75=21），
+    而验收带被写成"目标 ±2/+3"——目标=7 时变成 5-10，等于把他四分之一真实评论
+    判成不合规（当天 6 条 13-24 字的候选全死在这里）。
+    区分两件事：**提示词给目标**（让模型别写成模板），**验收按真人范围**（别把
+    真人自己会写的话拒掉）。上限取 p75+10 且不超过 70。
+    """
+    acct = os.environ.get("FLUX_ACCOUNT") or ""
+    if acct not in ("acct1",):
+        return 5, 45
+    try:
+        d = json.load(open(HUMAN_PERSONA, encoding="utf-8"))
+        L = d.get("len") or {}
+        p25, p75 = int(L.get("p25") or 7), int(L.get("p75") or 21)
+        return max(4, p25 - 3), min(70, p75 + 10)
+    except Exception:
+        return 5, 45
+
+
 def human_len_target(i=0):
     """按**本人实测分布**取一个目标字数，而不是所有评论都写 10-20 字。
 
