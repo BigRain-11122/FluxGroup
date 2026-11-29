@@ -1,14 +1,28 @@
 {
  "node": "bm-m",
- "ts": "2026-11-30T01:30:44",
+ "ts": "2026-11-30T01:36:22",
  "jobs": [
   {
-   "id": "R-TRIAGE-BIGLIFE-BMM-20261130",
-   "title": "BigLife·数字生命 线证据扫描（bm-m 本机可判面）",
-   "cmd": "python Tools/fleet/line_triage.py --line biglife --node bm-m --out cph4/fleet/queue-receipts/triage-biglife-bm-m-20261130.md",
+   "id": "R-TRIAGE-RECON-BMM-20261130",
+   "title": "RECON·竞品拆解 线证据扫描（bm-m 本机可判面）",
+   "cmd": "python Tools/fleet/line_triage.py --line recon --node bm-m --out cph4/fleet/queue-receipts/triage-recon-bm-m-20261130.md",
    "cwd": "",
    "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/triage-biglife-bm-m-20261130.md",
+   "deliverable": "cph4/fleet/queue-receipts/triage-recon-bm-m-20261130.md",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
+  {
+   "id": "R-TRIAGE-FLEETOPS-BMM-20261130",
+   "title": "机队运维·端到端自检（平台服务线） 线证据扫描（bm-m 本机可判面）",
+   "cmd": "python Tools/fleet/line_triage.py --line fleet-ops --node bm-m --out cph4/fleet/queue-receipts/triage-fleet-ops-bm-m-20261130.md",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/triage-fleet-ops-bm-m-20261130.md",
    "need_mb": null,
    "model": "none",
    "prompt": "",
@@ -19,5 +33,5 @@
  ],
  "idle_reason": "",
  "lane_ok": true,
- "capacity_note": "ram 14.0/1.0 GB"
+ "capacity_note": "ram 12.5/1.0 GB"
 }
