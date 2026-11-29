@@ -1,6 +1,6 @@
 {
  "node": "bm-m",
- "ts": "2026-11-30T02:13:27",
+ "ts": "2026-11-30T02:19:34",
  "jobs": [
   {
    "id": "PROBE-AUTO-bm-c-20261129",
@@ -45,12 +45,40 @@
    "timeout_s": null
   },
   {
+   "id": "R-TRIAGE-BIGGAME-BMB-20261130",
+   "title": "Biggame·游戏 线证据扫描（bm-b 本机可判面）",
+   "cmd": "python Tools/fleet/line_triage.py --line biggame --node bm-b --out cph4/fleet/queue-receipts/triage-biggame-bm-b-20261130.md",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/triage-biggame-bm-b-20261130.md",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
+  {
    "id": "R-PLAN-BIGGAME-20261130",
    "title": "Biggame·游戏 线级体检与缺口清单",
    "cmd": "python Tools/fleet/line_triage.py --line biggame --out cph4/fleet/queue-receipts/triage-biggame-20261130.md",
    "cwd": "",
    "needs": "cpu",
    "deliverable": "cph4/fleet/queue-receipts/triage-biggame-20261130.md",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
+  {
+   "id": "R-TRIAGE-ASSETLIB-BMM-20261130",
+   "title": "资产储备·角色 LoRA 与音色库 线证据扫描（bm-m 本机可判面）",
+   "cmd": "python Tools/fleet/line_triage.py --line asset-lib --node bm-m --out cph4/fleet/queue-receipts/triage-asset-lib-bm-m-20261130.md",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/triage-asset-lib-bm-m-20261130.md",
    "need_mb": null,
    "model": "none",
    "prompt": "",
