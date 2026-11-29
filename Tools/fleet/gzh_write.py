@@ -142,6 +142,11 @@ def build_prompt(week, season, topic, quadrant, kind):
         "大众": "给明确取舍，结尾写清什么人适用、什么人不适用。",
         "科技": "一个技术点讲透，落到用户能感知的差别。",
     }.get(quadrant, "把一件事讲透，给可核验的细节。") + "篇幅 %s 字。" % span
+    voice = ""
+    if kind == "short":
+        voice = ("【调性（短篇必须遵守）】开篇 30 字内落到一个具体物或具体动作；"
+                 "每段只下一个判断，段长 40-90 字；不许铺垫（不写随着/近年来/在…背景下）；"
+                 "结尾一句明确取舍，不写总结段；全文只留一个能被记住的句子。\n")
     heads_ref = exemplar_heads()
     ref_line = ("【小标题参照（照这个句式与长度，不许照抄原句）】"
                 + "｜".join(heads_ref) + "\n") if heads_ref else ""
@@ -153,16 +158,19 @@ def build_prompt(week, season, topic, quadrant, kind):
         "【本周关键词】%s\n"
         "【这一篇的题目】%s\n"
         "【类型】%s，篇幅 %s\n\n"
-        "%s\n%s"
+        "%s\n%s%s"
         "【硬要求】\n"
         "0. 正文必须达到上面给的篇幅区间下限，低于下限视为没写完。\n"
         "1. 第一句不超过 30 字，落到一个具体场景或具体物，不铺垫、不写「随着…」。\n"
-        "2. 小标题**恰好 3 到 4 个，超过 4 个直接判不合格**；必须是断言式短句，禁止疑问句。\n"
+        "2. 小标题**%s**；必须是断言式短句，禁止疑问句。\n"
         "3. 每段 60-100 字，最长不超过 120 字。\n"
-        "4. 每 300 字至少一个可核验细节（比例、尺寸、色值、次数、参数），"
-        "**全文数字密度不低于每千字 10 个**，数字必须带口径，"
-        "写清是谁测的、什么条件。\n"
-        "5. 至少一处「我自己的」经历或代价，但不许编造实测（不写我开了几万公里、我拆了车）。\n"
+        "4. 短篇**不写精确数值**：没有出处的小数、百分比、毫米都不要写。"
+        "需要量化就用量级词（一成、两成、几倍、略高、差一档）。"
+        "只有你能给出处（官方/公开资料/你自己量的）时才写精确数字。"
+        "（此前一边要求数字密度、一边要求每个数字有出处，模型拿不到出处就编——这是矛盾指令。）\n"
+        "5. 至少一处「我自己的」经历或代价，但不许编造亲历：不写我手摸过、我拆过、"
+        "我量过、我试驾过几万公里、我在某项目里——这些句子一律判不合格。"
+        "可以写的只有判断与代价（我原来以为X，改过一版才知道Y，多花了两周）。\n"
         "6. 必须写出最强反对意见，并说明你为什么不让步。\n"
         "7. 结尾给明确建议，写清什么人不该听你的。\n"
         "8. 全文至少一处自我代价（我原来错了/我为此多花了钱/这句话会得罪人）。\n"
@@ -171,15 +179,21 @@ def build_prompt(week, season, topic, quadrant, kind):
         "要表达\"规范要求\"就写\"有些厂商的规范要求\"或\"业内常见做法\"；"
         "唯一例外是 WCAG 2.1，且必须说明它是网页对比度标准。"
         "（实测：9B 会凭空写出 ISO 15008 / ISO 13485 / ECE R124 三套假条款。）\n"
-        "11. **每个数字后面必须紧跟口径**（据某官方/据公开资料/估算/我量的），"
-        "拿不到口径就不写这个数字——宁可少一个数，也不要一个无源的数。\n"
+        "11. **数字只写事实现象级的口径词，不写来源不明的精确值**：既不写「据某官方数据」，"
+        "也不写「某合资品牌把 1.5 英寸做成 2 英寸」这种没名没姓的精确值。"
+        "（「某厂某笔具体数字」＝编的，读者也查不到。）\n"
         "12. 必须给一个**读者能自己做的检验**：编号步骤，或写明「你可以自己量/自己查」怎么做。\n"
         "13. 必须写明**谁不适用**（如果…这篇你用不上）。\n"
         "14. 必须有一句**明确的取舍**（我选/我建议/宁可…也不）。\n"
-        "15. 只输出文章本身：第一行是 Markdown 一级标题，不要任何解释、不要前后缀。\n"
+        "15. **数字直接写成 1.5、10%%、3mm 这种普通写法**，不许用任何 LaTeX 或数学标记"
+        "（不要写 $1.5$、$3mm$、\\%%）。\n"
+        "16. 只输出文章本身：第一行是 Markdown 一级标题，不要任何解释、不要前后缀。\n"
         % (week["主题"], week["week"], week["from"], week["to"],
            week.get("为什么这周写这个") or "", "、".join(week.get("关键词") or []),
-           topic, quadrant, spec, ref_line, L.gzh_block())
+           topic, quadrant, spec, voice, ref_line,
+           "恰好 2 到 3 个，超过 3 个直接判不合格" if kind == "short"
+           else "恰好 3 到 4 个，超过 4 个直接判不合格",
+           L.gzh_block())
     )
 
 
@@ -255,12 +269,23 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
             if k > 0:
                 text = text[k + 1:]
             text = fix_title(text, topic)
-            text = polish_markdown(text)   # 格式先修，再进闸
+            text = polish_markdown(text, 3 if kind_for(quadrant, kind) == "short" else 4)
             d = date.today().isoformat()
             outdir = os.path.join(DRAFTS, d) if not slug else os.path.join(DRAFTS, d, slug)
             os.makedirs(outdir, exist_ok=True)
             path = os.path.join(outdir, "draft.md")
             open(path, "w", encoding="utf-8").write(text + "\n")
+            if not has_value_block(text):
+                okv, whyv = add_value_block(outdir, log=log)
+                if okv:
+                    # 2026-11-29 实锚：价值段补写会自己加两节（`## 你可以自己验一遍`
+                    # ＋模型写的标题），把上面刚压到 3 个的小标题顶成 5 个，
+                    # 结构闸因此必红——补完必须再压一次。只改分节，不动正文。
+                    text = polish_markdown(open(path, encoding="utf-8").read(),
+                                           3 if kind == "short" else 4)
+                    open(path, "w", encoding="utf-8").write(text + "\n")
+                else:
+                    log("[价值段] 没补上：%s" % whyv)
             rc_s, out_s = run_gate("gzh_article_check.py", path,
                                    "--mode", "long" if kind == "long" else "short")
             rc_r, out_r = run_gate("gzh_rigor_check.py", path)
@@ -322,15 +347,43 @@ def fix_title(text, topic=None):
     return text
 
 
-def polish_markdown(text):
+def has_value_block(t):
+    """是否已经有"读者能拿走什么"：可照做 + 边界 + 取舍，三样齐才算。"""
+    step = bool(re.search(r"(^|\n)\s*(\d[.、)]|第[一二三四五]步)", t)) or \
+        bool(re.search(r"你可以(自己)?(量|试|查|看)|照着|自己验", t))
+    bound = bool(re.search(r"不适合|用不上|谁(可以)?不管|只在|如果你只", t))
+    pick = bool(re.search(r"我(选|建议|宁可|更倾向)|取舍是|我会怎么改", t))
+    return step and bound and pick
+
+MATH_INLINE = re.compile(r"\$([^$\n]{1,40}?)\$")
+
+
+def strip_math(text):
+    """去掉模型输出的 LaTeX 数学标记：`$1.5$` → `1.5`，`$10\\%$` → `10%`。
+
+    2026-11-29 实锚：4B 把数字写成 `$1.5$ 英寸`、`$3mm$`、`$48$ 小时`，
+    公众号里会原样显示成美元符号，且结构闸的数字统计也被打断。
+    这是格式，不涉及内容判断，可以机械清；清完再交给闸。
+    """
+    def _one(m):
+        s = m.group(1).strip()
+        s = s.replace("\\%", "%").replace("\\times", "×").replace("\\,", " ")
+        s = re.sub(r"\\(?:text|mathrm|mathbf)\{([^{}]*)\}", r"\1", s)
+        return s
+    return MATH_INLINE.sub(_one, text or "")
+
+
+def polish_markdown(text, max_heads=4):
     """把模型稿的格式修成闸能认的形态，不改内容。
 
     2026-11-28 实锚：9B 的小标题写成**加粗行**而不是 `##`，闸数出 0 个小标题；
     段落中位 143 字，一段塞三四个判断。这两条都是格式，不是文采问题——
     所以可以机械修，修完闸才有资格评内容。
 
-    只做四件：①加粗整行→二级小标题 ②###→## ③超长段按句号切成 ≤110 字 ④只留一个 H1。
+    只做五件：①硬清 LaTeX ②加粗整行→二级小标题 ③###→## ④超长段按句号切成 ≤110 字
+    ⑤小标题不超过 max_heads（短篇 3 / 长文 4）。
     """
+    text = strip_math(text)
     lines = (text or "").splitlines()
     out, seen_h1 = [], False
     for ln in lines:
@@ -348,15 +401,15 @@ def polish_markdown(text):
                 seen_h1 = True
         out.append(t)
 
-    # 小标题上限 3：超出的把标题降成普通段（正文一字不少，只是不再分节）。
+    # 小标题上限：超出的把标题降成普通段（正文一字不少，只是不再分节）。
     # 实测模型稳定写 5-6 节。**上限必须取短评门槛（1-3）而不是长文门槛（3-4）**：
-    # 2026-11-28 实锚——这里原来写 4，短评模式要求 ≤3，于是每篇短稿都必红，
-    # 而 3 同时满足长文 3-4，所以取 3 是唯一两边都不误杀的值。
+    # 2026-11-28 实锚——这里原来写 4，短评模式要求 ≤3，于是每篇短稿都必红。
+    limit = 3 if max_heads > 3 else max_heads
     keep, out2 = 0, []
     for ln in out:
         if ln.startswith("## "):
             keep += 1
-            if keep > 3:
+            if keep > limit:
                 out2.append(ln[3:].strip())
                 out2.append("")
                 continue
@@ -432,6 +485,50 @@ def expand_one(path, target=1800, budget_s=300, log=print):
     finally:
         gpu_lease.release("gzh")
 
+def add_value_block(path, budget_s=240, log=print):
+    """给缺"读者能拿走什么"的稿补一小节：自查步骤 + 适用边界 + 明确取舍。
+
+    2026-11-28 实锚：把这三条写进整篇提示词，9B 基本不遵守（0/17 通过读者价值席）；
+    但拆成一个 250 字的小任务，它写得出来。所以规矩是——**大任务拆小任务**，
+    而不是反复重写整篇。
+    """
+    import gpu_lease
+    import llm_client as L
+    f = os.path.join(path, "draft.md")
+    body = open(f, encoding="utf-8").read()
+    if re.search(r"(^|\n)\s*(\d[.、)]|第[一二三四五]步)", body) and \
+       re.search(r"不适合|用不上|谁(可以)?不管", body) and \
+       re.search(r"我(选|建议|宁可|更倾向)", body):
+        return True, "已有价值段"
+    got, why = gpu_lease.acquire("gzh", ttl_s=600, wait_s=240)
+    if not got:
+        return False, "算力让路：" + why
+    try:
+        prompt = (
+            "为一篇公众号文章补最后一个小节，标题用 `## ` 开头（断言式短句，不用疑问句）。\n"
+            "必须同时包含三样，缺一不可：\n"
+            "1. 一个读者**能照着做**的自查：写成编号步骤（1. 2. 3.），每步一句，说清看哪里、怎么判断。\n"
+            "2. 一句**适用边界**：写明什么人用不上（句式：如果你……这篇你用不上）。\n"
+            "3. 一句**明确取舍**：用第一人称表态（句式：我选……／我建议……／宁可……也不）。\n"
+            "不许写数字（避免无源数字），不许引用标准编号，总长 200-320 字。\n"
+            "直接输出这一节，不要解释。\n\n"
+            "文章现有的小标题：%s\n正文末尾：\n%s\n"
+            % ("｜".join(ln[3:].strip() for ln in body.splitlines() if ln.startswith("## ")),
+               body[-1500:]))
+        r = L.generate(prompt, cls=SEAT, keep_alive="2m", num_predict=900,
+                       timeout=budget_s, think=False)
+        if not r.get("ok"):
+            return False, r.get("why") or "模型失败"
+        add = polish_markdown(r.get("text") or "")
+        add = "\n".join(ln for ln in add.splitlines() if not ln.startswith("# "))
+        if len(re.sub(r"\s", "", add)) < 80:
+            return False, "补写太短"
+        open(f, "w", encoding="utf-8").write(body.rstrip() + "\n\n## 你可以自己验一遍\n\n" + add.strip() + "\n")
+        log("[价值段] %s 已补 %d 字" % (os.path.basename(path), len(re.sub(r"\s", "", add))))
+        return True, "已补"
+    finally:
+        gpu_lease.release("gzh")
+
 def polish_dir(path):
     """打磨一篇稿：就地改写 draft.md 并重跑三闸。返回 (rc_struct, rc_rigor, rc_auth)。"""
     f = os.path.join(path, "draft.md")
@@ -442,7 +539,11 @@ def polish_dir(path):
         topic = man.get("topic")
     except Exception:
         pass
-    fixed = polish_markdown(fix_title(raw, topic))
+    try:
+        n = len(re.sub(r"\s", "", raw))
+    except Exception:
+        n = 0
+    fixed = polish_markdown(fix_title(raw, topic), max_heads=3 if n <= 1500 else 4)
     if fixed != raw:
         open(f, "w", encoding="utf-8").write(fixed)
     mode = "long" if len(fixed) > 1500 else "short"
@@ -493,12 +594,29 @@ def self_test():
     if _looks_done("   "):
         fails.append("负控失效：空白产出被判成出稿")
 
+    # 4 LaTeX 数学标记必须清掉（4B 会写 $1.5$ 英寸，公众号里原样显示成美元符号）
+    cleaned = strip_math("边框做成 $1.5$ 英寸，厚 $3mm$，占 $10\\%$ 触控区。")
+    if "$" in cleaned or "\\%" in cleaned:
+        fails.append("LaTeX 没清干净：%s" % cleaned)
+    if "1.5" not in cleaned:
+        fails.append("清 LaTeX 时把数字也吃掉了：%s" % cleaned)
+
+    # 5 价值段补写后必须还能压回 3 个小标题（实测这里把 3 顶成 5，结构闸必红）
+    body = ("# 标题\n\n开头一句。\n\n## 一\n\n正文。\n\n## 二\n\n正文。\n\n## 三\n\n正文。\n"
+            "\n## 你可以自己验一遍\n\n1. 看这里。\n\n## 三秒自检与取舍\n\n我选这个。\n")
+    fixed = polish_markdown(body, 3)
+    n_heads = sum(1 for ln in fixed.splitlines() if ln.startswith("## "))
+    if n_heads > 3:
+        fails.append("补写价值段后小标题仍 %d 个（短篇上限 3）" % n_heads)
+    if "我选这个。" not in fixed:
+        fails.append("压小标题时把正文删掉了")
+
     if fails:
         print("SELF-TEST FAIL", file=sys.stderr)
         for f in fails:
             print("  -", f, file=sys.stderr)
         return 4
-    print("SELF-TEST OK 3/3（带主题/席位落9B/空白负控）")
+    print("SELF-TEST OK 5/5（带主题/席位落9B/空白负控/清LaTeX/补写后压回3节）")
     return 0
 
 
@@ -514,6 +632,8 @@ def main():
     ap.add_argument("--date", default=None)
     ap.add_argument("--attempts", type=int, default=2)
     ap.add_argument("--budget-s", type=int, default=420, help="单篇总预算（写+重写）")
+    ap.add_argument("--value", action="store_true",
+                    help="配合 --polish：缺读者价值段的稿先补一小节")
     ap.add_argument("--expand", action="store_true",
                     help="配合 --polish：篇幅不足的深稿先定向扩写再打磨")
     ap.add_argument("--polish", default=None,
@@ -534,6 +654,8 @@ def main():
                     jobs.append(root)
         ok = fix = 0
         for j in sorted(jobs):
+            if a.value:
+                add_value_block(j, log=print)
             if a.expand:
                 f = os.path.join(j, "draft.md")
                 n = len(re.sub(r"\s", "", open(f, encoding="utf-8").read()))

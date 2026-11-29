@@ -54,6 +54,7 @@ HARVEST_BUDGET = 540   # 单拍墙钟预算：到点收工退 0，不许把调�
 LEARN_AFTER = 20       # 采满 20 篇才值得学结构
 TRAIN_AFTER = 100      # 100 篇才够造训练集（标题对/开篇对）
 STALE_H = 12           # 学习产物超过 12 小时且新料变多 → 重学
+DAILY_WRITE_CAP = 6    # 单日最多出几篇初稿（含未过闸）。2026-11-29 实锚：判据错位时一天堆了 27 篇
 INDUSTRY_TARGET = 200  # 产业语料目标：静态源可自动扩，不需要人给种子
 SUPPLY_PER_TICK = 25   # 补料一拍最多入库几篇（两源各 25 ≈ 100 秒）
 
@@ -298,10 +299,22 @@ def decide(s):
         # 实锚：本线连 4 拍 BLOCKED 写「必须人工给种子」，而当天一篇初稿都没出——
         # 把训练的前置条件当成产品的前置条件，整条线就白停了一天。
         # 出稿的质量判据（结构/严谨/权威三闸 + 状态只到 NEEDS-HUMAN）一条都不降。
-        if not _draft_today() and _write_fail_streak() < 2:
+        if not _draft_ok_today() and _attempts_today() < DAILY_WRITE_CAP \
+                and _write_fail_streak() < 2:
             return {"phase": "write",
-                    "why": "风格池 %d/%d 只影响训练，不影响出稿：今天还没有初稿"
-                           % (s["style_pool"], POOL_MIN)}
+                    "why": "风格池 %d/%d 只影响训练；今天还没有过三闸的稿（已试 %d/%d）"
+                           % (s["style_pool"], POOL_MIN, _attempts_today(), DAILY_WRITE_CAP)}
+        # 当日出稿额度用完 ≠ 该停下来要人。改干不吃算力的料活：
+        # 2026-11-29 实锚——额度用完时落进 supply，状态页就变成「人工给种子」，
+        # 而机器明明还有活（覆盖扩面、产业补料）。**不许把"今天写够了"显示成"要人帮忙"。**
+        if _attempts_today() >= DAILY_WRITE_CAP:
+            if (s.get("sites") or 0) < 10:
+                return {"phase": "collect-generic",
+                        "why": "当日出稿已到上限 %d 篇；改按源册扩覆盖面（只覆盖 %d 个站点）"
+                               % (DAILY_WRITE_CAP, s.get("sites") or 0)}
+            return {"phase": "watch",
+                    "why": "当日出稿已到上限 %d 篇（风格池 %d 条只影响训练）；等明天，不用人管"
+                           % (DAILY_WRITE_CAP, s["style_pool"])}
         return {"phase": "supply",
                 "why": "风格池 %d 条 < %d，且连续 %d 拍扩不出新链接"
                        % (s["style_pool"], POOL_MIN, _expand_dry())}
@@ -316,9 +329,10 @@ def decide(s):
     if (s.get("sites") or 0) < 10:
         return {"phase": "collect-generic",
                 "why": "只覆盖 %d 个站点：按源册批量扩面（T1/T2/T3）" % (s.get("sites") or 0)}
-    if not _draft_today():
+    if not _draft_ok_today() and _attempts_today() < DAILY_WRITE_CAP:
         return {"phase": "write",
-                "why": "今天还没有初稿：算力已归公众号，按本周主题出稿"}
+                "why": "今天还没有过三闸的稿（已试 %d/%d）：按本周主题出稿"
+                       % (_attempts_today(), DAILY_WRITE_CAP)}
     return {"phase": "watch", "why": "料够、结构新、训练集齐、稿已出；等下一拍"}
 
 
@@ -375,12 +389,60 @@ def _today():
 
 
 def _draft_today():
-    """今天是否已有初稿（按正文字节数判，空稿/骨架不算）。"""
-    p = os.path.join(DRAFTS, _today(), "draft.md")
+    """今天是否已有初稿（按正文字节数判，空稿/骨架不算）。
+
+    2026-11-29 实锚：这里原来只认 `drafts/<date>/draft.md` 一个固定路径，
+    而囤稿走的是「一题一目录」。于是当天已经堆了 27 个目录、每 32 分钟还在
+    继续出 3 篇，判据却始终回答"今天还没有初稿"——**判据认的路径和产物落的
+    路径不是同一个**，这是最省力的假绿：日志每拍都有动作，坏稿一直堆。
+    所以两种布局都要认。
+    """
+    d = os.path.join(DRAFTS, _today())
+    cands = []
+    p = os.path.join(d, "draft.md")
+    if os.path.isfile(p):
+        cands.append(p)
     try:
-        return os.path.getsize(p) > 1200
+        for name in os.listdir(d):
+            sp = os.path.join(d, name, "draft.md")
+            if os.path.isfile(sp):
+                cands.append(sp)
+    except Exception:
+        pass
+    return any(os.path.getsize(x) > 1200 for x in cands)
+
+
+def _draft_ok_today():
+    """今天是否已有**三闸全过**的初稿（manifest 三个 rc 都为 0）。
+
+    出稿相位要的是"合格稿"，不是"有文件"：只看有没有文件，就会在
+    全红的一天里继续堆废稿。
+    """
+    d = os.path.join(DRAFTS, _today())
+    try:
+        names = os.listdir(d)
     except Exception:
         return False
+    for name in names:
+        man = os.path.join(d, name, "manifest.json")
+        try:
+            rc = json.load(open(man, encoding="utf-8")).get("gate_rc") or {}
+        except Exception:
+            continue
+        if rc and all((1 if rc.get(k) is None else int(rc.get(k))) == 0
+                      for k in ("struct", "rigor", "authority")):
+            return True
+    return False
+
+
+def _attempts_today():
+    """今天已经出过几篇（含未过闸的）。给单日产出上硬上限，防"什么都拦不住就狂出"。"""
+    d = os.path.join(DRAFTS, _today())
+    try:
+        return sum(1 for n in os.listdir(d)
+                   if os.path.isfile(os.path.join(d, n, "manifest.json")))
+    except Exception:
+        return 0
 
 
 def _write_fail_streak(k=3):
@@ -540,8 +602,8 @@ def _style_arts(arts):
     2026-11-23 群审第一条就是"语料错配"：拿机构通稿标定，训出来必然是公文腔。
     genre 由 wechat_article.genre_of 判定（带 3 条负控）；没有 genre 列的老行按 unknown 处理。
     """
-    use = [a for a in arts if a.get("genre") in ("review", "feature")]
-    drop = [a for a in arts if a.get("genre") not in ("review", "feature")]
+    use = [a for a in arts if a.get("genre") in ("review", "feature", "essay")]
+    drop = [a for a in arts if a.get("genre") not in ("review", "feature", "essay")]
     return use, drop
 
 
@@ -803,25 +865,23 @@ def _once_impl(dry=False):
         print(r["tail"])
         return 0
     if task["phase"] == "write":
+        # CEO 2026-11-27「本地写稿试着生产不要发表，存足够多的货」：
+        # 出稿不再是"每天一篇"，而是按库存目标补货（gzh_batch 幂等，已有同题就跳过）。
         try:
-            import gzh_week
-            import gzh_write
-            wk = gzh_week.for_date(_today())
-            piece = (wk.get("篇") or [{}])[0] if wk else {}
-            rc, info = (gzh_write.write_one(wk, piece.get("topic") or "（未定题）",
-                                            piece.get("quadrant") or "大众", "long",
-                                            attempts=2, log=lambda m: print(m, flush=True))
-                        if wk else (1, {"why": "本周没有主题"}))
-        except Exception as e:  # noqa: BLE001
-            rc, info = 1, {"why": "出稿器异常：%s: %s" % (type(e).__name__, str(e)[:80])}
-        status = {0: "WROTE", 1: "BLOCKED-WEEK", 2: "WROTE-NEEDS-FIX",
-                  3: "DEFER-COMPUTE"}.get(rc, "FAIL")
-        rec.update(status=status, secs=0,
-                   tail=str(info.get("why") or info.get("draft") or "")[:160])
+            p = subprocess.run([_py_for_browser(), os.path.join(HERE, "gzh_batch.py"),
+                                "--count", "3", "--budget-s", "900", "--per-s", "400"],
+                               capture_output=True, text=True, timeout=1500, cwd=ROOT)
+            tail = (p.stdout or p.stderr or "").strip().splitlines()[-6:]
+            rc = p.returncode
+        except subprocess.TimeoutExpired:
+            rc, tail = 3, ["出稿超时（1500s），下一拍再来"]
+        status = {0: "STOCKED", 1: "NO-TOPIC", 3: "DEFER-COMPUTE"}.get(rc, "FAIL")
+        rec.update(status=status, secs=0, tail="\n".join(tail)[-300:])
         _append(LEDGER, rec)
         refresh_screen(sense(), task, rec)
-        print("[gzh] 出稿 %s：%s" % (status, rec["tail"]))
-        return 0 if rc in (0, 2) else (78 if rc == 1 else 0)
+        print("[gzh] 补货 %s" % status)
+        print(rec["tail"])
+        return 0 if rc in (0, 3) else 1
     if task["phase"] == "expand":
         r = act_expand()
         rec.update(status="EXPANDED" if r.get("added") else "EXPAND-DRY",
@@ -872,6 +932,16 @@ def _once_impl(dry=False):
                 print("[gzh] 采集让位（%s）→ 改跑产业补料 %s %.1fs"
                       % (why[:40], "完成" if r["ok"] else "失败", r["secs"]))
                 print(r["tail"])
+                return 0
+            # 浏览器槽被别线占着时，别空等：采集吃浏览器，但按册扩面和出稿不吃。
+            # 2026-11-28 实锚：B 站两个 profile 长期占用，gzh 每拍 DEFER 空转。
+            if (s.get("sites") or 0) < 20:
+                r = act_collect_generic()
+                rec.update(status="DEFER+COLLECT" if r["ok"] else "DEFER+COLLECT-FAIL",
+                           secs=r["secs"], tail=r["tail"], why=why)
+                _append(LEDGER, rec)
+                refresh_screen(sense(), task, rec)
+                print("[gzh] 采集让位（%s）→ 改跑按册扩面 %.1fs" % (why[:36], r["secs"]))
                 return 0
             rec.update(status="DEFER", secs=0, tail=why)
             _append(LEDGER, rec)
@@ -1012,8 +1082,29 @@ def self_test():
         cases.append(("N9c 风格池见底+产业满→expand（先自己扩，不等种子）",
                       decide(s9c)["phase"] == "expand"))
         json.dump({"rounds": 1, "dry": 2}, open(EXPAND_STATE, "w", encoding="utf-8"))
-        cases.append(("N9c2 连续两拍扩不出→才 supply",
-                      decide(s9c)["phase"] == "supply"))
+        # 2026-11-27 并行会话定了「池子不足只挡训练、不挡出稿」：
+        # 所以 supply 只在「扩不动 + 今天已有合格稿 + 出稿也连续失败」时才成立。
+        _sd, _ss = globals().get("_draft_ok_today"), globals().get("_write_fail_streak")
+        _sa, _sc = globals().get("_attempts_today"), globals().get("_site_count")
+        globals()["_draft_ok_today"] = lambda: True
+        globals()["_write_fail_streak"] = lambda: 2
+        globals()["_attempts_today"] = lambda: 1
+        try:
+            cases.append(("N9c2 扩不动+已有合格稿+出稿连续失败→才 supply",
+                          decide(s9c)["phase"] == "supply"))
+            # 当日额度用完时不许落进 supply（它会让状态页去要人给种子）
+            globals()["_draft_ok_today"] = lambda: False
+            globals()["_write_fail_streak"] = lambda: 0
+            globals()["_attempts_today"] = lambda: DAILY_WRITE_CAP
+            cases.append(("N9c3 额度用完+覆盖够→watch（不是要人给种子）",
+                          decide(dict(s9c, sites=12))["phase"] == "watch"))
+            cases.append(("N9c4 额度用完+覆盖不足→collect-generic（机器还有活）",
+                          decide(dict(s9c, sites=3))["phase"] == "collect-generic"))
+        finally:
+            for _k, _v in (("_draft_ok_today", _sd), ("_write_fail_streak", _ss),
+                           ("_attempts_today", _sa), ("_site_count", _sc)):
+                if _v:
+                    globals()[_k] = _v
     finally:
         EXPAND_STATE = _saved_expand
 
@@ -1029,6 +1120,29 @@ def self_test():
     n2 = build_trainset()
     cases.append(("N10b 通稿/未知不进训练集（行数不变）",
                   n2 == 2 * (POOL_MIN + 5)))
+
+    # N11 负控：出稿判据必须认「一题一目录」布局，且合格要三闸全 0
+    #     2026-11-29 实锚：只认 drafts/<date>/draft.md 时，一天堆 27 篇仍判"没初稿"。
+    _saved_drafts = DRAFTS
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            globals()["DRAFTS"] = td
+            day = os.path.join(td, _today())
+            os.makedirs(os.path.join(day, "题A"), exist_ok=True)
+            os.makedirs(os.path.join(day, "题B"), exist_ok=True)
+            open(os.path.join(day, "题A", "draft.md"), "w", encoding="utf-8").write("字" * 800)
+            cases.append(("N11a 一题一目录的稿被认成「今天已有初稿」", _draft_today()))
+            cases.append(("N11b 未过闸的稿不算合格稿", not _draft_ok_today()))
+            json.dump({"gate_rc": {"struct": 1, "rigor": 0, "authority": 0}},
+                      open(os.path.join(day, "题A", "manifest.json"), "w", encoding="utf-8"))
+            cases.append(("N11c 任一闸红都不算合格", not _draft_ok_today()))
+            json.dump({"gate_rc": {"struct": 0, "rigor": 0, "authority": 0}},
+                      open(os.path.join(day, "题B", "manifest.json"), "w", encoding="utf-8"))
+            cases.append(("N11d 三闸全过才算合格", _draft_ok_today()))
+            cases.append(("N11e 当日尝试数按 manifest 计", _attempts_today() == 2))
+        finally:
+            globals()["DRAFTS"] = _saved_drafts
 
     URLS, ARTICLES, INDUSTRY, STRUCT, TRAINSET, INDUSTRY_TARGET = saved
     ok = sum(1 for _, v in cases if v)

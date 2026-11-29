@@ -33,7 +33,10 @@ MODES = {
         "para_len": (25, 110),
         "para_median": (40, 95),
         "heads": (1, 3),
-        "num_per_k": (12, 80),      # 快评要求更快给数，密度上限放宽
+        "num_per_k": (0, 80),
+        # 2026-11-28 改：短篇原先要求 ≥12 个数字/千字，但同时又规定"没有出处的
+        # 精确数值不许写"——两条互相打架，模型只能编数字来过闸。现在下限放到 0，
+        # 数字少不再当错；上限仍留 80 防堆砌。
         "img_per_k": (0.5, 4.0),
         "chars": (600, 1800),       # 短评区间：低于 600 说不清，高于 1800 就不短了
     },
@@ -116,6 +119,13 @@ def check(md, mode=None):
     lo, hi = th["num_per_k"]
     if not (lo <= per_k <= hi):
         fails.append(f"数字密度 {per_k:.1f} 个/千字，应为 {lo}-{hi}（实测 10-33）")
+
+    # LaTeX 数学标记：正文里出现 $…$ 会在公众号里原样显示成美元符号，
+    # 且会把数字统计打断。2026-11-29 实锚：4B 写 `$1.5$ 英寸`、`$10\%$`。
+    # 成稿器已在 polish 阶段清；这里留一道独立的闸，防它再漏回来。
+    math_bits = re.findall(r"\$[^$\n]{1,40}\$", body)
+    if math_bits:
+        fails.append(f"正文残留 LaTeX 数学标记 {len(math_bits)} 处：{math_bits[:3]}")
 
     # 配图
     imgs = len(re.findall(r"!\[[^\]]*\]\(", body))
@@ -210,6 +220,7 @@ def self_test():
     expect_red("结尾喊口号", BAD_END)
     expect_red("小标题疑问句", BAD_QHEAD)
     expect_red("数字密度不足", BAD_NUM)
+    expect_red("残留 LaTeX", GOOD.replace("3 步", "$3$ 步", 1))
 
     MODES["long"] = saved
 
@@ -229,7 +240,7 @@ def self_test():
     if not f_long:
         fails.append("负控[短评冒充长文] long 模式竟判绿（两模式阈值没分开）")
 
-    print(f"SELF-TEST OK 8/8  (好稿 {s['chars']} 字 / 段中位 {s.get('para_median')} / 数字 {s.get('num_per_k')}/千字)")
+    print(f"SELF-TEST OK 9/9  (好稿 {s['chars']} 字 / 段中位 {s.get('para_median')} / 数字 {s.get('num_per_k')}/千字)")
     return 0
 
 
