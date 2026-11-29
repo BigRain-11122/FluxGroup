@@ -102,3 +102,28 @@ repeat_gate / smell_gate / 编造称呼，属正常质量闸）。
 
 **通用教训**：闸的判据要区分"资源被占用"与"资源被自己占用"。闲置的常驻上下文不是并发，
 把它算成并发会让生产线的窗口全部静默丢失——而 SKIP 不报错，只看一屏会以为"没到点"。
+
+## 十、开一条新线的完整工序（2026-11-29 加懂车帝时踩出来的，五道，少一道就静默坏）
+
+1. **配置**：往 `LOCAL-LANES-v1.json` 的 `lanes` 加一项（id/label/every_s/hours/needs/
+   entry/entry_args/timeout_s/acceptance/kill_criteria/compute）。
+2. **注册 handler（最容易漏）**：`line_runner.py` 底部有 `HANDLERS = {...}` 字典。
+   只加配置不加 handler，`tick()` 立刻 `KeyError`，launchd 每拍崩一次，
+   而一屏看不出原因（状态文件压根不生成）。**自检里要有一条覆盖它。**
+3. **返回码语义**：handler 靠子进程 rc 判状态。约定 0=OK / 2=待条件(如 NEED-LOGIN) /
+   3=EMPTY(采到0) / 4=DEFER(资源排队) / 5=按纪律不出稿 / 其他=FAIL。
+   这几档必须能分开：把"排队"记成 FAIL 会让人去查浏览器，把"待登录"记成 OK 会让人以为能发。
+4. **plist 单装**：`lane_install.py --install` 会重装全部线（会 bootout 正在跑的 train/browserd）。
+   只加一条时，直接调 `write_plist()` + `bootstrap`，不动其他线。
+5. **跑一次完整链路**：手动跑 `dcd_loop.py` 不算通，必须跑 `line_runner.py --lane <id>`——
+   它才会写 `.codely-cli/state/lanes/<id>.json`，一屏才从 `NEW` 变 `FRESH`。
+
+**另一处静默坏**：一屏表格单元格里若带 `\n`（why 多行），整张表会被撑断，
+后续行全跑到表格外。渲染时必须压平（`" ".join(str(s).split())`）。
+
+**第三处静默坏（2026-11-29）**：卡死判据 `STALE = 3×every_s` 会把**正在干活的长任务**
+判成卡死，而自愈会 kickstart 踢进程——闸自己打断生产。实锚：bili 的 `every_s=300`
+但 `timeout_s=2400`，一场养号会话跑 12 分钟被判 STALE 并踢一次，会话白跑。
+正法：`limit = max(3×every_s, 1.5×timeout_s)`。任何"每 N 秒一拍"但"单拍可能跑很久"
+的线都要按这条算，否则间隔越短越容易被自己踢死。
+
