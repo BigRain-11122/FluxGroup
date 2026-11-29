@@ -1029,6 +1029,25 @@ def tick(lid, dry=False, ctx=None, persist=True):
     # 定向让路：某条线要用大模型时把其它线暂停（CEO 2026-11-29「你要上9b的时候
     # 可以把别人线线暂停让路」）。与总开关的区别：只暂停名单里的线、自带到期时间、
     # 且**永远不包含发起线与 ops**——否则谁让路谁自己也被停，或者状态页没人刷新。
+    # 机队排班闸（CEO 2026-11-29「让他们都执行」）：这张表决定本小时这条线有没有位置。
+    # 与 quiet 的区别：quiet 是临时让路（带到期），排班是常态分工。
+    try:
+        import fleet_plan24
+        # 自检要能固定任何小时跑任一线路：FLEET_PLAN_OFF=1 时只验线路逻辑，不验排班
+        okp, why_p = ((True, "自检跳过排班") if os.environ.get("FLEET_PLAN_OFF") == "1"
+                      else fleet_plan24.allowed(lid, now().hour))
+        if not okp and not dry:
+            res = _res("SKIP", "不在本小时排班：%s" % why_p)
+            res.update({"lane": lid, "ts": iso(), "dry": False})
+            if persist:
+                try:
+                    atomic_json(state_path(lid), res)
+                    append_jsonl(os.path.join(STATE_DIR, lid + ".jsonl"), res)
+                except Exception:
+                    pass
+            return res
+    except Exception:
+        pass
     qz = quiet_block(lid)
     if qz:
         res = _res("SKIP", "让路中：%s（到 %s）" % (qz.get("why") or "他线在用大模型",
@@ -1150,6 +1169,8 @@ class FakeCtx(Ctx):
 
 def self_test():
     cases = []
+    # 自检不按真实时钟排班（否则跑几点就红几条）；线路逻辑照常验
+    os.environ["FLEET_PLAN_OFF"] = "1"
     # 自检必须在**隔离的状态目录**里跑：否则真实车道正在工作时（实测 11-28 上午 gzh
     # 恰好在采料），自检 tick 同一个车道会被单实例锁判 BUSY，"算力槽被占→QUEUED"
     # 那条用例就会偶发失败——那不是逻辑错，是测试去抢了生产锁。
