@@ -215,6 +215,33 @@ def head_style_profile():
             % (n, med, lens[0], lens[-1], 100.0 * colon / n, 100.0 * num / n))
 
 
+def brand_block(topic):
+    """品牌口径：禁入名单 + 点名纪律。
+
+    CEO 2026-11-29「垃圾品牌不能入场」。名单由 CEO 定，机器只执行；
+    题目里点到已登记品牌时，把该品牌的可写角度与常见误写给出来，避免写错事实。
+    """
+    try:
+        import gzh_brand
+        reg = gzh_brand.load()
+        blocked = [x.get("name") for x in (reg.get("blocked") or []) if x.get("name")]
+        lines = ["【品牌纪律】"]
+        if blocked:
+            lines.append("禁入名单（标题/正文/配图一律不许出现）：" + "、".join(blocked))
+        else:
+            lines.append("禁入名单目前为空（由 CEO 定，机器不代填）；点名品牌必须来自已登记品牌。")
+        for b in reg.get("brands") or []:
+            if b.get("name") and b["name"] in (topic or ""):
+                ang = "、".join(b.get("可写角度") or [])
+                lines.append("本题点名了%s：可用角度=%s；注意=%s；状态=%s"
+                             % (b["name"], ang or "（无）", b.get("注意") or "写前核事实",
+                                b.get("状态")))
+        lines.append("年份、创始人、代表车型、销量这类事实，写前必须临场核一次；核不到就不写。")
+        return "\n".join(lines) + "\n"
+    except Exception:
+        return ""
+
+
 def bank_block(topic):
     """把知识库里与本题相关的常识与白话对照拼进提示词。
 
@@ -323,7 +350,7 @@ def build_prompt(week, season, topic, quadrant, kind):
         "15. **数字直接写成 1.5、10%%、3mm 这种普通写法**，不许用任何 LaTeX 或数学标记"
         "（不要写 $1.5$、$3mm$、\\%%）。\n"
         "16. 只输出文章本身：第一行是 Markdown 一级标题，不要任何解释、不要前后缀。\n"
-        % (theme_block, topic, bank_block(topic), quadrant, spec, voice, ref_line,
+        % (theme_block, topic, brand_block(topic) + bank_block(topic), quadrant, spec, voice, ref_line,
            "恰好 2 到 3 个，超过 3 个直接判不合格" if kind == "short"
            else "恰好 3 到 4 个，超过 4 个直接判不合格",
            L.gzh_block())
@@ -863,7 +890,7 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "4. 小标题%s，断言式短句，禁止疑问句；每段 40-90 字。\n"
         "5. 篇幅 %s 字；结尾一句明确取舍，不写总结段。\n"
         "6. 只输出文章本身：第一行 Markdown 一级标题，不要解释、不要前后缀。\n"
-        % (wk, topic, bank_block(topic), thesis["主张"], thesis["机制"], thesis["反例"],
+        % (wk, topic, brand_block(topic) + bank_block(topic), thesis["主张"], thesis["机制"], thesis["反例"],
            thesis["代价"], thesis["自验"], heads, span)
     )
 

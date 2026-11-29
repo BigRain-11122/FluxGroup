@@ -313,6 +313,17 @@ def review(d, spec=None, strict=False):
 
     if not strict:
         g = gate5(d, body)
+        # 品牌硬拦：CEO 2026-11-29「垃圾品牌不能入场」。
+        # 不进五条门禁（那是读者视角），但命中就一票否决——名单由 CEO 定，机器不代判。
+        try:
+            import gzh_brand
+            bh, _u, _m = gzh_brand.check(body)
+            if bh:
+                g.append({"seat": "品牌席", "verdict": "FAIL",
+                          "why": ["命中禁入品牌：%s" % "、".join(bh)]})
+        except Exception as e:  # noqa: BLE001
+            g.append({"seat": "品牌席", "verdict": "FAIL",
+                      "why": ["品牌册读不出来：%s" % str(e)[:40]]})
         adv = []
         for seat in spec["seats"]:
             if seat.get("kind") in ("struct", "gate", "claim", "human"):

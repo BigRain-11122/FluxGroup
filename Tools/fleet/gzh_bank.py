@@ -136,11 +136,14 @@ def status():
     rc = 0
     for b in banks():
         d = load(os.path.join(RES, b["file"]))
-        es = d.get("entries") or []
+        es = d.get("entries") or d.get("brands") or []
         by = {}
         for e in es:
             by[e.get("状态", "?")] = by.get(e.get("状态", "?"), 0) + 1
-        miss = [e.get("id") for e in es if not (e.get("依据") or "").strip()]
+        if b["id"] == "brands":
+            miss = [e.get("name") for e in es if not (e.get("name") and e.get("状态"))]
+        else:
+            miss = [e.get("id") for e in es if not (e.get("依据") or "").strip()]
         print("%-8s %-10s %2d 条｜%s%s"
               % (b["id"], b["name"], len(es),
                  "、".join("%s=%d" % (k, v) for k, v in sorted(by.items())),
@@ -167,6 +170,10 @@ def self_test():
         if want not in ids:
             fails.append("缺册：%s" % want)
     for e in entries():
+        if e.get("_bank") == "品牌册":
+            if not (e.get("name") and e.get("状态") in ("ok", "reference", "blocked")):
+                fails.append("品牌册条目 %s 缺名字或状态" % e.get("name"))
+            continue
         if not (e.get("依据") or "").strip():
             fails.append("%s 条目 %s 没有依据" % (e.get("_bank"), e.get("id")))
         if e.get("状态") not in ("ok", "reference", "needs-confirm"):
