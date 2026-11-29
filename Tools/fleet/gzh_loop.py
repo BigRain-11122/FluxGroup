@@ -272,6 +272,15 @@ def sense():
 
 # ---------------- DECIDE ----------------
 
+def _plan_mode():
+    """当前小时属于哪种排班（heavy/light/unplanned）。排班是正身，循环只服从。"""
+    try:
+        import gzh_plan24
+        return gzh_plan24.mode_at(_now().hour)
+    except Exception:
+        return "heavy", "排班器不可用：按原逻辑"
+
+
 def decide(s):
     """一拍只做一件事，顺序按「哪件现在真能推进」排：
 
@@ -299,11 +308,18 @@ def decide(s):
         # 实锚：本线连 4 拍 BLOCKED 写「必须人工给种子」，而当天一篇初稿都没出——
         # 把训练的前置条件当成产品的前置条件，整条线就白停了一天。
         # 出稿的质量判据（结构/严谨/权威三闸 + 状态只到 NEEDS-HUMAN）一条都不降。
-        if not _draft_ok_today() and _attempts_today() < DAILY_WRITE_CAP \
+        if _ok_today_count() < DAILY_OK_TARGET and _attempts_today() < DAILY_WRITE_CAP \
                 and _write_fail_streak() < 2:
-            return {"phase": "write",
-                    "why": "风格池 %d/%d 只影响训练；今天还没有过三闸的稿（已试 %d/%d）"
-                           % (s["style_pool"], POOL_MIN, _attempts_today(), DAILY_WRITE_CAP)}
+            mode, why_m = _plan_mode()
+            if mode == "heavy":
+                return {"phase": "write",
+                        "why": "风格池 %d/%d 只影响训练；heavy 段（%s）今天还没有过三闸的稿（已试 %d/%d）"
+                               % (s["style_pool"], POOL_MIN, why_m, _attempts_today(), DAILY_WRITE_CAP)}
+            # 轻时段不写稿，但也不许停下来要人给种子：去扩覆盖面（纯 HTTP）
+            if (s.get("sites") or 0) < 10:
+                return {"phase": "collect-generic",
+                        "why": "轻时段（%s）：按源册扩面，不写稿" % why_m}
+            return {"phase": "watch", "why": "轻时段（%s）：等 heavy 段再写" % why_m}
         # 当日出稿额度用完 ≠ 该停下来要人。改干不吃算力的料活：
         # 2026-11-29 实锚——额度用完时落进 supply，状态页就变成「人工给种子」，
         # 而机器明明还有活（覆盖扩面、产业补料）。**不许把"今天写够了"显示成"要人帮忙"。**
@@ -329,7 +345,15 @@ def decide(s):
     if (s.get("sites") or 0) < 10:
         return {"phase": "collect-generic",
                 "why": "只覆盖 %d 个站点：按源册批量扩面（T1/T2/T3）" % (s.get("sites") or 0)}
-    if not _draft_ok_today() and _attempts_today() < DAILY_WRITE_CAP:
+    if _ok_today_count() < DAILY_OK_TARGET and _attempts_today() < DAILY_WRITE_CAP:
+        mode, why = _plan_mode()
+        if mode != "heavy":
+            # 24 小时运转≠随时写稿：轻时段 GPU 让给训练与回复线，写稿等 heavy 段
+            if (s.get("sites") or 0) < 10:
+                return {"phase": "collect-generic",
+                        "why": "轻时段（%s）不写稿：改按源册扩面" % why}
+            return {"phase": "watch",
+                    "why": "轻时段（%s）：不写稿，等 heavy 段再出" % why}
         return {"phase": "write",
                 "why": "今天还没有过三闸的稿（已试 %d/%d）：按本周主题出稿"
                        % (_attempts_today(), DAILY_WRITE_CAP)}
@@ -433,6 +457,27 @@ def _draft_ok_today():
                       for k in ("struct", "rigor", "authority")):
             return True
     return False
+
+
+DAILY_OK_TARGET = 3   # 24 小时排班的日产出目标（午间/傍晚/夜前各一篇）
+
+
+def _ok_today_count():
+    """今天已通过五条门禁的稿数（gzh_panel2 的 gate5 结论，按 manifest 记）。"""
+    d = os.path.join(DRAFTS, _today())
+    n = 0
+    try:
+        for name in os.listdir(d):
+            man = os.path.join(d, name, "manifest.json")
+            try:
+                st = json.load(open(man, encoding="utf-8")).get("panel") or {}
+            except Exception:
+                continue
+            if str(st.get("verdict") or "").upper() == "PASS":
+                n += 1
+    except Exception:
+        return 0
+    return n
 
 
 def _attempts_today():
