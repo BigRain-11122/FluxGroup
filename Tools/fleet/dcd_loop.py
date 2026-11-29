@@ -189,14 +189,44 @@ def probe(log=print):
 CAR_KWS = ("屏", "中控", "仪表", "HUD", "座舱", "车机", "方向盘", "座椅",
            "轴距", "轮毂", "大灯", "内饰", "续航", "电池", "智驾", "悬架")
 
+# 题目里这些词不是"主体"，抽主体时要剔掉，否则"上市/配置"会把所有事实都算命中。
+GENERIC_TOPIC_WORDS = {"上市", "全新", "配置", "车型", "销量", "曝光", "命名",
+                       "回应", "工厂", "停产", "概念车", "分析", "首周", "信息",
+                       "到底", "怎么样", "这车", "新车", "谍照", "挑战", "实测"}
 
-def car_facts(limit=8):
-    """懂车帝专用事实清单：只认 domain=auto，且过共用的手机过滤 + 出处分级。"""
+
+def _subject_tokens(topic):
+    """从题目里抽"这台车是谁"的候选词。
+
+    为什么需要：事实库是**全车型混合**的。只按"界面词命中数"取前 8 条，
+    会把冠道的 15.4 英寸屏 + Lafa5 的 17.3 英寸屏 + 另一个品牌的下放策略
+    拼成一台"比亚迪海豹"——数字全有出处，主体全错。这种稿比编数字更危险：
+    闸查得出"没出处"，查不出"张冠李戴"（2026-11-29 实锚，第一稿就是这样）。
+    """
+    import re as _re
+    toks = set()
+    # 中文必须用滑动窗口：贪婪匹配 `[\u4e00-\u9fa5]{2,4}` 会把「比亚迪海豹」
+    # 切成「比亚迪海」，「海豹」这个真正的车名反而抽不出来（自检当场抓到）。
+    for seg in _re.findall(r"[\u4e00-\u9fa5]+", topic or ""):
+        for n in (2, 3, 4):
+            for i in range(len(seg) - n + 1):
+                toks.add(seg[i:i + n])
+    toks |= set(_re.findall(r"[A-Za-z][A-Za-z0-9\-\.]{1,11}", topic or ""))
+    return {t for t in toks if t not in GENERIC_TOPIC_WORDS}
+
+
+def car_facts(topic=None, limit=8):
+    """懂车帝专用事实清单：只认 domain=auto，且过手机过滤 + 出处分级。
+
+    给了 topic 就再做一层**主体过滤**：只要 claim 里出现题目主体词的那些条。
+    过滤后不足 limit 条就如实返回不足——调用方应当报缺料，不许拿别车的事实凑数。
+    """
     try:
         import zhihu_loop as Z
     except Exception:
         return []
     rows = [r for r in _rows(FACTS) if (r.get("domain") == "auto")]
+    toks = _subject_tokens(topic) if topic else set()
     scored = []
     for r in rows:
         c = (r.get("claim") or "").strip()
@@ -208,6 +238,8 @@ def car_facts(limit=8):
         sc = sum(1 for k in CAR_KWS if k in c)
         if sc == 0:
             continue
+        if toks and not any(t in c for t in toks):
+            continue          # 主体不符：这条讲的是别的车
         scored.append((sc, c, src))
     scored.sort(key=lambda t: -t[0])
     out, seen = [], set()
@@ -260,11 +292,30 @@ def add_topics(hot, log=print):
     return n
 
 
-def pick_topic():
-    rows = [r for r in _rows(TOPICS) if r.get("status") == "open"]
+def pick_topic(exclude=()):
+    rows = [r for r in _rows(TOPICS)
+            if r.get("status") == "open" and r.get("title") not in set(exclude or ())]
     if not rows:
         return None
     return rows[-1]
+
+
+def mark_no_material(topic, got, log=print):
+    """把"这题我们没材料"写进选题库。
+
+    为什么不静默跳过：缺料是**补料的指令**，不是要藏起来的失败。
+    下轮补料脚本读这个标记就知道该去找哪台车的资料。
+    """
+    rows = _rows(TOPICS)
+    for r in rows:
+        if (r.get("title") or "") == (topic.get("title") or "") and r.get("status") == "open":
+            r["status"] = "no-material"
+            r["no_material_at"] = iso()
+            r["facts_found"] = got
+    with open(TOPICS, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    log("[dcd] 标记缺料：%s（只有 %d 条同主体事实）" % (topic.get("title"), got))
 
 
 # ---------------------------------------------------------------- 出稿
@@ -273,22 +324,40 @@ def write_draft(login="UNKNOWN", log=print):
 
     不做「结构闸」——那是按公众号长文标定的（段落中位 78 字/8-10 图），
     拿它判汽车短图文会把正常稿判死；懂车帝侧的结构判据还没标定，先不假装有。
+
+    关键一步：事实必须与题目**同一台车**。第一稿就是反面教材——
+    题目是比亚迪海豹，正文用了冠道的 15.4 英寸屏和 Lafa5 的 17.3 英寸屏，
+    数字全有出处却张冠李戴。所以没材料就换题，换完还是没料就报缺料。
     """
-    topic = pick_topic()
-    if not topic:
-        return 1, "没有可用选题（先采热搜）"
-    title = topic["title"]
+    tried = []
+    for _ in range(3):
+        topic = pick_topic(exclude=tried)
+        if not topic:
+            return 6, "没有可用选题（全部 %d 条都试过或已缺料）" % len(tried)
+        title = topic["title"]
+        tried.append(title)
+        facts = car_facts(title, limit=8)
+        if len(facts) < 4:
+            mark_no_material(topic, len(facts), log=log)
+            continue
+        rc, why = _write_one(title, facts, login=login, log=log)
+        if rc == 0 or rc == 5:
+            return rc, why
+        # 模型排队等软失败不换题，直接返回（换题也还是没模型）
+        if rc in (1, 4, 6):
+            return rc, why
+    return 6, "试过 %d 题，都没有该车材料：%s" % (len(tried), "、".join(tried[:3]))
+
+
+def _write_one(title, facts, login="UNKNOWN", log=print):
     try:
         import llm_client as L
     except Exception as e:
         return 1, "llm_client 不可用：%s" % str(e)[:40]
-    facts = car_facts(limit=8)
-    if len(facts) < 4:
-        return 6, "汽车事实不足（只有 %d 条）——先补料，不硬写" % len(facts)
     fact_block = "\n".join("- %s（出处：%s）" % (f["claim"], f["source"]) for f in facts)
     prompt = (
         "你在懂车帝写一条汽车图文。题目：%s\n\n"
-        "【可用事实｜数字只能从这里来，用一条就写一条的出处】\n%s\n\n"
+        "【可用事实｜这些事实全部属于这一台车；数字只能从这里来，用一条就写一条的出处】\n%s\n\n"
         "写法要求：\n"
         "1. 开头一句给结论，不要「随着汽车行业的发展」这类开场。\n"
         "2. 全文 250-400 字，3 段，每段不超过 120 字。\n"
@@ -476,6 +545,17 @@ def self_test():
         chk("_topic_banned 正控", _topic_banned("A 对比 B") is True)
         chk("_topic_banned 负控（正常题不误杀）",
             _topic_banned("全新斯柯达速派谍照曝光") is False)
+
+        # 主体过滤：第一稿张冠李戴（题目海豹、正文用冠道+Lafa5 的屏）就是因为没有这一层
+        toks = _subject_tokens("比亚迪海豹DM-i上市")
+        chk("主体词含车名", "海豹" in toks)
+        chk("主体词剔除通用词（上市）", "上市" not in toks)
+        chk("库里没有海豹 → 取 0 条（不许拿别车凑）",
+            len(car_facts("比亚迪海豹DM-i上市", limit=8)) == 0)
+        chk("库里有 Lafa5 → 取得到", len(car_facts("Lafa5 座舱配置", limit=8)) > 0)
+        # 负控：不给题目时是全库混合取，所以一定比给题目时多——证明过滤确实生效
+        chk("负控：不给题目时取到的更多（证明过滤在起作用）",
+            len(car_facts(None, limit=8)) > len(car_facts("比亚迪海豹DM-i上市", limit=8)))
     finally:
         try:
             os.remove(globals()["TOPICS"])

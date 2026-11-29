@@ -3,3 +3,5 @@
 {"ts": "2026-11-29T13:25:07", "ts_epoch": 1795929907.732511, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "FAIL", "rc": 1, "why": "模型失败：训练独占中（TRAIN-EXCLUSIVE），本轮不装载模型", "dur_s": 10.0}
 {"ts": "2026-11-29T13:25:27", "ts_epoch": 1795929927.900649, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "FAIL", "rc": 1, "why": "模型失败：训练独占中（TRAIN-EXCLUSIVE），本轮不装载模型", "dur_s": 9.5}
 {"ts": "2026-11-29T13:26:08", "ts_epoch": 1795929968.158423, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "DEFER", "rc": 6, "why": "模型排队/缺料（rc=5）：训练独占中（TRAIN-EXCLUSIVE），本轮不装载模型", "dur_s": 9.8}
+{"ts": "2026-11-29T13:49:55", "ts_epoch": 1795931395.129668, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "OK", "rc": 0, "why": "草稿已出（NEEDS-HUMAN）", "dur_s": 18.3}
+{"ts": "2026-11-29T13:51:26", "ts_epoch": 1795931486.248258, "probe": "NEED-LOGIN", "hot": 10, "phase": "write", "status": "DEFER", "rc": 6, "why": "试过 3 题，都没有该车材料：比亚迪海豹DM-i上市、方程豹豹5配置信息、奥迪Activesphere概念车亮相", "dur_s": 9.7}
