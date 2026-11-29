@@ -515,21 +515,36 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
     except Exception as e:
         return 1, "llm_client 不可用：%s" % str(e)[:40]
     fact_block = "\n".join("- %s（出处：%s）" % (f["claim"], f["source"]) for f in facts)
+    # 样本比形容词有效：4B 不会因为看到「要有逻辑」就写得有逻辑，它会照抄样本的结构。
+    # 所以 prompt 里放一整篇短文，而不是一串"要生动/不要罗列"的形容词。
+    # 规格与病因见 cph4/fleet/social/WRITING-SPEC-v1.md。
+    SAMPLE = (
+        "三块屏，最难的不是做大。\n\n"
+        "坐进这台车最先注意到的不是那块 17.3 英寸 3K 屏（据 ifanr.com），"
+        "是它和 8.8 英寸仪表、50 英寸 AR-HUD 之间的分工。\n\n"
+        "三屏联动听着像堆料。真正决定好不好用的，是谁该显示什么："
+        "仪表管速度和限速，HUD 管导航箭头，中控才轮到娱乐。分工错了，屏幕再大也是干扰源。\n\n"
+        "这套组合取向很清楚——把「看得远」交给 HUD，把「用得细」留给中控。"
+        "配合 1880mm 宽体和无框车门（据 ifanr.com），车的性格是往「显眼」走的，不是往「克制」走的。\n\n"
+        "所以它适合愿意为视觉体验付费的人。如果你开车只想快点到，这套东西对你是负担——"
+        "多一块屏，就多一处要忽略的地方。"
+    )
     prompt = (
-        "你在懂车帝写一条汽车图文。题目：%s\n\n"
-        "【可用事实｜这些事实全部属于这一台车；数字只能从这里来，用一条就写一条的出处】\n%s\n\n"
-        "写法要求：\n"
-        "1. 开头一句给结论，不要「随着汽车行业的发展」这类开场。\n"
-        "2. 全文 250-400 字，3 段，每段不超过 120 字。\n"
-        "3. 数字只能出现在上述事实里；事实没有的数字一个都不许写，也不许估算。\n"
-        "   **每写一个数字，必须紧跟括号写出处**，格式照抄这个例子：\n"
-        "   「17.3 英寸 3K 中控屏（据 ifanr.com）」\n"
-        "   不写括号出处就是不合格，宁可不用那个数字。\n"
-        "4. 只谈看得见摸得着的东西：屏幕多大、按键怎么排、坐进去什么感觉。不写人生感悟。\n"
-        "5. 不编试驾里程、不编价格、不编「我提了这台车」。\n"
-        "6. 不做多车对比，不写「比某车更好」，不谈实测数据（平台规则+我们无测试资质）。\n"
-        "7. 结尾说清这车适合谁、不适合谁。\n"
-        "只输出正文。\n" % (title, fact_block))
+        "你在懂车帝写一条汽车图文给正在选车的人看。他们刷信息流，给你三秒。\n\n"
+        "【样本｜照这个结构和语感写，只学结构，不要照抄内容】\n%s\n\n"
+        "题目：%s\n\n"
+        "【可用事实｜全部属于这一台车；数字只能从这里来，用一条写一条出处】\n%s\n\n"
+        "硬要求：\n"
+        "1. 第一句必须是**一个判断或一个具体场景**，不能是「XX 配备 XX」。\n"
+        "2. 中间必须有一个「为什么」：这套东西解决了什么问题、代价是什么。\n"
+        "   只夸不写代价，读者不信。\n"
+        "3. 数字跟着观点走：先给判断，再用数字印证，不许反过来罗列参数。\n"
+        "4. 全文 250-400 字。**每段不超过三句**，手机上三行就是屏。\n"
+        "5. 每个数字后面必须紧跟「（据 出处）」，照抄样本这个格式；不写就不用那个数字。\n"
+        "6. 结尾落到具体的人：什么情况下这车不适合你。\n"
+        "   禁止写「适合追求科技感的用户」「不适合预算敏感的消费者」这种谁都能用的话。\n"
+        "7. 不许编试驾里程/价格/「我提了这台车」；不许做多车对比；不许写实测。\n"
+        "只输出正文。\n" % (SAMPLE, title, fact_block))
     r = L.generate(prompt, cls="resident", keep_alive="10m", num_predict=700,
                    timeout=300, think=False)
     if not r.get("ok"):
@@ -577,14 +592,23 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
     p = os.path.join(DRAFTS, day + ".md")
     # 未登录时风格未标定：把这件事写在稿子头上，人审时才知道该按什么标准看它。
     tag = "STYLE-UNCALIBRATED" if login == "NEED-LOGIN" else "STYLE-CALIBRATED"
+    # 4B 目前写不出"文章"（2026-11-29 三种打法实测全不合格，见
+    # cph4/fleet/social/dongchedi/SAMPLE-HUMAN-20261129.md）。所以落盘时文件名带
+    # .4b-low、状态标 DRAFT-4B-LOW —— 它是素材不是成品，不许冒充 NEEDS-HUMAN。
+    low = True
+    p = os.path.join(DRAFTS, day + (".4b-low.md" if low else ".md"))
     with open(p, "w", encoding="utf-8") as f:
-        f.write("<!-- 懂车帝｜题目：%s\n     席位：resident/4B；状态 NEEDS-HUMAN；%s\n"
-                "     说明：未登录无法采平台语料，本条未按懂车帝实际风格校准 -->\n\n"
-                % (title, tag))
+        f.write("<!-- 懂车帝｜题目：%s\n"
+                "     席位：resident/4B；状态 %s；%s\n"
+                "     注意：4B 稿只作素材。结构/逻辑/是否编造都需人改写，"
+                "对照标准见 SAMPLE-HUMAN-20261129.md -->\n\n"
+                % (title, "DRAFT-4B-LOW" if low else "NEEDS-HUMAN", tag))
         f.write(text + "\n")
-    man = {"date": day, "topic": title, "chars": len(text), "status": "NEEDS-HUMAN",
+    man = {"date": day, "topic": title, "chars": len(text),
+           "status": "DRAFT-4B-LOW" if low else "NEEDS-HUMAN",
            "style": tag, "facts_used": len(facts), "concrete": sorted(items)[:8]}
-    json.dump(man, open(os.path.join(DRAFTS, day + ".json"), "w", encoding="utf-8"),
+    json.dump(man, open(os.path.join(DRAFTS, day + (".4b-low.json" if low else ".json")),
+                        "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     # 记已写，避免同一题反复出
     for t in _rows(TOPICS):
@@ -592,7 +616,7 @@ def _write_one(title, facts, login="UNKNOWN", log=print):
     log("[dcd] 草稿 %d 字 → %s（具体物 %d，事实 %d）" % (len(text), p, len(items), len(facts)))
     # 返回值必须带产物路径：台账里只写「草稿已出」时，没人能核验它是否真存在，
     # 于是 OK 变成一个不可查的宣称（2026-11-29 复盘时正是这么发现的）。
-    return 0, "草稿已出（NEEDS-HUMAN）：%s" % p
+    return 0, "4B 素材稿（DRAFT-4B-LOW，需人改写）：%s" % p
 
 
 # ---------------------------------------------------------------- 一拍
