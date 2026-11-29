@@ -138,7 +138,112 @@ def _meta(html, url):
             "sitename": (getattr(m, "sitename", "") or "").strip()[:40]}
 
 
-def extract_one(url, html=None, delay=0.0):
+# 机构/官方/规范站：写的是事实与标准，不是作者文笔，一律归 industry。
+INSTITUTIONAL = ("stats.gov.cn", "arxiv.org", "w3.org", "developer.apple.com",
+                 "m3.material.io", "caam.org.cn", "miit.gov.cn", "cninfo.com.cn",
+                 "gasgoo.com", "d1ev.com", "autohome.com.cn")
+
+
+def _genre_of(art):
+    """复用公众号那套体裁词表，别为通用源再写第二份判断。
+
+    2026-11-27 实锚：通用语料 17 篇 genre 全是 unspecified，
+    而风格语料只认 review/feature —— 采回来的好文章一篇都没进文笔训练。
+    """
+    try:
+        import sys as _sys
+        if HERE not in _sys.path:
+            _sys.path.insert(0, HERE)
+        from wechat_article import genre_of
+        g, why = genre_of(art)
+    except Exception:
+        g, why = "unknown", "体裁判定不可用"
+    # 通用语料的补充判据：汽车词表认不出「少数派/界面/搜狐号」这类作者长文。
+    # 判据=有署名 + 正文≥800 字 + 非机构站 → essay（可进文笔训练）；
+    # 机构站即使有署名也归 industry（写的是事实，不是文笔）。
+    if g in ("unknown", "unspecified", ""):
+        site = (art.get("site") or "").lower()
+        inst = any(d in site for d in INSTITUTIONAL)
+        if (not inst) and (art.get("author") or "").strip() and (art.get("words") or 0) >= 800:
+            return "essay", "作者署名长文（非机构站）"
+    return g, why
+
+
+def reclassify_generic():
+    """按当前词表重算 OUT 里所有行的 genre（词表改了就跑它）。"""
+    from collections import Counter
+    rows = [r for r in _rows(OUT) if isinstance(r, dict)]
+    changed = 0
+    for r in rows:
+        g, why = _genre_of(r)
+        if g != (r.get("genre") or "unspecified"):
+            r["genre"], r["genre_why"] = g, why
+            changed += 1
+    tmp = OUT + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    os.replace(tmp, OUT)
+    print("[generic] 重分类 %d 行，改动 %d 行｜%s"
+          % (len(rows), changed, dict(Counter(r.get("genre") for r in rows))))
+    return changed
+
+
+_BROWSER = {"ctx": None, "mod": None}
+
+
+def _browser_ctx():
+    """懒加载一个 Playwright 上下文，专给"纯 HTTP 被挡"的站（懂车帝/头条这类）。
+
+    2026-11-27 实锚：懂车帝列表页用 requests 能拿到 133 条链接，但文章页
+    36/36 全失败（超时/403）——反爬挡的是文章页。同项目的 browser-gzh
+    profile 已在用（车家号采集），复用同一个 profile 不额外开登录态。
+    """
+    if _BROWSER["ctx"] is not None:
+        return _BROWSER["ctx"]
+    import os as _os
+    import sys as _sys
+    HERE_ = _os.path.dirname(_os.path.abspath(__file__))
+    if HERE_ not in _sys.path:
+        _sys.path.insert(0, HERE_)
+    import social_comment as sc
+    mod, _ = sc._pw()
+    prof = _os.path.expanduser("~/.fluxgroup/browser-gzh")
+    _os.makedirs(prof, exist_ok=True)
+    kw = dict(user_data_dir=prof, headless=True, locale="zh-CN",
+              timezone_id="Asia/Shanghai", viewport={"width": 1440, "height": 900},
+              args=["--disable-blink-features=AutomationControlled"])
+    exe = getattr(sc, "CHROME", "") or ""
+    if exe and _os.path.exists(exe):
+        kw["executable_path"] = exe
+    p_ = mod.sync_playwright().start()
+    _BROWSER["mod"], _BROWSER["ctx"] = p_, p_.chromium.launch_persistent_context(**kw)
+    return _BROWSER["ctx"]
+
+
+def _fetch_html_browser(url, timeout=25000, scrolls=0):
+    """用浏览器取页面 HTML（返回渲染后的 DOM）。
+
+    scrolls>0 时先滚到底：懂车帝这类站的首页/频道页是无限滚动，
+    不滚就只有车型/社区入口，抽不出 /article/ 文章链接（2026-11-27 实锚）。
+    """
+    ctx = _browser_ctx()
+    pg = ctx.new_page()
+    try:
+        pg.goto(url, wait_until="domcontentloaded", timeout=timeout)
+        pg.wait_for_timeout(1500)
+        for _ in range(max(0, scrolls)):
+            pg.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+            pg.wait_for_timeout(900)
+        return pg.content()
+    finally:
+        try:
+            pg.close()
+        except Exception:
+            pass
+
+
+def extract_one(url, html=None, delay=0.0, use_browser=False):
     """抓一篇 → 统一行。取不到正文就返回 (None, 原因)，不写空壳。"""
     if not HAVE_TRAFILATURA:
         return None, "缺 trafilatura（.venv-housing/bin/python 才有）"
@@ -149,6 +254,11 @@ def extract_one(url, html=None, delay=0.0):
                 time.sleep(delay)
     except Exception as e:                            # noqa: BLE001
         return None, "%s: %s" % (type(e).__name__, str(e)[:60])
+    if not html and use_browser:
+        try:
+            html = _fetch_html_browser(url)
+        except Exception as e:  # noqa: BLE001
+            return None, "浏览器取页失败 %s" % str(e)[:50]
     if not html:
         return None, "取不到页面（超时/403/编码）"
     try:
@@ -309,7 +419,7 @@ def probe(url):
     return out
 
 
-def harvest(urls, limit=20, delay=1.0, verbose=True):
+def harvest(urls, limit=20, delay=1.0, verbose=True, use_browser=False):
     seen = {r.get("_uid") for r in _rows(OUT)}
     rows, fail = [], []
     for u in urls:
@@ -318,7 +428,7 @@ def harvest(urls, limit=20, delay=1.0, verbose=True):
         uid = uid_of(u)
         if uid in seen:
             continue
-        art, why = extract_one(u, delay=delay)
+        art, why = extract_one(u, delay=delay, use_browser=use_browser)
         if art is None:
             fail.append({"url": u, "why": why})
             if verbose:
@@ -329,6 +439,20 @@ def harvest(urls, limit=20, delay=1.0, verbose=True):
         if verbose:
             print("  %s → %d 字｜%s" % (u[-42:], art["words"], art["title"][:30]))
     for r in rows:
+        if not r.get("genre"):
+            g, gwhy = _genre_of(r)
+            r["genre"], r["genre_why"] = g, gwhy
+        # 站点名统一按域名：trafilatura 的 sitename 有时抓到页脚（实锚
+        # 2026-11-27：搜狐的 site 变成「Copyright © 2017 Sohu.com」，
+        # 把同一家拆成三组，覆盖统计跟着失真）。原始标题另存 site_name。
+        from urllib.parse import urlsplit as _us
+        host = (_us(r.get("url") or "").netloc or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        if host:
+            if r.get("site") and r.get("site") != host:
+                r["site_name"] = r.get("site")
+            r["site"] = host
         _append(OUT, r)
         _append(URLS, {"_uid": r["_uid"], "url": r["url"], "title": r["title"],
                        "site": r["site"], "found_at": r["fetched_at"]})
@@ -595,6 +719,73 @@ def probe_registry(path=None, only_bad=True, max_n=40):
     return out
 
 
+class _Alarm:
+    """单源硬超时。2026-11-27 实锚：批量采到某个慢源时整批卡死 5 分钟无输出，
+    预算检查根本轮不到——因为阻塞发生在预算判断之前。每个源必须自带闹钟。"""
+
+    def __init__(self, sec):
+        self.sec = sec
+
+    def __enter__(self):
+        import signal
+        self._old = signal.signal(signal.SIGALRM, self._boom)
+        signal.setitimer(signal.ITIMER_REAL, self.sec)
+
+    def __exit__(self, *a):
+        import signal
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, self._old)
+        return False
+
+    def _boom(self, *_):
+        raise TimeoutError("单源超时")
+
+
+def _collect_one_source(x, per_source):
+    """单源采集：feed → sitemap → list 三级退，返回 (用了哪种方式, 新增篇数)。
+
+    每一步都限时 12 秒：慢站不能把整批拖死（实测一个站能吃 384 秒）。
+    """
+    url = x.get("url")
+    urls, how = [], ""
+    try:
+        with _Alarm(12):
+            if discover_feeds(url):
+                how = "feed"
+                urls, _why = feed_candidates(url, limit=per_source * 3)
+    except Exception:
+        pass
+    if not urls:
+        try:
+            with _Alarm(12):
+                sm = discover_sitemap(url)
+            if sm:
+                how = "sitemap"
+                urls = [u for u in sm if u and not u.lower().endswith((".jpg", ".png", ".pdf"))]
+        except Exception:
+            pass
+    if not urls:
+        try:
+            import urllib.request
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                html = r.read().decode("utf-8", "ignore")
+            urls = page_links(html, url, limit=per_source * 4)
+            how = "list"
+        except Exception:
+            return "", 0
+    urls = [u for u in urls if u][:max(min(per_source, 2), 1)]
+    if not urls:
+        return how, 0
+    try:
+        before = len(list(_rows(OUT)))
+    except Exception:
+        before = 0
+    harvest(urls, limit=len(urls), delay=0.3, verbose=False)
+    after = len(list(_rows(OUT)))
+    return how, max(after - before, 0)
+
+
 def registry_collect(tier=None, per_source=3, budget_secs=300, path=None, limit_sources=20):
     """按源册批量采：一个命令扫多家，而不是一家家手点。
 
@@ -607,7 +798,11 @@ def registry_collect(tier=None, per_source=3, budget_secs=300, path=None, limit_
     纪律：全局预算到点就收工并如实报；单源失败只记一笔，不中断整批
     （一个站挂掉不该让一批料白采）。
     """
+    import socket
     import time as _t
+    # 2026-11-27 实锚：一个源跑 384 秒——discover_feeds/discover_sitemap 没设超时，
+    # 个别站不回应就一直挂着。全局 socket 超时兜底，分步再套短闹钟。
+    socket.setdefaulttimeout(15)
     if path is None:
         # 与 probe_registry 用同一处路径，别让我再维护第二个"源册在哪"
         path = os.path.join(ROOT, "cph4", "fleet", "social", "gzh",
@@ -627,55 +822,25 @@ def registry_collect(tier=None, per_source=3, budget_secs=300, path=None, limit_
 
     t0 = _t.time()
     total_new, report = 0, []
+    per_src_timeout = max(25, min(75, budget_secs // max(len(srcs), 1) + 25))
     for x in srcs:
         if _t.time() - t0 > budget_secs:
             report.append(("BUDGET", "-", 0, "预算到点收工"))
             break
-        url, sid = x.get("url"), x.get("id")
-        got, how = 0, ""
-        urls = []
+        sid = x.get("id")
         try:
-            feeds = discover_feeds(url)
-            if feeds:
-                how = "feed"
-                urls, _fc_why = feed_candidates(url, limit=per_source * 3)
-                urls = urls[:per_source * 3]
-        except Exception:
-            pass
-        if not urls:
-            try:
-                sm = discover_sitemap(url)
-                if sm:
-                    how = "sitemap"
-                    urls = [u for u in sm if u and not u.lower().endswith((".jpg", ".png", ".pdf"))]
-                    urls = urls[:per_source * 3]
-            except Exception:
-                pass
-        if not urls:
-            try:
-                import urllib.request
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    html = r.read().decode("utf-8", "ignore")
-                urls = page_links(html, url, limit=per_source * 4)[:per_source * 4]
-                how = "list"
-            except Exception as e:  # noqa: BLE001
-                report.append((sid, "ERR", 0, str(e)[:50]))
-                continue
-        if urls:
-            try:
-                before = len(list(_rows(OUT)))
-            except Exception:
-                before = 0
-            harvest(urls[:max(per_source, 1)], limit=max(per_source, 1), verbose=False)
-            after = len(list(_rows(OUT)))
-            got = max(after - before, 0)
-        st[sid] = _t.time()
-        total_new += got
-        report.append((sid, how or "-", got, ""))
-        os.makedirs(OUTDIR, exist_ok=True)
-        json.dump(st, open(os.path.join(OUTDIR, "SOURCE-ROTATION.json"), "w",
-                           encoding="utf-8"), ensure_ascii=False)
+            with _Alarm(per_src_timeout):
+                how, got = _collect_one_source(x, per_source)
+            report.append((sid, how or "-", got, ""))
+            total_new += got
+            st[sid] = _t.time()
+            os.makedirs(OUTDIR, exist_ok=True)
+            json.dump(st, open(os.path.join(OUTDIR, "SOURCE-ROTATION.json"), "w",
+                               encoding="utf-8"), ensure_ascii=False)
+        except TimeoutError:
+            report.append((sid, "TIMEOUT", 0, "单源超时 %ds，已跳过" % per_src_timeout))
+        except Exception as e:  # noqa: BLE001
+            report.append((sid, "ERR", 0, str(e)[:50]))
 
     print("[generic] 批量采 %d 个源 → 新增 %d 篇（%.0fs）"
           % (len([r for r in report if r[1] not in ("-", "ERR", "BUDGET")]), total_new,
@@ -692,6 +857,8 @@ def main():
     ap.add_argument("--list", help="列表页 URL：从列表里抽文章链接再逐篇抓")
     ap.add_argument("--sitemap", help="站点 URL：走 sitemap 取文章清单")
     ap.add_argument("--probe", help="探活：这个站能用哪种方式采")
+    ap.add_argument("--reclassify-generic", action="store_true",
+                    help="按当前词表重算通用语料的 genre")
     ap.add_argument("--registry-collect", action="store_true",
                     help="按源册批量采（一个命令扫多家）")
     ap.add_argument("--tier", default=None, help="只采某些层：T1,T2")
@@ -703,6 +870,8 @@ def main():
     ap.add_argument("--registry-all", action="store_true", help="配合 --probe-registry：连 ok 的源也探")
     ap.add_argument("--apply-verdicts", action="store_true",
                     help="把 SOURCE-VERDICTS.json 的实测结论回写进源册")
+    ap.add_argument("--browser", action="store_true",
+                    help="用浏览器取页（纯 HTTP 被反爬挡的站，如懂车帝）")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--self-test", action="store_true")
@@ -713,6 +882,9 @@ def main():
     if not HAVE_TRAFILATURA:
         print("缺 trafilatura：用 .venv-housing/bin/python 跑", file=sys.stderr)
         return 4
+    if a.reclassify_generic:
+        reclassify_generic()
+        return 0
     if a.registry_collect:
         return 0 if registry_collect(tier=a.tier, per_source=a.per_source,
                                      budget_secs=a.budget_secs,
@@ -773,7 +945,7 @@ def main():
         print(__doc__)
         return 0
 
-    rows, fail = harvest(urls, limit=a.limit, delay=a.delay)
+    rows, fail = harvest(urls, limit=a.limit, delay=a.delay, use_browser=a.browser)
     print("\n[generic] 来源 %s｜候选 %d → 入库 %d｜失败 %d"
           % (src, len(urls), len(rows), len(fail)))
     if rows:

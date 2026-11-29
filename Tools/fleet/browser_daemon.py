@@ -81,6 +81,27 @@ def ctx_for(account, profile=None):
     return cur
 
 
+def sweep_idle(now=None):
+    """把空闲超时的上下文关掉（必须在服务线程里调用：Playwright sync 对象有线程亲和）。
+
+    2026-11-28 实锚：底座只在**同一个 key 下次被用到**时才关旧上下文，没人用的就一直开着，
+    于是两个号的浏览器从昨晚一直挂到早上 → 养号线的容量闸看到"已有 2 个浏览器"，
+    8:39 与 10:08 两个窗口全被自己的底座挡住（0 场实战）。
+    """
+    now = time.time() if now is None else now
+    closed = []
+    for key in list(_PW["ctx"].keys()):
+        if now - float(_PW["last"].get(key, 0)) <= IDLE_S:
+            continue
+        try:
+            _PW["ctx"][key].close()
+        except Exception:
+            pass
+        _PW["ctx"].pop(key, None)
+        closed.append(os.path.basename(key))
+    return closed
+
+
 OPS_LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), ".codely-cli", "state", "browserd-ops.jsonl")
 
@@ -462,7 +483,8 @@ def _op(payload):
             if not lst:
                 return {"ok": False, "res": "没有可用收藏夹"}
             ok, doc = _p("/x/v3/fav/resource/deal",
-                         "rid=%s&type=2&add_media_ids=%s&del_media_ids=" % (aid, lst[0].get("id")))
+                         "rid=%s&type=2&add_media_ids=%s&del_media_ids=&csrf=%s"
+                         % (aid, lst[0].get("id"), csrf))
         ok = bool(ok) and doc.get("code") == 0
         return {"ok": ok, "res": {"code": doc.get("code"), "message": doc.get("message")}}
     if kind == "verify":
@@ -582,6 +604,10 @@ class H(BaseHTTPRequestHandler):
             self._send(404, {"ok": False})
 
     def do_POST(self):
+        try:
+            sweep_idle()
+        except Exception:
+            pass
         if not self.path.startswith("/op"):
             self._send(404, {"ok": False})
             return

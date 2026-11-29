@@ -130,11 +130,13 @@ def plan_session(minutes=18, seg="generic", rng=None, n_videos=None):
     rng = rng or random.Random()
     minutes = max(5, min(35, int(minutes)))
     n_videos = n_videos or max(4, min(18, int(minutes / 1.1)))
-    max_like = max(1, int(n_videos * 0.6))
+    # 2026-11-28「按一个 B 站资深用户的行为」：点赞常见（约六成），
+    # 三连只给真觉得好的（约两成），投币不泛滥；说话约三成，评论比弹幕更挑。
+    max_like = max(1, int(n_videos * 0.65))
     max_talk = max(2, int(n_videos * 0.35))
-    max_coin = max(1, int(n_videos * 0.18))
-    max_fav = max(1, int(n_videos * 0.12))
-    max_follow = 1
+    max_coin = max(1, int(n_videos * 0.25))
+    max_fav = max(1, int(n_videos * 0.25))
+    max_follow = 2
     # 单条停留：真人快刷时 20 秒–2 分钟居多，偶尔看完整（长尾）
     dwells = [round(min(9.0, max(0.3, rng.lognormvariate(-0.2, 0.7))), 1) for _ in range(n_videos)]
     steps = []
@@ -144,22 +146,28 @@ def plan_session(minutes=18, seg="generic", rng=None, n_videos=None):
         steps.append({"t_min": round(t, 1), "act": "watch", "dwell_min": d, "idx": i + 1})
         t += d
         r = rng.random()
-        if r < 0.45 and n_like < max_like:
+        if r < 0.58 and n_like < max_like:
             n_like += 1
             steps.append({"t_min": round(t, 1), "act": "like"})
-        elif r < 0.80 and n_talk < max_talk:
+            # 一键三连：资深用户不会条条投币——只在"这条真值"时连投带藏（约两成）。
+            if rng.random() < 0.20 and n_coin < max_coin and n_fav < max_fav:
+                n_coin += 1
+                n_fav += 1
+                steps.append({"t_min": round(t, 1), "act": "coin"})
+                steps.append({"t_min": round(t, 1), "act": "fav"})
+        elif r < 0.94 and n_talk < max_talk:
             n_talk += 1
             # 2026-11-22：说话里评论占比 30%→45%。真人刷十条会搭两三句话，
             # 全是弹幕没有评论＝只点赞的机器人；之前每场约 1 条评论，太慢。
             steps.append({"t_min": round(t, 1), "act": "danmaku" if rng.random() < 0.55 else "comment"})
-        # 投币/收藏/关注：真人比例远低于点赞，且投币受硬币量限制
-        if rng.random() < 0.18 and n_coin < max_coin:
+        # 单独投币/收藏很少（资深用户的硬币是稀缺资源），关注更少
+        if rng.random() < 0.05 and n_coin < max_coin:
             n_coin += 1
             steps.append({"t_min": round(t, 1), "act": "coin"})
-        elif rng.random() < 0.12 and n_fav < max_fav:
+        elif rng.random() < 0.06 and n_fav < max_fav:
             n_fav += 1
             steps.append({"t_min": round(t, 1), "act": "fav"})
-        if rng.random() < 0.05 and n_follow < max_follow:
+        if rng.random() < 0.03 and n_follow < max_follow:
             n_follow += 1
             steps.append({"t_min": round(t, 1), "act": "follow"})
         t += rng.uniform(0.05, 0.6)          # 手指/刷页面的间隙
@@ -182,9 +190,9 @@ def plan_violates(plan):
     """计划级负控：点赞 ≤60%、弹幕+评论 ≤30%、至少 3 条纯看。"""
     v = max(1, plan["n_watch"])
     caps = plan.get("caps") or {}
-    if plan["n_like"] > int(caps.get("like") or max(1, int(v * 0.6))):
+    if plan["n_like"] > int(caps.get("like") or max(1, int(v * 0.65))):
         return True
-    if plan["n_danmaku"] + plan["n_comment"] > int(caps.get("talk") or max(1, int(v * 0.3))):
+    if plan["n_danmaku"] + plan["n_comment"] > int(caps.get("talk") or max(1, int(v * 0.35))):
         return True
     return plan["n_watch"] < 4
 
@@ -357,8 +365,11 @@ def follow(aid, dry=False):
 # 弹幕次之（单条可见度高、易被判刷），点赞最轻。所以配额按这个顺序收紧。
 # 投币受硬币总量限制（每天登录只送少量），关注最敏感（见号就关注最像机器），
 # 收藏介于两者之间。都按"每号每天"计。
-AGENT_LIMITS = {"like": 20, "danmaku": 5, "comment": 3,
-                "coin": 6, "fav": 4, "follow": 2}
+# 2026-11-27 CEO「放开点」：在平台可解释范围内上调（每号每天）。
+# 2026-11-28 CEO「一键三连、投币、点赞都放开，评论弹幕也可以」：只抬不压。
+# 赞/弹幕/评论另有各号人设 caps 上限（acct1 120/50/20，acct3 70/30/18），取两者较严的一侧。
+AGENT_LIMITS = {"like": 120, "danmaku": 30, "comment": 12,
+                "coin": 20, "fav": 20, "follow": 6}
 CROSS_GAP_MIN = 10          # 两个号的动作至少错开 10 分钟
 
 
@@ -810,20 +821,32 @@ def _mid_unlock(p):
         pass
 
 
-def session_due():
-    """这一场该不该跑：在会话窗口内 + 本窗口还没跑过（一天 3-6 场，不重复）。"""
+def session_due(account=None):
+    """这一场该不该跑：按**本号**的日程判窗口 + 本号在该窗口是否已跑过。
+
+    2026-11-28：两个号各有一份日程（穿插），不能再拿"本时段有没有任何 session"当判据——
+    另一个号跑过不等于本号跑过，反之亦然。
+    """
+    # 2026-11-28 实锚：pick_account 返回的 alias 可能是 mid（388497033），
+    # 拿它去拼日程文件名就永远找不到窗口。车道传的是 FLUX_ACCOUNT=acct1/acct3，以它为准。
+    account = os.environ.get("FLUX_ACCOUNT") or account
     import social_session as ss
-    cur = ss.current()
+    cur = ss.current(account=account)
     if not cur:
         return False, None, "不在会话窗口"
     start = cur.get("start") or ""
+    acct = _active_account() if account else None
+    who = ((acct or {}).get("uname") or (acct or {}).get("alias") or "") if acct else ""
     try:
         for line in open(LEDGER, encoding="utf-8"):
             if not line.strip():
                 continue
             r = json.loads(line)
-            if r.get("action") == "session" and str(r.get("ts") or "") >= start:
-                return False, cur, "本窗口已跑过（%s）" % r.get("ts")
+            if r.get("action") != "session" or str(r.get("ts") or "") < start:
+                continue
+            if who and r.get("account") and r.get("account") != who:
+                continue
+            return False, cur, "本窗口已跑过（%s / %s）" % (r.get("ts"), r.get("account"))
     except FileNotFoundError:
         pass
     return True, cur, "该开一场"
@@ -842,7 +865,13 @@ def login_state(headless=True):
     # ProcessSingleton。2026-11-22 实锚：acct1 从 11:43 起每轮都只记 profile_busy，
     # 一整天没看、没赞、没发——不是账号问题，是两条路径抢同一个 profile。
     try:
-        hit = sc._daemon("nav", {}, timeout=25)
+        # 2026-11-28 实锚：底座刚重启时第一枪要冷建上下文（20-30 秒），25 秒超时会让会话
+        # 改走冷启动、去抢底座正握着的 profile 锁 → 白等 180 秒必失败（自己锁自己）。
+        # 放宽到 90 秒，并给一次重试；仍不通再回落，且回落前尽量让下一拍重来。
+        hit = sc._daemon("nav", {}, timeout=90)
+        if hit is None:
+            time.sleep(3)
+            hit = sc._daemon("nav", {}, timeout=60)
         if hit and hit.get("ok") and isinstance(hit.get("res"), dict):
             r = hit["res"]
             return bool(r.get("isLogin")), r.get("mid"), r.get("uname")
@@ -915,7 +944,7 @@ def run_session(minutes=18, dry=False, force=False):
         return {"ok": False, "why": "同一个号已有会话在跑（按 mid 互斥）",
                 "account": acct.get("uname") or acct.get("mid")}
     import social_session as ss
-    cur = ss.current()
+    cur = ss.current(account=(os.environ.get("FLUX_ACCOUNT") or acct.get("alias")))
     if not cur and not force:
         _mid_unlock(lock); _mid_unlock(glock)
         return {"ok": False, "why": "不在会话时段（一天 3-6 次）"}
@@ -1144,13 +1173,19 @@ def self_test():
     real_rows = globals()["_rows"]
     now_iso = datetime.now().isoformat(timespec="seconds")
     try:
+        # 2026-11-27 CEO「放开点」：配额改为读 AGENT_LIMITS（不再写死 3），并保留两条负控。
+        globals()["_rows"] = lambda limit=None: (
+            [{"action": "comment", "ts": now_iso, "account": "A",
+              "text": "这个转场我看了三遍还是没看懂"}]
+            + [{"action": "comment", "ts": now_iso, "account": "A", "text": "x%d" % i}
+               for i in range(AGENT_LIMITS["comment"] - 1)])
+        cases.append(("评论到 AGENT_LIMITS 必须封顶", quota_ok("comment", "A")[0] is False))
+        globals()["_rows"] = lambda limit=None: [
+            {"action": "comment", "ts": now_iso, "account": "A", "text": "x"}]
+        cases.append(("未到配额不误拦", quota_ok("comment", "A")[0] is True))
         globals()["_rows"] = lambda limit=None: [
             {"action": "comment", "ts": now_iso, "account": "A",
-             "text": "这个转场我看了三遍还是没看懂"},
-            {"action": "comment", "ts": now_iso, "account": "A", "text": "x"},
-            {"action": "comment", "ts": now_iso, "account": "A", "text": "y"},
-        ]
-        cases.append(("评论日配额 3 次封顶", quota_ok("comment", "A")[0] is False))
+             "text": "这个转场我看了三遍还是没看懂"}]
         cases.append(("重复内容被拦",
                       dup_recent("这个转场我看了三遍还是没看懂啊")[0] is True))
         cases.append(("不相似内容放行",
@@ -1203,7 +1238,8 @@ def main(argv=None):
         print("[plan] 违反'看多动少'：%s" % plan_violates(pl))
         return 0
     if a.session:
-        due, cur, why = session_due()
+        _acct = _active_account()
+        due, cur, why = session_due((_acct or {}).get("alias"))
         if not due and not a.force:
             print("[session] 跳过：%s" % why)
             return 0

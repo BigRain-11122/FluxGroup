@@ -183,6 +183,23 @@ def _first_waiter(lane):
     return True
 
 
+def _lane_model_resident(lane):
+    """本线的模型端口是否已经在服务（已驻留 → 不该再要一份内存预算）。"""
+    try:
+        cfg = _read(os.path.join(ROOT, "cph4", "fleet", "LOCAL-LANES-v1.json"), {})
+        port = 0
+        for x in cfg.get("lanes") or []:
+            if x.get("id") == lane:
+                port = int(((x.get("compute") or {}).get("port") or 0))
+        if not port:
+            return False
+        import urllib.request
+        with urllib.request.urlopen("http://127.0.0.1:%d/v1/models" % port, timeout=3) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 def try_acquire(lane, need="compute", ttl_s=DEFAULT_TTL):
     """尝试一次（不等）。返回 (ok, why)。"""
     f = _lock()
@@ -205,6 +222,13 @@ def try_acquire(lane, need="compute", ttl_s=DEFAULT_TTL):
         # 于是拿到租约的线可以在内存已吃紧时照常加载大模型，直接换页。
         # 只有会**驻留大模型**的租约类型才过闸；纯 CPU 的线（collect/ops/measure）不受影响。
         need_gb = NEED_GB.get(need)
+        # 2026-11-28 实锚：模型已经在跑时，内存闸仍要求"再空出 3.3GB"，把 B 站自己锁死
+        # （可用 6GB - 预留 4GB = 2GB < 3.3GB → WAIT，而模型其实早驻留了）。
+        # 已驻留 = 新增需求 0：看本线端口是否已有模型在答话。
+        if need == "gpu-model" and _lane_model_resident(lane):
+            _append(LEDGER, {"event": "resident-skip", "owner": lane, "need": need,
+                             "ts": _iso()})
+            need_gb = 0
         if need_gb:
             try:
                 import mem_gate

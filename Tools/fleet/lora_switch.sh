@@ -43,13 +43,20 @@ cur["switched_at"] = __import__("datetime").datetime.now().isoformat(timespec="s
 json.dump(cur, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ACTIVE →", adapter or "base")
 PY
-launchctl bootout "gui/$UID_N/com.fluxgroup.mlxlora" 2>/dev/null
+# 2026-11-28 实锚：一线一模型后 8788 的作业叫 com.fluxgroup.model.bili，
+# 旧标签 com.fluxgroup.mlxlora 已不存在 → bootstrap 必失败，但 ACTIVE 已经写了，
+# 于是指针说 ckpt300、进程跑基座（假指针）。先备份，失败就回滚。
+ACTP="$ROOT/cph4/fleet/social/train/ACTIVE.json"
+cp -p "$ACTP" "$ACTP.prev" 2>/dev/null
+launchctl bootout "gui/$UID_N/com.fluxgroup.model.bili" 2>/dev/null
 sleep 2
-launchctl bootstrap "gui/$UID_N" "$HOME/Library/LaunchAgents/com.fluxgroup.mlxlora.plist" || exit 1
+launchctl bootstrap "gui/$UID_N" "$HOME/Library/LaunchAgents/com.fluxgroup.model.bili.plist" || {
+  echo "[switch] bootstrap 失败，回滚 ACTIVE"; mv -f "$ACTP.prev" "$ACTP" 2>/dev/null; exit 1; }
 for i in $(seq 1 40); do
   if curl -s -m 3 http://127.0.0.1:8788/v1/models | grep -q '"id"'; then
-    echo "[switch] 8788 就绪（${i}0%）"; exit 0
+    rm -f "$ACTP.prev"
+    echo "[switch] 8788 就绪（第 %s 次探测）" "$i"; exit 0
   fi
   sleep 3
 done
-echo "[switch] 8788 60 秒未就绪"; exit 1
+echo "[switch] 8788 未就绪，回滚 ACTIVE"; mv -f "$ACTP.prev" "$ACTP" 2>/dev/null; exit 1

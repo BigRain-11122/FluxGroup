@@ -205,13 +205,17 @@ def log(rec):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def _seg_skip_no_base(lanes, used_lane):
+def _seg_skip_no_base(lanes, used_lane, lora_base=False):
     """退步段本该走基座却没走成时，本拍不发。纯函数，可被自检直接注入。
 
     条件：首选车道不是 lora（=策略认为该走基座），且实际用的不是首选。
-    这样训练期间（基座不可用）退步段就不会继续产出比基座更差的话。
+    例外（2026-11-27 实锚）：8788 当前 ACTIVE mode=base 时，lora 车道里跑的就是**基座本身**，
+    不能因为"车道名叫 lora"就判成"用了更差的适配器"——否则退步段（shallow/craft_learner）
+    会整天一条都发不出去（评论实战归零）。
     """
     try:
+        if used_lane == "lora" and lora_base:
+            return False
         return bool(lanes) and lanes[0] != "lora" and used_lane != lanes[0]
     except Exception:
         return False
@@ -397,13 +401,40 @@ def pick_persona(title, desc="", k=0):
     return sid, (lo, hi)
 
 
-def serving_adapter():
-    """8788 当前声明在跑什么：适配器路径，或 "base"（ACTIVE mode=base）。
+def live_adapter(port=8788):
+    """8788 **实际**挂的是哪个适配器：看进程参数里的 --adapter-path，没有就是 base。
 
-    lane 只说明"走的哪条车道"，不说"这条车道里挂的是适配器还是基座"。
-    2026-11-19 实锚——ACTIVE 指向的目录变空、服务器静默挂上未验收候选，
-    而落账只写 lane=lora，事后无法分辨那句话是适配器说的还是基座说的。
+    2026-11-27 实锚：ACTIVE.json 被一次失败的切换写成 ckpt300，而进程根本没挂 adapter
+    （命令行里没有 --adapter-path）。只看指针会得出反的结论：明明在跑基座，却被判成
+    "用的是更差的适配器"，退步段（shallow/craft_learner）整天一条发不出去。
     """
+    try:
+        import subprocess as _sp
+        out = _sp.run(["ps", "-axo", "command"], capture_output=True, text=True,
+                      timeout=10).stdout or ""
+        for ln in out.splitlines():
+            if "mlx_lm server" not in ln or ("--port %d" % int(port)) not in ln:
+                continue
+            import shlex
+            toks = shlex.split(ln)
+            for i, t in enumerate(toks):
+                if t == "--adapter-path" and i + 1 < len(toks):
+                    return toks[i + 1] or "base"
+            return "base"
+        return ""
+    except Exception:
+        return ""
+
+
+def serving_adapter():
+    """8788 当前**实际**在跑什么：适配器路径，或 "base"。
+
+    先看进程真参数（live_adapter），取不到才回落到 ACTIVE.json 指针。
+    lane 只说明"走的哪条车道"，不说"这条车道里挂的是适配器还是基座"。
+    """
+    live = live_adapter()
+    if live:
+        return live
     try:
         a = json.load(open(os.path.join(ROOT, "cph4", "fleet", "social", "train",
                                         "ACTIVE.json"), encoding="utf-8"))
@@ -1017,6 +1048,18 @@ def main():
     # 最多 9 条。典型一拍从 48s 降到 12–24s，而"全被拒"仍 <1%。
     # 前缀只拼一次（模板固定 i=0 + 视频上下文），候选之间只变末尾的角度/字数，
     # 这样 8788 的提示词缓存能命中：实测单条 5.1s → 0.6–1.2s。
+    # 贴题闸按"标题 2-4 字滑窗"判；提示词不要求就靠碰运气（2026-11-27：12 条里 6 条死在这）。
+    _tw = []
+    try:
+        for _run in re.findall(r"[\u4e00-\u9fff]{2,}", title or ""):
+            for _n in (2, 3):
+                for _i in range(0, max(0, len(_run) - _n + 1)):
+                    _w = _run[_i:_i + _n]
+                    if _w not in _tw:
+                        _tw.append(_w)
+        _tw = _tw[:3]
+    except Exception:
+        _tw = []
     p_base = lc.lora_comment_prompt(title, meta.get("desc") or "", i=0, brief=_brief)
     n_first = int(os.environ.get("FLUX_CANDIDATES") or 6)
     n_batch = int(os.environ.get("FLUX_CANDIDATE_BATCH") or 3)
@@ -1038,7 +1081,24 @@ def main():
                 log({"action": "skip", "why": "band-conflict:%s-%s vs %s-%s" % (_vb[0], _vb[1], lo, hi)})
         else:
             _lo, _hi = int(lo), int(hi)
+        # 2026-11-27 实锚：shallow 段分段带 10-20 与 D 臂闸 21-90 没有交集，
+        # 生成端永远写不到、闸端永远拒——整晚 0 条评论。以**闸带**为准做交集。
+        try:
+            import arm_probe as _ap
+            _a = _ap.ARMS.get(arm) or {}
+            _alo, _ahi = int(_a.get("min_len") or 8), int(_a.get("max_len") or 90)
+            _lo2, _hi2 = max(_lo, _alo), min(_hi, _ahi)
+            if _lo2 > _hi2:
+                log({"action": "skip", "why": "band-vs-arm:%s-%s vs %s-%s"
+                     % (_lo, _hi, _alo, _ahi)})
+                _lo, _hi = _alo, _ahi
+            else:
+                _lo, _hi = _lo2, _hi2
+        except Exception:
+            pass
         p += "只写 %d-%d 字，一句话。" % (_lo, _hi)
+        if _tw:
+            p += "句子里要自然带上“%s”里的一个词。" % " / ".join(_tw)
         if arm == "D":
             # D 臂要求含具体对象，提示词不要求就会被形态闸整批拒（2026-11-22 实锚：
             # 连拒 5 条、日志只写 gate:[True,'']，看不出是形态闸）
@@ -1064,7 +1124,7 @@ def main():
         # 退步段本该走基座；但训练期间 8788 里烧的是带 adapter 的模型、ollama 基座又被
         # TRAIN-EXCLUSIVE 挡住，于是会静默回落 lora——退步段照旧发比基座更差的话。
         # 判断：宁可不发。等基座车道可用（或训练追上）再恢复，策略文件已经是基座优先。
-        if _seg_skip_no_base(_lanes, lane):
+        if _seg_skip_no_base(_lanes, lane, lora_base=(serving_adapter() == "base")):
             log({"action": "skip", "why": "seg-regressing-no-base:%s" % seg,
                  "arm": arm, "text": (t or "")[:20]})
             print("[tick] %s 段 adapter 弱于基座且基座车道不可用，本拍不发" % seg)
@@ -1365,6 +1425,11 @@ def self_test():
         # I 行为级：车道函数真的能出话（不联网失败时至少返回空串而不是抛）
         t, lane = make_text("只写一句话：收到。")
         check("I 车道可出稿（text 非空且记到 lane）", bool(t) and lane in LANE_ORDER)
+        # 2026-11-27：退步段"该走基座"的判定要看 8788 实际挂的是什么，不看车道名。
+        check("J 退步段: lora 实为基座时放行",
+              _seg_skip_no_base(("4b", "lora"), "lora", True) is False)
+        check("K 退步段: lora 挂适配器时仍拦",
+              _seg_skip_no_base(("4b", "lora"), "lora", False) is True)
     finally:
         LEDGER, SCREEN, BLOCKED, STOP_AFTER = saved
         import shutil
