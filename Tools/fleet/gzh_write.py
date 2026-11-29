@@ -215,6 +215,20 @@ def head_style_profile():
             % (n, med, lens[0], lens[-1], 100.0 * colon / n, 100.0 * num / n))
 
 
+def bank_block(topic):
+    """把知识库里与本题相关的常识与白话对照拼进提示词。
+
+    CEO 2026-11-29「你要先去学习和不断调研积累」：常识不许由模型现编，
+    只能从 RESEARCH/KNOWLEDGE-BANK-v1.json 取，且按条目状态限制度：
+    ok 可写、reference 只作背景、needs-confirm 只写现象不下断言。
+    """
+    try:
+        import gzh_bank
+        return gzh_bank.prompt_block(topic)
+    except Exception:
+        return ""
+
+
 def _topic_aligned(topic, theme, keywords=None):
     """题目是否属于这个周主题。按汉字二元组重合判，不猜同义词。
 
@@ -277,6 +291,7 @@ def build_prompt(week, season, topic, quadrant, kind):
         "⑤必须出现一个普通人真会遇到的场景（提车、洗车、下雨、停车、接孩子、跑高速）。\n\n"
         "%s"
         "【这一篇的题目】%s\n"
+        "%s"
         "【类型】%s，篇幅 %s\n\n"
         "%s\n%s%s"
         "【硬要求】\n"
@@ -308,7 +323,7 @@ def build_prompt(week, season, topic, quadrant, kind):
         "15. **数字直接写成 1.5、10%%、3mm 这种普通写法**，不许用任何 LaTeX 或数学标记"
         "（不要写 $1.5$、$3mm$、\\%%）。\n"
         "16. 只输出文章本身：第一行是 Markdown 一级标题，不要任何解释、不要前后缀。\n"
-        % (theme_block, topic, quadrant, spec, voice, ref_line,
+        % (theme_block, topic, bank_block(topic), quadrant, spec, voice, ref_line,
            "恰好 2 到 3 个，超过 3 个直接判不合格" if kind == "short"
            else "恰好 3 到 4 个，超过 4 个直接判不合格",
            L.gzh_block())
@@ -830,6 +845,7 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "你在把一位汽车座舱视觉设计师的**已定论点**写成公众号短文。\n"
         "%s"
         "【题目】%s\n"
+        "%s"
         "【主张（必须原意保留，可换说法）】%s\n"
         "【机制（正文必须讲出这一步，不许跳过）】%s\n"
         "【最强反例（必须写进去，并说明什么条件下仍坚持）】%s\n"
@@ -847,7 +863,7 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None):
         "4. 小标题%s，断言式短句，禁止疑问句；每段 40-90 字。\n"
         "5. 篇幅 %s 字；结尾一句明确取舍，不写总结段。\n"
         "6. 只输出文章本身：第一行 Markdown 一级标题，不要解释、不要前后缀。\n"
-        % (wk, topic, thesis["主张"], thesis["机制"], thesis["反例"],
+        % (wk, topic, bank_block(topic), thesis["主张"], thesis["机制"], thesis["反例"],
            thesis["代价"], thesis["自验"], heads, span)
     )
 
