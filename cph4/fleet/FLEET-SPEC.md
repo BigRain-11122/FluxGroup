@@ -179,7 +179,7 @@
 
 岗位书：`cph4/fleet/stations/brain/CHARTER.md`
 
-### 5) MacBook（工位 control / bm-m）
+### 5) MacBook（工位 control / bm-m-1）
 
 | 项 | 值 |
 |---|---|
