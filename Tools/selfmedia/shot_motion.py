@@ -1,69 +1,35 @@
 # -*- coding: utf-8 -*-
-"""shot_motion.py — 逐镜量运动曲线，找出「动作峰值」，供剪切入点使用。
-
-为什么（CEO 令「AI 图生视频都是 5 秒、速度很平均，务必用剪辑技巧解决」）：
-  AI 镜头内部是匀速微动，直接整段播放 = 5 秒一个节拍，必然发木。
-  正法有三：①切在动作峰值前 0.3-0.4s（刀落在"动"上）；②每镜只取 2-3.5s，永不放满；
-  ③同一镜重演时换切入 + 推近（punch-in），让观众以为是新镜头。
-
-输出：pool/SHOT-MOTION.json  {id: {dur, peak_t, mean_motion, motion_at:[...]}}
-"""
-import json
-import os
-import subprocess
-
+"""shot_motion.py — per-shot motion score (mean abs frame diff) to find dead/stiff shots."""
+import io, json, os, subprocess, sys
 import numpy as np
 
-ROOT = r"K:\Fluxgroup\FluxGroup"
-POOL = os.path.join(ROOT, "cph4", "fleet", "mv0001-handover", "pool", "SHOT-POOL.json")
-OUT = os.path.join(ROOT, "cph4", "fleet", "mv0001-handover", "pool", "SHOT-MOTION.json")
-TMP = r"K:\Fluxgroup\.codely-cli\tmp\motion"
-FF = r"C:\Program Files\ffmpeg\bin\ffmpeg.exe"
+SEG = r"K:\Fluxgroup\FluxGroup\media\mv-album-001-jay\final-v4\seg768"
+OUT = r"K:\Fluxgroup\FluxGroup\cph4\fleet\out\mv\shot-motion-v4.json"
+W, H = 96, 54
 
-os.makedirs(TMP, exist_ok=True)
-shots = json.load(open(POOL, encoding="utf-8"))["shots"]
-res = {}
+rows = []
+files = sorted(f for f in os.listdir(SEG) if f.endswith(".mp4"))
+print("segments", len(files), flush=True)
+for i, f in enumerate(files):
+    p = os.path.join(SEG, f)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "scale=%d:%d,format=gray" % (W, H),
+                        "-f", "rawvideo", "-"], capture_output=True)
+    buf = r.stdout
+    n = len(buf) // (W * H)
+    if n < 2:
+        continue
+    fr = np.frombuffer(buf[:n * W * H], dtype=np.uint8).reshape(n, H, W).astype(np.float32)
+    d = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))
+    rows.append({"shot": f[:-4], "frames": int(n), "motion_mean": round(float(d.mean()), 3),
+                 "motion_p10": round(float(np.percentile(d, 10)), 3),
+                 "still_ratio": round(float((d < 0.35).mean()), 3)})
+    if i % 20 == 0:
+        print("..%d" % i, flush=True)
 
-for s in shots:
-    src = os.path.join(ROOT, "media", "MV", "mv0001", s["path"])
-    out = os.path.join(TMP, s["id"].replace(os.sep, "_") + ".mp4")
-    # 抽成 6fps 灰度小图，够算运动量
-    subprocess.run([FF, "-y", "-i", src, "-vf", "fps=6,scale=192:-2,format=gray",
-                    "-c:v", "rawvideo", "-f", "rawvideo", out], capture_output=True)
-    try:
-        raw = np.fromfile(out, dtype=np.uint8)
-        fr = 192 * int(round(192 * s["h"] / s["w"] / 2)) * 2
-    except Exception:
-        continue
-    # 由像素总数反推每帧字节数
-    if raw.size == 0:
-        continue
-    per = None
-    for guess_h in range(80, 220, 2):
-        if raw.size % (192 * guess_h) == 0:
-            per = 192 * guess_h
-            if per * 30 <= raw.size <= per * 200:
-                break
-    if not per:
-        continue
-    n = raw.size // per
-    frames = raw[:n * per].reshape(n, per).astype(np.float32)
-    if n < 6:
-        continue
-    d = np.abs(np.diff(frames, axis=0)).mean(axis=1)      # 每对相邻帧的平均差
-    peak_i = int(np.argmax(d))
-    res[s["id"]] = {
-        "dur": s["dur"], "w": s["w"], "h": s["h"], "path": s["path"],
-        "peak_t": round(peak_i / 6.0, 3),
-        "mean_motion": round(float(d.mean()), 3),
-        "p90_motion": round(float(np.percentile(d, 90)), 3),
-        "first_half": round(float(d[:len(d) // 2].mean()), 3),
-        "second_half": round(float(d[len(d) // 2:].mean()), 3),
-    }
-
-json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("MOTION measured %d shots -> %s" % (len(res), OUT))
-for k in sorted(res)[:40]:
-    v = res[k]
-    print("  %-22s dur=%4.1f peak=%4.2fs  motion=%.2f/%.2f(前半/后半)"
-          % (k, v["dur"], v["peak_t"], v["first_half"], v["second_half"]))
+rows.sort(key=lambda r: r["motion_mean"])
+io.open(OUT, "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1))
+print("\n== 最呆的 14 镜（motion_mean 最低）==")
+for r in rows[:14]:
+    print("  %-26s motion=%5.2f p10=%5.2f still=%.2f frames=%d" %
+          (r["shot"], r["motion_mean"], r["motion_p10"], r["still_ratio"], r["frames"]))
+print("\nmedian motion=%.2f" % float(np.median([r["motion_mean"] for r in rows])))
