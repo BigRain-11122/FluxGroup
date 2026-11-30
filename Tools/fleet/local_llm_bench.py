@@ -120,7 +120,7 @@ def one_run(model: str, num_ctx: int) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", default="qwen3:4b-instruct,qwen3.5:35b-a3b")
+    ap.add_argument("--models", default="qwen3.5:4b-mlx,qwen3.5:9b-mlx,qwen3.5:2b")
     ap.add_argument("--ctx", default="8192,32768")
     ap.add_argument("--runs", type=int, default=2)
     ap.add_argument("--out", default="")

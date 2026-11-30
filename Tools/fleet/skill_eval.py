@@ -25,7 +25,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
-DEFAULT_MODEL = "qwen3:4b-instruct"
+DEFAULT_MODEL = "qwen3.5:4b-mlx"  # 2026-11-30：原 qwen3:4b-instruct 本机不存在，实测替换
 
 
 def chat(model, system, user, timeout=180, num_predict=160):

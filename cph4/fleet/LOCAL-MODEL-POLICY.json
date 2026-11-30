@@ -1,23 +1,23 @@
 {
  "_comment": "本机（bm-m·32GB 统一内存）本地模型的机器面策略。人读版=cph4/fleet/LOCAL-LLM-ROLE-20261103.md，本件只放机读的职责映射、验收阈值与评测集。改这里=改策略，Tools/fleet/model_radar.py 只读它并给建议，不自行改档。 黄金集只用「给了上下文就能答」的题：考题里自带证据，测的是照做与拒答，不测它认不认识我们的项目。",
- "version": "v2-20261114",
- "updated": "2026-11-20T20:40:00",
+ "version": "v3-20261130",
+ "updated": "2026-11-30T12:50:00",
  "duties": {
   "resident": {
-   "_why": "主力默认档：摘要/抽字段/写一句理由/短判定（未知 cls 都走这里）",
+   "_why": "主力默认档：短评/判读/一句理由（2026-11-30 实测 27.6 tok/s 长文、26.5 短评；加 few-shot 后语感达标）",
    "model": "qwen3.5:4b-mlx",
-   "cost_gb": 4.1,
+   "cost_gb": 4.0,
    "num_ctx": 8192,
    "keep_alive": "10m",
    "idle_reap_minutes": 10,
-   "_reap_why": "CEO 2026-11-11「不能闲着还常驻」：常驻档只保 10 分钟，闲置就退（4B 重载约 0.4s，用 0.4s 换回 4.1G 内存）。原 30m 会让模型在没活时占着内存。MLX 别名卸载用 keep_alive=1m，不能写 0（会卡在 Stopping 且再也加载不上，见文件尾 _keep_alive_why）。",
-   "measured_tok_s": "38-40",
-   "_alias_note": "2026-11-14 勘误：原写『qwen3.5:4b 与 4b-mlx 是同一 manifest 的别名』是错的——ollama list 里两者 ID 不同（7f3251fa6878 / 61aa3858e9d3），同时加载会变成两个 4B（8.6GB）。本机调用一律用 4b-mlx；qwen3.5:4b 只留给机队其它机器的 AI-ENV-SPEC 白名单，不在本机常驻。调用一律带 think=false。"
+   "measured_tok_s": "26-28（长文）/ 38.5（few-shot 短评）",
+   "_note": "4b-mlx 与 4b 判读质量相同，但 mlx 通道占 6.1GB vs GGUF 4.0GB；内存紧张时优先 GGUF 版 qwen3.5:4b"
   },
   "alternative": {
-   "model": "qwen3:4b",
-   "budget_gb": 5.0,
-   "why": "llamacpp 对照档，留作 A/B；它没有 mlx 版（上游 404），跑不上 MLX 引擎（2026-11-10 实锚：原写 qwen3:4b-instruct 本机从未安装，配置假绿；已改为已装的 qwen3:4b）"
+   "model": null,
+   "retired_at": "2026-11-30",
+   "_why": "qwen3:4b 实测思考泄漏（长文/短评/判读均把推理过程当输出，think=false 关不住），已淘汰；腾出的 2.5GB 建议真删",
+   "_evidence": "cph4/fleet/MODEL-FIT-MAC-20261130.md §二"
   },
   "embedding": {
    "model": "qwen3-embedding:0.6b",
@@ -27,7 +27,10 @@
   "longform": {
    "model": "qwen3.5:9b-mlx",
    "budget_gb": 9.5,
-   "why": "长文/改写按需。2026-11-14 起与 big 档同模型：longform 没有独立模型，复用 big 的常驻权重，不再单独装卸（原 qwen3:8b 已退役）"
+   "why": "长文/改写按需。2026-11-14 起与 big 档同模型：longform 没有独立模型，复用 big 的常驻权重，不再单独装卸（原 qwen3:8b 已退役）",
+   "cost_gb": 10.6,
+   "_measured_20261130": "16.6 tok/s 长文 / 24.5 带样本 / 15.8 短评；加载后占 10.6GB（含 KV）",
+   "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征"
   },
   "sealed": {
    "model": "qwen3.5:35b-a3b",
@@ -38,30 +41,33 @@
   "triage": {
    "_why": "快车道：归类/打标/过筛。AGENT-TEAMS 39 席里 20 席按 cls=triage 落到本档，但真实调用账（dispatcher/local-model.jsonl，3601 行）里 triage 只出现 6 次 —— 用量撑不起常驻，按需即卸。",
    "model": "qwen3.5:2b",
-   "cost_gb": 3.1,
-   "num_ctx": 4096,
+   "cost_gb": 4.3,
+   "num_ctx": 16384,
    "keep_alive": "1m",
    "runner": "mlx",
    "resident": false,
    "_cost_note": "2026-11-14 实测纠错：原写 1.5GB 是假数，ollama show 实为 2.2B / mxfp8 / safetensors，驻留 3.1GB（比 4B 的 4.3GB 只省 1.2GB，亚秒级优势有限）。",
-   "_keepalive_note": "本档是 MLX runner，keep_alive 不能写 0（会卡在 Stopping 再也加载不上），所以走 1m 空闲退；这也是 model_plan E-KEEPALIVE 必须对 MLX 档开例外的原因。"
+   "_keepalive_note": "本档是 MLX runner，keep_alive 不能写 0（会卡在 Stopping 再也加载不上），所以走 1m 空闲退；这也是 model_plan E-KEEPALIVE 必须对 MLX 档开例外的原因。",
+   "_measured_20261130": "39.6 tok/s 长文 / 35.2 16k摘要；16k 摘要质量与 9B 等效，省 6GB"
   },
   "big": {
    "_why": "难活常驻：质量复核/长文改写/代码审查/创意文案。这一档是本地算力的价值中枢——AGENT-TEAMS 39 席里 24 席（review 11/creative 6/deep 2 + 评审团 34 面板的判卷席）按 cls 落到本档，判卷质量直接决定卡片能不能过闸。2026-11-14 实测（同黄金集）：9B-MLX 质量 6/6、解码 24.6 tok/s；qwen3:8b 质量 5/6、解码 24.1 tok/s——9B 质量更高且速度持平，是严格优解。原 8B 档 keep_alive=0，每次判卷都要冷加载 20-40 秒，等于把最贵的活放在最慢的路径上。",
    "model": "qwen3.5:9b-mlx",
-   "cost_gb": 9.5,
+   "cost_gb": 10.6,
    "num_ctx": 8192,
    "keep_alive": "10m",
    "resident": true,
    "measured_tok_s": "20-24.6",
    "_keep_alive_why": "9B 重载约 40 秒；2m 会在批量出稿时反复卸载重载（2026-11-29 实测：四并发 4.6s 但冷启要 39s 级），改 10m",
-   "_shape_why": "2026-11-17：32768→8192（长文任务单次请求再抬 ctx），keep_alive 10m→2m。批次窗口用法=一轮里把难任务攒成队列一次换入跑完，摊掉 20-40s 冷加载；滞留 2m 让连续批不重载。判卷质量口径不变（同黄金集 6/6）。"
+   "_shape_why": "2026-11-17：32768→8192（长文任务单次请求再抬 ctx），keep_alive 10m→2m。批次窗口用法=一轮里把难任务攒成队列一次换入跑完，摊掉 20-40s 冷加载；滞留 2m 让连续批不重载。判卷质量口径不变（同黄金集 6/6）。",
+   "_measured_20261130": "16.6 tok/s 长文 / 24.5 带样本 / 15.8 短评；加载后占 10.6GB（含 KV）",
+   "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征"
   },
   "_keepalive_why": "非驻留档必须 keep_alive=0：写 1m 会让 qwen3.5:2b 悄悄占住内存，而 budget.resident_set 只含 resident+big+embedding，同一事实两处判据打架（model_plan E-KEEPALIVE 每轮报红）。MLX 档是唯一例外——它不能用 0（会卡 Stopping），所以 MLX 档一律常驻且写明 keep_alive。",
   "gzh_writer": {
    "_why": "CEO 2026-11-27 令「训练占用了太多的模型，分一个算力和模型出来给公众号」。长文成稿必须一次写 2000-3500 字中文，4B 语感撑不住（2026-11-11 实锚），所以划 9B 给这条线。",
    "model": "qwen3.5:9b-mlx",
-   "cost_gb": 8.9,
+   "cost_gb": 10.6,
    "num_ctx": 8192,
    "keep_alive": "2m",
    "reserved": true,
@@ -69,7 +75,28 @@
    "_concurrency": "训练期不可共存：2026-11-18 实锚 9B 一进 9GB 训练就被换出（rss 3.9→0.43GB）。所以本档必须拿 gpu_lease('gzh') 独占窗口再加载，写完即卸或让 20m keep_alive 自然回收。",
    "_yield": "训练侧开训前已判 practice_due 与白天活动让路；gzh 拿不到租约就 DEFER 记原因，不许空转假装写过。",
    "_measured": "待标定：首次成稿后把 tokens/s 与闸通过率回填这里，没有实测数就不写数。",
-   "_hold_why": "2026-11-28 实锚：keep_alive=20m 让 9B 常驻 9.13GB，swap 涨到 4.3GB，公众号线的算力闸判定「需 3.3GB / 上限 2.8GB」于是连续排队（00:12 记 QUEUED）。出稿是突发任务，写完就该卸。"
+   "_hold_why": "2026-11-28 实锚：keep_alive=20m 让 9B 常驻 9.13GB，swap 涨到 4.3GB，公众号线的算力闸判定「需 3.3GB / 上限 2.8GB」于是连续排队（00:12 记 QUEUED）。出稿是突发任务，写完就该卸。",
+   "_measured_20261130": "16.6 tok/s 长文 / 24.5 带样本 / 15.8 短评；加载后占 10.6GB（含 KV）",
+   "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征"
+  },
+  "judge_fast": {
+   "_why": "判读/摘要快档：16k 上下文摘要质量与 9B 等效，速度快 2.4 倍、省 6GB",
+   "model": "qwen3.5:2b",
+   "cost_gb": 4.3,
+   "num_ctx": 16384,
+   "keep_alive": "5m",
+   "measured_tok_s": "35-40"
+  },
+  "smoke": {
+   "model": "qwen2.5:0.5b",
+   "cost_gb": 0.6,
+   "why": "连通性冒烟：110 tok/s，两道命令验服务；不可用于任何业务产出（长文事实错误）"
+  },
+  "retired_20261130": {
+   "qwen3:4b": {
+    "size_gb": 2.5,
+    "why": "思考泄漏：长文/短评/判读全部把推理过程当输出，think=false 也关不住；建议删除释放 2.5GB"
+   }
   }
  },
  "accept_upgrade": {
@@ -538,5 +565,6 @@
    "不要常驻 35B-a3b：32GB 装不下（sealed 档仅存档）",
    "训练与 9B 不同时驻留：训前按 ladder 卸到 4B+embedding"
   ]
- }
+ },
+ "_measured_by": "Tools/fleet/model_fit_bench.py → cph4/fleet/state/model-fit-mac.json；结论= cph4/fleet/MODEL-FIT-MAC-20261130.md"
 }

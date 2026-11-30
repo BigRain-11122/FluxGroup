@@ -442,7 +442,7 @@ def main(argv=None):
     sub.add_parser("scan")
     r = sub.add_parser("run")
     r.add_argument("--tier", type=int, default=1)
-    r.add_argument("--model", default="qwen3:4b-instruct")
+    r.add_argument("--model", default="qwen3.5:4b-mlx")
     r.add_argument("--ctx", type=int, default=4096)
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--max-seconds", type=int, default=900)
