@@ -705,6 +705,98 @@
    "no_autostop": true,
    "owner_station": "visual",
    "product_id": "PROD-ASSET-PACK"
+  },
+  {
+   "id": "social-accounts",
+   "name": "账号运营（B站双号 + 公众号）",
+   "owner": "MacBook 主控·账号运营席（CEO 定方向与红线）",
+   "status": "ACTIVE",
+   "repos": [],
+   "stale_after_h": 24,
+   "queue_prefix": [
+    "Q-SOC-"
+   ],
+   "note": "2026-11-30 补登记：此前本机真在跑的线不在此表，导致一屏看不见。账号 8 个，可发 3 个（gzh xiaoanwen365、bili-1、bili-2），其余 5 个只读。",
+   "stages": [
+    {
+     "id": "soc-content",
+     "name": "出稿（论点卡→稿→五闸）",
+     "owner": "账号运营席",
+     "model": "local-llm",
+     "lane": "bm-m",
+     "evidence": [
+      "cph4/fleet/social/gzh/drafts",
+      "cph4/fleet/social/train-write"
+     ]
+    },
+    {
+     "id": "soc-distribute",
+     "name": "分发（登录态代操作/接口）",
+     "owner": "账号运营席",
+     "model": "none",
+     "lane": "bm-m",
+     "evidence": [
+      "cph4/fleet/social/audit.jsonl",
+      "cph4/fleet/social/REAL-OUTCOMES.json"
+     ]
+    },
+    {
+     "id": "soc-measure",
+     "name": "实效核验与账号健康",
+     "owner": "账号运营席",
+     "model": "none",
+     "lane": "bm-m",
+     "evidence": [
+      "cph4/fleet/social/REAL-OUTCOMES.json",
+      "cph4/fleet/social/HEALTH.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biz-monetize",
+   "name": "商业化（账号变现 + 算力包 + 提审包）",
+   "owner": "MacBook 主控·商业化席（开户/资质/签约归 CEO）",
+   "status": "ACTIVE",
+   "repos": [],
+   "stale_after_h": 72,
+   "queue_prefix": [
+    "Q-BIZ-"
+   ],
+   "note": "2026-11-30 补登记。今天能对外成交 0 件；19.9 算力包存在 /次 /月 商城页 三套口径未裁。",
+   "stages": [
+    {
+     "id": "biz-price",
+     "name": "定价与口径裁定",
+     "owner": "商业化席",
+     "model": "none",
+     "lane": "bm-m",
+     "evidence": [
+      "cph4/fleet/out/bigcompute/quote.md",
+      "cph4/fleet/company/bigmoney/TOP-DESIGN-v1.md"
+     ]
+    },
+    {
+     "id": "biz-offer",
+     "name": "商品与交付边界",
+     "owner": "商业化席",
+     "model": "none",
+     "lane": "bm-m",
+     "evidence": [
+      "cph4/fleet/out/bigcompute/offer.md"
+     ]
+    },
+    {
+     "id": "biz-funnel",
+     "name": "转化漏斗与承接",
+     "owner": "商业化席",
+     "model": "none",
+     "lane": "bm-m",
+     "evidence": [
+      "cph4/fleet/company/bigdomain/FUNNEL-v1.json"
+     ]
+    }
+   ]
   }
  ]
 }

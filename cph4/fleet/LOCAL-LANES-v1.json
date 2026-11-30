@@ -124,7 +124,10 @@
     21,
     22,
     23
-   ]
+   ],
+   "scope_class": "业务",
+   "scope_why": "账号运营：B站双号养号",
+   "parked": false
   },
   {
    "id": "gzh",
@@ -211,7 +214,10 @@
     21,
     22,
     23
-   ]
+   ],
+   "scope_class": "业务",
+   "scope_why": "账号运营+内容：公众号",
+   "parked": false
   },
   {
    "id": "collect",
@@ -342,7 +348,10 @@
     21,
     22,
     23
-   ]
+   ],
+   "scope_class": "辅助",
+   "scope_why": "采集，供内容选题",
+   "parked": false
   },
   {
    "id": "train",
@@ -425,7 +434,10 @@
     21,
     22,
     23
-   ]
+   ],
+   "scope_class": "下线",
+   "scope_why": "等算力大脑；54% 胜率不构成开训理由",
+   "parked": true
   },
   {
    "id": "measure",
@@ -485,13 +497,16 @@
     12,
     18,
     23
-   ]
+   ],
+   "scope_class": "辅助",
+   "scope_why": "实效核验：我方动作有没有被看见",
+   "parked": false
   },
   {
    "id": "ops",
    "name": "体检/一屏（只读）",
    "label": "com.fluxgroup.line.ops",
-   "every_s": 600,
+   "every_s": 3600,
    "hours": [
     0,
     1,
@@ -565,7 +580,10 @@
     22,
     23
    ],
-   "_agent_why": "智能体另起 launchd（com.fluxgroup.agent.gzh），不塞进 ops 参数里"
+   "_agent_why": "智能体另起 launchd（com.fluxgroup.agent.gzh），不塞进 ops 参数里",
+   "scope_class": "辅助",
+   "scope_why": "体检/一屏，只读",
+   "parked": false
   },
   {
    "id": "zhihu",
@@ -644,7 +662,10 @@
     21,
     22,
     23
-   ]
+   ],
+   "scope_class": "暂停",
+   "scope_why": "只读号无发布能力，暂不产",
+   "parked": true
   },
   {
    "id": "dongchedi",
@@ -733,7 +754,10 @@
     21,
     22,
     23
-   ]
+   ],
+   "scope_class": "暂停",
+   "scope_why": "只读号无发布能力，暂不产",
+   "parked": true
   }
  ],
  "_scheduling_note": "2026-11-29：各线 hours 一律 24，重/轻与资源分配由 cph4/fleet/FLEET-PLAN-24H-v1.json 决定（line_runner 每小时查一次）"
