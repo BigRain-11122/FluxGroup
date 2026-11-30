@@ -156,6 +156,13 @@
     "removed_at": "2026-11-30",
     "why": "思考泄漏（更早删除）"
    }
+  },
+  "pipeline_model": {
+   "model": "gemma4:e4b",
+   "cost_gb": 12.6,
+   "_why": "CEO 2026-11-30 架构定案「最聪明的模型流水线工作 + 间歇式」：单模型保证同批稿子声音一致；每批做完 keep_alive=0 卸载把 32G 还给浏览器；断点续跑。",
+   "_how": "Tools/fleet/model_pipeline.py --run --batch N；内存护栏 swap>4G 或 free<5G 自动等待",
+   "_switch": "若 gemma4:26b 质量分更高且并发不 swap，改指向它"
   }
  },
  "accept_upgrade": {
@@ -627,5 +634,14 @@
  },
  "_measured_by": "Tools/fleet/model_eval_suite.py + model_eval_extra.py；结果= cph4/fleet/MODEL-EVAL-RESULT.md",
  "_principle": "2026-11-30 CEO「质量更重要 不需要太快」→ 选型只看质量分（业务可发50%+闸F1 25%+语义稳定25%），速度仅作并行度参考",
- "_scope_note": "本文件只描述本机（bm-m）职责。其它机器的模型白名单在 AI-ENV-SPEC-v1.json，本机删模型不影响它们，禁止反向改写机队级配置。"
+ "_scope_note": "本文件只描述本机（bm-m）职责。其它机器的模型白名单在 AI-ENV-SPEC-v1.json，本机删模型不影响它们，禁止反向改写机队级配置。",
+ "_architecture_20261130": {
+  "pattern": "single_model_pipeline_intermittent",
+  "why": [
+   "并发买不来吞吐：实测 e4b 单路30→4路33.6 tok/s（16核GPU单路已饱和）；0.5B 43→171 才有余量",
+   "间歇批处理才是吞吐来源：一批做完卸载，下一批换更大模型做更难活，不需要同时驻留",
+   "单模型=同一声音：多模型分工会让同批稿子文风不一致（e4b漏LaTeX、glm4更稳、4b更口语）",
+   "断点续跑：每件完成即落盘+记 ledger，关机/休眠不丢"
+  ]
+ }
 }
