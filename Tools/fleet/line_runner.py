@@ -1026,6 +1026,9 @@ def tick(lid, dry=False, ctx=None, persist=True):
         raise SystemExit("未知车道 %s（可选：%s）" % (lid, ",".join(HANDLERS)))
     if os.path.exists(PAUSE):
         return _res("SKIP", "总开关 LANES-PAUSED 存在：全线停手")
+    # 2026-11-30 整理令：单线 parked 必须在主路径生效（此前只在自愈路径判，--dry 照跑）
+    if lane.get("parked"):
+        return _res("SKIP", "本线已停：%s" % (lane.get("scope_why") or lane.get("parked_reason") or "parked"))
     # 定向让路：某条线要用大模型时把其它线暂停（CEO 2026-11-29「你要上9b的时候
     # 可以把别人线线暂停让路」）。与总开关的区别：只暂停名单里的线、自带到期时间、
     # 且**永远不包含发起线与 ops**——否则谁让路谁自己也被停，或者状态页没人刷新。
