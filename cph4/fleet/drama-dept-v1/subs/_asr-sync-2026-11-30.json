@@ -1,0 +1,16 @@
+{
+ "ts": "2026-11-30T00:04:45",
+ "dir": "media/drama-out",
+ "backend": "mlx",
+ "model": "mlx-community/whisper-large-v3-turbo",
+ "missing_before": 1,
+ "done": 1,
+ "fail": 0,
+ "rows": [
+  {
+   "file": "media/drama-out/drama-2026-11-29.mp4",
+   "srt": "cph4/fleet/drama-dept-v1/subs/drama-2026-11-29.srt",
+   "rc": 0
+  }
+ ]
+}

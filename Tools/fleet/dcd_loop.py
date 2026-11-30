@@ -542,113 +542,70 @@ def write_draft(login="UNKNOWN", log=print):
 
 
 def _write_one(title, facts, login="UNKNOWN", log=print):
+    """出一篇：三候选 → 用户群审挑一篇 → 双闸都过才算可给人看。
+
+    为什么不再在这里手拼 prompt：同一题的"结构"应该只有一个正身（compose_writer），
+    两条线各写一套 prompt，迟早一边改好一边没改（这就是"两处判据打架"的来源）。
+    群审与质量闸都在 compose_writer.build 里跑完，这里只认它的结论。
+    """
     try:
-        import llm_client as L
-    except Exception as e:
-        return 1, "llm_client 不可用：%s" % str(e)[:40]
-    fact_block = "\n".join("- %s（出处：%s）" % (f["claim"], f["source"]) for f in facts)
-    # 样本比形容词有效：4B 不会因为看到「要有逻辑」就写得有逻辑，它会照抄样本的结构。
-    # 所以 prompt 里放一整篇短文，而不是一串"要生动/不要罗列"的形容词。
-    # 规格与病因见 cph4/fleet/social/WRITING-SPEC-v1.md。
-    SAMPLE = (
-        "三块屏，最难的不是做大。\n\n"
-        "坐进这台车最先注意到的不是那块 17.3 英寸 3K 屏（据 ifanr.com），"
-        "是它和 8.8 英寸仪表、50 英寸 AR-HUD 之间的分工。\n\n"
-        "三屏联动听着像堆料。真正决定好不好用的，是谁该显示什么："
-        "仪表管速度和限速，HUD 管导航箭头，中控才轮到娱乐。分工错了，屏幕再大也是干扰源。\n\n"
-        "这套组合取向很清楚——把「看得远」交给 HUD，把「用得细」留给中控。"
-        "配合 1880mm 宽体和无框车门（据 ifanr.com），车的性格是往「显眼」走的，不是往「克制」走的。\n\n"
-        "所以它适合愿意为视觉体验付费的人。如果你开车只想快点到，这套东西对你是负担——"
-        "多一块屏，就多一处要忽略的地方。"
-    )
-    prompt = (
-        "你在懂车帝写一条汽车图文给正在选车的人看。他们刷信息流，给你三秒。\n\n"
-        "【样本｜照这个结构和语感写，只学结构，不要照抄内容】\n%s\n\n"
-        "题目：%s\n\n"
-        "【可用事实｜全部属于这一台车；数字只能从这里来，用一条写一条出处】\n%s\n\n"
-        "硬要求：\n"
-        "1. 第一句必须是**一个判断或一个具体场景**，不能是「XX 配备 XX」。\n"
-        "2. 中间必须有一个「为什么」：这套东西解决了什么问题、代价是什么。\n"
-        "   只夸不写代价，读者不信。\n"
-        "3. 数字跟着观点走：先给判断，再用数字印证，不许反过来罗列参数。\n"
-        "4. 全文 250-400 字。**每段不超过三句**，手机上三行就是屏。\n"
-        "5. 每个数字后面必须紧跟「（据 出处）」，照抄样本这个格式；不写就不用那个数字。\n"
-        "6. 结尾落到具体的人：什么情况下这车不适合你。\n"
-        "   禁止写「适合追求科技感的用户」「不适合预算敏感的消费者」这种谁都能用的话。\n"
-        "7. 不许编试驾里程/价格/「我提了这台车」；不许做多车对比；不许写实测。\n"
-        "只输出正文。\n" % (SAMPLE, title, fact_block))
-    r = L.generate(prompt, cls="resident", keep_alive="10m", num_predict=700,
-                   timeout=300, think=False)
-    if not r.get("ok"):
-        # llm_client 的 rc：3=缺令牌(缺料) 4=熔断 5=训练独占 1=真故障。
-        # 训练独占、模型被别的线占着，都是**排队**不是故障——记成 FAIL 会让人
-        # 去查浏览器和代码，实际只要等。这三种必须走 DEFER（rc 6）。
-        if r.get("rc") in (3, 4, 5):
-            return 6, "模型排队/缺料（rc=%s）：%s" % (r.get("rc"), str(r.get("why"))[:60])
-        return 1, "模型失败：%s" % str(r.get("why"))[:60]
-    text = (r.get("text") or "").strip()
-    try:
+        import compose_writer as C
         import zhihu_loop as Z
     except Exception as e:
-        return 1, "闸不可用：%s" % str(e)[:40]
+        return 1, "写作器不可用：%s" % str(e)[:40]
+    r = C.build(title, facts, log=log)
+    if not r:
+        return 6, "三个角度都没成稿（结构判据不过，或模型没起）"
+    text = r["text"]
     items = Z.concrete_items(text)
-    if len(items) < 3:
-        r2 = L.generate(prompt + "\n补充：上一版缺可核验数字。这次必须出现至少 3 个上面事实里的具体数字。\n",
-                        cls="resident", keep_alive="10m", num_predict=700,
-                        timeout=300, think=False)
-        t2 = ((r2.get("text") or "").strip() if r2.get("ok") else "")
-        if len(Z.concrete_items(t2)) > len(items):
-            text, items = t2, Z.concrete_items(t2)
     if len(text) < 150:
         return 1, "稿子过短（%d 字）" % len(text)
     if len(items) < 3:
         return 5, "具体物不足（%d 个：%s）——按纪律不出稿" % (
             len(items), "/".join(sorted(items))[:40])
-    bad = Z.unsourced_numbers(text)
-    if bad:
-        # 漏写出处是"模型没照格式写"，不是"内容错"，所以先带提示重写一次再判。
-        r3 = L.generate(prompt + (
-            "\n补充：上一版里有 %d 个数字后面没写括号出处（%s）。"
-            "这一次每个数字后面都必须紧跟「（据 出处）」，否则不要用这个数字。\n"
-            % (len(bad), "/".join(bad[:4]))),
-            cls="resident", keep_alive="10m", num_predict=700, timeout=300, think=False)
-        t3 = ((r3.get("text") or "").strip() if r3.get("ok") else "")
-        if t3 and not Z.unsourced_numbers(t3) and len(Z.concrete_items(t3)) >= 3:
-            text = t3
-            items = Z.concrete_items(t3)
-            bad = []
-    if bad:
-        return 5, "数字无出处（%d 个：%s）——按纪律不出稿" % (len(bad), "/".join(bad[:5]))
+
     os.makedirs(DRAFTS, exist_ok=True)
     day = datetime.now().strftime("%Y-%m-%d")
-    p = os.path.join(DRAFTS, day + ".md")
-    # 未登录时风格未标定：把这件事写在稿子头上，人审时才知道该按什么标准看它。
+    panel = r.get("panel") or {}
+    quality = r.get("quality") or {}
+    seat, seat_why = (C.seat_used() if hasattr(C, "seat_used") else ("?", ""))
     tag = "STYLE-UNCALIBRATED" if login == "NEED-LOGIN" else "STYLE-CALIBRATED"
-    # 4B 目前写不出"文章"（2026-11-29 三种打法实测全不合格，见
-    # cph4/fleet/social/dongchedi/SAMPLE-HUMAN-20261129.md）。所以落盘时文件名带
-    # .4b-low、状态标 DRAFT-4B-LOW —— 它是素材不是成品，不许冒充 NEEDS-HUMAN。
-    low = True
-    p = os.path.join(DRAFTS, day + (".4b-low.md" if low else ".md"))
+    head = ("<!-- 懂车帝｜题目：%s\n"
+            "     候选角度：%s｜席位：%s｜%s\n"
+            "     群审：%s（%s）\n"
+            "     质量闸：%s %s\n"
+            "     事实 %d 条｜具体物 %d 个 -->\n\n"
+            % (title, r.get("angle"), seat, tag,
+               panel.get("verdict"), panel.get("why") or "",
+               "PASS" if quality.get("ok") else "FAIL",
+               ",".join(quality.get("fails") or []) or "-",
+               len(facts), len(items)))
+
+    if r.get("not_ready"):
+        # 没过双闸的稿子不留成"草稿"，避免有人把它当成品发出去；但要留证，
+        # 所以单独放 rejected/ 且文件名带 REJECTED。淘汰理由本身就是改进材料。
+        rd = os.path.join(DRAFTS, "rejected")
+        os.makedirs(rd, exist_ok=True)
+        rp = os.path.join(rd, "%s-%s.md" % (day, r.get("angle") or "x"))
+        with open(rp, "w", encoding="utf-8") as f:
+            f.write(head.replace("<!--", "<!-- REJECTED｜", 1))
+            f.write(text + "\n")
+        return 5, "未过双闸（群审 %s；质量 %s）——留证 %s" % (
+            panel.get("verdict"), ",".join(quality.get("fails") or []) or "PASS", rp)
+
+    p = os.path.join(DRAFTS, day + ".md")
     with open(p, "w", encoding="utf-8") as f:
-        f.write("<!-- 懂车帝｜题目：%s\n"
-                "     席位：resident/4B；状态 %s；%s\n"
-                "     注意：4B 稿只作素材。结构/逻辑/是否编造都需人改写，"
-                "对照标准见 SAMPLE-HUMAN-20261129.md -->\n\n"
-                % (title, "DRAFT-4B-LOW" if low else "NEEDS-HUMAN", tag))
+        f.write(head)
         f.write(text + "\n")
-    man = {"date": day, "topic": title, "chars": len(text),
-           "status": "DRAFT-4B-LOW" if low else "NEEDS-HUMAN",
-           "style": tag, "facts_used": len(facts), "concrete": sorted(items)[:8]}
-    json.dump(man, open(os.path.join(DRAFTS, day + (".4b-low.json" if low else ".json")),
-                        "w", encoding="utf-8"),
+    man = {"date": day, "topic": title, "chars": len(text), "status": "NEEDS-HUMAN",
+           "angle": r.get("angle"), "seat": seat, "seat_why": seat_why,
+           "style": tag, "facts_used": len(facts), "concrete": sorted(items)[:8],
+           "panel": panel, "quality": quality}
+    json.dump(man, open(os.path.join(DRAFTS, day + ".json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    # 记已写，避免同一题反复出
-    for t in _rows(TOPICS):
-        pass
-    log("[dcd] 草稿 %d 字 → %s（具体物 %d，事实 %d）" % (len(text), p, len(items), len(facts)))
-    # 返回值必须带产物路径：台账里只写「草稿已出」时，没人能核验它是否真存在，
-    # 于是 OK 变成一个不可查的宣称（2026-11-29 复盘时正是这么发现的）。
-    return 0, "4B 素材稿（DRAFT-4B-LOW，需人改写）：%s" % p
+    log("[dcd] 草稿 %d 字 → %s（席位 %s，群审 %s，具体物 %d）"
+        % (len(text), p, seat, panel.get("verdict"), len(items)))
+    return 0, "候选稿（双闸通过，需人终审）：%s" % p
 
 
 # ---------------------------------------------------------------- 一拍

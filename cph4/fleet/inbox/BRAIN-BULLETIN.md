@@ -1,5 +1,8 @@
 # 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
 
+- **2026-11-30** bigstream-duanju → [brain-bigstream-duanju-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-bigstream-duanju-2026-11-30.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
 - **2026-11-29** # 2026-11-12 运行周报：满负荷规则执行与死角 → [brain-fleet-ops-2026-11-29.md](/cph4/fleet/rt/control/receipts/brain-fleet-ops-2026-11-29.md)
 # 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
 

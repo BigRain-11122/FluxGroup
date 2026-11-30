@@ -1,42 +1,42 @@
 {
- "ts": "2026-11-29T15:28:04",
+ "ts": "2026-11-30T00:09:28",
  "base": [
   {
    "n": 30,
-   "avg": 56.1,
-   "sd": 14.2,
-   "median": 50,
-   "pass_rate": 3,
-   "avg_logic": 8.2,
-   "avg_human": 7.7,
-   "avg_natural": 20.0,
+   "avg": 42.3,
+   "sd": 6.4,
+   "median": 40,
+   "pass_rate": 93,
+   "avg_logic": 2.0,
+   "avg_human": 0.0,
+   "avg_natural": 19.7,
    "reject": 0,
    "sample": [
-    "你这参数全称我都输不会，Dolby 7.1.2 我也只听过名字。",
-    "我也试过拔高 2 倍增益录人声，但背景底噪确实明显变大了。"
+    "哈哈，火到不配位的歌确实够讨厌的。",
+    "哈哈，今年耳朵又要遭殃了。"
    ],
-   "seg": "tech_nerd",
+   "seg": "shallow",
    "cached": true
   }
  ],
  "lora": [
   {
    "n": 30,
-   "avg": 53.9,
-   "sd": 28.1,
-   "median": 53,
-   "pass_rate": 40,
-   "avg_logic": 15.5,
-   "avg_human": 6.0,
-   "avg_natural": 17.9,
-   "reject": 9,
-   "seg": "tech_nerd",
+   "avg": 37.3,
+   "sd": 21.6,
+   "median": 40,
+   "pass_rate": 53,
+   "avg_logic": 3.0,
+   "avg_human": 2.7,
+   "avg_natural": 15.9,
+   "reject": 14,
+   "seg": "shallow",
    "sample": [
-    "最后那个镜头就是哈苏",
-    "镜头不加任何滤镜，就是原相机，当然也有可能我没去厕所\n\n其实那个镜头离得比较近，拍得有点近"
+    "甚至我都不知道你从哪找到的，看起来真的很新颖",
+    "这是我看过最顶级的MV"
    ]
   }
  ],
  "samples": 30,
- "adapter": "/Users/junsheng.sun/FluxGroup/cph4/fleet/social/train/RUNS/20261129-145301/ckpt400"
+ "adapter": "/Users/junsheng.sun/FluxGroup/cph4/fleet/social/train/RUNS/20261129-233434/ckpt300"
 }
