@@ -30,8 +30,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "cph4", "fleet", "social", "train", "SEG-POLICY.json")
-DEFAULT_LANES = ["lora", "4b"]      # 现状：先 lora，失败退基座
-FALLBACK_LANES = ["4b", "lora"]     # 退步段：先基座，失败退 lora
+DEFAULT_LANES = ["lora", "12b"]      # 现状：先 lora，失败退基座（2026-11-30 基座车道由 4b 改 12b，4b 模型已删）
+FALLBACK_LANES = ["12b", "lora"]     # 退步段：先基座，失败退 lora
 MIN_EVALS = 3                        # 少于此数不改行为
 
 

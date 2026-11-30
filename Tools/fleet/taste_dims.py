@@ -168,10 +168,12 @@ def ab(n, lanes, out_path):
         "V0_active": dict(base_lanes),
         "V1_cooler": {
             "lora": lambda p: lc.generate_lora(p, max_tokens=48, temperature=0.7),
-            "4b": lambda p: lc.generate(p, model="qwen3.5:4b-mlx", think=False,
-                                       num_predict=48, temperature=0.7, keep_alive=cg.KEEP),
-            "2b": lambda p: lc.generate(p, model="qwen3.5:2b", think=False,
-                                       num_predict=48, temperature=0.7, keep_alive=cg.KEEP),
+            # 2026-11-30：原写 qwen3.5:4b-mlx / qwen3.5:2b，两个都已删 → 对照变体恒空。
+            # 改成在位档：12b（最快）与 26b（质量档），对照才有意义。
+            "12b": lambda p: lc.generate(p, model="gemma4:12b", think=False,
+                                        num_predict=48, temperature=0.7, keep_alive=cg.KEEP),
+            "26b": lambda p: lc.generate(p, model="gemma4:26b", think=False,
+                                        num_predict=48, temperature=0.7, keep_alive=cg.KEEP),
         },
         "V2_bestof3": None,   # 见下：同 V0 参数采样 3 次择优
     }

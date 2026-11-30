@@ -26,7 +26,11 @@ STATE = os.path.join(ROOT, "cph4", "fleet", "state")
 OUT = os.path.join(STATE, "resource-governor.json")
 LOG = os.path.join(STATE, "resource-governor.log")
 OLLAMA = "http://127.0.0.1:11434"
-KEEP = ("qwen3.5:4b-mlx",)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model_names as _mn  # noqa: E402
+
+# 2026-11-30：原写 qwen3.5:4b-mlx（已删）→ KEEP 形同虚设。改取策略现役常驻档。
+KEEP = (_mn.resident(),)
 
 
 def swap_used_mb():

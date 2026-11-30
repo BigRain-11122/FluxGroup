@@ -95,6 +95,28 @@ def _swap_used_gb():
         return 0.0
 
 
+def _seat_need_gb(model):
+    """这个档要多少内存：读 LOCAL-MODEL-POLICY 里同名的 cost_gb，读不到才按名字粗估。"""
+    try:
+        import json as _j
+        with open(os.path.join(ROOT, "cph4", "fleet", "LOCAL-MODEL-POLICY.json"),
+                  encoding="utf-8-sig") as f:
+            duties = (_j.load(f).get("duties") or {})
+        for d in duties.values():
+            if isinstance(d, dict) and d.get("model") == model and d.get("cost_gb"):
+                return float(d["cost_gb"])
+    except Exception:
+        pass
+    m = str(model).lower()
+    if "27b" in m or "26b" in m:
+        return 19.8 if "27b" in m else 16.7
+    if "e4b" in m:
+        return 12.6
+    if "12b" in m or "9b" in m:
+        return 9.1 if "9b" in m else 6.0
+    return 4.0
+
+
 def _swap_policy():
     """出稿的 swap 宽松度。正身在 GZH-COMPUTE-ALLOCATION-v1.json 的 writer_swap_policy。
 
@@ -457,6 +479,9 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
             % ("、".join(_miss), os.path.join(_outdir0, "THESIS.md")))
         return 3, {"why": "缺论点卡：" + "、".join(_miss), "thesis_missing": _miss}
     seat_model = L._model_for(SEAT)
+    # 2026-11-30：原降档写死 qwen3.5:4b-mlx（已删），降档即调空模型。
+    # 降档改成策略里的低内存档，与本机实装一致（现在=gemma4:12b）。
+    LOW_SEAT = L._model_for("judge_fast")
     # 2026-11-29 CEO 令：「swap可以 不过分就好」——出稿要的是成句的中文，
     # 4B 写出来的东西是「电泳说成阳极氧化」这种硬错，省下 854MB swap 换不来可用的稿。
     # 所以这里不再一见 swap 就降级，改成**按量放行**：单篇 swap 增量超过上限才算"过分"，
@@ -464,22 +489,24 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     swap_policy = _swap_policy()
     try:
         import mem_gate
-        need_gb = 9.1 if "9b" in str(seat_model).lower() else 3.3
+        # 2026-11-30：原按"名字含 9b"拍 9.1GB，其余一律 3.3GB——现役 e4b 实占 12.6GB 会被
+        # 当成 3.3GB 送进内存闸，等于闸判了但不设防。改成读策略 cost_gb，读不到才回退。
+        need_gb = _seat_need_gb(seat_model)
         _d = mem_gate.decide(need_gb)
         verdict = str(_d.get("verdict") or "")
         if verdict != "OK" and need_gb >= 9.0 and swap_policy["allow_9b"]:
             if _swap_used_gb() > swap_policy["max_swap_used_gb"]:
-                log("[算力] 9B 放行条件不满足：swap 已用 %.1fGB > 上限 %.1fGB → 4B"
-                    % (_swap_used_gb(), swap_policy["max_swap_used_gb"]))
-                seat_model = "qwen3.5:4b-mlx"
+                log("[算力] 大档放行条件不满足：swap 已用 %.1fGB > 上限 %.1fGB → 降档 %s"
+                    % (_swap_used_gb(), swap_policy["max_swap_used_gb"], LOW_SEAT))
+                seat_model = LOW_SEAT
             else:
                 log("[算力] 9B：内存闸判 %s，但 CEO 令允许适度 swap（现用 %.1fGB / 上限 %.1fGB）→ 仍用 9B"
                     % (verdict, _swap_used_gb(), swap_policy["max_swap_used_gb"]))
         elif verdict != "OK":
             if need_gb >= 9.0:
-                seat_model = "qwen3.5:4b-mlx"
-                log("[算力] 9B 装不下（%s，上限 %.1fGB）→ 降到 4B 出稿"
-                    % (_d.get("note") or verdict, _d.get("model_max_gb") or 0))
+                seat_model = LOW_SEAT
+                log("[算力] 大档装不下（%s，上限 %.1fGB）→ 降到 %s 出稿"
+                    % (_d.get("note") or verdict, _d.get("model_max_gb") or 0, LOW_SEAT))
             else:
                 log("[算力] 连 4B 都装不下（%s）→ 本拍不出稿" % (_d.get("note") or ""))
                 return 3, {"why": "内存不足：" + str(_d.get("note") or verdict)}

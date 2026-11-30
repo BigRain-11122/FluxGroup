@@ -198,14 +198,20 @@ def status(url=None):
 
 
 def _is_mlx(model):
-    """MLX 别名（/api/ps 报 qwen3.5:4b，策略里写 4b-mlx）→ 卸法必须换：
+    """MLX 别名（/api/ps 报 qwen3.5:27b，策略里写 27b-mlx）→ 卸法必须换：
     LOCAL-MODEL-POLICY._keep_alive_why 记着实测——MLX runner 对 keep_alive=0
     会卡在 Stopping 且再也加载不上。卸错等于把模型弄坏。"""
     if "mlx" in (model or "").lower():
         return True
     try:
         with open(os.path.join(FLEET, "LOCAL-MODEL-POLICY.json"), encoding="utf-8-sig") as f:
-            duties = json.load(f).get("duties") or {}
+            pol = json.load(f)
+        # 2026-11-30：MLX 档已不在 duties 里（重活档只在 _tiers 文本中），所以另立机器可读清单；
+        # 不认这个清单的话 /api/ps 报的短名会被当成普通模型，用 keep_alive=0 卸载 → MLX 卡死。
+        for m in pol.get("mlx_alias_models") or []:
+            if _norm(m) == _norm(model):
+                return True
+        duties = pol.get("duties") or {}
         for d in duties.values():
             if isinstance(d, dict):
                 m = d.get("model") or ""
@@ -324,7 +330,7 @@ def self_test():
 
         def do_GET(self):
             body = json.dumps({"models": [
-                {"name": "qwen3.5:4b", "size": 4000000000,
+                {"name": "qwen3.5:27b", "size": 19760000000,
                  "expires_at": "2026-11-11T17:00:00+08:00"}]}).encode()
             self.send_response(200)
             self.send_header("Content-Length", str(len(body)))
@@ -386,7 +392,7 @@ def self_test():
     old = (now - 40 * 60)
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(json.dumps({"ts": datetime.fromtimestamp(old).isoformat(), "op": "generate",
-                            "sec": 1, "model": "qwen3.5:4b"}) + "\n")
+                            "sec": 1, "model": "qwen3.5:27b"}) + "\n")
     real_audit = AUDIT
     AUDIT = tmp
     r = reap(apply=False, url=url)

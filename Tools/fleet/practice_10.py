@@ -57,7 +57,7 @@ def gen_top(title, desc, i, rng, lo=10, hi=20, tries=10):
         p += "只写 %d-%d 字，一句话。" % (lo, hi)
         # 车道阶梯：训好的本地适配器优先，基座兜底（模型名一源在 cg.LANES）
         r = {}
-        for lane in ("lora", "4b"):
+        for lane in ("lora", "12b"):
             fn = cg.LANES.get(lane)
             if fn:
                 r = fn(p)

@@ -1,5 +1,5 @@
 {
- "ts": "2026-11-29T10:25:23",
+ "ts": "2026-11-30T19:39:32",
  "station": "control",
  "hostname": "junshengsundeMacBook-Pro.local",
  "os": "darwin",
@@ -16,46 +16,40 @@
   "version": "0.40.17",
   "models": [
    {
-    "name": "qwen2.5:0.5b",
-    "size_gb": 0.4,
-    "digest": "a8b0c51577010a27",
-    "quant": "Q4_K_M"
-   },
-   {
-    "name": "qwen3:4b",
-    "size_gb": 2.5,
-    "digest": "359d7dd4bcdab3d8",
-    "quant": "Q4_K_M"
-   },
-   {
-    "name": "qwen3.5:2b",
-    "size_gb": 3.12,
-    "digest": "dfaf2605162e689c",
-    "quant": "mxfp8"
-   },
-   {
-    "name": "qwen3.5:4b",
-    "size_gb": 3.97,
-    "digest": "7f3251fa6878a78a",
+    "name": "qwen3.5:27b-mlx",
+    "size_gb": 19.76,
+    "digest": "41eb9db48b397280",
     "quant": "nvfp4"
    },
    {
-    "name": "qwen3.5:9b-mlx",
-    "size_gb": 8.9,
-    "digest": "203e30078279db51",
+    "name": "qwen3.5:27b",
+    "size_gb": 19.76,
+    "digest": "2d2e4b8fc7c0479b",
     "quant": "nvfp4"
+   },
+   {
+    "name": "gemma4:26b",
+    "size_gb": 16.15,
+    "digest": "48eb98ec778c163d",
+    "quant": ""
+   },
+   {
+    "name": "gemma4:12b",
+    "size_gb": 7.71,
+    "digest": "c7597fc90b86aff6",
+    "quant": ""
+   },
+   {
+    "name": "gemma4:e4b",
+    "size_gb": 9.46,
+    "digest": "eb2177adf7646d15",
+    "quant": ""
    },
    {
     "name": "qwen3-embedding:0.6b",
     "size_gb": 0.64,
     "digest": "ac6da0dfba84a81f",
     "quant": "Q8_0"
-   },
-   {
-    "name": "qwen3.5:4b-mlx",
-    "size_gb": 3.97,
-    "digest": "61aa3858e9d3022e",
-    "quant": "nvfp4"
    }
   ],
   "err": null

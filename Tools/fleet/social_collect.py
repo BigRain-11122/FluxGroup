@@ -59,7 +59,12 @@ READER_DIR = os.path.join(os.path.expanduser("~"), ".fluxgroup", "browser-reader
 
 MODE_FILE = os.path.join(ROOT, ".codely-cli", "state", "MEM-MODE")
 WORKER_COST_MB = 1100      # 实测单实例 RSS ≈1.05GB（3 实例线性增长：1.06/2.10/3.16GB）
-UNLOAD_MODELS = ("qwen3.5:9b-mlx", "qwen3.5:4b-mlx", "qwen3.5:2b")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model_names as _mn  # noqa: E402
+
+# 2026-11-30：原清单写的是三个已删模型——列表全过期等于"该卸的一个都没卸"。
+# 改成按实装取（model_names.unloadable），机器上真占内存的才在清单里。
+UNLOAD_MODELS = _mn.unloadable()
 
 
 def free_mb():

@@ -18,7 +18,13 @@ BASE = "http://127.0.0.1:11434"
 TOOLS = [{"type": "function", "function": {"name": "read_file", "description": "read",
           "parameters": {"type": "object", "properties": {"path": {"type": "string"}},
                          "required": ["path"]}}}]
-PRIMARY = "qwen3.5:4b-mlx"
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model_names as _mn  # noqa: E402
+
+# 2026-11-30：原写 qwen3.5:4b-mlx（已删）→ PRIMARY 指向空气。改取策略现役常驻档。
+PRIMARY = _mn.resident()
 
 
 def tags():

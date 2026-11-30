@@ -397,7 +397,7 @@ def refresh_screen(note=""):
     open(SCREEN, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
-LANE_ORDER = ("lora", "4b")     # 训好的本地适配器优先，基座兜底；模型名一源在 social_comment_gen.LANES
+LANE_ORDER = ("lora", "12b", "26b")   # 训好的适配器优先；基座兜底按"最快且短评分最高"排（12b 59 tok/s、短评 1.0），26b 压质量。模型名一源在 social_comment_gen.LANES
 
 
 PERSONAS = os.path.join(ROOT, "cph4", "fleet", "social", "SEGMENT-PERSONAS-v1.json")
@@ -1174,7 +1174,7 @@ def main():
             import seg_policy as _sp
             _lanes = tuple(_sp.lanes_for(seg))
         except Exception:
-            _lanes = ("lora", "4b")
+            _lanes = ("lora", "12b")
         t, lane = make_text(p, lanes=_lanes)
         # 2026-11-29：把"目标"和"验收"分开。
         # 目标（_lo,_hi）只进提示词，用来防模板化；验收按**这个号真人实际写过的范围**
@@ -1489,15 +1489,16 @@ def self_test():
         # H 出稿车道：必须是"训好的本地适配器优先"，否则训练成果进不了实战
         import social_comment_gen as cg
         check("H 出稿车道 lora 优先且存在",
-              LANE_ORDER[0] == "lora" and "lora" in cg.LANES and "4b" in cg.LANES)
+              LANE_ORDER[0] == "lora" and "lora" in cg.LANES
+              and all(x in cg.LANES for x in LANE_ORDER[1:]))
         # I 行为级：车道函数真的能出话（不联网失败时至少返回空串而不是抛）
         t, lane = make_text("只写一句话：收到。")
         check("I 车道可出稿（text 非空且记到 lane）", bool(t) and lane in LANE_ORDER)
         # 2026-11-27：退步段"该走基座"的判定要看 8788 实际挂的是什么，不看车道名。
         check("J 退步段: lora 实为基座时放行",
-              _seg_skip_no_base(("4b", "lora"), "lora", True) is False)
+              _seg_skip_no_base(("12b", "lora"), "lora", True) is False)
         check("K 退步段: lora 挂适配器时仍拦",
-              _seg_skip_no_base(("4b", "lora"), "lora", False) is True)
+              _seg_skip_no_base(("12b", "lora"), "lora", False) is True)
 
         # 2026-11-29：字数带合并。闸带永远不许被放宽——原实现会把臂带 21-90
         # 覆盖回来，提示词要 21-90、验收按 8-13 判，模型怎么写都拒。

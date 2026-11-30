@@ -47,13 +47,19 @@ import voice_gate as vg            # noqa: E402
 # 车道：不同模型才涨吞吐（同模型堆请求不涨）。label 只用于落账归因。
 # 车道：不同模型才涨吞吐（同模型堆请求不涨）。keep_alive 显式给 6h——
 # 服务端默认 10m，不钉住的话跑完一批三条车道就掉回一条，"60 tok/s" 变成纸面数字。
-KEEP = "6h"
+# 2026-11-30 重指：原 "4b"/"2b" 车道写的是 qwen3.5:4b-mlx 与 qwen3.5:2b，两个都已按
+# 小模型下线令删除——三条车道于是全断（lora 服务停、另两条模型不存在），出稿链每轮
+# 0 秒返回空。改成在位且实测最好的两条：12b 短评闭环 1.0 且 59 tok/s（最快），
+# 26b 是质量档、守字数最好。
+# keep_alive 2026-11-30 由 6h 收到 15m：6h 会把 16.7GB 的 26B 钉在 32GB 机器上一整天，
+# 与"批后即卸"的内存纪律打架；15m 足够覆盖一个批次窗口。
+KEEP = "15m"
 LANES = {
     "lora": lambda p: lc.generate_lora(p, max_tokens=60, temperature=0.85),
-    "4b": lambda p: lc.generate(p, model="qwen3.5:4b-mlx", think=False,
-                                num_predict=60, keep_alive=KEEP),
-    "2b": lambda p: lc.generate(p, model="qwen3.5:2b", think=False,
-                                num_predict=60, keep_alive=KEEP),
+    "12b": lambda p: lc.generate(p, model="gemma4:12b", think=False,
+                                 num_predict=60, keep_alive=KEEP),
+    "26b": lambda p: lc.generate(p, model="gemma4:26b", think=False,
+                                 num_predict=60, keep_alive=KEEP),
 }
 
 # 站外导流/身份披露：机器不许碰，命中即丢（发送权与身份口径都在 CEO）
