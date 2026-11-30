@@ -51,3 +51,29 @@
 2. 51 个 `rescue/rebase-abort-*`、`backup/*` 分支：内容未并入主干，删即丢，等 CEO 定
 3. `media/mv0001-handover` 与 `cph4/fleet/mv0001-handover`：**经比对不是重复**（前者仅 1 个 873B 的 `v731/i2v-e05.json`，后者 1221 文件），保留
 4. `BigLoom/gzh/vendor/md` 剩余的 `install.sh`／`UPSTREAM.json`／`apps` 保留（重装入口）
+
+---
+
+## 七、最终实况（2026-11-30 收口）
+
+| 项 | 值 |
+|---|---|
+| git 工作区 | 未提交 0 |
+| 与远端 | ahead 51 / behind 0（分叉已合流） |
+| HEAD | `622c46196`（合并 `b480bf3cd` 之上一个整理提交） |
+| HEAD 树内 safetensors | **0**（误入的两个提交已软回退重做，未留权重） |
+| `.git` | 8658MB（pack 7.2GiB + 松散约 1.24GiB） |
+| FluxGroup 总体 | 11682MB（整理前 13148MB） |
+| 磁盘可用 | 207Gi |
+
+### 关于 `.git` 为何瘦不下来（重要）
+
+1. 本仓是 **partial clone**（`remote.origin.promisor=true`）：缺对象时 `repack`/`gc`/`prune` 会自动联网补对象，表现为**长时间无任何输出**（两次实测各挂 5–8 分钟无进展）
+2. 松散对象里 29MB 级的 blob 经 `cat-file` 确认**可达**（历史里就有训练权重），`prune` 无权删除
+3. 因此非破坏性手段已到顶。真瘦身＝`git filter-repo` 重写历史，代价是 **4 台机器的 clone 全部失效、必须重克隆**，属跨机不可逆动作，留待 CEO 决定
+
+### 分支现状
+
+- 删除：5 个已并入主干的分支
+- 保留：51 个 `rescue/rebase-abort-*`、`backup/*`（内容未并入主干，删即永久丢失）
+- 全量快照：`branch-snapshot-20261130.txt`
