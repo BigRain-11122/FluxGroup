@@ -1,17 +1,15 @@
 {
  "_comment": "本机（bm-m·32GB 统一内存）本地模型的机器面策略。人读版=cph4/fleet/LOCAL-LLM-ROLE-20261103.md，本件只放机读的职责映射、验收阈值与评测集。改这里=改策略，Tools/fleet/model_radar.py 只读它并给建议，不自行改档。 黄金集只用「给了上下文就能答」的题：考题里自带证据，测的是照做与拒答，不测它认不认识我们的项目。",
- "version": "v3-20261130",
- "updated": "2026-11-30T12:50:00",
+ "version": "v4-20261130-v3eval",
+ "updated": "2026-11-30T14:20:00",
  "duties": {
   "resident": {
-   "_why": "主力默认档：短评/判读/一句理由（2026-11-30 实测 27.6 tok/s 长文、26.5 短评；加 few-shot 后语感达标）",
-   "model": "qwen3.5:4b-mlx",
-   "cost_gb": 4.0,
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
    "num_ctx": 8192,
    "keep_alive": "10m",
-   "idle_reap_minutes": 10,
-   "measured_tok_s": "26-28（长文）/ 38.5（few-shot 短评）",
-   "_note": "4b-mlx 与 4b 判读质量相同，但 mlx 通道占 6.1GB vs GGUF 4.0GB；内存紧张时优先 GGUF 版 qwen3.5:4b"
+   "_why": "2026-11-30 全量实测最优全能档：短评过闸 10/10、闸判读 F1 0.909（fp 仅 1）、表格 1.0、语义稳定 0.892、内存仅 6.0GB、并发 18 tok/s",
+   "_measured": "长文 363tok/17.8tps；闸 P0.833 R1.0；swapΔ0"
   },
   "alternative": {
    "model": null,
@@ -80,24 +78,53 @@
    "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征"
   },
   "judge_fast": {
-   "_why": "判读/摘要快档：16k 上下文摘要质量与 9B 等效，速度快 2.4 倍、省 6GB",
    "model": "qwen3.5:2b",
-   "cost_gb": 4.3,
+   "cost_gb": 6.1,
    "num_ctx": 16384,
-   "keep_alive": "5m",
-   "measured_tok_s": "35-40"
+   "_why": "摘要/归类快档 59 tok/s；但闸判读 fp3/fn1，不许用于发布闸"
   },
   "smoke": {
    "model": "qwen2.5:0.5b",
-   "cost_gb": 0.6,
-   "why": "连通性冒烟：110 tok/s，两道命令验服务；不可用于任何业务产出（长文事实错误）"
+   "cost_gb": 0.9,
+   "_why": "冒烟专用；闸判读全判坏（tn0），任何业务不得用"
   },
   "retired_20261130": {
    "qwen3:4b": {
     "size_gb": 2.5,
-    "why": "思考泄漏：长文/短评/判读全部把推理过程当输出，think=false 也关不住；建议删除释放 2.5GB"
+    "why": "思考泄漏（已在早前删除）"
    }
-  }
+  },
+  "writer": {
+   "model": "glm4:9b",
+   "cost_gb": 5.9,
+   "num_ctx": 8192,
+   "keep_alive": "5m",
+   "_why": "出稿保真度最高：语义稳定 1.0（唯一满分）、长输出唯一达标（504tok 自然收尾）、零编造；代价是闸判读偏松（fp3）",
+   "_when": "需要极稳的文风与完整收尾时按需拉，拉前卸 gemma4:12b"
+  },
+  "gate_judge": {
+   "model": "gemma4:e4b",
+   "cost_gb": 12.6,
+   "num_ctx": 4096,
+   "keep_alive": "5m",
+   "_why": "闸判读唯一满分：P1.0 R1.0 F1 1.0、零误杀（20 条样本）；内存 12.6GB，只在批量判读时临时拉"
+  },
+  "bulk_reply": {
+   "model": "qwen3.5:4b-mlx",
+   "cost_gb": 9.9,
+   "num_ctx": 4096,
+   "_why": "吞吐档：41 tok/s、并发 2 路 27.8、短评过闸 0.9；追求数量时用它，追求零返工用 resident"
+  },
+  "vision_fast": {
+   "model": "qwen3.5:2b",
+   "_why": "视觉可用（实测能描述 MV 关键帧）；qwen3.5 全系与 gemma4 全系均支持看图"
+  },
+  "_hard_findings_20261130": [
+   "所有模型都达不到 2000-3500 字单次长文：实测最长 800tok(0.5B)、9B 只有 279tok → 长文必须分段写",
+   "数字/算术全部不可用：8/8 模型都算错 58-19.9；数字一律规则算，不交模型",
+   "语义稳定 > 字符稳定：字符口径把同义改写误判为不稳定（9B 字符 0.218 vs 语义 0.768）",
+   "闸判读差异全在误杀率（Recall 全 1.0，Precision 0.5~1.0）"
+  ]
  },
  "accept_upgrade": {
   "quality_drop_max": 0.0,
@@ -566,5 +593,5 @@
    "训练与 9B 不同时驻留：训前按 ladder 卸到 4B+embedding"
   ]
  },
- "_measured_by": "Tools/fleet/model_fit_bench.py → cph4/fleet/state/model-fit-mac.json；结论= cph4/fleet/MODEL-FIT-MAC-20261130.md"
+ "_measured_by": "Tools/fleet/model_eval_suite.py + model_eval_extra.py；结果= cph4/fleet/MODEL-EVAL-RESULT.md"
 }
