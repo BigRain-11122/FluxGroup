@@ -172,7 +172,7 @@ def stress(model, n=12, ctx_ladder=(4096, 8192, 16384, 32768), verbose=True):
           ("车机版最低起订多少台？", ["500"]),
           ("打印失败多久内可以申请重发？", ["30"])]
     S3b = {"ladder": []}
-    for c in (8192, 16384):
+    for c in ((8192,) if getattr(a, "fast", False) else (8192, 16384)):
         pad = MATERIAL * max(1, (c // 120))
         if len(pad) > c * 3:
             pad = pad[: c * 3]
@@ -233,9 +233,12 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--n", type=int, default=12)
     ap.add_argument("--ctx-ladder", default="4096,8192,16384,32768")
+    ap.add_argument("--fast", action="store_true", help="大模型省时档：跳过 S3b 的 16k、阶梯只到 16k")
     ap.add_argument("--allow-busy", action="store_true", help="仅用于验证台子逻辑；下载中跑出的数字不可信")
     a = ap.parse_args()
     ladder = tuple(int(x) for x in a.ctx_ladder.split(","))
+    if a.fast:
+        ladder = tuple(c for c in ladder if c <= 16384)
     ok, env = S.env_guard(strict=not a.allow_busy)
     print("# 环境", json.dumps(env, ensure_ascii=False), flush=True)
     if not ok and not a.allow_busy:
