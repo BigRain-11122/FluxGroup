@@ -1,14 +1,42 @@
 {
  "node": "bm-m",
- "ts": "2026-11-30T10:40:28",
+ "ts": "2026-11-30T10:51:18",
  "jobs": [
   {
-   "id": "R-TRIAGE-BIGGAME-BMM-20261129",
-   "title": "Biggame·游戏 线证据扫描（bm-m 本机可判面）",
-   "cmd": "python Tools/fleet/line_triage.py --line biggame --node bm-m --out cph4/fleet/queue-receipts/triage-biggame-bm-m-20261129.md",
+   "id": "R-NEXT-BIGSTREAMM-REBUILD-20261129",
+   "title": "MV 合成本片：按 EDL 行表重建成片 v721（缺的是成片，不是闸）",
+   "cmd": "python Tools/mv_rebuild_from_edl.py cph4/fleet/mv0001-handover/outbound/krea2/30s-reel-v1/full_mv_v721.mp4",
    "cwd": "",
    "needs": "cpu",
-   "deliverable": "cph4/fleet/queue-receipts/triage-biggame-bm-m-20261129.md",
+   "deliverable": "cph4/fleet/mv0001-handover/outbound/krea2/30s-reel-v1/full_mv_v721.mp4",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
+  {
+   "id": "bigstream-mv-gate-2026-11-29",
+   "title": "[MV·爱在西元前（v721 终版）] 交付闸（重复/静止/抖动/闪烁）",
+   "cmd": "python Tools/mv_delivery_gate.py cph4/fleet/mv0001-handover/outbound/krea2/30s-reel-v1/full_mv_v721_60fps_1080p.mp4 --card 38.79:40.21 --card 219.71:223.88 --json cph4/fleet/queue-receipts/mv-gate-v721-2026-11-29.json",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/mv-gate-v721-2026-11-29.json",
+   "need_mb": null,
+   "model": "none",
+   "prompt": "",
+   "when_all": [],
+   "llm": null,
+   "timeout_s": null
+  },
+  {
+   "id": "R-MODEL-RADAR-BMA-20261129",
+   "title": "本地模型日报：扫上游新档+实测+按两条判据决定是否换档（bm-a）",
+   "cmd": "python Tools/fleet/model_radar.py run --node bm-a --idle-only --apply",
+   "cwd": "",
+   "needs": "cpu",
+   "deliverable": "cph4/fleet/queue-receipts/model-radar-bm-a-20261129.json",
    "need_mb": null,
    "model": "none",
    "prompt": "",
@@ -19,5 +47,5 @@
  ],
  "idle_reason": "",
  "lane_ok": true,
- "capacity_note": "ram 13.8/1.0 GB"
+ "capacity_note": "ram 13.4/1.0 GB"
 }
