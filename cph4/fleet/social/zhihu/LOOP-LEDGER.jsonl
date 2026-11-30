@@ -61,3 +61,4 @@
 {"ts": "2026-11-29T21:20:22", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 396, "title_median": 21.0, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95.0, "top_openers": [["发布", 13], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
 {"ts": "2026-11-29T21:51:42", "phase": "collect", "status": "OK", "why": "搜索采集完成", "got": 1}
 {"ts": "2026-11-29T22:21:47", "phase": "learn", "status": "OK", "why": "已学习", "info": {"basis": "search-card（标题+摘要）", "n": 397, "title_median": 21, "title_with_num_pct": 35, "title_question_pct": 25, "body_median": 95, "top_openers": [["发布", 14], ["回归", 10], ["如何", 10], ["​ ", 9], ["新 ", 8]]}}
+{"ts": "2026-11-30T10:07:15", "phase": "write", "status": "BLOCKED-SOURCE", "why": "数字无出处（1 个：17.3 英寸）——按纪律不出稿，等接真资料"}

@@ -1,15 +1,15 @@
 {
- "total": 261570,
- "usable_for_train": 249466,
+ "total": 261883,
+ "usable_for_train": 249779,
  "by_use": {
-  "train": 249466,
+  "train": 249779,
   "rejected": 8,
   "null": 11944,
   "reference": 152
  },
  "by_src": {
   "selfgen-shallow": 236,
-  "own_collected": 119973,
+  "own_collected": 120123,
   "negatives": 0,
   "QUALITY-PASS": 10375,
   "study_hot": 1343,
@@ -18,7 +18,7 @@
   "SEG2": 11944,
   "bili_comments_crawl": 152,
   "selfgen-shallow-v0": 105,
-  "BAKED-v1": 117032
+  "BAKED-v1": 117195
  },
  "by_kind": {
   "praise": 1048,
@@ -33,7 +33,7 @@
   "挑刺": 4658,
   "玩梗": 3765,
   "催更": 892,
-  "乐评": 29663,
+  "乐评": 29976,
   "null": 13287
  },
  "by_emo": {
@@ -43,6 +43,6 @@
   "怒": 4330,
   "哀": 2808,
   "奇": 2966,
-  "": 29663
+  "": 29976
  }
 }

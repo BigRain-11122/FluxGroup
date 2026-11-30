@@ -1,0 +1,74 @@
+{
+ "panel_size": 6,
+ "answered": 6,
+ "keep": 5,
+ "distinct_reasons": 6,
+ "cuts": [
+  "Lafa55",
+  "“别买",
+  "据 ifanr.com",
+  "“据 ifanr.com",
+  "“据 ifanr.com 等第三方媒体",
+  "别买"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "提到具体屏尺寸",
+   "cut": "Lafa55",
+   "raw": "A|提到具体屏尺寸 |Lafa55",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "屏太大易分心",
+   "cut": "“别买",
+   "raw": "A|屏太大易分心 |“别买”",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": false,
+   "reason": "数字无来源",
+   "cut": "据 ifanr.com",
+   "raw": "B|数字无来源|据 ifanr.com",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": true,
+   "reason": "反常识切入直击爽点",
+   "cut": "“据 ifanr.com",
+   "raw": "A|反常识切入直击爽点|“据 ifanr.com\"",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": true,
+   "reason": "有屏幕维度反套路写法",
+   "cut": "“据 ifanr.com 等第三方媒体",
+   "raw": "A|有屏幕维度反套路写法|“据 ifanr.com 等第三方媒体”",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": true,
+   "reason": "依据较充分且未贬损竞品",
+   "cut": "别买",
+   "raw": "A|依据较充分且未贬损竞品|别买",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "PASS",
+ "why": "5/6 会读完，理由 6 种",
+ "ts": "2026-11-30T10:12:03",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

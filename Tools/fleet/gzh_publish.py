@@ -39,6 +39,16 @@ QUEUE = os.path.join(ROOT, "cph4", "fleet", "social", "state", "PUBLISH-QUEUE.js
 PUBLISHED = os.path.join(ROOT, "cph4", "fleet", "social", "state", "PUBLISHED.jsonl")
 SHOTS = os.path.join(GZH, "publish-shots")
 SB = os.path.join(HERE, "silent_browser.py")
+FREEZE = os.path.join(GZH, "PUBLISH-FREEZE.json")
+
+
+def freeze_reason():
+    """冻结文件存在就返回原因，不存在返回空串。文件格式：{"why": "...", "by": "CEO", "ts": "..."}"""
+    try:
+        rec = json.load(open(FREEZE, encoding="utf-8"))
+    except Exception:
+        return ""
+    return rec.get("why") or "冻结中（%s）" % (rec.get("ts") or "未写时间")
 
 BACKEND = "https://mp.weixin.qq.com/"
 EDITOR_NEW = "https://mp.weixin.qq.com/cgi-bin/appmsg?t=media/appmsg_edit&action=edit&type=10"
@@ -95,10 +105,25 @@ def next_item(day=None, queue=None):
     return None
 
 
+NO_PUBLISH = os.path.join(ROOT, ".codely-cli", "state", "GZH-NO-PUBLISH")
+
+
 def interlocks(item, published=None, body=None):
-    """三道保险。返回 (ok, reasons)。任一不过就返回 False。"""
+    """四道保险。返回 (ok, reasons)。任一不过就返回 False。
+
+    第 0 道是 CEO 2026-11-27 令「本地写稿试着生产不要发表」的硬闸：
+    只生产不发布的时期，靠"我记得"是不行的——必须有一个文件在那儿挡着。
+    """
     published = load_jsonl(PUBLISHED) if published is None else published
     reasons = []
+    # 0 发布冻结（默认存在即冻结；删掉文件才算解冻，且解冻要人明确做）
+    if os.path.exists(NO_PUBLISH):
+        try:
+            why = open(NO_PUBLISH, encoding="utf-8").read().strip()[:80]
+        except Exception:
+            why = ""
+        reasons.append("发布总闸已上（%s）：只生产不发布%s"
+                       % (os.path.relpath(NO_PUBLISH, ROOT), ("｜" + why) if why else ""))
     # 1 首发禁发
     if not published:
         reasons.append("首发禁发：该号还没有任何已发记录，第一次必须人看着发")
@@ -243,6 +268,13 @@ def main():
     if a.self_test:
         return self_test()
 
+    # 冻结先短路：发布是不可逆动作，冻结期内连队列都不用挑
+    frz = freeze_reason()
+    if a.live and frz:
+        print("发布已冻结，拒绝群发：%s" % frz, file=sys.stderr)
+        print("（只存稿不发文；解冻需 CEO 令，删除 %s 后重跑）" % FREEZE, file=sys.stderr)
+        return 1
+
     if a.list:
         rows = load_jsonl(QUEUE)
         done = {(r.get("date"), r.get("sha")) for r in load_jsonl(PUBLISHED)}
@@ -260,6 +292,13 @@ def main():
 
     draft = os.path.join(ROOT, item.get("draft") or "")
     body = open(draft, encoding="utf-8").read() if os.path.exists(draft) else ""
+    # 发布冻结：CEO 2026-11-29「不能发布 继续存稿」。冻结期内 --live 一律拒绝，
+    # 不靠"碰巧没有登录态"来兜底——发布是不可逆动作，必须是一道显式的闸。
+    frz = freeze_reason()
+    if a.live and frz:
+        print("发布已冻结，拒绝群发：%s" % frz, file=sys.stderr)
+        print("（只存稿不发文；解冻需 CEO 令，删除 %s 后重跑）" % FREEZE, file=sys.stderr)
+        return 1
     ok, reasons = interlocks(item, body=body or None)
     if a.live and not ok:
         print("保险未过，拒绝群发：", file=sys.stderr)
@@ -304,4 +343,12 @@ def main():
 
 
 if __name__ == "__main__":
+    # 2026-11-30 整理令：公众号后台 UI 自动化与自家红线（不碰平台后台自动化）冲突，
+    # 默认停用；确需人工在场执行时设 FLUX_ALLOW_GZH_UI_PUBLISH=1。
+    if os.environ.get("FLUX_ALLOW_GZH_UI_PUBLISH") != "1":
+        sys.stderr.write(
+            "gzh_publish 已停用（2026-11-30 整理令）：公众号后台 UI 自动化与红线冲突。\n"
+            "确需执行请设 FLUX_ALLOW_GZH_UI_PUBLISH=1 并人在场核对。\n"
+        )
+        sys.exit(4)
     sys.exit(main())

@@ -1,0 +1,24 @@
+#!/bin/bash
+# One work session on the Mac (bm-m): heartbeat, full master tick (with lane push),
+# health check, then claim jobs in a loop until none are left. Every 60s via launchd.
+set -uo pipefail
+cd "$(dirname "$0")"
+NODE="${NODE:-bm-m}"
+# warmup: if the 35B is not resident, preload it (then keep_alive:-1 holds it forever)
+if ! $(command -v ollama) ps 2>/dev/null | grep -q 35b; then
+  curl -s http://127.0.0.1:11434/api/generate -d '{"model":"qwen3.5:35b-a3b","prompt":"","keep_alive":-1,"stream":false,"options":{"num_predict":1}}' >/dev/null 2>&1 &
+fi
+git -C "$PWD" pull --rebase --autostash origin main -q 2>/dev/null || true
+python3 Tools/fleet/fleet_hb.py --node "$NODE" --root "$PWD" || true
+python3 Tools/fleet/master_agent.py --node "$NODE" --root "$PWD" || true
+python3 Tools/fleet/fleet_health.py || true
+python3 Tools/fleet/fleet_contingency.py || true
+python3 Tools/fleet/inventory_guard.py || true
+python3 Tools/fleet/local_judge.py || true
+python3 Tools/fleet/brain_service.py || true
+for i in 1 2 3 4 5; do
+  OUT=$(python3 Tools/fleet/lane_agent.py --node "$NODE" --root "$PWD" --no-fetch 2>&1)
+  echo "$OUT"
+  [ -n "$OUT" ] || break
+  echo "$OUT" | grep -qE "claim|RUNNING|returncode|job|lanes" || break
+done

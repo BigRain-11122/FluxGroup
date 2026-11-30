@@ -1,0 +1,73 @@
+{
+ "panel_size": 6,
+ "answered": 6,
+ "keep": 5,
+ "distinct_reasons": 6,
+ "cuts": [
+  "全系标配AR-HUD是否实用",
+  "最后不表态",
+  "“据 ifanr.com",
+  "“据 ifanr.com\"这种伪学术引用方式太假",
+  "拉踩"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "提到真实痛点细节",
+   "cut": "全系标配AR-HUD是否实用",
+   "raw": "A|提到真实痛点细节|全系标配AR-HUD是否实用",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "能一眼看出溢价所在",
+   "cut": "最后不表态",
+   "raw": "A|能一眼看出溢价所在|最后不表态",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": true,
+   "reason": "参数来源明确且具体",
+   "cut": "“据 ifanr.com",
+   "raw": "A|参数来源明确且具体 |“据 ifanr.com\"",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": true,
+   "reason": "反常识冲突最抓人",
+   "cut": "无",
+   "raw": "A|反常识冲突最抓人 | 无",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": true,
+   "reason": "全系标配显冗余但没讲谁买单的痛点",
+   "cut": "“据 ifanr.com\"这种伪学术引用方式太假",
+   "raw": "A|全系标配显冗余但没讲谁买单的痛点|“据 ifanr.com\"这种伪学术引用方式太假",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": false,
+   "reason": "含贬损竞品用语",
+   "cut": "拉踩",
+   "raw": "B|含贬损竞品用语 | 拉踩",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "PASS",
+ "why": "5/6 会读完，理由 6 种",
+ "ts": "2026-11-30T10:13:34",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

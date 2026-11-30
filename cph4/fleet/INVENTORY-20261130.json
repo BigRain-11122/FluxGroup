@@ -1,0 +1,458 @@
+{
+ "generated": "2026-11-30",
+ "machine": "MacBook 主控",
+ "disk": "211074MB free of 471482MB",
+ "top_level": {
+  "cph4": 4067,
+  "media": 202,
+  ".git": 7400,
+  ".venv-housing": 1204,
+  ".codely-cli": 169,
+  "软著申请材料": 48,
+  "Tools": 26,
+  "docs": 11,
+  "house": 3,
+  "quant": 1,
+  "gaming": 1,
+  "life": 1
+ },
+ "git": {
+  "branch": "",
+  "head": "390c28de4 2026-11-29",
+  "dirty": 134,
+  "ahead": 44,
+  "behind": 7,
+  "branches": 61,
+  "stash": 15,
+  "commits": 20944,
+  "tracked_files": 8023,
+  "pack_gib": 7.2
+ },
+ "lines": {
+  "REVIEWS": {
+   "size_mb": 1,
+   "newest": "2026-11-11",
+   "files": 2
+  },
+  "_archive-20261102": {
+   "size_mb": 2,
+   "newest": "2026-11-02",
+   "files": 15
+  },
+  "_legacy-root-fleet-20261027": {
+   "size_mb": 1,
+   "newest": "2026-11-24",
+   "files": 12
+  },
+  "agent-runs": {
+   "size_mb": 1,
+   "newest": "2026-11-25",
+   "files": 5
+  },
+  "anchor": {
+   "size_mb": 1,
+   "newest": "2026-11-27",
+   "files": 1
+  },
+  "archive": {
+   "size_mb": 33,
+   "newest": "2026-11-24",
+   "files": 631
+  },
+  "artifacts": {
+   "size_mb": 1,
+   "newest": "2026-11-02",
+   "files": 1
+  },
+  "asset-lib-v1": {
+   "size_mb": 1,
+   "newest": "2026-11-15",
+   "files": 13
+  },
+  "audits": {
+   "size_mb": 1,
+   "newest": "2026-11-09",
+   "files": 75
+  },
+  "bili-ops": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 10
+  },
+  "bm-d-onboarding": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 1
+  },
+  "bmc": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 1
+  },
+  "bmc-self-drive": {
+   "size_mb": 1,
+   "newest": "2026-11-22",
+   "files": 1
+  },
+  "car-gaming-v1": {
+   "size_mb": 1,
+   "newest": "2026-11-02",
+   "files": 5
+  },
+  "checkups": {
+   "size_mb": 1,
+   "newest": "2026-11-02",
+   "files": 13
+  },
+  "chief": {
+   "size_mb": 2,
+   "newest": "2026-11-30",
+   "files": 17
+  },
+  "cmd": {
+   "size_mb": 1,
+   "newest": "2026-11-27",
+   "files": 49
+  },
+  "company": {
+   "size_mb": 1,
+   "newest": "2026-11-03",
+   "files": 15
+  },
+  "conversions": {
+   "size_mb": 1,
+   "newest": "2026-11-07",
+   "files": 36
+  },
+  "cross-talk": {
+   "size_mb": 1,
+   "newest": "2026-11-10",
+   "files": 7
+  },
+  "dispatch": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 1
+  },
+  "dispatcher": {
+   "size_mb": 15,
+   "newest": "2026-11-30",
+   "files": 100
+  },
+  "domain": {
+   "size_mb": 1,
+   "newest": "2026-11-07",
+   "files": 2
+  },
+  "drama": {
+   "size_mb": 1,
+   "newest": "2026-11-11",
+   "files": 1
+  },
+  "drama-001-stockera": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 129
+  },
+  "drama-dept-v1": {
+   "size_mb": 13,
+   "newest": "2026-11-30",
+   "files": 72
+  },
+  "duanju-dept-v1": {
+   "size_mb": 1,
+   "newest": "2026-11-23",
+   "files": 12
+  },
+  "env": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 4
+  },
+  "game-v1": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 31
+  },
+  "game-v2": {
+   "size_mb": 2,
+   "newest": "2026-11-24",
+   "files": 133
+  },
+  "gc-reports": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 3
+  },
+  "h3-local-test": {
+   "size_mb": 1,
+   "newest": "2026-11-24",
+   "files": 1
+  },
+  "handover": {
+   "size_mb": 1,
+   "newest": "2026-11-23",
+   "files": 6
+  },
+  "hardware": {
+   "size_mb": 1,
+   "newest": "2026-11-16",
+   "files": 11
+  },
+  "idle-guard-kit": {
+   "size_mb": 1,
+   "newest": "2026-11-22",
+   "files": 59
+  },
+  "inbox": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 31
+  },
+  "lanes": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 5
+  },
+  "launchd": {
+   "size_mb": 1,
+   "newest": "2026-11-27",
+   "files": 2
+  },
+  "lib": {
+   "size_mb": 1,
+   "newest": "2026-11-15",
+   "files": 2
+  },
+  "lines": {
+   "size_mb": 1,
+   "newest": "2026-11-14",
+   "files": 13
+  },
+  "machine-state-kit": {
+   "size_mb": 1,
+   "newest": "2026-11-18",
+   "files": 2
+  },
+  "market": {
+   "size_mb": 1,
+   "newest": "2026-11-03",
+   "files": 5
+  },
+  "meme-daily-v1": {
+   "size_mb": 7,
+   "newest": "2026-11-02",
+   "files": 37
+  },
+  "memory": {
+   "size_mb": 2,
+   "newest": "2026-11-22",
+   "files": 39
+  },
+  "memory-slim": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 16
+  },
+  "model-policy": {
+   "size_mb": 1,
+   "newest": "2026-11-03",
+   "files": 4
+  },
+  "model-radar": {
+   "size_mb": 1,
+   "newest": "2026-11-18",
+   "files": 1
+  },
+  "model-slots": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 4
+  },
+  "mv-album-001-jay": {
+   "size_mb": 41,
+   "newest": "2026-11-30",
+   "files": 1147
+  },
+  "mv-lora": {
+   "size_mb": 1,
+   "newest": "2026-11-24",
+   "files": 8
+  },
+  "mv0001-handover": {
+   "size_mb": 383,
+   "newest": "2026-11-27",
+   "files": 1226
+  },
+  "nodes": {
+   "size_mb": 1,
+   "newest": "2026-10-31",
+   "files": 2
+  },
+  "order-bus": {
+   "size_mb": 1,
+   "newest": "2026-11-27",
+   "files": 29
+  },
+  "oss": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 2
+  },
+  "out": {
+   "size_mb": 2,
+   "newest": "2026-11-28",
+   "files": 84
+  },
+  "plans": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 5
+  },
+  "production": {
+   "size_mb": 1,
+   "newest": "2026-11-27",
+   "files": 37
+  },
+  "products": {
+   "size_mb": 1,
+   "newest": "2026-11-02",
+   "files": 3
+  },
+  "prompt-library": {
+   "size_mb": 11,
+   "newest": "2026-11-24",
+   "files": 34
+  },
+  "quality": {
+   "size_mb": 1,
+   "newest": "2026-11-14",
+   "files": 2
+  },
+  "queue-receipts": {
+   "size_mb": 25,
+   "newest": "2026-11-30",
+   "files": 3188
+  },
+  "radar": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 18
+  },
+  "receipts": {
+   "size_mb": 1,
+   "newest": "2026-11-27",
+   "files": 7
+  },
+  "recon-dept-v1": {
+   "size_mb": 1,
+   "newest": "2026-11-07",
+   "files": 23
+  },
+  "repairs": {
+   "size_mb": 1,
+   "newest": "2026-11-15",
+   "files": 94
+  },
+  "reports": {
+   "size_mb": 1,
+   "newest": "2026-11-24",
+   "files": 91
+  },
+  "research": {
+   "size_mb": 1,
+   "newest": "2026-11-07",
+   "files": 1
+  },
+  "ri": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 17
+  },
+  "rt": {
+   "size_mb": 60,
+   "newest": "2026-11-30",
+   "files": 202
+  },
+  "selfmedia": {
+   "size_mb": 1,
+   "newest": "2026-11-28",
+   "files": 1
+  },
+  "shortvideo-dept": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 8
+  },
+  "social": {
+   "size_mb": 3316,
+   "newest": "2026-11-30",
+   "files": 519
+  },
+  "state": {
+   "size_mb": 99,
+   "newest": "2026-11-30",
+   "files": 3030
+  },
+  "stations": {
+   "size_mb": 1,
+   "newest": "2026-11-20",
+   "files": 7
+  },
+  "storage": {
+   "size_mb": 5,
+   "newest": "2026-11-14",
+   "files": 11
+  },
+  "subsidiary-coo": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 4
+  },
+  "sync": {
+   "size_mb": 1,
+   "newest": "2026-11-30",
+   "files": 15
+  },
+  "token-ledger": {
+   "size_mb": 1,
+   "newest": "2026-11-07",
+   "files": 2
+  },
+  "vault": {
+   "size_mb": 1,
+   "newest": "2026-11-19",
+   "files": 1
+  },
+  "video-remix-dept": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 6
+  },
+  "voice": {
+   "size_mb": 1,
+   "newest": "2026-11-13",
+   "files": 2
+  },
+  "voicebank": {
+   "size_mb": 1,
+   "newest": "2026-11-22",
+   "files": 6
+  },
+  "work-bank": {
+   "size_mb": 1,
+   "newest": "2026-11-24",
+   "files": 8
+  },
+  "workflow-audit": {
+   "size_mb": 1,
+   "newest": "2026-10-30",
+   "files": 3
+  }
+ },
+ "outside": {
+  "BigLoom": 1253,
+  "FluxAssets": 292,
+  "android-sdk": 5725
+ }
+}

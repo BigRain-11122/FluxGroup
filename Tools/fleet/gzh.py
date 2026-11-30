@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -134,7 +135,11 @@ def cmd_step(a):
         print("闸：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
         return 0 if r["verdict"] == "PASS" else 1
     if act == "WRITE":
-        rc, out = _sh("gzh_write.py", "--topic", _topic(d), "--slug", os.path.basename(d))
+        # 必须传稿件自己那天的日期：写稿器默认写"今天"，跨天后会跑去新建目录、
+        # 在空目录里找不到 THESIS.md 就判"缺论点卡"（2026-11-30 实锚）。
+        day = os.path.basename(os.path.dirname(d))
+        rc, out = _sh("gzh_write.py", "--topic", _topic(d), "--slug", os.path.basename(d),
+                      "--date", day)
         print(out[-400:])
         state.refresh(d, "出稿")
         return 0 if rc == 0 else 1
@@ -167,13 +172,21 @@ def _print_blockers(g, preset):
 
 
 def _topic(d):
-    """出稿用的题目：优先 THESIS 里的标题，退到 draft.md 首行，再退到目录名。"""
-    for name in ("THESIS.md", "draft.md"):
+    """出稿用的题目：正文首行 > 论点卡标题（去掉"论点卡："前缀）> 目录名。
+
+    论点卡的 H1 是"论点卡：xxx"，直接当题目会写出「论点卡：土星为什么要…」这种标题
+    （2026-11-30 实锚），所以必须剥前缀；有正文时永远用正文自己的标题。
+    """
+    for name, strip in (("draft.md", False), ("THESIS.md", True)):
         p = os.path.join(d, name)
         try:
             for line in open(p, encoding="utf-8"):
                 if line.startswith("# "):
-                    return line[2:].strip()
+                    t = line[2:].strip()
+                    if strip:
+                        t = re.sub(r"^论点卡\s*[:：]\s*", "", t).strip()
+                    if t:
+                        return t
         except Exception:
             pass
     return os.path.basename(d)

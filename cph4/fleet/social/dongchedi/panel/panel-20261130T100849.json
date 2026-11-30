@@ -1,0 +1,72 @@
+{
+ "panel_size": 6,
+ "answered": 5,
+ "keep": 5,
+ "distinct_reasons": 5,
+ "cuts": [
+  "长车身低趴",
+  "品牌背景（或“据\"）",
+  "上下车变得格外困难",
+  "不该买"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": null,
+   "reason": "",
+   "cut": "",
+   "raw": "|A 读下去吧||你提到长车身边界与上下车困难|长车身低趴姿态配无框纯平窗导致上下车变得格外困难|",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "腿脚不便者慎买",
+   "cut": "长车身低趴",
+   "raw": "A|腿脚不便者慎买|长车身低趴",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": true,
+   "reason": "数字有出处无夸大",
+   "cut": "无",
+   "raw": "A|数字有出处无夸大 |无",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": true,
+   "reason": "第一句直接戳痛点且反常识",
+   "cut": "品牌背景（或“据\"）",
+   "raw": "A|第一句直接戳痛点且反常识|品牌背景（或“据\"）",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": true,
+   "reason": "有具体人群劝退视角",
+   "cut": "上下车变得格外困难",
+   "raw": "A|有具体人群劝退视角|上下车变得格外困难",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": true,
+   "reason": "存在主观劝退表述",
+   "cut": "不该买",
+   "raw": "A|存在主观劝退表述|不该买",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "PASS",
+ "why": "5/5 会读完，理由 5 种",
+ "ts": "2026-11-30T10:08:49",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

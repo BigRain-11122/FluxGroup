@@ -33,6 +33,11 @@ SRC = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "ARTICLES.jsonl")
 # 第二个语料库：静态垂类媒体（盖世汽车 + 第一电动，统一落 ARTICLES-INDUSTRY.jsonl）。
 # 行业稿可以进「语料」，但**不进文笔训练集**——它写的是产业链，不是消费向表达。
 SRC_EXTRA = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "ARTICLES-INDUSTRY.jsonl")
+# 第三个语料库：通用采集器的作者专栏（少数派/爱范儿等）。
+# CEO 2026-11-27「多去采集各种素材，好好锻炼出文采」：文采不能只从一个垂类学，
+# 但**只有作者署名的长文**能进（essay），官方/统计/标准一律不进。
+SRC_GENERIC = os.path.join(os.path.expanduser("~"), "BigLoom", "collect",
+                          "ARTICLES-GENERIC.jsonl")
 OUT = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "trainset")
 MANIFEST = os.path.join(OUT, "MANIFEST.json")
 
@@ -41,7 +46,9 @@ MANIFEST = os.path.join(OUT, "MANIFEST.json")
 # 实锚 2026-11-25：19 篇里 6 篇是通稿（CLUE 4 + IVISTA 2），
 # 还有 CLUE中文语言理解测评基准 根本不是汽车号——这类料训出来只会写通稿。
 GATE_TOTAL = 200        # 真稿总篇数（门槛，与取材资格是两件事）
-GENRE_OK = ("review",)          # 能进文笔训练的体裁
+GENRE_OK = ("review", "feature", "essay")   # 能进文笔训练的体裁
+# review=车评/选购、feature=作者原创长文（探访/访谈/技术/财报）、
+# essay=通用作者专栏（有署名+够长的非垂类长文）
 CORPUS_ONLY = ("industry", "press")   # 只进语料统计、不进训练集
 ACCOUNT_OK = ()                 # 空=不限；填了则只收这些号的稿
 GATE_PER_AUTHOR = 10    # 单个作者至少几篇（才能学人设）
@@ -89,7 +96,7 @@ def load(path=None):
     if path:
         paths = [path]
     else:
-        paths = [p for p in (SRC, SRC_EXTRA) if os.path.exists(p)]
+        paths = [p for p in (SRC, SRC_EXTRA, SRC_GENERIC) if os.path.exists(p)]
     rows = []
     for path in paths:
         rows += _load_one(path)
@@ -118,7 +125,11 @@ def eligible(r):
         return False, f"{g}——只进语料不进训练"
     if ACCOUNT_OK and (r.get("account") or "") not in ACCOUNT_OK:
         return False, f"非对标号（{r.get('account')}）"
-    # unknown 允许，但必须带正文（避免只有标题的空条目混进来）
+    # 2026-11-28 收紧：原来写着「unknown 允许」，结果可训数从 93 虚报到 208——
+    # 判不清体裁的稿（含机构科普、机翻、半通稿）全被算成可训，这是假绿。
+    # 文笔训练只认能确认是"作者写的东西"的三类：review / feature / essay。
+    if g not in GENRE_OK:
+        return False, f"{g}——体裁不在可训白名单 {GENRE_OK}"
     if not (r.get("text") and len(r["text"]) > 200):
         return False, "正文缺失或过短"
     return True, ""

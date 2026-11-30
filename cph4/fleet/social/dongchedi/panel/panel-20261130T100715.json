@@ -1,0 +1,73 @@
+{
+ "panel_size": 6,
+ "answered": 6,
+ "keep": 3,
+ "distinct_reasons": 6,
+ "cuts": [
+  "Ultra 的官改套件描述",
+  "“无法基于事实描述",
+  "“座舱方面",
+  "官方官改",
+  "不能忍：无法基于事实描述的短板"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "提到了三屏系统细节",
+   "cut": "Ultra 的官改套件描述",
+   "raw": "A|提到了三屏系统细节 |Ultra 的官改套件描述",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "动力短板需妥协",
+   "cut": "“无法基于事实描述",
+   "raw": "A|动力短板需妥协|“无法基于事实描述”",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": false,
+   "reason": "数字未给出处",
+   "cut": "无",
+   "raw": "B|数字未给出处 |无",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": false,
+   "reason": "开篇直接怼动力短板太硬",
+   "cut": "“座舱方面",
+   "raw": "B|开篇直接怼动力短板太硬|“座舱方面”",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": true,
+   "reason": "有对比维度且结论犀利",
+   "cut": "官方官改",
+   "raw": "A|有对比维度且结论犀利 | 官方官改",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": false,
+   "reason": "有绝对化用语“短板”",
+   "cut": "不能忍：无法基于事实描述的短板",
+   "raw": "B|有绝对化用语“短板”|不能忍：无法基于事实描述的短板",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "REJECT",
+ "why": "3/6 会读完（需 ≥4），理由 6 种（需 ≥3）",
+ "ts": "2026-11-30T10:07:15",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

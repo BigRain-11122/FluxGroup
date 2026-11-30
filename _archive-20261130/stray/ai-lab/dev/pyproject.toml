@@ -1,0 +1,55 @@
+[project]
+name = "ai-dev"
+version = "0.1.0"
+description = "AI 应用开发环境：RAG 知识库、Agent、本地/云端模型调用（M1 Pro 32GB 适配）"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # --- 模型调用 SDK ---
+    "openai>=1.50.0",
+    "dashscope>=1.20.0",
+    "anthropic>=0.40.0",
+
+    # --- RAG 与 Agent 编排 ---
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "llama-index>=0.12.0",
+
+    # --- 向量库（本地，数据不出机器）---
+    "chromadb>=0.5.0",
+
+    # --- Apple Silicon 原生推理（M1 Pro GPU 加速）---
+    "mlx>=0.24.0",
+    "mlx-lm>=0.21.0",
+
+    # --- 文档解析（RAG 摄取，轻量无系统依赖）---
+    "pypdf>=5.0.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "markdown>=3.7",
+    "beautifulsoup4>=4.12.0",
+
+    # --- Web 服务与 CLI ---
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.9.0",
+    "typer>=0.13.0",
+
+    # --- 数据处理 ---
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ipython>=8.0.0",
+    "jupyterlab>=4.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.uv]
+package = false

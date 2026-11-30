@@ -1,0 +1,72 @@
+{
+ "panel_size": 6,
+ "answered": 4,
+ "keep": 1,
+ "distinct_reasons": 4,
+ "cuts": [
+  "Lafa5 实际只有中控大屏",
+  "运动版三屏",
+  "全系标配与单点特化逻辑自洽",
+  "3 英寸大屏仅配 Lafa5 运动版，只为匹配其宽体低趴姿态与原厂套件"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "说3英寸屏是广告用语",
+   "cut": "Lafa5 实际只有中控大屏",
+   "raw": "A|说3英寸屏是广告用语|Lafa5 实际只有中控大屏",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": null,
+   "reason": "",
+   "cut": "",
+   "raw": "Lafa5|屏大但仅适合赶时间的人|只配运动版的逻辑漏洞",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": false,
+   "reason": "编造参数没出处",
+   "cut": "运动版三屏",
+   "raw": "B|编造参数没出处 | 运动版三屏",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": null,
+   "reason": "",
+   "cut": "",
+   "raw": "A|开头直接点出 3 英寸屏与运动风格的冲突，不整活，直接给结论>|“据 ifanr.com/gasgoo\"（来源堆砌）",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": false,
+   "reason": "观点单一重复旧闻",
+   "cut": "全系标配与单点特化逻辑自洽",
+   "raw": "B|观点单一重复旧闻|全系标配与单点特化逻辑自洽",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": false,
+   "reason": "出现无依据拉踩竞品贬损用户",
+   "cut": "3 英寸大屏仅配 Lafa5 运动版，只为匹配其宽体低趴姿态与原厂套件",
+   "raw": "B|出现无依据拉踩竞品贬损用户|3 英寸大屏仅配 Lafa5 运动版，只为匹配其宽体低趴姿态与原厂套件",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "REJECT",
+ "why": "1/4 会读完（需 ≥4），理由 4 种（需 ≥3）",
+ "ts": "2026-11-30T10:08:39",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

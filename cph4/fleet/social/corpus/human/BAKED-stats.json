@@ -1,18 +1,18 @@
 {
- "ts": "2026-11-29T18:48:08",
- "rows": 117032,
+ "ts": "2026-11-30T01:48:52",
+ "rows": 117195,
  "workers": 7,
- "bake_sec": 364.3,
- "rows_per_sec": 321.2,
- "near_dup": 1652,
+ "bake_sec": 251.6,
+ "rows_per_sec": 465.7,
+ "near_dup": 1655,
  "segments": {
   "generic": 78489,
-  "memer": 14245,
-  "music_seeker": 5511,
+  "memer": 14260,
+  "music_seeker": 5540,
   "shallow": 4467,
   "feeler": 3425,
   "craft_learner": 2917,
-  "critic": 1829,
+  "critic": 1948,
   "peer_pro": 1617,
   "student": 1276,
   "tech_nerd": 1127,
@@ -23,13 +23,13 @@
   "requester": 97
  },
  "verdicts": {
-  "PASS": 20193,
-  "RISKY": 86878,
+  "PASS": 20236,
+  "RISKY": 86998,
   "REJECT": 9961
  },
- "ai_smell_cut": 3676,
+ "ai_smell_cut": 3679,
  "ai_smell_why": {
-  "AI 腔": 3570,
+  "AI 腔": 3573,
   "烂梗": 106
  }
 }

@@ -1,0 +1,62 @@
+{
+ "ts": "20261130-004118",
+ "run_dir": "cph4/fleet/social/train/RUNS/20261130-004118",
+ "rc": 0,
+ "plumbing_only": false,
+ "base_model": "/Users/junsheng.sun/.fluxgroup/models/qwen3.5-4b-4bit",
+ "argv": [
+  "mlx_lm",
+  "lora",
+  "--train",
+  "--model",
+  "/Users/junsheng.sun/.fluxgroup/models/qwen3.5-4b-4bit",
+  "--data",
+  "/Users/junsheng.sun/FluxGroup/cph4/fleet/social/train-music_seeker",
+  "--batch-size",
+  "1",
+  "--iters",
+  "450",
+  "--num-layers",
+  "16",
+  "--learning-rate",
+  "1e-05",
+  "--max-seq-length",
+  "320",
+  "--steps-per-eval",
+  "50",
+  "--adapter-path",
+  "/Users/junsheng.sun/FluxGroup/cph4/fleet/social/train/RUNS/20261130-004118/adapter",
+  "--seed",
+  "20261117",
+  "--mask-prompt",
+  "--grad-checkpoint"
+ ],
+ "train_rows": 381,
+ "data_sha": {
+  "train.jsonl": "ad7aa0894966a1ea",
+  "valid.jsonl": "8fea3264700e8ef3"
+ },
+ "iters": 450,
+ "train_loss_last": 1.837,
+ "val_loss_last": 3.385,
+ "train_loss_head": [
+  4.388,
+  3.883,
+  3.645
+ ],
+ "val_loss_all": [
+  6.153,
+  3.462,
+  3.501,
+  3.643,
+  3.567,
+  3.239,
+  3.373,
+  3.203,
+  3.122,
+  3.385
+ ],
+ "wall_sec": 1886.7,
+ "models_unloaded": [],
+ "adapter": "cph4/fleet/social/train/RUNS/20261130-004118/adapter"
+}

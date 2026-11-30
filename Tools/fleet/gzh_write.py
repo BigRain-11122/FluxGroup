@@ -438,14 +438,16 @@ def run_gate(script, path, *extra):
 # ---------------------------------------------------------------- 主流程
 
 def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
-              slug=None, log=print):
+              slug=None, log=print, day=None):
     import gpu_lease
     import llm_client as L
 
     kind = kind_for(quadrant, kind)   # 体裁决定篇幅与闸模式，别一律按长文
     # 论点卡是出稿的前置条件（2026-11-29 CEO「要有自己的思考 不是拌匀」）：
     # 没有主张就不写。宁可当天零篇，也不产出把平均意见搅匀的稿子。
-    _d0 = date.today().isoformat()
+    # day 可指定：跨天后补写昨天目录下的稿，用 today 会去空目录找论点卡，
+    # 判成"缺论点卡"拒绝出稿（2026-11-30 实锚）。
+    _d0 = (day.isoformat() if hasattr(day, "isoformat") else day) or date.today().isoformat()
     _outdir0 = os.path.join(DRAFTS, _d0) if not slug else os.path.join(DRAFTS, _d0, slug)
     thesis, _miss = load_thesis(_outdir0)
     if _miss:
@@ -536,7 +538,7 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 text = text[k + 1:]
             text = fix_title(text, topic)
             text = polish_markdown(text, 3 if kind_for(quadrant, kind) == "short" else 4)
-            d = date.today().isoformat()
+            d = _d0
             outdir = os.path.join(DRAFTS, d) if not slug else os.path.join(DRAFTS, d, slug)
             os.makedirs(outdir, exist_ok=True)
             path = os.path.join(outdir, "draft.md")
@@ -1057,7 +1059,7 @@ def main():
 
     print("本周 %s「%s」｜类型 %s｜题：%s" % (week["week"], week["主题"], quadrant, topic))
     rc, info = write_one(week, topic, quadrant, a.kind, a.attempts, a.budget_s,
-                         slug=a.slug)
+                         slug=a.slug, day=day)
     if rc == 3:
         print("算力没拿到：%s（这不算失败，下一拍再试）" % info.get("why"))
     elif rc in (0, 2):

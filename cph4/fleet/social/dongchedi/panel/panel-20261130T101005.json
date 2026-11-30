@@ -1,0 +1,73 @@
+{
+ "panel_size": 6,
+ "answered": 5,
+ "keep": 3,
+ "distinct_reasons": 5,
+ "cuts": [
+  "“破风前铲”这种术语太生硬，且未提及盲操便利性问题",
+  "“别买这款大屏手机了",
+  "“据 ifanr.com",
+  "“据",
+  "别买这款大屏手机了"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "提到真实操作细节和潜在麻烦",
+   "cut": "“破风前铲”这种术语太生硬，且未提及盲操便利性问题",
+   "raw": "A|提到真实操作细节和潜在麻烦 |“破风前铲”这种术语太生硬，且未提及盲操便利性问题",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "屏幕尺寸显大但非致命伤",
+   "cut": "“别买这款大屏手机了",
+   "raw": "A|屏幕尺寸显大但非致命伤|“别买这款大屏手机了”",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": false,
+   "reason": "官方未明确 SA8295P 型号",
+   "cut": "“据 ifanr.com",
+   "raw": "B|官方未明确 SA8295P 型号|“据 ifanr.com\"",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": true,
+   "reason": "冲突前置直击痛点",
+   "cut": "“据",
+   "raw": "A|冲突前置直击痛点|“据”",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": null,
+   "reason": "",
+   "cut": "",
+   "raw": "|A |切入点生硬且缺乏深度|全系标配",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": false,
+   "reason": "出现绝对化用语与拉踩竞品",
+   "cut": "别买这款大屏手机了",
+   "raw": "B|出现绝对化用语与拉踩竞品|别买这款大屏手机了",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "REJECT",
+ "why": "3/5 会读完（需 ≥4），理由 5 种（需 ≥3）",
+ "ts": "2026-11-30T10:10:05",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

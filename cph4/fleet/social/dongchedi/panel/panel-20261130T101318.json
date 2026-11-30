@@ -1,0 +1,73 @@
+{
+ "panel_size": 6,
+ "answered": 5,
+ "keep": 4,
+ "distinct_reasons": 5,
+ "cuts": [
+  "Ultra 原厂官改运动套件",
+  "全系标配芯片配",
+  "“昙花一现",
+  "“因为",
+  "据 ifanr.com 和 gasgoo 的引用依据"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "提到我真正关心的无框车门",
+   "cut": "Ultra 原厂官改运动套件",
+   "raw": "A|提到我真正关心的无框车门|Ultra 原厂官改运动套件",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "大屏才是宽体灵魂",
+   "cut": "全系标配芯片配",
+   "raw": "A|大屏才是宽体灵魂 |全系标配芯片配",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": true,
+   "reason": "数字来源可查且无模糊替代",
+   "cut": "“昙花一现",
+   "raw": "A|数字来源可查且无模糊替代|“昙花一现”",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": null,
+   "reason": "",
+   "cut": "",
+   "raw": "A|开头第一句制造了与读者的利益冲突 |因为 --- 注意：您提供的文本中包含了明显的乱码（Lafa5 应为 Lada5？），这会导致“开篇”在逻辑上完全不通顺",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": false,
+   "reason": "仅复述竞品配置差异>",
+   "cut": "“因为",
+   "raw": "B|仅复述竞品配置差异>|“因为”",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": true,
+   "reason": "未出现绝对化表述或拉踩",
+   "cut": "据 ifanr.com 和 gasgoo 的引用依据",
+   "raw": "A|未出现绝对化表述或拉踩|据 ifanr.com 和 gasgoo 的引用依据",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "PASS",
+ "why": "4/5 会读完，理由 5 种",
+ "ts": "2026-11-30T10:13:18",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

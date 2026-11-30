@@ -70,8 +70,10 @@ CREATE TABLE IF NOT EXISTS articles (
   publish_ts TEXT, publish_date TEXT,
   words      INTEGER, paras INTEGER, imgs INTEGER,
   heads_json TEXT, lead TEXT, body TEXT,
-  genre      TEXT,            -- review=可训文风 / press=通稿 / industry=产业 / unknown
-  genre_why  TEXT, source TEXT, mirror INTEGER, fetched_at TEXT
+  genre      TEXT,            -- review/feature=可训文风 / press=通稿 / industry=产业 / unknown
+  genre_why  TEXT, source TEXT, mirror INTEGER, fetched_at TEXT,
+  site       TEXT,            -- 通用采集器的站点名（域名或站点标题）
+  tier       TEXT             -- T1 一手事实 / T2 头部垂类与专业站 / 无层=公众号镜像
 );
 CREATE INDEX IF NOT EXISTS ix_art_genre ON articles(genre);
 CREATE INDEX IF NOT EXISTS ix_art_account ON articles(account);
@@ -110,9 +112,12 @@ CREATE TABLE IF NOT EXISTS ingest_log (
 );
 CREATE VIEW IF NOT EXISTS v_style_corpus AS
   SELECT account, COUNT(*) n, ROUND(AVG(words),0) avg_words
-  FROM articles WHERE genre IN ('review','feature') GROUP BY account ORDER BY n DESC;
+  FROM articles WHERE genre IN ('review','feature','essay') GROUP BY account ORDER BY n DESC;
 CREATE VIEW IF NOT EXISTS v_corpus_split AS
   SELECT genre, COUNT(*) n FROM articles GROUP BY genre ORDER BY n DESC;
+CREATE VIEW IF NOT EXISTS v_coverage AS
+  SELECT COALESCE(tier,'（公众号镜像）') 层, COALESCE(site,account) 来源, COUNT(*) n
+  FROM articles GROUP BY 层, 来源 ORDER BY 层, n DESC;
 CREATE VIEW IF NOT EXISTS v_account_mix AS
   SELECT account, genre, COUNT(*) n FROM articles GROUP BY account, genre ORDER BY n DESC;
 """
@@ -149,10 +154,13 @@ def init(path=None):
     c = conn(p)
     c.executescript(SCHEMA)
     # 老库升级：CREATE TABLE IF NOT EXISTS 不会补列，这里显式补
-    try:
-        c.execute("ALTER TABLE urls ADD COLUMN status TEXT DEFAULT 'todo'")
-    except sqlite3.OperationalError:
-        pass
+    for ddl in ("ALTER TABLE urls ADD COLUMN status TEXT DEFAULT 'todo'",
+                "ALTER TABLE articles ADD COLUMN site TEXT",
+                "ALTER TABLE articles ADD COLUMN tier TEXT"):
+        try:
+            c.execute(ddl)
+        except sqlite3.OperationalError:
+            pass
     c.commit()
     c.close()
     return p
@@ -266,6 +274,98 @@ def ingest_ledger(f, c):
     return ins, bad
 
 
+REG = os.path.join(GZH, "SOURCES-REGISTRY-v1.json")
+
+
+def _tier_map():
+    """返回 [(匹配串, tier)]，按"包含"匹配。
+
+    为什么不做一字不差的映射：源册写「arXiv 车载 HCI」，通用采集器落的是
+    「arXiv.org」；源册写「少数派」，落的是「少数派 - 高品质数字消费指南」。
+    精确匹配会把大半源判成"无层"，覆盖统计就成了假的。
+    """
+    from urllib.parse import urlsplit
+    out = []
+    try:
+        d = json.load(open(REG, encoding="utf-8"))
+    except Exception:
+        return out
+    for x in d.get("sources") or []:
+        tier = x.get("tier")
+        if not tier:
+            continue
+        h = (urlsplit(x.get("url") or "").netloc or "").lower()
+        if h.startswith("www."):
+            h = h[4:]
+        if h:
+            out.append((h, tier))
+        nm = (x.get("name") or "").strip()
+        if nm:
+            out.append((nm.split()[0] if " " in nm else nm, tier))
+    return out
+
+
+def _tier_of(site, tm):
+    s = (site or "").strip().lower()
+    if not s:
+        return None
+    for key, tier in tm:
+        k = key.lower()
+        if k and (k in s or s in k):
+            return tier
+    return None
+
+
+def ingest_generic(f, c, tm=None):
+    """通用采集器（多站点）的语料：全部只做事实与形态，不进文笔训练。
+
+    为什么单列一个函数：它的 genre 是 industry/unknown，但**价值在覆盖面**
+    （T1 官方/科学、T2 垂类与专业站），所以带 tier 落库，好按层报覆盖。
+    """
+    tm = _tier_map() if tm is None else tm
+    ins = merged = bad = 0
+    for r in _rows(f):
+        if not isinstance(r, dict) or not r.get("title"):
+            bad += 1
+            continue
+        n = norm_url(r.get("url"))
+        if not n:
+            bad += 1
+            continue
+        site = (r.get("site") or "").strip()
+        tier = _tier_of(site, tm)
+        genre = r.get("genre") or "industry"
+        # 体裁在这一层定，因为只有这里同时知道 tier：
+        #   T1（官方/统计/标准/arXiv）= 一手事实与规范 → industry，只做素材，不进文笔
+        #   T2/T3 且「有署名 + 够长」= 作者专栏 → essay，可以进文笔训练
+        # 2026-11-27 实锚：通用语料 17 篇原先全是 unspecified，一篇都没进训练，
+        # 原因是汽车体裁词表（试驾/续航/工序）认不出少数派这种通用长文。
+        if tier == "T1":
+            genre = "industry"
+        elif tier in ("T2", "T3") and genre in ("unknown", "unspecified") \
+                and (r.get("author") or "").strip() \
+                and (r.get("words") or 0) >= 800:
+            genre = "essay"
+        try:
+            c.execute("""INSERT INTO articles
+              (uid,url_norm,url,account,title,words,body,genre,source,site,tier,fetched_at)
+              VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""", (
+                r.get("_uid") or n, n, r.get("url"), r.get("author") or site,
+                r["title"], r.get("words"), r.get("text"),
+                genre, r.get("source") or "generic",
+                site, tier, r.get("fetched_at")))
+            ins += 1
+        except sqlite3.IntegrityError:
+            merged += 1
+            try:
+                c.execute("UPDATE articles SET tier=COALESCE(?,tier), site=COALESCE(?,site),"
+                          " genre=? WHERE url_norm=?", (tier, site, genre, n))
+            except Exception:
+                pass
+        except Exception:
+            bad += 1
+    return ins, merged, bad
+
 def ingest_themes(f, c):
     d = json.load(open(f, encoding="utf-8"))
     ins = 0
@@ -329,6 +429,14 @@ def ingest_all(path=None, gzh=None):
             out[name] = dict(rows=n, inserted=r[0], merged=r[1] or 0, bad=r[2] or r[3] or 0,
                              table_delta=after - before)
             _log(c, f, n, r[0], r[1] or 0, r[2] if len(r) > 2 else 0)
+    gen = os.path.join(os.path.dirname(g), "..", "collect", "ARTICLES-GENERIC.jsonl")
+    gen = os.path.normpath(os.path.join(os.path.expanduser("~"), "BigLoom", "collect",
+                                       "ARTICLES-GENERIC.jsonl"))
+    if os.path.exists(gen):
+        n = len(list(_rows(gen)))
+        r = ingest_generic(gen, c)
+        out["ARTICLES-GENERIC.jsonl"] = dict(rows=n, inserted=r[0], merged=r[1], bad=r[2])
+        _log(c, gen, n, r[0], r[1], r[2])
     f = os.path.join(g, "URLS.jsonl")
     if os.path.exists(f):
         n = len(list(_rows(f)))
@@ -377,7 +485,7 @@ def status(path=None):
     q = lambda s: c.execute(s).fetchone()[0]  # noqa: E731
     info = {
         "文章总数": q("SELECT COUNT(*) FROM articles"),
-        "风格语料(review+feature)": q("SELECT COUNT(*) FROM articles WHERE genre IN ('review','feature')"),
+        "文笔语料(review+feature+essay)": q("SELECT COUNT(*) FROM articles WHERE genre IN ('review','feature','essay')"),
         "通稿(press)": q("SELECT COUNT(*) FROM articles WHERE genre='press'"),
         "产业(industry)": q("SELECT COUNT(*) FROM articles WHERE genre='industry'"),
         "未知(unknown)": q("SELECT COUNT(*) FROM articles WHERE genre='unknown'"),
@@ -388,7 +496,10 @@ def status(path=None):
         "周主题": q("SELECT COUNT(*) FROM weeks"),
         "草稿": q("SELECT COUNT(*) FROM drafts"),
         "台账行": q("SELECT COUNT(*) FROM loop_ledger"),
-        "累计合并重复": q("SELECT COALESCE(SUM(merged),0) FROM ingest_log"),
+        "重复命中(含重复导入)": q("SELECT COALESCE(SUM(merged),0) FROM ingest_log"),
+        "T1 一手事实": q("SELECT COUNT(*) FROM articles WHERE tier='T1'"),
+        "T2 垂类/专业站": q("SELECT COUNT(*) FROM articles WHERE tier='T2'"),
+        "站点数(通用)": q("SELECT COUNT(DISTINCT site) FROM articles WHERE site IS NOT NULL"),
     }
     width = max(len(k) for k in info)
     for k, v in info.items():

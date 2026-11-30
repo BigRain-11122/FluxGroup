@@ -159,3 +159,11 @@ python Tools/mv_regression_gate.py --film <成片> --edl <EDL> --expect-frames <
 - 方文山词学（画面感/材质词典/本曲=爱在西元前正主）
 - 2001 年前后台湾 MV 时代质感板（Grade-v5 对标源）
 - 本司正典：prompt-writing-spec-v1（词表+lint 三名单）/ EXPERIENCE-LEDGER（判例册）/ CEO-FEEDBACK 六令+⑦-⑩+四律
+
+## 可跑自查（自动生成·2026-11-03）
+判据：下面这条命令必须能在本机真跑起来（rc∈{0,1,2} 且有输出）；跑不起来说明技能指向的工具已失效，先修工具再谈技能。
+
+```
+python3 Tools/selfmedia/shot_qc.py --help
+```
+实测：rc=0，输出 12 行，首行 `usage: shot_qc.py [-h] --film FILM [--edl EDL] [--segments SEGMENTS]`。

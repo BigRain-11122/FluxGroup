@@ -25,11 +25,11 @@
    "last_verify_rc": "KEEP"
   },
   "music_seeker": {
-   "last_ts": 1795925548.0,
+   "last_ts": 1795972456.0,
    "last_rc": "KEEP",
-   "rows": 377,
+   "rows": 381,
    "built": 381,
-   "run": "20261129-113715",
+   "run": "20261130-004118",
    "step": 400,
    "val_min": 3.122,
    "recipe": "v5-shape-quota",
@@ -47,16 +47,17 @@
    "recipe": "v5-shape-quota"
   },
   "memer": {
-   "last_ts": 1795931464.0,
+   "last_ts": 1795978352.604498,
    "last_rc": "REJECT",
-   "rows": 838,
+   "rows": 839,
    "built": 839,
-   "run": "20261129-131350",
+   "run": "20261130-022007",
    "step": 400,
    "val_min": 3.441,
    "recipe": "v5-shape-quota",
    "last_verify_ts": 1795741234.0,
-   "last_verify_rc": "REJECT"
+   "last_verify_rc": "REJECT",
+   "fp": "26b08f3fc43783b1"
   },
   "__all__": {
    "last_ts": 1795155403.0,
@@ -69,16 +70,14 @@
    "recipe": null
   },
   "shallow": {
-   "last_ts": 1795968570.2349188,
+   "last_ts": 1795968570.0,
    "last_rc": "REJECT",
    "rows": 787,
    "built": 810,
    "run": "20261129-233434",
    "step": 300,
    "val_min": 3.452,
-   "recipe": "v5-shape-quota",
-   "last_blocked_ts": 1795876963.0,
-   "fp": "04dd935b60d5e4ce"
+   "recipe": "v5-shape-quota"
   },
   "feeler": {
    "last_ts": 1795722607.0,
@@ -102,75 +101,6 @@
   }
  },
  "runs": [
-  {
-   "ts": "2026-11-27T14:36:28",
-   "seg": "music_seeker",
-   "rows": 368,
-   "built": 370,
-   "eval_n": 30,
-   "run": "20261127-140947",
-   "step": 300,
-   "val_step": 300,
-   "val_min": 3.11,
-   "recipe": "v5-shape-quota",
-   "fp": "960bc5924a3acb09",
-   "variant": "v0-base",
-   "iters": 400,
-   "num_layers": 16,
-   "steps_per_eval": 50,
-   "base_avg": 35.5,
-   "lora_avg": 53.4,
-   "base_human": 0.7,
-   "lora_human": 4.0,
-   "human_delta": 3.3,
-   "verdict": "KEEP",
-   "why": "均分 +17.9（噪声 ±0.0）/ 人味 +3.3",
-   "adapter": "cph4/fleet/social/train/RUNS/20261127-140947/ckpt300"
-  },
-  {
-   "ts": "2026-11-27T15:37:13",
-   "seg": "memer",
-   "rows": 822,
-   "built": 835,
-   "eval_n": 30,
-   "run": "20261127-150240",
-   "step": 400,
-   "val_step": 450,
-   "val_min": 3.101,
-   "recipe": "v5-shape-quota",
-   "fp": "4a5b28375b1a1282",
-   "variant": "v0-base",
-   "iters": 400,
-   "num_layers": 16,
-   "steps_per_eval": 50,
-   "learning_rate": null,
-   "batch_size": [
-    {
-     "n": 30,
-     "avg": 48.2,
-     "sd": 13.5,
-     "median": 45,
-     "pass_rate": 53,
-     "avg_logic": 8.0,
-     "avg_human": 2.3,
-     "avg_natural": 19.1,
-     "reject": 0,
-     "seg": "memer",
-     "sample": [
-      "那咱就按这个标准，给那些自带 BGM 的吹爆视频投个票。🗳️",
-      "火到没眼看，文案这种东西还是留着过年吧"
-     ]
-    }
-   ],
-   "base_avg": 48.2,
-   "lora_avg": 56.4,
-   "base_human": 2.3,
-   "lora_human": 4.7,
-   "human_delta": 2.4,
-   "verdict": "KEEP",
-   "why": "均分 +8.2（噪声 ±0.0）/ 人味 +2.4",
-   "adapter": "cph4/fleet/social/train/RUNS/20261127-150240/ckpt400"
-  },
   {
    "ts": "2026-11-27T16:10:02",
    "seg": "tech_nerd",
@@ -964,6 +894,96 @@
    "verdict": "REJECT",
    "why": "均分只 -5.0（需 ≥5.0）",
    "adapter": "cph4/fleet/social/train/RUNS/20261129-233434/ckpt300"
+  },
+  {
+   "ts": "2026-11-30T01:14:16",
+   "seg": "music_seeker",
+   "rows": 381,
+   "built": 381,
+   "eval_n": 30,
+   "run": "20261130-004118",
+   "step": 400,
+   "val_step": 450,
+   "val_min": 3.122,
+   "recipe": "v5-shape-quota",
+   "fp": "ad7aa0894966a1ea",
+   "variant": "v1-iters450",
+   "iters": 450,
+   "num_layers": 16,
+   "steps_per_eval": 50,
+   "learning_rate": null,
+   "batch_size": [
+    {
+     "n": 30,
+     "avg": 35.8,
+     "sd": 18.0,
+     "median": 40,
+     "pass_rate": 17,
+     "avg_logic": 3.3,
+     "avg_human": 0.3,
+     "avg_natural": 16.7,
+     "reject": 6,
+     "sample": [
+      "《2025 年度最令人讨厌歌曲 TOP10》",
+      "推荐《B ells》或《Sanctuary》"
+     ],
+     "seg": "music_seeker",
+     "cached": true
+    }
+   ],
+   "base_avg": 35.8,
+   "lora_avg": 61.7,
+   "base_human": 0.3,
+   "lora_human": 6.0,
+   "human_delta": 5.7,
+   "verdict": "KEEP",
+   "why": "均分 +25.9（噪声未知）/ 人味 +5.7",
+   "adapter": "cph4/fleet/social/train/RUNS/20261130-004118/ckpt400"
+  },
+  {
+   "ts": "2026-11-30T02:52:32",
+   "seg": "memer",
+   "rows": 839,
+   "built": 839,
+   "eval_n": 30,
+   "run": "20261130-022007",
+   "step": 400,
+   "val_step": 400,
+   "val_min": 3.441,
+   "recipe": "v5-shape-quota",
+   "fp": "26b08f3fc43783b1",
+   "variant": "v1-iters450",
+   "iters": 450,
+   "num_layers": 16,
+   "steps_per_eval": 50,
+   "learning_rate": null,
+   "batch_size": [
+    {
+     "n": 30,
+     "avg": 45.2,
+     "sd": 11.7,
+     "median": 40,
+     "pass_rate": 40,
+     "avg_logic": 4.3,
+     "avg_human": 2.3,
+     "avg_natural": 19.5,
+     "reject": 0,
+     "sample": [
+      "那看来今年我最讨厌的，就是自己跟着流行趋势一起发疯。🤯",
+      "烂到发亮的火曲，我竟还听出了年度主题曲的含金量！🔥"
+     ],
+     "seg": "memer",
+     "cached": true
+    }
+   ],
+   "base_avg": 45.2,
+   "lora_avg": 44.6,
+   "base_human": 2.3,
+   "lora_human": 1.7,
+   "human_delta": -0.6,
+   "verdict": "REJECT",
+   "why": "均分只 -0.6（需 ≥5.0）",
+   "adapter": "cph4/fleet/social/train/RUNS/20261130-022007/ckpt400"
   }
  ]
 }

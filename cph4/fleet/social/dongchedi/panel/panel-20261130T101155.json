@@ -1,0 +1,74 @@
+{
+ "panel_size": 6,
+ "answered": 6,
+ "keep": 5,
+ "distinct_reasons": 6,
+ "cuts": [
+  "“据”（显得不真实）",
+  "全系标配",
+  "“据 ifanr.com",
+  "“据 ifanr.com\"（数据来源格式）",
+  "全系标配挤压个性太直白",
+  "若你只想快速抵达目的地，这多餘大屏就是累赘就别买"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "提到SA8295P芯片和AR-HUD细节",
+   "cut": "“据”（显得不真实）",
+   "raw": "A|提到SA8295P芯片和AR-HUD细节|“据”（显得不真实）",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "代价是牺牲个性化表达空间",
+   "cut": "全系标配",
+   "raw": "A|代价是牺牲个性化表达空间|全系标配",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": true,
+   "reason": "数字准确有出处",
+   "cut": "“据 ifanr.com",
+   "raw": "A|数字准确有出处|“据 ifanr.com\"",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": true,
+   "reason": "反常识切入直击痛点",
+   "cut": "“据 ifanr.com\"（数据来源格式）",
+   "raw": "A|反常识切入直击痛点|“据 ifanr.com\"（数据来源格式）",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": true,
+   "reason": "视角单一但切中痛处",
+   "cut": "全系标配挤压个性太直白",
+   "raw": "A|视角单一但切中痛处|全系标配挤压个性太直白",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": false,
+   "reason": "使用绝对化用语“多余”且来源不可考",
+   "cut": "若你只想快速抵达目的地，这多餘大屏就是累赘就别买",
+   "raw": "B|使用绝对化用语“多余”且来源不可考 | 若你只想快速抵达目的地，这多餘大屏就是累赘就别买",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "PASS",
+ "why": "5/6 会读完，理由 6 种",
+ "ts": "2026-11-30T10:11:55",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

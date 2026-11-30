@@ -1,0 +1,74 @@
+{
+ "panel_size": 6,
+ "answered": 6,
+ "keep": 5,
+ "distinct_reasons": 6,
+ "cuts": [
+  "Lafa5 是不是真配了 AR-HUD",
+  "“你买车只为通勤代步",
+  "据 ifanr.com 与 gasgoo",
+  "“根据",
+  "全系标配",
+  "据 ifanr.com 和 gasgoo"
+ ],
+ "rows": [
+  {
+   "id": "owner",
+   "name": "已有车主",
+   "keep": true,
+   "reason": "细节对比没提我遇到的麻烦",
+   "cut": "Lafa5 是不是真配了 AR-HUD",
+   "raw": "A|细节对比没提我遇到的麻烦|Lafa5 是不是真配了 AR-HUD",
+   "weight": 1.2
+  },
+  {
+   "id": "shopper",
+   "name": "正在选车的潜客",
+   "keep": true,
+   "reason": "通勤者不用为 3K 买单",
+   "cut": "“你买车只为通勤代步",
+   "raw": "A|通勤者不用为 3K 买单|“你买车只为通勤代步”",
+   "weight": 1.3
+  },
+  {
+   "id": "spec_nerd",
+   "name": "参数党",
+   "keep": false,
+   "reason": "数字缺失官方来源",
+   "cut": "据 ifanr.com 与 gasgoo",
+   "raw": "B|数字缺失官方来源 |据 ifanr.com 与 gasgoo",
+   "weight": 1.0
+  },
+  {
+   "id": "scroller",
+   "name": "刷到就划的路人",
+   "keep": true,
+   "reason": "开头直击“三寸大屏”而非品牌背景",
+   "cut": "“根据",
+   "raw": "A|开头直击“三寸大屏”而非品牌背景|“根据”",
+   "weight": 1.1
+  },
+  {
+   "id": "peer_editor",
+   "name": "同行编辑",
+   "keep": true,
+   "reason": "有差异化配置对比的锐度",
+   "cut": "全系标配",
+   "raw": "A|有差异化配置对比的锐度 | 全系标配",
+   "weight": 0.9
+  },
+  {
+   "id": "moderator",
+   "name": "平台审核视角",
+   "keep": true,
+   "reason": "全程有依据",
+   "cut": "据 ifanr.com 和 gasgoo",
+   "raw": "A|全程有依据|据 ifanr.com 和 gasgoo",
+   "weight": 1.0
+  }
+ ],
+ "verdict": "PASS",
+ "why": "5/6 会读完，理由 6 种",
+ "ts": "2026-11-30T10:08:28",
+ "title": "Lafa5 把 17.3 英寸屏做成全系标配，值不值"
+}

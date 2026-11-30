@@ -1,5 +1,20 @@
 # 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
 
+- **2026-11-30** # 2026-11-13 机队运行周报 → [brain-fleet-ops-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-fleet-ops-2026-11-30.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-30** # 2026-11-19 竞品拆解晨报 → [brain-recon-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-recon-2026-11-30.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-30** ### 2026-10-29 → [brain-voicebank-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-voicebank-2026-11-30.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-30** # 2026-11-23 漫剧线解堵方案（BM-m） → [brain-bigstream-drama-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-bigstream-drama-2026-11-30.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
+- **2026-11-30** # 2026-11-16·爱在西元前·签核推进简报 → [brain-bigstream-mv-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-bigstream-mv-2026-11-30.md)
+# 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
+
 - **2026-11-30** bigstream-duanju → [brain-bigstream-duanju-2026-11-30.md](/cph4/fleet/rt/control/receipts/brain-bigstream-duanju-2026-11-30.md)
 # 副大脑公告栏（bm-m 本地判读席每日产出·车道自动同步）
 
