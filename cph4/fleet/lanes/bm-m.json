@@ -1,6 +1,6 @@
 {
  "node": "bm-m",
- "ts": "2026-11-30T11:20:16",
+ "ts": "2026-11-30T11:26:50",
  "jobs": [
   {
    "id": "R-TRIAGE-BIGMONEY-BMB-20261130",
@@ -19,5 +19,5 @@
  ],
  "idle_reason": "",
  "lane_ok": true,
- "capacity_note": "ram 11.2/1.0 GB"
+ "capacity_note": "ram 13.0/1.0 GB"
 }
