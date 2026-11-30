@@ -86,9 +86,9 @@
    "_repointed_20261130": "原指 gemma4:12b，质量分 0.613、闸 fp3/fn1，已删除"
   },
   "smoke": {
-   "model": "qwen2.5:0.5b",
-   "cost_gb": 0.9,
-   "_why": "冒烟专用；闸判读全判坏（tn0），任何业务不得用"
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
+   "_why": "冒烟改用 12b（0.5b 已下线）；连接性检查只需一次短请求"
   },
   "retired_20261130": {
    "qwen3:4b": {
@@ -97,11 +97,9 @@
    }
   },
   "writer": {
-   "model": "glm4:9b",
-   "cost_gb": 5.9,
-   "num_ctx": 8192,
-   "keep_alive": "5m",
-   "_why": "语义稳定 1.0（唯一满分）+ 长输出唯一自然收尾；质量分 0.720 第三，作为出稿对照件保留"
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "出稿统一走主力；glm4:9b 已下线（业务 5/9、改稿 0.667、硬题不如 26B）"
   },
   "gate_judge": {
    "model": "gemma4:e4b",
@@ -109,11 +107,9 @@
    "_why": "闸判读 F1 1.0（20条难样本零误杀）；批量判读时临时拉"
   },
   "bulk_reply": {
-   "model": "qwen3.5:4b-mlx",
-   "cost_gb": 9.9,
-   "num_ctx": 4096,
-   "keep_alive": "5m",
-   "_why": "短评口吻最好（自嘲自然），质量分 0.715；4b 与 4b-mlx 输出逐字相同，只留 mlx 版"
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "2026-11-30 小模型下线后统一走主力；26B 短评 0.75（4条3过），且 24 tok/s 与 9B 档差距不大"
   },
   "vision_fast": {
    "model": "gemma4:e4b",
@@ -150,6 +146,21 @@
     "size_gb": 2.5,
     "removed_at": "2026-11-30",
     "why": "思考泄漏（更早删除）"
+   },
+   "qwen2.5:0.5b": {
+    "size_gb": 0.4,
+    "removed_at": "2026-11-30",
+    "why": "CEO「小模型就别用了」；闸判读全判坏"
+   },
+   "qwen3.5:4b-mlx": {
+    "size_gb": 4.0,
+    "removed_at": "2026-11-30",
+    "why": "CEO「小模型就别用了」；26B 短评已优于它"
+   },
+   "glm4:9b": {
+    "size_gb": 5.5,
+    "removed_at": "2026-11-30",
+    "why": "业务 5/9、改稿 0.667、小模型下线"
    }
   },
   "pipeline_model": {
@@ -571,81 +582,65 @@
   "verdict": "9B 严格优于 8B（质量 +1/6、速度持平），8B 因此退出 big 档；9B 入常驻集，冷加载 20-40s 不再付。"
  },
  "unified_memory_plan_32gb": {
-  "_why": "CEO 2026-11-29 问「32G 统一内存装什么模型最聪明能赋能所有需求」。按实测定的组合，不按'越大越好'：9B 在 8192 上下文驻留 8.38GB、单实例默认 4 路并行（2/4 并发总耗时都 ≈ 4.6-4.7s，swap 不涨）；本机系统+应用+训练占 13-14GB，模型区约 17GB。",
-  "_measured_20261129": {
-   "gemma4:e4b": {
-    "resident_gb": 8.38,
-    "num_ctx": 8192,
-    "single_s": 4.7,
-    "two_parallel_s": 4.7,
-    "four_parallel_s": 4.6,
-    "swap_delta_gb": 0.0
+  "_why": "2026-11-30 极限压测重写（原 11-29 版按 9B 算，已过期）。实测口径：单模型间歇运行，不同时驻留两个；GPU 单路已饱和，靠并发不增吞吐。",
+  "_measured_20261130": {
+   "gemma4:26b": {
+    "weight_gb": 16.7,
+    "all_in_unified_memory": true,
+    "decode_tps": 24.09,
+    "decay_12tasks_pct": -3.7,
+    "min_free_gb": 4.75,
+    "compressor_delta_gb": 1.98,
+    "swap_delta_gb": 0.03,
+    "ctx_ok": 32768,
+    "ctx16k_fact_acc": "3/3",
+    "kv_growth_4k_to_32k_gb": 0.3
    },
-   "max_distinct_9b_copies": 2,
-   "three_copies": "不可行：25GB，必然大量换页"
+   "gemma4:e4b": {
+    "weight_gb": 12.6,
+    "decode_tps": 30.0,
+    "gate_f1": 1.0,
+    "hard_task_score": 0.771
+   },
+   "gemma4:12b": {
+    "weight_gb": 6.0,
+    "decode_tps": 12.4,
+    "gate_f1": 0.909,
+    "hard_task_score": "未测"
+   },
+   "verdict": "26B 是实测甜点：硬题 0.938 最高、32k 可用、比 12B 还快；代价是 16.7GB（free 仅剩 4.75GB）与内存压缩 +2GB，故必须间歇式"
   },
   "steady_state": [
    {
-    "role": "写稿与复杂问答",
-    "model": "gemma4:e4b",
-    "gb": 8.4,
-    "keep_alive": "10m",
+    "role": "流水线主力（独占时）",
+    "model": "gemma4:26b",
+    "gb": 16.7,
+    "keep_alive": "批后即 0",
     "num_ctx": 8192,
-    "parallel": 4,
-    "_why": "写稿要成句的中文与按论点卡改写；10 分钟而非 2 分钟——9B 重载约 40 秒，2 分钟会在批量出稿时反复卸载重载"
+    "_why": "批处理跑完就卸，把 16.7GB 还给系统与浏览器；禁止与养号浏览器同时长跑"
    },
    {
-    "role": "高频轻任务（分类/摘要/回复草稿/打标）",
-    "model": "qwen3.5:4b-mlx",
-    "gb": 3.7,
-    "keep_alive": "10m",
-    "num_ctx": 8192,
-    "parallel": 4,
-    "_why": "量大且要求快；重载只要 0.4 秒，不心疼"
-   },
-   {
-    "role": "语义判重与检索",
-    "model": "qwen3-embedding:0.6b",
-    "gb": 0.6,
-    "keep_alive": "always",
-    "_why": "知识库/品牌册/语料去重都靠它，常驻最划算"
-   }
-  ],
-  "total_gb": 12.7,
-  "headroom_gb": "约 4-5GB 给系统波动与短时峰值",
-  "on_demand": [
-   {
+    "role": "浏览器养号在场时的低内存档",
     "model": "gemma4:12b",
-    "when": "9B 与 4B 都忙且只要一句判定时",
-    "gb": 2.9
+    "gb": 6.0,
+    "keep_alive": "10m",
+    "num_ctx": 8192
    },
    {
-    "model": "qwen3:4b",
-    "when": "A/B 对照（llamacpp 引擎），不常驻",
-    "gb": 2.3
-   },
-   {
-    "model": "qwen2.5:0.5b",
-    "when": "内存告急时的兜底分类",
-    "gb": 0.4
+    "role": "满闸判读",
+    "model": "gemma4:e4b",
+    "gb": 12.6,
+    "keep_alive": "5m",
+    "num_ctx": 4096,
+    "_why": "F1 1.0 零误杀；判完即卸"
    }
   ],
-  "ram_ladder_when_tight": [
-   "9B + 4B + embedding = 12.7GB（正常）",
-   "9B + embedding = 9.0GB（要跑训练前）",
-   "4B + embedding = 4.3GB（训练中/内存告急）",
-   "embedding only = 0.6GB（只剩判重）"
+  "constraints": [
+   "不要同时驻留两个 ≥10GB 模型",
+   "swap 总量仅 4GB→会动态扩，但余量小；判压力看内存压缩与空闲内存，不看 swap 存量",
+   "iogpu.wired_limit_mb=0（默认约 RAM 75%≈24GB）：20GB 级模型逼近该线，超过会掉 CPU"
   ],
-  "env_recommend": {
-   "OLLAMA_NUM_PARALLEL": "4（实测四并发与其他线并行都够；提到 6-8 会多分 KV，8k 上下文每路约 0.4-0.5GB）",
-   "OLLAMA_MAX_LOADED_MODELS": "3（9B+4B+embedding）",
-   "_note": "改环境变量后必须重启 Ollama.app；它不继承 launchctl setenv，用 ps -E 验证才作数"
-  },
-  "_donot": [
-   "不要为并发装第二份 9B：并行槽已覆盖，第二份只换 swap",
-   "不要常驻 35B-a3b：32GB 装不下（sealed 档仅存档）",
-   "训练与 9B 不同时驻留：训前按 ladder 卸到 4B+embedding"
-  ]
+  "supersedes": "原 11-29 版（按 9B × 2 路并行设计）已作废"
  },
  "_measured_by": "Tools/fleet/model_eval_suite.py + model_eval_extra.py；结果= cph4/fleet/MODEL-EVAL-RESULT.md",
  "_principle": "2026-11-30 CEO「质量更重要 不需要太快」→ 选型只看质量分（业务可发50%+闸F1 25%+语义稳定25%），速度仅作并行度参考",
@@ -664,5 +659,12 @@
   "选题：模型只生成候选，最终选择由规则+人定（实测 26B/e4b 都选鸡汤题）",
   "商业化一页纸：价格与『不含项』由模板注入，模型只润色（实测两个模型都漏不含项）",
   "短评：26B 是当前最守字数的（4 条 3 过），e4b 只 1 过 → 养号短评走 26B"
- ]
+ ],
+ "_tiers_20261130": {
+  "主力": "gemma4:26b(16.7G)",
+  "闸满分": "gemma4:e4b(12.6G)",
+  "低内存/冒烟": "gemma4:12b(6.0G)",
+  "向量": "qwen3-embedding:0.6b",
+  "原则": "只保留中大型档；小模型（≤4B）一律不留"
+ }
 }

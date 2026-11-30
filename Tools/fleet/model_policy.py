@@ -9,7 +9,7 @@
 
 用法：
   from model_policy import resident, duty
-  resident()            -> "qwen3.5:4b-mlx"
+  resident()            -> "gemma4:12b"
   duty("deep")          -> "qwen3.5:35b-a3b"
 """
 import json
@@ -22,7 +22,7 @@ POLICY = os.path.join(ROOT, "cph4", "fleet", "LOCAL-MODEL-POLICY.json")
 FALLBACK = {
     # 2026-11-30 实测校正：原兜底 qwen3:4b-instruct 本机从未安装，deep 的 35b 未下载，
     # 两者一旦被调用必然失败（假绿）。改成实测在位且已定用途的模型。
-    "resident": "qwen3.5:4b-mlx",
+    "resident": "gemma4:12b",
     "embedding": "qwen3-embedding:0.6b",
     "deep": "gemma4:e4b",
 }
