@@ -258,10 +258,23 @@ CASES = [("B1_抗幻觉", judge_b1), ("B2_数字复述", judge_b2), ("B3_B站口
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default=None, help="只测指定模型（逗号分隔）")
+    a = ap.parse_args()
     tags = [m["name"] for m in S.api("/api/tags", timeout=30).get("models", [])]
     targets = [n for n in tags if "embedding" not in n and "bge" not in n.lower()]
+    if a.only:
+        want = [x.strip() for x in a.only.split(",") if x.strip()]
+        targets = [x for x in want if x in tags]
     print(f"# 业务成功质量用例：{len(targets)} 模型 × {len(CASES)} 类\n", flush=True)
     out = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "results": {}}
+    if a.only and os.path.exists(OUT):
+        try:
+            out = json.load(open(OUT, encoding="utf-8"))
+            out["ts"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        except Exception:
+            pass
     for m in targets:
         print(f"===== {m}", flush=True)
         S.unload([m])

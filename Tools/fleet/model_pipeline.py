@@ -37,8 +37,10 @@ STATE = S.STATE
 QUEUE = os.path.join(STATE, "pipeline-queue.jsonl")
 LEDGER = os.path.join(STATE, "pipeline-ledger.jsonl")
 DONE = os.path.join(STATE, "pipeline-done")
-SWAP_LIMIT_MB = 4000      # 超过就等，不硬扛
-FREE_MIN_MB = 5000        # 空闲低于这个值也等
+# 2026-11-30 判据修正：swap "存量"会留残页（实测残留 5.4GB 但空闲仍有 18GB），
+# 拿存量当判据会误拦。正确的两个信号是：①空闲内存（真压力）②本批内的 swap 增量（真换页）。
+FREE_MIN_MB = 5000        # 空闲低于这个值就等
+SWAP_GROW_STOP_MB = 500   # 本批内 swap 增长超过这个值就停
 
 
 def _append(path, obj):
@@ -80,14 +82,16 @@ def load_pending():
     return pending
 
 
-def guard():
-    """内存护栏：返回 (可以跑, 说明)"""
+def guard(batch_start_swap=None):
+    """内存护栏：只看空闲内存与本次批内的 swap 增量，不看 swap 存量（存量含残页会误拦）"""
     sw, fr = S.swap_mb(), S.free_mb()
-    if sw is not None and sw > SWAP_LIMIT_MB:
-        return False, f"swap {sw}MB 超阈值 {SWAP_LIMIT_MB}MB，等一会儿再跑"
     if fr is not None and fr < FREE_MIN_MB:
         return False, f"空闲 {fr}MB 低于 {FREE_MIN_MB}MB，等一会儿再跑"
-    return True, f"swap {sw}MB free {fr}MB"
+    if batch_start_swap is not None and sw is not None:
+        grow = sw - batch_start_swap
+        if grow > SWAP_GROW_STOP_MB:
+            return False, f"本批 swap 增长 {grow:.0f}MB 超过 {SWAP_GROW_STOP_MB}MB，停下等回收"
+    return True, f"swap {sw}MB（批内增量 {0 if batch_start_swap is None else round(sw-batch_start_swap,0)}）free {fr}MB"
 
 
 def process(task, model):
@@ -136,8 +140,9 @@ def run(batch=5, model=None, gap_seconds=300):
         return 0
     print(f"# 模型 {model} | 待做 {len(pending)} | 本批 {min(batch, len(pending))} | 批间间隔 {gap_seconds}s")
     done_n = 0
+    batch_start_swap = S.swap_mb()
     for i, task in enumerate(pending[:batch], 1):
-        ok, why = guard()
+        ok, why = guard(batch_start_swap)
         if not ok:
             print(f"  [护栏] {why} —— 本批中止，剩余留待下次（这就是间歇式）")
             break

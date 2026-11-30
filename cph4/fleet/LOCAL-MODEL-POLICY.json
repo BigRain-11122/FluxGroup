@@ -6,9 +6,8 @@
   "resident": {
    "model": "gemma4:12b",
    "cost_gb": 6.0,
-   "num_ctx": 8192,
    "keep_alive": "10m",
-   "_why": "过渡主力：质量分 0.728（第二），闸 F1 0.909 过 0.85 准入线，短评过闸 10/10，仅占 6GB；26B 到货后重评"
+   "_why": "浏览器养号在场时的低内存档：质量分 0.728、闸F1 0.909；26B 需要整块 16.7GB 时不与浏览器争"
   },
   "alternative": {
    "model": null,
@@ -107,9 +106,7 @@
   "gate_judge": {
    "model": "gemma4:e4b",
    "cost_gb": 12.6,
-   "num_ctx": 4096,
-   "keep_alive": "5m",
-   "_why": "闸判读唯一满分：P1.0 R1.0 F1 1.0、零误杀（20 条样本）；内存 12.6GB，只在批量判读时临时拉"
+   "_why": "闸判读 F1 1.0（20条难样本零误杀）；批量判读时临时拉"
   },
   "bulk_reply": {
    "model": "qwen3.5:4b-mlx",
@@ -129,11 +126,9 @@
    "闸判读差异全在误杀率（Recall 全 1.0，Precision 0.5~1.0）"
   ],
   "best_quality": {
-   "model": "gemma4:e4b",
-   "cost_gb": 12.6,
-   "num_ctx": 8192,
-   "keep_alive": "5m",
-   "_why": "已装模型里质量分最高 0.852（可发7/9、闸F1 1.0、稳定0.852）；格式污染（LaTeX/emoji）由 text_clean.py 清洗"
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "同 pipeline_model；测量见上"
   },
   "removed_20261130": {
    "qwen3.5:9b-mlx": {
@@ -158,11 +153,11 @@
    }
   },
   "pipeline_model": {
-   "model": "gemma4:e4b",
-   "cost_gb": 12.6,
-   "_why": "CEO 2026-11-30 架构定案「最聪明的模型流水线工作 + 间歇式」：单模型保证同批稿子声音一致；每批做完 keep_alive=0 卸载把 32G 还给浏览器；断点续跑。",
-   "_how": "Tools/fleet/model_pipeline.py --run --batch N；内存护栏 swap>4G 或 free<5G 自动等待",
-   "_switch": "若 gemma4:26b 质量分更高且并发不 swap，改指向它"
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "2026-11-30 极限压测定案：硬题均分 0.938（e4b 0.771），业务可发 7/9，闸F1 1.0，语义稳定 1.0（余弦0.966），24.09 tok/s 比 12B 的 17.8 还快，12 件连跑衰减 -3.7%（无热降），32k 上下文通过，16k 材料事实 3/3",
+   "_limits": "载入占 16.7GB 全部在统一内存；free 最低 4.75GB；内存压缩 +1.98GB → 必须间歇式（批后卸载），禁止与养号浏览器同时长跑",
+   "_measured": "Tools/fleet/model_stress.py + model_eval_business.py + model-hard-compare.json"
   }
  },
  "accept_upgrade": {
@@ -643,5 +638,6 @@
    "单模型=同一声音：多模型分工会让同批稿子文风不一致（e4b漏LaTeX、glm4更稳、4b更口语）",
    "断点续跑：每件完成即落盘+记 ledger，关机/休眠不丢"
   ]
- }
+ },
+ "_final_20261130": "业务质量优先选 26B；内存紧张或与浏览器并发时降 12b；闸判读要满分用 e4b。31b 待压测验证天花板。"
 }
