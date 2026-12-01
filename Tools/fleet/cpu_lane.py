@@ -61,11 +61,35 @@ def rec(task, sec, ok, detail=""):
 
 # ---------------------------------------------------------------- 活一：出处探活
 
-def verify_sources(rows=None, timeout=6, limit=40):
-    """把每篇 SOURCES.md 里出现的 http(S) 链接探一遍，记状态码。
+def _probe(u, timeout=6):
+    """探一个 URL：200/3xx=ok｜403/429=拒绝机器访问（不等于不存在）｜其它=缺失。
 
-    为什么值得花 CPU：引用纪律要求"每个数字都能追到出处"，但出处本身可能是模型编的
-    URL。探活是最便宜的证伪手段——200 才算存在，403/404 一律标红交人看。
+    2026-12-01 实锚：知乎对 HEAD 直接 403，一律当"来源不存在"会把真实来源判死。
+    判定必须分三态，人才知道该不该点开看一眼。
+    """
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(u, method=method,
+                                         headers={"User-Agent": "Mozilla/5.0 (Macintosh)"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return "ok" if r.status < 400 else "blocked", r.status
+        except Exception as e:  # noqa: BLE001
+            code = getattr(e, "code", None)
+            if code in (403, 429):
+                return "blocked", code
+            if method == "HEAD" and code in (405, 501):
+                continue
+            if code:
+                return "missing", code
+            return "missing", "ERR"
+    return "missing", "ERR"
+
+
+def verify_sources(rows=None, timeout=6, limit=40):
+    """把每篇 SOURCES.md 里出现的 http(S) 链接探一遍，记状态。
+
+    引用纪律要求"每个数字都能追到出处"，但出处本身可能是模型编的 URL。
+    探活是最便宜的证伪手段——分 ok / blocked / missing 三态，missing 才红。
     """
     rows = rows if rows is not None else metrics.scan()
     out = {}
@@ -78,24 +102,21 @@ def verify_sources(rows=None, timeout=6, limit=40):
             t = open(p, encoding="utf-8").read()
         except Exception:
             continue
-        found = re.findall(r"https?://[^\s）)\]，。、]+", t)
+        found = re.findall(r"https?://[^\s）)\]，。、，]+", t)
         out[rel(p)] = {"n_urls": len(found)}
         urls.update(found)
     checked = {}
     for u in list(urls)[:limit]:
-        try:
-            req = urllib.request.Request(u, method="HEAD",
-                                         headers={"User-Agent": "Mozilla/5.0 (cpu_lane)"})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                checked[u] = r.status
-        except Exception as e:  # noqa: BLE001
-            code = getattr(e, "code", None)
-            checked[u] = code or "ERR"
-    bad = {u: c for u, c in checked.items() if c != 200}
+        st, code = _probe(u, timeout)
+        checked[u] = {"state": st, "code": code}
+    missing = {u: v for u, v in checked.items() if v["state"] == "missing"}
+    blocked = {u: v for u, v in checked.items() if v["state"] == "blocked"}
     json.dump({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "files": out,
-               "checked": checked, "bad": bad}, open(SRC_REPORT, "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
-    return len(checked) - len(bad), len(checked), list(bad.items())[:3]
+               "checked": checked, "missing": missing, "blocked": blocked},
+              open(SRC_REPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    ok = len(checked) - len(missing) - len(blocked)
+    return ok, len(checked), {"missing": list(missing.items())[:3],
+                              "blocked": len(blocked)}
 
 
 # ---------------------------------------------------------------- 活二：重复检测
@@ -120,17 +141,20 @@ def dup_scan(rows=None, thr=0.55):
             body = open(os.path.join(r["dir"], "draft.md"), encoding="utf-8").read()[:600]
         except Exception:
             pass
-        items.append((r, _bigrams(title) | _bigrams(body)))
+        items.append((r, _bigrams(body), _bigrams(title)))
     pairs = []
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            a, b = items[i][1], items[j][1]
-            if not a or not b:
-                continue
-            jac = len(a & b) / len(a | b)
-            if jac >= thr:
+            ta, tb = items[i][2], items[j][2]
+            ba, bb = items[i][1], items[j][1]
+            jt = len(ta & tb) / len(ta | tb) if (ta and tb) else 0.0
+            jb = len(ba & bb) / len(ba | bb) if (ba and bb) else 0.0
+            # 标题与正文分开算：混在一起会被正文差异稀释，同题稿反而抓不到
+            # （2026-12-01 实锚：三篇「同一块屏…」混算全在阈值下）。
+            if jt >= thr or jb >= thr:
                 pairs.append({"a": items[i][0]["slug"], "b": items[j][0]["slug"],
-                              "sim": round(jac, 3)})
+                              "title_sim": round(jt, 3), "body_sim": round(jb, 3),
+                              "sim": round(max(jt, jb), 3)})
     pairs.sort(key=lambda x: -x["sim"])
     json.dump({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "thr": thr,
                "pairs": pairs[:20]}, open(DUP_REPORT, "w", encoding="utf-8"),
