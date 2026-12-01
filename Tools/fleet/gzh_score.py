@@ -139,6 +139,43 @@ def _seats(d, cache):
     return res
 
 
+def _deai(d):
+    """去 AI 感：词表命中 或 结构指纹 ≥45 就算不达标。
+
+    CEO 2026-12-01「务必要去 AI 感」。两半都要看：
+      ① 词表（赋能/闭环/首先其次最后/值得注意/总而言之…）——deai_check 有 100+ 条分级；
+      ② 结构指纹（段长等长、段首雷同、小标题等长、三连排比、升华收尾）——gzh_rigor_check
+         给 0-100，越低越像人写。
+    只查词表会漏"句子整齐但没用套话"的机器稿；只查结构会漏"套话堆满"的稿。
+    """
+    p = os.path.join(d, "draft.md")
+    try:
+        body = open(p, encoding="utf-8").read()
+    except Exception:
+        return False, "无正文"
+    why = []
+    try:
+        r = subprocess.run([sys.executable, os.path.join(TOOLS, "gzh_rigor_check.py"),
+                            "--in", p, "--json"], capture_output=True, text=True, timeout=120)
+        # --json 是多行缩进 JSON，必须整段解析（只取最后一行会拿到 "}"）
+        js = json.loads((r.stdout or "{}").strip())
+        ai = js.get("ai_score")
+        if ai is not None and ai >= 45:
+            hit = [x.get("name") for x in (js.get("ai_items") or []) if x.get("hit")]
+            why.append("结构指纹 %d/100%s" % (ai, ("（" + "、".join(hit) + "）") if hit else ""))
+    except Exception:
+        why.append("结构指纹读不到")
+    try:
+        r = subprocess.run([sys.executable, os.path.join(TOOLS, "deai_check.py"),
+                            "--text", body], capture_output=True, text=True, timeout=120)
+        out = (r.stdout or "") + (r.stderr or "")
+        if "clean" not in out:
+            why.append("词表命中")
+    except Exception:
+        why.append("词表闸读不到")
+    return (not why), ("；".join(why) if why else "clean")
+
+
 def score(d, cache=None):
     cache = cache if cache is not None else {}
     detail = {}
@@ -182,6 +219,12 @@ def score(d, cache=None):
     detail["发布包"] = round(rel, 1)
 
     total = round(sum(detail[k] for k in ("准入", "打磨", "素材", "专家", "发布包")), 1)
+    # 去 AI 感是硬门槛，不参与加权：超标即封顶 89，永远拿不到 100。
+    ok_deai, why_deai = _deai(d)
+    detail["去AI感"] = "达标" if ok_deai else "超标"
+    if not ok_deai:
+        detail["去AI感说明"] = why_deai
+        total = min(total, 89.0)
     detail["总分"] = total
     if os.path.exists(os.path.join(d, "SIGNOFF.md")):
         detail["外部"] = "已人签"
@@ -213,6 +256,11 @@ def self_test():
         got, _ = _sources(td)
         if got != 0.0:
             fails.append("没有素材却给了 %s 分（缺数据必须按 0）" % got)
+    # 去 AI 感是硬门槛：超标即封顶 89（不参与加权，避免"用别的项补回来"）
+    import inspect
+    src = inspect.getsource(score)
+    if "min(total, 89.0)" not in src:
+        fails.append("去 AI 感没有做成封顶（会被人用其他项补到 100）")
     if fails:
         print("SELF-TEST FAIL", file=sys.stderr)
         for f in fails:
