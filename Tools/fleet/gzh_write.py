@@ -415,10 +415,11 @@ def build_prompt(week, season, topic, quadrant, kind, form=None):
         "1. 第一句不超过 30 字，落到一个具体场景或具体物，不铺垫、不写「随着…」。\n"
         "2. 小标题**%s**；必须是断言式短句，禁止疑问句。\n"
         "3. 每段 60-100 字，最长不超过 120 字。\n"
-        "4. 短篇**不写精确数值**：没有出处的小数、百分比、毫米都不要写。"
-        "需要量化就用量级词（一成、两成、几倍、略高、差一档）。"
-        "只有你能给出处（官方/公开资料/你自己量的）时才写精确数字。"
-        "（此前一边要求数字密度、一边要求每个数字有出处，模型拿不到出处就编——这是矛盾指令。）\n"
+        "4. 数字要**可数、可复核**：优先写层数（第几层）、点击次数（点几下）、入口数、功能项数"
+        "这类读者自己能数出来的数字——正文每千字至少 10 个这样的计数。"
+        "禁止的是**没有出处的测量值**（百分比、毫米、dB、色温、比例），要量化就用一成/两成/差一档。\n"
+        "（2026-12-01 修：原来一边要求数字密度 10-40、一边禁精确值，模型只能编；"
+        "正解是让密度由「三层/五步/两个入口」这类计数满足。密度闸实测校准 10-40 个/千字。）\n"
         "5. 至少一处「我自己的」经历或代价，但不许编造亲历：不写我手摸过、我拆过、"
         "我量过、我试驾过几万公里、我在某项目里——这些句子一律判不合格。"
         "可以写的只有判断与代价（我原来以为X，改过一版才知道Y，多花了两周）。\n"
@@ -430,9 +431,9 @@ def build_prompt(week, season, topic, quadrant, kind, form=None):
         "要表达\"规范要求\"就写\"有些厂商的规范要求\"或\"业内常见做法\"；"
         "唯一例外是 WCAG 2.1，且必须说明它是网页对比度标准。"
         "（实测：9B 会凭空写出 ISO 15008 / ISO 13485 / ECE R124 三套假条款。）\n"
-        "11. **数字只写事实现象级的口径词，不写来源不明的精确值**：既不写「据某官方数据」，"
-        "也不写「某合资品牌把 1.5 英寸做成 2 英寸」这种没名没姓的精确值。"
-        "（「某厂某笔具体数字」＝编的，读者也查不到。）\n"
+        "11. **不许写来源不明的精确值**：不写「据某官方数据」，也不写「某合资品牌把 1.5 英寸"
+        "做成 2 英寸」这种没名没姓的测量值（编的，读者也查不到）。可数的计数不算在内——"
+        "「这一层要点两下」「一共五个入口」这类照写，越多越好。\n"
         "12. 必须给一个**读者能自己做的检验**：编号步骤，或写明「你可以自己量/自己查」怎么做。\n"
         "13. 必须写明**谁不适用**（如果…这篇你用不上）。\n"
         "14. 必须有一句**明确的取舍**（我选/我建议/宁可…也不）。\n"
@@ -458,6 +459,87 @@ def run_gate(script, path, *extra):
 
 
 # ---------------------------------------------------------------- 主流程
+
+def _span_lo_hi(quadrant, kind):
+    """篇幅区间解析成数字。"""
+    span = QUAD_KIND.get(quadrant, ("long", "1200-1800"))[1]
+    nums = re.findall(r"\d+", span)
+    return (int(nums[0]), int(nums[1])) if len(nums) >= 2 else (1200, 1800)
+
+
+def _gen_segmented(L, base, seat_model, quadrant, kind, topic, timeout=900, log=print):
+    """分段长文：标题+大纲 → 逐节 500-800 字 → 拼装。
+
+    为什么（2026-11-30 实测 + 12-01 复盘）：任何模型**单次**都给不了 2000-3500 字，
+    26B 单次写到 800-900 字就自己收尾，11-29 的稿只有 859 字、段落中位 33 字就是这么来的。
+    num_predict 给到 4200 也没用——不是被截断，是模型自己判断"写完了"。
+    正法=分段：每节给一个明确的小标题和一个具体判断，段间用上一节结尾做承接。
+
+    少一节也要交：某节失败就跳过并记日志，不整篇作废（宁可短稿进闸，也不空手）。
+    """
+    lo, hi = _span_lo_hi(quadrant, kind)
+    n = 3 if hi <= 2400 else 4
+    per_lo = max(450, (lo - 150) // max(1, n))
+    per_hi = max(650, (hi + 150) // max(1, n))
+    o = L.generate(
+        base + ("\n\n【第一步·只出大纲】第一行给文章标题（16-32 字，断言式，不带问号，"
+                "不写「浅谈/漫谈/关于」）；之后 %d 行，每行一个小标题，格式：小标题｜这一节要说的一个具体判断。"
+                "小标题是断言式短句（不超过 18 字），不要编号、不要写正文、不要解释。" % n),
+        cls=SEAT, model=seat_model, keep_alive="20m",
+        num_predict=400, timeout=min(300, timeout), think=False)
+    if not o.get("ok"):
+        return {"ok": False, "why": "大纲失败：" + (o.get("why") or ""), "rc": o.get("rc")}
+    lines = [x.strip() for x in (o.get("text") or "").splitlines() if x.strip()]
+    title, heads = None, []
+    for ln in lines:
+        ln = re.sub(r"^[-*\s]+", "", ln)
+        if title is None and len(ln) >= 12 and "｜" not in ln and "|" not in ln:
+            title = re.sub(r"^#+\s*", "", ln).strip("《》 ")
+            continue
+        h = ln.split("｜")[0].split("|")[0]
+        h = re.sub(r"^[#\d.、)\s]+", "", h).strip()
+        if 4 <= len(h) <= 24:
+            heads.append((h, ln))
+        if len(heads) >= n:
+            break
+    log("[分段] 大纲：标题=%s ｜ %d 节" % (title or "(待补)", len(heads)))
+    if len(heads) < 2:
+        return {"ok": False, "why": "大纲不可用：%s" % (o.get("text") or "")[:60], "rc": 1}
+
+    parts = []
+    for i, (h, desc) in enumerate(heads):
+        prev = ("\n【承接】上一节最后一段是：「%s」——本节开头要接着它往下说，"
+                "不许重复它的句子，也不许重新开场。" % parts[-1][-120:]) if parts else ""
+        r = L.generate(
+            base + ("\n\n【第二步·只写第 %d 节】小标题「%s」：%s。"
+                    "本节写 %d-%d 字，**每段 65-95 字、每段三到五句，不要一句一段**；"
+                    "只输出这一节的正文段落；不要写小标题、不要写全文总结、不要写结语、"
+                    "不要写下一节的内容。**计数一律用阿拉伯数字**：写「3 层」「5 下」「2 个入口」「7 项功能」，"
+                    "不要写「三层」「五下」「两个」；每段至少出现一处这样的计数。%s"
+                    % (i + 1, h, desc, per_lo, per_hi, prev)),
+            cls=SEAT, model=seat_model, keep_alive="20m",
+            num_predict=1800, timeout=min(600, timeout), think=False)
+        body = (r.get("text") or "").strip() if r.get("ok") else ""
+        if not body:
+            log("[分段] 第 %d 节失败：%s" % (i + 1, r.get("why") or "空"))
+            continue
+        body = re.sub(r"^\s*#{1,6}\s*", "", body).strip()
+        # 2026-12-01 实测：模型常把本节小标题原样再写一遍当第一句（读者看到的就是重复）。
+        # 这里去掉与小标题相同/仅差标点的首行。
+        _bl = body.split("\n", 1)
+        if len(_bl) == 2 and re.sub(r"[\s，。：:、]", "", _bl[0]) == re.sub(r"[\s，。：:、]", "", h):
+            body = _bl[1].strip()
+        log("[分段] 第 %d 节 %s：%d 字" % (i + 1, h, len(body)))
+        parts.append(body)
+    if not parts:
+        return {"ok": False, "why": "各节都没有产出", "rc": 1}
+
+    keep_heads = heads[:len(parts)]
+    out = "# %s\n\n" % (title or topic)
+    for (h, _d), b in zip(keep_heads, parts):
+        out += "## %s\n\n%s\n\n" % (h, b)
+    return {"ok": True, "text": out.strip(), "segments": len(parts)}
+
 
 def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
               slug=None, log=print, day=None):
@@ -540,9 +622,14 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 log("[预算] 剩 %.0fs，不再重写（宁可交初稿加备注，也不许把时段烧光）" % left)
                 break
             swap_before = _swap_used_gb()
-            r = L.generate(prompt, cls=SEAT, model=seat_model, keep_alive="20m",
-                           num_predict=4200,
-                           timeout=min(900, int(left)), think=False)
+            # 长文走分段（单次写不到 2000 字以上，实测），短篇仍单次
+            if kind_for(quadrant, kind) == "long":
+                r = _gen_segmented(L, prompt, seat_model, quadrant, kind, topic,
+                                   timeout=min(900, int(left)), log=log)
+            else:
+                r = L.generate(prompt, cls=SEAT, model=seat_model, keep_alive="20m",
+                               num_predict=4200,
+                               timeout=min(900, int(left)), think=False)
             swap_after = _swap_used_gb()
             _g = _record_swap_growth(swap_before, swap_after, seat_model, slug or topic)
             log("[swap] 本篇 %s：%.2f → %.2fGB（增量 %+dMB，上限 %sMB）"
