@@ -2,11 +2,12 @@
 /**
  * 自动判官：跑测试 + 比对契约 + 给判定
  *   node tools/judge.mjs [--json] [--level unit|block|milestone]
- * 退出码：PASS=0，FAIL/BLOCK=1
  *
  * 契约检查：
- *  - 删除 key / enum 值 / 数组长度 → BLOCK（破坏）
- *  - 新增 key → 记入 added（不阻断，提示更新基线）
+ *  - 删除 key / enum 值 → BLOCK
+ *  - 资产注册表的 id 被删除 → BLOCK
+ *  - 新增 key → 记入 added（提示更新基线）
+ *  - 数组长度变化不算破坏（资产只增，单独按 id 校验）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,9 +29,9 @@ function signature(obj, prefix = '') {
   const out = [];
   if (Array.isArray(obj)) {
     if (obj.length <= 20 && obj.every(x => typeof x !== 'object')) {
-      out.push(prefix + '=' + JSON.stringify(obj));
+      out.push(prefix + '=' + JSON.stringify(obj));      // enum 值集
     } else {
-      out.push(prefix + '[' + obj.length + ']');
+      out.push(prefix + '[*]');                          // 对象数组：不记长度
     }
     return out;
   }
@@ -54,20 +55,38 @@ function currentSignature() {
   return cur;
 }
 
+function assetIds() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets.registry.json'), 'utf8'));
+    return (raw.assets || []).map(a => a.id).sort();
+  } catch { return []; }
+}
+
 function checkContract() {
   const cur = currentSignature();
+  const ids = assetIds();
+
   if (!fs.existsSync(BASELINE)) {
-    fs.writeFileSync(BASELINE, JSON.stringify(cur, null, 2));
+    fs.writeFileSync(BASELINE, JSON.stringify({ files: cur, assetIds: ids }, null, 2));
     return { ok: true, removed: [], added: [], note: '已建立契约基线' };
   }
+
   const base = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
+  const baseFiles = base.files || base;          // 兼容旧格式
+  const baseIds = base.assetIds || [];
+
   const removed = [], added = [];
   for (const f of CONTRACTS) {
-    const baseSet = new Set(base[f] || []);
+    const baseSet = new Set(baseFiles[f] || []);
     const curSet = new Set(cur[f] || []);
     for (const k of baseSet) if (!curSet.has(k)) removed.push(f + ':' + k);
     for (const k of curSet) if (!baseSet.has(k)) added.push(f + ':' + k);
   }
+
+  // 资产 id 只增不减
+  const idSet = new Set(ids);
+  for (const id of baseIds) if (!idSet.has(id)) removed.push('asset-removed:' + id);
+
   return { ok: removed.length === 0, removed, added };
 }
 
@@ -101,7 +120,6 @@ if (JSON_OUT) {
   console.log(`  契约：${contract.ok ? '兼容' : '被破坏 → ' + contract.removed.slice(0, 5).join(', ')}`);
   if (contract.added && contract.added.length) {
     console.log(`  新增契约字段 ${contract.added.length} 个（需确认后更新基线）`);
-    console.log('    ' + contract.added.slice(0, 8).join(', '));
   }
   if (contract.note) console.log(`  ${contract.note}`);
   if (!test.ok) console.log('  尾部：\n' + test.out.split('\n').slice(-6).join('\n'));

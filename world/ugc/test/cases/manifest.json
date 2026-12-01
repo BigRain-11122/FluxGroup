@@ -3,6 +3,7 @@
   "cases": [
     { "name": "good-cross",      "file": "good/good-cross.json",   "expectOk": true,  "expectErrors": 0 },
     { "name": "good-minimal",    "file": "good/good-minimal.json", "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-room",       "file": "good/good-room.json",    "expectOk": true,  "expectErrors": 0 },
 
     { "name": "bad-schema",      "file": "bad/bad-schema.json",      "expectOk": false, "expect": ["S001"] },
     { "name": "bad-id",          "file": "bad/bad-id.json",          "expectOk": false, "expect": ["S002"] },
@@ -16,6 +17,8 @@
     { "name": "bad-pos",         "file": "bad/bad-pos.json",         "expectOk": false, "expect": ["C107"] },
     { "name": "bad-tiles",       "file": "bad/bad-tiles.json",       "expectOk": false, "expect": ["C108"] },
     { "name": "bad-asset",       "file": "bad/bad-asset.json",       "expectOk": false, "expect": ["A301"] },
+    { "name": "bad-room-item",   "file": "bad/bad-room-item.json",   "expectOk": false, "expect": ["A301"] },
+    { "name": "bad-room-pos",    "file": "bad/bad-room-pos.json",    "expectOk": false, "expect": ["C107"] },
 
     { "name": "join-ok",   "file": "join/join-ok-a.json",   "neighbor": "join/join-ok-b.json",   "expectOk": true,  "forbid": ["J201"] },
     { "name": "join-fail", "file": "join/join-fail-a.json", "neighbor": "join/join-fail-b.json", "expectOk": false, "expect": ["J201"] },

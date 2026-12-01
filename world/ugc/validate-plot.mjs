@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 地块机检引擎 v2
+ * 地块机检引擎 v3
  *   node validate-plot.mjs <plot.json> [neighbor.json] [--json]
  * 规则插件在 ./rules/*.mjs，新增规则=加一个文件并登记到 PLUGIN_FILES。
  */
@@ -32,6 +32,22 @@ export async function loadPlugins() {
   return plugins;
 }
 
+/** 统一展开：地块 content + 各房间 items（带 path/where/roomSize） */
+export function flattenItems(plot) {
+  const out = [];
+  (plot.content || []).forEach((c, i) => {
+    out.push({ item: c, path: `content[${i}]`, where: 'plot' });
+  });
+  const rooms = plot.rooms || {};
+  for (const rid of Object.keys(rooms)) {
+    const room = rooms[rid] || {};
+    (room.items || []).forEach((c, i) => {
+      out.push({ item: c, path: `rooms.${rid}.items[${i}]`, where: 'room', roomSize: room.size });
+    });
+  }
+  return out;
+}
+
 export function runRules(plot, ctx, plugins) {
   const issues = [];
   for (const plugin of plugins) {
@@ -56,7 +72,11 @@ export function runRules(plot, ctx, plugins) {
 export async function validatePlot(plot, opts = {}) {
   const plugins = opts.plugins || await loadPlugins();
   const registry = Object.prototype.hasOwnProperty.call(opts, 'registry') ? opts.registry : loadRegistry();
-  const ctx = { registry, neighbor: opts.neighbor || null };
+  const ctx = {
+    registry,
+    neighbor: opts.neighbor || null,
+    items: flattenItems(plot || {}),
+  };
   const issues = runRules(plot, ctx, plugins);
   const errors = issues.filter(i => i.level === 'error');
   const warns = issues.filter(i => i.level === 'warn');
@@ -99,8 +119,7 @@ async function main() {
   if (asJson) {
     const ra = await validatePlot(a, { registry, plugins, neighbor: b });
     const rb = b ? await validatePlot(b, { registry, plugins }) : null;
-    const out = { a: ra, b: rb, registry: registry ? registry.size : 0 };
-    console.log(JSON.stringify(out, null, 2));
+    console.log(JSON.stringify({ a: ra, b: rb, registry: registry ? registry.size : 0 }, null, 2));
     process.exitCode = ra.ok && (!rb || rb.ok) ? 0 : 1;
     return;
   }

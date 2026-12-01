@@ -23,6 +23,16 @@
     { id: 'npc-shop',   name: '店员',     cat: '居民', w: 1, d: 1, h: 1, top: '#f0d9b5', left: '#cfb894', right: '#a08e70', tris: 120 },
     { id: 'npc-bot',    name: '服务机器人', cat: '居民', w: 1, d: 1, h: 1, top: '#bcd7e0', left: '#9dbac4', right: '#76919a', tris: 120 },
     { id: 'npc-walker', name: '路人',     cat: '居民', w: 1, d: 1, h: 1, top: '#d6c7e0', left: '#b6a7c0', right: '#8a7d96', tris: 120 },
+
+    // 家具（室内，M4）：8 类，覆盖四种剪影尺度
+    { id: 'bed-01',     name: '床',     cat: '家具', w: 2, d: 1, h: 1, top: '#d8c7b0', left: '#b8a790', right: '#8a7c68', tris: 200 },
+    { id: 'table-01',   name: '桌',     cat: '家具', w: 1, d: 1, h: 1, top: '#c9a878', left: '#a98a60', right: '#7d6544', tris: 150 },
+    { id: 'chair-01',   name: '椅',     cat: '家具', w: 1, d: 1, h: 1, top: '#b08a5e', left: '#906f48', right: '#6a5234', tris: 100 },
+    { id: 'cabinet-01', name: '柜',     cat: '家具', w: 1, d: 1, h: 2, top: '#a8835a', left: '#886646', right: '#634a32', tris: 180 },
+    { id: 'shelf-01',   name: '书架',   cat: '家具', w: 1, d: 1, h: 3, top: '#9a7a52', left: '#7a5e3e', right: '#58442c', tris: 220 },
+    { id: 'lamp-02',    name: '落地灯', cat: '家具', w: 1, d: 1, h: 3, top: '#f2e3a8', left: '#cbbd85', right: '#9a8f63', tris: 90 },
+    { id: 'rug-01',     name: '地毯',   cat: '家具', w: 2, d: 2, h: 0, top: '#a86a6a', left: '#885254', right: '#683c3e', tris: 60 },
+    { id: 'plant-01',   name: '绿植',   cat: '家具', w: 1, d: 1, h: 2, top: '#7fa86a', left: '#5f8a4e', right: '#456639', tris: 140 },
   ];
 
   U.assetMap = {};

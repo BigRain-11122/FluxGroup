@@ -1,3 +1,13 @@
+# ── 本仓库只放：硅基世界模型 + UGC 工具 + 硅基城市调研 ──
+# 其余目录属别的仓库/本地，不入库
+/tools/
+/data/
+/commerce/
+/cph4/
+/hardware/
+/demo-silicon-city/
+/demo-voxel-art/
+
 # ── 凭据与本地配置（绝不入库）──
 *.properties
 *.key
@@ -10,7 +20,7 @@ credentials/
 # ── Codely 本地状态 ──
 .codely-cli/
 
-# ── 运行状态与备份（本地，不入库）──
+# ── 运行状态与备份 ──
 world/ugc/work/loop/backup-*/
 world/ugc/work/loop/auto-runs/
 world/ugc/work/loop/*.lock
@@ -24,7 +34,7 @@ world/ugc/work/loop/AUTO-LOG.jsonl
 *.log
 *.tmp
 
-# ── 截图与媒体（体积大，按需另存）──
+# ── 截图与媒体 ──
 world/ugc/shots/
 **/shots/
 *.png
@@ -41,10 +51,7 @@ dist/
 build/
 *.zip
 *.exe
-
-# ── 第三方 vendor（按需单独管理）──
-demo-voxel-art/vendor/
-demo-silicon-city/vendor/
+*.dll
 
 # ── 系统 ──
 Thumbs.db
