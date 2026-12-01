@@ -646,6 +646,10 @@ def _writer_model(L):
     return "gemma4:12b"
 
 
+class _SkipMemGate(Exception):
+    """目标模型已驻留，跳过内存闸与降档判定（见 write_one 内的注释）。"""
+
+
 def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
               slug=None, log=print, day=None):
     import gpu_lease
@@ -682,6 +686,11 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     # 需求必须在 try 外先算：mem_gate 不可用时走 except 分支，那里也要用这个数腾位
     need_gb = _seat_need_gb(seat_model)
     try:
+        # 目标模型已经驻留就别再判了：大模型在位时空闲页天然很低，
+        # 一路判下去就会"内存紧 → 降到 12b → 卸掉 26b → 下一轮再装 26b"来回翻滚
+        # （2026-12-01 实锚：日志里出现"卸下常驻 gemma4:26b（16.1GB）"就是这么来的）。
+        if seat_model in resident_sizes():
+            raise _SkipMemGate()
         import mem_gate
         # 2026-11-30：原按"名字含 9b"拍 9.1GB，其余一律 3.3GB——现役 e4b 实占 12.6GB 会被
         # 当成 3.3GB 送进内存闸，等于闸判了但不设防。改成读策略 cost_gb，读不到才回退。
@@ -713,12 +722,18 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
             else:
                 log("[算力] 连 4B 都装不下（%s）→ 本拍不出稿" % (_d.get("note") or ""))
                 return 3, {"why": "内存不足：" + str(_d.get("note") or verdict)}
+    except _SkipMemGate:
+        log("[算力] %s 已在内存里，直接出稿（不卸、不降档）" % seat_model)
     except Exception as e:
         log("[算力] 内存闸不可用（%s）→ 按本机常驻档保守出稿" % str(e)[:40])
         try:
             seat_model = L._model_for("resident") or "gemma4:12b"
         except Exception:
             seat_model = "gemma4:12b"
+    # 档位可能已经被降过（大档装不下 / swap 越线），需求必须按**最终的**档重算。
+    # 2026-12-01 实锚：need_gb 若沿用降档前的 16.7GB，make_room 会把已经在跑的 26b 也卸掉，
+    # 于是每次出稿都在 26b↔12b 之间来回装卸（白烧两分钟，还让 swap 抖）。
+    need_gb = _seat_need_gb(seat_model)
     deadline = time.time() + budget_s   # 2026-11-27 实锚：无预算时两轮烧了 59 分钟
     # 先打印等待意图：acquire 是阻塞的，若前面没输出，外层工具会当成"卡死"直接杀掉
     # （2026-11-29 实锚：流水跑土星时 5 分钟无输出被 tool 取消，稿子一个字没写）。
