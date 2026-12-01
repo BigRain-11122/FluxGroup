@@ -95,6 +95,7 @@ CASES = [
     ("L1", "env align 环境对齐", "env_align.py", ["--self-test"]),
     ("L1", "fleet doc 文档生成", "fleet_doc.py", ["--self-test"]),
     ("L1", "compute alloc 算力调度", "compute_alloc.py", ["--self-test"]),
+    ("L1", "mac hygiene 本机体检", "mac_hygiene.py", ["--self-test"]),
     ("L1", "brain stress 端点阶梯", "brain_stress.py", ["--mode", "ladder"]),
     ("L1", "quality score 评分器", "quality_score.py", ["--self-test"]),
     ("L1", "self loop 回环", "self_loop.py", ["--self-test"]),
