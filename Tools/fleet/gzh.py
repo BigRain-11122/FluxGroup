@@ -12,6 +12,7 @@
   shift             跑一拍 7x24 班次（launchd 每 15 分钟调它）
   retro             复盘：把台账压成下一轮会读到的结论
   roster            智能体名册：谁在跑、节拍、证据位置（审计 + 一屏）
+  images <目标>     去 Wikimedia/Openverse 找授权明确的真实图（不生成、留空不凑）
 
 <目标> 可以是目录路径，也可以是 slug 的一段（唯一匹配即执行，多匹配会列出来让你选）。
 
@@ -152,6 +153,13 @@ def _do_ready(d):
         steps.append(("gzh_look.py", ("--in", os.path.join(d, "draft.md"), "--fix")))
     steps += [("gzh_images.py", ("--plan", os.path.join(d, "draft.md"))),
               ("gzh_render.py", ("--in", os.path.join(d, "draft.display.md")))]
+    # 出图位之后去专业图库找真实图片（CC0/CC BY 等授权明确者），
+    # 不生成、不编造；找不到就留空并写原因。失败不阻断渲染。
+    try:
+        import gzh_images_fetch as F
+        F.run(d, log=lambda *_: None)
+    except Exception as e:  # noqa: BLE001
+        print("图源检索跳过：%s" % str(e)[:60])
     for script, args in steps:
         rc, out = _sh(script, *args)
         print("%s → rc=%d" % (script, rc))
@@ -172,6 +180,19 @@ def _do_ready(d):
     state.refresh(d, "出发布包 + strict 闸")
     print("strict：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
     return 0 if (ok and r["verdict"] == "PASS") else 1
+
+
+def cmd_images(a):
+    import gzh_images_fetch as F
+    if a.selftest:
+        return F.self_test()
+    d, cand = resolve(a.target, metrics.scan(a.gzh))
+    if not d:
+        return _ambiguity(cand, a.target)
+    m = F.run(d, limit=a.limit, dry_run=a.dry_run)
+    ok = sum(1 for x in m["items"] if x["state"] == "sourced")
+    print("图位 %d｜取到 %d｜留空 %d" % (len(m["items"]), ok, len(m["items"]) - ok))
+    return 0 if ok == len(m["items"]) else 1
 
 
 def cmd_roster(a):
@@ -494,6 +515,13 @@ def main(argv):
     p = sub.add_parser("retro", help="复盘")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_retro)
+
+    p = sub.add_parser("images", help="去专业图库找真实图（不生成）")
+    p.add_argument("target")
+    p.add_argument("--limit", type=int, default=6)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--selftest", action="store_true")
+    p.set_defaults(fn=cmd_images)
 
     p = sub.add_parser("roster", help="智能体名册")
     p.add_argument("--write", action="store_true")

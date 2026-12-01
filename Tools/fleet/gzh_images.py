@@ -16,6 +16,10 @@ CEO 2026-11-29：「配图也要非常讲究 毕竟我是设计师」。
   python3 Tools/fleet/gzh_images.py --plan <draft.md>
   python3 Tools/fleet/gzh_images.py --check <IMAGES.json>
   python3 Tools/fleet/gzh_images.py --self-test
+配图分两步（2026-12-01 起）：
+  ① 本器只出**图位 + 图注 + prompt**（不做 AI 生图）；
+  ② 真实图片由 `gzh_images_fetch.py` 去 Wikimedia Commons / Openverse 找授权明确的图，
+    存 `images/` 并落 `IMAGES-SOURCED.json` 与 `CREDITS.md`；找不到就留空写原因。
 """
 from __future__ import annotations
 

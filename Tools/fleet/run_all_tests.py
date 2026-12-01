@@ -62,6 +62,7 @@ CASES = [
     ("L1", "gzh_shift 7x24 班次（单例/暂停/挑活）", "gzh_shift.py", ["--self-test"]),
     ("L1", "gzh_retro 复盘（零收获入结论）", "gzh_retro.py", ["--self-test"]),
     ("L1", "gzh_roster 智能体名册（执行体/节拍/证据）", "gzh_roster.py", ["--self-test"]),
+    ("L1", "gzh_images_fetch 真实图源（授权/相关性/留空）", "gzh_images_fetch.py", ["--self-test"]),
     ("L1", "eval_trend 训练趋势账", "eval_trend.py", ["--self-test"]),
     ("L1", "seg_policy 按段车道策略", "seg_policy.py", ["--self-test"]),
     ("L1", "train_pipeline 训练后评测", "train_pipeline.py", ["--self-test"]),
