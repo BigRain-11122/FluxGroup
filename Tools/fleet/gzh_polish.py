@@ -212,9 +212,9 @@ def promote_short(md, need=2):
         for sent in re.split(r"(?<=[。！？])", b):
             st = sent.strip()
             words = list(gzh_look.CONCRETE) + list(gzh_look.CONCRETE_EXTRA) + ["代价", "我选", "不是", "而是"]
-            if 10 <= len(st) <= 20 and any(w in st for w in words):
+            if 6 <= len(st) <= 22 and any(w in st for w in words):
                 rest = b.replace(st, "", 1).strip()
-                if len(re.sub(r"\s", "", rest)) >= 20:
+                if len(re.sub(r"\s", "", rest)) >= 8:
                     blocks[i:i + 1] = [rest, st]
                     have += 1
                     moved += 1
@@ -233,7 +233,19 @@ def break_flat_trios(md, gap=4):
         trio = paras[k:k + 3]
         vals = [lens.get(i, 0) for i in trio]
         if min(vals) > 20 and max(vals) - min(vals) <= gap:
-            # 合并前两段：立刻拉开长度差
+            # 把中间那段按句切成不等长的两段（40% 处切），立刻拉开长度差
+            mid = trio[1]
+            sents = re.split(r"(?<=[。！？])", blocks[mid])
+            if len(sents) >= 3:
+                cut = max(1, len(sents) // 3)
+                a_part, b_part = "".join(sents[:cut]).strip(), "".join(sents[cut:]).strip()
+                if len(re.sub(r"\s", "", a_part)) >= 10 and len(re.sub(r"\s", "", b_part)) >= 10:
+                    blocks[mid:mid + 1] = [a_part, b_part]
+                    lens[mid] = len(re.sub(r"\s", "", a_part))
+                    changed += 1
+                    k += 2
+                    continue
+            # 切不动就合并前两段
             a, b2 = trio[0], trio[1]
             blocks[a] = blocks[a].rstrip() + "\n\n" + blocks[b2].lstrip()
             blocks[b2] = ""

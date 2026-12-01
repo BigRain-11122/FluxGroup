@@ -157,7 +157,11 @@ def _do_ready(d):
         if rc != 0:
             ok = False
             print(out[-300:])
+    # 两档都要新鲜：只写 strict 会把 admission 留成旧结论，指标页随即显示"未过闸"
+    a_ = gates.run(d, "admission", write=True)
     r = gates.run(d, "strict", write=True)
+    if a_["verdict"] != "PASS":
+        print("admission：%s（渲染后正文已变，准入要重判）" % a_["verdict"])
     try:
         open(os.path.join(d, "RELEASE.md"), "w", encoding="utf-8").write(_release_md(d))
         print("RELEASE.md → 已生成")

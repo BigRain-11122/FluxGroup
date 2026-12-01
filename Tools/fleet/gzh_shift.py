@@ -138,7 +138,7 @@ def do_write():
     return {"action": "WRITE", "rc": p.returncode, "note": tail[:120]}
 
 
-def stuck_today(limit=1):
+def stuck_today(limit=2):
     """今天已经被打磨过 limit 次仍没起色的稿——本拍不再挑它。
 
     2026-12-01 实锚：不设这个轮转，同一篇「电泳」会被连挑两拍、每拍都是同一批红，
