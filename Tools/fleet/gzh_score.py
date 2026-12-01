@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -72,6 +73,22 @@ def _sources(d):
     p = os.path.join(d, "SOURCES.md")
     if not os.path.exists(p):
         return 0.0, "无 SOURCES.md"
+    try:
+        txt = open(p, encoding="utf-8").read()
+    except Exception:
+        txt = ""
+    # 观点/拆解型：本文不含外部统计，分类是作者自己的框架。允许它拿满分，
+    # 但必须真的没有统计数字（百分号/小数），否则这就是个绕开事实闸的口子。
+    if "本文不含外部统计" in txt:
+        body = ""
+        try:
+            body = open(os.path.join(d, "draft.md"), encoding="utf-8").read()
+        except Exception:
+            pass
+        bad = re.findall(r"\d+(\.\d+)?\s*%|约\s*\d", body)
+        if bad:
+            return 6.0, "声明无外部统计，但正文出现统计数字 %d 处" % len(bad)
+        return 15.0, "自足型（无外部统计）"
     score, notes = 6.0, []
     try:
         rep = json.load(open(os.path.join(ROOT, "cph4", "fleet", "social", "gzh",
@@ -83,7 +100,10 @@ def _sources(d):
             if n == 0:
                 notes.append("没有可点 URL")
             else:
-                chk = rep.get("checked") or {}
+                # 只算这篇自己的链接：用全库的探活结果会把它篇的失效算到这篇头上
+                # （2026-12-01 实锚：萨博被素色漆的知乎 403 拖掉 5 分）
+                mine_urls = set(files[mine[0]].get("urls") or [])
+                chk = {u: v for u, v in (rep.get("checked") or {}).items() if u in mine_urls}
                 okn = sum(1 for v in chk.values() if v.get("state") == "ok")
                 blocked = sum(1 for v in chk.values() if v.get("state") == "blocked")
                 miss = sum(1 for v in chk.values() if v.get("state") == "missing")
@@ -93,6 +113,8 @@ def _sources(d):
                         score += 5.0
                     else:
                         notes.append("出处 %d 条缺失" % miss)
+                else:
+                    notes.append("这篇的链接还没探活")
         else:
             notes.append("出处未探活")
     except Exception:

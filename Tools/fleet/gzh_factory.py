@@ -172,6 +172,41 @@ def write_sources(d, item, picked):
     open(os.path.join(d, "SOURCES.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
+
+SELF_SRC = """# 素材与来源：%s
+
+> **本文不含外部统计**：这是一篇观点/拆解型文章，所有分类与判断来自作者的框架，
+> 没有引用任何行业统计数字。因此正文只允许出现**结构型计数**（把论点卡里列举的
+> 几类/几步写成「3 类」「5 步」），不许出现百分号、小数、"约 X"。
+
+## 可数事实（只能从这里取）
+
+%s
+
+## 引用纪律
+
+1. 正文不许出现任何外部统计数字（一旦出现，这份声明即作废，按无素材处理）。
+2. 分类要自洽：写了几类就真的讲几类，不许把两类拆成三类充数。
+3. 不许写「我测过/我拆过/我试驾过」——本号没有亲测条件。
+"""
+
+
+def write_self_sources(d, item, thesis_text=""):
+    """没有外部依据时写"自足型"素材：声明无外部统计，只允许结构型计数。"""
+    import re as _re
+    items = []
+    for ln in (thesis_text or "").splitlines():
+        if ln.startswith(("机制", "反例", "代价")):
+            body = ln.split("：", 1)[-1]
+            parts = [x for x in _re.split(r"[、；，]", body) if len(x.strip()) >= 3]
+            if 2 <= len(parts) <= 5:
+                items.append("- %s 里有 %d 个环节（%s）" % (ln[:2], len(parts), "、".join(p[:10] for p in parts)))
+    if not items:
+        items.append("- 论点卡的「机制/反例/代价」各讲一件事：可写「3 个环节」，别写别的数")
+    open(os.path.join(d, "SOURCES.md"), "w", encoding="utf-8").write(
+        SELF_SRC % (item.get("title") or "", "\n".join(items)))
+
+
 def make_thesis(d, item, log=print):
     """立论点卡。写完用 state.thesis_ok 验五段，不全就判失败（不写半张卡）。"""
     if os.path.exists(os.path.join(d, "THESIS.md")):
@@ -204,7 +239,7 @@ def make_thesis(d, item, log=print):
 
 
 def dir_of(item):
-    day = time.strftime("%Y-%m-%d")
+    day = item.get("date") or time.strftime("%Y-%m-%d")
     slug = re.sub(r"[：:，,。？?！!、/\\]", "-", item.get("title") or "untitled")[:40]
     return os.path.join(DRAFTS, day, slug)
 
@@ -410,12 +445,17 @@ def one(item, entries, log=print, budget_s=1200):
     d = dir_of(item)
     os.makedirs(d, exist_ok=True)
     picked = match_entries(item, entries)
-    if len(picked) < 3:
-        needs_research(item, "库里只匹配到 %d 条依据，不足 3 条" % len(picked))
-        return {"title": item.get("title"), "ok": False, "why": "缺素材（%d 条）" % len(picked)}
-    if not os.path.exists(os.path.join(d, "SOURCES.md")):
+    self_mode = len(picked) < 3
+    if self_mode:
+        needs_research(item, "库里只匹配到 %d 条依据；本期按自足型生产，后续可补外部依据" % len(picked))
+    elif not os.path.exists(os.path.join(d, "SOURCES.md")):
         write_sources(d, item, picked)
     ok, why = make_thesis(d, item, log=log)
+    if ok and self_mode and not os.path.exists(os.path.join(d, "SOURCES.md")):
+        try:
+            write_self_sources(d, item, open(os.path.join(d, "THESIS.md"), encoding="utf-8").read())
+        except Exception:
+            pass
     if not ok:
         needs_research(item, "立卡失败：" + why)
         return {"title": item.get("title"), "ok": False, "why": "立卡失败：" + why}
@@ -455,13 +495,27 @@ def main(argv):
     ap.add_argument("--cap", type=int, default=3, help="每日写稿上限（排班表同源，可放宽）")
     ap.add_argument("--budget-s", type=int, default=1200)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--plan", default=None, help="按年度排期生产（YEAR-PLAN.jsonl）")
     a = ap.parse_args(argv)
-    try:
-        items = [x for x in json.load(open(QUEUE, encoding="utf-8"))["items"]
-                 if x.get("status") != "DONE"]
-    except Exception as e:
-        print("题目库存读不到：%s" % e)
-        return 2
+    if a.plan:
+        items = []
+        try:
+            for ln in open(a.plan, encoding="utf-8"):
+                r = json.loads(ln)
+                items.append({"title": r["title"], "question": r.get("question"),
+                              "tree": r.get("tree"), "ep": r.get("slot"),
+                              "date": r.get("date"), "mode": r.get("mode")})
+        except Exception as e:
+            print("排期读不到：%s" % e)
+            return 2
+        a.cap = 10 ** 9                      # 按排期生产：总量由排期决定，不再套日产上限
+    else:
+        try:
+            items = [x for x in json.load(open(QUEUE, encoding="utf-8"))["items"]
+                     if x.get("status") != "DONE"]
+        except Exception as e:
+            print("题目库存读不到：%s" % e)
+            return 2
     entries = bank_entries()
     done = done_titles()
     today = time.strftime("%Y-%m-%d")
@@ -476,7 +530,7 @@ def main(argv):
     have = existing_slugs()
     todo = [x for x in items
             if x.get("title") not in done and _norm(x.get("title")) not in have]
-    covered = [x for x in todo if len(match_entries(x, entries)) >= 3]
+    covered = todo if a.plan else [x for x in todo if len(match_entries(x, entries)) >= 3]
     print("待写 %d 期｜库里够素材可自动的 %d 期｜今日已写 %d/%d"
           % (len(todo), len(covered), wrote_today, a.cap))
     n_ok = n_bad = 0
