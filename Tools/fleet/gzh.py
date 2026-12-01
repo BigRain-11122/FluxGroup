@@ -11,6 +11,7 @@
   polish <目标>     定点打磨（删编造/删无源数字/断句/补论点段），改坏自动回滚
   shift             跑一拍 7x24 班次（launchd 每 15 分钟调它）
   retro             复盘：把台账压成下一轮会读到的结论
+  roster            智能体名册：谁在跑、节拍、证据位置（审计 + 一屏）
 
 <目标> 可以是目录路径，也可以是 slug 的一段（唯一匹配即执行，多匹配会列出来让你选）。
 
@@ -171,6 +172,20 @@ def _do_ready(d):
     state.refresh(d, "出发布包 + strict 闸")
     print("strict：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
     return 0 if (ok and r["verdict"] == "PASS") else 1
+
+
+def cmd_roster(a):
+    import gzh_roster as R
+    if a.selftest:
+        return R.self_test()
+    rows, summary = R.audit()
+    doc = R.render(rows, summary)
+    if a.write:
+        open(os.path.join(os.path.dirname(R.ROSTER), "AGENT-ROSTER.md"), "w",
+             encoding="utf-8").write(doc)
+    print("\n".join(doc.splitlines()[:6]))
+    print("汇总：" + "｜".join("%s %d" % (k, v) for k, v in sorted(summary.items())))
+    return 0
 
 
 def cmd_step(a):
@@ -479,6 +494,11 @@ def main(argv):
     p = sub.add_parser("retro", help="复盘")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_retro)
+
+    p = sub.add_parser("roster", help="智能体名册")
+    p.add_argument("--write", action="store_true")
+    p.add_argument("--selftest", action="store_true")
+    p.set_defaults(fn=cmd_roster)
 
     a = ap.parse_args(argv)
     if a.selftest:
