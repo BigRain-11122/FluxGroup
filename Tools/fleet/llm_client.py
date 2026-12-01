@@ -691,16 +691,43 @@ def _local_models():
 
 def _resolve_local(model):
     """座位模型名一致性闸（2026-11-18 迭代项）：名字不在本机 ollama list 就换同族可用档，
-    并印 MODEL-SUBSTITUTED——禁止静默用不存在的模型空打（此前 qwen3.5:4b-mlx 即此病）。"""
+    并印 MODEL-SUBSTITUTED——禁止静默用不存在的模型空打（此前 qwen3.5:4b-mlx 即此病）。
+
+    2026-12-01 实锚：候选名单原写死三个 qwen3.5（现已全部删除），换模型那天这道闸
+    等于什么都换不到，只会印「本机无可替代档」。改成从 LOCAL-MODEL-POLICY 现役档取候选，
+    换模型时只改策略文件、不改代码。
+    """
     names = _local_models()
     if not names or model in names:
         return model
-    for cand in ("qwen3.5:4b", "qwen3.5:9b", "qwen3.5:2b"):
+    for cand in _policy_models():
         if cand in names:
             print("[llm-client] MODEL-SUBSTITUTED %s -> %s" % (model, cand))
             return cand
     print("[llm-client] MODEL-SUBSTITUTED %s -> (本机无可替代档)" % model)
     return model
+
+
+def _policy_models():
+    """策略文件里的现役档，按大→小排：longform/big 优先，再 resident/triage。"""
+    order = ("longform", "big", "resident", "triage")
+    out = []
+    try:
+        d = json.load(open(os.path.join(ROOT, "cph4", "fleet", "LOCAL-MODEL-POLICY.json"),
+                           encoding="utf-8-sig"))
+        duties = d.get("duties") or {}
+        for k in order:
+            m = (duties.get(k) or {}).get("model")
+            if m and m not in out:
+                out.append(m)
+        for v in duties.values():
+            if isinstance(v, dict) and v.get("installed") is not False:
+                m = v.get("model")
+                if m and m not in out:
+                    out.append(m)
+    except Exception:
+        pass
+    return out
 
 
 def main():

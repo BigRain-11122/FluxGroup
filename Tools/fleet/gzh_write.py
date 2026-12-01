@@ -95,6 +95,17 @@ def _swap_used_gb():
         return 0.0
 
 
+def _swap_total_gb():
+    """swap 总量（GB）。上限要按它收口，否则阈值可能永远不可达。"""
+    try:
+        out = subprocess.run(["sysctl", "-n", "vm.swapusage"],
+                             capture_output=True, text=True, timeout=5).stdout
+        m = re.search(r"total\s*=\s*([\d.]+)M", out)
+        return round(float(m.group(1)) / 1024.0, 2) if m else 0.0
+    except Exception:
+        return 0.0
+
+
 def _seat_need_gb(model):
     """这个档要多少内存：读 LOCAL-MODEL-POLICY 里同名的 cost_gb，读不到才按名字粗估。"""
     try:
@@ -136,6 +147,11 @@ def _swap_policy():
         pass
     if _swap_alarm_tripped():
         pol["allow_9b"] = False
+    # 上限必须 ≤ 本机 swap 总量：写死 8GB 的线，在总量 4GB 的机器上永远碰不到，
+    # 等于没有这道闸（2026-12-01 实测同源缺陷，fleet_governor 已同样收口）。
+    total = _swap_total_gb()
+    if total > 0:
+        pol["max_swap_used_gb"] = round(min(float(pol["max_swap_used_gb"]), total * 0.8), 2)
     return pol
 
 
@@ -513,6 +529,8 @@ def _gen_segmented(L, base, seat_model, quadrant, kind, topic, timeout=900, log=
         r = L.generate(
             base + ("\n\n【第二步·只写第 %d 节】小标题「%s」：%s。"
                     "本节写 %d-%d 字，**每段 65-95 字、每段三到五句，不要一句一段**；"
+                    "**每个句子不超过 25 字**，超过就断开成两三个短句（这是硬要求："
+                    "手机上超过 40 字的句子读着累，闸会直接判红）；"
                     "只输出这一节的正文段落；不要写小标题、不要写全文总结、不要写结语、"
                     "不要写下一节的内容。**计数一律用阿拉伯数字**：写「3 层」「5 下」「2 个入口」「7 项功能」，"
                     "不要写「三层」「五下」「两个」；每段至少出现一处这样的计数。%s"
@@ -541,6 +559,23 @@ def _gen_segmented(L, base, seat_model, quadrant, kind, topic, timeout=900, log=
     return {"ok": True, "text": out.strip(), "segments": len(parts)}
 
 
+def _writer_model(L):
+    """写稿该用哪档：策略里的 longform 优先（现役 gemma4:26b），再 big，最后 resident。
+
+    2026-12-01 实锚：原先 `_model_for("gzh_writer")` 里 "gzh_writer" 不是 duties 的键，
+    于是落到 resident（gemma4:12b），与策略写明的「长文/改写＝26b」正好相反——
+    大模型装了却没用上。降档仍由后面的内存闸与 swap 判据决定，不在这里拍。
+    """
+    for seat in ("longform", "big", "resident"):
+        try:
+            m = L._model_for(seat)
+        except Exception:
+            m = None
+        if m:
+            return m
+    return "gemma4:12b"
+
+
 def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
               slug=None, log=print, day=None):
     import gpu_lease
@@ -560,7 +595,10 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
         log("[论点] 缺论点卡（缺 %s）→ 不出稿；先写 %s"
             % ("、".join(_miss), os.path.join(_outdir0, "THESIS.md")))
         return 3, {"why": "缺论点卡：" + "、".join(_miss), "thesis_missing": _miss}
-    seat_model = L._model_for(SEAT)
+    if week is None and os.environ.get("GZH_ALLOW_NO_THESIS") == "1":
+        # 无卡又无周主题：build_prompt 会去取 week["主题"]，这里先挡住而不是崩
+        return 3, {"why": "既没有论点卡也没有周主题，不知道该写什么"}
+    seat_model = _writer_model(L)
     # 2026-11-30：原降档写死 qwen3.5:4b-mlx（已删），降档即调空模型。
     # 降档改成策略里的低内存档，与本机实装一致（现在=gemma4:12b）。
     LOW_SEAT = L._model_for("judge_fast")
@@ -593,8 +631,11 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 log("[算力] 连 4B 都装不下（%s）→ 本拍不出稿" % (_d.get("note") or ""))
                 return 3, {"why": "内存不足：" + str(_d.get("note") or verdict)}
     except Exception as e:
-        log("[算力] 内存闸不可用（%s）→ 按 4B 保守出稿" % str(e)[:40])
-        seat_model = "qwen3.5:4b-mlx"
+        log("[算力] 内存闸不可用（%s）→ 按本机常驻档保守出稿" % str(e)[:40])
+        try:
+            seat_model = L._model_for("resident") or "gemma4:12b"
+        except Exception:
+            seat_model = "gemma4:12b"
     deadline = time.time() + budget_s   # 2026-11-27 实锚：无预算时两轮烧了 59 分钟
     # 先打印等待意图：acquire 是阻塞的，若前面没输出，外层工具会当成"卡死"直接杀掉
     # （2026-11-29 实锚：流水跑土星时 5 分钟无输出被 tool 取消，稿子一个字没写）。
@@ -680,7 +721,10 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 "## 严谨闸 rc=%d\n%s\n## 权威闸 rc=%d\n%s\n"
                 % (d, SEAT, seat_model, rc_s, out_s, rc_r, out_r, rc_a, out_a))
             man = {"date": d, "slug": slug or "main",
-                   "week": week["week"], "week_theme": week["主题"],
+                   # 按论点卡重写时不挂周主题（week=None），这里不能硬取键——
+                   # 2026-12-01 实锚：取 week["week"] 直接抛 NoneType，稿写成了却记不上账
+                   "week": (week or {}).get("week") or "-",
+                   "week_theme": (week or {}).get("主题") or "-",
                    "topic": topic, "quadrant": quadrant, "kind": kind,
                    "writer": "%s/%s" % (SEAT, seat_model), "attempt": i,
                    "chars": len(text),
@@ -769,6 +813,10 @@ def polish_markdown(text, max_heads=4):
     ⑤小标题不超过 max_heads（短篇 3 / 长文 4）。
     """
     text = strip_math(text)
+    # 2026-12-01 实锚：分段生成会把大纲那行「小标题｜这一节说什么」原样抄进正文开头，
+    # 于是小标题变成「图标风格打架会让车变丑｜视觉不统一会让研发效率打折」。
+    # 只在大纲/正文的接缝处清：行首是「≤24 字｜」这种形态就当回声删掉。
+    text = re.sub(r"(?m)^\s*[^\n｜|]{4,24}[｜|][^\n]{0,60}\s*$", "", text)
     lines = (text or "").splitlines()
     out, seen_h1 = [], False
     for ln in lines:
@@ -823,7 +871,18 @@ def polish_markdown(text, max_heads=4):
                 buf += part
         if buf.strip():
             res.append(buf.strip())
-    return "\n".join(res).strip() + "\n"
+    # 2026-12-01 实锚：分段生成会把上一节的收尾句写成下一节的开场句
+    # （「图标风格乱了，设计就没了灵魂。」连出现两次），跨节读起来像卡带。
+    # 完全相同的段落只留第一处；只删重复，不改任何字。
+    seen, dedup = set(), []
+    for ln in res:
+        key = re.sub(r"\s", "", ln)
+        if key and not key.startswith("#"):
+            if key in seen:
+                continue
+            seen.add(key)
+        dedup.append(ln)
+    return "\n".join(dedup).strip() + "\n"
 
 
 def expand_one(path, target=1800, budget_s=300, log=print):
@@ -970,10 +1029,13 @@ def self_test():
         if "疑问句" not in p:
             fails.append("提示词没禁疑问式小标题")
 
-    # 2 席位必须解析到 9B（分算力的落点，解析成 4B 等于没分）
+    # 2 写稿必须落到策略的长文档（现役 gemma4:26b），不许悄悄退回小档。
+    #   断言不写死模型名：换模型只改 LOCAL-MODEL-POLICY，测试跟着策略走。
     import llm_client as L
-    if L._model_for(SEAT) != "qwen3.5:9b-mlx":
-        fails.append("席位 %s 没落到 9B（现在是 %s）" % (SEAT, L._model_for(SEAT)))
+    _want = L._model_for("longform")
+    _got = _writer_model(L)
+    if _want and _got != _want:
+        fails.append("写稿档没落到策略 longform（策略 %s，实得 %s）" % (_want, _got))
 
     # 3 负控：空产出不许被当成出稿成功
     if _looks_done("   "):
@@ -1018,7 +1080,8 @@ def self_test():
         for f in fails:
             print("  -", f, file=sys.stderr)
         return 4
-    print("SELF-TEST OK 7/7（带主题/席位落9B/空白负控/清LaTeX/补写后压回3节/swap 限内不误杀/超限会回落）")
+    print("SELF-TEST OK 7/7（带主题/写稿落策略长文档/空白负控/清LaTeX/补写后压回3节/"
+          "swap 限内不误杀/超限会回落）")
     return 0
 
 

@@ -36,6 +36,13 @@ FIX = {
     "好看": "改句子：开篇压到 ≤40 字并放进一个具体物（车顶/门板/中控/屏幕）；段≤110字；补两处≤20字独立短句；小标题≤12字",
     "读者价值": "补一个可照做的自查、一个适用边界、一句明确取舍",
     "合规": "删绝对化用语与贬损，去掉恐惧营销",
+    # 五条观众门禁的修法。2026-12-01 补：这五条原先只在 panel2 里跑，
+    # 于是出现"我的准入闸判 PASS、观众门禁判 FAIL"两套结论。
+    "读得下去": "拆长段（≤110 字）、把 25 字以上的长句断开、术语换成日常说法",
+    "有观点": "补一句能被反驳的判断，别只描述现象",
+    "跟我有关": "补一个读者自己的场景（提车/洗车/下雨/停车/接孩子）",
+    "不骗人": "删掉无出处的数字与亲历叙述，改成量级或删掉",
+    "有用": "补一个读者今天就能做或能查的动作",
 }
 
 
@@ -111,7 +118,21 @@ def run(d, preset="admission", write=True):
     except Exception:
         pass
 
-    # 5 strict：好看（重排版口径）
+    # 4b 五条观众门禁（读得下去/有观点/跟我有关/不骗人/有用）。
+    # 2026-12-01 实锚：这五条原先只在 panel2 里跑，于是同一篇稿"准入闸 PASS、
+    # 观众门禁 FAIL"——验收第一条就是读得下去，它必须进准入，不能只当顾问。
+    try:
+        import gzh_panel2 as P2
+        body = open(draft, encoding="utf-8").read()
+        for g in P2.gate5(d, body):
+            if g.get("verdict") != "PASS":
+                res["blockers"].append({
+                    "seat": g.get("seat"),
+                    "why": "；".join(g.get("why") or [])[:160],
+                    "fix": FIX.get(g.get("seat"), "按该门禁的输出改")})
+    except Exception:
+        pass
+
     if preset == "strict":
         try:
             import gzh_look
