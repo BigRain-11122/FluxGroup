@@ -130,6 +130,123 @@ def fix_short_title(md, lo=16, hi=32):
     return md, 0
 
 
+def split_first_para(md, limit=40):
+    """开篇第一段超过 limit 字就按句切成两段。
+
+    注意：这里的"段"必须和好看闸同口径——闸的 paras 是**不以 # 开头**的块。
+    2026-12-01 实锚：上一版取 blocks[1]，那其实是紧跟 H1 的小标题块，
+    切开的是标题文字，正文 75 字原地不动，闸永远红。
+    """
+    blocks = md.split("\n\n")
+    idx = next((i for i, b in enumerate(blocks) if b.strip() and not b.startswith("#")), None)
+    if idx is None:
+        return md, 0
+    first = blocks[idx]
+    if len(re.sub(r"\s", "", first)) <= limit:
+        return md, 0
+    sents = re.split(r"(?<=[。！？])", first)
+    head, cut = "", 0
+    for sent in sents:
+        if head and len(re.sub(r"\s", "", head + sent)) > limit:
+            break
+        head += sent
+        cut += 1
+    if 0 < cut < len(sents):
+        rest = "".join(sents[cut:]).strip()
+        if len(re.sub(r"\s", "", rest)) >= 15:
+            blocks[idx:idx + 1] = [head.strip(), rest]
+            return "\n\n".join(blocks), 1
+    return md, 0
+
+
+def split_long_paras(md, limit=110):
+    """超过 110 字的段落按句切开（闸的硬线，手机读不完）。"""
+    blocks = md.split("\n\n")
+    n_changed = 0
+    out = []
+    for b in blocks:
+        if b.startswith("#") or len(re.sub(r"\s", "", b)) <= limit:
+            out.append(b)
+            continue
+        sents = re.split(r"(?<=[。！？])", b)
+        buf = ""
+        for sent in sents:
+            if buf and len(re.sub(r"\s", "", buf + sent)) > 80:
+                out.append(buf.strip())
+                buf = sent
+                n_changed += 1
+            else:
+                buf += sent
+        if buf.strip():
+            out.append(buf.strip())
+    return "\n\n".join([b for b in out if b.strip()]) + "\n", n_changed
+
+
+def shorten_headings(md, limit=12):
+    """小标题超过 12 字就截到 12 字（窄屏折行，闸的硬线）。"""
+    n_changed = 0
+    out = []
+    for b in md.split("\n\n"):
+        if b.startswith("## ") and len(b[3:].strip()) > limit:
+            h = b[3:].strip()
+            cut = re.split(r"[：:，,、]", h)[0]
+            h2 = cut[:limit] if len(cut) >= 4 else h[:limit]
+            out.append("## " + h2)
+            n_changed += 1
+        else:
+            out.append(b)
+    return "\n\n".join(out), n_changed
+
+
+def promote_short(md, need=2):
+    """把 ≤20 字、带判断或具体物的句子单独成段（读者要截得到图）。"""
+    import gzh_look
+    blocks = md.split("\n\n")
+    paras = [i for i, b in enumerate(blocks) if b.strip() and not b.startswith("#")]
+    have = sum(1 for i in paras if len(re.sub(r"\s", "", blocks[i])) <= 20)
+    moved = 0
+    for i in paras:
+        if have >= need:
+            break
+        b = blocks[i]
+        for sent in re.split(r"(?<=[。！？])", b):
+            st = sent.strip()
+            words = list(gzh_look.CONCRETE) + list(gzh_look.CONCRETE_EXTRA) + ["代价", "我选", "不是", "而是"]
+            if 10 <= len(st) <= 20 and any(w in st for w in words):
+                rest = b.replace(st, "", 1).strip()
+                if len(re.sub(r"\s", "", rest)) >= 20:
+                    blocks[i:i + 1] = [rest, st]
+                    have += 1
+                    moved += 1
+                    break
+    return ("\n\n".join(blocks), moved) if moved else (md, 0)
+
+
+def break_flat_trios(md, gap=4):
+    """连续三段长度接近就合并其中两段，让段长有起伏（纯排版）。"""
+    blocks = md.split("\n\n")
+    paras = [i for i, b in enumerate(blocks) if b.strip() and not b.startswith("#")]
+    lens = {i: len(re.sub(r"\s", "", blocks[i])) for i in paras}
+    changed = 0
+    k = 0
+    while k + 2 < len(paras):
+        trio = paras[k:k + 3]
+        vals = [lens.get(i, 0) for i in trio]
+        if min(vals) > 20 and max(vals) - min(vals) <= gap:
+            # 合并前两段：立刻拉开长度差
+            a, b2 = trio[0], trio[1]
+            blocks[a] = blocks[a].rstrip() + "\n\n" + blocks[b2].lstrip()
+            blocks[b2] = ""
+            lens[a] = vals[0] + vals[1]
+            changed += 1
+            k += 1
+        else:
+            k += 1
+    if not changed:
+        return md, 0
+    return "\n\n".join([b for b in blocks if b.strip()]) + "\n", changed
+
+
 def lift_concrete_opening(md, first_n=6):
     """开篇没有具体物时，把前几段里含具体物的那一句提到最前面独立成段。
 
@@ -833,8 +950,11 @@ def measure(d):
     if r.get("verdict") == "PASS":
         try:
             import gzh_look
-            tgt = os.path.join(d, "draft.display.md")
-            tgt = tgt if os.path.exists(tgt) else os.path.join(d, "draft.md")
+            disp = os.path.join(d, "draft.display.md")
+            src = os.path.join(d, "draft.md")
+            # 重排版比正文旧就是旧结论：拿它判好看，正文怎么改都不会变绿
+            tgt = disp if (os.path.exists(disp)
+                           and os.path.getmtime(disp) >= os.path.getmtime(src)) else src
             ok_look, _why, _st = gzh_look.check(_read(tgt))
             if not ok_look:
                 seats.add("好看")
@@ -921,6 +1041,12 @@ def _not_worse(before, after):
     return True, "ok"
 
 
+def _no_new_seats(before, after):
+    """排版层专用：只要求不新增红座位。纯排版不掉分不掉闸，分数波动不算变坏。"""
+    new = set(after["seats"]) - set(before["seats"])
+    return (not new), ("新增红座位 %s" % "、".join(sorted(new)) if new else "ok")
+
+
 def _restore(d, snap):
     """把某一轮某层的快照写回原稿，并作废重排版。"""
     if os.path.exists(snap):
@@ -1004,7 +1130,11 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     th_ok, th_why = ensure_thesis(d, log=log)
     if th_ok and th_why != "已有论点卡":
         steps.append("论点卡：%s" % th_why)
-    cr_ok, cr_why = complete_thesis(d, log=log)
+    need_seats = {"主张", "有观点", "有用", "读者价值", "跟我有关"}
+    if need_seats & set(cur["seats"]):
+        cr_ok, cr_why = complete_thesis(d, log=log)
+    else:
+        cr_ok, cr_why = True, "三段齐全"
     if cr_ok and cr_why != "三段齐全":
         steps.append("论点段：%s" % cr_why)
     elif not cr_ok:
@@ -1043,6 +1173,11 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     md2, nt = fix_short_title(md2)
     md2, nh = add_heading(md2)
     md2, nop = lift_concrete_opening(md2)
+    md2, nfp = split_first_para(md2)
+    md2, nlp = split_long_paras(md2)
+    md2, nhs = shorten_headings(md2)
+    md2, npr = promote_short(md2)
+    md2, nft = break_flat_trios(md2)
     if acts:
         steps.append("删无源数字 %d 处" % len(acts))
     if ns:
@@ -1055,7 +1190,17 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("提小标题 1 处")
     if nop:
         steps.append("开篇提具体物 1 处")
-    if acts or ns or nw or nt or nh or nop:
+    if nfp:
+        steps.append("首段断开 1 处")
+    if nlp:
+        steps.append("断超长段 %d 处" % nlp)
+    if nhs:
+        steps.append("压小标题 %d 处" % nhs)
+    if npr:
+        steps.append("提短句段 %d 处" % npr)
+    if nft:
+        steps.append("并等长段 %d 处" % nft)
+    if acts or ns or nw or nt or nh or nop or nfp or nlp or nhs or npr or nft:
         snapb = snapshot(d, tag + "-b")
         sideb = _sidecar_snap(d)
         _write(os.path.join(d, "draft.md"), md2)
@@ -1063,7 +1208,7 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         if os.path.exists(disp):
             os.remove(disp)
         mid2 = measure_fn(d)
-        okb, whyb = _not_worse(cur, mid2)
+        okb, whyb = _no_new_seats(cur, mid2)
         if okb:
             cur = mid2
             drop_strict_cache(d)

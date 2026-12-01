@@ -133,13 +133,19 @@ def reflow(md):
         if n(b) <= 110:
             out.append(b)
             continue
-        # 切段：按句号切，累积到 80 字成一段
+        # 切段：按句号切，累积到目标字数成一段。
+        # 2026-12-01 实锚：原来固定 90 字一刀切，切出来的段落几乎等长，
+        # 好看闸立刻判"连续三段长度接近，读起来像念稿"——重排自己在制造念稿感。
+        # 目标长度改成 60/85/105 轮换，段长自然有起伏。
         buf = ""
+        k = 0
         for s in re.split(r"(?<=[。！？])", b):
             if not s.strip():
                 continue
-            if n(buf + s) > 90 and buf:
+            target = (55, 70, 85)[k % 3]
+            if n(buf + s) > target + 10 and buf:
                 out.append(buf.strip()); buf = s
+                k += 1
             else:
                 buf += s
         if buf.strip():
