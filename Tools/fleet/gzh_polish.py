@@ -130,6 +130,28 @@ def fix_short_title(md, lo=16, hi=32):
     return md, 0
 
 
+def retitle_to_body(md, lo=16, hi=32):
+    """题文不符时，用正文自己的小标题做副题——标题只能描述正文说什么，不能替它许愿。
+
+    2026-12-01 实锚：「为什么高端车才用 AG：一条镀膜线的账」正文讲的是光学原理，
+    没有一句成本账；不换题就是永远判跑题，换成正文章节才诚实。
+    """
+    lines = md.splitlines()
+    if not lines or not lines[0].startswith("# "):
+        return md, 0
+    title = lines[0][2:].strip()
+    heads = [ln[3:].strip() for ln in lines if ln.startswith("## ")]
+    if not heads:
+        return md, 0
+    base = re.split(r"[：:]", title)[0].strip()
+    for h in heads:
+        for t in (base + "：" + h, h, base + "，就是" + h):
+            if lo <= len(t) <= hi:
+                lines[0] = "# " + t
+                return "\n".join(lines), 1
+    return md, 0
+
+
 def split_first_para(md, limit=40):
     """开篇第一段超过 limit 字就按句切成两段。
 
@@ -1184,6 +1206,11 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     md2, nw = deai_words(md2)
     md2, nt = fix_short_title(md2)
     md2, nh = add_heading(md2)
+    bl_now = {b.get("why") or "" for b in (blockers_of(d) or [])}
+    if any("题文不符" in w for w in bl_now):
+        md2, nrt = retitle_to_body(md2)
+    else:
+        nrt = 0
     md2, nop = lift_concrete_opening(md2)
     md2, nfp = split_first_para(md2)
     md2, nlp = split_long_paras(md2)
@@ -1200,6 +1227,8 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("补副题 1 处")
     if nh:
         steps.append("提小标题 1 处")
+    if nrt:
+        steps.append("按正文换题 1 处")
     if nop:
         steps.append("开篇提具体物 1 处")
     if nfp:
@@ -1212,7 +1241,7 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("提短句段 %d 处" % npr)
     if nft:
         steps.append("并等长段 %d 处" % nft)
-    if acts or ns or nw or nt or nh or nop or nfp or nlp or nhs or npr or nft:
+    if acts or ns or nw or nt or nh or nop or nfp or nlp or nhs or npr or nft or nrt:
         snapb = snapshot(d, tag + "-b")
         sideb = _sidecar_snap(d)
         _write(os.path.join(d, "draft.md"), md2)
