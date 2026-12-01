@@ -200,12 +200,52 @@ def _post(path, payload, timeout=30):
         return json.loads(r.read().decode() or "{}")
 
 
+def _get(path, timeout=10):
+    """GET 请求。/api/ps 只接受 GET，用 POST 会 405。
+
+    2026-12-01 实锚：驻留查询原来走 _post（POST），每次都 405 → 异常被吞 → 返回空列表，
+    于是 make_room 永远认为"没有别的模型"，腾位护栏瞎了，两份模型同时驻留把内存挤到 swap。
+    """
+    req = urllib.request.Request(OLLAMA + path, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode() or "{}")
+
+
 def resident_models():
     try:
-        d = _post("/api/ps", {})
+        d = _get("/api/ps")
         return [m.get("name") for m in d.get("models") or []]
     except Exception:
         return []
+
+
+def resident_sizes():
+    """{模型名: 实占 GB}。用 /api/ps 的 size（含 KV cache），不按策略估值。
+
+    2026-12-01 实锚：gemma4:12b 文件 7.71GB，驻留实占 11.08GB（8192 上下文 + 并发 2 的 KV）。
+    按策略 cost_gb(6.0) 估算会低估一半，腾位判断就错。
+    """
+    out = {}
+    try:
+        d = _get("/api/ps")
+        for m in d.get("models") or []:
+            out[m.get("name")] = round((m.get("size") or 0) / 1e9, 2)
+    except Exception:
+        pass
+    return out
+
+
+def ram_gb():
+    """物理内存，按十进制 GB（1e9）计——与策略 cost_gb、/api/ps 的 size 同口径。
+
+    这台机器 hw.memsize 出来是 34.4（≈32GiB）；不要拿它跟"32"直接比大小，
+    也不要把这里改成 2^30，否则和策略里的 cost_gb 又不是一个单位了。
+    """
+    try:
+        return round(int(subprocess.run(["sysctl", "-n", "hw.memsize"],
+                                        capture_output=True, text=True).stdout.strip()) / 1e9, 1)
+    except Exception:
+        return 34.4
 
 
 def mem_free_mb():
@@ -216,27 +256,44 @@ def mem_free_mb():
         return -1
 
 
-def make_room(seat_model, log=print):
-    """把竞品常驻模型卸掉，给 9B 腾地方。只卸本机能重载的小档，不动 8788 训练服务。
+def make_room(seat_model, need_gb=None, log=print):
+    """腾位：按「这次要装的，和已经在的一起放不放得下」判，不按固定空闲阈值判。
 
-    为什么必须显式卸：Ollama 不会自动为一个大模型挤走小模型，它会两边都留，
-    结果 4B+2B+9B 同时驻留，直接换页——正是 CEO 说的「模型占太多」。
+    2026-12-01 CEO 问「32G 统一内存为什么会触发 swap」，实测答案：
+      gemma4:26b 16.7GB + gemma4:12b 11.1GB + 系统约 6.5GB = 34.3GB > 32GB，
+      每次两档同时驻留就必然溢出 2-3GB —— 正是 swap 里那 3.4GB 的来源。
+    旧实现的毛病：`if 空闲 >= 11500MB: return`，14.7GB 空闲时判"不用腾"，
+    于是 Ollama 把 16.7GB 的模型塞进 14.7GB，剩下的进 swap。
+
+    现在：容量按 hw.memsize 算，允许同时驻留的总量不超过 80%（留系统与文件缓存）。
+    装不下就卸别的模型（embedding 这类小档合计不超限时保留，避免反复冷启）。
     """
+    need = need_gb if need_gb is not None else _seat_need_gb(seat_model)
+    sizes = resident_sizes()
+    others = {m: s for m, s in sizes.items() if m != seat_model}
+    if not others:
+        return []
+    cap = ram_gb() * 0.8
+    total = need + sum(others.values())
+    if total <= cap:
+        # 一起放得下：还要看真正可用的空闲页（inactive 可回收，但别赌）
+        if mem_free_mb() < 0 or mem_free_mb() >= need * 1024:
+            return []
     freed = []
-    if mem_free_mb() >= FREE_NEED_MB:
-        return freed
-    for m in resident_models():
-        if m == seat_model:
-            continue
+    for m in sorted(others, key=lambda x: -others[x]):     # 先卸最大的
+        if need + (sum(others.values()) - sum(others[x] for x in freed)) <= cap:
+            break
         try:
             _post("/api/generate", {"model": m, "keep_alive": 0, "prompt": ""})
             freed.append(m)
-            log("[算力] 卸下常驻 %s（给 %s 让内存）" % (m, seat_model))
+            log("[算力] 卸下常驻 %s（%.1fGB）—— 与 %s 同驻会占 %.1fGB > 上限 %.1fGB"
+                % (m, others[m], seat_model, total, cap))
         except Exception:
             pass
     if freed:
         time.sleep(2)
     return freed
+
 
 
 # ---------------------------------------------------------------- 提示词
@@ -622,6 +679,8 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     # 所以这里不再一见 swap 就降级，改成**按量放行**：单篇 swap 增量超过上限才算"过分"，
     # 超了就记下来、本批回落 4B。判据是可复算的数字，不是"感觉还能扛"。
     swap_policy = _swap_policy()
+    # 需求必须在 try 外先算：mem_gate 不可用时走 except 分支，那里也要用这个数腾位
+    need_gb = _seat_need_gb(seat_model)
     try:
         import mem_gate
         # 2026-11-30：原按"名字含 9b"拍 9.1GB，其余一律 3.3GB——现役 e4b 实占 12.6GB 会被
@@ -675,7 +734,7 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
             log("[算力] 仍拿不到：%s（下一拍再试）" % why2)
             return 3, {"why": "算力让路：" + why2}
     try:
-        make_room(seat_model, log=log)
+        make_room(seat_model, need_gb=need_gb, log=log)
         log("[算力] 席位 %s → %s ｜ 可用内存 %dMB" % (SEAT, seat_model, mem_free_mb()))
         _form = load_form(_outdir0)
         prompt = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form, sources=_src)
