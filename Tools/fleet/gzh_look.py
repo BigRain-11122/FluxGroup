@@ -29,6 +29,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
+# 固定清单之外，还有一类"读者眼前能看见的东西"——工艺稿里最常见的就是它们。
+# 2026-12-01 实锚：「手背沾灰去拿湿漆桶的瞬间，那抹铁锈味比香水更致命」是地道的具体开篇，
+# 却因为"漆桶/铁锈"不在清单里被判"没有具体物"——清单是代理指标，漏词就是误杀。
+CONCRETE_EXTRA = ("漆桶 铁锈 裸铁 酸雨 总成 4S 店 漆膜 钢板 镀层 涂层 玻璃 缝隙 车身 "
+                  "车漆 底漆 面漆 清漆 中涂 电泳 喷枪 烤房 砂纸 抛光 划痕 水渍").split()
+
 CONCRETE = ("车顶 门板 中控 屏幕 方向盘 座椅 接缝 螺丝 雨刮 后视镜 扶手 按键 手套箱 踏板 轮毂 "
             "漆面 玻璃 图标 按钮 菜单 标题 副标题 空调 出风口 氛围灯 仪表 车灯 杯架 手机").split()
 
@@ -70,7 +76,7 @@ def check(md):
     first = paras[0] if paras else ""
     if n(first) > 40:
         why.append("开篇第一段 %d 字，重点被压在下面" % n(first))
-    if not any(w in first for w in CONCRETE):
+    if not any(w in first for w in CONCRETE + CONCRETE_EXTRA):
         why.append("开篇没有具体物（车顶/门板/中控/屏幕…）")
 
     # 好看：首屏与段长

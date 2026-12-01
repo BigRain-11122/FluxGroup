@@ -8,6 +8,9 @@
   plan              调度表（按排班回答此刻能做与不能做）
   gates <目标>      跑闸并落 gates.json（默认 admission，发布判据用 --preset strict）
   step <目标>       对一篇稿执行「下一步」：先验→重排→过闸→出图位→渲染
+  polish <目标>     定点打磨（删编造/删无源数字/断句/补论点段），改坏自动回滚
+  shift             跑一拍 7x24 班次（launchd 每 15 分钟调它）
+  retro             复盘：把台账压成下一轮会读到的结论
 
 <目标> 可以是目录路径，也可以是 slug 的一段（唯一匹配即执行，多匹配会列出来让你选）。
 
@@ -95,6 +98,77 @@ def cmd_gates(a):
     return 0 if r["verdict"] == "PASS" else 1
 
 
+def cmd_polish(a):
+    import gzh_polish as P
+    if a.all or a.only:
+        rows = [r for r in metrics.scan() if r["stage"] in ("DRAFT", "POLISH", "GATED")]
+    else:
+        d, cand = resolve(a.target, metrics.scan(a.gzh))
+        if not d:
+            return _ambiguity(cand, a.target)
+        rows = [{"dir": d}]
+    if a.only:
+        rows = [r for r in rows if a.only in os.path.basename(r["dir"])]
+    green = 0
+    for r in rows:
+        res = P.polish(r["dir"], rounds=a.rounds, budget_s=a.budget)
+        f = res.get("final") or {}
+        print("%-40s %s %.1f %s" % (os.path.basename(r["dir"])[:40], f.get("verdict"),
+                                    f.get("score") or 0, "、".join(f.get("seats") or [])))
+        green += 1 if f.get("verdict") == "PASS" else 0
+    print("过闸 %d / %d" % (green, len(rows)))
+    return 0 if green == len(rows) else 1
+
+
+def cmd_shift(a):
+    import gzh_shift as S
+    if a.status:
+        return S.status()
+    return 0 if S.tick().get("ok") else 1
+
+
+def cmd_retro(a):
+    import gzh_retro as R
+    st = R.analyse()
+    tips = R.lessons(st)
+    if a.json:
+        print(json.dumps({"stats": {k: v for k, v in st.items() if k != "stuck"},
+                          "tips": tips}, ensure_ascii=False, indent=1))
+    else:
+        R.write(st, tips)
+        print("\n".join("%d. %s" % (i + 1, x) for i, x in enumerate(tips)))
+    return 0
+
+
+def _do_ready(d):
+    """GATED → READY：重排 → 图位 → 渲染 → 发布包 → strict 闸。"""
+    ok = True
+    # 顺序不能换：重排版 → 图位 → 渲染。
+    # 2026-12-01 实战实锚：原来直接渲染 draft.display.md，可是重排版要等 GATED 之后
+    # 那道 POLISH 才会生成，于是 READY 一上手就 FileNotFoundError。
+    steps = []
+    if not os.path.exists(os.path.join(d, "draft.display.md")):
+        steps.append(("gzh_look.py", ("--in", os.path.join(d, "draft.md"), "--fix")))
+    steps += [("gzh_images.py", ("--plan", os.path.join(d, "draft.md"))),
+              ("gzh_render.py", ("--in", os.path.join(d, "draft.display.md")))]
+    for script, args in steps:
+        rc, out = _sh(script, *args)
+        print("%s → rc=%d" % (script, rc))
+        if rc != 0:
+            ok = False
+            print(out[-300:])
+    r = gates.run(d, "strict", write=True)
+    try:
+        open(os.path.join(d, "RELEASE.md"), "w", encoding="utf-8").write(_release_md(d))
+        print("RELEASE.md → 已生成")
+    except Exception as e:  # noqa: BLE001
+        ok = False
+        print("RELEASE.md 生成失败：%s" % str(e)[:80])
+    state.refresh(d, "出发布包 + strict 闸")
+    print("strict：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
+    return 0 if (ok and r["verdict"] == "PASS") else 1
+
+
 def cmd_step(a):
     d, cand = resolve(a.target, metrics.scan(a.gzh))
     if not d:
@@ -114,8 +188,23 @@ def cmd_step(a):
         print("没有人可替的动作（等人签/发布，或已隔离）。")
         return 0
     if act == "EDIT":
-        print("产物齐但 strict 判红，要改的是句子（重排与重跑都修不了）：")
-        _print_blockers(g, "strict")
+        # 2026-12-01：EDIT 原来只打印"要改句子"，等于把活交回给人。
+        # 现在先重跑一次 strict（旧结论可能已过期），再走打磨，最后按新结论决定。
+        r = gates.run(d, "strict", write=True)
+        if r["verdict"] == "PASS":
+            return _do_ready(d)
+        print("strict 仍红，交给打磨：")
+        import gzh_polish as P
+        res = P.polish(d, rounds=2, budget_s=a.budget)
+        f = res.get("final") or {}
+        print("打磨：%s｜%.1f 分｜红点 %s"
+              % (f.get("verdict"), f.get("score") or 0, "、".join(f.get("seats") or []) or "无"))
+        r2 = gates.run(d, "strict", write=True)
+        if r2["verdict"] == "PASS":
+            return _do_ready(d)
+        print("仍红在：%s" % ("、".join(sorted({b.get("seat") for b in r2["blockers"]}))))
+        for b in r2["blockers"][:4]:
+            print("  - [%s] %s" % (b.get("seat"), (b.get("why") or "")[:90]))
         return 1
     if act == "RESEARCH":
         print("这篇缺素材（没有 SOURCES.md），现在重写只会编数字：")
@@ -132,11 +221,28 @@ def cmd_step(a):
         for b in r["blockers"][:5]:
             print("  - [%s] %s｜修法：%s" % (b["seat"], b["why"][:70], b["fix"][:50]))
         return 0
-    if act == "POLISH":
+    if act in ("POLISH", "FIX", "EDIT"):
+        # 2026-12-01：这三个动作原来只调 gzh_look --fix（纯重排），
+        # 于是「事实/权威/有观点」这类红永远原地打转。现在统一交给打磨引擎：
+        # 确定性删改 + 补论点段 + 分层验收/回滚。
+        import gzh_polish as P
+        r = P.polish(d, rounds=2, budget_s=a.budget)
+        f = r.get("final") or {}
+        print("打磨：%s｜%.1f 分｜红点 %s"
+              % (f.get("verdict"), f.get("score") or 0,
+                 "、".join(f.get("seats") or []) or "无"))
         rc, out = _sh("gzh_look.py", "--in", os.path.join(d, "draft.md"), "--fix")
-        print(out[-400:])
-        state.refresh(d, "重排")
-        return 0 if rc == 0 else 1
+        print((out or "").strip()[-200:])
+        state.refresh(d, "打磨 + 重排")
+        if f.get("verdict") == "PASS":
+            # 打磨把准入修绿了，旧 strict 也作废了；顺手补跑一次，
+            # 过了就直接出发布包（省一次人工 step）。
+            r2 = gates.run(d, "strict", write=True)
+            aug = state.infer_stage(d)[0]
+            print("strict：%s｜阶段 %s" % (r2["verdict"], aug))
+            if r2["verdict"] == "PASS" and aug in ("GATED", "READY"):
+                return _do_ready(d)
+        return 0 if f.get("verdict") == "PASS" else 1
     if act == "GATED":
         r = gates.run(d, "admission", write=True)
         state.refresh(d, "过闸")
@@ -152,32 +258,7 @@ def cmd_step(a):
         state.refresh(d, "出稿")
         return 0 if rc == 0 else 1
     if act == "READY":
-        ok = True
-        # 顺序不能换：重排版 → 图位 → 渲染。
-        # 2026-12-01 实战实锚：原来直接渲染 draft.display.md，可是重排版要等 GATED 之后
-        # 那道 POLISH 才会生成，于是 READY 一上手就 FileNotFoundError。
-        steps = []
-        if not os.path.exists(os.path.join(d, "draft.display.md")):
-            steps.append(("gzh_look.py", ("--in", os.path.join(d, "draft.md"), "--fix")))
-        steps += [("gzh_images.py", ("--plan", os.path.join(d, "draft.md"))),
-                  ("gzh_render.py", ("--in", os.path.join(d, "draft.display.md")))]
-        for script, args in steps:
-            rc, out = _sh(script, *args)
-            print("%s → rc=%d" % (script, rc))
-            if rc != 0:
-                ok = False
-                print(out[-300:])
-        r = gates.run(d, "strict", write=True)
-        # 发布包：README 式一页纸，人工照它 30 秒能发出去
-        try:
-            open(os.path.join(d, "RELEASE.md"), "w", encoding="utf-8").write(_release_md(d))
-            print("RELEASE.md → 已生成")
-        except Exception as e:  # noqa: BLE001
-            ok = False
-            print("RELEASE.md 生成失败：%s" % str(e)[:80])
-        state.refresh(d, "出发布包 + strict 闸")
-        print("strict：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
-        return 0 if (ok and r["verdict"] == "PASS") else 1
+        return _do_ready(d)
     if act == "FIX":
         print("闸红在来源上，重排修不了。要改的项（每条都带修法）：")
         for b in g.get("blockers") or []:
@@ -376,7 +457,24 @@ def main(argv):
 
     p = sub.add_parser("step", help="对一篇稿执行下一步")
     p.add_argument("target")
+    p.add_argument("--budget", type=int, default=600)
     p.set_defaults(fn=cmd_step)
+
+    p = sub.add_parser("polish", help="定点打磨（可 --all/--only）")
+    p.add_argument("target", nargs="?", default=None)
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--only", default=None)
+    p.add_argument("--rounds", type=int, default=3)
+    p.add_argument("--budget", type=int, default=900)
+    p.set_defaults(fn=cmd_polish)
+
+    p = sub.add_parser("shift", help="跑一拍 7x24 班次")
+    p.add_argument("--status", action="store_true")
+    p.set_defaults(fn=cmd_shift)
+
+    p = sub.add_parser("retro", help="复盘")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_retro)
 
     a = ap.parse_args(argv)
     if a.selftest:

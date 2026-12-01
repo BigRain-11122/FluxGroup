@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 
@@ -52,8 +53,25 @@ def _strip_code(t):
     return re.sub(r"```[\s\S]*?```", "", t)
 
 
-def check(md, mode=None):
-    """返回 (fails, warns, stats)。mode ∈ long/short。"""
+def _self_contained(body, path=None):
+    """这篇是不是自足型：看同目录 SOURCES.md 有没有那句声明，且正文真的没有统计数字。
+
+    声明与正文两边都要成立才算——只凭声明就能免下限，等于给编数字开正门。
+    """
+    if path:
+        sib = os.path.join(os.path.dirname(os.path.abspath(path)), "SOURCES.md")
+        try:
+            if "本文不含外部统计" not in open(sib, encoding="utf-8").read():
+                return False
+        except Exception:
+            return False
+    else:
+        return False
+    return not re.search(r"\d+(?:\.\d+)?\s*(?:%|％|元|万|亿|kWh|km/h|km|ms|TOPS|nits|kg|倍|分贝|dB|Hz|英寸)", body)
+
+
+def check(md, mode=None, path=None):
+    """返回 (fails, warns, stats)。mode ∈ long/short；path 用来找同目录 SOURCES.md。"""
     th = MODES[mode or MODE]
     fails, warns = [], []
     t = _strip_code(md)
@@ -117,8 +135,20 @@ def check(md, mode=None):
     per_k = nums / max(n_chars, 1) * 1000
     stats["num_per_k"] = round(per_k, 1)
     lo, hi = th["num_per_k"]
-    if not (lo <= per_k <= hi):
-        fails.append(f"数字密度 {per_k:.1f} 个/千字，应为 {lo}-{hi}（实测 10-33）")
+    # 自足型（SOURCES.md 明写「本文不含外部统计」）不设下限。
+    # 2026-12-01 实锚：下限 10/千字是为供应链/评测体量出来的，观点稿没有可引用的统计，
+    # 逼它达标只有编数字一条路——与「无出处数字一律判红」直接打架（短篇 11-28 已同理放宽）。
+    # 声明必须可验：有声明但正文仍有统计数字时，由 gzh_score 的素材项把 15 分打到 6 分。
+    if _self_contained(body, path):
+        lo = 0
+    # 2026-12-01 改：下限从 FAIL 降为 WARN。原下限 10/千字来自 42号车库一类供应链媒体
+    # （实测中位 19.8），而设计/观点类媒体（Dezeen 同类）只有 1.3——同一个数字下限套在
+    # 观点稿上就是过拟合，逼出来的只有编数字。上限 40 保留为 FAIL（防堆砌）。
+    if per_k > hi:
+        fails.append(f"数字密度 {per_k:.1f} 个/千字，超过 {hi}（实测 10-33，过密像财报）")
+    elif per_k < lo:
+        warns.append(f"数字密度 {per_k:.1f} 个/千字，偏低（非硬性：观点稿天然少数字，"
+                     f"真实供应链媒体中位约 {lo}）")
 
     # LaTeX 数学标记：正文里出现 $…$ 会在公众号里原样显示成美元符号，
     # 且会把数字统计打断。2026-11-29 实锚：4B 写 `$1.5$ 英寸`、`$10\%$`。
@@ -278,7 +308,18 @@ def self_test():
     expect_red("段落超长", BAD_PARA)
     expect_red("结尾喊口号", BAD_END)
     expect_red("小标题疑问句", BAD_QHEAD)
-    expect_red("数字密度不足", BAD_NUM)
+    expect_red("数字密度过高", GOOD + "\n\n" + "、".join(["%d 项 %d 处" % (i, i * 7) for i in range(1, 40)]) + "。\n")
+    # 密度偏低只提示不判错（2026-12-01 改因见 check 内注释）：全篇无数字必须是 WARN
+    low = GOOD.replace("3 步", "三步").replace("7 个", "七个").replace("60.5 度", "六十度")
+    low = low.replace("48 度", "四十八度").replace("600 元", "六百元").replace("7500 元", "七千五百元")
+    low = low.replace("3000 元", "三千元").replace("2000 元", "两千元").replace("4000 元", "四千元")
+    low = low.replace("15%", "一成多").replace("70%", "大部分").replace("4.5:1", "四点五比一")
+    low = re.sub(r"\d+", "几", low)
+    f_low, w_low, _ = check(low)
+    if any("数字密度" in x for x in f_low):
+        fails.append("负控[密度偏低] 仍判 FAIL（应降为 WARN）")
+    if not any("数字密度" in x for x in w_low):
+        fails.append("负控[密度偏低] 连 WARN 都没有（等于没测）")
     expect_red("残留 LaTeX", GOOD.replace("3 步", "$3$ 步", 1))
     # 2026-11-29 实锚：题目是清漆，正文整篇讲图标动效/色阶，三闸全过
     expect_red("题文不符", GOOD.replace("海豹06", "深色模式").replace("秦PLUS", "色阶")
@@ -302,7 +343,24 @@ def self_test():
     if not f_long:
         fails.append("负控[短评冒充长文] long 模式竟判绿（两模式阈值没分开）")
 
-    print(f"SELF-TEST OK 10/10  (好稿 {s['chars']} 字 / 段中位 {s.get('para_median')} / 数字 {s.get('num_per_k')}/千字)")
+    # 自足型双向负控（2026-12-01）：声明+零统计→免密度下限；声明+有统计→不认声明。
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        dp = os.path.join(td, "draft.md")
+        open(dp, "w", encoding="utf-8").write(GOOD)
+        # ① 无声明：自足判定必须是假（不许默认为真）
+        if _self_contained("正文没有统计数字。", dp):
+            fails.append("负控[无声明] 竟判成自足型")
+        # ② 有声明、正文仍带百分比：仍不许判自足（否则声明成了编数字的正门）
+        open(os.path.join(td, "SOURCES.md"), "w", encoding="utf-8").write(
+            "本文不含外部统计：只讲框架。\n")
+        if _self_contained("热效率提升 23%。", dp):
+            fails.append("负控[声明+统计] 竟免了密度下限")
+        # ③ 有声明、正文真没有统计：这才算自足型
+        if not _self_contained("清漆不平，光就散，蹲下就能看出来。", dp):
+            fails.append("正控[声明+零统计] 没被判成自足型")
+
+    print(f"SELF-TEST OK 11/11  (好稿 {s['chars']} 字 / 段中位 {s.get('para_median')} / 数字 {s.get('num_per_k')}/千字)")
     return 0
 
 
@@ -318,7 +376,7 @@ def main():
     if not a.inp:
         ap.print_help(); return 1
     md = open(a.inp, encoding="utf-8").read()
-    fails, warns, stats = check(md, mode=a.mode)
+    fails, warns, stats = check(md, mode=a.mode, path=a.inp)
     print(f"统计: {stats}")
     for w in warns:
         print(f"WARN  {w}")

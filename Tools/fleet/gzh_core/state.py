@@ -140,9 +140,38 @@ def gate_verdict(d, preset):
         g = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
     except Exception:
         return None, []
+    # 结论必须新鲜：闸结论比正文/论点卡/素材还旧，就当没跑过。
+    # 2026-12-01 实锚：打磨把准入修绿后，gates.json 里还留着打磨前的 strict 红，
+    # runner 因此一直派 EDIT、走不到 READY——旧结论比没有结论更坏。
+    try:
+        gj = os.path.getmtime(os.path.join(d, "gates.json"))
+        for name in ("draft.md", "draft.display.md", "THESIS.md", "SOURCES.md"):
+            fp = os.path.join(d, name)
+            if os.path.exists(fp) and os.path.getmtime(fp) > gj + 0.5:
+                return None, []
+    except Exception:
+        pass
     presets = g.get("presets")
+
+    def _fresh(ts):
+        """这一档的结论写于 ts；正文/论点卡/素材若比它新，结论就作废。"""
+        import datetime as _dt
+        if not ts:
+            return True          # 老文件没写 ts：判不了新鲜度，按原样认（兼容旧结论）
+        try:
+            t = _dt.datetime.fromisoformat(ts).timestamp()
+        except Exception:
+            return True
+        for name in ("draft.md", "draft.display.md", "THESIS.md", "SOURCES.md"):
+            fp = os.path.join(d, name)
+            if os.path.exists(fp) and os.path.getmtime(fp) > t + 1.0:
+                return False
+        return True
+
     if isinstance(presets, dict) and preset in presets:
         e = presets[preset] or {}
+        if not _fresh(e.get("ts")):
+            return None, []
         return e.get("verdict"), e.get("blockers") or []
     if g.get("preset") == preset:
         return g.get("verdict"), g.get("blockers") or []

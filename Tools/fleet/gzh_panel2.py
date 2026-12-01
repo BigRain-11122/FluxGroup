@@ -88,7 +88,9 @@ def gate_opinion(body):
 
 def gate_mine(body):
     """跟我有关：要么一个日常场景，要么三处以上具体物。"""
-    scene = re.search(r"提车|洗车|下雨|停车 |停车，|跑高速|接孩子|倒车|上车|夜里开车", body)
+    # 2026-12-01 修：原来只认「停车 」带空格和「停车，」，正文写「停车位/停车时」全漏，
+    # 而同一个词的其它写法（提车/洗车）都不带空格——这是正则里的笔误，不是判据严。
+    scene = re.search(r"提车|洗车|下雨|停车|跑高速|接孩子|倒车|上车|夜里开车", body)
     n_concrete = sum(1 for w in CONCRETE if w in body)
     if scene or n_concrete >= 3:
         return True, []
@@ -112,8 +114,11 @@ def gate_honest(d):
 
 
 def gate_actionable(body):
+    # 2026-12-01 修：原正则要求「你可以」后紧跟动词，而模型写的
+    # 「你可以在操作中控屏幕时不断切换菜单」是合格动作却被判红——把判据放宽到
+    # 「你可以…（10 字内出现动词）」，不是放松要求，是修掉判据的字面匹配。
     step = bool(re.search(r"(^|\n)\s*(\d[.、)]|第[一二三四五]步)", body)) or \
-        bool(re.search(r"你可以(自己)?(量|试|查|看|摸)|照着|自己验|下次.{0,6}(看|摸|试)", body))
+        bool(re.search(r"你可以(自己)?[^。]{0,10}(量|试|查|看|摸|换|滑|照|算)|照着|自己验|下次.{0,6}(看|摸|试)", body))
     return step, ([] if step else ["读完不知道能做什么：缺一个自己能验/能做的动作"])
 
 
