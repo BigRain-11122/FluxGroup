@@ -209,7 +209,7 @@ def candidates(only=None, include_done=False):
     return out
 
 
-def reopt_one(r, log=print, attempts=2, budget_s=900):
+def reopt_one(r, log=print, attempts=2, budget_s=900, force=False):
     d = r["dir"]
     before = {"stage": r["stage"], "verdict": r.get("verdict"),
               "chars": _chars(os.path.join(d, "draft.md"))}
@@ -217,6 +217,16 @@ def reopt_one(r, log=print, attempts=2, budget_s=900):
         ok, why = extract_thesis(d, log=log)
         if not ok:
             return {"dir": d, "ok": False, "why": "立卡失败：" + why, "before": before}
+    # 没素材不许重写：2026-12-01 实测 4 篇重写里挂掉的 3 篇全是无 SOURCES.md 的稿，
+    # 结构闸要每千字 10-40 个数字、事实闸又禁无出处数字，只能靠素材同时满足。
+    if not os.path.exists(os.path.join(d, "SOURCES.md")) and not force:
+        rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "dir": d, "ok": False,
+               "why": "缺素材（SOURCES.md）：先补来源再重写，否则只会编数字",
+               "before": before}
+        ledger_append(rec)
+        log("[跳过] %s｜缺 SOURCES.md，先补素材（--force 可强制重写）"
+            % os.path.basename(d)[:28])
+        return rec
     backup(d)
     topic = topic_of(d)
     quad = quadrant_of(d)
@@ -340,7 +350,7 @@ def main(argv):
         if a.dry_run:
             continue
         try:
-            rec = reopt_one(r, attempts=a.attempts, budget_s=a.budget_s)
+            rec = reopt_one(r, attempts=a.attempts, budget_s=a.budget_s, force=a.force)
             ok += 1 if rec.get("ok") else 0
             bad += 0 if rec.get("ok") else 1
         except Exception as e:  # noqa: BLE001

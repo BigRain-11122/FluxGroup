@@ -90,22 +90,34 @@ def shift(hour, path=None):
     return {"name": "未排班", "mode": "light", "gpu_min": 0}
 
 
-def next_action(stage, blockers=None, has_gate=True, strict=None):
-    """阶段决定动作，但三处例外都由证据决定，不靠猜：
+def next_action(stage, blockers=None, has_gate=True, strict=None, has_sources=True):
+    """阶段决定动作，但四处例外都由证据决定，不靠猜：
 
     TRIAGE  稿子在 DRAFT 却还没有 gates.json——先花一次 CPU 把它验一遍，
             再决定是重排还是补来源。直接派 POLISH 是拿改写成本赌"应该没大问题"。
     FIX     已验过、且红在事实/权威上——重排修不了编造，得改内容。
     EDIT    GATED 但 strict 已经判红——产物齐了还要改字（开篇/短句/标题都是句子的事），
             此时再派 READY 只会把同一个红重复跑一遍。
+    RESEARCH 没素材就写——没有可引用的事实，模型只能编数字。2026-12-01 实测：
+            4 篇重写里挂掉的 3 篇全是无 SOURCES.md 的稿；而结构闸要每千字 10-40 个
+            数字、事实闸又禁无出处数字，两个要求只能靠同一份素材同时满足。
     """
     act = ACTIONS.get(stage, "NONE")
+    if act in ("WRITE", "POLISH") and not has_sources:
+        return "RESEARCH"
     if act == "POLISH":
         if not has_gate:
             return "TRIAGE"
         seats = {b.get("seat") for b in (blockers or [])}
         if seats & SOURCE_SEATS:
             return "FIX"
+    # POLISH 阶段的默认动作是"去过闸"；可它已经验过且红了，再跑一遍闸只是空转。
+    # 按红点分流：来源类→补素材/改内容；格式类→重排；其余→交人看一眼。
+    if act == "GATED" and has_gate and blockers:
+        seats = {b.get("seat") for b in (blockers or [])}
+        if seats & SOURCE_SEATS:
+            return "RESEARCH" if not has_sources else "FIX"
+        return "POLISH"
     if act == "READY" and strict == "FAIL":
         return "EDIT"
     return act
@@ -128,7 +140,8 @@ def plan_actions(rows, hour, written_today=0, path=None, gov_path=None):
     do, wait = [], []
     for r in rows:
         act = next_action(r["stage"], r.get("blockers"),
-                          has_gate=r.get("verdict") is not None, strict=r.get("strict"))
+                          has_gate=r.get("verdict") is not None, strict=r.get("strict"),
+                          has_sources=r.get("sources", True))
         if act == "NONE":
             continue
         why = ""
@@ -180,6 +193,11 @@ def self_test():
         fails.append("strict 已红的稿还在派 READY（会原地打转）")
     if next_action("GATED", [], strict="PASS") != "READY":
         fails.append("两档都过的稿没派 READY")
+    # ②''' 没素材先补素材，不许直接写（会编数字）
+    if next_action("THESIS", has_sources=False) != "RESEARCH":
+        fails.append("没素材的稿被直接派去写（只能编数字）")
+    if next_action("THESIS", has_sources=True) != "WRITE":
+        fails.append("有素材的稿没派写")
 
     # ③ 排班口径：用临时排班表，验证 heavy/light 的差别真实存在
     with tempfile.TemporaryDirectory() as td:

@@ -72,6 +72,9 @@ def scan(path=None):
                 "verdict": adm if adm is not None else gates.get("verdict"),
                 "adm": adm, "strict": strict, "preset": gates.get("preset"),
                 "blockers": bl,
+                # 有没有素材（SOURCES.md）。没素材等于没有可引用的事实，
+                # 重写只会编数字——2026-12-01 实测：4 篇重写里挂掉的 3 篇全是无素材稿。
+                "sources": os.path.exists(os.path.join(d, "SOURCES.md")),
             })
     return out
 

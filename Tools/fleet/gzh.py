@@ -107,7 +107,8 @@ def cmd_step(a):
         pass
     adm, _ = state.gate_verdict(d, "admission")
     strict, _ = state.gate_verdict(d, "strict")
-    act = runner.next_action(st, g.get("blockers"), has_gate=bool(g), strict=strict)
+    act = runner.next_action(st, g.get("blockers"), has_gate=bool(g), strict=strict,
+                             has_sources=os.path.exists(os.path.join(d, "SOURCES.md")))
     print("目录：%s｜阶段 %s｜动作 %s" % (os.path.relpath(d, ROOT), st, act))
     if act == "NONE":
         print("没有人可替的动作（等人签/发布，或已隔离）。")
@@ -115,6 +116,13 @@ def cmd_step(a):
     if act == "EDIT":
         print("产物齐但 strict 判红，要改的是句子（重排与重跑都修不了）：")
         _print_blockers(g, "strict")
+        return 1
+    if act == "RESEARCH":
+        print("这篇缺素材（没有 SOURCES.md），现在重写只会编数字：")
+        print("  1. 先检索 3-8 条带出处的可引用事实，写进 %s" % os.path.join(d, "SOURCES.md"))
+        print("  2. 每条给「结论 + 出处编号」，有分歧要写明两种说法都存在")
+        print("  3. 末尾写来源清单（可点 URL），出处本身也要能打开")
+        print("  4. 写完再跑一次 step，才会派去重写")
         return 1
     if act == "TRIAGE":
         r = gates.run(d, "admission", write=True)
