@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/**
+ * 三层测试闭环统一入口
+ *   node test/run-all.mjs --level unit       每轮（规则回归 + unit/）
+ *   node test/run-all.mjs --level block      每大块（unit + integration/ + e2e/）
+ *   node test/run-all.mjs --level milestone  每里程碑（全部 + load/ + chaos/）
+ * 参数：
+ *   --quiet   只输出结论
+ * 退出码：0 全绿；1 有失败；2 参数错
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const QUIET = process.argv.includes('--quiet');
+const levelArg = (process.argv.find(a => a.startsWith('--level=')) || '').split('=')[1]
+  || (() => { const i = process.argv.indexOf('--level'); return i >= 0 ? process.argv[i + 1] : 'unit'; })();
+
+const LEVELS = ['unit', 'block', 'milestone'];
+if (!LEVELS.includes(levelArg)) { console.error('level 必须是 unit|block|milestone'); process.exit(2); }
+
+const say = (...a) => { if (!QUIET) console.log(...a); };
+const results = [];
+
+function runFile(file, label) {
+  try {
+    const out = execFileSync('node', [file], { cwd: ROOT, encoding: 'utf8', timeout: 300000 });
+    const ok = !/failed|FAIL/.test(out) || /0 failed/.test(out);
+    results.push({ label, file, ok, out });
+  } catch (e) {
+    results.push({ label, file, ok: false, out: String((e.stdout || '') + (e.stderr || '') || e.message) });
+  }
+}
+
+function scan(dir, filter) {
+  const abs = path.join(__dirname, dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs.readdirSync(abs)
+    .filter(f => f.endsWith('.mjs') && !(filter && !filter(f)))
+    .map(f => path.join(dir, f));
+}
+
+// L1：规则回归 + unit/
+runFile(path.join(__dirname, 'run-tests.mjs'), 'L1 规则回归');
+for (const f of scan('unit')) runFile(f, 'L1 ' + f);
+
+// L2
+if (levelArg === 'block' || levelArg === 'milestone') {
+  for (const f of scan('integration')) runFile(f, 'L2 ' + f);
+  for (const f of scan('e2e')) runFile(f, 'L2 ' + f);
+}
+
+// L3
+if (levelArg === 'milestone') {
+  for (const f of scan('load')) runFile(f, 'L3 ' + f);
+  for (const f of scan('chaos')) runFile(f, 'L3 ' + f);
+}
+
+const fail = results.filter(r => !r.ok);
+if (!QUIET) {
+  for (const r of results) say(`${r.ok ? '✓' : '✗'} ${r.label}`);
+}
+// 汇总行始终输出（供 judge 解析）
+console.log(`[${levelArg}] ${results.length} 组 · ${results.length - fail.length} 通过 · ${fail.length} 失败`);
+if (fail.length) {
+  for (const r of fail) console.log(`  ✗ ${r.label}\n${r.out.split('\n').slice(-8).join('\n')}`);
+}
+process.exitCode = fail.length ? 1 : 0;

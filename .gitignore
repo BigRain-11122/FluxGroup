@@ -1,0 +1,51 @@
+# ── 凭据与本地配置（绝不入库）──
+*.properties
+*.key
+*.pem
+.env
+.env.*
+secrets/
+credentials/
+
+# ── Codely 本地状态 ──
+.codely-cli/
+
+# ── 运行状态与备份（本地，不入库）──
+world/ugc/work/loop/backup-*/
+world/ugc/work/loop/auto-runs/
+world/ugc/work/loop/*.lock
+world/ugc/work/loop/STOP
+world/ugc/work/loop/ALERT.md
+world/ugc/work/loop/HEARTBEAT.json
+world/ugc/work/loop/STATUS.md
+world/ugc/work/loop/STATE.json
+world/ugc/work/loop/LOG.jsonl
+world/ugc/work/loop/AUTO-LOG.jsonl
+*.log
+*.tmp
+
+# ── 截图与媒体（体积大，按需另存）──
+world/ugc/shots/
+**/shots/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.wav
+*.mp3
+
+# ── 依赖与构建产物 ──
+node_modules/
+dist/
+build/
+*.zip
+*.exe
+
+# ── 第三方 vendor（按需单独管理）──
+demo-voxel-art/vendor/
+demo-silicon-city/vendor/
+
+# ── 系统 ──
+Thumbs.db
+desktop.ini
