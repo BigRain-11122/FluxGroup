@@ -532,8 +532,13 @@ def _gen_segmented(L, base, seat_model, quadrant, kind, topic, timeout=900, log=
                     "**每个句子不超过 25 字**，超过就断开成两三个短句（这是硬要求："
                     "手机上超过 40 字的句子读着累，闸会直接判红）；"
                     "只输出这一节的正文段落；不要写小标题、不要写全文总结、不要写结语、"
-                    "不要写下一节的内容。**计数一律用阿拉伯数字**：写「3 层」「5 下」「2 个入口」「7 项功能」，"
-                    "不要写「三层」「五下」「两个」；每段至少出现一处这样的计数。%s"
+                    "不要写下一节的内容。"
+                    "**数字只准写成「3 层」「5 道」「2 个入口」「7 项功能」「2003 年」这类计数**；"
+                    "**禁止百分号、禁止小数、禁止「约/高达/超过」后接数字、禁止任何统计值**——"
+                    "这些会被事实闸判红，整篇作废。"
+                    "**每段至少 2 处这样的计数，全部从论点卡里可数的事来**"
+                    "（层数、工序道数、检查处数、年份、步骤数、次数），"
+                    "结构闸按真人语料要求每千字 10-40 个数字，靠这类计数满足，不靠统计数据。%s"
                     % (i + 1, h, desc, per_lo, per_hi, prev)),
             cls=SEAT, model=seat_model, keep_alive="20m",
             num_predict=1800, timeout=min(600, timeout), think=False)
@@ -615,12 +620,21 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
         _d = mem_gate.decide(need_gb)
         verdict = str(_d.get("verdict") or "")
         if verdict != "OK" and need_gb >= 9.0 and swap_policy["allow_9b"]:
-            if _swap_used_gb() > swap_policy["max_swap_used_gb"]:
-                log("[算力] 大档放行条件不满足：swap 已用 %.1fGB > 上限 %.1fGB → 降档 %s"
-                    % (_swap_used_gb(), swap_policy["max_swap_used_gb"], LOW_SEAT))
+            # swap 高 ≠ 装不下：swap 用过的页不会自动回落，只看它会永久降档。
+            # 所以必须再加一条"内存真的不够"才降档（2026-12-01 实锚：swap 卡在 3.46GB
+            # 不再涨，而空闲内存 5GB，26b 其实还能上）。
+            _tight = mem_free_mb() < need_gb * 1024 * 0.9
+            if _swap_used_gb() > swap_policy["max_swap_used_gb"] and _tight:
+                log("[算力] 大档放行条件不满足：swap 已用 %.1fGB > 上限 %.1fGB 且空闲 %dMB < %.0fGB"
+                    " → 降档 %s"
+                    % (_swap_used_gb(), swap_policy["max_swap_used_gb"], mem_free_mb(),
+                       need_gb * 0.9, LOW_SEAT))
                 seat_model = LOW_SEAT
+            elif _swap_used_gb() > swap_policy["max_swap_used_gb"]:
+                log("[算力] swap 已用 %.1fGB 超上限，但空闲 %dMB 够装 %.1fGB → 仍用大档"
+                    % (_swap_used_gb(), mem_free_mb(), need_gb))
             else:
-                log("[算力] 9B：内存闸判 %s，但 CEO 令允许适度 swap（现用 %.1fGB / 上限 %.1fGB）→ 仍用 9B"
+                log("[算力] 大档：内存闸判 %s，但 CEO 令允许适度 swap（现用 %.1fGB / 上限 %.1fGB）→ 仍用"
                     % (verdict, _swap_used_gb(), swap_policy["max_swap_used_gb"]))
         elif verdict != "OK":
             if need_gb >= 9.0:
@@ -833,6 +847,27 @@ def polish_markdown(text, max_heads=4):
             else:
                 seen_h1 = True
         out.append(t)
+
+    # 2026-12-01 实锚：模型会把标题原样再当正文写一遍，而且同一个小标题连出两次
+    # （读者看到的就是「标题—小标题—标题—同一个小标题」四行）。机械清：
+    # ①正文里与一级标题完全相同的行删掉 ②相邻重复的小标题只留一个。
+    _title = ""
+    for ln in out:
+        if ln.startswith("# "):
+            _title = re.sub(r"\s", "", ln[2:])
+            break
+    _t1, _o1, _last_head = [], [], None
+    for ln in out:
+        key = re.sub(r"\s", "", ln)
+        if not ln.startswith("#") and _title and key == _title:
+            continue
+        if ln.startswith("## "):
+            # 相邻重复要跨空行比较：小节之间总有空行，只看上一行抓不到
+            if _last_head is not None and _last_head == key:
+                continue
+            _last_head = key
+        _o1.append(ln)
+    out = _o1
 
     # 小标题上限：超出的把标题降成普通段（正文一字不少，只是不再分节）。
     # 实测模型稳定写 5-6 节。**上限必须取短评门槛（1-3）而不是长文门槛（3-4）**：

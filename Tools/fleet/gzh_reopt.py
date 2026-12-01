@@ -180,7 +180,9 @@ def ledger_read():
             if not ln:
                 continue
             r = json.loads(ln)
-            if r.get("ok"):
+            # 只认"准入闸 PASS"为已完成；旧口径的 ok=True（变长了）不算，
+            # 否则那些"更长但闸红"的稿会被永久跳过。
+            if (r.get("after") or {}).get("verdict") == "PASS":
                 seen[r["dir"]] = r
     except Exception:
         pass
@@ -245,7 +247,9 @@ def reopt_one(r, log=print, attempts=2, budget_s=900):
     rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "dir": d, "topic": topic,
            "model": W._writer_model(L), "rc": rc, "sec": round(time.time() - t0, 1),
            "before": before, "after": after, "seats": adv,
-           "ok": g["verdict"] == "PASS" or (after["chars"] or 0) > (before["chars"] or 0)}
+           # 只有准入闸 PASS 才算做成了。2026-12-01 实锚：原先写"变长了算成功"，
+           # 于是"更长但闸红"的稿被当已完成，下次直接跳过，永远不返工。
+           "ok": g["verdict"] == "PASS"}
     ledger_append(rec)
     log("[结果] %s｜%s → %s｜%d → %d 字｜闸 %s%s"
         % (os.path.basename(d)[:26], before["stage"], after["stage"],
