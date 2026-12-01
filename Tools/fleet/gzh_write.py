@@ -526,11 +526,19 @@ def _gen_segmented(L, base, seat_model, quadrant, kind, topic, timeout=900, log=
     for i, (h, desc) in enumerate(heads):
         prev = ("\n【承接】上一节最后一段是：「%s」——本节开头要接着它往下说，"
                 "不许重复它的句子，也不许重新开场。" % parts[-1][-120:]) if parts else ""
+        # 2026-12-01 实战实锚：各节互相不知道对方写了什么，于是第 2 节把第 1 节的
+        # 「4 层/5 层」整段重讲一遍。把前面已写的小标题与开头句子列出来，明确禁重复。
+        done = ""
+        if i > 0:
+            _prev = "；".join("%s（开头：%s）" % (heads[j][0], (parts[j][:40] or "").replace("\n", " "))
+                              for j in range(i))
+            done = ("\n【已经讲过、本节不许再讲一遍】%s。要往前推进，不要回到它们的内容上。" % _prev)
         r = L.generate(
             base + ("\n\n【第二步·只写第 %d 节】小标题「%s」：%s。"
                     "本节写 %d-%d 字，**每段 65-95 字、每段三到五句，不要一句一段**；"
-                    "**每个句子不超过 25 字**，超过就断开成两三个短句（这是硬要求："
-                    "手机上超过 40 字的句子读着累，闸会直接判红）；"
+                    "**每句 15-40 字**，超过 45 字必须断开（手机上太长读着累，闸会判红）；"
+                    "但**不要把句子砍成「它没有…。它也没有…。」这种同主语碎句**——"
+                    "该用逗号、分号连起来的地方要连，读起来才像人写的；"
                     "只输出这一节的正文段落；不要写小标题、不要写全文总结、不要写结语、"
                     "不要写下一节的内容。"
                     "**数字只准写成「3 层」「5 道」「2 个入口」「7 项功能」「2003 年」这类计数**；"
@@ -538,8 +546,8 @@ def _gen_segmented(L, base, seat_model, quadrant, kind, topic, timeout=900, log=
                     "这些会被事实闸判红，整篇作废。"
                     "**每段至少 2 处这样的计数，全部从论点卡里可数的事来**"
                     "（层数、工序道数、检查处数、年份、步骤数、次数），"
-                    "结构闸按真人语料要求每千字 10-40 个数字，靠这类计数满足，不靠统计数据。%s"
-                    % (i + 1, h, desc, per_lo, per_hi, prev)),
+                    "结构闸按真人语料要求每千字 10-40 个数字，靠这类计数满足，不靠统计数据。%s%s"
+                    % (i + 1, h, desc, per_lo, per_hi, prev, done)),
             cls=SEAT, model=seat_model, keep_alive="20m",
             num_predict=1800, timeout=min(600, timeout), think=False)
         body = (r.get("text") or "").strip() if r.get("ok") else ""
@@ -593,6 +601,8 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
     # 判成"缺论点卡"拒绝出稿（2026-11-30 实锚）。
     _d0 = (day.isoformat() if hasattr(day, "isoformat") else day) or date.today().isoformat()
     _outdir0 = os.path.join(DRAFTS, _d0) if not slug else os.path.join(DRAFTS, _d0, slug)
+    # 素材与来源：有 SOURCES.md 才允许引用数字（2026-12-01 补，见 load_sources）
+    _src = load_sources(_outdir0)
     thesis, _miss = load_thesis(_outdir0)
     if _miss:
         thesis = None   # 缺一段就当没有卡，别让半个字典漏到提示词里
@@ -668,7 +678,7 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
         make_room(seat_model, log=log)
         log("[算力] 席位 %s → %s ｜ 可用内存 %dMB" % (SEAT, seat_model, mem_free_mb()))
         _form = load_form(_outdir0)
-        prompt = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form)
+        prompt = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form, sources=_src)
                   if thesis else build_prompt(week, None, topic, quadrant, kind, _form))
         last = None
         for i in range(1, attempts + 1):
@@ -757,7 +767,7 @@ def write_one(week, topic, quadrant, kind="long", attempts=2, budget_s=420,
                 return 0, man
             last = man
             log("[模型] 第 %d 次未过闸，带上命中项重写" % i)
-            _base = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form)
+            _base = (build_thesis_prompt(thesis, topic, quadrant, kind, week, _form, sources=_src)
                      if thesis else build_prompt(week, None, topic, quadrant, kind, _form))
             prompt = _base + (
                 "\n\n【上一版被闸拦下的原因，重写时逐条改掉】\n"
@@ -891,7 +901,7 @@ def polish_markdown(text, max_heads=4):
         if not t or t.startswith("#") or len(re.sub(r"\s", "", t)) <= 110:
             # 阈值必须与闸一致：闸的红线是「段 > 110 字」，这里原来写 120，
             # 于是 111-120 字的段落被原样放过，闸照样判红（2026-11-28 实锚：残留一段 132 字）。
-            res.append(ln)
+            res.append(_split_long(t) if t and not t.startswith("#") else ln)
             continue
         parts = re.split(r"(?<=[。！？])", t)
         buf = ""
@@ -905,7 +915,7 @@ def polish_markdown(text, max_heads=4):
             else:
                 buf += part
         if buf.strip():
-            res.append(buf.strip())
+            res.append(_split_long(buf.strip()))
     # 2026-12-01 实锚：分段生成会把上一节的收尾句写成下一节的开场句
     # （「图标风格乱了，设计就没了灵魂。」连出现两次），跨节读起来像卡带。
     # 完全相同的段落只留第一处；只删重复，不改任何字。
@@ -918,6 +928,34 @@ def polish_markdown(text, max_heads=4):
             seen.add(key)
         dedup.append(ln)
     return "\n".join(dedup).strip() + "\n"
+
+
+def _split_long(s, limit=45):
+    """把超长句在逗号/分号处断开，只加句号不改一个字。
+
+    2026-12-01 实战实锚：提示词写「每句 15-40 字」，26b 与 12b 都不遵守
+    （两版都 42% 的句子超 40 字，读得下去门禁直接判红）。既然这是可判定的形态问题，
+    就不该交给模型自觉——在排版阶段机械断开，比再花两分钟重写便宜也稳定。
+    """
+    out = []
+    for sent in re.split(r"(?<=[。！？])", s):
+        if len(re.sub(r"\s", "", sent)) <= limit or "，" not in sent and "；" not in sent:
+            out.append(sent)
+            continue
+        cuts = [m.start() for m in re.finditer(r"[，；]", sent)]
+        buf, start = "", 0
+        for c in cuts:
+            buf += sent[start:c + 1]
+            start = c + 1
+            if len(re.sub(r"\s", "", buf)) >= limit * 0.5:
+                tail = sent[start:]
+                # 只在后面还有内容时断句；把「，」换成「。」
+                out.append(buf.rstrip("，；") + "。")
+                buf = ""
+        rest = buf + sent[start:]
+        if rest.strip():
+            out.append(rest)
+    return "".join(out)
 
 
 def expand_one(path, target=1800, budget_s=300, log=print):
@@ -1000,9 +1038,23 @@ def add_value_block(path, budget_s=240, log=print):
             return False, r.get("why") or "模型失败"
         add = polish_markdown(r.get("text") or "")
         add = "\n".join(ln for ln in add.splitlines() if not ln.startswith("# "))
+        # 模型自带的小标题：如果有，就用它，别再加一个我们自己写的一节标题——
+        # 否则读者会看到「## 你可以自己验一遍」紧接「## 守护素色漆的平整质感」两个标题
+        # （2026-12-01 实战实锚）。同时清掉被当成文本输出的字面 \n。
+        add = add.replace("\\n", "\n").strip()
+        _own = None
+        _lines = add.splitlines()
+        for i, ln in enumerate(_lines):
+            if ln.startswith("## "):
+                _own = ln[3:].strip()
+                _lines = _lines[:i] + _lines[i + 1:]
+                break
+        add = "\n".join(_lines).strip()
         if len(re.sub(r"\s", "", add)) < 80:
             return False, "补写太短"
-        open(f, "w", encoding="utf-8").write(body.rstrip() + "\n\n## 你可以自己验一遍\n\n" + add.strip() + "\n")
+        head = _own or "你可以自己验一遍"
+        open(f, "w", encoding="utf-8").write(
+            body.rstrip() + "\n\n## " + head + "\n\n" + add + "\n")
         log("[价值段] %s 已补 %d 字" % (os.path.basename(path), len(re.sub(r"\s", "", add))))
         return True, "已补"
     finally:
@@ -1124,6 +1176,21 @@ def _looks_done(text):
     return len((text or "").strip()) >= 400
 
 
+def load_sources(dirpath, limit=3000):
+    """读 SOURCES.md（素材与来源）。没有就返回空串。
+
+    2026-12-01：这是整条链路一直缺的一环——模型从没拿到过可引用的事实，
+    只好凭印象编数字，于是事实闸/不骗人门禁反复判红。素材进提示词后，
+    "每个数字必须能在素材里找到对应条目"才成为一条可执行的约束。
+    """
+    p = os.path.join(dirpath, "SOURCES.md")
+    try:
+        t = open(p, encoding="utf-8").read().strip()
+    except Exception:
+        return ""
+    return t[:limit]
+
+
 THESIS_LABELS = ("主张", "机制", "反例", "代价", "自验")
 
 
@@ -1157,8 +1224,12 @@ def load_thesis(dirpath):
     return (got or None), miss
 
 
-def build_thesis_prompt(thesis, topic, quadrant, kind, week=None, form=None):
-    """把论点卡写成提示词：模型只负责把五段话讲成人话，不许自己加事实。"""
+def build_thesis_prompt(thesis, topic, quadrant, kind, week=None, form=None, sources=None):
+    """把论点卡写成提示词：模型只负责把五段话讲成人话，不许自己加事实。
+
+    sources=SOURCES.md 的内容。给了素材，就把"数字只能来自素材"写进提示词——
+    没有素材时只能一刀切禁数字（那会让数字密度永远不够，结构闸必红）。
+    """
     span = "600-1200" if kind == "short" else "1500-2000"
     heads = "恰好 2 到 3 个" if kind == "short" else "恰好 3 到 4 个"
     # 栏目只在题目与它同源时才写进提示词：2026-11-29 实锚，车漆题带着「一块屏」栏目，
@@ -1166,6 +1237,13 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None, form=None):
     wk = ""
     if week and week.get("主题") and _topic_aligned(topic, week["主题"], week.get("关键词") or []):
         wk = "【栏目】%s\n" % week["主题"]
+    src_block = ""
+    if sources:
+        src_block = (
+            "\n【可引用的素材（带出处，**数字与说法只能来自这里**）】\n%s\n"
+            "引用纪律：①正文每个数字都能在上面找到对应条目，找不到就改写成量级词"
+            "（一成/两成/差一档）；②素材里写明有分歧的，正文必须点明分歧，不许只挑一种；"
+            "③素材没写的事实一律不写，包括你自己知道的。\n" % sources)
     return (
         "你在把一位汽车座舱视觉设计师的**已定论点**写成公众号短文。\n"
         "%s"
@@ -1193,7 +1271,8 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None, form=None):
         "不许把金句埋在长段里。\n"
         "1c. 结尾**必须**出现一句第一人称判断，句式写死为下面之一："
         "「我选…，宁可…也不…」「我建议…」「我的看法是…」。没有这一句视为没写完，闸会直接判红。\n"
-        "2. **不许新增任何事实、数字、标准编号、品牌案例**——论点卡里没有的一律不写。\n"
+        "2. **不许新增任何事实、数字、标准编号、品牌案例**——论点卡里没有的一律不写。"
+        "（若下方给了【可引用的素材】，则素材里写明的数字与说法可以引用，其余仍不许写。）\n"
         "3. 不许写「我摸过/我拆过/我试驾过」这类亲历；要写必须论点卡里已写明。\n"
         "4. 小标题%s，断言式短句，禁止疑问句；每段 40-90 字。\n"
         "5. 篇幅 %s 字；结尾一句明确取舍，不写总结段。\n"
@@ -1203,7 +1282,7 @@ def build_thesis_prompt(thesis, topic, quadrant, kind, week=None, form=None):
            ("【必须写进正文的段子（原意保留，可换说法）】" + thesis["段子"] + "\n")
            if thesis.get("段子") or thesis.get("自嘲") else "",
            heads, span)
-    )
+    ) + src_block
 
 
 def main():

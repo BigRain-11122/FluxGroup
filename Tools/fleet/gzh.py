@@ -145,14 +145,28 @@ def cmd_step(a):
         return 0 if rc == 0 else 1
     if act == "READY":
         ok = True
-        for script, args in (("gzh_images.py", ("--plan", os.path.join(d, "draft.md"))),
-                             ("gzh_render.py", ("--in", os.path.join(d, "draft.display.md")))):
+        # 顺序不能换：重排版 → 图位 → 渲染。
+        # 2026-12-01 实战实锚：原来直接渲染 draft.display.md，可是重排版要等 GATED 之后
+        # 那道 POLISH 才会生成，于是 READY 一上手就 FileNotFoundError。
+        steps = []
+        if not os.path.exists(os.path.join(d, "draft.display.md")):
+            steps.append(("gzh_look.py", ("--in", os.path.join(d, "draft.md"), "--fix")))
+        steps += [("gzh_images.py", ("--plan", os.path.join(d, "draft.md"))),
+                  ("gzh_render.py", ("--in", os.path.join(d, "draft.display.md")))]
+        for script, args in steps:
             rc, out = _sh(script, *args)
             print("%s → rc=%d" % (script, rc))
             if rc != 0:
                 ok = False
                 print(out[-300:])
         r = gates.run(d, "strict", write=True)
+        # 发布包：README 式一页纸，人工照它 30 秒能发出去
+        try:
+            open(os.path.join(d, "RELEASE.md"), "w", encoding="utf-8").write(_release_md(d))
+            print("RELEASE.md → 已生成")
+        except Exception as e:  # noqa: BLE001
+            ok = False
+            print("RELEASE.md 生成失败：%s" % str(e)[:80])
         state.refresh(d, "出发布包 + strict 闸")
         print("strict：%s｜矛盾 %d" % (r["verdict"], len(r["blockers"])))
         return 0 if (ok and r["verdict"] == "PASS") else 1
@@ -162,6 +176,87 @@ def cmd_step(a):
             if b.get("seat") in runner.SOURCE_SEATS:
                 print("  - [%s] %s\n      修法：%s" % (b["seat"], b["why"], b["fix"]))
     return 0
+
+
+def _release_md(d):
+    """发布包：把「人工 30 秒发出去」需要的东西一次备齐。
+
+    2026-12-01 实战实锚：旧流程里这一步只在 gzh_pipeline 里，CLI 走 READY 时不生成，
+    于是状态机永远差一个 RELEASE.md、到不了 READY。发布动作本身仍在 CEO 手上。
+    """
+    disp = os.path.join(d, "draft.display.md")
+    md_path = disp if os.path.exists(disp) else os.path.join(d, "draft.md")
+    md = open(md_path, encoding="utf-8").read()
+    title = md.splitlines()[0].lstrip("# ").strip() if md.startswith("# ") else "（无题）"
+    g = {}
+    try:
+        g = json.load(open(os.path.join(d, "gates.json"), encoding="utf-8"))
+    except Exception:
+        pass
+    presets = g.get("presets") or {}
+    imgs = {}
+    try:
+        imgs = json.load(open(os.path.join(d, "IMAGES.json"), encoding="utf-8"))
+    except Exception:
+        pass
+    slots = imgs.get("slots") or []
+    src = ""
+    try:
+        src = open(os.path.join(d, "SOURCES.md"), encoding="utf-8").read()
+    except Exception:
+        pass
+    claim = ""
+    try:
+        for ln in open(os.path.join(d, "THESIS.md"), encoding="utf-8"):
+            if ln.startswith("主张"):
+                claim = ln.split("：", 1)[-1].split(":", 1)[-1].strip()
+                break
+    except Exception:
+        pass
+    frz = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "PUBLISH-FREEZE.json")
+    frozen = os.path.exists(frz)
+    rows = "\n".join("| %s | %s | %s |" % (s.get("slot") or "-", s.get("type") or "-",
+                                           (s.get("caption") or "-")[:40]) for s in slots) or "| - | - | - |"
+    return """# 发布包：%s
+
+> 由 gzh.py 生成｜发布动作是人工 30 秒作业（账号在 CEO 手上）
+> 发布状态：%s
+
+## 一句话主张（摘要/朋友圈文案用）
+%s
+
+## 标题
+- 主选：%s
+
+## 正文
+- 公众号排版版：`draft.wechat.html`
+- 重排版 Markdown：`draft.display.md`
+
+## 图位（%d 处，图还没生成，只有图注与 prompt）
+| 位置 | 类型 | 图注 |
+|---|---|---|
+%s
+
+## 闸结论
+- 准入（admission）：%s
+- 打磨（strict）：%s
+
+## 素材与来源
+- SOURCES.md %d 字。正文里每个数字都能在里面找到对应条目；
+  若对外发布后被人质疑，这份文件就是答复底稿。
+
+## 人工 30 秒清单
+1. 打开公众号后台 → 新建图文
+2. 粘标题 → 粘 `draft.wechat.html` 的正文
+3. 按上面图位表传图（或先空着，图注留在文里）
+4. 存草稿，先预览手机端
+5. 发布前确认：冻结是否解除（当前 %s）
+""" % (title,
+       "已冻结（CEO 2026-11-29「不能发布 继续存稿」）" if frozen else "未冻结",
+       claim or "（论点卡缺主张）", title, len(slots), rows,
+       (presets.get("admission") or {}).get("verdict") or g.get("verdict") or "-",
+       (presets.get("strict") or {}).get("verdict") or "-",
+       len(src), "冻结中" if frozen else "未冻结")
 
 
 def _print_blockers(g, preset):
