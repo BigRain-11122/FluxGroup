@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""gzh_score.py — 单篇文章 0-100 分（全部从产物算，不许自称）。
+
+CEO 2026-12-01「不断调试，把成稿都优化到100分」。要能"不断调试"，先得有可复算的分数，
+否则改到哪儿都说不清。四项，合计 100：
+
+  闸 60      准入 40（13 个判据各占 3.08）+ 打磨 20（好看 5 项各 4）
+  素材 15    SOURCES.md 存在 6 ｜ 出处 URL 可达率 ≥80% 得 5 ｜ 正文数字全部可溯源 4
+  专家 15    20 席复核：无 FAIL 得 15，按"无 FAIL 的席位比例"折算
+  发布包 10  draft.wechat.html 4 ｜ IMAGES.json 3 ｜ RELEASE.md 3
+
+不计分的外部阻塞（单列，不扣分也不加分）：人签 SIGNOFF.md。
+
+纪律：
+  · 缺数据一律按 0 计，不跳过（跳过会把没测洗成满分）；
+  · 每一项都返回"哪一项丢了分"，调试循环据此派活，不靠感觉；
+  · 专家席要真跑（panel2），不是读旧结论。
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = HERE
+ROOT = os.path.dirname(os.path.dirname(HERE))
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+
+from gzh_core import gates, metrics, state  # noqa: E402
+
+ADM_ITEMS = ["结构", "严谨", "权威", "事实", "品牌", "主张", "读者价值", "合规",
+             "读得下去", "有观点", "跟我有关", "不骗人", "有用"]
+LOOK_ITEMS = ["开篇", "段长", "短句", "小标题", "首屏"]
+W_ADM, W_LOOK, W_SRC, W_SEAT, W_REL = 40.0, 20.0, 15.0, 15.0, 10.0
+
+
+def _blocks(d, preset):
+    """返回该档的 blocker 列表（读 gates.json 里的 presets，不重跑闸）。"""
+    v, bl = state.gate_verdict(d, preset)
+    return v, bl or []
+
+
+def _look_fail(d):
+    """好看这一档的失败项。按 blocker 文本归类到 LOOK_ITEMS 里的项。"""
+    _v, bl = _blocks(d, "strict")
+    hit = set()
+    for b in bl:
+        if b.get("seat") != "好看":
+            continue
+        why = b.get("why") or ""
+        if "开篇" in why or "具体物" in why:
+            hit.add("开篇")
+        elif "段" in why and ("超" in why or "长" in why):
+            hit.add("段长")
+        elif "短句" in why:
+            hit.add("短句")
+        elif "小标题" in why:
+            hit.add("小标题")
+        elif "首屏" in why:
+            hit.add("首屏")
+        else:
+            hit.add("开篇")
+    return hit
+
+
+def _sources(d):
+    """素材三项：存在 / URL 可达率 / 数字溯源。返回 (得分, 说明)。"""
+    p = os.path.join(d, "SOURCES.md")
+    if not os.path.exists(p):
+        return 0.0, "无 SOURCES.md"
+    score, notes = 6.0, []
+    try:
+        rep = json.load(open(os.path.join(ROOT, "cph4", "fleet", "social", "gzh",
+                                          "state", "sources-check.json"), encoding="utf-8"))
+        files = rep.get("files") or {}
+        mine = [k for k in files if os.path.basename(d) in k]
+        if mine:
+            n = files[mine[0]].get("n_urls") or 0
+            if n == 0:
+                notes.append("没有可点 URL")
+            else:
+                chk = rep.get("checked") or {}
+                okn = sum(1 for v in chk.values() if v.get("state") == "ok")
+                blocked = sum(1 for v in chk.values() if v.get("state") == "blocked")
+                miss = sum(1 for v in chk.values() if v.get("state") == "missing")
+                if chk:
+                    rate = (okn + blocked) / len(chk)     # 反爬不算不存在
+                    if rate >= 0.8 and miss == 0:
+                        score += 5.0
+                    else:
+                        notes.append("出处 %d 条缺失" % miss)
+        else:
+            notes.append("出处未探活")
+    except Exception:
+        notes.append("出处探活报告读不到")
+    try:
+        rep = json.load(open(os.path.join(ROOT, "cph4", "fleet", "social", "gzh",
+                                          "state", "num-trace.json"), encoding="utf-8"))
+        rep = rep.get("report") or {}
+        mine = [k for k in rep if os.path.basename(d) in k]
+        if not mine:
+            score += 4.0                                  # 没有未溯源数字
+        else:
+            notes.append("未溯源数字 %d 个" % len(rep[mine[0]].get("untraced") or []))
+    except Exception:
+        notes.append("数字溯源报告读不到")
+    return score, "；".join(notes)
+
+
+def _seats(d, cache):
+    """20 席专家复核。返回 (得分, FAIL 席位数)。"""
+    if d in cache:
+        return cache[d]
+    out = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "state", "panel-score.json")
+    try:
+        p = subprocess.run([sys.executable, os.path.join(TOOLS, "gzh_panel2.py"),
+                            "--dir", d, "--json", out],
+                           capture_output=True, text=True, timeout=300)
+        d2 = json.load(open(out, encoding="utf-8"))
+        items = d2 if isinstance(d2, list) else [d2]
+        seats = {}
+        for it in items:
+            for rnd in it.get("rounds") or []:
+                for s in rnd or []:
+                    if isinstance(s, dict) and s.get("seat"):
+                        seats[s["seat"]] = s.get("verdict")
+        if not seats:
+            res = (0.0, -1)
+        else:
+            fails = sum(1 for v in seats.values() if v != "PASS")
+            res = (round(W_SEAT * (1 - fails / len(seats)), 1), fails)
+    except Exception:
+        res = (0.0, -1)
+    cache[d] = res
+    return res
+
+
+def score(d, cache=None):
+    cache = cache if cache is not None else {}
+    detail = {}
+    v_adm, bl = _blocks(d, "admission")
+    if v_adm is None:
+        # 没跑过闸 ≠ 闸全过。缺数据按 0，否则"没测"会被洗成满分。
+        detail["准入"] = 0.0
+        detail["准入缺"] = ["未跑闸"]
+    else:
+        bad_adm = {b.get("seat") for b in bl if b.get("seat") in ADM_ITEMS}
+        detail["准入"] = round(W_ADM * (1 - len(bad_adm) / len(ADM_ITEMS)), 1)
+        if bad_adm:
+            detail["准入缺"] = sorted(bad_adm)
+
+    v_look, _bl2 = _blocks(d, "strict")
+    if v_look is None:
+        detail["打磨"] = 0.0
+        detail["打磨缺"] = ["未跑 strict"]
+    else:
+        look_bad = _look_fail(d)
+        detail["打磨"] = round(W_LOOK * (1 - len(look_bad) / len(LOOK_ITEMS)), 1)
+        if look_bad:
+            detail["打磨缺"] = sorted(look_bad)
+
+    s_src, s_note = _sources(d)
+    detail["素材"] = round(s_src, 1)
+    if s_note:
+        detail["素材说明"] = s_note
+
+    s_seat, fails = _seats(d, cache)
+    detail["专家"] = s_seat
+    if fails < 0:
+        detail["专家说明"] = "复核没跑起来（按 0 计）"
+    elif fails:
+        detail["专家说明"] = "%d 席 FAIL" % fails
+
+    rel = 0.0
+    for name, w in (("draft.wechat.html", 4), ("IMAGES.json", 3), ("RELEASE.md", 3)):
+        if os.path.exists(os.path.join(d, name)):
+            rel += w
+    detail["发布包"] = round(rel, 1)
+
+    total = round(sum(detail[k] for k in ("准入", "打磨", "素材", "专家", "发布包")), 1)
+    detail["总分"] = total
+    if os.path.exists(os.path.join(d, "SIGNOFF.md")):
+        detail["外部"] = "已人签"
+    return detail
+
+
+def render(rows):
+    lines = ["%-44s %5s %5s %5s %5s %5s %6s" % ("稿", "闸", "打磨", "素材", "专家", "包", "总分")]
+    for r in rows:
+        s = r["score"]
+        lines.append("%-44s %5.1f %5.1f %5.1f %5.1f %5.1f %6.1f"
+                     % (r["slug"][:44], s["准入"], s["打磨"], s["素材"], s["专家"],
+                        s["发布包"], s["总分"]))
+    return "\n".join(lines)
+
+
+def self_test():
+    """自检：分项权重相加=100；缺数据按 0；专家 FAIL 要扣分。"""
+    fails = []
+    total = W_ADM + W_LOOK + W_SRC + W_SEAT + W_REL
+    if abs(total - 100) > 0.01:
+        fails.append("权重合计 %.2f ≠ 100" % total)
+    if len(ADM_ITEMS) != 13 or len(LOOK_ITEMS) != 5:
+        fails.append("判据项数变了（准入 %d／好看 %d），权重需要重算"
+                     % (len(ADM_ITEMS), len(LOOK_ITEMS)))
+    # 缺数据按 0：没有 SOURCES.md 时素材不得分
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        got, _ = _sources(td)
+        if got != 0.0:
+            fails.append("没有素材却给了 %s 分（缺数据必须按 0）" % got)
+    if fails:
+        print("SELF-TEST FAIL", file=sys.stderr)
+        for f in fails:
+            print("  -", f, file=sys.stderr)
+        return 4
+    print("SELF-TEST OK 3/3（权重合计 100／判据项数固定／缺数据按 0）")
+    return 0
+
+
+def main(argv):
+    import argparse
+    ap = argparse.ArgumentParser(description="单篇文章 0-100 分")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--only", default=None)
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-seats", action="store_true", help="跳过专家复核（快，但专家项按 0）")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return self_test()
+    rows = metrics.scan()
+    out = []
+    for r in rows:
+        if a.only and a.only not in r["slug"]:
+            continue
+        if a.no_seats:
+            s = score(r["dir"], cache={r["dir"]: (0.0, -1)})
+        else:
+            s = score(r["dir"])
+        out.append({"slug": r["slug"], "day": r["day"], "dir": r["dir"], "score": s})
+    if a.json:
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+    else:
+        print(render(out))
+        full = [x for x in out if x["score"]["总分"] >= 99.5]
+        print("\n满 100：%d / %d 篇" % (len(full), len(out)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

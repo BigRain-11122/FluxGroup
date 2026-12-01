@@ -56,6 +56,7 @@ CASES = [
     ("L1", "fleet governor 资源护栏", "fleet_governor.py", ["--self-test"]),
     # CPU 车道：governor 喊 CPU-WORK 时的执行体（此前这个信号没有消费方）
     ("L1", "cpu lane CPU 活执行体", "cpu_lane.py", ["--selftest"]),
+    ("L1", "gzh_score 单篇 100 分口径", "gzh_score.py", ["--selftest"]),
     ("L1", "eval_trend 训练趋势账", "eval_trend.py", ["--self-test"]),
     ("L1", "seg_policy 按段车道策略", "seg_policy.py", ["--self-test"]),
     ("L1", "train_pipeline 训练后评测", "train_pipeline.py", ["--self-test"]),
