@@ -71,7 +71,15 @@ def run(d, preset="admission", write=True):
         return res
 
     # 1 结构/严谨/权威/事实（admission 与 strict 都跑）
-    mode = "long" if os.path.getsize(draft) > 4500 else "short"
+    # 长短文按**字数**判，不按字节。4500 字节≈1500 字是个脆弱代理：
+    # 标点/emoji/UTF-8 宽度都会让同一篇稿在临界处跳档（2026-12-02 实锚：
+    # 1474 字的稿被按长文判"字数不足 1500"，而短文档本就允许 600-1800）。
+    try:
+        _txt = open(draft, encoding="utf-8").read()
+        _chars = len(__import__("re").sub(r"\s", "", _txt))
+    except Exception:
+        _chars = 0
+    mode = "long" if _chars > 1500 else "short"
     for seat, script, args in (
             ("结构", "gzh_article_check.py", ["--in", target, "--mode", mode]),
             ("严谨", "gzh_rigor_check.py", ["--in", target]),
