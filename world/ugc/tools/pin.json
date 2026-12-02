@@ -1,6 +1,6 @@
 {
   "schema": "ugc.pin/1",
-  "updatedAt": "2026-12-02T15:48:46.468Z",
+  "updatedAt": "2026-12-02T16:30:08.115Z",
   "files": {
     "tools/judge.mjs": "e1ad44fdeeedda08fd9e20e35b10ee54ff3b83f675f6d4213297dc108443831b",
     "test/run-all.mjs": "f523f5daa5809edfd0c42b8a52b27fb91483b67cff7d95f126656a93a8462cfb",
@@ -29,6 +29,7 @@
     "test/unit/plot-orders.mjs": "04300f926f4073ff644cbfa38b3342279ba6c632212227e5e0364eb82c3c5162",
     "test/unit/plot-portal.mjs": "b4f022368fbfe4f1d761091c7d3b6fbf0bba443de72d2fffaaee4c224a663508",
     "test/unit/plot-store.mjs": "8c05bd9b33059c595442c5526d1947c8edee24270772879c8a4d4eb1926aa1be",
+    "test/unit/plot-timeline-axis.mjs": "e8264b109a878a0b88587f61dd2a3039ddd15b406abe33fb2cacf997acc40387",
     "test/unit/plot-timeline.mjs": "e3c9b367d71998ac388cb2039b694aaf7818f7b691cf2288899a8d7a7119dcd5",
     "test/unit/plot-version.mjs": "a4e5ce544ff65d69297f338c9f142800fe6e9fe0a939449a458eff2b624a8269",
     "test/unit/plot-visitor.mjs": "00c02a43420f29638b3f6c0ac3d713ca46760b4c3a78c48a5b62f7b4188657a2",

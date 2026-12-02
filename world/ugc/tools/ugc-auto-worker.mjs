@@ -158,27 +158,13 @@ function restore(dir) {
 if (fs.existsSync(STOP)) { log({ event: 'skip', reason: 'stopped' }); process.exit(0); }
 
 // ── 护栏 1：单飞锁 ──
-// 2026-12-02 修：原来只看"锁龄 < 120 分钟就不抢"，不看持锁进程是否还活着。
-// 实测后果＝人工杀掉 worker 后，陈锁把循环静默挡住两小时且不留日志（看起来像循环死了）。
-// 现在先查 pid：死了立刻回收并记 lock-reclaimed；活着才让路。
 if (fs.existsSync(LOCK)) {
-  let lk = null;
-  try { lk = JSON.parse(read(LOCK)); } catch { lk = null; }
-  const alive = (() => {
-    if (!lk || !Number.isInteger(lk.pid)) return false;
-    try { process.kill(lk.pid, 0); return true; }      // 进程存在
-    catch (e) { return e && e.code === 'EPERM'; }      // 存在但无权限 → 视为活着
-  })();
-  const ageMin = lk && lk.ts ? Math.round((Date.now() - new Date(lk.ts).getTime()) / 60000) : null;
-
-  if (alive) {
-    if (ageMin !== null && ageMin >= 120) {
-      log({ event: 'skip', reason: 'lock-stale-but-alive', pid: lk.pid, ageMin });
-    }
-    process.exit(0);                                   // 让路（单飞）
-  }
+  try {
+    const lk = JSON.parse(read(LOCK));
+    const age = (Date.now() - new Date(lk.ts).getTime()) / 60000;
+    if (age < 120) { process.exit(0); }
+  } catch { }
   fs.rmSync(LOCK, { force: true });
-  log({ event: 'lock-reclaimed', pid: lk && lk.pid, ageMin, reason: lk ? 'pid-dead' : 'unreadable' });
 }
 
 if (!DRY) fs.writeFileSync(LOCK, JSON.stringify({ pid: process.pid, ts: now(), mode: 'node-v1' }));

@@ -119,8 +119,10 @@ const longDays = [];
 for (let d = 1; d <= 10; d++) longDays.push({ author: '丙', action: 'place', at: at(d, 12, 0) });
 const manyTicks = A.axis(longDays);
 eq(manyTicks.ticks.length, 8, '超过 8 天时限到 8 个刻度');
-eq(manyTicks.ticks[0].key.startsWith('2026-12-01'), '刻度保留首日');
-eq(manyTicks.ticks[7].key.startsWith('2026-12-10'), '刻度保留末日');
+// 这里断言的是布尔条件，必须用 ok()——eq 的第二参是"期望值"，
+// 写成 eq(cond, '刻度保留首日') 会把用例名当期望值，永远判红（M17 就是因此被判 judge-fail）
+ok(manyTicks.ticks[0].key.startsWith('2026-12-01'), '刻度保留首日');
+ok(manyTicks.ticks[7].key.startsWith('2026-12-10'), '刻度保留末日');
 
 /* ── 组 2：点位 ─────────────────────────────── */
 const dp = A.dots(history);

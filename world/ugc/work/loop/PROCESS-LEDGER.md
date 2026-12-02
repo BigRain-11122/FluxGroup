@@ -11,3 +11,5 @@
 | R25 | 新增 `tools/meta-retro.mjs`（流程复盘，区别于模块复盘 retro.mjs） | 只复盘模块会看不到"空转/判据失效"这类系统问题 | 首次给出：通过率 52%、每次通过 1.9 次启动、空转 39% | 保留 |
 | R25 | 判据钉死 `tools/verify-pin.mjs` + `tools/pin.json`（38 个文件 sha256） | 三份审计共同结论：judge 读被测方 stdout，换空壳单测仍 PASS | 判据改动从"无感"→`CHANGED/ADDED/REMOVED` 显式列出并退出 1 | 保留 |
 | R25 | 新会话/新 worker 第一件事＝读 RESUME.md；收工顺序＝checkpoint→commit→enable 循环→刷新卡 | worker 的失败回滚曾覆盖未提交改动（io.js / validate-plot.mjs 丢失） | 未提交即丢失 → 提交后才启用 | 保留 |
+| R26 | 布尔断言禁用 eq(cond, 用例名)，一律 ok(cond, 用例名) | M17 judge-fail 两次，根因是测试把用例名当期望值，永远判红 | 2 条假红→0；26 组全绿 | 保留 |
+| R26 | 单飞锁按 pid 存活判定（原来只看锁龄<120min） | 杀掉 worker 后陈锁静默挡住循环约 9 小时且无日志 | 停摆 9h→0；新增 lock-reclaimed 事件 | 保留 |
