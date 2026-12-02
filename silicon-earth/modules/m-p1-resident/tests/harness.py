@@ -215,9 +215,22 @@ def validate_world(people, memories, bonds):
                 problems.append("%s: unrecognized 不存在" % m.get("id"))
             if m["unrecognized"] == m.get("person_id"):
                 problems.append("%s: unrecognized 是自己" % m.get("id"))
+    seen_pairs = set()
     for b in bonds:
+        pair = (b.get("a"), b.get("b"))
         if b.get("a") == b.get("b"):
             problems.append("bonds: 自指 %s" % b.get("a"))
+        if b.get("a") not in pids:
+            problems.append("bonds: a 不存在 %s" % b.get("a"))
+        if b.get("b") not in pids:
+            problems.append("bonds: b 不存在 %s" % b.get("b"))
+        for field in ("helped", "taught", "breached", "last_day"):
+            v = b.get(field)
+            if isinstance(v, int) and not isinstance(v, bool) and v < 0:
+                problems.append("bonds: %s 为负数 %s" % (field, v))
+        if pair in seen_pairs:
+            problems.append("bonds: (a,b) 重复 %s→%s" % pair)
+        seen_pairs.add(pair)
     return problems
 
 

@@ -107,6 +107,13 @@
   "bonds": {
     "file": "data/bonds.json",
     "formula": "bonds = f(events)；删掉重跑即重建",
+    "contract": "CONTRACTS/world.schema.json definitions.bond（v1.4 新增，修 D4：bonds 过去没有任何契约，坏数据可一路裸奔到消费端）",
+    "validated_by": [
+      "tools/world_ops.py validate 第 7.5 步：契约 + a/b 外键 + (a,b) 不许重复 + 计数非负 + last_event 锚点",
+      "tests/selftest.py：关系外键 / 无重复对 / 计数非负",
+      "tests/harness.py validate_world：独立口径同检",
+      "tests/stress.py 负控：bond_bad_fk / bond_dup_pair / bond_negative 必须被抓"
+    ],
     "direction": "a = 给出方，b = 接受方",
     "fields": {
       "a": "string",

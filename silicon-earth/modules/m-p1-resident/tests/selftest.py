@@ -149,6 +149,20 @@ def main():
     bonds = (load_json(paths.BONDS, {}) or {}).get("bonds", [])
     check("关系无自指", all(b.get("a") != b.get("b") for b in bonds))
 
+    # 4.5 关系外键与重复对（D4：bonds 过去没有任何校验，坏数据可以一路裸奔到消费端）
+    bad_a = [i for i, b in enumerate(bonds) if b.get("a") not in pid_set]
+    bad_b = [i for i, b in enumerate(bonds) if b.get("b") not in pid_set]
+    seen = set()
+    dup_pair = [i for i, b in enumerate(bonds)
+                if (b.get("a"), b.get("b")) in seen or seen.add((b.get("a"), b.get("b")))]
+    neg = [i for i, b in enumerate(bonds)
+           if any(isinstance(b.get(k), int) and not isinstance(b.get(k), bool) and b.get(k) < 0
+                  for k in ("helped", "taught", "breached", "last_day"))]
+    check("关系外键（a/b 都是真人）", not bad_a and not bad_b,
+          "坏 %d" % (len(bad_a) + len(bad_b)))
+    check("关系无重复对", not dup_pair, "重复 %d" % len(dup_pair))
+    check("关系计数非负", not neg, "负数 %d" % len(neg))
+
     tmp = tempfile.mkdtemp(prefix="resident-selftest-")
     try:
         ev = os.path.join(tmp, "events.jsonl")

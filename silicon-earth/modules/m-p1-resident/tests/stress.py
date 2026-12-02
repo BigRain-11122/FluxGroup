@@ -51,6 +51,18 @@ def corrupt(kind, people, memories, bonds):
     elif kind == "bond_self":
         b.append({"a": p[0]["id"], "b": p[0]["id"], "helped": 1, "taught": 0,
                   "breached": 0, "last_day": 1, "last_event": "E0001"})
+    elif kind == "bond_bad_fk":
+        # a 指向不存在的人（外键裸奔的典型症状）
+        b.append({"a": "P9999", "b": p[0]["id"], "helped": 1, "taught": 0,
+                  "breached": 0, "last_day": 1, "last_event": None})
+    elif kind == "bond_dup_pair":
+        # 同一对关系出现两条（派生逻辑出错或被手改的典型症状）
+        if b:
+            b.append(dict(b[0]))
+    elif kind == "bond_negative":
+        # 计数为负数
+        b.append({"a": p[0]["id"], "b": p[1]["id"], "helped": -1, "taught": 0,
+                  "breached": 0, "last_day": 1, "last_event": None})
     elif kind == "dup_person":
         p.append(dict(p[0]))
     return p, m, b
@@ -62,6 +74,9 @@ NEGATIVE_CASES = {
     "lost_no_unrec": "lost 缺 unrecognized",
     "self_unrec": "unrecognized 是自己",
     "bond_self": "自指",
+    "bond_bad_fk": "a 不存在",
+    "bond_dup_pair": "(a,b) 重复",
+    "bond_negative": "为负数",
     "dup_person": "id 重复",
 }
 
