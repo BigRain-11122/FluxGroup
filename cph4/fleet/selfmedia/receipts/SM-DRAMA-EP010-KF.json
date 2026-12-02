@@ -1,0 +1,11 @@
+{
+ "id": "SM-DRAMA-EP010-KF",
+ "rc": 0,
+ "seconds": 736.5,
+ "ok": true,
+ "deliverable": "cph4/fleet/out/drama/EP010/kf",
+ "deliverable_found": true,
+ "finished_at": "2026-11-24T22:38:12",
+ "log": "cph4\\fleet\\selfmedia\\logs\\SM-DRAMA-EP010-KF.log",
+ "tail": "[10/20] GEN EP010_10 40.2s 1906449B 347s-elapsed\n[11/20] GEN EP010_11 40.2s 1947447B 387s-elapsed\n[12/20] GEN EP010_12 41.1s 1973339B 428s-elapsed\n[13/20] GEN EP010_13 38.2s 1867345B 466s-elapsed\n[14/20] GEN EP010_14 38.2s 2053227B 505s-elapsed\n[15/20] GEN EP010_15 38.2s 2151284B 543s-elapsed\n[16/20] GEN EP010_16 38.3s 2207768B 581s-elapsed\n[17/20] GEN EP010_17 38.3s 2170938B 619s-elapsed\n[18/20] GEN EP010_18 40.4s 1841236B 660s-elapsed\n[19/20] GEN EP010_19 38.1s 1703835B 698s-elapsed\n[20/20] GEN EP010_20 38.2s 1923406B 736s-elapsed\nBATCH DONE made=20 skipped=0 gate_failed=0 failed=0 receipt=cph4\\fleet\\out\\drama\\EP010\\kf-receipt.json"
+}

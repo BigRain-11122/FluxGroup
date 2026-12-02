@@ -1,0 +1,11 @@
+{
+ "id": "SM-DRAMA-EP009-I2V",
+ "rc": 2,
+ "seconds": 0.1,
+ "ok": false,
+ "deliverable": "cph4/fleet/out/drama/EP009/i2v",
+ "deliverable_found": false,
+ "finished_at": "2026-11-24T22:40:56",
+ "log": "cph4\\fleet\\selfmedia\\logs\\SM-DRAMA-EP009-I2V.log",
+ "tail": "python: can't open file 'K:\\\\Fluxgroup\\\\FluxGroup\\\\Tools\\\\mv-album-001-jay\\\\local-i2v\\\\h3_i2v_album.py': [Errno 2] No such file or directory"
+}
