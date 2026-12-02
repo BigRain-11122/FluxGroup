@@ -67,35 +67,41 @@ RULES = [
     {
         "order": 1,
         "code": "find_unrecognized",
-        "condition": "存在 kind=lost 且 unrecognized 非空的记忆；取 (day,id) 最大的一条",
+        "condition": "跨度内可见记忆中，存在 kind=lost 且 unrecognized 非空的；取 (day,id) 最大的一条",
         "output": "去找{who}，确认自己有没有认错人。",
     },
     {
         "order": 2,
+        "code": "vague_loss",
+        "condition": "跨度内可见记忆中，存在 kind=lost 且 unrecognized 为空的（知道自己丢了，但不知道丢了谁）",
+        "output": "去翻自己的记录，确认到底丢了什么。",
+    },
+    {
+        "order": 3,
         "code": "repay",
         "condition": "收到过 help/teach（b=本人）且 last_day >= 全局最新记忆日 - 30；取 (last_day,a) 最大的一条",
         "output": "去还{who}一次；第 {day} 天的事，还没还。",
     },
     {
-        "order": 3,
+        "order": 4,
         "code": "write_down",
         "condition": "memory_span == 记不住",
         "output": "趁还记得，把今天的事写下来——明天可能就不认得了。",
     },
     {
-        "order": 4,
+        "order": 5,
         "code": "seek_company",
         "condition": "needs 含 陪伴",
         "output": "去{place}找个人待一会儿。",
     },
     {
-        "order": 5,
+        "order": 6,
         "code": "recharge",
         "condition": "needs 含 算力/温度/带宽（按此顺序取第一个命中的）",
         "output": "去{place}换一点{need}。",
     },
     {
-        "order": 6,
+        "order": 7,
         "code": "unfinished",
         "condition": "默认（没有更急的事）",
         "output": "回到{block}，把「{unfinished}」往前推一步。",
@@ -169,6 +175,18 @@ def _r_find_unrecognized(person, ctx, people):
     return "去找%s，确认自己有没有认错人。" % name
 
 
+def _r_vague_loss(person, ctx, people):
+    """lost 但没写 unrecognized：他知道自己丢了东西，却说不出丢了谁。
+
+    这不等于没丢——公理 2 说死亡是记忆断裂，断裂本身就是一等待办。
+    没有这条规则时，这种人会被 needs 直接带走，丢失在行为上被抹平（D10）。
+    """
+    if any(m.get("kind") == "lost" and not m.get("unrecognized")
+           for m in own_visible(person, ctx)):
+        return "去翻自己的记录，确认到底丢了什么。"
+    return None
+
+
 def _r_repay(person, ctx, people):
     received = ctx["incoming"].get(person["id"], [])
     if not received:
@@ -209,6 +227,7 @@ def _r_unfinished(person, ctx, people):
 
 _EVAL = {
     "find_unrecognized": _r_find_unrecognized,
+    "vague_loss": _r_vague_loss,
     "repay": _r_repay,
     "write_down": _r_write_down,
     "seek_company": _r_seek_company,

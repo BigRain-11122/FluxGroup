@@ -72,10 +72,28 @@ def main():
     r = run(p, [lost, lost2], people=everyone)
     s.check("多条 lost 取 day,id 最大", "丙" in r["text"], r["text"])
 
-    # lost 但没写认不出谁 → 不触发
+    # lost 但没写认不出谁 → 不触发 find_unrecognized，改触发 vague_loss（D10）
     bare_lost = mem("P0001", "lost", day=9, mid="M0009", unrec=None)
     r = run(p, [bare_lost], people=everyone)
-    s.check("lost 缺 unrecognized 不触发", r["code"] != "find_unrecognized", r["code"])
+    s.check("lost 缺 unrecognized 不触发 find_unrecognized",
+            r["code"] != "find_unrecognized", r["code"])
+    s.check("lost 无 unrec → vague_loss（知道自己丢了，不知丢了谁）",
+            r["code"] == "vague_loss" and "翻自己的记录" in r["text"], r["text"])
+
+    r = run(person(memory_span="三天", needs=["算力"]), [
+        mem("P0001", "lost", day=100, mid="MB", unrec=None),
+        mem("P0001", "kept", day=200, mid="MK"),
+    ], people=everyone)
+    s.check("跨度外的模糊丢失不驱动（lost day100 距当下 100 天 > 3）",
+            r["code"] == "recharge", r["code"])
+
+    both = [mem("P0001", "lost", day=8, mid="MB2", unrec=None),
+            mem("P0001", "lost", day=9, mid="MU", unrec="P0002")]
+    r = run(p, both, people=everyone)
+    s.check("同时有清晰/模糊丢失 → 清晰优先", r["code"] == "find_unrecognized", r["code"])
+
+    r = run(p, [bare_lost], [bond("P0003", "P0001", last_day=9)], everyone)
+    s.check("vague_loss 压过 repay", r["code"] == "vague_loss", r["code"])
 
     # 3 repay 边界：latest=100，窗口 30
     glob = [mem("P0002", "kept", day=100, mid="M0100")]

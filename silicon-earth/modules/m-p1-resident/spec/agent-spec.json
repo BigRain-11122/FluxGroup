@@ -136,34 +136,41 @@
       },
       {
         "order": 2,
+        "code": "vague_loss",
+        "selector": {"memory_kind": "lost", "unrecognized_is_null": true, "scope": "仅本人跨度内可见的记忆"},
+        "output_template": "去翻自己的记录，确认到底丢了什么。",
+        "why": "lost 允许不带 unrecognized——知道自己丢了，但不知道丢了谁；断裂本身就是未完成，不能被 needs 抹平（D10）"
+      },
+      {
+        "order": 3,
         "code": "repay",
         "selector": {"bond_b": "self", "last_day_gt": 0, "window_days": 30, "pick": "max(last_day,a)"},
         "output_template": "去还{who}一次；第 {day} 天的事，还没还。",
         "why": "最近受过人好处，先还"
       },
       {
-        "order": 3,
+        "order": 4,
         "code": "write_down",
         "selector": {"memory_span": "记不住"},
         "output_template": "趁还记得，把今天的事写下来——明天可能就不认得了。",
         "why": "记不住的人，先保当下"
       },
       {
-        "order": 4,
+        "order": 5,
         "code": "seek_company",
         "selector": {"needs_contains": "陪伴"},
         "output_template": "去{place}找个人待一会儿。",
         "why": "陪伴是社交需求，优先进城"
       },
       {
-        "order": 5,
+        "order": 6,
         "code": "recharge",
         "selector": {"needs_first_of": ["算力", "温度", "带宽"]},
         "output_template": "去{place}换一点{need}。",
         "why": "生理/运行需求按固定顺序取第一个"
       },
       {
-        "order": 6,
+        "order": 7,
         "code": "unfinished",
         "selector": {"default": true},
         "output_template": "回到{block}，把「{unfinished}」往前推一步。",
