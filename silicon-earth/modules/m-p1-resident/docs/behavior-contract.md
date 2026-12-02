@@ -21,7 +21,7 @@ python modules/m-p1-resident/cli.py behavior --day 685
 
 | 字段 | 含义 | 约束 |
 |---|---|---|
-| `day` | 这份清单对应世界的那一天 | 与 `m-w2-clock/data/time.json` 的天数对齐 |
+| `day` | 这份清单对应世界的那一天 | 由调用者传入（通常取 `m-w2-clock/data/time.json` 的当前天数）；**所有时间判断都锚在这一天**，见 §二.4 |
 | `person_id` | 谁 | 必须是 `people.json` 里真实存在的 id |
 | `code` | 命中的规则码 | 必须 ∈ `spec.decision.rules[].code` |
 | `text` | 这个人今天最该做的一件事（给人读的一句话） | 非空；不得当作已发生的事实 |
@@ -33,10 +33,14 @@ python modules/m-p1-resident/cli.py behavior --day 685
 
 1. **派生**：`behavior = f(people, memory, bonds, day)`，纯函数。删掉可重建，永不手改。
 2. **幂等**：同一个 day 重跑，字节一致。
-3. **确定性**：无随机、无当前时间、无模型调用（AGENT-DESIGN §9）。
-4. **只读事件流**：本命令**绝不**写 `events.jsonl` / `time.json` / `state.json`
-   （唯一 writer 是 `m-w2-clock` / `m-w3-settle`，不变量 I9）。
-5. **不进 git**：`data/behavior/` 已加进 `.gitignore`；它是当日快照，不是历史证据。
+3. **确定性**：无随机、无模型调用（AGENT-DESIGN §9）。
+4. **时间基准 = 清单自己的 day**：「最近 30 天」以这份清单对应的 `day` 为锚
+   （`build(day, ...)` 内部 `today=int(day)`）。**不读** `time.json`——
+   清单是哪天的就用哪天算，这样补跑历史某天的 intent 才不会跟着今天的时钟漂。
+   `cli.py show / next / stats` 不传 day，则读 `time.json` 的公开日（缺失退回记忆最大日）。
+5. **只读事件流**：本命令**绝不**写 `events.jsonl` / `time.json` / `state.json`
+   （唯一 writer 是 `m-w2-clock` / `m-w3-settle`，不变量 I9 / I12）。
+6. **不进 git**：`data/behavior/` 已加进 `.gitignore`；它是当日快照，不是历史证据。
 
 ## 三 消费契约：谁读、何时读、怎么用
 
@@ -98,3 +102,5 @@ python modules/m-p1-resident/cli.py behavior --day 685
 
 `tests/test_behavior.py` 覆盖：幂等（同 day 字节一致）、全量覆盖（一人一条、id 唯一且真实）、
 **不写 events.jsonl**（写前后哈希不变）、同输入同输出、缺 day 报错。
+时间基准（today 取清单自己的 day、time.json 缺失退回记忆最大日）在 `tests/test_rules.py` 的
+「时间基准」用例组覆盖。

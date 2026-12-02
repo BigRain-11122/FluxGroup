@@ -23,14 +23,18 @@ CODES = {r["code"] for r in agent.RULES}
 
 
 def world(tmp):
-    """一个可控小世界，写在临时目录里；不碰真实 data/。"""
+    """一个可控小世界，写在临时目录里；不碰真实 data/。
+
+    记忆/关系落在第 40 天，清单出在第 50 天：last_day 40 >= 50-30，
+    所以 P0002 仍该被派去还 P0001 的人情（时间基准是清单自己的 day）。
+    """
     people = [{"id": "P%04d" % i, "called": "人%d" % i, "region_id": "R01",
                "role": "守望", "unfinished": "第 %d 件事。" % i, "block": "东一街",
                "needs": [], "memory_span": "全部"} for i in range(1, 6)]
-    memories = [{"id": "M0001", "person_id": "P0002", "day": 10, "kind": "kept",
+    memories = [{"id": "M0001", "person_id": "P0002", "day": 40, "kind": "kept",
                  "text": "有人帮过我。", "event_id": None, "unrecognized": None}]
     bonds = [{"a": "P0001", "b": "P0002", "helped": 1, "taught": 0, "breached": 0,
-              "last_day": 10, "last_event": None}]
+              "last_day": 40, "last_event": None}]
     return people, memories, bonds
 
 

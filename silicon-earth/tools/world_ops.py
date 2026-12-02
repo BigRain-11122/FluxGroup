@@ -96,7 +96,8 @@ MODULES = [
       "modules/m-p1-resident/spec/",
       "modules/m-p1-resident/src/",
       "modules/m-p1-resident/tests/"],
-     ["modules/m-w2-clock/data/events.jsonl", "modules/m-w1-regions/data/regions.json"]),
+     ["modules/m-w2-clock/data/events.jsonl", "modules/m-w2-clock/data/time.json",
+      "modules/m-w1-regions/data/regions.json"]),
 
     ("m-r1-intake", "现实采集", "镜",
      "每天收一条现实里的事（方向对即可）",

@@ -27,10 +27,14 @@ from store import dump_json  # noqa: E402
 
 
 def build(day, people=None, memories=None, bonds=None):
-    """对全体居民跑一遍 next_action，返回行为清单（按 person_id 排序，确定序）。"""
+    """对全体居民跑一遍 next_action，返回行为清单（按 person_id 排序，确定序）。
+
+    today = 本清单对应的 day：「最近 30 天」以这一天为基准（世界公开时间口径）。
+    不传世界时钟也不读——清单是哪一天的，就用哪一天算，保证同输入同输出。
+    """
     if people is None:
         people, memories, bonds, _ = agent.load_all()
-    ctx = agent.build_context(memories, bonds)
+    ctx = agent.build_context(memories, bonds, today=int(day))
     out = []
     for p in sorted(people, key=lambda x: str(x.get("id"))):
         act = agent.next_action(p, memories, bonds, people, ctx)

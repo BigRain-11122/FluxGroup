@@ -36,6 +36,7 @@
   ],
   "reads": [
     "modules/m-w2-clock/data/events.jsonl",
+    "modules/m-w2-clock/data/time.json",
     "modules/m-w1-regions/data/regions.json"
   ]
 }

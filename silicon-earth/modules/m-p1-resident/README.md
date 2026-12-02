@@ -25,10 +25,10 @@
 |---|---|---|
 | 居民 | 12,661 | `data/people.json`（由 `data/regions/R01..R09.json` 合并） |
 | 区域 | 9 | `m-w1-regions/data/regions.json` |
-| 世界天数 | 685 | `m-w2-clock/data/time.json` |
+| 世界天数 | 685 | `m-w2-clock/data/time.json`（本模块**只读**，用它判断「最近 30 天」） |
 | 事件 | 686 | `m-w2-clock/data/events.jsonl` |
-| 记忆 | 8,804 | `data/memory.json`（含 lost 与「认不出谁」） |
-| 关系 | 由 `cli.py stats` 现算 | `data/bonds.json` |
+| 记忆 | 524 | `data/memory.json`（v1.5 起见证不写记忆；含 lost 与「认不出谁」） |
+| 关系 | 305 对 | `data/bonds.json`（`cli.py stats` 现算） |
 
 ## 三 目录地图
 
@@ -62,7 +62,7 @@ python modules/m-p1-resident/cli.py show P0101
 # 重建派生（改完事件流 / 换机器 / 删过 memory.json 之后）
 python modules/m-p1-resident/cli.py derive
 
-# 模块闸（22 项：外键、幂等、规格漂移、只读重算）
+# 模块闸（外键、幂等、规格漂移、只读重算、时间基准）
 python modules/m-p1-resident/cli.py selftest
 ```
 
@@ -89,7 +89,7 @@ python modules/m-p1-resident/cli.py selftest
 
 ## 六 给接手 AI 的第一天
 
-1. 跑 `selftest`，确认 14 项全过。
+1. 跑 `selftest`，确认全过（一项不过就别动手）。
 2. 跑 `cli.py stats`，把数字和上面第二节对一遍。
 3. 挑一个人 `show`，再 `next`，确认你能解释「他为什么今天做这件事」。
 4. 再决定从哪扩：见 `MODULE.md` 的「下一步」——

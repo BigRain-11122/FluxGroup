@@ -44,6 +44,28 @@ def person_reference_day(own_memories):
     return max((int(m.get("day") or 0) for m in own_memories), default=0)
 
 
+_TODAY_CACHE = {}
+
+
+def world_today(refresh=False):
+    """世界公开时间：今天是第几天（读 m-w2-clock/data/time.json 的 day）。
+
+    这是**公共信息**——所有居民都知道今天是第几天，正如所有人都看得见天色；
+    它不等于全知（AGENT-DESIGN §6 禁的是偷看别人的记忆，不是公共日历）。
+    读不到（文件缺失/损坏/没有整数 day）返回 None，由调用方决定退路。
+    同一进程内按路径缓存：show / next / stats / behavior 共用一次读盘结果。
+    """
+    path = paths.TIME
+    if not refresh and path in _TODAY_CACHE:
+        return _TODAY_CACHE[path]
+    data = load_json(path, None)
+    day = data.get("day") if isinstance(data, dict) else None
+    if not isinstance(day, int) or isinstance(day, bool):
+        day = None
+    _TODAY_CACHE[path] = day
+    return day
+
+
 def visible_memories(person, day, memories):
     """按记忆跨度筛出他现在还记得的那部分——只筛不删，memory.json 一条不少。
 
@@ -85,7 +107,7 @@ RULES = [
     {
         "order": 4,
         "code": "repay",
-        "condition": "收到过 help/teach（b=本人）且 last_day >= 全局最新记忆日 - 30；取 (last_day,a) 最大的一条",
+        "condition": "收到过 help/teach（b=本人）且 last_day >= 世界公开日 today - 30；取 (last_day,a) 最大的一条",
         "output": "去还{who}一次；第 {day} 天的事，还没还。",
     },
     {
@@ -129,21 +151,30 @@ def memories_of(pid, memories):
     return [m for m in memories if m.get("person_id") == pid]
 
 
-def build_context(memories, bonds):
+def build_context(memories, bonds, today=None):
     """一次扫描建索引，供全量推演复用；只做索引，不改任何语义。
 
     ref_day 按人预存：每个人的「当下」是他自己最新一条记忆的日子。
+    today = 世界公开时间（今天是第几天），供 repay 的「最近 30 天」判定：
+      · 传入 today 用传入值（behavior --day 用它对齐清单日期）；
+      · 缺省读 m-w2-clock/data/time.json（所有居民共享的公共日历，见 world_today）；
+      · time.json 读不到才退回 max(memory.day)——退化口径，仅保证世界不瘫痪。
+    latest_day 仍保留为 max(memory.day)：仅作数据观测，不再驱动任何规则。
     """
     by_person = {}
     for m in memories:
         by_person.setdefault(m.get("person_id"), []).append(m)
     latest_day = max((int(m.get("day") or 0) for m in memories), default=0)
+    if today is None:
+        today = world_today()
+    if today is None:
+        today = latest_day
     ref_day = {pid: person_reference_day(ms) for pid, ms in by_person.items()}
     incoming = {}
     for b in bonds:
         if b.get("last_day", 0) > 0:
             incoming.setdefault(b.get("b"), []).append(b)
-    return {"by_person": by_person, "latest_day": latest_day,
+    return {"by_person": by_person, "latest_day": latest_day, "today": int(today),
             "ref_day": ref_day, "incoming": incoming}
 
 
@@ -192,7 +223,7 @@ def _r_repay(person, ctx, people):
     if not received:
         return None
     last = max(received, key=lambda b: (b.get("last_day", 0), b.get("a", "")))
-    if last["last_day"] < ctx["latest_day"] - REPAY_WINDOW:
+    if last["last_day"] < ctx["today"] - REPAY_WINDOW:
         return None
     who = _who(people, last["a"])
     name = (who or {}).get("called") or last["a"]
@@ -236,12 +267,13 @@ _EVAL = {
 }
 
 
-def next_action(person, memories, bonds, people, ctx=None):
+def next_action(person, memories, bonds, people, ctx=None, today=None):
     """按 RULES 顺序取第一条命中的规则；同样输入永远同样输出。
 
     ctx 可复用 build_context 的结果（全量推演用），不传则现场建，语义完全相同。
+    today 只在现场建 ctx 时生效（见 build_context）；传了 ctx 就以 ctx["today"] 为准。
     """
-    ctx = ctx or build_context(memories, bonds)
+    ctx = ctx or build_context(memories, bonds, today=today)
     for rule in RULES:
         text = _EVAL[rule["code"]](person, ctx, people)
         if text:

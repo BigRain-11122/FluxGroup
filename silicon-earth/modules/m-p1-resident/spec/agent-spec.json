@@ -59,6 +59,7 @@
 
   "inputs": {
     "events": {"file": "modules/m-w2-clock/data/events.jsonl", "mode": "read-only", "writer": "m-w2-clock"},
+    "time": {"file": "modules/m-w2-clock/data/time.json", "mode": "read-only", "writer": "m-w2-clock", "use": "只取 day 作为世界公开时间（decision.time_base_rule）；本模块绝不写这个文件"},
     "regions": {"file": "modules/m-w1-regions/data/regions.json", "mode": "read-only"},
     "player_actions": {"file": "tools/act.py", "mode": "append", "rule": "事件 by=player，只有被帮的人进 actors"}
   },
@@ -120,11 +121,20 @@
   },
 
   "decision": {
-    "function": "src/agent.py next_action(person, memories, bonds, people)",
+    "function": "src/agent.py next_action(person, memories, bonds, people, ctx=None, today=None)",
     "type": "ordered_rules",
     "output": {"code": "string", "text": "string"},
-    "determinism": "无随机、无时间、无模型；同样输入永远同样输出",
-    "global_ref": "latest_day = max(day) over ALL memories（不是这个人的记忆）",
+    "determinism": "无随机、无模型；时间只取公共世界日；同样输入永远同样输出",
+    "time_base": "world_clock_day",
+    "time_base_rule": {
+      "field": "ctx.today",
+      "primary": "modules/m-w2-clock/data/time.json 的 day —— 世界公开时间，所有居民都知道今天是第几天（像天色一样公共）",
+      "explicit_override": "调用方显式传 today 时以传入值为准（cli.py behavior --day 用它对齐清单日期）",
+      "fallback": "time.json 读不到（缺失/损坏/day 非整数）才退回 max(memory.day)，保证世界不瘫痪",
+      "why": "「最近 30 天」必须以公共时间为基准。旧口径用全局最新记忆日，等于让居民知道自己记忆之外的世界发生了什么——那是全知，违反 §6 感知边界（D7）。公共日历不是全知：人人皆知今天是第几天，但人人看不见别人的记忆。",
+      "boundary": "公共日只用于「最近/多久以前」这类时间判断；记忆可见性仍用本人最新记忆日（person_reference_day），不得改用公共日，否则违反 §7.2",
+      "latest_day": "ctx.latest_day 仍等于 max(memory.day)，仅作数据观测，不再驱动任何规则"
+    },
     "repay_window_days": 30,
     "rules": [
       {
@@ -151,9 +161,9 @@
       {
         "order": 4,
         "code": "repay",
-        "selector": {"bond_b": "self", "last_day_gt": 0, "window_days": 30, "pick": "max(last_day,a)"},
+        "selector": {"bond_b": "self", "last_day_gt": 0, "window_days": 30, "window_base": "ctx.today（世界公开日，见 decision.time_base_rule）", "pick": "max(last_day,a)"},
         "output_template": "去还{who}一次；第 {day} 天的事，还没还。",
-        "why": "最近受过人好处，先还"
+        "why": "最近受过人好处，先还。「最近」以公共日历为基准，不是以全知视角（D7）"
       },
       {
         "order": 5,
@@ -199,7 +209,8 @@
     {"id": "I8", "text": "next_action 确定性：同样输入两次结果相同"},
     {"id": "I9", "text": "本模块只读事件流，不写 m-w2-clock / m-w3-settle / 其他模块"},
     {"id": "I10", "text": "玩家的动作不产生户籍、不产生玩家记忆"},
-    {"id": "I11", "text": "派生写入原子（mkstemp 唯一临时名 + 重试）；并发读永远读到完整 JSON"}
+    {"id": "I11", "text": "派生写入原子（mkstemp 唯一临时名 + 重试）；并发读永远读到完整 JSON"},
+    {"id": "I12", "text": "时间基准只取世界公开日（显式 today 优先，其次 time.json，最后退回记忆最大日）；time.json 只读不写"}
   ],
 
   "failure_modes": [

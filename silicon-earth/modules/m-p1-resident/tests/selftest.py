@@ -10,6 +10,7 @@
   6 智能体：next 确定性、有话说
 """
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -174,6 +175,32 @@ def main():
     a1 = agent.next_action(p0, memories, bonds, people)
     a2 = agent.next_action(p0, memories, bonds, people)
     check("next 确定性", a1 == a2 and bool(a1.get("text")), a1.get("code", ""))
+
+    # 6.5 时间基准（D7）：「最近 30 天」必须锚在世界公开日，不是全局最新记忆日
+    ctx_real = agent.build_context(memories, bonds)
+    wt = agent.world_today()
+    check("时间基准 = 世界公开日（time.json 可读时 ctx.today == 该日）",
+          wt is not None and ctx_real["today"] == wt,
+          "today=%s · 记忆最大日=%s" % (ctx_real["today"], ctx_real["latest_day"]))
+    check("ctx.today 与 latest_day 分离（latest_day 仅观测，不驱动规则）",
+          "today" in ctx_real and "latest_day" in ctx_real,
+          "today=%s latest_day=%s" % (ctx_real["today"], ctx_real["latest_day"]))
+    import tempfile as _tf  # noqa: E402
+    _tmp2 = _tf.mkdtemp(prefix="resident-today-selftest-")
+    _saved, _cached = paths.TIME, dict(agent._TODAY_CACHE)
+    try:
+        _tp = os.path.join(_tmp2, "time.json")
+        with open(_tp, "w", encoding="utf-8") as f:
+            json.dump({"version": "1.0", "day": 1000, "seq": 1}, f)
+        paths.TIME = _tp
+        agent._TODAY_CACHE.clear()
+        check("改世界日后 ctx 跟着变（时间基准真的在读公共日历）",
+              agent.build_context(memories, bonds)["today"] == 1000)
+    finally:
+        paths.TIME = _saved
+        agent._TODAY_CACHE.clear()
+        agent._TODAY_CACHE.update(_cached)
+        shutil.rmtree(_tmp2, ignore_errors=True)
 
     rc, out = run_cli("show", p0["id"])
     check("show 可用", rc == 0 and "未了的事" in out and "记忆" in out)

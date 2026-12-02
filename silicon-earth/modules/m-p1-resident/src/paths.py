@@ -22,6 +22,9 @@ SEED27 = os.path.join(DATA, "people.seed27.json")
 
 # 只读的外部输入
 EVENTS = os.path.join(ROOT, "modules", "m-w2-clock", "data", "events.jsonl")
+# 世界公开时间（m-w2-clock 独占写）。居民用它判断「今天是第几天」——
+# 这是所有人都知道的公共信息，不是全知视角（AGENT-DESIGN §6）。
+TIME = os.path.join(ROOT, "modules", "m-w2-clock", "data", "time.json")
 REGIONS = os.path.join(ROOT, "modules", "m-w1-regions", "data", "regions.json")
 STATE = os.path.join(ROOT, "modules", "m-w3-settle", "data", "state.json")
 
