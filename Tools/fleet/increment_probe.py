@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 NESTED_DOC = os.path.join(ROOT, 'cph4', 'fleet', 'NESTED-REPOS-v1.md')
 SKIP_DIRS = {'.git', '_attic', '_data', 'media', 'build', 'FamilyBuild_CAR',
              'node_modules', 'Library', 'Temp', 'obj', '__pycache__'}
+# 整类跳过：vendor 第三方克隆（见 NESTED-REPOS-v1.md §二），不逐个报未登记
+VENDOR_PREFIX = 'quant/toolstack/repos/'
 CODE = re.compile(r'`([A-Za-z0-9_\-./]{6,90}\.(md|json|jsonl|py|ps1|sh|cmd|yaml|yml))`')
 
 
@@ -54,6 +56,7 @@ def main():
         with open(NESTED_DOC, encoding='utf-8', errors='replace') as f:
             registered = f.read()
     found = walk_git()
+    found = [p for p in found if not (p + '/').startswith(VENDOR_PREFIX)]
     unreg = [p for p in found if p not in registered]
     print('== 1 嵌套仓：实际 %d，未登记 %d' % (len(found), len(unreg)))
     for p in unreg[:10]:

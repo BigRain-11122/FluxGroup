@@ -15,16 +15,15 @@
 | `domain/BigDomain` | `BigRain-11122/BigDomain.git` | main | 0 | 领先 1 / 落后 2,467 | 同上 |
 | `quant/bigmoney` | `BigRain-11122/BigMoney.git` | main | 0 | 落后 75 | 需要先 pull |
 
-## 二、第三方克隆（25）——vendor，只读，不进主仓
+## 二、第三方克隆（28 个，整类登记）——vendor，只读，不进主仓
 
-`quant/toolstack/repos/` 下：abu、alpha-gfn、AlphaAgent、awesome-quant、awesome-systematic-trading、
-backtrader、eastmoney-quant-mcp、FactorHub、FinanceMCP-Alpha、freqtrade、Guotai-Junan-191-Alpha、
-Lean、Machine_Learning-Quant-Stock-Selection、ml-quant-trading、Multi-factor-Model-for-Stock-Selection、
-myquant-mcp、pybroker、qlib、qlib-mcp、QMT-MCP、QUANTAXIS、RD-Agent、sequoia-x、stock、
-tick-stock-panel、vectorbt、Vibe-Trading、vnpy（共 28 个目录，含少量重复命名）。
+`quant/toolstack/repos/` 下 28 个克隆（qlib、freqtrade、vnpy、backtrader、vectorbt、RD-Agent 等），
+实测合计约 **1.24 GB**，**零 git 跟踪**，代码里只有文档提及、没有 import 依赖。
 
-**政策**：视为 vendor 依赖。可整目录删除后用脚本重拉；**不得**在里面改代码后当自有成果。
-共约 16.3 GB。
+**政策**：
+1. 视为 vendor 参考库，**可随时整目录删除后按名字重拉**，不算数据丢失。
+2. **不得**在里面改代码后当自有成果。
+3. 巡检 `increment_probe.py` 把它们整类跳过，不再逐个报「未登记」。
 
 ## 三、归档仓（2）——只读
 
