@@ -165,11 +165,11 @@ try {
     const all = loadLog();
     const today = new Date().toISOString().slice(0, 10);
     const startsToday = all.filter(e => e.event === 'start' && (e.ts || '').slice(0, 10) === today).length;
-    if (startsToday >= 60) { log({ event: 'skip', reason: 'daily-cap' }); break; }
+    if (startsToday >= 120) { log({ event: 'skip', reason: 'daily-cap' }); break; }
 
     const hourAgo = Date.now() - 3600000;
     const startsHour = all.filter(e => e.event === 'start' && new Date(e.ts).getTime() > hourAgo).length;
-    if (startsHour >= 6) { log({ event: 'skip', reason: 'hourly-cap' }); break; }
+    if (startsHour >= 12) { log({ event: 'skip', reason: 'hourly-cap' }); break; }
 
     const last5 = all.filter(e => e.event === 'pass' || e.event === 'reject').slice(-5);
     if (last5.length === 5 && last5.every(e => e.event === 'reject')) {

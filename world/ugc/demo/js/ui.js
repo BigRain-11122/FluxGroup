@@ -731,7 +731,8 @@
     if (!t.ok) { UI.toast('地址非法 · 例：city-01/p-0605#r-main 或 flux://world/portal'); return false; }
     if (kind === 'world' && t.kind !== 'world') { UI.toast('世界入口要写 scheme://…'); return false; }
     if (kind === 'plot' && t.kind !== 'plot') { UI.toast('他地入口要写 domain/p-XXXX#room'); return false; }
-    if (t.kind === 'plot' && t.plotId === UI.flowId() && t.roomId === s.roomId) {
+    if (t.kind === 'world' && t.safe === false) { UI.toast('协议不在白名单：' + t.scheme + '://'); return false; }
+    if (t.plotId === UI.flowId() && t.roomId === s.roomId) {
       UI.toast('传送门不能指向当前小屋'); return false;
     }
     const room = s.rooms[s.roomId];

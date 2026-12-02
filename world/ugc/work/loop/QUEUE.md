@@ -16,7 +16,7 @@
 | M6 | 提交与流转 | M2 | done | 状态机 draft→checking→reviewing→live；幂等；禁跳级 |
 | M7 | 资产管线 | M1 | done | 提示词→生成→后处理→机检→入册；资产护照 |
 | M8-1 | 地块年轮 | M6 | done | history 字段（author/at/action）+ 读取接口；测试 ≥3 |
-| M8-2 | 门 Portal | M8-1 | todo | door.to 指向他地/世界；校验 + 入口渲染；测试 ≥3 |
+| M8-2 | 门 Portal | M8-1 | done | door.to 指向他地/世界；校验 + 入口渲染；测试 ≥3 |
 | M9 | 后端 API | M6 | todo | CRUD + 版本 + 锁 + 校验服务；单机可跑 |
 | M10 | 分发与版本协商 | M7,M8-2 | todo | manifest + 五级降级 + 增量包 |
 | M11 | 门牌与访客 | M6 | todo | 门牌号+作者+访客计数+留言；世界视图跳转；测试 ≥3（补代入感/社交闭环） |
