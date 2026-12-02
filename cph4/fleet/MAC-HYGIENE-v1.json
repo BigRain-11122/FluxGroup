@@ -38,11 +38,7 @@
   "HandBrake",
   "AnyDesk"
  ],
- "watch_apps": {
-  "BaiduNetdisk": "CEO 2026-12-02 定删（1.4G，root 所有需 sudo）；清后从名单移除",
-  "QQLive": "CEO 2026-12-02 定删（463M，root 所有需 sudo）；清后从名单移除",
-  "QQMusic": "CEO 2026-12-02 定删（167M，root 所有需 sudo）；清后从名单移除"
- },
+ "watch_apps": {},
  "forbidden_classes": [
   "剪辑与音乐制作（iMovie / GarageBand / 剪映 / Logic 及音色库）——CEO 2026-11-20 明令不用",
   "在线设计工具（Canva 等）——设计参照物是 macOS 原生观感，不需要第三方",
