@@ -11,7 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -91,15 +91,12 @@ function checkContract() {
 }
 
 function runTests() {
-  try {
-    const out = execFileSync('node', ['test/run-all.mjs', '--level', levelArg, '--quiet'],
-      { cwd: ROOT, encoding: 'utf8', timeout: 300000 });
-    const m = out.match(/(\d+)\s*失败/);
-    const failed = m ? Number(m[1]) : 0;
-    return { ok: failed === 0 && /\[/.test(out), failed, out: out.trim() };
-  } catch (e) {
-    return { ok: false, failed: -1, out: String((e.stdout || '') + (e.stderr || '') || e.message).trim() };
-  }
+  const r = spawnSync('node', ['test/run-all.mjs', '--level', levelArg, '--quiet'],
+    { cwd: ROOT, encoding: 'utf8', timeout: 300000 });
+  const out = ((r.stdout || '') + (r.stderr || '')).trim();
+  const m = out.match(/(\d+)\s*失败/);
+  const failed = m ? Number(m[1]) : -1;
+  return { ok: failed === 0 && /\[/.test(out), failed, out };
 }
 
 const contract = checkContract();

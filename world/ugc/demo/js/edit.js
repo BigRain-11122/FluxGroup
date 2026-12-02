@@ -105,6 +105,7 @@
 
     cv.addEventListener('pointerdown', function (e) {
       const s = U.state;
+      if (s.worldMode) return;             // 世界视图由 world.js 独占画布事件
       cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
 
       // 房间模式：左键放/选，右键删，全部吸附 1m 网格
@@ -178,6 +179,7 @@
 
     window.addEventListener('pointermove', function (e) {
       const s = U.state;
+      if (s.worldMode) return;             // 隐藏的编辑画布不再空转
       if (s.roomMode) {
         const rp = U.render.roomPick(e.clientX, e.clientY);
         const key = rp.gx + ',' + rp.gz;
@@ -237,7 +239,7 @@
 
     cv.addEventListener('wheel', function (e) {
       e.preventDefault();
-      if (U.state.roomMode) return;
+      if (U.state.roomMode || U.state.worldMode) return;
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
       U.render.zoomAt(e.clientX, e.clientY, factor);
     }, { passive: false });

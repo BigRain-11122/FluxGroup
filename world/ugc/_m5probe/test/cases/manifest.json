@@ -1,0 +1,37 @@
+{
+  "description": "回归用例清单：每条规则至少一个反例；good 必须零错误。",
+  "cases": [
+    { "name": "good-cross",      "file": "good/good-cross.json",   "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-minimal",    "file": "good/good-minimal.json", "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-room",       "file": "good/good-room.json",    "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-l0-room",    "file": "good/good-l0-room.json", "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-room-door-clear", "file": "good/good-room-door-clear.json", "expectOk": true, "expectErrors": 0 },
+    { "name": "good-room-portal", "file": "good/good-room-portal.json", "expectOk": true, "expectErrors": 0 },
+
+    { "name": "bad-schema",      "file": "bad/bad-schema.json",      "expectOk": false, "expect": ["S001"] },
+    { "name": "bad-id",          "file": "bad/bad-id.json",          "expectOk": false, "expect": ["S002"] },
+    { "name": "bad-size",        "file": "bad/bad-size.json",        "expectOk": false, "expect": ["S005"] },
+    { "name": "bad-origin",      "file": "bad/bad-origin.json",      "expectOk": false, "expect": ["S006"] },
+    { "name": "bad-palette",     "file": "bad/bad-palette.json",     "expectOk": false, "expect": ["S007"] },
+    { "name": "bad-extension",   "file": "bad/bad-extension.json",   "expectOk": false, "expect": ["S011"] },
+    { "name": "bad-edge-kind",   "file": "bad/bad-edge-kind.json",   "expectOk": false, "expect": ["C101"] },
+    { "name": "bad-edge-offset", "file": "bad/bad-edge-offset.json", "expectOk": false, "expect": ["C102"] },
+    { "name": "bad-budget",      "file": "bad/bad-budget.json",      "expectOk": false, "expect": ["C104"] },
+    { "name": "bad-pos",         "file": "bad/bad-pos.json",         "expectOk": false, "expect": ["C107"] },
+    { "name": "bad-tiles",       "file": "bad/bad-tiles.json",       "expectOk": false, "expect": ["C108"] },
+    { "name": "bad-asset",       "file": "bad/bad-asset.json",       "expectOk": false, "expect": ["A301"] },
+    { "name": "bad-room-item",   "file": "bad/bad-room-item.json",   "expectOk": false, "expect": ["A301"] },
+    { "name": "bad-room-pos",    "file": "bad/bad-room-pos.json",    "expectOk": false, "expect": ["C107"] },
+    { "name": "bad-room-door",   "file": "bad/bad-room-door.json",   "expectOk": false, "expect": ["C119"] },
+    { "name": "bad-room-overlap","file": "bad/bad-room-overlap.json","expectOk": false, "expect": ["C120"] },
+    { "name": "bad-room-indoor", "file": "bad/bad-room-indoor.json", "expectOk": false, "expect": ["A304"] },
+    { "name": "bad-room-door-blocked", "file": "bad/bad-room-door-blocked.json", "expectOk": false, "expect": ["C122"] },
+    { "name": "bad-room-outdoor", "file": "bad/bad-room-outdoor.json", "expectOk": false, "expect": ["A305"] },
+    { "name": "bad-room-kind",   "file": "bad/bad-room-kind.json",   "expectOk": false, "expect": ["C121"] },
+
+    { "name": "join-ok",   "file": "join/join-ok-a.json",   "neighbor": "join/join-ok-b.json",   "expectOk": true,  "forbid": ["J201"] },
+    { "name": "join-fail", "file": "join/join-fail-a.json", "neighbor": "join/join-fail-b.json", "expectOk": false, "expect": ["J201"] },
+
+    { "name": "demo-export", "file": "../../examples/demo-export.json", "expectOk": true }
+  ]
+}

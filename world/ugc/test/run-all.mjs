@@ -40,7 +40,7 @@ function scan(dir, filter) {
   if (!fs.existsSync(abs)) return [];
   return fs.readdirSync(abs)
     .filter(f => f.endsWith('.mjs') && !(filter && !filter(f)))
-    .map(f => path.join(dir, f));
+    .map(f => path.join(abs, f));   // 绝对路径：runFile 的 cwd 是项目根，相对路径会解析到根下同名目录
 }
 
 // L1：规则回归 + unit/

@@ -10,9 +10,11 @@
 | M2 | 校验引擎 | M1 | done | 规则插件 4 类 + 17 用例全绿 |
 | M3 | 编辑器核心 | M1 | partial | 渲染/放置/撤销/缩放/世界视图；待补：选中、复制、变体 |
 | M4 | L0 小屋 | M3 | done | 8m 房间 + 家具摆放 + 出门到地块；3 分钟建成 |
-| M5 | 世界视图瓦片化 | M3 | todo | 1000 地块流畅；LOD 四级；视口裁剪 |
-| M6 | 提交与流转 | M2 | todo | 状态机 draft→checking→reviewing→live；幂等；禁跳级 |
-| M7 | 资产管线 | M1 | todo | 提示词→生成→后处理→机检→入册；资产护照 |
+| M5-1 | 瓦片数据层 | M3 | done | world-tiles 纯数据：GRID/tileId/tileAt/确定性缓存；新增测试 ≥3 |
+| M5-2 | LOD 与视口裁剪 | M5-1 | done | lodFor/viewRect/visibleTiles/buildFrame；绘制单元 ≤600；测试 ≥3 |
+| M5-3 | 世界视图接入 | M5-2 | done | world.js 接 world-tiles 渲染 1024 地块；相机缩放/平移/居中；测试 ≥1 |
+| M6 | 提交与流转 | M2 | done | 状态机 draft→checking→reviewing→live；幂等；禁跳级 |
+| M7 | 资产管线 | M1 | done | 提示词→生成→后处理→机检→入册；资产护照 |
 | M8 | 年轮与门 | M6 | todo | 地块时间线；Portal 契约（为世界网络预留） |
 | M9 | 后端 API | M6 | todo | CRUD + 版本 + 锁 + 校验服务；单机可跑 |
 | M10 | 分发与版本协商 | M7,M8 | todo | manifest + 五级降级 + 增量包 |
@@ -53,4 +55,51 @@
 - 加固：门口 1m×1.5m 净空（C122 + 吸附拒绝 + 房间悬停红框）、房间只收 indoor 资产（A305）、房间门洞按数据渲染（不再硬编码左墙）、portal 支持世界 URI（C116 分型）、进屋即落盘（pushHistory+markDirty）、出门选中来源建筑、Ctrl+D 复制家具
 - 新增用例 5（good-room-door-clear / good-room-portal / bad-room-door-blocked / bad-room-outdoor / bad-room-kind），共 29
 - 新规则码：C121 家具槽位 kind=prop、C122 门口净空、C123 房间无门（warn）、A305 室内资产白名单；C107 改按轴判界
+
+### M5 第 1 轮记录（2026-12-02）
+> ⚠️ 第 1 轮 judge FAIL，已自动回滚（代码已撤销，本段记录保留作复盘）
+> 失败原因：judge 返回 failed=-1（run-all 未产出结果），疑似 index.html 脚本顺序或 world-tiles.js 加载问题
+> 下次重试须先修复再实现
+- 任务单：`briefs/B-2026120202042-M5.md`；归档：`rounds/R-20261202-1030.md`
+- 已实现：32×32=1024 地块世界视图、四级 LOD（L0 全细节 / L1 结构 / L2 色块 2×2 / L3 聚合 4×4）、视口裁剪、绘制预算 600 单元自动降档、拖拽平移 / 锚点缩放 / 点击居中
+- 新增：`demo/js/world-tiles.js`（纯瓦片数据层，浏览器/Node 同源）、`test/unit/world-tiles.mjs`（17 条断言 / 5 组）
+- 改造：`demo/js/world.js`、`demo/index.html`（脚本顺序）、`demo/js/edit.js`（世界视图下停止隐藏画布空转）
+- 未动：`plot.schema.json`、`assets.registry.json`、既有规则码与用例；M5 状态待 judge PASS 后由自动席翻 done
+
+### M5-1 第 4 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120202290-M5-1.md`；归档：`rounds/R-20261202-1150.md`
+- 前情：M5 / M5-1 前几轮被 judge 回滚，代码面已清零；上一轮反馈 `failed:1`，本轮先重建数据层与用例，保证测试口径全绿。
+- 已实现：`demo/js/world-tiles.js` 纯数据层——32×32=1024 瓦片、`GRID/PLOT_M/WORLD_M/TILE_COUNT`、行主序 `tileId`（`city-01/p-0001…p-1024`）、`tileIndex/tileAt/edgeAt`、`hash32`+xorshift32 确定性生成、边界共享缓存、`resetCache/cacheSize`
+- 测试：`test/unit/world-tiles.mjs` 4 组 54 条断言（规模/编号、数据形状、确定性/缓存、邻接边界），`test/run-all.mjs` 自动扫描
+- 改造：`demo/index.html` 在 `world.js` 前加载 `world-tiles.js`（仅加载，未消费）；`test/run-all.mjs` 修扫描路径 bug（相对路径 + cwd=根 → ENOENT，前几轮 `failed:1` 根因，改为绝对路径）
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/world.js`；M5-1 状态待 judge PASS 后由自动席翻 done
+
+### M5-2 第 1 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120203142-M5-2.md`；归档：`rounds/R-20261202-1215.md`
+- 已实现：`demo/js/world-view.js` 纯几何层——四级 LOD（L0≥96px 4 单元/块 / L1≥40px / L2≥12px 2×2 / L3 4×4）、`lodFor`、`viewRect`（米制矩形→夹取后的瓦片区间）、`visibleTiles`（按档位对齐的瓦片/聚合块）、`buildFrame`（自然档超 600 单元时只降不升地降档，全图帧 256 单元）、`rectFromCam`（渲染相机四角反投影到地面，供 M5-3 接线）
+- 测试：`test/unit/world-view.mjs` 5 组约 110 条断言（LOD 分档、视口矩形、可见单元、帧预算 ≤600、相机视口），`test/run-all.mjs` 自动扫描
+- 改造：`demo/index.html` 在 `world-tiles.js` 与 `world.js` 之间加载 `world-view.js`（仅加载，未消费）
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/world.js`、`demo/js/world-tiles.js`；M5-2 状态待 judge PASS 后由自动席翻 done
+
+### M5-3 第 1 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120203362-M5-3.md`；归档：`rounds/R-20261202-1235.md`
+- 已实现：`world.js` 接入 `world-tiles` 的 32×32=1024 地块，按 `world-view` 的四级 LOD / 600 单元预算绘制（全图 256 个 L2 聚合单元覆盖 1024 地块）；新增 `world-scene.js` 纯相机层——适应窗口、锚点缩放（0.05–12 px/m）、拖拽平移、按瓦片/地块编号居中、屏幕↔世界反投影；`neighborEdge` 改为读取邻块真实 `edgeList`
+- 测试：`test/unit/world-scene.mjs` 5 组约 90 条断言（相机与居中、缩放、平移/反投影、1024 地块场景、world.js 接线），`test/run-all.mjs` 自动扫描
+- 改造：`demo/index.html` 加载 `world-scene.js` 并加「居中」按钮；`demo/js/ui.js` 在世界视图下路由缩放/适应/高度/F 键与缩放标签；`demo/js/edit.js` 在 `worldMode` 下让路；`demo/css/app.css` 世界画布 `cursor:grab`
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/world-tiles.js`、`demo/js/world-view.js`；M5-3 状态待 judge PASS 后由自动席翻 done
+
+### M6 第 2 轮记录（2026-12-02）
+> ⚠️ 第 1 轮 judge FAIL（`failed:1`）已自动回滚，代码面清零；本段为重建轮。
+- 任务单：`briefs/B-2026120203572-M6.md`；归档：`rounds/R-20261202-1320.md`
+- 已实现：`demo/js/submit-flow.js` 四态状态机（`draft→checking→reviewing→live`）——唯一写入口 `advance`、禁跳级、`revise` 打回、状态幂等 + `opId` 重放、机检门、队列/统计、`encode/decode`；流转表独立于地块 JSON，未改 schema
+- 测试：`test/unit/submit-flow.mjs` 6 组约 150 条断言（状态机、禁跳级/非法输入、幂等、机检门、队列/历史、持久化），`test/run-all.mjs` 自动扫描（本轮共 5 组）
+- 改造：`demo/index.html` 加载 `submit-flow.js` 并加 `#flowState`；`demo/js/ui.js`「提交入世」逐格推进、仅首次进 `live` 才计数、流转表落 `localStorage`、三步状态与状态行同步；`demo/css/app.css` 上加四态样式
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/world*.js`、`demo/js/io.js`、`demo/js/rules.js`；M6 状态待 judge PASS 后由自动席翻 done
+
+### M7 第 1 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120204362-M7.md`；归档：`rounds/R-20261202-1330.md`
+- 已实现：`demo/js/asset-pipeline.js` 纯逻辑管线——提示词编译（风格锚/负面词/四类模板/参数写死/可复现种子）、RGBA 后处理（去背→16 色板量化→8% 入画布→羽化→可选描边→贴色板）、八项机检（AS01 尺寸 / AS02 透明度 / AS03 剪影 / AS04 色板 / AS05 文字 / AS06 合规 / AS07 体积 / AS08 PNG）、资产护照（`flux.assetpassport/1`，含内容哈希与逐项机检）、注册表只增不减追加与差异检查
+- 测试：`test/unit/asset-pipeline.mjs` 5 组约 200 条断言（提示词、色彩/后处理、机检分支、护照/入册、契约基线只读预检），`test/run-all.mjs` 自动扫描（本轮共 6 组）
+- 改造：`demo/index.html` 加载管线并加「资产护照」面板；`demo/js/ui.js` 图片上传与提示词生成都走同一管线、护照回显与 `localStorage` 留存；`demo/js/assets.js` 图片资产可挂护照；`demo/css/app.css` 护照样式
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/world*.js`、`demo/js/io.js`、`demo/js/rules.js`、`demo/js/submit-flow.js`；M7 状态待 judge PASS 后由自动席翻 done
 

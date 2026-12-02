@@ -41,10 +41,12 @@
     U.assetMap[a.id] = a;
   }
 
-  // 图片资产（文生图接入点）
-  U.addImageAsset = function (name, dataUrl, w, d, h) {
-    const id = 'img-' + Date.now().toString(36);
+  // 图片资产（文生图接入点）：可带 asset-pipeline 的资产护照
+  U.addImageAsset = function (name, dataUrl, w, d, h, extra) {
+    const ex = extra || {};
+    const id = ex.id && /^[a-z0-9][a-z0-9-]{1,39}$/.test(ex.id) ? ex.id : 'img-' + Date.now().toString(36);
     const a = { id, name: name || '自定义', cat: '自定义', w: w || 2, d: d || 2, h: h == null ? 2 : h, img: dataUrl, tris: 200 };
+    if (ex.passport) a.passport = ex.passport;
     U.assets.push(a);
     U.assetMap[id] = a;
     if (U.ui && U.ui.renderAssets) U.ui.renderAssets();

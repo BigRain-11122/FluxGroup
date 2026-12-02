@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>硅基未来世界 · 地块工坊</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><b>地块工坊</b><span>Silicon Future · Plot Studio</span></div>
+    <div class="top-actions">
+      <select id="height" title="观察高度（俯角固定 56°）">
+        <option value="0.55">街区（近）</option>
+        <option value="1" selected>区域（中）</option>
+        <option value="2.4">世界（远）</option>
+      </select>
+      <select id="tpl" title="载入模板">
+        <option value="blank">空白地块</option>
+        <option value="cross" selected>十字街区</option>
+        <option value="residential">住宅区</option>
+        <option value="park">公园</option>
+        <option value="commercial">商业街</option>
+      </select>
+      <button id="undo" title="撤销 (Ctrl+Z)">↶</button>
+      <button id="redo" title="重做 (Ctrl+Y)">↷</button>
+      <span class="sep"></span>
+      <button id="zoomOut" title="缩小">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" title="放大">+</button>
+      <button id="fit" title="适应窗口 (F)">适应</button>
+      <span class="sep"></span>
+      <span id="saveState" class="save-idle">已保存</span>
+    </div>
+  </header>
+
+  <aside id="left">
+    <div class="panel-title">资产</div>
+    <input id="assetSearch" placeholder="搜索资产…" autocomplete="off">
+    <div id="assetList"></div>
+    <div class="tip">
+      <div>左键 放置 / 拖动连续放</div>
+      <div>右键 删除</div>
+      <div>滚轮 缩放 · 中键 平移</div>
+      <div>1–6 快速选资产 · Esc 取消</div>
+    </div>
+    <label class="upload">
+      <input type="file" id="imgUpload" accept="image/*" hidden>
+      <span>＋ 用图片作资产</span>
+    </label>
+  </aside>
+
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <canvas id="cvWorld"></canvas>
+    <div id="emptyHint">从左侧选资产，在地块上点击或拖动放置</div>
+    <div id="toast"></div>
+
+    <div id="quest">
+      <div class="q-title">入世三步</div>
+      <div class="q-step" data-k="place"><i></i><span>放置 3 件</span></div>
+      <div class="q-step" data-k="edge"><i></i><span>确认边契约</span></div>
+      <div class="q-step" data-k="submit"><i></i><span>提交入世</span></div>
+    </div>
+
+    <div id="roomBar">
+      <span id="roomTitle">小屋</span>
+      <span id="roomTimer"></span>
+      <button id="btnRoomAuto2">一键布置</button>
+      <button id="btnExitRoom" class="primary">出门</button>
+    </div>
+  </main>
+
+  <aside id="right">
+    <div class="panel-title">地块</div>
+    <div class="meta">
+      <div><label>编号</label><input id="plotId" value="city-01/p-0001"></div>
+      <div><label>作者</label><input id="plotAuthor" value="本地作者"></div>
+      <div><label>配色</label>
+        <select id="palette">
+          <option value="warm">暖</option><option value="cool">冷</option>
+          <option value="neutral">中性</option><option value="neon">霓虹</option><option value="mono">单色</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel-title">小屋</div>
+    <div class="room-panel">
+      <div class="row">
+        <button id="btnRoom" class="primary">进屋 / 建屋</button>
+        <button id="btnRoomAuto">一键布置</button>
+      </div>
+      <div class="hint">先在地块上点选建筑，再点「进屋」；房间内点「出门」回到地块。</div>
+    </div>
+
+    <div class="panel-title">四边接口</div>
+    <div id="edges" class="edges"></div>
+
+    <div class="panel-title">预算</div>
+    <div class="budget">
+      <div class="bar"><i id="barTris"></i><em id="txtTris">三角 0 / 30000</em></div>
+      <div class="bar"><i id="barDraws"></i><em id="txtDraws">批次 0 / 12</em></div>
+      <div class="bar"><i id="barItems"></i><em id="txtItems">内容 0 / 200</em></div>
+    </div>
+
+    <div class="panel-title">机检</div>
+    <div id="issues" class="issues"></div>
+
+    <div class="panel-title">导出 / 导入</div>
+    <div class="row">
+      <button id="btnSubmit" class="primary">提交入世</button>
+      <button id="btnExport">生成 JSON</button>
+    </div>
+    <div class="row">
+      <button id="btnWorld" class="primary">世界视图</button>
+    </div>
+    <textarea id="json" readonly placeholder="点「生成 JSON」"></textarea>
+    <div class="row">
+      <button id="btnImport">导入 JSON</button>
+      <button id="btnClear">清空</button>
+    </div>
+  </aside>
+
+  <footer id="bottom">
+    <span id="statusLeft">地块 64m × 64m · 32×32 格 · 等距 2D</span>
+    <span id="worldState">—</span>
+    <span id="statusRight"></span>
+  </footer>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/render.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/world.js"></script>
+<script src="js/io.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

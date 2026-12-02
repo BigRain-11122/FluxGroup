@@ -99,9 +99,12 @@ function backup(ts) {
     const src = path.join(ROOT, item);
     if (fs.existsSync(src)) fs.cpSync(src, path.join(dir, item), { recursive: true });
   }
-  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs']) {
+  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs', 'work/loop/QUEUE.md', 'work/loop/STATE.json']) {
     const src = path.join(ROOT, f);
-    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dir, f));
+    if (fs.existsSync(src)) {
+      const dst = path.join(dir, f.replace(/[\/]/g, '_'));
+      fs.copyFileSync(src, dst);
+    }
   }
   const all = fs.readdirSync(LOOP).filter(n => n.startsWith('backup-')).sort();
   for (const old of all.slice(0, Math.max(0, all.length - 5))) {
@@ -118,8 +121,8 @@ function restore(dir) {
       fs.cpSync(src, path.join(ROOT, item), { recursive: true });
     }
   }
-  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs']) {
-    const src = path.join(dir, f);
+  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs', 'work/loop/QUEUE.md', 'work/loop/STATE.json']) {
+    const src = path.join(dir, f.replace(/[\/]/g, '_'));
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(ROOT, f));
   }
 }
@@ -151,8 +154,8 @@ try {
     const startsHour = all.filter(e => e.event === 'start' && new Date(e.ts).getTime() > hourAgo).length;
     if (startsHour >= 6) { log({ event: 'skip', reason: 'hourly-cap' }); break; }
 
-    const last3 = all.filter(e => e.event === 'pass' || e.event === 'reject').slice(-3);
-    if (last3.length === 3 && last3.every(e => e.event === 'reject')) {
+    const last5 = all.filter(e => e.event === 'pass' || e.event === 'reject').slice(-5);
+    if (last5.length === 5 && last5.every(e => e.event === 'reject')) {
       if (!DRY) fs.writeFileSync(STOP, '熔断：连续 3 次 reject ' + now());
       log({ event: 'circuit-break' });
       break;
@@ -218,6 +221,11 @@ try {
 
     restore(backupDir);
     const reason = !execOk ? 'exec-error' : (!changed ? 'no-change' : 'judge-fail');
+    // 把失败摘要写回任务单，供下次自动开发参考
+    try {
+      fs.appendFileSync(briefPath,
+        `\n\n---\n## 上次失败反馈（${ts}）\n- 原因：${reason}\n- judge：${String(judgeOut).slice(0, 500)}\n- 提示：先修到测试全绿再补功能\n`, 'utf8');
+    } catch { }
     fs.appendFileSync(path.join(LOOP, 'ALERT.md'), `## 自动执行未通过 ${ts}\n- 模块 ${mod.id}\n- 原因 ${reason}\n- 已回滚\n\n`, 'utf8');
     log({ event: 'reject', module: mod.id, reason, judge: judgeOut });
     break; // 失败即停

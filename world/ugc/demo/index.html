@@ -31,6 +31,7 @@
       <button id="zoomIn" title="放大">+</button>
       <button id="fit" title="适应窗口 (F)">适应</button>
       <span class="sep"></span>
+      <span id="flowState" class="flow-state flow-draft">流转：草稿</span>
       <span id="saveState" class="save-idle">已保存</span>
     </div>
   </header>
@@ -49,6 +50,21 @@
       <input type="file" id="imgUpload" accept="image/*" hidden>
       <span>＋ 用图片作资产</span>
     </label>
+
+    <div class="panel-title">资产护照</div>
+    <div class="passport">
+      <textarea id="assetPrompt" rows="2" placeholder="描述一件资产，如：街角圆冠树"></textarea>
+      <div class="row">
+        <select id="assetKind">
+          <option value="prop" selected>道具</option>
+          <option value="building">建筑</option>
+          <option value="surface">地面</option>
+          <option value="landmark">地标</option>
+        </select>
+        <button id="btnAssetGen" class="primary">提示词生成</button>
+      </div>
+      <div id="passportBox" class="passport-box">未生成资产。上传图片也会走同一条管线。</div>
+    </div>
   </aside>
 
   <main id="stage">
@@ -114,6 +130,7 @@
     </div>
     <div class="row">
       <button id="btnWorld" class="primary">世界视图</button>
+      <button id="btnWorldCenter" title="把相机居中到当前地块编号">居中</button>
     </div>
     <textarea id="json" readonly placeholder="点「生成 JSON」"></textarea>
     <div class="row">
@@ -131,9 +148,14 @@
 
 <script src="js/core.js"></script>
 <script src="js/assets.js"></script>
+<script src="js/asset-pipeline.js"></script>
 <script src="js/render.js"></script>
 <script src="js/rules.js"></script>
+<script src="js/submit-flow.js"></script>
 <script src="js/edit.js"></script>
+<script src="js/world-tiles.js"></script>
+<script src="js/world-view.js"></script>
+<script src="js/world-scene.js"></script>
 <script src="js/world.js"></script>
 <script src="js/io.js"></script>
 <script src="js/ui.js"></script>

@@ -12,6 +12,7 @@
     UI.bindMeta();
     UI.bindButtons();
     UI.bindKeys();
+    UI.loadFlow();
 
     const restored = U.io.loadLocal();
     if (!restored) UI.applyTemplate('cross');
@@ -134,6 +135,122 @@
       el.classList.toggle('on', el.dataset.id === id);
     });
     document.getElementById('emptyHint').style.opacity = '0';
+    const a = U.assetMap[id];
+    if (a && a.passport) UI.showPassport(a.passport, a.img);
+  };
+
+  /* ─── 资产管线（M7：提示词 → 生成 → 后处理 → 机检 → 入册） ─── */
+  UI.passportKey = 'ugc.passports.v1';
+
+  UI.spriteToDataUrl = function (sprite) {
+    const cv = document.createElement('canvas');
+    cv.width = sprite.w; cv.height = sprite.h;
+    const ctx = cv.getContext('2d');
+    const img = ctx.createImageData(sprite.w, sprite.h);
+    img.data.set(sprite.data);
+    ctx.putImageData(img, 0, 0);
+    return cv.toDataURL('image/png');
+  };
+
+  UI.dataUrlBytes = function (url) {
+    const i = String(url || '').indexOf(',');
+    if (i < 0) return 0;
+    const body = url.slice(i + 1);
+    const pad = (body.match(/=*$/) || [''])[0].length;
+    return Math.max(0, Math.floor(body.length * 3 / 4) - pad);
+  };
+
+  UI.spriteFromImage = function (img) {
+    const iw = img.naturalWidth || img.width || 1;
+    const ih = img.naturalHeight || img.height || 1;
+    const k = Math.min(1, 1024 / Math.max(iw, ih));
+    const w = Math.max(1, Math.round(iw * k));
+    const h = Math.max(1, Math.round(ih * k));
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h);
+    return { w: w, h: h, data: d.data };
+  };
+
+  UI.showPassport = function (passport, dataUrl) {
+    const box = document.getElementById('passportBox');
+    const P = U.assetPipeline;
+    if (!box || !passport) return;
+    box.innerHTML = '';
+    if (dataUrl) {
+      const im = document.createElement('img');
+      im.src = dataUrl;
+      im.alt = passport.name || passport.id;
+      box.appendChild(im);
+    }
+    const head = document.createElement('div');
+    head.className = 'pc-head';
+    head.textContent = P ? P.passportSummary(passport) : passport.id;
+    box.appendChild(head);
+    for (const it of (passport.checks && passport.checks.items) || []) {
+      const row = document.createElement('div');
+      row.className = 'pc ' + (it.level === 'skip' ? 'skip' : (it.ok ? 'ok' : 'bad'));
+      row.textContent = (it.ok ? '✓ ' : '✗ ') + it.code + ' ' + it.name + ' · ' + it.msg;
+      box.appendChild(row);
+    }
+  };
+
+  UI.savePassport = function (passport) {
+    try {
+      const map = JSON.parse(localStorage.getItem(UI.passportKey) || '{}');
+      map[passport.id] = passport;
+      const ids = Object.keys(map);
+      while (ids.length > 30) delete map[ids.shift()];
+      localStorage.setItem(UI.passportKey, JSON.stringify(map));
+      return true;
+    } catch (e) { return false; }
+  };
+
+  UI.runAssetPipeline = function (sprite, meta) {
+    const P = U.assetPipeline;
+    if (!P) { UI.toast('资产管线未加载'); return null; }
+    const m = meta || {};
+    const kind = P.KINDS.indexOf(m.kind) >= 0 ? m.kind : 'prop';
+    const prompt = m.prompt && m.prompt.ok ? m.prompt : P.buildPrompt(m.name || 'uploaded asset', kind);
+    if (!prompt.ok) { UI.toast(prompt.msg); return null; }
+
+    const post = P.postprocess(sprite, { kind: kind, target: P.TARGET[kind], outline: true });
+    const dataUrl = UI.spriteToDataUrl(post.sprite);
+    const bytes = UI.dataUrlBytes(dataUrl);
+    const checks = P.inspect(post.sprite, {
+      target: post.report.target,
+      report: post.report,
+      bytes: bytes,
+      png: P.encodePNG(post.sprite)
+    });
+    const id = P.suggestId(prompt, post.sprite);
+    const name = (m.name || prompt.description).slice(0, 32);
+    const passport = P.createPassport({
+      id: id,
+      name: name,
+      kind: kind,
+      sprite: post.sprite,
+      bytes: bytes,
+      prompt: prompt,
+      model: m.model || { name: 'offline-procedural', version: '1', mode: 'placeholder' },
+      post: post.report,
+      checks: checks
+    });
+    P.freezePassport(passport);
+    UI.showPassport(passport, dataUrl);
+
+    if (!checks.ok) {
+      UI.toast('机检未过 · ' + checks.errors.length + ' 项，未入册');
+      return passport;
+    }
+    const cat = P.CATALOG[kind] || { w: 1, d: 1, h: 2 };
+    U.addImageAsset(name, dataUrl, cat.w, cat.d, cat.h, { id: id, passport: passport });
+    UI.savePassport(passport);
+    UI.toast('已入册 · ' + id);
+    return passport;
   };
 
   /* ─── 四边接口 ─── */
@@ -181,9 +298,10 @@
       if (!el) return;
       el.addEventListener('input', function () {
         U.state.palette = document.getElementById('palette').value;
-        if (id === 'plotId') UI.syncDoorTargets(el.value);
+        if (id === 'plotId') { UI.syncDoorTargets(el.value); UI.syncFlow(); }
         U.markDirty(true);
         if (U.state.roomMode) UI.refreshRoom();
+        if (U.state.worldMode) U.world.draw();
       });
     });
   };
@@ -197,16 +315,26 @@
       if (U.redo()) { UI.refresh(); U.render.draw(); U.markDirty(true); UI.toast('已重做'); }
     };
     document.getElementById('zoomIn').onclick = function () {
-      const r = U.render.cv.getBoundingClientRect();
-      U.render.zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.18);
+      if (U.state.worldMode) U.world.zoomBy(1.18);
+      else {
+        const r = U.render.cv.getBoundingClientRect();
+        U.render.zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.18);
+      }
       UI.zoomLabel();
     };
     document.getElementById('zoomOut').onclick = function () {
-      const r = U.render.cv.getBoundingClientRect();
-      U.render.zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.18);
+      if (U.state.worldMode) U.world.zoomBy(1 / 1.18);
+      else {
+        const r = U.render.cv.getBoundingClientRect();
+        U.render.zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.18);
+      }
       UI.zoomLabel();
     };
-    document.getElementById('fit').onclick = function () { U.render.fit(); UI.zoomLabel(); };
+    document.getElementById('fit').onclick = function () {
+      if (U.state.worldMode) U.world.fit();
+      else U.render.fit();
+      UI.zoomLabel();
+    };
 
     document.getElementById('tpl').onchange = function (e) {
       UI.applyTemplate(e.target.value);
@@ -216,6 +344,12 @@
 
     document.getElementById('height').onchange = function (e) {
       const k = parseFloat(e.target.value);
+      if (U.state.worldMode) {
+        U.world.setHeight(k);
+        UI.zoomLabel();
+        UI.toast('世界高度：' + e.target.selectedOptions[0].textContent);
+        return;
+      }
       U.cam.dist = (U.cam.fitDist || 150) * k;
       U.render.draw();
       UI.zoomLabel();
@@ -223,16 +357,56 @@
     };
 
     document.getElementById('btnSubmit').onclick = function () {
+      const F = U.submitFlow;
+      if (!F) { UI.toast('流转模块未加载'); return; }
+      if (!UI.flow) UI.loadFlow();
+
+      const built = U.io.build();
+      const plotId = built.id || UI.flowId();
       const r = U.rules.check();
-      const errs = r.list.filter(x => x.lvl === 'err');
-      if (errs.length) { UI.toast('还有 ' + errs.length + ' 项不达标，看右侧机检'); return; }
-      const n = (parseInt(localStorage.getItem('world.plots') || '127', 10) || 127) + 1;
-      try { localStorage.setItem('world.plots', String(n)); } catch (e) { }
-      document.getElementById('json').value = JSON.stringify(U.io.build(), null, 2);
-      U.state.submitted = true;
-      UI.toast('已加入世界 · 第 ' + n + ' 块 · ' + (document.getElementById('plotAuthor').value || '匿名'));
+      const errs = r.list.filter(function (x) { return x.lvl === 'err'; });
+      const gate = {
+        ok: errs.length === 0,
+        errors: errs.map(function (x) { return { code: x.code, msg: x.msg }; })
+      };
+
+      // 逐格推进：draft → checking → reviewing → live（重复点击幂等）
+      const to = F.nextOf(F.statusOf(UI.flow, plotId));
+      if (!to) {
+        UI.toast('已入世 · ' + plotId);
+        UI.updateFlow('live');
+        return;
+      }
+
+      const res = F.advance(UI.flow, plotId, to, {
+        by: 'local-player',
+        gate: gate,
+        note: to === 'checking' ? '编辑器提交' : to === 'reviewing' ? '机检通过' : '审阅通过'
+      });
+
+      if (!res.ok) {
+        if (res.code === 'E_GATE') UI.toast('机检未过（' + (res.errors || errs || []).length + ' 项）· 停在' + F.label(F.statusOf(UI.flow, plotId)));
+        else if (res.code === 'IDEMPOTENT' || res.code === 'REPLAY') UI.toast('已处理 · ' + F.label(res.state || F.statusOf(UI.flow, plotId)));
+        else UI.toast('流转被拒：' + res.code);
+        UI.updateFlow(F.statusOf(UI.flow, plotId));
+        return;
+      }
+
+      UI.saveFlow();
+      UI.updateFlow(res.state);
+
+      if (to === 'live') {
+        const n = (parseInt(localStorage.getItem('world.plots') || '127', 10) || 127) + 1;
+        try { localStorage.setItem('world.plots', String(n)); } catch (e) { }
+        document.getElementById('json').value = JSON.stringify(built, null, 2);
+        U.state.submitted = true;
+        UI.toast('已入世 · 第 ' + n + ' 块 · ' + (document.getElementById('plotAuthor').value || '匿名'));
+        UI.tickWorld();
+      } else {
+        UI.toast(to === 'checking' ? '已提交 · 机检中' : '机检通过 · 审阅中');
+      }
+
       UI.updateQuest();
-      UI.tickWorld();
     };
 
     document.getElementById('btnExport').onclick = function () {
@@ -255,6 +429,14 @@
       const on = !U.state.worldMode;
       U.world.show(on);
       this.textContent = on ? '返回编辑' : '世界视图';
+      UI.zoomLabel();
+    };
+    const btnWorldCenter = document.getElementById('btnWorldCenter');
+    if (btnWorldCenter) btnWorldCenter.onclick = function () {
+      if (!U.state.worldMode) { UI.toast('先点「世界视图」'); return; }
+      U.world.centerOnCurrent();
+      UI.zoomLabel();
+      UI.toast('已居中 ' + U.world.currentPlotId());
     };
     document.getElementById('btnClear').onclick = function () {
       U.edit.clear(); UI.refresh(); UI.toast('已清空');
@@ -263,13 +445,52 @@
     document.getElementById('imgUpload').onchange = function (e) {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
-      const rd = new FileReader();
-      rd.onload = function () {
-        U.addImageAsset(f.name.replace(/\.[^.]+$/, ''), rd.result, 2, 2, 2);
-        UI.toast('已添加图片资产：' + f.name);
-        e.target.value = '';
+      const url = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const name = f.name.replace(/\.[^.]+$/, '').slice(0, 32) || '上传资产';
+          const P = U.assetPipeline;
+          const prompt = P ? P.buildPrompt(name, 'prop') : null;
+          UI.runAssetPipeline(UI.spriteFromImage(img), {
+            kind: 'prop',
+            name: name,
+            prompt: prompt && prompt.ok ? prompt : null,
+            model: { name: 'upload/1', version: '1', mode: 'upload' }
+          });
+        } catch (err) {
+          UI.toast('图片解析失败：' + err.message);
+        } finally {
+          URL.revokeObjectURL(url);
+          e.target.value = '';
+        }
       };
-      rd.readAsDataURL(f);
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        e.target.value = '';
+        UI.toast('图片无法读取');
+      };
+      img.src = url;
+    };
+
+    const btnAssetGen = document.getElementById('btnAssetGen');
+    if (btnAssetGen) btnAssetGen.onclick = function () {
+      const P = U.assetPipeline;
+      if (!P) { UI.toast('资产管线未加载'); return; }
+      const el = document.getElementById('assetPrompt');
+      const kindEl = document.getElementById('assetKind');
+      const kind = kindEl ? kindEl.value : 'prop';
+      const desc = (el && el.value || '').trim();
+      if (!desc) { UI.toast('先写一句资产描述'); return; }
+      const prompt = P.buildPrompt(desc, kind);
+      if (!prompt.ok) { UI.toast(prompt.msg); return; }
+      const sprite = P.proceduralSprite(prompt);
+      UI.runAssetPipeline(sprite, {
+        kind: kind,
+        name: prompt.description.slice(0, 16),
+        prompt: prompt,
+        model: { name: 'offline-procedural', version: '1', mode: 'placeholder' }
+      });
     };
 
     document.getElementById('assetSearch').oninput = UI.renderAssets;
@@ -316,7 +537,12 @@
         }
       }
 
-      if (e.key.toLowerCase() === 'f') { U.render.fit(); UI.zoomLabel(); return; }
+      if (e.key.toLowerCase() === 'f') {
+        if (U.state.worldMode) U.world.fit();
+        else U.render.fit();
+        UI.zoomLabel();
+        return;
+      }
 
       // 选中物体操作
       const sel = U.state.selectedObj;
@@ -384,6 +610,7 @@
     UI.zoomLabel();
     UI.updateEmpty();
     UI.updateQuest();
+    UI.syncFlow();
     UI.syncRoom();
   };
 
@@ -526,6 +753,10 @@
   };
 
   UI.zoomLabel = function () {
+    if (U.state.worldMode && U.world && U.world.zoomPercent) {
+      document.getElementById('zoomLabel').textContent = Math.round(U.world.zoomPercent()) + '%';
+      return;
+    }
     document.getElementById('zoomLabel').textContent = Math.round(U.state.view.zoom * 100) + '%';
   };
 
@@ -544,12 +775,63 @@
     }, 700);
   };
 
+  /* ─── 提交与流转（M6） ─── */
+  UI.flowKey = 'ugc.flow.v1';
+  UI.flow = null;
+
+  UI.flowId = function () {
+    const el = document.getElementById('plotId');
+    const id = el && typeof el.value === 'string' ? el.value.trim() : '';
+    return id || 'city-01/p-0001';
+  };
+
+  UI.loadFlow = function () {
+    const F = U.submitFlow;
+    if (!F) { UI.flow = null; return null; }
+    let decoded = null;
+    try { decoded = F.decode(localStorage.getItem(UI.flowKey)); } catch (e) { decoded = null; }
+    UI.flow = decoded || F.createFlow();
+    return UI.flow;
+  };
+
+  UI.saveFlow = function () {
+    const F = U.submitFlow;
+    if (!F || !UI.flow) return false;
+    try {
+      const raw = F.encode(UI.flow);
+      if (!raw) return false;
+      localStorage.setItem(UI.flowKey, raw);
+      return true;
+    } catch (e) { return false; }
+  };
+
+  UI.updateFlow = function (st) {
+    const F = U.submitFlow;
+    const el = document.getElementById('flowState');
+    if (!el) return;
+    const state = st || 'draft';
+    el.textContent = '流转：' + (F ? F.label(state) : state);
+    el.className = 'flow-state flow-' + state;
+  };
+
+  UI.syncFlow = function () {
+    const F = U.submitFlow;
+    if (!F) return null;
+    if (!UI.flow) UI.loadFlow();
+    const st = F.statusOf(UI.flow, UI.flowId()) || 'draft';
+    UI.updateFlow(st);
+    return st;
+  };
+
   /* ─── 入世三步 & 世界状态 ─── */
   UI.updateQuest = function () {
+    const F = U.submitFlow;
+    let submitted = !!U.state.submitted;
+    if (F && UI.flow) submitted = F.statusOf(UI.flow, UI.flowId()) === 'live';
     const steps = {
       place: U.state.objects.length >= 3,
       edge: !!U.state.edgeTouched,
-      submit: !!U.state.submitted
+      submit: submitted
     };
     const keys = ['place', 'edge', 'submit'];
     let firstOpen = null;
