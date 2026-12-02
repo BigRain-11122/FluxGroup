@@ -4,6 +4,9 @@
     { "name": "good-cross",      "file": "good/good-cross.json",   "expectOk": true,  "expectErrors": 0 },
     { "name": "good-minimal",    "file": "good/good-minimal.json", "expectOk": true,  "expectErrors": 0 },
     { "name": "good-room",       "file": "good/good-room.json",    "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-l0-room",    "file": "good/good-l0-room.json", "expectOk": true,  "expectErrors": 0 },
+    { "name": "good-room-door-clear", "file": "good/good-room-door-clear.json", "expectOk": true, "expectErrors": 0 },
+    { "name": "good-room-portal", "file": "good/good-room-portal.json", "expectOk": true, "expectErrors": 0 },
 
     { "name": "bad-schema",      "file": "bad/bad-schema.json",      "expectOk": false, "expect": ["S001"] },
     { "name": "bad-id",          "file": "bad/bad-id.json",          "expectOk": false, "expect": ["S002"] },
@@ -19,6 +22,12 @@
     { "name": "bad-asset",       "file": "bad/bad-asset.json",       "expectOk": false, "expect": ["A301"] },
     { "name": "bad-room-item",   "file": "bad/bad-room-item.json",   "expectOk": false, "expect": ["A301"] },
     { "name": "bad-room-pos",    "file": "bad/bad-room-pos.json",    "expectOk": false, "expect": ["C107"] },
+    { "name": "bad-room-door",   "file": "bad/bad-room-door.json",   "expectOk": false, "expect": ["C119"] },
+    { "name": "bad-room-overlap","file": "bad/bad-room-overlap.json","expectOk": false, "expect": ["C120"] },
+    { "name": "bad-room-indoor", "file": "bad/bad-room-indoor.json", "expectOk": false, "expect": ["A304"] },
+    { "name": "bad-room-door-blocked", "file": "bad/bad-room-door-blocked.json", "expectOk": false, "expect": ["C122"] },
+    { "name": "bad-room-outdoor", "file": "bad/bad-room-outdoor.json", "expectOk": false, "expect": ["A305"] },
+    { "name": "bad-room-kind",   "file": "bad/bad-room-kind.json",   "expectOk": false, "expect": ["C121"] },
 
     { "name": "join-ok",   "file": "join/join-ok-a.json",   "neighbor": "join/join-ok-b.json",   "expectOk": true,  "forbid": ["J201"] },
     { "name": "join-fail", "file": "join/join-fail-a.json", "neighbor": "join/join-fail-b.json", "expectOk": false, "expect": ["J201"] },

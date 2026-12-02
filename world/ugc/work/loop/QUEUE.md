@@ -9,7 +9,7 @@
 | M1 | 数据契约 | M0 | done | plot.schema + assets.registry，字段冻结 |
 | M2 | 校验引擎 | M1 | done | 规则插件 4 类 + 17 用例全绿 |
 | M3 | 编辑器核心 | M1 | partial | 渲染/放置/撤销/缩放/世界视图；待补：选中、复制、变体 |
-| M4 | L0 小屋 | M3 | todo | 8m 房间 + 家具摆放 + 出门到地块；3 分钟建成 |
+| M4 | L0 小屋 | M3 | done | 8m 房间 + 家具摆放 + 出门到地块；3 分钟建成 |
 | M5 | 世界视图瓦片化 | M3 | todo | 1000 地块流畅；LOD 四级；视口裁剪 |
 | M6 | 提交与流转 | M2 | todo | 状态机 draft→checking→reviewing→live；幂等；禁跳级 |
 | M7 | 资产管线 | M1 | todo | 提示词→生成→后处理→机检→入册；资产护照 |
@@ -40,3 +40,17 @@
 ### M4 未来兼容检查
 - 小屋必须能在未来升级为"私人世界"的一个节点（M8 的门）
 - 不能为了小屋破坏既有 Plot schema
+
+### M4 第 1 轮记录（2026-12-02）
+- 归档：`rounds/R-20261202-1000.md`（PASS，条件=judge 全绿）
+- 已实现：8×8m 正交房间视图、1m 吸附拖放、8 类家具、一键布置 + 3 分钟计时、出门回地块、rooms 嵌套与门回写
+- 新增用例 4（good-l0-room / bad-room-door / bad-room-overlap / bad-room-indoor），共 21
+- 新规则码：C119 门回所属地块、C120 房间越界/重叠、A304 室内家具禁入地块 content
+- 状态说明：已由自动席 judge PASS 置 done（后续调度已推进到 M5，见 STATE.json）
+
+### M4 第 1 轮补片（2026-12-02）
+- 归档：`rounds/R-20261202-1015.md`（PASS 后的加固补片，不改 M4 状态）
+- 加固：门口 1m×1.5m 净空（C122 + 吸附拒绝 + 房间悬停红框）、房间只收 indoor 资产（A305）、房间门洞按数据渲染（不再硬编码左墙）、portal 支持世界 URI（C116 分型）、进屋即落盘（pushHistory+markDirty）、出门选中来源建筑、Ctrl+D 复制家具
+- 新增用例 5（good-room-door-clear / good-room-portal / bad-room-door-blocked / bad-room-outdoor / bad-room-kind），共 29
+- 新规则码：C121 家具槽位 kind=prop、C122 门口净空、C123 房间无门（warn）、A305 室内资产白名单；C107 改按轴判界
+

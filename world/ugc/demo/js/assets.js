@@ -36,7 +36,10 @@
   ];
 
   U.assetMap = {};
-  for (const a of U.assets) U.assetMap[a.id] = a;
+  for (const a of U.assets) {
+    if (a.cat === '家具') a.place = ['indoor'];   // M4：家具只在房间里出现，地块由 A304 拦截
+    U.assetMap[a.id] = a;
+  }
 
   // 图片资产（文生图接入点）
   U.addImageAsset = function (name, dataUrl, w, d, h) {

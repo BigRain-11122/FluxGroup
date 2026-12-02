@@ -17,6 +17,27 @@ function itemsOf(p, ctx) {
 const ROOM_MARGIN = 0.25;
 const MAX_ROOMS = 4;
 const MAX_ROOM_ITEMS = 300;
+const DOOR_CLEAR = 0.75;   // 门洞两侧各 0.75m，合计 1.5m 通行带
+const DOOR_DEPTH = 1;      // 门内侧 1m 净空，家具不得占
+
+// 门贴在哪面墙：按到四边的距离取最近的一边
+function doorSide(d, w, h) {
+  const x = (d.pos && d.pos[0]) || 0;
+  const z = (d.pos && d.pos[2]) || 0;
+  const dists = [['w', x], ['e', w - x], ['n', z], ['s', h - z]];
+  dists.sort((a, b) => a[1] - b[1]);
+  return dists[0][0];
+}
+
+function doorZone(d, w, h) {
+  const x = (d.pos && d.pos[0]) || 0;
+  const z = (d.pos && d.pos[2]) || 0;
+  const side = doorSide(d, w, h);
+  if (side === 'w') return { x0: 0, x1: DOOR_DEPTH, z0: z - DOOR_CLEAR, z1: z + DOOR_CLEAR };
+  if (side === 'e') return { x0: w - DOOR_DEPTH, x1: w, z0: z - DOOR_CLEAR, z1: z + DOOR_CLEAR };
+  if (side === 'n') return { z0: 0, z1: DOOR_DEPTH, x0: x - DOOR_CLEAR, x1: x + DOOR_CLEAR };
+  return { z0: h - DOOR_DEPTH, z1: h, x0: x - DOOR_CLEAR, x1: x + DOOR_CLEAR };
+}
 
 export default {
   id: 'constraints',
@@ -99,14 +120,16 @@ export default {
             continue;
           }
           const [x, , z] = pos;
-          let lo = MARGIN, hi = PLOT_SIZE - MARGIN;
+          let loX = MARGIN, hiX = PLOT_SIZE - MARGIN;
+          let loZ = MARGIN, hiZ = PLOT_SIZE - MARGIN;
           if (where === 'room') {
             const w = (roomSize && roomSize.w) || 8;
             const h = (roomSize && roomSize.h) || 8;
-            lo = ROOM_MARGIN; hi = Math.min(w, h) - ROOM_MARGIN;
+            loX = ROOM_MARGIN; hiX = w - ROOM_MARGIN;
+            loZ = ROOM_MARGIN; hiZ = h - ROOM_MARGIN;
           }
-          if (!(x >= lo && x <= hi && z >= lo && z <= hi))
-            out.push(E('C107', `${path} 越界或压线（${x},${z}），需在 ${lo}~${hi}`, `${path}.pos`));
+          if (!(x >= loX && x <= hiX && z >= loZ && z <= hiZ))
+            out.push(E('C107', `${path} 越界或压线（${x},${z}），需在 x ${loX}~${hiX} / z ${loZ}~${hiZ}`, `${path}.pos`));
         }
         return out;
       }
@@ -216,8 +239,14 @@ export default {
           const w = (room.size && room.size.w) || 8;
           const h = (room.size && room.size.h) || 8;
           for (const d of room.doors || []) {
-            if (!d || typeof d.to !== 'string' || !/^[a-z0-9-]+\/p-\d{4}#[a-z0-9-]{1,24}$/.test(d.to))
-              out.push(E('C116', `房间 ${rid} 门地址非法：${d && d.to}`, `rooms.${rid}.doors`));
+            if (!d) continue;
+            if (d.kind === 'portal') {
+              // M8：传送门指向世界 URI，不按地块地址校验
+              if (typeof d.to !== 'string' || !/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(d.to))
+                out.push(E('C116', `房间 ${rid} 传送门地址非法：${d.to}`, `rooms.${rid}.doors`));
+            } else if (typeof d.to !== 'string' || !/^[a-z0-9-]+\/p-\d{4}#[a-z0-9-]{1,24}$/.test(d.to)) {
+              out.push(E('C116', `房间 ${rid} 门地址非法：${d.to}`, `rooms.${rid}.doors`));
+            }
             if (d && d.id) {
               const key = rid + '/' + d.id;
               if (idSet.has(key)) out.push(E('C116', `房间 ${rid} 门 id 重复：${d.id}`, `rooms.${rid}.doors`));
@@ -257,6 +286,103 @@ export default {
         let total = 0;
         for (const id of ids) total += ((rooms[id] && rooms[id].items) || []).length;
         if (total > MAX_ROOM_ITEMS) out.push(E('C118', `房间内家具总数 ${total} 超过 ${MAX_ROOM_ITEMS}`, 'rooms'));
+        return out;
+      }
+    },
+    {
+      code: 'C119',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          for (const d of room.doors || []) {
+            if (!d || d.kind === 'portal') continue;   // M8 的世界门不受地块归属约束
+            const want = `${p.id}#${rid}`;
+            if (d.to !== want)
+              out.push(E('C119', `房间 ${rid} 的门应返回所属地块 ${want}（当前 ${d.to}）`, `rooms.${rid}.doors`));
+          }
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C120',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          const w = (room.size && room.size.w) || 8;
+          const h = (room.size && room.size.h) || 8;
+          const boxes = [];
+          (room.items || []).forEach((c, i) => {
+            if (!c || !Array.isArray(c.pos)) return;
+            const t = Array.isArray(c.tiles) && c.tiles.length === 2 ? c.tiles : [1, 1];
+            const x = c.pos[0], z = c.pos[2];
+            if (!(x >= 0 && z >= 0 && x + t[0] <= w + ROOM_MARGIN && z + t[1] <= h + ROOM_MARGIN)) {
+              out.push(E('C120', `房间 ${rid} 家具 ${i} 超出 ${w}×${h} 内墙（${x},${z} + ${t.join('×')}）`, `rooms.${rid}.items[${i}].pos`));
+            }
+            boxes.push({ i, x, z, w: t[0], h: t[1] });
+          });
+          for (let a = 0; a < boxes.length; a++) {
+            for (let b = a + 1; b < boxes.length; b++) {
+              const A = boxes[a], B = boxes[b];
+              const apart = A.x + A.w <= B.x + 1e-9 || B.x + B.w <= A.x + 1e-9
+                || A.z + A.h <= B.z + 1e-9 || B.z + B.h <= A.z + 1e-9;
+              if (!apart) out.push(E('C120', `房间 ${rid} 家具 ${A.i} 与 ${B.i} 重叠`, `rooms.${rid}.items[${A.i}]`));
+            }
+          }
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C121',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          (room.items || []).forEach((c, i) => {
+            if (c && c.kind !== 'prop')
+              out.push(E('C121', `房间 ${rid} 的第 ${i + 1} 件必须是家具（kind=prop），当前 ${c.kind}`, `rooms.${rid}.items[${i}].kind`));
+          });
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C122',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          const w = (room.size && room.size.w) || 8;
+          const h = (room.size && room.size.h) || 8;
+          const zones = (room.doors || [])
+            .filter(d => d && Array.isArray(d.pos) && d.pos.length === 3 && d.pos.every(Number.isFinite))
+            .map(d => doorZone(d, w, h));
+          if (!zones.length) continue;
+          (room.items || []).forEach((c, i) => {
+            if (!c || !Array.isArray(c.pos) || c.pos.length !== 3) return;
+            const t = Array.isArray(c.tiles) && c.tiles.length === 2 ? c.tiles : [1, 1];
+            const x0 = c.pos[0], z0 = c.pos[2], x1 = x0 + t[0], z1 = z0 + t[1];
+            const hit = zones.some(z => x0 < z.x1 - 1e-9 && z.x0 < x1 - 1e-9
+              && z0 < z.z1 - 1e-9 && z.z0 < z1 - 1e-9);
+            if (hit)
+              out.push(E('C122', `房间 ${rid} 家具 ${i} 挡住了门（门口需留 ${DOOR_DEPTH}m 净空）`, `rooms.${rid}.items[${i}].pos`));
+          });
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C123',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          if (!Array.isArray(room.doors) || !room.doors.length)
+            out.push(W('C123', `房间 ${rid} 没有门，进得去出不来`, `rooms.${rid}.doors`));
+        }
         return out;
       }
     }

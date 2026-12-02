@@ -12,21 +12,49 @@
       };
       const content = s.objects.map(function (o) {
         const a = U.assetMap[o.id];
-        return {
+        const it = {
           kind: a.h === 0 ? 'surface' : 'building',
           asset: o.id,
           sprite: o.id,
           tiles: [a.w, a.d],
           pos: [o.gx * U.CELL_M + 1, 0, o.gz * U.CELL_M + 1]
         };
+        if (o.room) it.room = o.room;
+        return it;
       });
       const $ = function (id, dflt) {
         const el = document.getElementById(id);
         return el ? (el.value || dflt) : dflt;
       };
-      return {
+      const plotId = $('plotId', 'city-01/p-0001');
+      const rooms = {};
+      for (const rid of Object.keys(s.rooms || {})) {
+        const r = s.rooms[rid] || {};
+        rooms[rid] = {
+          size: { w: (r.size && r.size.w) || U.ROOM_M, h: (r.size && r.size.h) || U.ROOM_M },
+          floor: r.floor || 'wood-01',
+          items: (r.items || []).map(function (it) {
+            const a = U.assetMap[it.id];
+            if (!a) return null;
+            return {
+              kind: 'prop',
+              asset: it.id,
+              tiles: [a.w, a.d],
+              pos: [it.gx + U.ROOM_MARGIN, 0, it.gz + U.ROOM_MARGIN]
+            };
+          }).filter(Boolean),
+          doors: (r.doors || []).map(function (d) {
+            const kind = d.kind || 'door';
+            const door = { id: d.id, kind: kind, to: d.to, pos: (d.pos || [0, 0, 4]).slice() };
+            if (d.facing) door.facing = d.facing;
+            if (kind !== 'portal') door.to = plotId + '#' + rid;   // 出门回所属地块（M8 门保留原 URI）
+            return door;
+          })
+        };
+      }
+      const out = {
         schema: 'flux.plot/1',
-        id: $('plotId', 'city-01/p-0001'),
+        id: plotId,
         author: { id: 'local-player', name: $('plotAuthor', '本地作者') },
         version: 1,
         size: { w: U.PLOT_M, h: U.PLOT_M },
@@ -41,6 +69,8 @@
         budget: { tris: b.tris, draws: b.draws },
         content: content
       };
+      if (Object.keys(rooms).length) out.rooms = rooms;
+      return out;
     },
 
     apply: function (obj) {
@@ -50,12 +80,47 @@
       for (const c of obj.content) {
         const a = U.assetMap[c.asset];
         if (!a || !Array.isArray(c.pos)) continue;
-        s.objects.push({
+        const o = {
           gx: Math.max(0, Math.round(c.pos[0] / U.CELL_M - 0.5)),
           gz: Math.max(0, Math.round(c.pos[2] / U.CELL_M - 0.5)),
           id: c.asset
-        });
+        };
+        if (c.room) o.room = c.room;
+        s.objects.push(o);
       }
+      s.rooms = {};
+      if (obj.rooms && typeof obj.rooms === 'object' && !Array.isArray(obj.rooms)) {
+        for (const rid of Object.keys(obj.rooms)) {
+          const r = obj.rooms[rid] || {};
+          const items = [];
+          for (const c of (r.items || [])) {
+            const a = U.assetMap[c.asset];
+            if (!a || !Array.isArray(c.pos)) continue;
+            items.push({
+              gx: Math.max(0, Math.round(c.pos[0] - U.ROOM_MARGIN)),
+              gz: Math.max(0, Math.round(c.pos[2] - U.ROOM_MARGIN)),
+              id: c.asset
+            });
+          }
+          s.rooms[rid] = {
+            id: rid,
+            size: { w: (r.size && r.size.w) || U.ROOM_M, h: (r.size && r.size.h) || U.ROOM_M },
+            floor: r.floor || 'wood-01',
+            items: items,
+            doors: (r.doors || []).map(function (d) {
+              return {
+                id: d.id,
+                kind: d.kind || 'door',
+                to: d.to,
+                pos: (d.pos || [0, 0, 4]).slice(),
+                facing: d.facing
+              };
+            })
+          };
+        }
+      }
+      U.exitRoomState();
+      if (U.ui && U.ui.syncRoom) U.ui.syncRoom();
       const toKind = function (arr) {
         if (!arr || !arr.length) return 'open';
         return arr[0].kind === 'wall' ? 'wall' : 'road';

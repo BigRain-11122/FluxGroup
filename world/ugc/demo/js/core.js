@@ -8,10 +8,20 @@ window.UGC = window.UGC || {};
   U.MAX_TRIS = 30000;
   U.MAX_DRAWS = 12;
   U.MAX_ITEMS = 200;
+  U.ROOM_M = 8;        // 小屋 8m × 8m（M4）
+  U.ROOM_MARGIN = 0.25; // 家具离墙 25cm，与机检 ROOM_MARGIN 一致
+  U.DOOR_CLEAR = 0.75; // 门洞两侧各 0.75m（与引擎 C122 同口径）
+  U.DOOR_DEPTH = 1;    // 门内侧 1m 净空
 
   U.state = {
     objects: [],                                  // {gx,gz,id}
     occ: new Array(U.G * U.G).fill(null),         // 占用表
+    rooms: {},                                    // roomId -> {size,floor,items,doors}
+    roomMode: false,
+    roomId: null,
+    roomSelected: null,
+    roomHover: null,
+    roomStartedAt: 0,
     edges: { n: 'road', e: 'road', s: 'road', w: 'road' },
     palette: 'warm',
     selected: 'res-01',
@@ -38,7 +48,7 @@ window.UGC = window.UGC || {};
 
   U.snapshot = function () {
     const s = U.state;
-    return JSON.stringify({ objects: s.objects, edges: s.edges, palette: s.palette });
+    return JSON.stringify({ objects: s.objects, edges: s.edges, palette: s.palette, rooms: s.rooms });
   };
 
   U.applySnapshot = function (str) {
@@ -47,7 +57,97 @@ window.UGC = window.UGC || {};
     s.objects = d.objects || [];
     s.edges = d.edges || { n: 'road', e: 'road', s: 'road', w: 'road' };
     s.palette = d.palette || 'warm';
+    s.rooms = d.rooms || {};
+    s.roomSelected = null;   // 快照回放后旧引用失效，避免画出幽灵选中框
+    s.roomHover = null;
+    if (s.roomMode && !s.rooms[s.roomId]) U.exitRoomState();
     U.rebuildOcc();
+  };
+
+  // 房间状态收口（不碰 DOM）：render/ui 各自补界面动作
+  U.exitRoomState = function () {
+    const s = U.state;
+    s.roomMode = false;
+    s.roomId = null;
+    s.roomSelected = null;
+    s.roomHover = null;
+  };
+
+  U.newRoom = function (id, plotId) {
+    return {
+      id: id,
+      size: { w: U.ROOM_M, h: U.ROOM_M },
+      floor: 'wood-01',
+      items: [],
+      doors: [{
+        id: 'd1',
+        kind: 'door',
+        to: (plotId || 'city-01/p-0001') + '#' + id,
+        pos: [0, 0, 4],
+        facing: 'w'
+      }]
+    };
+  };
+
+  U.roomDoorSide = function (room, d) {
+    if (!room || !d || !Array.isArray(d.pos)) return null;
+    const w = (room.size && room.size.w) || U.ROOM_M;
+    const h = (room.size && room.size.h) || U.ROOM_M;
+    const x = d.pos[0], z = d.pos[2];
+    const dists = [['w', x], ['e', w - x], ['n', z], ['s', h - z]];
+    dists.sort(function (a, b) { return a[1] - b[1]; });
+    return dists[0][0];
+  };
+
+  // 门口净空（1.5m 宽 × 1m 深），与引擎 C122 同口径
+  U.roomDoorZones = function (room) {
+    const out = [];
+    if (!room) return out;
+    const w = (room.size && room.size.w) || U.ROOM_M;
+    const h = (room.size && room.size.h) || U.ROOM_M;
+    for (const d of room.doors || []) {
+      if (!d || !Array.isArray(d.pos)) continue;
+      const x = d.pos[0], z = d.pos[2];
+      const side = U.roomDoorSide(room, d);
+      if (side === 'w') out.push({ x0: 0, x1: U.DOOR_DEPTH, z0: z - U.DOOR_CLEAR, z1: z + U.DOOR_CLEAR });
+      else if (side === 'e') out.push({ x0: w - U.DOOR_DEPTH, x1: w, z0: z - U.DOOR_CLEAR, z1: z + U.DOOR_CLEAR });
+      else if (side === 'n') out.push({ z0: 0, z1: U.DOOR_DEPTH, x0: x - U.DOOR_CLEAR, x1: x + U.DOOR_CLEAR });
+      else out.push({ z0: h - U.DOOR_DEPTH, z1: h, x0: x - U.DOOR_CLEAR, x1: x + U.DOOR_CLEAR });
+    }
+    return out;
+  };
+
+  U.roomDoorBlocked = function (room, gx, gz, a) {
+    if (!a) return false;
+    for (const z of U.roomDoorZones(room)) {
+      if (gx < z.x1 - 1e-9 && z.x0 < gx + a.w - 1e-9
+        && gz < z.z1 - 1e-9 && z.z0 < gz + a.d - 1e-9) return true;
+    }
+    return false;
+  };
+
+  U.roomFreeAt = function (room, gx, gz, a) {
+    if (!room || !a) return false;
+    if (gx < 0 || gz < 0 || gx + a.w > room.size.w || gz + a.d > room.size.h) return false;
+    if (U.roomDoorBlocked(room, gx, gz, a)) return false;
+    for (const it of room.items) {
+      const b = U.assetMap[it.id];
+      if (!b) continue;
+      const apart = gx + a.w <= it.gx || it.gx + b.w <= gx
+        || gz + a.d <= it.gz || it.gz + b.d <= gz;
+      if (!apart) return false;
+    }
+    return true;
+  };
+
+  U.roomItemAt = function (room, gx, gz) {
+    if (!room) return null;
+    for (const it of room.items) {
+      const b = U.assetMap[it.id];
+      if (!b) continue;
+      if (gx >= it.gx && gx < it.gx + b.w && gz >= it.gz && gz < it.gz + b.d) return it;
+    }
+    return null;
   };
 
   U.rebuildOcc = function () {

@@ -63,6 +63,13 @@
       <div class="q-step" data-k="edge"><i></i><span>确认边契约</span></div>
       <div class="q-step" data-k="submit"><i></i><span>提交入世</span></div>
     </div>
+
+    <div id="roomBar">
+      <span id="roomTitle">小屋</span>
+      <span id="roomTimer"></span>
+      <button id="btnRoomAuto2">一键布置</button>
+      <button id="btnExitRoom" class="primary">出门</button>
+    </div>
   </main>
 
   <aside id="right">
@@ -76,6 +83,15 @@
           <option value="neutral">中性</option><option value="neon">霓虹</option><option value="mono">单色</option>
         </select>
       </div>
+    </div>
+
+    <div class="panel-title">小屋</div>
+    <div class="room-panel">
+      <div class="row">
+        <button id="btnRoom" class="primary">进屋 / 建屋</button>
+        <button id="btnRoomAuto">一键布置</button>
+      </div>
+      <div class="hint">先在地块上点选建筑，再点「进屋」；房间内点「出门」回到地块。</div>
     </div>
 
     <div class="panel-title">四边接口</div>

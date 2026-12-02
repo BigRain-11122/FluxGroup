@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+/**
+ * UGC 自动开发工（Node 版 v1）
+ * 护栏：单飞锁 / 限次 / 超时 / 备份轮转 / Diff / 熔断 / 失败即停
+ *   node tools/ugc-auto-worker.mjs [--dry] [--max=N]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const LOOP = path.join(ROOT, 'work', 'loop');
+const RUNS = path.join(LOOP, 'auto-runs');
+const STATE = path.join(LOOP, 'STATE.json');
+const QUEUE = path.join(LOOP, 'QUEUE.md');
+const LOG = path.join(LOOP, 'AUTO-LOG.jsonl');
+const LOCK = path.join(LOOP, 'auto-worker.lock');
+const STOP = path.join(LOOP, 'STOP');
+
+const DRY = process.argv.includes('--dry');
+const MAX = (() => {
+  const a = process.argv.find(x => x.startsWith('--max='));
+  return a ? Number(a.split('=')[1]) : 3;
+})();
+
+fs.mkdirSync(RUNS, { recursive: true });
+
+const now = () => new Date().toISOString();
+const read = (p, d = '') => { try { return fs.readFileSync(p, 'utf8'); } catch { return d; } };
+const write = (p, c) => { if (!DRY) fs.writeFileSync(p, c); };
+
+function log(obj) {
+  const line = JSON.stringify({ ts: now(), ...obj }) + '\n';
+  if (!DRY) fs.appendFileSync(LOG, line, 'utf8');
+  else console.log('[dry-log]', line.trim());
+}
+
+function loadLog() {
+  const raw = read(LOG);
+  const out = [];
+  for (const line of raw.split('\n')) {
+    if (!line.trim()) continue;
+    try { out.push(JSON.parse(line)); } catch { }
+  }
+  return out;
+}
+
+function dirHash(dir) {
+  const abs = path.join(ROOT, dir);
+  if (!fs.existsSync(abs)) return '';
+  const files = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p); else files.push(p);
+    }
+  })(abs);
+  files.sort();
+  const h = crypto.createHash('md5');
+  for (const f of files) {
+    try { h.update(fs.readFileSync(f)); } catch { }
+  }
+  return h.digest('hex');
+}
+
+const stateHash = () => ['demo', 'rules', 'test'].map(dirHash).join('|');
+
+function parseQueue() {
+  const md = read(QUEUE);
+  const rows = [];
+  for (const line of md.split('\n')) {
+    const t = line.trim();
+    if (!t.startsWith('|')) continue;
+    if (/^\|\s*-+/.test(t)) continue;
+    const cells = t.split('|').slice(1, -1).map(s => s.trim());
+    if (cells.length < 5 || cells[0] === 'ID') continue;
+    rows.push({ id: cells[0], name: cells[1], dep: cells[2], status: cells[3] });
+  }
+  return rows;
+}
+
+function nextModule() {
+  const rows = parseQueue();
+  const byId = Object.fromEntries(rows.map(r => [r.id, r]));
+  const ok = m => {
+    if (!m.dep || m.dep === '-') return true;
+    return m.dep.split(/[,，]/).map(s => s.trim()).every(d => ['done', 'partial'].includes(byId[d]?.status));
+  };
+  return rows.find(r => r.status === 'todo' && ok(r)) || null;
+}
+
+function backup(ts) {
+  const dir = path.join(LOOP, 'backup-' + ts);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const item of ['demo', 'rules', 'tools', 'test']) {
+    const src = path.join(ROOT, item);
+    if (fs.existsSync(src)) fs.cpSync(src, path.join(dir, item), { recursive: true });
+  }
+  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs']) {
+    const src = path.join(ROOT, f);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dir, f));
+  }
+  const all = fs.readdirSync(LOOP).filter(n => n.startsWith('backup-')).sort();
+  for (const old of all.slice(0, Math.max(0, all.length - 5))) {
+    fs.rmSync(path.join(LOOP, old), { recursive: true, force: true });
+  }
+  return dir;
+}
+
+function restore(dir) {
+  for (const item of ['demo', 'rules', 'tools', 'test']) {
+    const src = path.join(dir, item);
+    if (fs.existsSync(src)) {
+      fs.rmSync(path.join(ROOT, item), { recursive: true, force: true });
+      fs.cpSync(src, path.join(ROOT, item), { recursive: true });
+    }
+  }
+  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs']) {
+    const src = path.join(dir, f);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(ROOT, f));
+  }
+}
+
+// ── 护栏 0：熔断 ──
+if (fs.existsSync(STOP)) { log({ event: 'skip', reason: 'stopped' }); process.exit(0); }
+
+// ── 护栏 1：单飞锁 ──
+if (fs.existsSync(LOCK)) {
+  try {
+    const lk = JSON.parse(read(LOCK));
+    const age = (Date.now() - new Date(lk.ts).getTime()) / 60000;
+    if (age < 120) { log({ event: 'skip', reason: 'locked', age: Math.round(age) }); process.exit(0); }
+  } catch { }
+  fs.rmSync(LOCK, { force: true });
+}
+
+if (!DRY) fs.writeFileSync(LOCK, JSON.stringify({ pid: process.pid, ts: now(), mode: 'node-v1' }));
+
+try {
+  let done = 0;
+  while (done < MAX) {
+    const all = loadLog();
+    const today = new Date().toISOString().slice(0, 10);
+    const startsToday = all.filter(e => e.event === 'start' && (e.ts || '').slice(0, 10) === today).length;
+    if (startsToday >= 60) { log({ event: 'skip', reason: 'daily-cap' }); break; }
+
+    const hourAgo = Date.now() - 3600000;
+    const startsHour = all.filter(e => e.event === 'start' && new Date(e.ts).getTime() > hourAgo).length;
+    if (startsHour >= 6) { log({ event: 'skip', reason: 'hourly-cap' }); break; }
+
+    const last3 = all.filter(e => e.event === 'pass' || e.event === 'reject').slice(-3);
+    if (last3.length === 3 && last3.every(e => e.event === 'reject')) {
+      if (!DRY) fs.writeFileSync(STOP, '熔断：连续 3 次 reject ' + now());
+      log({ event: 'circuit-break' });
+      break;
+    }
+
+    const mod = nextModule();
+    if (!mod) { log({ event: 'starved' }); break; }
+
+    const briefs = fs.existsSync(path.join(LOOP, 'briefs'))
+      ? fs.readdirSync(path.join(LOOP, 'briefs')).filter(n => n.endsWith('-' + mod.id + '.md')).sort()
+      : [];
+    if (!briefs.length) { log({ event: 'skip', reason: 'no-brief', module: mod.id }); break; }
+    const briefPath = path.join(LOOP, 'briefs', briefs[briefs.length - 1]);
+
+    const prompt = `读取 ${briefPath} 并严格按任务单执行。只编辑文件，不运行任何 shell 命令；绝对不要启动 codely 或任何子进程；必须实际修改代码文件；不得删除或收紧 plot.schema.json / assets.registry.json 的既有字段；完成后 3 行内说明改了哪些文件。`;
+
+    if (DRY) {
+      console.log(`DRY module=${mod.id} brief=${briefs[briefs.length - 1]} promptLen=${prompt.length} today=${startsToday} hour=${startsHour}`);
+      break;
+    }
+
+    const ts = now().replace(/[-:T.Z]/g, '').slice(0, 14);
+    const backupDir = backup(ts);
+    const hashBefore = stateHash();
+    log({ event: 'start', module: mod.id, brief: briefs[briefs.length - 1], backup: backupDir });
+
+    const outFile = path.join(RUNS, `run-${ts}.out.log`);
+    const errFile = path.join(RUNS, `run-${ts}.err.log`);
+    let execOk = false;
+    try {
+      const CODLEY = 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe';
+      const exe = fs.existsSync(CODLEY) ? CODLEY : 'codely';
+      const r = spawnSync(exe, ['-p', prompt, '--approval-mode', 'auto_edit', '--disable-next-speaker-check'], {
+        encoding: 'utf8', timeout: 1500000, shell: false, maxBuffer: 10 * 1024 * 1024, windowsHide: true
+      });
+      fs.writeFileSync(outFile, (r.stdout || '') + '\n---STDERR---\n' + (r.stderr || ''), 'utf8');
+      if (r.error) throw new Error('spawn: ' + r.error.message);
+      if (r.status !== 0) throw new Error('codely exit ' + r.status);
+      execOk = true;
+    } catch (e) {
+      log({ event: 'reject', module: mod.id, reason: 'exec-error', msg: e.message });
+    }
+
+    const changed = stateHash() !== hashBefore;
+    let judgeOut = '';
+    let pass = false;
+    if (execOk) {
+      const j = spawnSync('node', [path.join(ROOT, 'tools', 'judge.mjs'), '--json'], { encoding: 'utf8', cwd: ROOT, timeout: 300000 });
+      judgeOut = (j.stdout || '').trim().split('\n').pop();
+      pass = /"verdict":"PASS"/.test(judgeOut) && changed;
+    }
+
+    if (pass) {
+      const q = read(QUEUE);
+      const re = new RegExp(`(\\|\\s*${mod.id}\\s*\\|[^|]*\\|[^|]*\\|)\\s*todo\\s*\\|`);
+      fs.writeFileSync(QUEUE, q.replace(re, '$1 done |'));
+      log({ event: 'pass', module: mod.id, changed, judge: judgeOut });
+      done++;
+      const st = JSON.parse(read(STATE, '{"round":0}'));
+      fs.writeFileSync(STATE, JSON.stringify({ round: st.round, current: null, updatedAt: now() }, null, 2));
+      continue;
+    }
+
+    restore(backupDir);
+    const reason = !execOk ? 'exec-error' : (!changed ? 'no-change' : 'judge-fail');
+    fs.appendFileSync(path.join(LOOP, 'ALERT.md'), `## 自动执行未通过 ${ts}\n- 模块 ${mod.id}\n- 原因 ${reason}\n- 已回滚\n\n`, 'utf8');
+    log({ event: 'reject', module: mod.id, reason, judge: judgeOut });
+    break; // 失败即停
+  }
+  log({ event: 'run-end', done });
+} finally {
+  if (!DRY) fs.rmSync(LOCK, { force: true });
+}

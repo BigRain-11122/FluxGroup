@@ -24,6 +24,7 @@
     // 世界状态：真实时间/天气/共建进度
     UI.tickWorld();
     setInterval(UI.tickWorld, 30000);
+    setInterval(UI.roomTick, 1000);
 
     // 布局完成后兜底再算一次（headless / 首帧尺寸可能为 0）
     requestAnimationFrame(function () {
@@ -79,7 +80,10 @@
     // blank: 什么都不加
 
     U.state.objects = out;
+    U.state.rooms = {};
+    U.exitRoomState();
     U.rebuildOcc();
+    if (UI.syncRoom) UI.syncRoom();
     U.render.draw();
     U.markDirty(true);
   };
@@ -88,10 +92,22 @@
   UI.renderAssets = function () {
     const box = document.getElementById('assetList');
     const q = (document.getElementById('assetSearch').value || '').toLowerCase();
+    const inRoom = !!U.state.roomMode;
+    const indoor = function (a) { return Array.isArray(a.place) && a.place.includes('indoor'); };
+    if (inRoom) {
+      const cur = U.assetMap[U.state.selected];
+      if (!cur || !indoor(cur)) {
+        const first = U.assets.find(indoor);
+        if (first) U.state.selected = first.id;
+      }
+    } else {
+      const cur = U.assetMap[U.state.selected];
+      if (cur && indoor(cur)) U.state.selected = 'res-01';
+    }
     box.innerHTML = '';
     const cats = U.categories();
     for (const cat of cats) {
-      const items = U.assets.filter(a => a.cat === cat && (!q || a.name.toLowerCase().includes(q)));
+      const items = U.assets.filter(a => a.cat === cat && (!q || a.name.toLowerCase().includes(q)) && (inRoom ? indoor(a) : !indoor(a)));
       if (!items.length) continue;
       const h = document.createElement('div');
       h.className = 'panel-title';
@@ -148,13 +164,26 @@
   };
 
   /* ─── 元数据 ─── */
+  // 地块编号变更后，所有普通门指回新地址；portal（M8 世界门）保持原 URI
+  UI.syncDoorTargets = function (plotId) {
+    const pid = (plotId || '').trim();
+    if (!pid) return;
+    for (const rid of Object.keys(U.state.rooms || {})) {
+      for (const d of U.state.rooms[rid].doors || []) {
+        if ((d.kind || 'door') !== 'portal') d.to = pid + '#' + rid;
+      }
+    }
+  };
+
   UI.bindMeta = function () {
     ['plotId', 'plotAuthor', 'palette'].forEach(function (id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', function () {
         U.state.palette = document.getElementById('palette').value;
+        if (id === 'plotId') UI.syncDoorTargets(el.value);
         U.markDirty(true);
+        if (U.state.roomMode) UI.refreshRoom();
       });
     });
   };
@@ -222,6 +251,7 @@
       } catch (e) { UI.toast('解析失败：' + e.message); }
     };
     document.getElementById('btnWorld').onclick = function () {
+      if (U.state.roomMode) UI.exitRoom(true);
       const on = !U.state.worldMode;
       U.world.show(on);
       this.textContent = on ? '返回编辑' : '世界视图';
@@ -243,6 +273,18 @@
     };
 
     document.getElementById('assetSearch').oninput = UI.renderAssets;
+
+    const btnRoom = document.getElementById('btnRoom');
+    if (btnRoom) btnRoom.onclick = function () {
+      if (U.state.roomMode) UI.exitRoom();
+      else UI.enterRoomFor(U.state.selectedObj);
+    };
+    const btnExit = document.getElementById('btnExitRoom');
+    if (btnExit) btnExit.onclick = function () { UI.exitRoom(); };
+    const btnAuto = document.getElementById('btnRoomAuto');
+    if (btnAuto) btnAuto.onclick = UI.roomTemplate;
+    const btnAuto2 = document.getElementById('btnRoomAuto2');
+    if (btnAuto2) btnAuto2.onclick = UI.roomTemplate;
   };
 
   /* ─── 快捷键 ─── */
@@ -253,6 +295,27 @@
 
       if (e.ctrlKey && e.key.toLowerCase() === 'z') { e.preventDefault(); document.getElementById('undo').click(); return; }
       if (e.ctrlKey && e.key.toLowerCase() === 'y') { e.preventDefault(); document.getElementById('redo').click(); return; }
+
+      if (U.state.roomMode) {
+        if (e.key === 'Escape') { UI.exitRoom(); return; }
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          if (U.edit.deleteRoomSelected()) { UI.refresh(); UI.toast('已删除家具'); }
+          return;
+        }
+        if (e.key.toLowerCase() === 'v' && U.state.roomSelected) {
+          U.state.roomSelected.variant = ((U.state.roomSelected.variant || 0) + 1) % 3;
+          U.render.draw(); U.markDirty(true);
+          UI.toast('家具配色 ' + ((U.state.roomSelected.variant || 0) + 1) + '/3');
+          return;
+        }
+        if (e.ctrlKey && e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          if (U.edit.duplicateRoomSelected()) { UI.refresh(); UI.toast('已复制家具'); }
+          return;
+        }
+      }
+
       if (e.key.toLowerCase() === 'f') { U.render.fit(); UI.zoomLabel(); return; }
 
       // 选中物体操作
@@ -279,7 +342,11 @@
       if (e.key === 'Escape') { U.state.selected = null; U.state.selectedObj = null; U.render.draw(); UI.renderAssets(); return; }
       if (/^[1-9]$/.test(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
-        const list = U.assets.filter(a => !a.img);
+        const list = U.assets.filter(function (a) {
+          if (a.img) return false;
+          const ind = Array.isArray(a.place) && a.place.includes('indoor');
+          return U.state.roomMode ? ind : !ind;
+        });
         if (list[idx]) UI.selectAsset(list[idx].id);
       }
     });
@@ -287,6 +354,7 @@
 
   /* ─── 刷新预算/问题 ─── */
   UI.refresh = function () {
+    if (U.state.roomMode) { UI.refreshRoom(); UI.zoomLabel(); return; }
     const r = U.rules.check();
     const b = r.budget;
 
@@ -316,6 +384,140 @@
     UI.zoomLabel();
     UI.updateEmpty();
     UI.updateQuest();
+    UI.syncRoom();
+  };
+
+  /* ─── 小屋（M4） ─── */
+  UI.syncRoom = function () {
+    const on = !!U.state.roomMode;
+    const bar = document.getElementById('roomBar');
+    if (bar) bar.classList.toggle('on', on);
+    const quest = document.getElementById('quest');
+    if (quest) quest.style.display = on ? 'none' : '';
+    const title = document.getElementById('roomTitle');
+    if (title && on) title.textContent = '小屋 ' + U.state.roomId;
+  };
+
+  UI.refreshRoom = function () {
+    const s = U.state;
+    const room = s.rooms[s.roomId];
+    const r = U.rules.roomCheck(room);
+    const box = document.getElementById('issues');
+    box.innerHTML = '';
+    for (const it of r.list) {
+      const d = document.createElement('div');
+      d.className = 'issue ' + (it.lvl === 'info' ? 'warn' : it.lvl);
+      d.innerHTML = `<span class="c">${it.code}</span><span>${it.msg}</span>`;
+      box.appendChild(d);
+    }
+    const n = room ? room.items.length : 0;
+    ['barTris', 'barDraws', 'barItems'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.width = '0%';
+      if (el.parentNode) el.parentNode.classList.remove('warn', 'bad');
+    });
+    const barItems = document.getElementById('barItems');
+    if (barItems) barItems.style.width = Math.min(100, Math.round(n / 40 * 100)) + '%';
+    const txtTris = document.getElementById('txtTris');
+    if (txtTris) txtTris.textContent = '房间 8m × 8m';
+    const txtDraws = document.getElementById('txtDraws');
+    if (txtDraws) txtDraws.textContent = '网格 1m';
+    const txtItems = document.getElementById('txtItems');
+    if (txtItems) txtItems.textContent = '家具 ' + n + ' / 40';
+    const right = document.getElementById('statusRight');
+    if (right) right.textContent = `小屋 ${s.roomId} · 家具 ${n} 件`;
+    UI.syncRoom();
+  };
+
+  UI.enterRoomFor = function (obj) {
+    const s = U.state;
+    if (s.roomMode) return;
+    if (!obj) { UI.toast('先在地块上点选一栋建筑'); return; }
+    const a = U.assetMap[obj.id];
+    if (!a || a.cat !== '建筑') { UI.toast('只有建筑能进屋'); return; }
+    const rid = obj.room || ('r-' + obj.gx + '-' + obj.gz);
+    const fresh = !obj.room || !s.rooms[obj.room];
+    if (fresh) U.pushHistory();        // 进屋即产生数据（room 指针/房间），可撤销、可落盘
+    obj.room = rid;
+    UI.enterRoom(rid);
+    U.markDirty(true);
+  };
+
+  UI.enterRoom = function (rid) {
+    const s = U.state;
+    if (s.worldMode) {
+      U.world.show(false);
+      const wb = document.getElementById('btnWorld');
+      if (wb) wb.textContent = '世界视图';
+    }
+    const el = document.getElementById('plotId');
+    const pid = ((el && el.value) || 'city-01/p-0001').trim() || 'city-01/p-0001';
+    if (!s.rooms[rid]) s.rooms[rid] = U.newRoom(rid, pid);
+    const room = s.rooms[rid];
+    if (!Array.isArray(room.doors) || !room.doors.length) room.doors = U.newRoom(rid, pid).doors;
+    UI.syncDoorTargets(pid);           // 旧存档里的门指回当前地块编号
+    s.roomMode = true;
+    s.roomId = rid;
+    s.roomSelected = null;
+    s.roomHover = null;
+    s.roomStartedAt = Date.now();
+    UI.renderAssets();
+    UI.syncRoom();
+    UI.roomTick();
+    U.render.fit();
+    UI.refresh();
+    U.markDirty(true);
+    UI.toast('进入小屋 ' + rid + ' · 左键摆家具，出门回地块');
+  };
+
+  UI.exitRoom = function (silent) {
+    const s = U.state;
+    if (!s.roomMode) return;
+    const rid = s.roomId;
+    const owner = s.objects.find(function (o) { return o.room === rid; }) || null;
+    U.exitRoomState();
+    s.selectedObj = owner;             // 出门后落回那栋建筑，玩家知道自己从哪来
+    UI.syncRoom();
+    UI.renderAssets();
+    U.render.fit();
+    UI.refresh();
+    if (!silent) {
+      const name = owner && U.assetMap[owner.id] ? U.assetMap[owner.id].name : '建筑';
+      UI.toast(owner ? '出门 · 回到 ' + name : '出门 · 回到所属地块');
+    }
+  };
+
+  UI.roomTemplate = function () {
+    const s = U.state;
+    const room = s.rooms[s.roomId];
+    if (!s.roomMode || !room) { UI.toast('先进屋再布置'); return; }
+    U.pushHistory();
+    room.items = [
+      { gx: 1, gz: 1, id: 'bed-01', variant: 0 },
+      { gx: 4, gz: 1, id: 'table-01', variant: 0 },
+      { gx: 4, gz: 2, id: 'chair-01', variant: 0 },
+      { gx: 6, gz: 1, id: 'lamp-02', variant: 0 },
+      { gx: 1, gz: 3, id: 'plant-01', variant: 0 },
+      { gx: 3, gz: 4, id: 'rug-01', variant: 0 },
+      { gx: 1, gz: 5, id: 'cabinet-01', variant: 0 },
+      { gx: 6, gz: 5, id: 'shelf-01', variant: 0 }
+    ];
+    s.roomSelected = null;
+    U.render.draw();
+    UI.refresh();
+    U.markDirty(true);
+    UI.toast('已布置 8 件家具 · 可直接出门');
+  };
+
+  UI.roomTick = function () {
+    const el = document.getElementById('roomTimer');
+    if (!el) return;
+    const s = U.state;
+    if (!s.roomMode) { el.textContent = ''; return; }
+    const sec = Math.max(0, Math.floor((Date.now() - (s.roomStartedAt || Date.now())) / 1000));
+    el.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
+      + (sec <= 180 ? ' · 3 分钟窗内' : ' · 已超 3 分钟');
   };
 
   UI.updateEmpty = function () {

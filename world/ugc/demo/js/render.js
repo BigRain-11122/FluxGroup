@@ -64,6 +64,145 @@
   }
   R.project = project;
 
+  /* ───── 房间视图（M4）：正交俯视 8m×8m，1m 网格 ───── */
+  R.roomGeo = null;
+
+  R.roomPick = function (clientX, clientY) {
+    const g = R.roomGeo;
+    if (!g || !R.cv) return { gx: -1, gz: -1, inside: false };
+    const r = R.cv.getBoundingClientRect();
+    const gx = Math.floor((clientX - r.left - g.ox) / g.cell);
+    const gz = Math.floor((clientY - r.top - g.oy) / g.cell);
+    return { gx, gz, inside: gx >= 0 && gz >= 0 && gx < U.ROOM_M && gz < U.ROOM_M };
+  };
+
+  function drawRoom() {
+    const ctx = R.ctx, cv = R.cv;
+    const s = U.state, room = s.rooms[s.roomId];
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(R.dpr, 0, 0, R.dpr, 0, 0);
+    if (!room) return;
+
+    const pad = 64;
+    const size = Math.max(120, Math.min(R.W - pad * 2, R.H - pad * 2));
+    const ox = (R.W - size) / 2, oy = (R.H - size) / 2, cell = size / U.ROOM_M;
+    R.roomGeo = { ox, oy, cell, size };
+
+    ctx.fillStyle = 'rgba(12,17,23,.5)';
+    ctx.fillRect(ox - 10, oy - 10, size + 20, size + 20);
+
+    for (let gx = 0; gx < U.ROOM_M; gx++) {
+      for (let gz = 0; gz < U.ROOM_M; gz++) {
+        ctx.fillStyle = (gx + gz) % 2 ? '#1b242f' : '#1e2833';
+        ctx.fillRect(ox + gx * cell, oy + gz * cell, cell, cell);
+      }
+    }
+
+    const items = room.items.slice().sort((a, b) => a.gz - b.gz);
+    for (const it of items) {
+      const a = U.assetMap[it.id];
+      if (!a) continue;
+      const x = ox + it.gx * cell, y = oy + it.gz * cell;
+      const w = a.w * cell, d = a.d * cell;
+      const f = [1, 1.12, 0.86][it.variant || 0] || 1;
+      ctx.fillStyle = 'rgba(0,0,0,.28)';
+      ctx.fillRect(x + 4, y + 4, w, d);
+      ctx.fillStyle = shade(a.top, f);
+      ctx.fillRect(x + 1, y + 1, w - 2, d - 2);
+      if (a.h > 0) {
+        const lip = Math.max(4, d * 0.18);
+        ctx.fillStyle = shade(a.left, f);
+        ctx.fillRect(x + 1, y + d - lip, w - 2, lip - 1);
+      }
+      ctx.strokeStyle = 'rgba(0,0,0,.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 1.5, y + 1.5, w - 3, d - 3);
+    }
+
+    if (s.roomSelected) {
+      const a = U.assetMap[s.roomSelected.id];
+      if (a) {
+        const x = ox + s.roomSelected.gx * cell, y = oy + s.roomSelected.gz * cell;
+        ctx.strokeStyle = '#4fe3dc';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 2, y + 2, a.w * cell - 4, a.d * cell - 4);
+      }
+    }
+
+    if (s.roomHover && s.roomHover.inside) {
+      const { gx, gz } = s.roomHover;
+      const a = U.assetMap[s.selected];
+      const ok = a && Array.isArray(a.place) && a.place.includes('indoor') && U.roomFreeAt(room, gx, gz, a);
+      ctx.fillStyle = ok ? 'rgba(79,227,220,.16)' : 'rgba(239,111,118,.14)';
+      ctx.fillRect(ox + gx * cell, oy + gz * cell, cell, cell);
+      ctx.strokeStyle = ok ? '#4fe3dc' : '#ef6f76';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(ox + gx * cell + 0.5, oy + gz * cell + 0.5, cell - 1, cell - 1);
+    }
+
+    ctx.strokeStyle = '#3d4c5e';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(ox, oy); ctx.lineTo(ox + size, oy);
+    ctx.lineTo(ox + size, oy + size); ctx.lineTo(ox, oy + size);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(58,74,92,.45)';
+    ctx.lineWidth = 1;
+    for (let i = 1; i < U.ROOM_M; i++) {
+      ctx.beginPath();
+      ctx.moveTo(ox + i * cell, oy); ctx.lineTo(ox + i * cell, oy + size);
+      ctx.moveTo(ox, oy + i * cell); ctx.lineTo(ox + size, oy + i * cell);
+      ctx.stroke();
+    }
+
+    // 门洞：按 rooms[*].doors 开洞（不再硬编码左墙），门口净空与 C122 同口径
+    for (const d of room.doors || []) {
+      const side = U.roomDoorSide(room, d);
+      if (!side) continue;
+      const half = cell * U.DOOR_CLEAR;   // 1.5m 门洞
+      let gx0, gy0, gw, gh;
+      if (side === 'w' || side === 'e') {
+        gx0 = (side === 'w' ? ox : ox + size) - 3;
+        gy0 = oy + d.pos[2] * cell - half;
+        gw = 6; gh = half * 2;
+      } else {
+        gx0 = ox + d.pos[0] * cell - half;
+        gy0 = (side === 'n' ? oy : oy + size) - 3;
+        gw = half * 2; gh = 6;
+      }
+      ctx.fillStyle = '#0f151b';
+      ctx.fillRect(gx0, gy0, gw, gh);
+      ctx.strokeStyle = '#4fe3dc';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (side === 'w' || side === 'e') {
+        const lx = side === 'w' ? ox + 1 : ox + size - 1;
+        ctx.moveTo(lx, gy0 + 2); ctx.lineTo(lx, gy0 + gh - 2);
+      } else {
+        const ly = side === 'n' ? oy + 1 : oy + size - 1;
+        ctx.moveTo(gx0 + 2, ly); ctx.lineTo(gx0 + gw - 2, ly);
+      }
+      ctx.stroke();
+      // 箭头指向屋内，提示“出门”方向
+      const arrow = 7, mx = gx0 + gw / 2, my = gy0 + gh / 2;
+      ctx.fillStyle = 'rgba(79,227,220,.9)';
+      ctx.beginPath();
+      if (side === 'w') { ctx.moveTo(ox + 10, my); ctx.lineTo(ox + 10 + arrow, my - arrow / 2); ctx.lineTo(ox + 10 + arrow, my + arrow / 2); }
+      else if (side === 'e') { ctx.moveTo(ox + size - 10, my); ctx.lineTo(ox + size - 10 - arrow, my - arrow / 2); ctx.lineTo(ox + size - 10 - arrow, my + arrow / 2); }
+      else if (side === 'n') { ctx.moveTo(mx, oy + 10); ctx.lineTo(mx - arrow / 2, oy + 10 + arrow); ctx.lineTo(mx + arrow / 2, oy + 10 + arrow); }
+      else { ctx.moveTo(mx, oy + size - 10); ctx.lineTo(mx - arrow / 2, oy + size - 10 - arrow); ctx.lineTo(mx + arrow / 2, oy + size - 10 - arrow); }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#7d8b9f';
+    ctx.font = '12px "Segoe UI","Microsoft YaHei",sans-serif';
+    ctx.fillText('小屋 ' + s.roomId + ' · 8m × 8m · 1m 网格', ox, oy - 18);
+  }
+
   /* ───── 初始化 / 尺寸 ───── */
   R.init = function () {
     R.cv = document.getElementById('cv');
@@ -87,6 +226,7 @@
     if (R.cv.width !== cw || R.cv.height !== ch) { R.cv.width = cw; R.cv.height = ch; }
 
     cam.aspect = R.W / R.H;
+    if (U.state.roomMode) { R.draw(); return; }
     cam.target = { x: U.G * U.CELL_M / 2, z: U.G * U.CELL_M / 2 };
     cam.padX = 0; cam.padY = 0;
 
@@ -131,11 +271,13 @@
   };
 
   R.zoomAt = function (cx, cy, factor) {
+    if (U.state.roomMode) return;
     cam.dist = Math.max(18, Math.min(420, cam.dist / factor));
     R.draw();
   };
 
   R.panBy = function (dx, dy) {
+    if (U.state.roomMode) return;
     const k = (2 * cam.dist * Math.tan(cam.fov * Math.PI / 360)) / R.H;
     const rl = Math.hypot(cam.right.x, cam.right.z) || 1;
     const fl = Math.hypot(cam.forward.x, cam.forward.z) || 1;
@@ -221,6 +363,7 @@
   /* ───── 主绘制 ───── */
   R.draw = function () {
     if (!R.ctx) return;
+    if (U.state.roomMode) { drawRoom(); return; }
     const ctx = R.ctx, cv = R.cv;
     updateCamera();
 

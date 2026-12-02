@@ -1,6 +1,7 @@
 (function (U) {
   const E = U.edit = {};
   let panning = false, painting = false, erasing = false;
+  let roomPainting = false, roomErasing = false, roomLastCell = null;
   let start = { x: 0, y: 0 }, lastPan = { x: 0, y: 0 }, txStart = null, lastCell = null;
 
   E.canPlace = function (gx, gz, a) {
@@ -35,12 +36,106 @@
     return true;
   };
 
+  /* ── 房间内（M4）：1m 网格，拖放 + 自动吸附 ── */
+  E.placeRoomAt = function (gx, gz) {
+    const s = U.state;
+    const room = s.rooms[s.roomId];
+    if (!room) return false;
+    const a = U.assetMap[s.selected];
+    if (!a || !Array.isArray(a.place) || !a.place.includes('indoor')) return false;
+    if (!U.roomFreeAt(room, gx, gz, a)) return false;
+    room.items.push({ gx, gz, id: a.id, variant: 0 });
+    U.render.draw();
+    return true;
+  };
+
+  E.eraseRoomAt = function (gx, gz) {
+    const s = U.state;
+    const room = s.rooms[s.roomId];
+    if (!room) return false;
+    const it = U.roomItemAt(room, gx, gz);
+    if (!it) return false;
+    const i = room.items.indexOf(it);
+    if (i < 0) return false;
+    room.items.splice(i, 1);
+    if (s.roomSelected === it) s.roomSelected = null;
+    U.render.draw();
+    return true;
+  };
+
+  E.deleteRoomSelected = function () {
+    const s = U.state;
+    const room = s.rooms[s.roomId];
+    const sel = s.roomSelected;
+    if (!room || !sel) return false;
+    U.pushHistory();
+    const i = room.items.indexOf(sel);
+    if (i >= 0) room.items.splice(i, 1);
+    s.roomSelected = null;
+    U.render.draw();
+    U.markDirty(true);
+    return true;
+  };
+
+  // 房间内复制选中家具：向邻格找空位，仍受门口净空与重叠约束
+  E.duplicateRoomSelected = function () {
+    const s = U.state;
+    const room = s.rooms[s.roomId];
+    const sel = s.roomSelected;
+    if (!room || !sel) return false;
+    const a = U.assetMap[sel.id];
+    if (!a) return false;
+    const tries = [[a.w, 0], [0, a.d], [-(a.w), 0], [0, -(a.d)], [a.w, a.d], [-(a.w), -(a.d)]];
+    for (const t of tries) {
+      const gx = sel.gx + t[0], gz = sel.gz + t[1];
+      if (!U.roomFreeAt(room, gx, gz, a)) continue;
+      U.pushHistory();
+      const copy = { gx, gz, id: sel.id, variant: sel.variant || 0 };
+      room.items.push(copy);
+      s.roomSelected = copy;
+      U.render.draw();
+      U.markDirty(true);
+      return true;
+    }
+    return false;
+  };
+
   E.init = function () {
     const cv = U.render.cv;
 
     cv.addEventListener('pointerdown', function (e) {
       const s = U.state;
       cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+
+      // 房间模式：左键放/选，右键删，全部吸附 1m 网格
+      if (s.roomMode) {
+        const rp = U.render.roomPick(e.clientX, e.clientY);
+        if (e.button === 2) {
+          if (!rp.inside) return;
+          U.pushHistory();
+          txStart = U.snapshot();
+          roomErasing = true;
+          roomLastCell = rp.gx + ',' + rp.gz;
+          E.eraseRoomAt(rp.gx, rp.gz);
+          return;
+        }
+        if (e.button !== 0 || !rp.inside) return;
+        const room = s.rooms[s.roomId];
+        const hit = U.roomItemAt(room, rp.gx, rp.gz);
+        if (hit) {
+          s.roomSelected = hit;
+          const ha = U.assetMap[hit.id];
+          if (U.ui && U.ui.toast) U.ui.toast('已选中 ' + (ha ? ha.name : '') + ' · Del 删除');
+          U.render.draw();
+          return;
+        }
+        U.pushHistory();
+        txStart = U.snapshot();
+        roomPainting = true;
+        roomLastCell = rp.gx + ',' + rp.gz;
+        E.placeRoomAt(rp.gx, rp.gz);
+        return;
+      }
 
       // 中键 / Alt+左键 → 平移
       if (e.button === 1 || (e.button === 0 && e.altKey)) {
@@ -66,6 +161,7 @@
         if (!p.inside) return;
         const hit = s.occ[p.gx * U.G + p.gz];
         if (hit) {
+          if (e.detail >= 2 && U.ui && U.ui.enterRoomFor) { U.ui.enterRoomFor(hit); return; }
           s.selectedObj = hit;
           const a = U.assetMap[hit.id];
           if (U.ui && U.ui.toast) U.ui.toast('已选中 ' + (a ? a.name : '') + ' · V 换配色 / Ctrl+D 复制 / Del 删除');
@@ -82,6 +178,24 @@
 
     window.addEventListener('pointermove', function (e) {
       const s = U.state;
+      if (s.roomMode) {
+        const rp = U.render.roomPick(e.clientX, e.clientY);
+        const key = rp.gx + ',' + rp.gz;
+        if (roomPainting || roomErasing) {
+          if (rp.inside && key !== roomLastCell) {
+            roomLastCell = key;
+            if (roomPainting) E.placeRoomAt(rp.gx, rp.gz);
+            else E.eraseRoomAt(rp.gx, rp.gz);
+          }
+          return;
+        }
+        const h = s.roomHover;
+        if (!h || h.gx !== rp.gx || h.gz !== rp.gz || h.inside !== rp.inside) {
+          s.roomHover = rp.inside ? rp : null;
+          U.render.draw();
+        }
+        return;
+      }
       if (panning) {
         U.render.panBy(e.clientX - lastPan.x, e.clientY - lastPan.y);
         lastPan = { x: e.clientX, y: e.clientY };
@@ -108,6 +222,11 @@
     });
 
     window.addEventListener('pointerup', function () {
+      if (roomPainting || roomErasing) {
+        if (U.snapshot() === txStart) U.state.history.pop();
+        else U.markDirty(true);
+        roomPainting = false; roomErasing = false; roomLastCell = null;
+      }
       if (painting || erasing) {
         if (U.snapshot() === txStart) U.state.history.pop();
         else U.markDirty(true);
@@ -118,6 +237,7 @@
 
     cv.addEventListener('wheel', function (e) {
       e.preventDefault();
+      if (U.state.roomMode) return;
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
       U.render.zoomAt(e.clientX, e.clientY, factor);
     }, { passive: false });
@@ -167,7 +287,10 @@
   E.clear = function () {
     U.pushHistory();
     U.state.objects = [];
+    U.state.rooms = {};
+    U.exitRoomState();
     U.rebuildOcc();
+    if (U.ui && U.ui.syncRoom) U.ui.syncRoom();
     U.render.draw();
     U.markDirty(true);
   };

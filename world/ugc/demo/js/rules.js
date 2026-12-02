@@ -12,6 +12,48 @@
       return { tris, draws: kinds.size, items: U.state.objects.length };
     },
 
+    // M4：小屋机检（与引擎 C119/C120 同口径）
+    roomCheck: function (room) {
+      const list = [];
+      if (!room) return { list, count: 0 };
+      const w = (room.size && room.size.w) || 8;
+      const h = (room.size && room.size.h) || 8;
+      const eps = U.ROOM_MARGIN || 0.25;
+      const boxes = [];
+      room.items.forEach(function (it, i) {
+        const a = U.assetMap[it.id];
+        if (!a) return;
+        if (it.gx < 0 || it.gz < 0 || it.gx + a.w > w || it.gz + a.d > h)
+          list.push({ lvl: 'err', code: 'C120', msg: `家具 ${i + 1} 超出小屋内墙` });
+        if (!Array.isArray(a.place) || !a.place.includes('indoor'))
+          list.push({ lvl: 'err', code: 'A305', msg: `${a.name} 不是室内资产，不能放进房间` });
+        if (U.roomDoorBlocked(room, it.gx, it.gz, a))
+          list.push({ lvl: 'err', code: 'C122', msg: `家具 ${i + 1} 挡住了门（门口需留 1m 净空）` });
+        boxes.push({ i, x: it.gx + eps, z: it.gz + eps, w: a.w, h: a.d });
+      });
+      for (let a = 0; a < boxes.length; a++) {
+        for (let b = a + 1; b < boxes.length; b++) {
+          const A = boxes[a], B = boxes[b];
+          const apart = A.x + A.w <= B.x + 1e-9 || B.x + B.w <= A.x + 1e-9
+            || A.z + A.h <= B.z + 1e-9 || B.z + B.h <= A.z + 1e-9;
+          if (!apart) list.push({ lvl: 'err', code: 'C120', msg: `家具 ${A.i + 1} 与 ${B.i + 1} 重叠` });
+        }
+      }
+      const pid = (document.getElementById('plotId') || {}).value || 'city-01/p-0001';
+      for (const d of room.doors || []) {
+        if (d.kind === 'portal') continue;
+        if (d.to !== pid + '#' + room.id)
+          list.push({ lvl: 'err', code: 'C119', msg: `门应返回所属地块 ${pid}#${room.id}` });
+      }
+      if (!Array.isArray(room.doors) || !room.doors.length)
+        list.push({ lvl: 'warn', code: 'C123', msg: '房间没有门，出不去' });
+      if (room.items.length < 3)
+        list.push({ lvl: 'warn', code: 'W103', msg: '家具少于 3 件，小屋会很空' });
+      if (!list.some(x => x.lvl === 'err'))
+        list.unshift({ lvl: 'ok', code: 'PASS', msg: '小屋机检通过' });
+      return { list, count: room.items.length };
+    },
+
     check: function () {
       const s = U.state;
       const list = [];
