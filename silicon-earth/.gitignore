@@ -10,8 +10,9 @@ STATUS.md
 modules/m-w2-clock/data/events.jsonl
 modules/m-w2-clock/data/time.json
 modules/m-w3-settle/data/state.json
-modules/m-p2-memory/data/memory.json
-modules/m-p1-census/data/people.json
+modules/m-p1-resident/data/memory.json
+modules/m-p1-resident/data/people.json
+modules/m-p1-resident/data/bonds.json
 REPORTS/AUTOLOOP-*.md
 REPORTS/DAILY/
 .state/

@@ -269,7 +269,7 @@ def selftest():
     subprocess.run(["git", "add", "-A"], cwd=dst)
     subprocess.run(["git", "commit", "-q", "-m", "base"], cwd=dst)
 
-    # 先领活：agent-a 负责 T03（m-p2-memory），否则没有授权范围
+    # 先领活：agent-a 负责 T03（m-p1-resident），否则没有授权范围
     subprocess.run([sys.executable, "tools/world_ops.py", "claim", "T03", "agent-a"],
                    cwd=dst, capture_output=True)
 
@@ -283,8 +283,8 @@ def selftest():
     say(("PASS  " if ok else "FAIL  ") + "guard 抓到越界写（应为红）")
     os.remove(rogue)
 
-    # 2 合法写必须通过（agent-a 领的是 T03 → m-p2-memory）
-    legal = os.path.join(dst, "modules", "m-p2-memory", "data", "seed.json")
+    # 2 合法写必须通过（agent-a 领的是 T03 → m-p1-resident）
+    legal = os.path.join(dst, "modules", "m-p1-resident", "data", "seed.json")
     d = load(legal)
     d["note"] = d.get("note", "") + "."
     dump(legal, d)

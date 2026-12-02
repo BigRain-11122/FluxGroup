@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 EVENTS = os.path.join(ROOT, "modules", "m-w2-clock", "data", "events.jsonl")
 REGIONS = os.path.join(ROOT, "modules", "m-w1-regions", "data", "regions.json")
-PEOPLE = os.path.join(ROOT, "modules", "m-p1-census", "data", "people.json")
+PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
 
 ACT = {"build": "动工", "help": "搭手", "teach": "教人", "repair": "修好了",
        "weather": "挨着", "slip": "出了错", "breach": "没做到", "blackout": "断了电"}

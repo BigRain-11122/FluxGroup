@@ -74,7 +74,7 @@ def dump(p, o):
 def r1_tamper_verify():
     r = snap()
     sh(["tools/world_ops.py", "claim", "T03", "agent-a"], r)
-    with open(os.path.join(r, "modules", "m-p2-memory", "data", "seed.json"), "a", encoding="utf-8") as f:
+    with open(os.path.join(r, "modules", "m-p1-resident", "data", "seed.json"), "a", encoding="utf-8") as f:
         f.write("\n")
     tp = os.path.join(r, "TASKS.json")
     d = load(tp)

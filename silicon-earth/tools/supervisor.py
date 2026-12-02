@@ -84,7 +84,7 @@ def main():
     rc, out = sh(["tools/world_ops.py", "validate"])
     if rc != 0:
         findings.append("validate 红")
-        for cmd in (["modules/m-w3-settle/settle.py"], ["modules/m-p2-memory/derive.py"]):
+        for cmd in (["modules/m-w3-settle/settle.py"], ["modules/m-p1-resident/cli.py", "derive"]):
             sh(cmd)
         rc2, out2 = sh(["tools/world_ops.py", "validate"])
         if rc2 == 0:

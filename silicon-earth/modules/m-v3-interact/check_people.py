@@ -7,7 +7,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 PAGE = os.path.join(HERE, "dist", "people.html")
-PEOPLE = os.path.join(ROOT, "modules", "m-p1-census", "data", "people.json")
+PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
 
 
 def main():

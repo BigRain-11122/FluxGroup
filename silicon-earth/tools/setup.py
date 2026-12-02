@@ -34,11 +34,16 @@ def main():
             json.dump({"version": "1.1", "day": 0, "seq": 0}, f, ensure_ascii=False, indent=2)
         made.append("time.json")
 
-    for script in ("tools/census_merge.py", "modules/m-p2-memory/derive.py", "modules/m-w3-settle/settle.py"):
-        p = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True,
+    steps = (
+        ["modules/m-p1-resident/cli.py", "merge"],
+        ["modules/m-p1-resident/cli.py", "derive"],
+        ["modules/m-w3-settle/settle.py"],
+    )
+    for cmd in steps:
+        p = subprocess.run([sys.executable] + cmd, cwd=ROOT, capture_output=True,
                            text=True, encoding="utf-8", errors="replace")
         if p.returncode != 0:
-            print(f"✗ {script} 失败：{(p.stderr or p.stdout)[-200:]}")
+            print(f"✗ {' '.join(cmd)} 失败：{(p.stderr or p.stdout)[-200:]}")
             return 1
 
     if made:

@@ -43,8 +43,8 @@ def modules():
 
 def world_facts():
     regions = load(os.path.join(MOD, "m-w1-regions", "data", "regions.json"), {"regions": []})["regions"]
-    people = load(os.path.join(MOD, "m-p1-census", "data", "people.json"), {"people": []})["people"]
-    mem = load(os.path.join(MOD, "m-p2-memory", "data", "memory.json"), {"memories": []})["memories"]
+    people = load(os.path.join(MOD, "m-p1-resident", "data", "people.json"), {"people": []})["people"]
+    mem = load(os.path.join(MOD, "m-p1-resident", "data", "memory.json"), {"memories": []})["memories"]
     t = load(os.path.join(MOD, "m-w2-clock", "data", "time.json"), {"day": 0})
     ev = 0
     ep = os.path.join(MOD, "m-w2-clock", "data", "events.jsonl")

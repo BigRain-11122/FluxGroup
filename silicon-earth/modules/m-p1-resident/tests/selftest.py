@@ -1,0 +1,132 @@
+# -*- coding: utf-8 -*-
+"""m-p1-resident · 自检（交付前必跑）
+
+只读 + 幂等重算，不改任何业务语义：
+  1 文件齐全（户籍/记忆/种子/关系/分区）
+  2 户籍：id 唯一、格式、区域存在、分区合计对得上
+  3 记忆：外键存在、lost 必带认不出谁、种子没丢
+  4 关系：可重建、确定性
+  5 派生幂等：连跑两次 derive，字节一致
+  6 智能体：next 确定性、有话说
+"""
+import hashlib
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODULE = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(MODULE, "src"))
+
+import paths  # noqa: E402
+from store import load_events, load_json, load_memories  # noqa: E402
+
+FAILS = []
+CHECKS = []
+
+
+def check(name, ok, detail=""):
+    print(("  ✓ " if ok else "  ✗ ") + name + (("  · " + detail) if detail else ""))
+    CHECKS.append(name)
+    if not ok:
+        FAILS.append(name)
+    return ok
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def run_cli(*args):
+    p = subprocess.run([sys.executable, os.path.join(MODULE, "cli.py")] + list(args),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return p.returncode, (p.stdout or "") + (p.stderr or "")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    print("m-p1-resident · 自检\n")
+
+    # 1 文件
+    need = [paths.PEOPLE, paths.MEMORY, paths.SEED, paths.BONDS, paths.REGIONS, paths.EVENTS]
+    miss = [os.path.relpath(p, paths.ROOT) for p in need if not os.path.exists(p)]
+    if not check("文件齐全", not miss, "缺 " + "、".join(miss) if miss else ""):
+        print("\n未通过：先跑 python modules/m-p1-resident/cli.py merge / derive")
+        return 1
+
+    # 2 户籍
+    people = (load_json(paths.PEOPLE, {}) or {}).get("people", [])
+    ids = [p.get("id") for p in people]
+    regions = (load_json(paths.REGIONS, {}) or {}).get("regions", [])
+    rids = {r.get("id") for r in regions}
+    check("户籍非空", len(people) > 0, "%d 人" % len(people))
+    check("id 唯一", len(ids) == len(set(ids)), "%d 个" % len(set(ids)))
+    check("id 格式", all(isinstance(i, str) and i.startswith("P") and i[1:].isdigit() for i in ids))
+    check("区域外键", all(p.get("region_id") in rids for p in people))
+
+    parts_sum = 0
+    part_dir = paths.PARTS
+    if os.path.isdir(part_dir):
+        for name in os.listdir(part_dir):
+            if name.endswith(".json"):
+                parts_sum += len((load_json(os.path.join(part_dir, name), {}) or {}).get("people", []))
+    check("分区合计 == people.json", parts_sum == len(people), "%d vs %d" % (parts_sum, len(people)))
+
+    # 3 记忆
+    memories = load_memories(paths.MEMORY)
+    events = load_events(paths.EVENTS)
+    eids = {e.get("id") for e in events}
+    pid_set = set(ids)
+    bad_person = [m.get("id") for m in memories if m.get("person_id") not in pid_set]
+    bad_event = [m.get("id") for m in memories if m.get("event_id") and m["event_id"] not in eids]
+    bad_lost = [m.get("id") for m in memories
+                if m.get("kind") == "lost" and m.get("event_id") and not m.get("unrecognized")]
+    bad_unrec = [m.get("id") for m in memories
+                 if m.get("unrecognized") and m["unrecognized"] not in pid_set]
+    check("记忆人外键", not bad_person, "坏 %d" % len(bad_person))
+    check("记忆事件外键", not bad_event, "坏 %d" % len(bad_event))
+    check("lost 必带认不出谁", not bad_lost, "坏 %d" % len(bad_lost))
+    check("unrecognized 是真人", not bad_unrec, "坏 %d" % len(bad_unrec))
+
+    seed = (load_json(paths.SEED, {}) or {}).get("memories", [])
+    mem_by_id = {m.get("id"): m for m in memories}
+    seed_lost = [m.get("id") for m in seed if m.get("id") not in mem_by_id]
+    check("种子仍在记忆里", not seed_lost, "丢 %d" % len(seed_lost))
+
+    # 4 关系可重建
+    rc, out = run_cli("bonds")
+    bonds = (load_json(paths.BONDS, {}) or {}).get("bonds", [])
+    check("关系派生", rc == 0 and isinstance(bonds, list), "%d 对" % len(bonds))
+    check("关系无自指", all(b.get("a") != b.get("b") for b in bonds))
+
+    # 5 派生幂等
+    before_mem, before_bonds = sha(paths.MEMORY), sha(paths.BONDS)
+    rc, out = run_cli("derive")
+    same = sha(paths.MEMORY) == before_mem and sha(paths.BONDS) == before_bonds
+    check("derive 幂等（字节一致）", rc == 0 and same)
+
+    # 6 智能体
+    import agent  # noqa: E402
+    p0 = people[0]
+    a1 = agent.next_action(p0, memories, bonds, people)
+    a2 = agent.next_action(p0, memories, bonds, people)
+    check("next 确定性", a1 == a2 and bool(a1.get("text")), a1.get("code", ""))
+
+    rc, out = run_cli("show", p0["id"])
+    check("show 可用", rc == 0 and "未了的事" in out and "记忆" in out)
+
+    print("")
+    if FAILS:
+        print("未通过：%d 项 · %s" % (len(FAILS), "、".join(FAILS)))
+        return 1
+    print("全部通过：%d 项" % len(CHECKS))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

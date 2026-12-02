@@ -30,9 +30,9 @@ sys.path.insert(0, CLOCK)
 
 import engine  # noqa: E402  只借锁/修尾/原子写，不改它
 
-PEOPLE = os.path.join(ROOT, "modules", "m-p1-census", "data", "people.json")
+PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
 STATE = os.path.join(ROOT, "modules", "m-w3-settle", "data", "state.json")
-MEM = os.path.join(ROOT, "modules", "m-p2-memory", "data", "memory.json")
+MEM = os.path.join(ROOT, "modules", "m-p1-resident", "data", "memory.json")
 PLAYER = "一个外来的人"
 
 

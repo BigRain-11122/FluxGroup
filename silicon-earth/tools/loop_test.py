@@ -88,7 +88,7 @@ def main():
     record("L2b 零改动被拒", rc0 != 0 and "无改动不算交付" in out0, out0.strip().splitlines()[0][:60])
 
     # L2 有真实改动 → 交付成功
-    touch(root, "modules/m-p2-memory/data/seed.json")
+    touch(root, "modules/m-p1-resident/data/seed.json")
     rc2, out2 = sh(["tools/deliver.py", "T03", "agent-a"], root)
     data = json.load(open(os.path.join(root, "TASKS.json"), encoding="utf-8"))
     t03 = next(x for x in data["tasks"] if x["id"] == "T03")

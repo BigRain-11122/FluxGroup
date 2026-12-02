@@ -18,9 +18,9 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))  # silicon-earth
 MOD = os.path.join(ROOT, "modules")
 
 REGIONS = os.path.join(MOD, "m-w1-regions", "data", "regions.json")
-PEOPLE = os.path.join(MOD, "m-p1-census", "data", "people.json")
+PEOPLE = os.path.join(MOD, "m-p1-resident", "data", "people.json")
 STATE = os.path.join(MOD, "m-w3-settle", "data", "state.json")
-MEM = os.path.join(MOD, "m-p2-memory", "data", "memory.json")
+MEM = os.path.join(MOD, "m-p1-resident", "data", "memory.json")
 TIME = os.path.join(MOD, "m-w2-clock", "data", "time.json")
 EVENTS = os.path.join(MOD, "m-w2-clock", "data", "events.jsonl")
 TPL = os.path.join(HERE, "entry.template.html")

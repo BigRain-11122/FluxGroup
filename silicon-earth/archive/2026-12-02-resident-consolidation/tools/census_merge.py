@@ -11,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-DATA = os.path.join(ROOT, "modules", "m-p1-census", "data")
+DATA = os.path.join(ROOT, "modules", "m-p1-resident", "data")
 PEOPLE = os.path.join(DATA, "people.json")
 PARTS = os.path.join(DATA, "regions")
 

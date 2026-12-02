@@ -19,7 +19,7 @@
     "modules/m-p4-behavior/data/behavior.json"
   ],
   "reads": [
-    "modules/m-p2-memory/data/memory.json",
+    "modules/m-p1-resident/data/memory.json",
     "modules/m-p3-bonds/data/bonds.json"
   ]
 }

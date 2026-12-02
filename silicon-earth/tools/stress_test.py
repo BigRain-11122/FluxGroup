@@ -96,7 +96,7 @@ def x1_longrun():
     t0 = time.time()
     rc, _ = sh(["modules/m-w2-clock/engine.py", "1000"], r)
     dur = time.time() - t0
-    sh(["modules/m-p2-memory/derive.py"], r)
+    sh(["modules/m-p1-resident/cli.py", "derive"], r)
     sh(["modules/m-w3-settle/settle.py"], r)
     rc2, out2 = sh(["tools/world_ops.py", "validate"], r)
     ev, bad = events_of(r)
@@ -113,7 +113,7 @@ def x2_empty_world():
     dump(os.path.join(r, "modules", "m-w2-clock", "data", "time.json"),
          {"version": "1.1", "day": 0, "seq": 0})
     sh(["modules/m-w3-settle/settle.py"], r)
-    sh(["modules/m-p2-memory/derive.py"], r)
+    sh(["modules/m-p1-resident/cli.py", "derive"], r)
     rc, out = sh(["tools/ready.py"], r)
     record("X2 空世界冷启动就绪", rc == 0, "7/7" if "7/7" in out else out.strip()[-60:])
     shutil.rmtree(os.path.dirname(r), ignore_errors=True)
@@ -240,7 +240,7 @@ def x9_bad_line():
     with open(ep, "a", encoding="utf-8") as f:
         f.write("这不是JSON\n")
         f.write("[1,2,3]\n")
-    rc1, o1 = sh(["modules/m-p2-memory/derive.py"], r)
+    rc1, o1 = sh(["modules/m-p1-resident/cli.py", "derive"], r)
     rc2, o2 = sh(["modules/m-w3-settle/settle.py"], r)
     record("X9 坏行不崩（派生/结算）", rc1 == 0 and rc2 == 0, f"derive {rc1} · settle {rc2}")
     shutil.rmtree(os.path.dirname(r), ignore_errors=True)

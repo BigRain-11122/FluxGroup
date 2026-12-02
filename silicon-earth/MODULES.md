@@ -14,18 +14,14 @@
 | 世界 | `m-w2-clock` | 时间与事件 | usable | modules/m-w2-clock/data/time.json<br>modules/m-w2-clock/data/events.jsonl<br>modules/m-w2-clock/engine.py<br>modules/m-w2-clock/intervene.py | 从一天一条升级为八拍一日 |
 | 世界 | `m-w3-settle` | 状态结算 | usable | modules/m-w3-settle/data/state.json<br>modules/m-w3-settle/settle.py | 把年龄/人口变化也纳入结算 |
 | 世界 | `m-w4-history` | 历史与纪年 | empty | modules/m-w4-history/data/history.json | 先做「纪年」：一件大事之前的都归旧纪 |
-| 人 | `m-p1-census` | 居民与户籍 | usable | modules/m-p1-census/data/people.json | 从 27 扩到 100，保持每人一件未了的事 |
-| 人 | `m-p2-memory` | 记忆链 | usable | modules/m-p2-memory/data/memory.json<br>modules/m-p2-memory/data/seed.json<br>modules/m-p2-memory/derive.py | 记忆必须可删可重建；种子独立存 seed.json |
-| 人 | `m-p3-bonds` | 关系与相助 | empty | modules/m-p3-bonds/data/bonds.json | 每次 help 事件产生一条关系，欠与还分开记 |
-| 人 | `m-p4-behavior` | 需求与行为 | empty | modules/m-p4-behavior/data/behavior.json | 先做规则版：需求满足度决定动作 |
+| 人 | `m-p1-resident` | 居民智能体 | usable | modules/m-p1-resident/data/people.json<br>modules/m-p1-resident/data/regions/<br>modules/m-p1-resident/data/seed.json<br>modules/m-p1-resident/data/memory.json<br>modules/m-p1-resident/data/bonds.json<br>modules/m-p1-resident/data/origin-map.json<br>modules/m-p1-resident/data/people.seed27.json<br>modules/m-p1-resident/cli.py<br>modules/m-p1-resident/src/<br>modules/m-p1-resident/tests/ | LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列 |
 | 镜 | `m-r1-intake` | 现实采集 | empty | modules/m-r1-intake/data/raw.jsonl | 先做手工录入版 |
 | 镜 | `m-r2-translate` | 翻译规则 | empty | modules/m-r2-translate/data/rules.json | 先定 20 条对照 |
 | 表现 | `m-v1-globe` | 地球渲染 | empty | modules/m-v1-globe/src/ | 复用 CityWeb 的 three.js 栈 |
 | 表现 | `m-v2-city` | 城市渲染 | empty | modules/m-v2-city/src/ | 把 CityWeb 接成一个区 |
-| 表现 | `m-v3-interact` | 交互与介入 | empty | modules/m-v3-interact/src/ | 先做「点开一个人，看到他的记忆链」 |
+| 表现 | `m-v3-interact` | 交互与介入 | usable | modules/m-v3-interact/show.py<br>modules/m-v3-interact/build_people.py<br>modules/m-v3-interact/check.py<br>modules/m-v3-interact/check_people.py<br>modules/m-v3-interact/dist/ | 先做「点开一个人，看到他的记忆链」 |
 | 表现 | `m-v4-audio` | 声音与氛围 | empty | modules/m-v4-audio/data/ | 先做一条广播 |
 | 生意 | `m-b1-output` | 内容与分发 | empty | modules/m-b1-output/out/ | 先出第一条 |
-| 生意 | `m-b2-citizen` | 身份与入籍 | empty | modules/m-b2-citizen/data/ | 先定三档身份与权限 |
 | 生意 | `m-b3-archive` | 保管 | empty | modules/m-b3-archive/data/ | 先定「存什么、怎么找得到」 |
 | 生意 | `m-b4-billing` | 结算与定价 | empty | modules/m-b4-billing/data/ | 先定「看免费、动收费」的分界 |
 

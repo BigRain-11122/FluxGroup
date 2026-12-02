@@ -113,7 +113,7 @@ def c_repo():
 
 def c_runtime():
     need = ["modules/m-w2-clock/data/events.jsonl", "modules/m-w2-clock/data/time.json",
-            "modules/m-w3-settle/data/state.json", "modules/m-p2-memory/data/memory.json"]
+            "modules/m-w3-settle/data/state.json", "modules/m-p1-resident/data/memory.json"]
     missing = [x for x in need if not os.path.exists(os.path.join(ROOT, x))]
     if missing:
         rc, out = _run(["tools/setup.py"])

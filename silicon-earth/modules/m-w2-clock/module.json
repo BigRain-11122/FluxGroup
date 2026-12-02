@@ -23,6 +23,6 @@
   ],
   "reads": [
     "modules/m-w1-regions/data/regions.json",
-    "modules/m-p1-census/data/people.json"
+    "modules/m-p1-resident/data/people.json"
   ]
 }

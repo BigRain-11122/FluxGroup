@@ -6,20 +6,25 @@
   "owner": "未指派",
   "duty": "进入、点击一个人、做一件事、看后果",
   "inputs": "世界状态",
-  "outputs": "用户动作",
+  "outputs": "用户动作 / 人物页",
   "contracts": [
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"
   ],
-  "run": "python modules/m-v3-interact/show.py --list",
+  "run": "python modules/m-v3-interact/build_people.py",
   "verify": "python modules/m-v3-interact/check.py",
-  "forbidden": "不得修改其他模块目录；不得私改契约",
-  "next": "先做「点开一个人，看他的记忆链」",
+  "forbidden": "不得修改其他模块目录；不得私改契约；不得在页面里伪造世界数据",
+  "next": "先做「点开一个人，看到他的记忆链」",
   "writes": [
-    "modules/m-v3-interact/show.py"
+    "modules/m-v3-interact/show.py",
+    "modules/m-v3-interact/build_people.py",
+    "modules/m-v3-interact/check.py",
+    "modules/m-v3-interact/check_people.py",
+    "modules/m-v3-interact/dist/"
   ],
   "reads": [
-    "modules/m-p2-memory/data/memory.json",
-    "modules/m-p1-census/data/people.json"
+    "modules/m-p1-resident/data/memory.json",
+    "modules/m-p1-resident/data/people.json",
+    "modules/m-w1-regions/data/regions.json"
   ]
 }

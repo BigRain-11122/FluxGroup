@@ -9,8 +9,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-PEOPLE = os.path.join(ROOT, "modules", "m-p1-census", "data", "people.json")
-MEM = os.path.join(ROOT, "modules", "m-p2-memory", "data", "memory.json")
+PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
+MEM = os.path.join(ROOT, "modules", "m-p1-resident", "data", "memory.json")
 
 
 def main():

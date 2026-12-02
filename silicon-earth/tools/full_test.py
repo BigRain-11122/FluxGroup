@@ -96,7 +96,7 @@ def n1_crash():
 def n2_relay():
     r, _ = snap()
     sh(["tools/world_ops.py", "claim", "T03", "agent-a"], r)
-    with open(os.path.join(r, "modules", "m-p2-memory", "data", "seed.json"), "a", encoding="utf-8") as f:
+    with open(os.path.join(r, "modules", "m-p1-resident", "data", "seed.json"), "a", encoding="utf-8") as f:
         f.write("\n")
     sh(["tools/agent_ops.py", "handoff", "T03", "agent-a", "写到一半，剩下的交给下一位"], r)
     rc1, out1 = sh(["tools/agent_ops.py", "takeover", "T03", "agent-b", "接手继续"], r)

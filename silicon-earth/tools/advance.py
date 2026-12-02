@@ -17,7 +17,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     n = sys.argv[1] if len(sys.argv) > 1 else "1"
     for cmd in (["modules/m-w2-clock/engine.py", n],
-                ["modules/m-p2-memory/derive.py"],
+                ["modules/m-p1-resident/cli.py", "derive"],
                 ["modules/m-w3-settle/settle.py"],
                 ["tools/status.py"]):
         p = subprocess.run([PY] + cmd, cwd=ROOT, capture_output=True, text=True,

@@ -62,7 +62,7 @@ MODULES = [
      "从一天一条升级为八拍一日",
      ["modules/m-w2-clock/data/time.json", "modules/m-w2-clock/data/events.jsonl",
       "modules/m-w2-clock/engine.py", "modules/m-w2-clock/intervene.py"],
-     ["modules/m-w1-regions/data/regions.json", "modules/m-p1-census/data/people.json"]),
+     ["modules/m-w1-regions/data/regions.json", "modules/m-p1-resident/data/people.json"]),
 
     ("m-w3-settle", "状态结算", "世界",
      "从事件流回放，算出每块区域的 positivity 与状态；可随时重建",
@@ -77,32 +77,22 @@ MODULES = [
      "先做「纪年」：一件大事之前的都归旧纪",
      ["modules/m-w4-history/data/history.json"], ["modules/m-w2-clock/data/events.jsonl"]),
 
-    ("m-p1-census", "居民与户籍", "人",
-     "二十七人的静态身份：俗称、区域、职责、未了的事（不含记忆）",
-     "契约", "people.json", "usable",
-     "从 27 扩到 100，保持每人一件未了的事",
-     ["modules/m-p1-census/data/people.json"], []),
-
-    ("m-p2-memory", "记忆链", "人",
-     "每个人的记忆条目：来源事件、缺了哪段、缺了之后认不出谁",
-     "events.jsonl + seed.json", "memory.json", "usable",
-     "记忆必须可删可重建；种子独立存 seed.json",
-     ["modules/m-p2-memory/data/memory.json", "modules/m-p2-memory/data/seed.json",
-      "modules/m-p2-memory/derive.py"],
-     ["modules/m-w2-clock/data/events.jsonl", "modules/m-p1-census/data/people.json"]),
-
-    ("m-p3-bonds", "关系与相助", "人",
-     "谁帮过谁、谁欠谁、谁会在关键时刻出现",
-     "events.jsonl", "bonds.json", "empty",
-     "每次 help 事件产生一条关系，欠与还分开记",
-     ["modules/m-p3-bonds/data/bonds.json"], ["modules/m-w2-clock/data/events.jsonl"]),
-
-    ("m-p4-behavior", "需求与行为", "人",
-     "每人每天做什么：由需求与关系决定，先规则后模型",
-     "memory.json / bonds.json", "behavior.json", "empty",
-     "先做规则版：需求满足度决定动作",
-     ["modules/m-p4-behavior/data/behavior.json"],
-     ["modules/m-p2-memory/data/memory.json", "modules/m-p3-bonds/data/bonds.json"]),
+    ("m-p1-resident", "居民智能体", "人",
+     "居民的全部：户籍、身份、记忆、关系、行为推演、被查看；一人一条生命史",
+     "契约 / events.jsonl / regions.json",
+     "people.json / memory.json / bonds.json / 推演与查看", "usable",
+     "LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列",
+     ["modules/m-p1-resident/data/people.json",
+      "modules/m-p1-resident/data/regions/",
+      "modules/m-p1-resident/data/seed.json",
+      "modules/m-p1-resident/data/memory.json",
+      "modules/m-p1-resident/data/bonds.json",
+      "modules/m-p1-resident/data/origin-map.json",
+      "modules/m-p1-resident/data/people.seed27.json",
+      "modules/m-p1-resident/cli.py",
+      "modules/m-p1-resident/src/",
+      "modules/m-p1-resident/tests/"],
+     ["modules/m-w2-clock/data/events.jsonl", "modules/m-w1-regions/data/regions.json"]),
 
     ("m-r1-intake", "现实采集", "镜",
      "每天收一条现实里的事（方向对即可）",
@@ -131,10 +121,14 @@ MODULES = [
 
     ("m-v3-interact", "交互与介入", "表现",
      "进入、点开一个人、做一件事、看后果",
-     "memory.json / state.json", "用户动作", "empty",
+     "memory.json / state.json", "用户动作 / 人物页", "usable",
      "先做「点开一个人，看到他的记忆链」",
-     ["modules/m-v3-interact/src/"],
-     ["modules/m-p2-memory/data/memory.json", "modules/m-p1-census/data/people.json"]),
+     ["modules/m-v3-interact/show.py",
+      "modules/m-v3-interact/build_people.py",
+      "modules/m-v3-interact/check.py",
+      "modules/m-v3-interact/check_people.py",
+      "modules/m-v3-interact/dist/"],
+     ["modules/m-p1-resident/data/memory.json", "modules/m-p1-resident/data/people.json"]),
 
     ("m-v4-audio", "声音与氛围", "表现",
      "城里的底噪、广播、一个人的声音",
@@ -147,12 +141,6 @@ MODULES = [
      "events.jsonl", "文案 + 图", "empty",
      "先出第一条",
      ["modules/m-b1-output/out/"], ["modules/m-w2-clock/data/events.jsonl"]),
-
-    ("m-b2-citizen", "身份与入籍", "生意",
-     "入籍、命名、认领一块地方",
-     "用户", "身份记录", "empty",
-     "先定三档身份与权限",
-     ["modules/m-b2-citizen/data/"], []),
 
     ("m-b3-archive", "保管", "生意",
      "把一段真实的话或影像存进来，且能被找到",
@@ -171,11 +159,11 @@ RUN_VERIFY = {
     "m-w1-regions": ("—", "python tools/world_ops.py validate"),
     "m-w2-clock": ("python modules/m-w2-clock/engine.py 1", "python tools/world_ops.py validate"),
     "m-w3-settle": ("python modules/m-w3-settle/settle.py", "python tools/world_ops.py validate"),
-    "m-p1-census": ("—", "python tools/world_ops.py validate"),
     "m-f1-contracts": ("—", "python tools/world_ops.py validate"),
     "m-f5-onboard": ("python tools/world_ops.py doc", "python tools/world_ops.py validate"),
     "m-f4-qa": ("python tools/world_ops.py validate", "python tools/world_ops.py validate"),
-    "m-p2-memory": ("python modules/m-p2-memory/derive.py", "python tools/world_ops.py validate"),
+    "m-p1-resident": ("python modules/m-p1-resident/cli.py derive",
+                      "python modules/m-p1-resident/cli.py selftest"),
 }
 
 
@@ -361,7 +349,7 @@ def validate():
 
     # 5 人
     people = []
-    p = os.path.join(MOD, "m-p1-census", "data", "people.json")
+    p = os.path.join(MOD, "m-p1-resident", "data", "people.json")
     if os.path.exists(p):
         people = _load(p).get("people", [])
         _check_val(people, {"type": "array", "items": defs["person"]}, "people", problems)
@@ -377,7 +365,7 @@ def validate():
     person_ids = {x.get("id") for x in people}
 
     # 6 记忆
-    p = os.path.join(MOD, "m-p2-memory", "data", "memory.json")
+    p = os.path.join(MOD, "m-p1-resident", "data", "memory.json")
     memories = []
     if os.path.exists(p):
         memories = _load(p).get("memories", [])

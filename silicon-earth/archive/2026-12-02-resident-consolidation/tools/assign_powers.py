@@ -19,7 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-PEOPLE = os.path.join(ROOT, "modules", "m-p1-census", "data", "people.json")
+PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
 
 # 区 → [(势力, 具体组织, 权重)]
 MAP = {

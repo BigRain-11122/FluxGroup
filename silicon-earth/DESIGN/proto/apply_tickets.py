@@ -42,10 +42,10 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))  # silicon-earth
 ACT = os.path.join(ROOT, "tools", "act.py")
 # 事件不是全部：记忆与结算都是从事件流派生的（顺序照 tools/advance.py）。
 # 只追加事件就报"应用成功"，是被帮的人没记住、区里数值也没动（第 79 轮实测 act.py --verify 判两条 FAIL）。
-DERIVE = os.path.join(ROOT, "modules", "m-p2-memory", "derive.py")
+DERIVE = os.path.join(ROOT, "modules", "m-p1-resident", "derive.py")
 SETTLE = os.path.join(ROOT, "modules", "m-w3-settle", "settle.py")
 BUILD = os.path.join(HERE, "build_entry.py")
-PEOPLE = os.path.join(ROOT, "modules", "m-p1-census", "data", "people.json")
+PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
 
 PID_RE = re.compile(r"^P\d{4,}$")   # 四位起步：第 10000 个人以后照样过（\d{4} 会在 9999 处断崖）
 RID_RE = re.compile(r"^R\d{2}$")
@@ -263,7 +263,7 @@ def main():
             if rc != 0:
                 print("✗ %s失败：事件已经落盘，但派生没跟上。" % label, file=sys.stderr)
                 print((out or err)[-500:], file=sys.stderr)
-                print("  补跑：python modules/m-p2-memory/derive.py → python modules/m-w3-settle/settle.py → "
+                print("  补跑：python modules/m-p1-resident/cli.py derive → python modules/m-w3-settle/settle.py → "
                       "python DESIGN/proto/build_entry.py", file=sys.stderr)
                 return 1
             print("· %s：%s" % (label, ((out or err).splitlines() or [""])[0]))

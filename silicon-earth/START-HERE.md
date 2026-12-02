@@ -129,4 +129,5 @@ python tools/deliver.py T03 agent-你的名字
 - `DECISIONS.md` —— 六条硬裁决（布局、状态不进 git、单 writer、并行撤回…）
 - `HANDBOOK.md` —— 流程 / 分工 / 仓库 / 提交，全在一页
 - `HANDBOOK.md` 第八节 —— 哪些旧规矩已经接进代码
+- `modules/m-p1-resident/README.md` —— 居民智能体接手第一页（户籍/记忆/关系/行为）
 - `REPORTS/` —— 测试与评审记录

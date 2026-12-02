@@ -31,7 +31,7 @@ def main():
          {"note": "结算基线，归 m-w3-settle 独占", "baseline": baseline})
 
     # 2 人：记忆分离
-    pp = os.path.join(MOD, "m-p1-census", "data", "people.json")
+    pp = os.path.join(MOD, "m-p1-resident", "data", "people.json")
     people = load(pp)["people"]
     memories = []
     n = 0
@@ -48,7 +48,7 @@ def main():
                 "unrecognized": None,
             })
     dump(pp, {"version": "1.1", "people": people})
-    dump(os.path.join(MOD, "m-p2-memory", "data", "memory.json"),
+    dump(os.path.join(MOD, "m-p1-resident", "data", "memory.json"),
          {"version": "1.0", "memories": memories})
 
     # 3 时间与事件移位

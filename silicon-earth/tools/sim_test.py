@@ -95,14 +95,14 @@ def timed(name, fn):
 def t1():
     root = fresh_copy("t1")
     for args in (["modules/m-w2-clock/engine.py", "60"],
-                 ["modules/m-p2-memory/derive.py"],
+                 ["modules/m-p1-resident/cli.py", "derive"],
                  ["modules/m-w3-settle/settle.py"]):
         rc, out = run(args, root)
         if rc != 0:
             return record("T1 长跑 60 天", False, f"{args[0]} rc={rc} {out[-200:]}")
     rc, _ = run(["tools/world_ops.py", "validate"], root)
     ev, bad = events_of(root)
-    mem = load(os.path.join(root, "modules", "m-p2-memory", "data", "memory.json"))["memories"]
+    mem = load(os.path.join(root, "modules", "m-p1-resident", "data", "memory.json"))["memories"]
     ok = rc == 0 and len(ev) >= 60 and bad == 0 and len(mem) > 27
     record("T1 长跑 60 天", ok, f"事件 {len(ev)} · 记忆 {len(mem)} · 坏行 {bad} · validate rc={rc}")
 
@@ -143,7 +143,7 @@ def t3():
         d = load(p); d["regions"].append(dict(d["regions"][0])); dump(p, d)
 
     def dangling_fk(root):
-        p = os.path.join(root, "modules", "m-p1-census", "data", "people.json")
+        p = os.path.join(root, "modules", "m-p1-resident", "data", "people.json")
         d = load(p); d["people"][0]["region_id"] = "R99"; dump(p, d)
 
     def bad_line(root):
@@ -168,13 +168,13 @@ def t3():
 def t4():
     root = fresh_copy("t4")
     run(["modules/m-w2-clock/engine.py", "30"], root)
-    run(["modules/m-p2-memory/derive.py"], root)
+    run(["modules/m-p1-resident/cli.py", "derive"], root)
     run(["modules/m-w3-settle/settle.py"], root)
-    mp = os.path.join(root, "modules", "m-p2-memory", "data", "memory.json")
+    mp = os.path.join(root, "modules", "m-p1-resident", "data", "memory.json")
     sp = os.path.join(root, "modules", "m-w3-settle", "data", "state.json")
     m1, s1 = open(mp, "rb").read(), open(sp, "rb").read()
     os.remove(mp); os.remove(sp)
-    run(["modules/m-p2-memory/derive.py"], root)
+    run(["modules/m-p1-resident/cli.py", "derive"], root)
     run(["modules/m-w3-settle/settle.py"], root)
     m2, s2 = open(mp, "rb").read(), open(sp, "rb").read()
     record("T4 删除后重建一致", m1 == m2 and s1 == s2,
@@ -187,9 +187,9 @@ def t5():
     rc, out = run(["modules/m-w2-clock/intervene.py", "--person", "P0101"], root)
     if rc != 0:
         return record("T5 断电→记忆", False, f"intervene rc={rc} {out[-200:]}")
-    run(["modules/m-p2-memory/derive.py"], root)
+    run(["modules/m-p1-resident/cli.py", "derive"], root)
     run(["modules/m-w3-settle/settle.py"], root)
-    mem = load(os.path.join(root, "modules", "m-p2-memory", "data", "memory.json"))["memories"]
+    mem = load(os.path.join(root, "modules", "m-p1-resident", "data", "memory.json"))["memories"]
     lost = [m for m in mem if m["kind"] == "lost" and m["person_id"] == "P0101"]
     ok = bool(lost) and all(m.get("unrecognized") for m in lost) and all(m.get("event_id") for m in lost)
     rc2, _ = run(["tools/world_ops.py", "validate"], root)
