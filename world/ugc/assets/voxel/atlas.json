@@ -1,0 +1,42 @@
+{
+  "schema": "flux.atlas/1",
+  "cell": 512,
+  "width": 1024,
+  "height": 1024,
+  "pixelsPerUnit": 64,
+  "note": "spritePixelsToUnits=64 ⇔ 32px/m × 2m/格",
+  "items": [
+    {
+      "id": "house",
+      "x": 0,
+      "y": 0,
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom-center"
+    },
+    {
+      "id": "shop",
+      "x": 512,
+      "y": 0,
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom-center"
+    },
+    {
+      "id": "tree",
+      "x": 0,
+      "y": 512,
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom-center"
+    },
+    {
+      "id": "tower",
+      "x": 512,
+      "y": 512,
+      "w": 512,
+      "h": 512,
+      "anchor": "bottom-center"
+    }
+  ]
+}

@@ -56,3 +56,8 @@ build/
 # ── 系统 ──
 Thumbs.db
 desktop.ini
+
+# 产出型资产：图集与体素贴图要随仓走（其余截图仍忽略）
+!world/ugc/assets/**/*.png
+!world/ugc/assets/**/*.json
+!world/ugc/assets/**/*.meta

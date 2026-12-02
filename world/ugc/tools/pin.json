@@ -1,6 +1,6 @@
 {
   "schema": "ugc.pin/1",
-  "updatedAt": "2026-12-02T15:33:12.567Z",
+  "updatedAt": "2026-12-02T15:48:46.468Z",
   "files": {
     "tools/judge.mjs": "e1ad44fdeeedda08fd9e20e35b10ee54ff3b83f675f6d4213297dc108443831b",
     "test/run-all.mjs": "f523f5daa5809edfd0c42b8a52b27fb91483b67cff7d95f126656a93a8462cfb",
@@ -9,7 +9,7 @@
     "test/contract-baseline.json": "de430a50e74fa3a68105c0d40ae0c32fceb84c912b73b0412099cf290ca282e0",
     "validate-plot.mjs": "42356d287bfc151e0ce75e256a5d7b9bfddd7f885374605e1599142650f33266",
     "plot.schema.json": "b1586d63873f82661a25fdfe0bc28e83468de04b80625b380e95bb7059746cd0",
-    "assets.registry.json": "86383b6b477a3e6315e7ddbdad84f45cfb179e91756da010f281cce443ffaa92",
+    "assets.registry.json": "7299f6b845bc1e8143ebfb2b47fbb6264246f20c812f21c18d0d2e4c7d1641a5",
     "tools/checkpoint.mjs": "ab747f92c31cf46065b62f0a896aa07817ccead33dd84d92ae0a1e5275e05c3d",
     "tools/verify-pin.mjs": "7189c5467ab80fc4a8626ea26da39bd239239ed958ece5705391ce6d535b0a4d",
     "rules/assets.mjs": "b104821be69b0580591c809c7035b3d39440430e372ec58a15af4884ba567dc0",
@@ -39,6 +39,7 @@
     "test/unit/submit-flow.mjs": "adff5801c50615c0fdcce9a2d1f47b19d621d8f811aaddf1a04b676724d77784",
     "test/unit/world-scene.mjs": "8307fa5e9f9c5791cd6579d8795898114c4341535e2c6eeda47fb182d2ed530c",
     "test/unit/world-tiles.mjs": "c17f2dbe2f6c2de14933adbb217c03f1e81a23e21cf992878fd230ee46087ee6",
-    "test/unit/world-view.mjs": "99ce3591c8ad448f6fc82a0a5dc9769195518d3f2e9da68dc5970c1d78484d7d"
+    "test/unit/world-view.mjs": "99ce3591c8ad448f6fc82a0a5dc9769195518d3f2e9da68dc5970c1d78484d7d",
+    "test/unit/worldgen.mjs": "7b0d0f013bdae6da093d030fbc5f3d804b13146a96f95b1b4a7d478584f11a2f"
   }
 }

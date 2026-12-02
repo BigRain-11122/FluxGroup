@@ -1,0 +1,18 @@
+{
+  "schema": "flux.region/1",
+  "seed": 42,
+  "domain": "city-01",
+  "cols": 8,
+  "rows": 8,
+  "count": 64,
+  "edges": {
+    "pairs": 112,
+    "conflicts": 0
+  },
+  "validate": {
+    "ok": 64,
+    "bad": 0
+  },
+  "hash": "2b6d453d192ea7a637fbf2d5641e9db08639adac3f0d81f23ae8f99bf9c42d1e",
+  "generatedAt": "2026-12-02T15:39:00.494Z"
+}
