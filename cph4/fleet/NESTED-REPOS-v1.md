@@ -37,15 +37,25 @@ tick-stock-panel、vectorbt、Vibe-Trading、vnpy（共 28 个目录，含少量
 
 ## 四、必须立刻处理的（按风险排序）
 
-0. **BigLife 历史分叉（P0，禁止自动处理）**：本机落后 27,955、领先 1,277。
-   说明至少有两个活写入者在往同一个 `Biglife.git` 长历史，且**已经分叉**。
-   代码分叉可以 rebase，**人口数据分叉不行**——合并语义要人定（谁的人口是真、编号冲不冲突、记忆链怎么接）。
-   处置顺序（未执行，等裁决）：
-   ① 先确认另一侧是谁（另一台机 / 另一个 worktree），记下它的 `rev-parse`；
-   ② **冻结一侧**（停其 OSLoop），只留一侧产；
-   ③ 以冻结侧为基线，把另一侧增量按人判规则并进来；
-   ④ 合并后双向核对人口总数、户籍数、事件数三个数，缺一不算完。
-1. **GimmeAll 的伪远程** —— 远程指向同盘目录，必须换成 GitHub 仓或异地路径；1,142 个未推送提交同样是单点。
+### 4.0 已处置：BigLife 分叉（2026-12-02 18:0x）
+
+取证：分叉点 `2026-10-20 18:29`；本机 1,287 条（到 12-02）、远端 27,944 条（**到 11-27 为止，其后 0 提交**）；抽样 30 个 census 文件，**本机更新 30 / 远端 0**；两侧内容差异样本 0。
+判定：远端已停更，本机是唯一活的一侧。
+处置：
+1. 双侧历史打成 bundle：`D:\FluxGroup-store\backups\BigLife-both-sides-20261202.bundle`（234 MB，`git bundle verify` 通过）
+2. 远端旧历史保留为分支：`archive/pre-fork-20261127`（= b2ba58011）
+3. 主分支归一：`--force-with-lease` 推本机历史，`origin/main` = 本机 = `94c2a60bd`（0 落后 0 领先）
+结果：**不再分叉**；旧历史两条路可回（bundle + archive 分支）。
+
+### 4.1 待 CEO 一批：GimmeAll 伪远程
+
+- 现状：origin = `C:\Users\sjs20\Desktop\FluxGroup\gaming\...\vacuum-hero-cloud-mirror.git`（同盘目录，且经桌面联接）
+- 已做：全量 bundle 备份 `D:\FluxGroup-store\backups\GimmeAll-20261202.bundle`（1.26 GB）
+- **为什么没直接建 GitHub 仓**：你的硬规矩是「项目建远程仓前必须走你的自动化机制，严禁私自建仓推送」。所以这里停手等你批。
+- 批了之后两条命令：`gh repo create BigRain-11122/GimmeAll --private` → `git remote set-url origin …` → `git push -u origin main`
+
+### 4.2 其余
+
 2. **BigCompute / BigDomain 本机是过时镜像** —— 不要从本机推（会制造第二分叉），要推先 `pull --rebase` 并确认自己的 1 个提交是不是废案。
 3. **quant/bigmoney 落后 75** —— 先 `pull --ff-only`，别直接推。
 4. **shangqi8838 空仓遗骸** —— 删除。

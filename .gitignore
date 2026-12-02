@@ -410,3 +410,6 @@ media/silicon-earth/
 media/style-recon-20261130/
 cph4/fleet/h3-local-test/outbound/
 docs/.t0-row.txt
+# 每日体检产物（生成物，不进 git）
+cph4/fleet/STRUCTURE-CHECK.md
+cph4/fleet/SUBREPO-STATUS.md

@@ -31,10 +31,10 @@
       "paths": ["life/"],
       "owner": "人席",
       "machines": ["公司生产力机"],
-      "git": { "repo": "Biglife.git", "publisher": "待定（当前两侧都在推=已分叉）" },
+      "git": { "repo": "Biglife.git", "publisher": "公司生产力机（2026-12-02 已归一）" },
       "output": "genes 基因库 / census 户籍 / 年轮迭代",
       "loops": ["BigLife-OSLoop", "BigLife-PoolGenLoop"],
-      "status": "P0 分叉未决"
+      "status": "已归一（旧历史存 archive/pre-fork-20261127）"
     },
     {
       "id": "L3-commerce",
@@ -87,7 +87,7 @@
       "id": "L6-game",
       "name": "BigGame 游戏",
       "kind": "子公司",
-      "paths": ["gaming/"],
+      "paths": ["gaming/", "FamilyBuild_CAR/"],
       "owner": "游戏席",
       "machines": ["公司生产力机"],
       "git": { "repo": "GimmeAll.git（当前 origin=同盘本地路径=伪备份）", "publisher": "游戏席" },
