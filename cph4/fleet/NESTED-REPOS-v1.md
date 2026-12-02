@@ -47,12 +47,24 @@ tick-stock-panel、vectorbt、Vibe-Trading、vnpy（共 28 个目录，含少量
 3. 主分支归一：`--force-with-lease` 推本机历史，`origin/main` = 本机 = `94c2a60bd`（0 落后 0 领先）
 结果：**不再分叉**；旧历史两条路可回（bundle + archive 分支）。
 
-### 4.1 待 CEO 一批：GimmeAll 伪远程
+### 4.1 待 CEO 一批：GimmeAll 伪远程（游戏子公司主项目）
 
-- 现状：origin = `C:\Users\sjs20\Desktop\FluxGroup\gaming\...\vacuum-hero-cloud-mirror.git`（同盘目录，且经桌面联接）
-- 已做：全量 bundle 备份 `D:\FluxGroup-store\backups\GimmeAll-20261202.bundle`（1.26 GB）
-- **为什么没直接建 GitHub 仓**：你的硬规矩是「项目建远程仓前必须走你的自动化机制，严禁私自建仓推送」。所以这里停手等你批。
-- 批了之后两条命令：`gh repo create BigRain-11122/GimmeAll --private` → `git remote set-url origin …` → `git push -u origin main`
+**定位**：BigGame 的**主项目**（吸嘟嘟车机），不是附属 demo。1,552 个提交，`.git` 2.06 GB，工作树 10.35 GB。
+
+**就绪核查（2026-12-02 实测）**：
+- 历史中 **0 个 blob 超过 50 MB** → 直推 GitHub 不受单文件 100 MB 红线限制
+- 全量 bundle 已备：`D:\FluxGroup-store\backups\GimmeAll-20261202.bundle`（1.26 GB，可通过贴补）
+
+**卡点**：`docs/orders-archive-2026-09.md` 明文写「GimmeAll 新仓 = CEO 物理件，已入待办物理件区，CEO 一句话即通」。
+按 CEO 保留面规则（账号/建仓/物理件不代决），**我不自行建仓**。
+
+**批了之后三条命令**（一次做完）：
+```powershell
+gh repo create BigRain-11122/GimmeAll --private --description "吸嘟嘟车机 · BigGame 主项目"
+cd D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll
+git remote set-url origin git@github.com:BigRain-11122/GimmeAll.git
+git push -u origin main
+```
 
 ### 4.2 其余
 

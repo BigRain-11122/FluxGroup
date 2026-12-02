@@ -85,15 +85,15 @@
     },
     {
       "id": "L6-game",
-      "name": "BigGame 游戏",
+      "name": "BigGame 游戏（主项目 GimmeAll / 吸嘟嘟车机）",
       "kind": "子公司",
       "paths": ["gaming/", "FamilyBuild_CAR/"],
       "owner": "游戏席",
       "machines": ["公司生产力机"],
-      "git": { "repo": "GimmeAll.git（当前 origin=同盘本地路径=伪备份）", "publisher": "游戏席" },
-      "output": "可玩包（车机 + 独立）",
+      "git": { "repo": "GimmeAll.git（当前 origin=同盘本地路径=伪备份）", "publisher": "游戏席（新仓=CEO 物理件，待批）" },
+      "output": "可玩包（车机主项目 + 独立小游戏）",
       "loops": [],
-      "status": "存量维护"
+      "status": "主项目，待真远端"
     },
     {
       "id": "L7-compute",
