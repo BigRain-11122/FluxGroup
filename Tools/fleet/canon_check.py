@@ -16,6 +16,12 @@ LINES = os.path.join(ROOT, 'cph4', 'fleet', 'LINES-v1.json')
 SECTIONS = ['## 一、定位', '## 二、现状', '## 三、规则与契约指针',
             '## 四、经验与教训', '## 五、待决与下一步', '## 六、复核']
 
+# 预算（超过即告警，不许正典膨胀）
+BUDGET_LINE = 80        # 每份分正典行数上限
+BUDGET_MASTER = 160     # 总正典行数上限
+BUDGET_LESSONS = 400    # 教训台账行数上限（超了要按年归档）
+BUDGET_TOTAL = 40       # 正典目录文件数上限（11 线 + 总典 + 索引 + 台账 + 余量）
+
 errors = []
 warns = []
 
@@ -66,6 +72,10 @@ def main():
         with open(p, encoding='utf-8') as f:
             text = f.read()
         checked += 1
+        nline = len(text.splitlines())
+        if nline > BUDGET_LINE:
+            warns.append('%s 有 %d 行，超过正典上限 %d 行（正典只写结论，细节外移）'
+                         % (rel, nline, BUDGET_LINE))
         for sec in SECTIONS:
             if sec not in text:
                 errors.append('%s 缺章节：%s' % (rel, sec))
@@ -98,6 +108,20 @@ def main():
                     pending.append('%s %s: %s' % (rec.get('t'), rec.get('line'), rec.get('symptom', '')[:40]))
     else:
         warns.append('没有 LESSONS.jsonl')
+
+    # 预算：总典 / 台账 / 件数
+    master = os.path.join(CANON, 'MASTER.md')
+    if os.path.exists(master):
+        n = len(open(master, encoding='utf-8').read().splitlines())
+        if n > BUDGET_MASTER:
+            warns.append('MASTER.md 有 %d 行，超过上限 %d 行' % (n, BUDGET_MASTER))
+    nfiles = len([x for x in os.listdir(CANON) if os.path.isfile(os.path.join(CANON, x))])
+    if nfiles > BUDGET_TOTAL:
+        warns.append('cph4/canon 有 %d 个文件，超过上限 %d（正典不许膨胀，新线先砍旧线）'
+                     % (nfiles, BUDGET_TOTAL))
+    if total > BUDGET_LESSONS:
+        warns.append('LESSONS.jsonl 有 %d 条，超过 %d（按年归档到 canon/archive/）'
+                     % (total, BUDGET_LESSONS))
 
     # 索引里多余的条目
     lane_ids = {l['id'] for l in lanes}
