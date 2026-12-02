@@ -27,6 +27,7 @@
         return el ? (el.value || dflt) : dflt;
       };
       const plotId = $('plotId', 'city-01/p-0001');
+      const ring = U.plotHistory ? U.plotHistory.read({ history: s.ring }) : [];
       const rooms = {};
       for (const rid of Object.keys(s.rooms || {})) {
         const r = s.rooms[rid] || {};
@@ -70,6 +71,7 @@
         content: content
       };
       if (Object.keys(rooms).length) out.rooms = rooms;
+      if (ring.length) out.history = ring;
       return out;
     },
 
@@ -121,6 +123,7 @@
       }
       U.exitRoomState();
       if (U.ui && U.ui.syncRoom) U.ui.syncRoom();
+      s.ring = U.plotHistory ? U.plotHistory.read(obj) : (Array.isArray(obj.history) ? obj.history.slice() : []);
       const toKind = function (arr) {
         if (!arr || !arr.length) return 'open';
         return arr[0].kind === 'wall' ? 'wall' : 'road';

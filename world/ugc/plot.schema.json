@@ -122,6 +122,23 @@
         }
       }
     },
+    "history": {
+      "type": "array",
+      "maxItems": 200,
+      "description": "地块年轮（M8-1）：只增不删的变更记录——谁、何时、做了什么",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["author", "at", "action"],
+        "properties": {
+          "author": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "at": { "type": "integer", "minimum": 0, "description": "毫秒时间戳" },
+          "action": { "enum": ["create", "place", "remove", "move", "edit", "submit", "publish", "import", "clear"] },
+          "op": { "type": "string", "maxLength": 64, "description": "幂等键；同一 op 只落一笔" },
+          "note": { "type": "string", "maxLength": 120 }
+        }
+      }
+    },
     "extensions": {
       "type": "object",
       "description": "第三方扩展位（S011 允许）"

@@ -20,6 +20,7 @@
     U.render.fit();
     UI.refresh();
     UI.saveState(false);
+    UI.renderRing();
     U.state.dirty = false;
 
     // 世界状态：真实时间/天气/共建进度
@@ -39,6 +40,7 @@
   /* ─── 模板 ─── */
   UI.applyTemplate = function (name) {
     const G = U.G;
+    const hadObjects = U.state.objects.length > 0;
     const occ = new Array(G * G).fill(false);
     const out = [];
     const add = function (gx, gz, id) {
@@ -87,6 +89,7 @@
     if (UI.syncRoom) UI.syncRoom();
     U.render.draw();
     U.markDirty(true);
+    UI.recordRing(hadObjects ? 'edit' : 'create', '模板 ' + name);
   };
 
   /* ─── 资产面板 ─── */
@@ -758,6 +761,65 @@
       return;
     }
     document.getElementById('zoomLabel').textContent = Math.round(U.state.view.zoom * 100) + '%';
+  };
+
+  /* ─── 年轮（M8-1） ─── */
+  UI.ringAuthor = function () {
+    const el = document.getElementById('plotAuthor');
+    const v = el && typeof el.value === 'string' ? el.value.trim() : '';
+    return v || '本地作者';
+  };
+
+  UI.renderRing = function () {
+    const H = U.plotHistory;
+    const box = document.getElementById('ringList');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!H) { box.textContent = '年轮模块未加载'; return; }
+    const s = H.stats(U.state.ring || []);
+    const sum = document.getElementById('ringSummary');
+    if (sum) sum.textContent = s.total
+      ? `共 ${s.total} 笔 · 最近 ${H.formatAt(s.last)}`
+      : '还没有记录';
+    const rows = H.recent(U.state.ring || [], 8);
+    if (!rows.length) {
+      const empty = document.createElement('div');
+      empty.className = 'ring-empty';
+      empty.textContent = '放置 / 提交 / 导入会在这里留下年轮';
+      box.appendChild(empty);
+      return;
+    }
+    for (const e of rows) {
+      const row = document.createElement('div');
+      row.className = 'ring-row';
+      row.title = H.format(e);
+      const a = document.createElement('b');
+      a.textContent = H.LABELS[e.action] || e.action;
+      const t = document.createElement('span');
+      t.className = 'ring-time';
+      t.textContent = H.formatAt(e.at);
+      const who = document.createElement('em');
+      who.textContent = e.author + (e.note ? ' · ' + e.note : '');
+      row.appendChild(a);
+      row.appendChild(t);
+      row.appendChild(who);
+      box.appendChild(row);
+    }
+  };
+
+  // 只增不删：append 失败不落笔、不弹半成品
+  UI.recordRing = function (action, note) {
+    const H = U.plotHistory;
+    if (!H) return null;
+    const r = H.append(U.state.ring || [], {
+      author: UI.ringAuthor(),
+      action: action,
+      note: note || ''
+    });
+    if (!r.ok) return r;
+    U.state.ring = r.list;
+    UI.renderRing();
+    return r;
   };
 
   /* ─── 保存状态 ─── */

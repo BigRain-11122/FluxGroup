@@ -1,5 +1,5 @@
 // 结构规则（S）：只校验形状与类型，不判断语义
-import { KNOWN_SCHEMAS, PLOT_SIZE, PALETTES, RENDER_MODES, EDGE_SIDES } from './constants.mjs';
+import { KNOWN_SCHEMAS, PLOT_SIZE, PALETTES, RENDER_MODES, EDGE_SIDES, MAX_RING, MAX_RING_NOTE, MAX_RING_OP, RING_ACTIONS } from './constants.mjs';
 
 const E = (code, msg, path) => ({ code, level: 'error', msg, path });
 
@@ -97,6 +97,45 @@ export default {
         if (p.extensions !== undefined && (typeof p.extensions !== 'object' || p.extensions === null || Array.isArray(p.extensions)))
           return [E('S011', 'extensions 必须是对象（第三方扩展位）', 'extensions')];
         return [];
+      }
+    },
+    {
+      code: 'S012',
+      check(p) {
+        if (p.history === undefined) return [];
+        if (!Array.isArray(p.history)) return [E('S012', 'history 必须是数组（地块年轮）', 'history')];
+        const out = [];
+        if (p.history.length > MAX_RING) out.push(E('S012', `history 最多 ${MAX_RING} 笔`, 'history'));
+        let lastAt = -1;
+        const ops = new Set();
+        p.history.forEach(function (h, i) {
+          const at = `history[${i}]`;
+          if (!h || typeof h !== 'object' || Array.isArray(h)) {
+            out.push(E('S012', '年轮条目必须是对象', at));
+            return;
+          }
+          if (typeof h.author !== 'string' || !h.author.trim() || h.author.length > 32)
+            out.push(E('S012', 'history.author 必须是 1..32 字的字符串', at + '.author'));
+          if (!Number.isInteger(h.at) || h.at < 0) {
+            out.push(E('S012', 'history.at 必须是 ≥0 的整数时间戳', at + '.at'));
+          } else {
+            if (h.at < lastAt) out.push(E('S012', 'history.at 必须按落笔顺序单调不减', at + '.at'));
+            lastAt = Math.max(lastAt, h.at);
+          }
+          if (typeof h.action !== 'string' || RING_ACTIONS.indexOf(h.action) < 0)
+            out.push(E('S012', `history.action 不在枚举内：${String(h.action)}`, at + '.action'));
+          if (h.note !== undefined && (typeof h.note !== 'string' || h.note.length > MAX_RING_NOTE))
+            out.push(E('S012', `history.note 最多 ${MAX_RING_NOTE} 字`, at + '.note'));
+          if (h.op !== undefined) {
+            if (typeof h.op !== 'string' || h.op.length > MAX_RING_OP)
+              out.push(E('S012', `history.op 最多 ${MAX_RING_OP} 字`, at + '.op'));
+            else if (h.op) {
+              if (ops.has(h.op)) out.push(E('S012', `history.op 不能重复：${h.op}`, at + '.op'));
+              ops.add(h.op);
+            }
+          }
+        });
+        return out;
       }
     }
   ]

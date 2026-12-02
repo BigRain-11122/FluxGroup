@@ -231,6 +231,11 @@ try {
     break; // 失败即停
   }
   log({ event: 'run-end', done });
+  // 每 3 / 10 轮自动出复盘
+  try {
+    const r = spawnSync('node', [path.join(__dirname, 'retro.mjs')], { encoding: 'utf8', timeout: 60000 });
+    if (r.stdout) console.log(r.stdout.trim());
+  } catch { }
 } finally {
   if (!DRY) fs.rmSync(LOCK, { force: true });
 }

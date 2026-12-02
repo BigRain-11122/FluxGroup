@@ -31,6 +31,7 @@ window.UGC = window.UGC || {};
     worldMode: false,
     history: [],
     future: [],
+    ring: [],        // 年轮：append-only 变更记录（M8-1），不进撤销快照
     dirty: false,
   };
 
