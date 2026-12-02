@@ -24,6 +24,9 @@
 | 生意 | `m-b1-output` | 内容与分发 | empty | modules/m-b1-output/out/ | 先出第一条 |
 | 生意 | `m-b3-archive` | 保管 | empty | modules/m-b3-archive/data/ | 先定「存什么、怎么找得到」 |
 | 生意 | `m-b4-billing` | 结算与定价 | empty | modules/m-b4-billing/data/ | 先定「看免费、动收费」的分界 |
+| 表现 | `m-a1-tile` | 2D 体素块库 | empty | modules/m-a1-tile/data/<br>modules/m-a1-tile/src/ | 先出第一块 12m tile：地面 + 一栋建筑 + 一件街道家具 |
+| 表现 | `m-a2-bake` | 3D→2D 烘焙管线 | empty | modules/m-a2-bake/src/<br>modules/m-a2-bake/pipeline/ | 先定死相机角度、分辨率、输出格式三件事 |
+| 表现 | `m-a3-scene` | 场景拼装器 | empty | modules/m-a3-scene/src/<br>modules/m-a3-scene/out/ | 先用 3 种 tile 拼出一块 4×4 的地块 |
 
 ## 依赖顺序（不许跳）
 
