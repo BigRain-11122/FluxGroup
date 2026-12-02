@@ -58,9 +58,9 @@
         schema: 'flux.plot/1',
         id: plotId,
         author: { id: 'local-player', name: $('plotAuthor', '本地作者') },
-        version: 1,
+        version: (s.version && Number.isFinite(s.version)) ? s.version : 1,
         size: { w: U.PLOT_M, h: U.PLOT_M },
-        origin: { x: 0, z: 0 },
+        origin: s.origin ? { x: s.origin.x, z: s.origin.z } : { x: 0, z: 0 },
         terrain: { type: 'flat', elevation: 0 },
         edges: {
           n: edgeArr(s.edges.n), e: edgeArr(s.edges.e),
@@ -77,55 +77,82 @@
       return out;
     },
 
+    // 外部输入唯一入口（localStorage / 导入 JSON / 网络回包）。
+    // 安全席 P0：这里是输入闸——先验形状与上限，不合法整份拒绝，绝不做"部分写入"。
     apply: function (obj) {
-      if (!obj || !Array.isArray(obj.content)) return false;
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+      if (!Array.isArray(obj.content)) return false;
+
+      let raw = '';
+      try { raw = JSON.stringify(obj); } catch (e) { return false; }
+      if (raw.length > 2 * 1024 * 1024) return false;               // 2MB 硬上限
+      if (obj.content.length > U.MAX_ITEMS * 4) return false;        // 条数硬上限
+      if (obj.id != null && !U.ID_RE.test(String(obj.id))) return false;   // 编号形状
+
       const s = U.state;
+      const num = function (v) { const n = Number(v); return Number.isFinite(n) ? n : null; };
+      const str = function (v, max) {
+        return typeof v === 'string' && v.length <= (max || 64) ? v : '';
+      };
+
       s.objects = [];
       for (const c of obj.content) {
-        const a = U.assetMap[c.asset];
-        if (!a || !Array.isArray(c.pos)) continue;
+        if (!c || typeof c !== 'object') continue;
+        if (!U.hasAsset(c.asset) || !Array.isArray(c.pos)) continue;
+        const px = num(c.pos[0]), pz = num(c.pos[2]);
+        if (px === null || pz === null) continue;
         const o = {
-          gx: Math.max(0, Math.round(c.pos[0] / U.CELL_M - 0.5)),
-          gz: Math.max(0, Math.round(c.pos[2] / U.CELL_M - 0.5)),
+          gx: Math.max(0, Math.round(px / U.CELL_M - 0.5)),
+          gz: Math.max(0, Math.round(pz / U.CELL_M - 0.5)),
           id: c.asset
         };
-        if (c.room) o.room = c.room;
+        // 房间指针：只认合法房间 id（挡掉 toString / __proto__ 这类原型链键）
+        if (c.room && U.ROOM_RE.test(String(c.room))) o.room = String(c.room);
         s.objects.push(o);
       }
+
       s.rooms = {};
       if (obj.rooms && typeof obj.rooms === 'object' && !Array.isArray(obj.rooms)) {
-        for (const rid of Object.keys(obj.rooms)) {
-          const r = obj.rooms[rid] || {};
+        const rids = Object.keys(obj.rooms).slice(0, 256);        // 房间数上限
+        for (const rid of rids) {
+          if (!U.ROOM_RE.test(rid)) continue;
+          const r = obj.rooms[rid];
+          if (!r || typeof r !== 'object') continue;
           const items = [];
-          for (const c of (r.items || [])) {
-            const a = U.assetMap[c.asset];
-            if (!a || !Array.isArray(c.pos)) continue;
+          for (const c of (Array.isArray(r.items) ? r.items : []).slice(0, 400)) {
+            if (!c || typeof c !== 'object') continue;
+            if (!U.hasAsset(c.asset) || !Array.isArray(c.pos)) continue;
+            const px = num(c.pos[0]), pz = num(c.pos[2]);
+            if (px === null || pz === null) continue;
             items.push({
-              gx: Math.max(0, Math.round(c.pos[0] - U.ROOM_MARGIN)),
-              gz: Math.max(0, Math.round(c.pos[2] - U.ROOM_MARGIN)),
+              gx: Math.max(0, Math.round(px - U.ROOM_MARGIN)),
+              gz: Math.max(0, Math.round(pz - U.ROOM_MARGIN)),
               id: c.asset
             });
           }
           s.rooms[rid] = {
             id: rid,
-            size: { w: (r.size && r.size.w) || U.ROOM_M, h: (r.size && r.size.h) || U.ROOM_M },
-            floor: r.floor || 'wood-01',
+            size: { w: (r.size && num(r.size.w)) || U.ROOM_M, h: (r.size && num(r.size.h)) || U.ROOM_M },
+            floor: str(r.floor, 32) || 'wood-01',
             items: items,
-            doors: (r.doors || []).map(function (d) {
+            doors: (Array.isArray(r.doors) ? r.doors : []).slice(0, 8).map(function (d) {
+              const pos = Array.isArray(d.pos) ? d.pos.slice(0, 3).map(num) : [0, 0, 4];
+              while (pos.length < 3) pos.push(0);
               return {
-                id: d.id,
-                kind: d.kind || 'door',
-                to: d.to,
-                pos: (d.pos || [0, 0, 4]).slice(),
-                facing: d.facing
+                id: str(d.id, 16) || ('d' + Math.random().toString(36).slice(2, 6)),
+                kind: d.kind === 'portal' ? 'portal' : 'door',
+                to: str(d.to, 96),
+                pos: pos.map(function (v) { return v === null ? 0 : v; }),
+                facing: ['w', 'e', 'n', 's'].indexOf(d.facing) >= 0 ? d.facing : undefined
               };
             })
           };
         }
       }
+
       U.exitRoomState();
       if (U.ui && U.ui.syncRoom) U.ui.syncRoom();
-      s.ring = U.plotHistory ? U.plotHistory.read(obj) : (Array.isArray(obj.history) ? obj.history.slice() : []);
+      s.ring = U.plotHistory ? U.plotHistory.read(obj) : (Array.isArray(obj.history) ? obj.history.slice(0, 200) : []);
       s.doorplate = U.plotDoorplate ? U.plotDoorplate.normalize(obj.doorplate, { plotId: obj.id }) : null;
       const toKind = function (arr) {
         if (!arr || !arr.length) return 'open';
@@ -134,9 +161,17 @@
       if (obj.edges) {
         s.edges = { n: toKind(obj.edges.n), e: toKind(obj.edges.e), s: toKind(obj.edges.s), w: toKind(obj.edges.w) };
       }
-      if (obj.palette) s.palette = obj.palette;
-      if (obj.id) { const el = document.getElementById('plotId'); if (el) el.value = obj.id; }
-      if (obj.author && obj.author.name) { const el = document.getElementById('plotAuthor'); if (el) el.value = obj.author.name; }
+      if (obj.palette && ['warm', 'cool', 'neutral', 'neon', 'mono'].indexOf(obj.palette) >= 0) s.palette = obj.palette;
+
+      // 契约元信息原样保留，避免"导入再导出"丢掉 origin/version（契约席 P0）
+      if (obj.version != null) s.version = num(obj.version) || 1;
+      if (obj.origin && num(obj.origin.x) !== null && num(obj.origin.z) !== null) {
+        s.origin = { x: num(obj.origin.x), z: num(obj.origin.z) };
+      }
+
+      if (obj.id) { const el = document.getElementById('plotId'); if (el) el.value = String(obj.id); }
+      const author = obj.author && obj.author.name ? str(obj.author.name, 32) : '';
+      if (author) { const el = document.getElementById('plotAuthor'); if (el) el.value = author; }
       U.rebuildOcc();
       return true;
     },

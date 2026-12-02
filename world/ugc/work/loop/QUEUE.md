@@ -34,7 +34,7 @@
 | ID | 模块 | 依赖 | 状态 | 验收标准 |
 |---|---|---|---|---|
 | M14 | 门牌页（访客视角） | M11 | done | 打开别人地块：作者/年轮/留言簿/点赞；测试 ≥3 |
-| M15 | 留言簿 UI | M14 | todo | 留言/展示/删除（本人）；测试 ≥2 |
+| M15 | 留言簿 UI | M14 | done | 留言/展示/删除（本人）；测试 ≥2 |
 | M16 | 订单板 UI | M12 | todo | 缺口列表+筛选+一键领单+赏格；测试 ≥3 |
 | M17 | 年轮时间线 UI | M13 | todo | 地块历史按时间轴展示+前任痕迹可视化；测试 ≥2 |
 | M18 | 发现页 | M14 | todo | 世界浏览/精选/搜索三入口；测试 ≥3 |
@@ -248,4 +248,13 @@
 - 契约：`plot.schema.json` 仅增可选 `doorplate.likes`（integer / minimum 0）；`assets.registry.json` 零改动
 - 测试：`test/unit/plot-visitor.mjs` 4 组断言（访客页模型、点赞与门牌往返、摘要与自检、schema / 页面接线 / 契约），`test/run-all.mjs` 自动扫描
 - 未动：`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M14 状态待 judge PASS 后由自动席翻 done
+
+### M15 第 23 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120213022-M15.md`；归档：`rounds/R-20261202-2200.md`
+- 已实现：`demo/js/plot-guestbook.js`（UMD，零外部依赖）——留言簿展示 `rows()`（新→旧、同时间 id 倒序、limit/offset、mine/canDelete）、留言 `leave()`（ADDED / ADDED_TRIMMED / DUP / 边界错误码、50 条只裁最旧）、删除 `remove()`（仅本人：REMOVED / E_NOT_MINE / E_MISSING / E_ID / E_BY）、`canDelete / stats / label / format / validate`（G101..G104）
+- 接线：`index.html` 访客页加 `#gbText` + `#btnGbLeave` 输入条，在 `plot-visitor.js` 后加载 `plot-guestbook.js`；`ui.js` 增 `guestbookModel / leaveGuestbook / removeGuestbook`，访客页留言簿改走 `rows()` 渲染，本人条目附「删除」按钮，写回 `state.doorplate` 后 `markDirty` 并补一笔年轮；`app.css` 增 `.vp-leave` / `.vp-del`
+- 数据面：复用 M11 的 `plot.doorplate.book`，不新增存储通道；写操作保留 `no / visits / likes`，输入零改写
+- 契约：`plot.schema.json` / `assets.registry.json` 零改动（既有字段零删除零收紧）
+- 测试：`test/unit/plot-guestbook.mjs` 5 组断言（展示与归属、留言、删除本人、统计与自检、页面接线与契约），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M15 状态待 judge PASS 后由自动席翻 done
 

@@ -35,7 +35,8 @@
     { id: 'plant-01',   name: '绿植',   cat: '家具', w: 1, d: 1, h: 2, top: '#7fa86a', left: '#5f8a4e', right: '#456639', tris: 140 },
   ];
 
-  U.assetMap = {};
+  // 无原型对象：查询 assetMap["constructor"] / "__proto__" 时直接 undefined，天然挡掉原型链注入
+  U.assetMap = Object.create(null);
   for (const a of U.assets) {
     if (a.cat === '家具') a.place = ['indoor'];   // M4：家具只在房间里出现，地块由 A304 拦截
     U.assetMap[a.id] = a;

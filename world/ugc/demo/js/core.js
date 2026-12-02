@@ -13,6 +13,30 @@ window.UGC = window.UGC || {};
   U.DOOR_CLEAR = 0.75; // 门洞两侧各 0.75m（与引擎 C122 同口径）
   U.DOOR_DEPTH = 1;    // 门内侧 1m 净空
 
+  /* ── 输出闸（安全席 P0）：任何玩家可控文本进 HTML 前都过这里 ──
+     本工具的数据来自 localStorage / 导入 JSON / 上传文件名 / 玩家输入，
+     一律按"外部不可信输入"处理。拼 HTML 的地方只允许拼 esc() 之后的字符串。 */
+  U.esc = function (v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  /* ── 输入闸：这些形状才允许进入状态树 ── */
+  U.ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,31}\/p-[A-Za-z0-9-]{1,16}$/;  // 地块编号 city-01/p-0001
+  U.ROOM_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,23}$/;                       // 房间 id r-3-5
+  U.ASSET_RE = /^[a-z0-9][a-z0-9-]{1,39}$/;                              // 资产 id
+
+  // 只认资产白名单里的自有属性，挡掉 constructor / __proto__ / toString 这类原型链成员
+  U.hasAsset = function (id) {
+    return typeof id === 'string' && U.ASSET_RE.test(id)
+      && Object.prototype.hasOwnProperty.call(U.assetMap, id)
+      && !!U.assetMap[id] && typeof U.assetMap[id] === 'object';
+  };
+
   U.state = {
     objects: [],                                  // {gx,gz,id}
     occ: new Array(U.G * U.G).fill(null),         // 占用表

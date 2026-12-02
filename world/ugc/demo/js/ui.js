@@ -193,7 +193,7 @@
       const bg = a.img
         ? `#333 url('${a.img}') center/cover`
         : (a.top || '#888');
-      d.innerHTML = `<span class="thumb" style="background:${bg}"></span>`
+      d.innerHTML = `<span class="thumb" style="background:${U.esc(bg)}"></span>`
         + `<span class="nm">${a.name}</span><span class="sz">${a.w}×${a.d}</span>`;
       d.onclick = function () { UI.selectAsset(a.id); };
       box.appendChild(d);
@@ -248,8 +248,9 @@
   };
 
   /* ─── 检查器（选中物 + 地块状态） ─── */
+  // 输出闸：值一律过 U.esc 再拼 HTML（编号/作者/房间名/资产名都是外部输入）
   UI.row = function (k, v) {
-    return '<div class="irow"><span>' + k + '</span><span>' + v + '</span></div>';
+    return '<div class="irow"><span>' + U.esc(k) + '</span><span>' + U.esc(v) + '</span></div>';
   };
 
   UI.swatches = function (a, cur) {
@@ -272,7 +273,7 @@
       const it = s.roomSelected;
       const a = it ? U.assetMap[it.id] : null;
       sel.innerHTML = it && a
-        ? '<b>' + a.name + '</b>'
+        ? '<b>' + U.esc(a.name) + '</b>'
           + UI.row('占格', a.w + '×' + a.d + ' m')
           + UI.row('位置', it.gx + ', ' + it.gz)
           + UI.swatches(a, (it.variant || 0))
@@ -296,7 +297,7 @@
       const o = s.selectedObj;
       const a = o ? U.assetMap[o.id] : null;
       sel.innerHTML = o && a
-        ? '<b>' + a.name + '</b>'
+        ? '<b>' + U.esc(a.name) + '</b>'
           + UI.row('尺寸', a.w + '×' + a.d + ' 格 · ' + (a.h > 0 ? a.h * 3 + 'm 高' : '地面层'))
           + UI.row('位置', o.gx + ', ' + o.gz)
           + UI.row('房间', o.room ? o.room : '—')
@@ -736,11 +737,16 @@
     document.getElementById('imgUpload').onchange = function (e) {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
+      // 上传闸（安全席 P2）：accept 只是提示，这里才是真校验——类型、体积、像素上限
+      if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { UI.toast('只收 PNG / JPEG / WebP'); e.target.value = ''; return; }
+      if (f.size > 8 * 1024 * 1024) { UI.toast('图片超过 8MB'); e.target.value = ''; return; }
       const url = URL.createObjectURL(f);
       const img = new Image();
       img.onload = function () {
+        const px = (img.naturalWidth || 0) * (img.naturalHeight || 0);
+        if (px > 4e6) { UI.toast('图片太大（上限 2000×2000 级）'); URL.revokeObjectURL(url); e.target.value = ''; return; }
         try {
-          const name = f.name.replace(/\.[^.]+$/, '').slice(0, 32) || '上传资产';
+          const name = f.name.replace(/\.[^.]+$/, '').replace(/[^\w\u4e00-\u9fff -]/g, '').slice(0, 32) || '上传资产';
           const P = U.assetPipeline;
           const prompt = P ? P.buildPrompt(name, 'prop') : null;
           UI.runAssetPipeline(UI.spriteFromImage(img), {
@@ -841,6 +847,14 @@
     if (btnVisitorClose) btnVisitorClose.onclick = function () { UI.closeVisitorPage(); };
     const btnVisitorLike = document.getElementById('btnVisitorLike');
     if (btnVisitorLike) btnVisitorLike.onclick = function () { UI.likePlot(); };
+
+    // M15：留言簿（留言 / 删除本人）
+    const btnGbLeave = document.getElementById('btnGbLeave');
+    if (btnGbLeave) btnGbLeave.onclick = function () { UI.leaveGuestbook(); };
+    const gbText = document.getElementById('gbText');
+    if (gbText) gbText.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); UI.leaveGuestbook(); }
+    });
     const visitorPage = document.getElementById('visitorPage');
     if (visitorPage) visitorPage.addEventListener('click', function (e) {
       if (e.target === visitorPage) UI.closeVisitorPage();
@@ -980,7 +994,8 @@
     const box = document.getElementById('issues');
     box.innerHTML = '';
     // 结论先说清楚：通过/不通过 + 计数；建议和错误分开数，避免"PASS 与黄字同框"的自相矛盾
-    const errs = r.list.filter(function (x) { return x.lvl === 'error'; }).length;
+    // rules.js 发 'err'、校验服务发 'error'，两种都要算（此前只算 error → 带错也显"通过"）
+    const errs = r.list.filter(function (x) { return x.lvl === 'error' || x.lvl === 'err'; }).length;
     const warns = r.list.filter(function (x) { return x.lvl === 'warn' || x.lvl === 'info'; }).length;
     const head = document.createElement('div');
     head.className = 'issue ' + (errs ? 'err' : 'ok');
@@ -992,7 +1007,7 @@
       if (it.lvl === 'ok') continue;   // 通过结论已由上面的汇总行给出，避免"通过"重复两次
       const d = document.createElement('div');
       d.className = 'issue ' + (it.lvl === 'info' ? 'warn' : it.lvl);
-      d.innerHTML = `<span>${it.msg}</span><span class="c">${it.code}</span>`;
+      d.innerHTML = `<span>${U.esc(it.msg)}</span><span class="c">${U.esc(it.code)}</span>`;
       box.appendChild(d);
     }
 
@@ -1144,10 +1159,23 @@
     const book = document.getElementById('vpBook');
     if (book) {
       book.innerHTML = '';
-      if (!m.book.length) book.textContent = '还没有留言';
+      const bookRows = UI.guestbookModel() || m.book.map(function (e) {
+        return { id: e.id, author: e.author, at: e.at, text: e.text, mine: false, canDelete: false };
+      });
+      if (!bookRows.length) book.textContent = '还没有留言';
       else {
-        for (const e of m.book) {
-          book.appendChild(row(e.author, fmt(e.at), e.text, true));
+        for (const e of bookRows) {
+          const el = row(e.author, fmt(e.at), e.text, true);
+          if (e.canDelete) {
+            const del = document.createElement('button');
+            del.className = 'vp-del';
+            del.type = 'button';
+            del.textContent = '删除';
+            del.title = '删除自己的留言';
+            del.onclick = function () { UI.removeGuestbook(e.id); };
+            el.appendChild(del);
+          }
+          book.appendChild(el);
         }
       }
     }
@@ -1200,6 +1228,66 @@
     UI.renderVisitorPage();
     if (U.state.worldMode) U.world.draw();
     UI.toast('已点赞 · 共 ' + r.likes + ' 个赞');
+    return r;
+  };
+
+  /* ─── 留言簿（M15） ─── */
+  UI.guestbookModel = function (opts) {
+    const G = U.plotGuestbook;
+    if (!G) return null;
+    return G.rows(UI.visitorPlot(), Object.assign({
+      viewer: UI.ringAuthor(),
+      limit: 10
+    }, opts || {}));
+  };
+
+  UI.leaveGuestbook = function () {
+    const G = U.plotGuestbook;
+    if (!G) { UI.toast('留言簿模块未加载'); return null; }
+    const el = document.getElementById('gbText');
+    const r = G.leave(UI.visitorPlot(), { author: UI.ringAuthor(), text: el ? el.value : '' });
+    if (!r.ok) {
+      const msg = {
+        E_TEXT: '先写一句留言',
+        E_LONG: '留言最多 120 字',
+        E_AUTHOR: '先填作者名',
+        DUP: '这句话已经留过了'
+      }[r.code] || ('留言失败：' + r.code);
+      UI.toast(msg);
+      return r;
+    }
+    U.state.doorplate = r.doorplate;
+    if (el) el.value = '';
+    U.markDirty(true);
+    UI.renderDoorplate();
+    UI.renderVisitorPage();
+    UI.recordRing('edit', '留言 ' + r.entry.id);
+    UI.toast('已留言');
+    if (U.state.worldMode) U.world.draw();
+    return r;
+  };
+
+  UI.removeGuestbook = function (id) {
+    const G = U.plotGuestbook;
+    if (!G) { UI.toast('留言簿模块未加载'); return null; }
+    const r = G.remove(UI.visitorPlot(), { id: id, by: UI.ringAuthor() });
+    if (!r.ok) {
+      const msg = {
+        E_NOT_MINE: '只能删除自己写的留言',
+        E_MISSING: '这条留言已经不在了',
+        E_ID: '留言编号无效',
+        E_BY: '先填作者名'
+      }[r.code] || ('删除失败：' + r.code);
+      UI.toast(msg);
+      return r;
+    }
+    U.state.doorplate = r.doorplate;
+    U.markDirty(true);
+    UI.renderDoorplate();
+    UI.renderVisitorPage();
+    UI.recordRing('edit', '删留言 ' + r.removed.id);
+    UI.toast('已删除留言');
+    if (U.state.worldMode) U.world.draw();
     return r;
   };
 
@@ -1582,7 +1670,7 @@
     const r = U.rules.roomCheck(room);
     const box = document.getElementById('issues');
     box.innerHTML = '';
-    const rErrs = r.list.filter(function (x) { return x.lvl === 'error'; }).length;
+    const rErrs = r.list.filter(function (x) { return x.lvl === 'error' || x.lvl === 'err'; }).length;
     const rWarns = r.list.filter(function (x) { return x.lvl === 'warn' || x.lvl === 'info'; }).length;
     const rHead = document.createElement('div');
     rHead.className = 'issue ' + (rErrs ? 'err' : 'ok');
@@ -1594,7 +1682,7 @@
       if (it.lvl === 'ok') continue;   // 通过结论已由上面的汇总行给出，避免"通过"重复两次
       const d = document.createElement('div');
       d.className = 'issue ' + (it.lvl === 'info' ? 'warn' : it.lvl);
-      d.innerHTML = `<span>${it.msg}</span><span class="c">${it.code}</span>`;
+      d.innerHTML = `<span>${U.esc(it.msg)}</span><span class="c">${U.esc(it.code)}</span>`;
       box.appendChild(d);
     }
     const n = room ? room.items.length : 0;

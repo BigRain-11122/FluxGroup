@@ -164,7 +164,7 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
 /* ── 舞台 ── */
 #stage{grid-area:stage;position:relative;overflow:hidden;
   background:radial-gradient(circle at 50% 26%,#141d27,#0a0e13 72%)}
-#cv{position:absolute;inset:0;cursor:crosshair;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #cvWorld{display:none;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #emptyHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   color:#3c4c5e;font-size:13px;pointer-events:none;transition:.3s}
@@ -380,6 +380,15 @@ body.no-compass #compass{display:none}
   color:var(--txt);font-size:12px;padding:5px 14px;cursor:pointer}
 .vp-foot button.primary{border-color:#2f7f79;color:#a8f3ee}
 .vp-note{font-size:11px;color:var(--dim)}
+/* M15 留言簿：输入条与“删除本人留言”按钮 */
+.vp-leave{display:flex;gap:8px;align-items:center}
+.vp-leave input{flex:1 1 auto;min-width:0;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:7px;color:var(--txt);font-size:12px;padding:6px 10px}
+.vp-leave button{background:var(--panel2);border:1px solid #2f7f79;border-radius:7px;
+  color:#a8f3ee;font-size:12px;padding:5px 14px;cursor:pointer}
+.vp-del{margin-left:auto;flex:0 0 auto;background:transparent;border:1px solid #452a2e;
+  border-radius:6px;color:#ef8b91;font-size:10px;padding:1px 6px;cursor:pointer}
+.vp-del:hover{background:#2a1619;border-color:#ef6f76}
 @media (max-width:640px){
   .vp-cols{grid-template-columns:1fr}
   .visitor-page{padding:10px}
