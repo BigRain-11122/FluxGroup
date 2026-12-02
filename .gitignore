@@ -389,3 +389,10 @@ Tools/housing/.state/
 # 杩愯鏃堕攣鏂囦欢锛氱敱杩涚▼鑷繁鍒涘缓锛屽叆搴撳彧浼氳鍚勬満浜掔浉鎶㈡垚鍋囬攣
 cph4/fleet/*.lock
 cph4/fleet/social/*.lock
+
+# 本地大目录/隔离件（不入库）
+build/
+AndroidToolchain/
+FamilyBuild_CAR/
+car-ports/
+_quarantine_3D_20261201/
