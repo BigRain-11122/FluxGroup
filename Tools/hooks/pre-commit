@@ -38,6 +38,9 @@ done
 # DGF-06: _attic/ 与 _data/ 是仓内本地磁盘 (合计 300GB)，被 gitignore 保护但挡不住 -f.
 #         一旦被暂存即拒。media/ 只告警 (存在 releases 清单等需要入库的小件).
 staged=$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null)
+# 只对「新增」文件做本地目录拦截：把已跟踪文件 git mv 进 _attic 是合法归档，
+# 不应被当成"往仓里塞 300GB"（2026-12-02 实测踩到：归档动作被自家门禁拦下）。
+staged_add=$(git diff --cached --name-only --diff-filter=A 2>/dev/null)
 badpath=''
 badarea=''
 warnarea=''
@@ -49,6 +52,8 @@ for p in $staged; do
     *:*|*\**|*\?*|*\<*|*\>*|*\|*) badpath="$badpath
   $p" ;;
   esac
+done
+for p in $staged_add; do
   case "$p" in
     _attic/*|_data/*) badarea="$badarea
   $p" ;;
@@ -72,6 +77,24 @@ fi
 if [ -n "$warnarea" ]; then
   echo "[LOCAL-AREA-GATE] WARN: 正在提交 media/ 下的文件, 确认是清单不是大件:" >&2
   echo "$warnarea" >&2
+fi
+
+# ---- 2026-12-02 TOPLEVEL-GATE (C-20261202-03): 顶层只允许白名单，新增项告警不拦 ----
+# 病根: 顶层曾同时存在 _attic 与 _archive-20261130 两套归档、build/data/state/research 各一个残件、
+# _apps 安装副本、FamilyBuild_CAR 2.7GB 工程产物，26 个顶层项里只有一半有主。
+# 白名单正身 = cph4/fleet/FILE-MANAGEMENT-v1.md §一；这里只告警，避免误伤紧急提交。
+ALLOWED=".gitattributes .gitignore .codely-cli AI.md BRAND.md CANON-INDEX-20261020.md CODELY.md NOW.md README.md REPO-MAP.md RULES.md AI-KB Tools cph4 compute docs domain fleet-inbox gaming life media quant silicon-earth _attic _data"
+newtop=''
+for p in $staged; do
+  top=${p%%/*}
+  case "$ALLOWED" in
+    *" $top "*) : ;;
+    *) case "$newtop" in *"|$top"*) : ;; *) newtop="$newtop|$top" ;; esac ;;
+  esac
+done
+if [ -n "$newtop" ]; then
+  echo "[TOPLEVEL-GATE] WARN: 提交里出现白名单外的顶层项:$newtop" >&2
+  echo "  -> 要么归位到既有目录, 要么先登记进 FILE-MANAGEMENT-v1.md §一 (只告警, 不拦)" >&2
 fi
 
 exit $?

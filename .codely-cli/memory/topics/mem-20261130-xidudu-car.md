@@ -120,3 +120,19 @@
 **版式铁律（本会话连续踩三次）**：禁任何**跨全宽色块压在插画上**（1920 宽底部条带会把角色从腰切断，实帧判负）；文字只放画面空白区，放前先确认该区有无主体；一屏一焦点（角色），主键不与主体重叠、版本号不压按钮；字级只用 56/40/32/24；一屏可点元素 ≤3。
 
 **当前链**：忠告 → `FirstRunFlow` 选男宝/女宝 → `ContinueRequested` 进关；登录屏本体未实现。
+
+## 13. 12-02 归档事故与恢复（**「资产全没了」的第一时间处置法**）
+
+**现象**：正本目录只剩 `Assets\_Project` 空壳 + Library，`.git`/Tools/docs/production 全无，投影树 `FamilyBuild_CAR` 也消失。**不是删除**。
+
+**真相**：`D:\FluxGroup\_attic\retired\FluxGroup-RETIRED-20261130\` 是整体退役归档，吸嘟嘟连 `.git`、全部资产、几天内的改动一起被搬进去了；原位被重建为空壳。
+
+**判据（哪份是正本）**：`09_吸嘟嘟_GimmeAll_CAR` 有 `.git`（HEAD `bb4776ff`）+ `FirstRunFlow.cs` + 10 张登录图 → 正本；`吸嘟嘟_车机版_主工程` 无 `.git`、无新文件 → 旧副本，已隔离到 `_attic\retired\`。空壳改名 `..._EMPTY_20261202`。
+
+**处置法（下次照做）**：发现"资产不见"先查 `_attic\retired\` 与 `_attic\trash\`，再谈删除；恢复只搬目标项目、同盘 Move 秒级；投影树用 `family_line.py --sync-only` 重建。
+
+**batchmode 三个实锤坑**：①恢复后首次 `-executeMethod` 报 `class could not be found`（脚本库还没编译）→ 必须先跑一次不带 `-executeMethod` 的批处理；②`another Tuanjie instance is running with this project open` → 先关编辑器；③两者叠加时进程几秒就退，日志里只有 Fatal Error，别误当代码问题。
+
+**字体（已闭环）**：阿里普惠体 Regular 从 GitHub 镜像 `liruifengv/alibaba-puhuiti` 的 `alibabaFont/zh-cn/Alibaba-PuHuiTi-Regular.otf` 下载，落到 `Resources/Fonts/ui_primary.otf`（**必须保留 .otf 后缀**，套 .ttf 会导错）。字体槽位设计=只认文件名 `ui_primary/ui_title/ui_number`，换字体只需覆盖同名文件，代码零改动。图标：`Assets/_Project/App/Art/app_icon.png`（1024×1024）。
+
+**软著**：CEO 令暂不管，整套移到 `_attic\trash\20261202\软著申请材料`（46MB，可恢复）。

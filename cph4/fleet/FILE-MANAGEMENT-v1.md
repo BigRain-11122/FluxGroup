@@ -14,6 +14,16 @@
 
 判定一句话：**"别人 clone 之后要不要"**——要，放 A；只是本机要用，放 B；本机也嫌重，放 C。
 
+### 顶层白名单（2026-12-02 起，pre-commit 只告警不拦）
+
+**目录（16）**：`silicon-earth`（主营）、`life`（居民域）、`domain`（商业化域）、`quant`、`gaming`、`compute`、`cph4`（中枢）、`Tools`、`docs`、`AI-KB`、`fleet-inbox`、`media`、`_attic`、`_data`、`.codely-cli`、`.git`
+
+**根文件（10）**：`.gitattributes` `.gitignore` `AI.md` `CODELY.md` `NOW.md` `README.md` `REPO-MAP.md` `RULES.md` `BRAND.md` `CANON-INDEX-20261020.md`
+
+**新长出来的东西往哪放**：能力/工具 → `Tools/`；文档 → `docs/`；某条产线的产物 → 该产线目录；历史残件 → `_attic/trash/<日期>/`；超过 50GB 或安装副本 → `D:\FluxGroup-store`（C 区）。
+
+**允许的例外**：一次性的脚本、快照可以临时出现在顶层，但**当天必须归位**；pre-commit 会对白名单外的顶层项告警。
+
 ---
 
 ## 二、绝不进 git（pre-commit 会拒）
