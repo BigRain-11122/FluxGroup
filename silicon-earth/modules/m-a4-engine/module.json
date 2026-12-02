@@ -1,0 +1,27 @@
+{
+  "id": "m-a4-engine",
+  "name": "团结工程基座",
+  "domain": "表现",
+  "status": "building",
+  "owner": "表现席",
+  "duty": "用团结引擎 2022.3.62t17 建工程：正交相机固定俯视、Pixel Perfect、2D 渲染设置、Windows 构建；所有美术产物落在这个工程里",
+  "inputs": "DECISIONS D12 选型、tile 规格、regions.json",
+  "outputs": "可运行的团结工程（Assets/ProjectSettings 入 git，Library 不入）+ Windows 包",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "Tuanjie.exe -createProject <path> -batchmode -quit",
+  "verify": "场景能进 Play 并出 Windows 包；Assets/Art/Tiles 存在且导入规则就位",
+  "forbidden": "不得修改其他模块目录；不得私改契约；Library/Temp/Logs/obj 不入 git；不得引入第二个渲染栈",
+  "next": "先建空工程 + 定相机与像素完美参数，再让 m-a1-tile 往里落图",
+  "writes": [
+    "modules/m-a4-engine/project/Assets/",
+    "modules/m-a4-engine/project/ProjectSettings/",
+    "modules/m-a4-engine/docs/"
+  ],
+  "reads": [
+    "modules/m-a1-tile/data/",
+    "modules/m-w1-regions/data/regions.json"
+  ]
+}

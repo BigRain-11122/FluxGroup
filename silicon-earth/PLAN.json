@@ -2,7 +2,15 @@
   "version": "2.0",
   "updated": "2026-12-02",
   "supersedes": "1.0（按分区捆绑，一个 owner 拿 4-5 个模块，违背『一个 AI 负责一个模块』，作废）",
-  "principle": "并行单位是模块：一模块一 owner 一写集。仓库已强制『同一路径只有一个写者』，实测 21 个模块写集零冲突，因此模块天然可并行；真正需要串行的只有『推进世界』这一个动作，不是模块开发。",
+  "principle": "并行单位是模块：一模块一 owner 一写集。仓库已强制『同一路径只有一个写者』，实测写集零冲突，因此模块天然可并行；真正需要串行的只有『推进世界』这一个动作，不是模块开发。",
+  "engine": {
+    "name": "团结引擎",
+    "version": "2022.3.62t17",
+    "semver": "1.11.0",
+    "decided": "2026-12-02 CEO 定案，见 DECISIONS D12",
+    "create_project": "Tuanjie.exe -createProject <path> -batchmode -quit",
+    "scope": "表现层与交互层一律在引擎内完成；其余层是离线 Python 派生，不进引擎"
+  },
   "limits": {
     "in_flight_max": 4,
     "in_flight_why": "同时在飞超过 4 个，验收与合并就会排队，等于假并行",
@@ -17,10 +25,16 @@
   ],
   "modules": [
     {
-      "id": "m-a1-tile", "owner": "表现席", "machine": "传家宝",
+      "id": "m-a4-engine", "owner": "表现席", "machine": "传家宝",
       "state": "in_flight", "order": 1, "depends_on": [],
-      "deliverable": "第一块 12m tile：地面 + 一栋建筑 + 一件街道家具，附规格说明（尺寸/锚点/边界规则）",
-      "acceptance": "图上能看出 12m 网格；三件元素边界可无缝拼接；规格说明能指导第二个人复现"
+      "deliverable": "团结工程基座：2022.3.62t17 建工程、正交相机固定俯视、Pixel Perfect、2D 渲染设置、Windows 构建可跑",
+      "acceptance": "能出 Windows 包并跑出空场景；工程内 Assets/Art/Tiles 目录与导入规则就位"
+    },
+    {
+      "id": "m-a1-tile", "owner": "表现席", "machine": "传家宝",
+      "state": "queued", "order": 2, "depends_on": ["m-a4-engine"],
+      "deliverable": "第一块 12m tile 进工程：精灵图集 + .meta 导入设置（PPU 32、Point、无压缩、Pivot 左下）+ 规格",
+      "acceptance": "tile 在引擎里按 1:1 拼上不错位；两块相邻无接缝；SPEC 能指导第二个人复现"
     },
     {
       "id": "m-w2-clock", "owner": "世界席", "machine": "公司生产力机",
@@ -41,15 +55,15 @@
       "acceptance": "能说清哪一类动作收钱、收多少、不收什么"
     },
 
-    { "id": "m-a2-bake", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 2, "depends_on": ["m-a1-tile"],
-      "deliverable": "固定俯视角烘焙管线：相机/分辨率/输出格式三件事定死，烘出第一张单体",
-      "acceptance": "同一单体两次烘焙结果一致；透明底正确" },
-    { "id": "m-a3-scene", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 3, "depends_on": ["m-a1-tile", "m-a2-bake"],
-      "deliverable": "用 3 种 tile 拼出一块 4×4 地块",
-      "acceptance": "拼装规则可复现，换个种子能重新拼出另一块" },
-    { "id": "m-v3-interact", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 4, "depends_on": ["m-a3-scene"],
-      "deliverable": "点开一个人，看到他的记忆链",
-      "acceptance": "从页面点到人，能看到他的记忆条目与缺口" },
+    { "id": "m-a2-bake", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 3, "depends_on": ["m-a4-engine", "m-a1-tile"],
+      "deliverable": "引擎内固定俯视相机烘焙：3D 单体 → 384×384 透明底精灵，写进工程 Assets/Art/Tiles",
+      "acceptance": "同一单体两次烘焙一致；引擎内导入后不糊边、不缩放失真" },
+    { "id": "m-a3-scene", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 4, "depends_on": ["m-a1-tile", "m-a2-bake"],
+      "deliverable": "用 Tilemap 按 regions.json 拼出一块 4×4 地块，存为可运行场景",
+      "acceptance": "场景在引擎里能跑；换数据能重拼；拼装规则可复现" },
+    { "id": "m-v3-interact", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 5, "depends_on": ["m-a3-scene"],
+      "deliverable": "引擎内点开一个人，看到他的记忆链",
+      "acceptance": "点选命中正确个体，面板显示记忆条目与缺口" },
 
     { "id": "m-p1-resident", "owner": "人席", "machine": "公司生产力机", "state": "queued", "order": 2, "depends_on": ["m-w2-clock"],
       "deliverable": "接上 BigLife 的 census 户籍，让世界的居民与人口工厂造的人是同一批",
@@ -88,7 +102,7 @@
       "deliverable": "20 条翻译对照规则", "acceptance": "20 条规则可批量跑",
       "blocked_reason": "算力大脑未入网" }
   ],
-  "critical_path": ["m-a1-tile", "m-a2-bake", "m-a3-scene"],
+  "critical_path": ["m-a4-engine", "m-a1-tile", "m-a2-bake", "m-a3-scene"],
   "rules": [
     "一个模块只有一个 owner，一个 owner 可以有多模块但必须串行（同机同人不并行）",
     "同时在飞（state=in_flight）不超过 4 个",

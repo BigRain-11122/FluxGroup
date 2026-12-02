@@ -18,3 +18,15 @@ REPORTS/AUTOLOOP-*.md
 REPORTS/DAILY/
 .state/
 REPORTS/SUPERVISOR-*.md
+
+# 团结工程：只收 Assets/ 与 ProjectSettings/，其余是引擎本地产物（动辄数 GB）
+modules/m-a4-engine/project/Library/
+modules/m-a4-engine/project/Temp/
+modules/m-a4-engine/project/Logs/
+modules/m-a4-engine/project/obj/
+modules/m-a4-engine/project/UserSettings/
+modules/m-a4-engine/project/Build/
+modules/m-a4-engine/project/Builds/
+modules/m-a4-engine/project/*.sln
+modules/m-a4-engine/project/*.csproj
+modules/m-a4-engine/project/.vs/

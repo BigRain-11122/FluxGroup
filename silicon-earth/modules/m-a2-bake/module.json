@@ -4,9 +4,9 @@
   "domain": "表现",
   "status": "empty",
   "owner": "表现席",
-  "duty": "把 3D 场景在固定俯视角下渲染并烘焙成 2D 图，供 m-a1-tile 与 m-a3-scene 使用",
+  "duty": "在团结工程内用固定俯视相机把 3D 单体烘成 2D 精灵",
   "inputs": "3D 单体或场景、相机与光照参数",
-  "outputs": "固定视角 2D 烘焙图（透明底 PNG）+ 烘焙参数记录",
+  "outputs": "384x384 透明底精灵 + 烘焙参数",
   "contracts": [
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"
@@ -14,7 +14,7 @@
   "run": "",
   "verify": "",
   "forbidden": "不得修改其他模块目录；不得私改契约；相机角度与光照一旦定稿不得逐图改动",
-  "next": "先定死相机角度/分辨率/输出格式三件事，再烘第一张单体",
+  "next": "先定相机角度/正交尺寸/输出格式，再烘第一张",
   "writes": [
     "modules/m-a2-bake/src/",
     "modules/m-a2-bake/pipeline/"

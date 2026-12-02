@@ -4,9 +4,9 @@
   "domain": "表现",
   "status": "empty",
   "owner": "表现席",
-  "duty": "用 tile 按区域数据拼出可浏览的地块，输出供交互层直接加载的静态页面或图",
+  "duty": "用团结 Tilemap 按区域数据拼出可运行地块",
   "inputs": "tile 图集、regions.json、state.json",
-  "outputs": "拼装结果（页面或整图）+ 拼装规则说明",
+  "outputs": "可运行场景 + 拼装规则",
   "contracts": [
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"
@@ -14,7 +14,7 @@
   "run": "",
   "verify": "",
   "forbidden": "不得修改其他模块目录；不得私改契约；不得把世界状态写回 data/",
-  "next": "先用 3 种 tile 拼出一块 4×4 的地块，证明规则可复现",
+  "next": "先用 3 种 tile 拼出 4x4 地块",
   "writes": [
     "modules/m-a3-scene/src/",
     "modules/m-a3-scene/out/"
