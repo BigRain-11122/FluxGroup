@@ -14,7 +14,7 @@
  * 边界：编号必须匹配地块契约 ^[a-z0-9-]+/p-[0-9]{4}$（防路径穿越），
  *       单文件上限 MAX_BYTES；坏文件在 list 里计入 bad，load 返回 E_CORRUPT。
  *
- * 本层只做存储：不做 schema 机检（M9-3），也不做内容哈希版本 / 编辑锁（M9-2）。
+ * 本层只做存储：不做 schema 机检（M9-3）；内容哈希版本与编辑锁见 plot-version.js（M9-2）。
  */
 (function (root, factory) {
   const api = factory();
