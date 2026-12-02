@@ -138,7 +138,8 @@ function restore(dir) {
       fs.cpSync(src, path.join(ROOT, item), { recursive: true });
     }
   }
-  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs', 'work/loop/QUEUE.md', 'work/loop/STATE.json']) {
+  // 回滚只恢复代码，不恢复台账（QUEUE/STATE 记录的是进度，不是代码状态）
+  for (const f of ['plot.schema.json', 'assets.registry.json', 'validate-plot.mjs']) {
     const src = path.join(dir, f.replace(/[\/]/g, '_'));
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(ROOT, f));
   }
