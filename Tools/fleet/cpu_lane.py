@@ -103,7 +103,7 @@ def verify_sources(rows=None, timeout=6, limit=40):
         except Exception:
             continue
         found = re.findall(r"https?://[^\s）)\]，。、，]+", t)
-        out[rel(p)] = {"n_urls": len(found)}
+        out[rel(p)] = {"n_urls": len(found), "urls": sorted(set(found))}
         urls.update(found)
     checked = {}
     for u in list(urls)[:limit]:
