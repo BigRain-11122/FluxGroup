@@ -98,6 +98,38 @@ def main():
     seed_lost = [m.get("id") for m in seed if m.get("id") not in mem_by_id]
     check("种子仍在记忆里", not seed_lost, "丢 %d" % len(seed_lost))
 
+    # 3.5 记忆跨度时效（D1）：跨度必须真的在筛，且实现与独立口径一致
+    import agent  # noqa: E402
+    span_map = {"三天": 3, "三年": 1095, "全部": None, "记不住": 0}
+    check("跨度表与实现一致", agent.SPAN_DAYS == span_map,
+          " ".join("%s=%s" % (k, v) for k, v in span_map.items()))
+    by_person = {}
+    for m in memories:
+        by_person.setdefault(m.get("person_id"), []).append(m)
+    drift = 0          # 实现与独立口径不一致的人数
+    hidden = 0         # 跨度之外的记忆条数
+    hidden_person = 0  # 有跨度外记忆的人数
+    for p in people:
+        mine = by_person.get(p.get("id"), [])
+        if not mine:
+            continue
+        ref = max(int(m.get("day") or 0) for m in mine)
+        lim = span_map.get(p.get("memory_span") or "全部", None)
+        expect = [m for m in mine
+                  if ref - int(m.get("day") or 0) >= 0
+                  and (lim is None or ref - int(m.get("day") or 0) <= lim)]
+        got = agent.visible_memories(p, ref, mine)
+        if len(got) != len(expect):
+            drift += 1
+        if len(expect) < len(mine):
+            hidden += len(mine) - len(expect)
+            hidden_person += 1
+    check("跨度时效（实现==独立口径）", drift == 0, "不一致 %d 人" % drift)
+    check("跨度真的在筛", hidden_person > 0,
+          "%d 人有跨度外记忆 · 共 %d 条（看不见，未删除）" % (hidden_person, hidden))
+    check("记忆总条数不因跨度改变", len(load_memories(paths.MEMORY)) == len(memories),
+          "%d 条" % len(memories))
+
     # 4 关系与派生的一致性（只读：在临时目录重算，绝不写真实 data/）
     import shutil  # noqa: E402
     import tempfile  # noqa: E402
@@ -130,7 +162,6 @@ def main():
         shutil.rmtree(tmp, ignore_errors=True)
 
     # 6 智能体
-    import agent  # noqa: E402
     p0 = people[0]
     a1 = agent.next_action(p0, memories, bonds, people)
     a2 = agent.next_action(p0, memories, bonds, people)

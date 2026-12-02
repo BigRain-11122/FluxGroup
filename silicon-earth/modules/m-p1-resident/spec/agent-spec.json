@@ -68,6 +68,16 @@
     "seed_file": "data/seed.json",
     "formula": "memory = seed + f(events) 的纯函数；可删可重建",
     "id_rule": "从 seed 最大编号往后接；不使用列表位置，新增种子不重编号",
+    "visibility": {
+      "rule": "记忆跨度决定他现在能看见哪部分记忆：只筛不删，memory.json 一条不少",
+      "function": "src/agent.py visible_memories(person, day, memories)",
+      "age": "age = 当下日 - 记忆日；age <= 上限才可见；age < 0（未来）一律不可见",
+      "days": {"三天": 3, "三年": 1095, "全部": null, "记不住": 0},
+      "reference_day": "当下日 = 本人最新一条记忆的日子（person_reference_day）；无记忆则为 0。不用全局最新日，那等于全知",
+      "missing_span": "缺字段或未知取值按「全部」处理：不凭空让一个人失忆",
+      "consumers": ["show 记忆链与「另有 N 条在跨度之外」", "next_action 的 find_unrecognized", "stats 的此刻真记得口径"],
+      "invariant": "可见性只影响读取视图，派生文件字节不变"
+    },
     "kinds": {
       "given": "被给予（有人教过我）",
       "taken": "被拿走（预留）",
@@ -111,9 +121,9 @@
       {
         "order": 1,
         "code": "find_unrecognized",
-        "selector": {"memory_kind": "lost", "unrecognized_not_null": true, "pick": "max(day,id)"},
+        "selector": {"memory_kind": "lost", "unrecognized_not_null": true, "pick": "max(day,id)", "scope": "仅本人跨度内可见的记忆"},
         "output_template": "去找{who}，确认自己有没有认错人。",
-        "why": "丢失记忆且认不出人，是最疼的未完成"
+        "why": "丢失记忆且认不出人，是最疼的未完成；跨度外的丢失他自己不知道，不该驱动行为"
       },
       {
         "order": 2,

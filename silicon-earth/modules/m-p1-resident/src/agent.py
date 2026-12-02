@@ -24,6 +24,43 @@ from store import load_json, load_memories  # noqa: E402
 KIND = {"given": "被给予", "taken": "被拿走", "kept": "留下", "lost": "丢失"}
 REPAY_WINDOW = 30  # 天：最近一个月受过人好处，就会想着还
 
+# 记忆跨度 → 他能往回看几天（None = 不截断）。
+# 口径：age = 当下日 - 记忆日；age <= 该值才看得见（当天为 age=0）。
+#   三天/三年 含端点：day-3 看得见、day-4 看不见；day-1095 看得见、day-1096 看不见。
+SPAN_DAYS = {"三天": 3, "三年": 1095, "全部": None, "记不住": 0}
+DEFAULT_SPAN = "全部"  # 缺字段时保守取「全部」：不凭空让一个人失忆
+
+
+def span_days(person):
+    """该人的跨度天数上限；None 表示不截断。未知取值按不截断处理。"""
+    return SPAN_DAYS.get(person.get("memory_span") or DEFAULT_SPAN, None)
+
+
+def person_reference_day(own_memories):
+    """他自己的「当下」= 本人最新一条记忆的那一天；一条没有则为 0。
+
+    刻意不用全局最新日：那等于让他知道全世界发生了什么（AGENT-DESIGN §6）。
+    """
+    return max((int(m.get("day") or 0) for m in own_memories), default=0)
+
+
+def visible_memories(person, day, memories):
+    """按记忆跨度筛出他现在还记得的那部分——只筛不删，memory.json 一条不少。
+
+    day 传本人可见的最新记忆日（person_reference_day），不要传全局日、更不要传未来。
+    未来的记忆（age < 0）一律看不见：他不该记得还没发生的事。
+    """
+    limit = span_days(person)
+    out = []
+    for m in memories:
+        age = int(day) - int(m.get("day") or 0)
+        if age < 0:
+            continue
+        if limit is None or age <= limit:
+            out.append(m)
+    return out
+
+
 # 规则表：order 越小越优先；命中第一条即停止。
 # condition 是给人和 AI 读的自然语言；真正执行在 _EVAL 里，一码一函数。
 RULES = [
@@ -87,16 +124,30 @@ def memories_of(pid, memories):
 
 
 def build_context(memories, bonds):
-    """一次扫描建索引，供全量推演复用；只做索引，不改任何语义。"""
+    """一次扫描建索引，供全量推演复用；只做索引，不改任何语义。
+
+    ref_day 按人预存：每个人的「当下」是他自己最新一条记忆的日子。
+    """
     by_person = {}
     for m in memories:
         by_person.setdefault(m.get("person_id"), []).append(m)
     latest_day = max((int(m.get("day") or 0) for m in memories), default=0)
+    ref_day = {pid: person_reference_day(ms) for pid, ms in by_person.items()}
     incoming = {}
     for b in bonds:
         if b.get("last_day", 0) > 0:
             incoming.setdefault(b.get("b"), []).append(b)
-    return {"by_person": by_person, "latest_day": latest_day, "incoming": incoming}
+    return {"by_person": by_person, "latest_day": latest_day,
+            "ref_day": ref_day, "incoming": incoming}
+
+
+def own_visible(person, ctx):
+    """这个人在自己跨度内还记得的那部分记忆。"""
+    mine = ctx["by_person"].get(person["id"], [])
+    day = ctx["ref_day"].get(person["id"])
+    if day is None:
+        day = person_reference_day(mine)
+    return visible_memories(person, day, mine)
 
 
 def _place(person):
@@ -107,8 +158,9 @@ def _place(person):
 # 统一签名 (person, ctx, people)；ctx 由 build_context 建。
 
 def _r_find_unrecognized(person, ctx, people):
-    mine = ctx["by_person"].get(person["id"], [])
-    lost = [m for m in mine if m.get("kind") == "lost" and m.get("unrecognized")]
+    """只在「他还记得的」那次丢失里找——跨度外的丢失，他自己都不知道丢了。"""
+    lost = [m for m in own_visible(person, ctx)
+            if m.get("kind") == "lost" and m.get("unrecognized")]
     if not lost:
         return None
     last = max(lost, key=lambda m: (m.get("day", 0), m.get("id", "")))
@@ -185,7 +237,10 @@ def show(pid):
         print("✗ 没有这个人 %s" % pid)
         return 1
 
-    mine = memories_of(pid, memories)
+    ctx = build_context(memories, bonds)
+    mine_all = ctx["by_person"].get(pid, [])
+    mine = visible_memories(person, person_reference_day(mine_all), mine_all)
+    hidden = len(mine_all) - len(mine)
     print("【%s】%s · %s" % (person.get("called", ""), person.get("name") or "（正名待定）",
                             rname.get(person.get("region_id"), "?")))
     if person.get("power"):
@@ -206,7 +261,8 @@ def show(pid):
             sum(b["helped"] + b["taught"] for b in gave),
             sum(b["helped"] + b["taught"] for b in got)))
 
-    print("  记忆 %d 条：" % len(mine))
+    span = person.get("memory_span") or "-"
+    print("  记忆 %d 条（跨度 %s · 此刻看得见）：" % (len(mine), span))
     if not mine:
         print("    （空的——这本身就是一件事）")
     for m in mine:
@@ -216,11 +272,13 @@ def show(pid):
             who = _who(people, m["unrecognized"])
             line += "  →  他认不出%s了" % ((who or {}).get("called") or m["unrecognized"])
         print(line)
+    if hidden:
+        print("    另有 %d 条在跨度之外——他记不起来，但确实发生过。" % hidden)
     lost = sum(1 for m in mine if m.get("kind") == "lost")
     if lost:
         print("  丢失 %d 条。丢过的人，还是原来那个人吗？" % lost)
 
-    nxt = next_action(person, memories, bonds, people, build_context(memories, bonds))
+    nxt = next_action(person, memories, bonds, people, ctx)
     print("  今天最该做：%s" % nxt["text"])
     return 0
 
@@ -241,11 +299,28 @@ def list_people(limit=None):
 
 def stats():
     people, memories, bonds, _ = load_all()
-    named = {m["person_id"] for m in memories}
+    ctx = build_context(memories, bonds)
+
+    # 两个口径：档案里有记录的人（全部）／按他自己的跨度此刻真记得的人（可见）
+    named_all = {m["person_id"] for m in memories}
+    named_visible = 0
+    hidden_total = 0
+    for p in people:
+        mine = ctx["by_person"].get(p["id"], [])
+        if not mine:
+            continue
+        vis = visible_memories(p, ctx["ref_day"].get(p["id"], 0), mine)
+        if vis:
+            named_visible += 1
+        hidden_total += len(mine) - len(vis)
+
     lost = sum(1 for m in memories if m.get("kind") == "lost")
     unrecognized = sum(1 for m in memories if m.get("unrecognized"))
+    n_people = max(1, len(people))
     print("%d 人 · %d 条记忆 · %d 人被点名过（%.2f%%）" % (
-        len(people), len(memories), len(named), len(named) * 100.0 / max(1, len(people))))
+        len(people), len(memories), len(named_all), len(named_all) * 100.0 / n_people))
+    print("按各自记忆跨度此刻真记得：%d 人（%.2f%%）· 跨度之外 %d 条（看不见，没删）" % (
+        named_visible, named_visible * 100.0 / n_people, hidden_total))
     print("lost %d 条 · 认不出人 %d 条 · 关系 %d 对（help %d / teach %d / breach %d）" % (
         lost, unrecognized, len(bonds),
         sum(b["helped"] for b in bonds), sum(b["taught"] for b in bonds),

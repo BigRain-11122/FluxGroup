@@ -57,6 +57,7 @@ def main():
 
     stages = [
         ("规则单测", [os.path.join(HERE, "test_rules.py")]),
+        ("跨度时效", [os.path.join(HERE, "test_span.py")]),
         ("记忆单测", [os.path.join(HERE, "test_memory.py")]),
         ("关系单测", [os.path.join(HERE, "test_bonds.py")]),
         ("原子写回归", [os.path.join(HERE, "test_atomic.py")]),
