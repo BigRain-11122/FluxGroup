@@ -55,7 +55,15 @@ steps.push({
   detail: (ids.out.split('\n').filter(Boolean).pop() || '').trim()
 });
 
-/* 3. 测试（默认全量） */
+/* 3. 判据完整性：judge/规则/用例/基线有没有被悄悄改（三份审计的共同结论） */
+const pin = run([path.join('tools', 'verify-pin.mjs')]);
+steps.push({
+  name: '判据钉死',
+  ok: pin.ok,
+  detail: (pin.out.split('\n').filter(Boolean).pop() || '').trim()
+});
+
+/* 4. 测试（默认全量） */
 if (!FAST) {
   const t = run([path.join('test', 'run-all.mjs'), '--quiet'], { timeout: 300000 });
   const last = (t.out.split('\n').filter(l => /组|failed|通过/.test(l)).pop() || '').trim();
