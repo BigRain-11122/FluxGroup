@@ -2,7 +2,7 @@
   "id": "m-a1-tile",
   "name": "2D 体素块库",
   "domain": "表现",
-  "status": "empty",
+  "status": "building",
   "owner": "表现席",
   "duty": "定义并产出 12m 网格的 2D 体素块（地面/建筑/街道家具），供拼装器直接使用",
   "inputs": "美术风格裁定、参考图、调色板",
@@ -11,10 +11,10 @@
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"
   ],
-  "run": "",
-  "verify": "",
+  "run": "python modules/m-a1-tile/src/make_tile.py",
+  "verify": "python modules/m-a1-tile/verify.py",
   "forbidden": "不得修改其他模块目录；不得私改契约；不得把 3D 资产直接塞进来冒充 2D 块",
-  "next": "先出第一块 12m tile：地面 + 一栋建筑 + 一件街道家具，附规格说明",
+  "next": "第二块：同一建筑换皮 + 街角变体，证明「建模量=1块×N」",
   "writes": [
     "modules/m-a1-tile/data/",
     "modules/m-a1-tile/src/"
