@@ -415,3 +415,6 @@ cph4/fleet/STRUCTURE-CHECK.md
 cph4/fleet/SUBREPO-STATUS.md
 # 增量体检报告（生成物）
 cph4/fleet/INCREMENT-STATUS.md
+
+# 2026-12-02 日志不进版本库（单个日志曾被提交 1200+ 次，纯噪音）
+*.log
