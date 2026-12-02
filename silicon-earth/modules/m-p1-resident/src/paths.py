@@ -16,6 +16,7 @@ PEOPLE = os.path.join(DATA, "people.json")
 SEED = os.path.join(DATA, "seed.json")
 MEMORY = os.path.join(DATA, "memory.json")
 BONDS = os.path.join(DATA, "bonds.json")
+BEHAVIOR = os.path.join(DATA, "behavior")
 ORIGIN = os.path.join(DATA, "origin-map.json")
 SEED27 = os.path.join(DATA, "people.seed27.json")
 

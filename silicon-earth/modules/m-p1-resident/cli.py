@@ -8,6 +8,7 @@
   python modules/m-p1-resident/cli.py stats         世界人口/记忆/关系总账
 
   python modules/m-p1-resident/cli.py derive        从事件流重建记忆
+  python modules/m-p1-resident/cli.py behavior --day <day>   为全体居民产出当日 intent（派生，不进 git）
   python modules/m-p1-resident/cli.py bonds         从事件流重建关系
   python modules/m-p1-resident/cli.py merge         分区文件 → people.json
   python modules/m-p1-resident/cli.py split         people.json → 分区文件
@@ -63,6 +64,9 @@ def main(argv=None):
         rc1 = memory_mod.main()
         rc2 = bonds_mod.main()
         return rc1 or rc2
+    if cmd == "behavior":
+        import behavior as behavior_mod
+        return behavior_mod.main(rest)
     if cmd == "bonds":
         return bonds_mod.main()
     if cmd == "merge":

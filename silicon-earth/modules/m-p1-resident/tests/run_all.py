@@ -60,6 +60,7 @@ def main():
         ("跨度时效", [os.path.join(HERE, "test_span.py")]),
         ("记忆单测", [os.path.join(HERE, "test_memory.py")]),
         ("关系单测", [os.path.join(HERE, "test_bonds.py")]),
+        ("行为派生", [os.path.join(HERE, "test_behavior.py")]),
         ("原子写回归", [os.path.join(HERE, "test_atomic.py")]),
         ("数据与规格闸", [CLI, "selftest"]),
         ("高强度压测", stress_args),

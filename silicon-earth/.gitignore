@@ -13,6 +13,7 @@ modules/m-w3-settle/data/state.json
 modules/m-p1-resident/data/memory.json
 modules/m-p1-resident/data/people.json
 modules/m-p1-resident/data/bonds.json
+modules/m-p1-resident/data/behavior/
 REPORTS/AUTOLOOP-*.md
 REPORTS/DAILY/
 .state/
