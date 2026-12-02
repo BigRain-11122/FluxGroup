@@ -173,3 +173,15 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
 .passport-box .pc.bad{color:var(--err)}
 .passport-box .pc.skip{color:var(--dim)}
 
+/* 地块年轮（M8-1） */
+.ring-summary{font-size:10.5px;color:var(--dim);margin-bottom:4px}
+.ring-list{max-height:150px;overflow:auto;background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:4px 8px}
+.ring-row{display:flex;gap:6px;align-items:baseline;font-size:10.5px;padding:3px 0;
+  border-bottom:1px dashed #1a2530}
+.ring-row:last-child{border-bottom:0}
+.ring-row b{color:#a8f3ee;font-weight:600;flex:0 0 auto}
+.ring-row .ring-time{color:var(--dim);flex:0 0 auto}
+.ring-row em{color:var(--dim);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ring-empty{font-size:10.5px;color:var(--dim);line-height:1.6;padding:2px 0}
+

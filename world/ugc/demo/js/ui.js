@@ -278,6 +278,7 @@
         UI.refresh();
         U.render.draw();
         if (U.state.worldMode) U.world.draw();
+        UI.recordRing('edit', '边 ' + labels[k] + ' → ' + names[next]);
       };
       box.appendChild(d);
     });
@@ -306,16 +307,22 @@
         if (U.state.roomMode) UI.refreshRoom();
         if (U.state.worldMode) U.world.draw();
       });
+      el.addEventListener('change', function () {
+        const note = id === 'plotId' ? '编号 ' + el.value
+          : id === 'plotAuthor' ? '作者 ' + el.value
+            : '配色 ' + el.value;
+        UI.recordRing('edit', note);
+      });
     });
   };
 
   /* ─── 按钮 ─── */
   UI.bindButtons = function () {
     document.getElementById('undo').onclick = function () {
-      if (U.undo()) { UI.refresh(); U.render.draw(); U.markDirty(true); UI.toast('已撤销'); }
+      if (U.undo()) { UI.refresh(); U.render.draw(); U.markDirty(true); UI.recordRing('edit', '撤销'); UI.toast('已撤销'); }
     };
     document.getElementById('redo').onclick = function () {
-      if (U.redo()) { UI.refresh(); U.render.draw(); U.markDirty(true); UI.toast('已重做'); }
+      if (U.redo()) { UI.refresh(); U.render.draw(); U.markDirty(true); UI.recordRing('edit', '重做'); UI.toast('已重做'); }
     };
     document.getElementById('zoomIn').onclick = function () {
       if (U.state.worldMode) U.world.zoomBy(1.18);
@@ -397,6 +404,7 @@
 
       UI.saveFlow();
       UI.updateFlow(res.state);
+      UI.recordRing(to === 'live' ? 'publish' : 'submit', '流转 → ' + F.label(res.state));
 
       if (to === 'live') {
         const n = (parseInt(localStorage.getItem('world.plots') || '127', 10) || 127) + 1;
@@ -423,6 +431,7 @@
         const obj = JSON.parse(txt);
         if (U.io.apply(obj)) {
           U.rebuildOcc(); UI.bindEdges(); UI.refresh(); U.render.draw(); U.markDirty(true);
+          UI.recordRing('import', '导入 JSON');
           UI.toast('导入成功');
         } else UI.toast('JSON 不合法');
       } catch (e) { UI.toast('解析失败：' + e.message); }
@@ -442,7 +451,7 @@
       UI.toast('已居中 ' + U.world.currentPlotId());
     };
     document.getElementById('btnClear').onclick = function () {
-      U.edit.clear(); UI.refresh(); UI.toast('已清空');
+      U.edit.clear(); UI.refresh(); UI.recordRing('clear', '清空地块'); UI.toast('已清空');
     };
 
     document.getElementById('imgUpload').onchange = function (e) {
@@ -524,7 +533,12 @@
         if (e.key === 'Escape') { UI.exitRoom(); return; }
         if (e.key === 'Delete' || e.key === 'Backspace') {
           e.preventDefault();
-          if (U.edit.deleteRoomSelected()) { UI.refresh(); UI.toast('已删除家具'); }
+          const ra = U.state.roomSelected ? U.assetMap[U.state.roomSelected.id] : null;
+          if (U.edit.deleteRoomSelected()) {
+            UI.refresh();
+            UI.recordRing('remove', ra ? ra.name : '小屋 ' + U.state.roomId);
+            UI.toast('已删除家具');
+          }
           return;
         }
         if (e.key.toLowerCase() === 'v' && U.state.roomSelected) {
@@ -535,7 +549,12 @@
         }
         if (e.ctrlKey && e.key.toLowerCase() === 'd') {
           e.preventDefault();
-          if (U.edit.duplicateRoomSelected()) { UI.refresh(); UI.toast('已复制家具'); }
+          const ra = U.state.roomSelected ? U.assetMap[U.state.roomSelected.id] : null;
+          if (U.edit.duplicateRoomSelected()) {
+            UI.refresh();
+            UI.recordRing('place', ra ? ra.name : '小屋 ' + U.state.roomId);
+            UI.toast('已复制家具');
+          }
           return;
         }
       }
@@ -549,10 +568,11 @@
 
       // 选中物体操作
       const sel = U.state.selectedObj;
+      const selName = sel && U.assetMap[sel.id] ? U.assetMap[sel.id].name : '';
       if (sel) {
         if (e.key === 'Delete' || e.key === 'Backspace') {
           e.preventDefault();
-          if (U.edit.deleteSelected()) { UI.refresh(); UI.toast('已删除'); }
+          if (U.edit.deleteSelected()) { UI.refresh(); UI.recordRing('remove', selName); UI.toast('已删除'); }
           return;
         }
         if (e.key.toLowerCase() === 'v') {
@@ -563,7 +583,7 @@
         }
         if (e.ctrlKey && e.key.toLowerCase() === 'd') {
           e.preventDefault();
-          if (U.edit.duplicateSelected()) { UI.refresh(); UI.toast('已复制'); }
+          if (U.edit.duplicateSelected()) { UI.refresh(); UI.recordRing('place', selName + '（复制）'); UI.toast('已复制'); }
           return;
         }
       }
@@ -672,6 +692,7 @@
     obj.room = rid;
     UI.enterRoom(rid);
     U.markDirty(true);
+    if (fresh) UI.recordRing('create', '小屋 ' + rid);
   };
 
   UI.enterRoom = function (rid) {
@@ -737,6 +758,7 @@
     U.render.draw();
     UI.refresh();
     U.markDirty(true);
+    UI.recordRing('edit', '小屋 ' + s.roomId + ' 一键布置');
     UI.toast('已布置 8 件家具 · 可直接出门');
   };
 

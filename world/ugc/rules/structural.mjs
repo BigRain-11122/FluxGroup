@@ -1,5 +1,5 @@
 // 结构规则（S）：只校验形状与类型，不判断语义
-import { KNOWN_SCHEMAS, PLOT_SIZE, PALETTES, RENDER_MODES, EDGE_SIDES, MAX_RING, MAX_RING_NOTE, MAX_RING_OP, RING_ACTIONS } from './constants.mjs';
+import { KNOWN_SCHEMAS, PLOT_SIZE, PALETTES, RENDER_MODES, EDGE_SIDES, MAX_RING, MAX_RING_AUTHOR, MAX_RING_NOTE, MAX_RING_OP, RING_ACTIONS } from './constants.mjs';
 
 const E = (code, msg, path) => ({ code, level: 'error', msg, path });
 
@@ -114,8 +114,8 @@ export default {
             out.push(E('S012', '年轮条目必须是对象', at));
             return;
           }
-          if (typeof h.author !== 'string' || !h.author.trim() || h.author.length > 32)
-            out.push(E('S012', 'history.author 必须是 1..32 字的字符串', at + '.author'));
+          if (typeof h.author !== 'string' || !h.author.trim() || h.author.length > MAX_RING_AUTHOR)
+            out.push(E('S012', `history.author 必须是 1..${MAX_RING_AUTHOR} 字的字符串`, at + '.author'));
           if (!Number.isInteger(h.at) || h.at < 0) {
             out.push(E('S012', 'history.at 必须是 ≥0 的整数时间戳', at + '.at'));
           } else {

@@ -7,6 +7,7 @@
     { "name": "good-l0-room",    "file": "good/good-l0-room.json", "expectOk": true,  "expectErrors": 0 },
     { "name": "good-room-door-clear", "file": "good/good-room-door-clear.json", "expectOk": true, "expectErrors": 0 },
     { "name": "good-room-portal", "file": "good/good-room-portal.json", "expectOk": true, "expectErrors": 0 },
+    { "name": "good-history",    "file": "good/good-history.json",   "expectOk": true,  "expectErrors": 0 },
 
     { "name": "bad-schema",      "file": "bad/bad-schema.json",      "expectOk": false, "expect": ["S001"] },
     { "name": "bad-id",          "file": "bad/bad-id.json",          "expectOk": false, "expect": ["S002"] },
@@ -28,6 +29,7 @@
     { "name": "bad-room-door-blocked", "file": "bad/bad-room-door-blocked.json", "expectOk": false, "expect": ["C122"] },
     { "name": "bad-room-outdoor", "file": "bad/bad-room-outdoor.json", "expectOk": false, "expect": ["A305"] },
     { "name": "bad-room-kind",   "file": "bad/bad-room-kind.json",   "expectOk": false, "expect": ["C121"] },
+    { "name": "bad-history",     "file": "bad/bad-history.json",     "expectOk": false, "expect": ["S012"] },
 
     { "name": "join-ok",   "file": "join/join-ok-a.json",   "neighbor": "join/join-ok-b.json",   "expectOk": true,  "forbid": ["J201"] },
     { "name": "join-fail", "file": "join/join-fail-a.json", "neighbor": "join/join-fail-b.json", "expectOk": false, "expect": ["J201"] },

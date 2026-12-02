@@ -226,12 +226,21 @@
     window.addEventListener('pointerup', function () {
       if (roomPainting || roomErasing) {
         if (U.snapshot() === txStart) U.state.history.pop();
-        else U.markDirty(true);
+        else {
+          U.markDirty(true);
+          if (U.ui && U.ui.recordRing) U.ui.recordRing(roomPainting ? 'place' : 'remove', '小屋 ' + (U.state.roomId || ''));
+        }
         roomPainting = false; roomErasing = false; roomLastCell = null;
       }
       if (painting || erasing) {
         if (U.snapshot() === txStart) U.state.history.pop();
-        else U.markDirty(true);
+        else {
+          U.markDirty(true);
+          if (U.ui && U.ui.recordRing) {
+            const a = U.assetMap[U.state.selected];
+            U.ui.recordRing(painting ? 'place' : 'remove', painting && a ? a.name : '');
+          }
+        }
         painting = false; erasing = false; lastCell = null;
       }
       if (panning) { panning = false; U.render.cv.style.cursor = 'crosshair'; }

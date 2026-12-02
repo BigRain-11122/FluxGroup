@@ -87,14 +87,27 @@
     return { ok: true, code: 'OK', entry: out };
   }
 
+  /**
+   * 宽松读取：丢坏条目、op 去重（先到先得）、把倒退的时间夹到上一笔、只留最近 MAX_ENTRIES 笔。
+   * 读出即可原样写回：结果恒满足 S012（单调不减 / op 不重复 / 不超上限）。
+   */
   function sanitize(list) {
     if (!Array.isArray(list)) return [];
     const out = [];
+    const seen = new Set();
     for (const e of list) {
       const n = normalize(e, { requireAt: true, now: 0 });
-      if (n.ok) out.push(n.entry);
+      if (!n.ok) continue;
+      const entry = n.entry;
+      if (entry.op) {
+        if (seen.has(entry.op)) continue;
+        seen.add(entry.op);
+      }
+      const last = out.length ? out[out.length - 1] : null;
+      if (last && entry.at < last.at) entry.at = last.at;
+      out.push(entry);
     }
-    return out;
+    return out.length > MAX_ENTRIES ? out.slice(out.length - MAX_ENTRIES) : out;
   }
 
   /** 读取接口：地块 JSON → 合法年轮数组（跳过坏条目，不改输入）。 */
@@ -149,11 +162,11 @@
     };
   }
 
-  /** 写入地块（plot.history 就地更新）；非法地块零副作用。 */
+  /** 写入地块（plot.history 就地更新）；非法地块零副作用。旧笔迹先过读取接口再落笔。 */
   function record(plot, entry, opts) {
     if (!plot || typeof plot !== 'object' || Array.isArray(plot))
       return { ok: false, code: 'E_PLOT', list: [], entry: null };
-    const r = append(plot[KEY], entry, opts);
+    const r = append(sanitize(plot[KEY]), entry, opts);
     if (r.ok && r.code !== 'REPLAY') plot[KEY] = r.list;
     return r;
   }

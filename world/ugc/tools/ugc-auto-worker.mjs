@@ -135,7 +135,7 @@ if (fs.existsSync(LOCK)) {
   try {
     const lk = JSON.parse(read(LOCK));
     const age = (Date.now() - new Date(lk.ts).getTime()) / 60000;
-    if (age < 120) { log({ event: 'skip', reason: 'locked', age: Math.round(age) }); process.exit(0); }
+    if (age < 120) { process.exit(0); }
   } catch { }
   fs.rmSync(LOCK, { force: true });
 }

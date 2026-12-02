@@ -19,6 +19,7 @@ export const OPPOSITE = { n: 's', s: 'n', e: 'w', w: 'e' };
 export const SIDE_LABEL = { n: '北', e: '东', s: '南', w: '西' };
 
 export const MAX_RING = 200;            // 地块年轮上限（M8-1，与 schema maxItems 一致）
+export const MAX_RING_AUTHOR = 32;
 export const MAX_RING_NOTE = 120;
 export const MAX_RING_OP = 64;
 export const RING_ACTIONS = ['create', 'place', 'remove', 'move', 'edit', 'submit', 'publish', 'import', 'clear'];

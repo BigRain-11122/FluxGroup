@@ -15,7 +15,7 @@
 | M5-3 | 世界视图接入 | M5-2 | done | world.js 接 world-tiles 渲染 1024 地块；相机缩放/平移/居中；测试 ≥1 |
 | M6 | 提交与流转 | M2 | done | 状态机 draft→checking→reviewing→live；幂等；禁跳级 |
 | M7 | 资产管线 | M1 | done | 提示词→生成→后处理→机检→入册；资产护照 |
-| M8-1 | 地块年轮 | M6 | todo | history 字段（author/at/action）+ 读取接口；测试 ≥3 |
+| M8-1 | 地块年轮 | M6 | done | history 字段（author/at/action）+ 读取接口；测试 ≥3 |
 | M8-2 | 门 Portal | M8-1 | todo | door.to 指向他地/世界；校验 + 入口渲染；测试 ≥3 |
 | M9 | 后端 API | M6 | todo | CRUD + 版本 + 锁 + 校验服务；单机可跑 |
 | M10 | 分发与版本协商 | M7,M8-2 | todo | manifest + 五级降级 + 增量包 |
@@ -106,4 +106,12 @@
 - 测试：`test/unit/asset-pipeline.mjs` 5 组约 200 条断言（提示词、色彩/后处理、机检分支、护照/入册、契约基线只读预检），`test/run-all.mjs` 自动扫描（本轮共 6 组）
 - 改造：`demo/index.html` 加载管线并加「资产护照」面板；`demo/js/ui.js` 图片上传与提示词生成都走同一管线、护照回显与 `localStorage` 留存；`demo/js/assets.js` 图片资产可挂护照；`demo/css/app.css` 护照样式
 - 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/world*.js`、`demo/js/io.js`、`demo/js/rules.js`、`demo/js/submit-flow.js`；M7 状态待 judge PASS 后由自动席翻 done
+
+### M8-1 第 1 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120205032-M8-1.md`；归档：`rounds/R-20261202-1345.md`
+- 已实现：地块年轮——`demo/js/plot-history.js` 纯数据层：条目规范化（author/at/action + 可选 op/note）、`append` 纯函数只增追加、同 op 幂等 `REPLAY`、时间单调夹取（`clamped`）、200 笔上限只裁最旧（`TRIMMED`）、`record` 写回（落笔前先净化旧笔迹）；读取接口 `read/recent/latest/filter/stats/format/formatAt`，`read` 去重 op / 夹取倒序时间 / 裁到最近 200 笔
+- 契约：`plot.schema.json` 新增可选 `history`（maxItems 200，条目必填 author/at/action，拒绝未知字段）；`rules/constants.mjs` 增 `MAX_RING*` 与 `RING_ACTIONS`；`rules/structural.mjs` 新增 S012（形状 / 时间单调 / op 唯一，缺省 history 不报错）
+- 接线：`core.js` 增 `state.ring`（与撤销栈分离）；`io.js` 导出/导入 history；`ui.js` 右栏「年轮」面板与 `recordRing` 落笔（模板/边契约/元数据/撤销重做/删除复制/小屋/流转/导入/清空）；`edit.js` 一次拖动一笔；`index.html` / `app.css` 相应加载与样式
+- 测试：`test/unit/plot-history.mjs` 4 组约 130 条断言（规范化、追加语义、读取接口、契约与机检），`test/cases` 增 good-history / bad-history 两条回归用例并登记 manifest，`test/run-all.mjs` 自动扫描（本轮共 7 组）
+- 未动：`assets.registry.json`、`validate-plot.mjs`、`rules/{constraints,assets,join}.mjs`、`test/contract-baseline.json`、`demo/js/world*.js`、`demo/js/rules.js`、`demo/js/submit-flow.js`；M8-1 状态待 judge PASS 后由自动席翻 done
 
