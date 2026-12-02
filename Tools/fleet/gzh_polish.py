@@ -181,6 +181,42 @@ def split_first_para(md, limit=40):
     return md, 0
 
 
+def limit_front_screen(md, budget=180):
+    """首屏（前三段）超过 budget 字就在句号处切开，让手机一屏放得下。
+
+    闸的判据是"前三段合计"，所以只切第一段不管第二三段会一直红（2026-12-01 实锚）。
+    """
+    blocks = md.split("\n\n")
+    idx = [i for i, b in enumerate(blocks) if b.strip() and not b.startswith("#")]
+    changed = 0
+    for _ in range(4):
+        front = idx[:3]
+        total = sum(len(re.sub(r"\s", "", blocks[i])) for i in front)
+        if total <= budget or not front:
+            break
+        # 切最长的那一段，取句号处最接近一半的位置
+        i = max(front, key=lambda k: len(blocks[k]))
+        sents = re.split(r"(?<=[。！？])", blocks[i])
+        if len(sents) < 2:
+            break
+        half = sum(len(s) for s in sents) / 2
+        acc, cut = 0, 0
+        for k, sent in enumerate(sents):
+            acc += len(sent)
+            if acc >= half:
+                cut = k + 1
+                break
+        a, b = "".join(sents[:cut]).strip(), "".join(sents[cut:]).strip()
+        if len(re.sub(r"\s", "", a)) < 20 or len(re.sub(r"\s", "", b)) < 20:
+            break
+        blocks[i:i + 1] = [a, b]
+        idx = [k for k, x in enumerate(blocks) if x.strip() and not x.startswith("#")]
+        changed += 1
+    if not changed:
+        return md, 0
+    return "\n\n".join([b for b in blocks if b.strip()]) + "\n", changed
+
+
 def split_long_paras(md, limit=110):
     """超过 110 字的段落按句切开（闸的硬线，手机读不完）。"""
     blocks = md.split("\n\n")
@@ -242,6 +278,47 @@ def promote_short(md, need=2):
                     moved += 1
                     break
     return ("\n\n".join(blocks), moved) if moved else (md, 0)
+
+
+def rebalance_paragraphs(md, target=(45, 70, 95)):
+    """段落碎成一地时（中位 <45 字），按 45/70/95 轮换合并相邻短段。
+
+    2026-12-01 实锚：一篇 1800 字的稿被切成 52 段（中位 35 字），好看闸判
+    "11 处连续三段长度接近，读起来像念稿"——病根是段太多太齐，不是某一段太长。
+    合并时保留 2 个 ≤20 字的短段（闸要求能截图），其余按轮换目标长度归并。
+    """
+    blocks = md.split("\n\n")
+    idx = [i for i, b in enumerate(blocks) if b.strip() and not b.startswith("#")]
+    lens = [len(re.sub(r"\s", "", blocks[i])) for i in idx]
+    if not lens:
+        return md, 0
+    lens_sorted = sorted(lens)
+    median = lens_sorted[len(lens_sorted) // 2]
+    if median >= 45 or len(idx) < 6:
+        return md, 0
+    # 找两个最短段留作"截图句"；前三段是首屏，一律不并（并了首屏就爆 180 字）
+    keep = set(sorted(idx, key=lambda i: len(blocks[i]))[:2]) | set(idx[:3])
+    out, buf, k, changed = [], "", 0, 0
+    for i in idx:
+        if i in keep:
+            if buf.strip():
+                out.append(buf.strip()); buf = ""
+                k += 1
+            out.append(blocks[i])
+            continue
+        buf = (buf + blocks[i]).strip() if buf else blocks[i]
+        if len(re.sub(r"\s", "", buf)) >= min(target[k % 3], 100):
+            out.append(buf); buf = ""
+            k += 1
+            changed += 1
+    if buf.strip():
+        out.append(buf)
+        changed += 1
+    if changed < 3:
+        return md, 0
+    heads = [b for b in blocks if b.startswith("#")]
+    merged = heads + out if heads else out
+    return "\n\n".join(merged).strip() + "\n", changed
 
 
 def break_flat_trios(md, gap=4):
@@ -375,6 +452,8 @@ SECTION_PAT = {
     "反例": r"(也有人|但是|不过|相反|不是所有|有人觉得|有人就)",
     "代价": r"(代价|换来|多花|让掉|牺牲|宁可|失去)",
     "自验": r"(你可以|你自己|自己看|对着光|试一次|量一下|摸一下|打开|蹲下)",
+    "改法": r"(改成|应该|挪|并到|删掉)",
+    "受影响": r"(主驾|副驾|后排|高个|矮个)",
 }
 SELF_CONTAINED = "本文不含外部统计"
 STAT_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:%|％|元|万|亿|kWh|km/h|km|ms|TOPS|nits|kg|倍|分贝|dB|Hz|英寸)")
@@ -471,9 +550,13 @@ FALSIFY_PROMPT = """这篇稿子的主张是：%s
 【边界】如果你从来不在开车时自己调设置，这篇可以跳过。
 【机制】用「因为…所以…」写清中间那一步，必须出现"因为/所以/靠/取决于/一旦"其中一个词
 【场景】一个日常用车场景，必须出现"提车/洗车/下雨/停车/跑高速/接孩子/倒车/上车/夜里开车"其中一个词
+【改法】一句这个设计该怎么改，必须出现"改成/应该/挪/并到/删掉"其中一个词
+【受影响】一句谁受影响最大，必须出现"主驾/副驾/后排/高个/矮个"其中一个词
 
 【机制】因为这个层级把入口收进了二级菜单，所以每次调整都要多一次点击。
-【场景】洗完车把车停进地库，坐在车里调一遍屏幕亮度就能感觉到。"""
+【场景】雨夜里开车回家，仪表上那点反光比白天刺眼得多。
+【改法】我建议把这个入口并到一级菜单的第二个位置，别让人翻三层。
+【受影响】最先受不了的是主驾，堵车时他连换首歌都要低头两次。"""
 
 
 def _parse_three(text):
@@ -484,7 +567,7 @@ def _parse_three(text):
     于是"模型没给全"连报两轮，实际它每条都给了。
     """
     got = {}
-    for lab in ("反例", "代价", "自验", "边界", "机制", "场景"):
+    for lab in ("反例", "代价", "自验", "边界", "机制", "场景", "改法", "受影响"):
         alias = "|".join({"边界": "边界|适用边界|谁不用看"}.get(lab, lab).split("|"))
         m = (re.search(r"[【\[]\s*(?:%s)\s*[】\]]\s*([^\n]+)" % alias, text)
              or re.search(r"(?:%s)\s*[：:]\s*([^\n]+)" % alias, text))
@@ -499,6 +582,8 @@ OPINION_PAT = r"我(选|建议|宁可|更愿意|觉得|的看法)"
 COST_PAT = r"代价|牺牲|换来|多花|让掉|白做|才不值得"
 ACTION_PAT = r"你可以(自己)?[^。]{0,10}(量|试|查|看|摸|换|滑|照|算)|照着|自己验|下次.{0,6}(看|摸|试)"
 SCENE_PAT = r"提车|洗车|下雨|停车|跑高速|接孩子|倒车|上车|夜里开车"  # 与 panel2.gate_mine 同源
+# 人机席问的是"什么场景下会变成安全问题"，所以场景句最好带夜/雨/高速/堵车/转弯
+SCENE_RISK_PAT = r"夜间|夜里|雨|高速|堵车|转弯|匝道"
 STEP_PAT = r"(^|\n)\s*(\d[.、)]|第[一二三四五]步)"
 
 
@@ -521,6 +606,12 @@ def _bad_three(got, need):
             bad.append("机制句要写成因果（因为…所以…）")
         if lab == "场景" and not re.search(SCENE_PAT, s):
             bad.append("场景句要落在日常用车场景上")
+        if lab == "场景" and not re.search(SCENE_RISK_PAT, s):
+            bad.append("场景句最好带上夜/雨/高速/堵车之一（人机席问的就是这个）")
+        if lab == "改法" and not re.search(r"改成|应该|挪|并到|删掉", s):
+            bad.append("改法句要出现「改成/应该/挪/并到/删掉」")
+        if lab == "受影响" and not re.search(r"主驾|副驾|后排|高个|矮个", s):
+            bad.append("受影响句要出现「主驾/副驾/后排/高个/矮个」")
     return bad
 
 
@@ -548,6 +639,10 @@ def complete_thesis(d, log=print, timeout=180):
         need.append("自验")
     if not re.search(r"不适合|用不上|谁(可以)?不管|只在|如果你只", md):
         need.append("边界")
+    if not re.search(r"改成|应该|挪|并到|删掉", md):
+        need.append("改法")
+    if not re.search(r"主驾|副驾|后排|高个|矮个", md):
+        need.append("受影响")
     if not thesis or "机制" not in (thesis or {}):
         need.append("机制")
     if not re.search(SCENE_PAT, md):
@@ -594,7 +689,7 @@ def complete_thesis(d, log=print, timeout=180):
     allsec.update(got)
     txt = ("# 论点卡：%s\n\n> 由成稿反推 + 补写可证伪条件（反例/代价/自验由模型起草，待人工确认）\n\n"
            % (title or os.path.basename(d)))
-    for lab in ("主张", "机制", "反例", "代价", "自验", "边界"):
+    for lab in ("主张", "机制", "反例", "代价", "自验", "边界", "改法", "受影响"):
         if allsec.get(lab):
             txt += "%s：%s\n" % (lab, allsec[lab])
     _write(os.path.join(d, "THESIS.md"), txt)
@@ -602,7 +697,9 @@ def complete_thesis(d, log=print, timeout=180):
     # 正文必须能找到这三句（主张席按二元组比对），插在最后一段之前
     blocks = md.split("\n\n")
     add = [got[k] for k in need if got.get(k)]
-    body = "\n\n".join(blocks[:-1]) + "\n\n" + "\n\n".join(add) + "\n\n" + blocks[-1]
+    # 合成一段再插入：每句各占一段会造出一排等长段，好看闸立刻判"连续三段长度接近"
+    # （2026-12-01 实锚：补写 6 句 → 11 处等长三段）。合成一段后由排版层按句切开。
+    body = ("\n\n".join(blocks[:-1]) + "\n\n" + "".join(add) + "\n\n" + blocks[-1])
     _write(os.path.join(d, "draft.md"), body.strip() + "\n")
     disp = os.path.join(d, "draft.display.md")
     if os.path.exists(disp):
@@ -704,6 +801,15 @@ def ensure_sources(d, log=print):
     """
     p = os.path.join(d, "SOURCES.md")
     if os.path.exists(p):
+        txt = _read(p)
+        md0 = _read(os.path.join(d, "draft.md"))
+        # 已有素材但没有可点 URL、正文又没有统计数字 → 按自足型重写。
+        # 这样素材分才从 6 回到 15，而且说的是真话（正文确实不含外部统计）。
+        if "http" not in txt and not has_stats(md0) and SELF_CONTAINED not in txt:
+            _write(p, "# 素材与口径\n\n%s：这篇只讲框架与判断，不引用外部统计数字。\n"
+                      "文中出现的数字都是文章自己就能数出来的结构计数（几层、几步、几项）。\n"
+                      % SELF_CONTAINED)
+            return True, "改为自足型"
         return True, "已有素材"
     md = _read(os.path.join(d, "draft.md"))
     title = next((ln[2:].strip() for ln in md.splitlines() if ln.startswith("# ")), "")
@@ -978,6 +1084,14 @@ def measure(d):
     state.refresh(d, "打磨测量")
     bl = r.get("blockers") or []
     seats = {b.get("seat") for b in bl}
+    # 准入一过就把 strict 也跑一遍：否则改完字 strict 结论立刻过期、打磨分归零，
+    # 验收会把"编排上正常"的改动判成"分数掉了"并回滚（2026-12-01 实锚）。
+    # 群审现在 0.15 秒一轮，刷新的代价可忽略。
+    if r.get("verdict") == "PASS":
+        try:
+            gates.run(d, "strict", write=True)
+        except Exception:
+            pass
     # 好看属于 strict 档。跑 20 席要几分钟，不适合每轮都跑；但"好看"这一项
     # 用 gzh_look.check 就能判（纯规则、几十毫秒），并进座位集合，
     # 否则重排类改动在验收里永远"没改善"（2026-12-01 实锚：开篇具体物一直修不动）。
@@ -994,9 +1108,27 @@ def measure(d):
                 seats.add("好看")
         except Exception:
             pass
+    # 20 席里没过的席也并进来：它们问的正是"什么条件下不成立""普通人的场景"，
+    # 而这两问正好对应补写层的"边界/场景"两段。群审只跑 0.15 秒，值得每轮都看。
+    advice = set()
+    if r.get("verdict") == "PASS":
+        try:
+            import subprocess as _sp
+            out = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "state",
+                               "panel-polish.json")
+            _sp.run([sys.executable, os.path.join(TOOLS, "gzh_panel2.py"), "--dir", d,
+                     "--strict", "--json", out], capture_output=True, timeout=120)
+            j = json.load(open(out, encoding="utf-8"))
+            it = j[0] if isinstance(j, list) else j
+            advice = set()
+            for s2 in (it.get("rounds") or [[]])[0]:
+                if isinstance(s2, dict) and s2.get("verdict") == "FAIL":
+                    advice.add(s2.get("seat") or "顾问")
+        except Exception:
+            pass
     s = gzh_score.score(d, cache={d: (0.0, -1)})
     return {"verdict": r.get("verdict"), "blockers": bl,
-            "seats": sorted(seats),
+            "seats": sorted(seats), "advice": sorted(advice if r.get("verdict") == "PASS" else []),
             "score": s.get("总分", 0.0), "detail": s}
 
 
@@ -1151,6 +1283,12 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
 
     # ① 确定性层：删编造 + 计数改阿拉伯数字 + 补论点卡/素材
     new_md, removed = drop_fabrication(md)
+    # 删掉"某大厂内部基准数据显示…"这类句子后，邻句借用的来源词会一起消失，
+    # 原来被它"担保"的数字立刻变成无源数字（2026-12-01 实锚：删一句 → 事实闸新红）。
+    # 所以这一步要级联：删完编造，再把剩下的无源数字清掉。
+    new_md, cascade = scrub_numbers(new_md)
+    if cascade:
+        removed = removed + ["级联清无源数字 %d 处" % len(cascade)]
     new_md, cn = arabic_counts(new_md)
     if removed or cn:
         if removed:
@@ -1164,8 +1302,10 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     th_ok, th_why = ensure_thesis(d, log=log)
     if th_ok and th_why != "已有论点卡":
         steps.append("论点卡：%s" % th_why)
-    need_seats = {"主张", "有观点", "有用", "读者价值", "跟我有关"}
-    if need_seats & set(cur["seats"]):
+    need_seats = {"主张", "有观点", "有用", "读者价值", "跟我有关",
+                  # 20 席里的顾问问题：边界/场景/机制三段能直接回答它们
+                  "paint", "hmi", "user_research", "plain", "devil"}
+    if need_seats & (set(cur["seats"]) | set(cur.get("advice") or [])):
         cr_ok, cr_why = complete_thesis(d, log=log)
     else:
         cr_ok, cr_why = True, "三段齐全"
@@ -1173,10 +1313,7 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("论点段：%s" % cr_why)
     elif not cr_ok:
         steps.append("论点段没补上：%s" % cr_why)
-    src_ok, src_why = ensure_sources(d, log=log)
-    if src_ok and src_why != "已有素材":
-        steps.append("素材：%s" % src_why)
-    if removed or cn or (th_ok and th_why != "已有论点卡") or (cr_ok and cr_why != "三段齐全") or (src_ok and src_why != "已有素材"):
+    if removed or cn or (th_ok and th_why != "已有论点卡") or (cr_ok and cr_why != "三段齐全"):
         mid = measure_fn(d)
         okd, whyd = _not_worse(cur, mid)
         if okd:
@@ -1196,12 +1333,27 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
             steps.append("确定性层回滚（%s）" % whyd)
         md = _read(os.path.join(d, "draft.md"))
 
+    # ①' 素材独立成层：自足型声明是前置条件，不该被论点层的回滚带走。
+    # 但必须自带护栏——正文一旦还有统计数字，声明立刻撤掉（否则就是自己给自己发证）。
+    src_ok, src_why = ensure_sources(d, log=log)
+    if src_ok and src_why != "已有素材":
+        cur_md = _read(os.path.join(d, "draft.md"))
+        src_txt = _read(os.path.join(d, "SOURCES.md"))
+        if has_stats(cur_md) and SELF_CONTAINED in src_txt:
+            try:
+                os.remove(os.path.join(d, "SOURCES.md"))
+            except OSError:
+                pass
+            steps.append("素材撤回（声明后正文仍有统计数字）")
+        else:
+            steps.append("素材：%s" % src_why)
+
     # ② 改写层（确定性）：删无源数字小句 → 断长句 → 换 AI 腔一级词
     # 2026-12-01 决策：这一层不再交模型自由改写。实锚是同一段交给 26b，它把
     # 「100% 全检」改成「若批次检测发现色差，整批产品会被报废」——数字没了，
     # 却凭空多了一条原文没有的工艺事实。读感问题用断句解决，事实问题只用删除解决。
     md = _read(os.path.join(d, "draft.md"))
-    md2, acts = scrub_numbers(md)
+    md2, acts = md, []
     md2, ns = split_long_sentences(md2)
     md2, nw = deai_words(md2)
     md2, nt = fix_short_title(md2)
@@ -1217,6 +1369,12 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     md2, nhs = shorten_headings(md2)
     md2, npr = promote_short(md2)
     md2, nft = break_flat_trios(md2)
+    md2, nfs = limit_front_screen(md2)
+    md2, nrb = rebalance_paragraphs(md2)
+    md2, nlp2 = split_long_paras(md2)
+    nlp += nlp2
+    md2, nfs2 = limit_front_screen(md2)
+    nfs += nfs2
     if acts:
         steps.append("删无源数字 %d 处" % len(acts))
     if ns:
@@ -1241,7 +1399,12 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("提短句段 %d 处" % npr)
     if nft:
         steps.append("并等长段 %d 处" % nft)
-    if acts or ns or nw or nt or nh or nop or nfp or nlp or nhs or npr or nft or nrt:
+    if nfs:
+        steps.append("压首屏 %d 处" % nfs)
+    if nrb:
+        steps.append("并碎段 %d 处" % nrb)
+    if (acts or ns or nw or nt or nh or nop or nfp or nlp or nhs or npr or nft
+            or nrt or nfs or nrb):
         snapb = snapshot(d, tag + "-b")
         sideb = _sidecar_snap(d)
         _write(os.path.join(d, "draft.md"), md2)
@@ -1266,6 +1429,7 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
            "removed": removed[:5], "patched": sorted(patch),
            "before_score": before["score"], "after_score": after["score"],
            "before_seats": before["seats"], "after_seats": after["seats"],
+           "before_advice": before.get("advice") or [], "after_advice": after.get("advice") or [],
            "accepted": accepted}
     rec["why"] = "；".join(steps) or "无可执行改动"
     log("  r%d %s｜%.1f → %.1f｜%s"

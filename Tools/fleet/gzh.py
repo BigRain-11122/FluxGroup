@@ -103,7 +103,8 @@ def cmd_gates(a):
 def cmd_polish(a):
     import gzh_polish as P
     if a.all or a.only:
-        rows = [r for r in metrics.scan() if r["stage"] in ("DRAFT", "POLISH", "GATED")]
+        rows = [r for r in metrics.scan()
+                if r["stage"] in ("DRAFT", "POLISH", "GATED", "READY")]
     else:
         d, cand = resolve(a.target, metrics.scan(a.gzh))
         if not d:

@@ -133,28 +133,48 @@ def _sources(d):
     return score, "；".join(notes)
 
 
+def _seat_ids():
+    """20 席名单（以 EXPERT-SEATS-v2.json 为准，不写死）。"""
+    try:
+        d = json.load(open(os.path.join(ROOT, "cph4", "fleet", "social", "gzh",
+                                        "EXPERT-SEATS-v2.json"), encoding="utf-8"))
+        return [x.get("id") for x in d.get("seats") or [] if x.get("id")]
+    except Exception:
+        return []
+
+
 def _seats(d, cache):
-    """20 席专家复核。返回 (得分, FAIL 席位数)。"""
+    """20 席专家复核。返回 (得分, FAIL 席位数)。
+
+    2026-12-01 修假绿：这里原来没带 `--strict`，而 panel2 默认只跑 5 条观众门禁，
+    于是 15 席（含"技术正确性人签"）根本没跑，专家项照样拿满 15 分——没跑过的档算满分，
+    正是这条线自己定的禁令。现在两件事：
+      ① 必须带 --strict 跑满 20 席；
+      ② 20 席名单从 EXPERT-SEATS 读，**没出现在结果里的席按 FAIL 计**（缺数据按 0）；
+         NA（本题不涉及）算过，因为它被显式判过，不是漏跑。
+    """
     if d in cache:
         return cache[d]
+    ids = _seat_ids()
     out = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "state", "panel-score.json")
     try:
-        p = subprocess.run([sys.executable, os.path.join(TOOLS, "gzh_panel2.py"),
-                            "--dir", d, "--json", out],
-                           capture_output=True, text=True, timeout=300)
+        subprocess.run([sys.executable, os.path.join(TOOLS, "gzh_panel2.py"),
+                        "--dir", d, "--strict", "--json", out],
+                       capture_output=True, text=True, timeout=300)
         d2 = json.load(open(out, encoding="utf-8"))
         items = d2 if isinstance(d2, list) else [d2]
         seats = {}
         for it in items:
             for rnd in it.get("rounds") or []:
                 for s in rnd or []:
-                    if isinstance(s, dict) and s.get("seat"):
+                    if isinstance(s, dict) and s.get("seat") and s.get("seat") in ids:
                         seats[s["seat"]] = s.get("verdict")
-        if not seats:
+        if not ids:
             res = (0.0, -1)
         else:
-            fails = sum(1 for v in seats.values() if v != "PASS")
-            res = (round(W_SEAT * (1 - fails / len(seats)), 1), fails)
+            fails = sum(1 for v in seats.values() if v == "FAIL")
+            fails += len([i for i in ids if i not in seats])      # 漏跑＝FAIL
+            res = (round(W_SEAT * (1 - fails / len(ids)), 1), fails)
     except Exception:
         res = (0.0, -1)
     cache[d] = res
@@ -283,6 +303,12 @@ def self_test():
     src = inspect.getsource(score)
     if "min(total, 89.0)" not in src:
         fails.append("去 AI 感没有做成封顶（会被人用其他项补到 100）")
+    # 专家项：必须带 --strict，且漏跑的席按 FAIL 计（否则 15 席没跑也拿满分）
+    src2 = inspect.getsource(_seats)
+    if '"--strict"' not in src2:
+        fails.append("群审没带 --strict（默认只跑 5 条门禁，会假绿）")
+    if "i not in seats" not in src2:
+        fails.append("漏跑的席没有按 FAIL 计")
     if fails:
         print("SELF-TEST FAIL", file=sys.stderr)
         for f in fails:
