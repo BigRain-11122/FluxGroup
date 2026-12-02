@@ -16,7 +16,11 @@
 
 ### 顶层白名单（2026-12-02 起，pre-commit 只告警不拦）
 
-**目录（16）**：`silicon-earth`（主营）、`life`（居民域）、`domain`（商业化域）、`quant`、`gaming`、`compute`、`cph4`（中枢）、`Tools`、`docs`、`AI-KB`、`fleet-inbox`、`media`、`_attic`、`_data`、`.codely-cli`、`.git`
+**目录（17）**：`silicon-earth`（主营）、`life`（居民域）、`domain`（商业化域）、`quant`、`gaming`、`compute`、`cph4`（中枢）、`Tools`、`docs`、`AI-KB`、`fleet-inbox`、`media`、`_attic`、`_data`、`build`（本地工具落地，gitignored）、`.codely-cli`、`.git`
+
+> `build/` 为什么单列：2026-12-02 实测，把它搬走后有进程在 17:37 又把 Real-ESRGAN 工具包（94MB/18 文件）写完回来。
+> 它是**可再生的本地工具落地目录**，不是资产：已在 `.gitignore`，不许进 git，也不跟进程对着搬。
+> 什么时候清：确认没有进程在用之后，整个 `build/` 可以删，用的时候重新解压即可。
 
 **根文件（10）**：`.gitattributes` `.gitignore` `AI.md` `CODELY.md` `NOW.md` `README.md` `REPO-MAP.md` `RULES.md` `BRAND.md` `CANON-INDEX-20261020.md`
 

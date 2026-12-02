@@ -83,7 +83,7 @@ fi
 # 病根: 顶层曾同时存在 _attic 与 _archive-20261130 两套归档、build/data/state/research 各一个残件、
 # _apps 安装副本、FamilyBuild_CAR 2.7GB 工程产物，26 个顶层项里只有一半有主。
 # 白名单正身 = cph4/fleet/FILE-MANAGEMENT-v1.md §一；这里只告警，避免误伤紧急提交。
-ALLOWED=".gitattributes .gitignore .codely-cli AI.md BRAND.md CANON-INDEX-20261020.md CODELY.md NOW.md README.md REPO-MAP.md RULES.md AI-KB Tools cph4 compute docs domain fleet-inbox gaming life media quant silicon-earth _attic _data"
+ALLOWED=".gitattributes .gitignore .codely-cli AI.md BRAND.md CANON-INDEX-20261020.md CODELY.md NOW.md README.md REPO-MAP.md RULES.md AI-KB Tools cph4 compute docs domain fleet-inbox gaming life media quant silicon-earth _attic _data build"
 newtop=''
 for p in $staged; do
   top=${p%%/*}
