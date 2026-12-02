@@ -1988,10 +1988,74 @@
     return r;
   };
 
+  /* ─── 时间轴 / 痕迹图例（M17） ─── */
+  UI.timelineAxisModel = function () {
+    const A = U.plotTimelineAxis;
+    if (!A) return null;
+    return A.view(UI.timelinePlot(), {
+      me: UI.ringAuthor(),
+      grid: U.G,
+      now: Date.now(),
+      traces: U.state.traces || []
+    });
+  };
+
+  // 轴带 + 天刻度 + 痕迹图例：只用 textContent / style 赋值，不拼 HTML
+  UI.renderTimelineAxis = function () {
+    const box = document.getElementById('timelineAxis');
+    const legend = document.getElementById('traceLegend');
+    const A = U.plotTimelineAxis;
+    const model = UI.timelineAxisModel();
+    if (!box) return null;
+    box.innerHTML = '';
+    if (legend) legend.innerHTML = '';
+    if (!A || !model) { box.textContent = '时间轴模块未加载'; return null; }
+    if (!model.total) { box.textContent = '还没有记录'; return model; }
+    box.title = model.text;
+    for (const tick of model.axis.ticks) {
+      const mark = document.createElement('i');
+      mark.className = 'tl-axis-tick';
+      mark.style.left = tick.left + '%';
+      const cap = document.createElement('span');
+      cap.textContent = tick.label;
+      mark.appendChild(cap);
+      box.appendChild(mark);
+    }
+    for (const bar of model.axis.bars) {
+      const seg = document.createElement('i');
+      seg.className = 'tl-axis-seg';
+      seg.style.left = bar.left + '%';
+      seg.style.width = bar.width + '%';
+      seg.style.background = bar.tone;
+      seg.title = bar.label + ' · ' + bar.count + ' 笔 · ' + A.formatSpan(bar.span);
+      box.appendChild(seg);
+    }
+    if (legend && model.traces.legend.length) {
+      for (const who of model.traces.legend) {
+        const row = document.createElement('span');
+        row.className = 'tl-who' + (who.fresh ? ' fresh' : '');
+        row.title = who.author + ' 留痕 ' + who.count + ' 处'
+          + (who.fresh ? ' · 近 24h ' + who.fresh : '');
+        const dot = document.createElement('i');
+        dot.style.background = who.tone;
+        const name = document.createElement('b');
+        name.textContent = who.author;
+        const n = document.createElement('span');
+        n.textContent = '×' + who.count + (who.fresh ? ' · 新 ' + who.fresh : '');
+        row.appendChild(dot);
+        row.appendChild(name);
+        row.appendChild(n);
+        legend.appendChild(row);
+      }
+    }
+    return model;
+  };
+
   UI.renderTimeline = function () {
     const T = U.plotTimeline;
     const box = document.getElementById('timelineList');
     UI.syncTraces();
+    UI.renderTimelineAxis();
     const btn = document.getElementById('btnTraceToggle');
     if (btn) btn.textContent = U.state.tracesOn === false ? '显示痕迹' : '隐藏痕迹';
     if (!box) return;
