@@ -237,3 +237,10 @@
 - [2026-10-18 01:16:10] [2026-10-18 01:1x] 工具坑两枚（bm-c 复工恢复窗实证）：①跨控制台渲染抄录的 UUID/id 字面量可与文件真值不等（GBK 管道显示无法分辨·本窗 cron 选择性恢复按手抄 id 比对三连 False、改按判别字段〔cron 表达式+prompt 标志词〕秒中）——cron/JSON 选择性恢复脚本一律按判别字段匹配，禁按手抄 id 字面量，入库用文件原生 id。②schtasks 任务 XML 的 Principal UserId 若为旧主机名 DOMAIN\user 形态（机器改名后）注册必败（「此帐户已安全标识符与任何委托不匹配」）——批量恢复前先扫 XML UserId，非 SID 形态先 -replace 成当前 SID 再 Register-ScheduledTask。
 ### User
 - [2026-10-18] **本机身份元组（memory.md §10 v2·L0 注入面唯一真值锚·CEO 记忆治理直令 2026-10-18 00:2x）**：machine_id=bm-c（Machine C·compute-node）·root=K:\Fluxgroup ·用户=Dasheng ·tailnet=100.123.74.104 ·硬件=RTX 3070 16GB+RAM 24GB ·本 L0=bm-c 单机注入面——他机身份条目禁驻留（发现即 verbatim 迁主题层·联合回灌已拆除 worker v1.9）·守门=HQ-MemoryBudgetGate 周期执法（v2 执法 50KB/120·预警 35KB/80）
+- [2026-12-02 18:10] 【git 新规生效·动手前必做】拉到最新后先跑 `Tools\git-setup.ps1`（macOS：`sh Tools/git-setup.sh`），退出码非 0 先修再干活。原因：`core.hooksPath` 是每个克隆的本地配置，git 不会分发；不装 = 体积门禁（>20MB 拦）、路径门禁（禁 `: * ? < > |`）、本地目录门禁（`_attic/_data` 不许新增）**全部失效**。
+  - 规则正文：`cph4/fleet/FLEET-GIT-RULES-v1.md`（一页）
+  - 条线：`LINES-v1.json`（11 条线，一个路径一个写者、一个仓库一个推送者；机检 `python Tools/fleet/lines_check.py`）
+  - 文件三区：`FILE-MANAGEMENT-v1.md`（A 进 git / B `_attic` `_data` `media` `build` 不进 / C `D:\FluxGroup-store`）
+  - 子仓单独算账：`python Tools/fleet/subrepo_probe.py`；**禁从旧镜像直推**（会造第二分叉）
+  - 删东西三步：先看 ReparsePoint（联接不是副本）→ 比文件数/字节 → `robocopy /L` 零差异；否则只准 Move 到 `_attic/trash/<日期>/`
+

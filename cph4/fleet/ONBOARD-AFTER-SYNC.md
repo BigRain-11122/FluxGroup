@@ -29,6 +29,22 @@
 2. 提交只 `git add` 点名的文件（工作树里常有他窗未提交的改动）。
 3. 推完把工作树删掉，别在仓里留 `_wt-*` 垃圾。
 
+## 第 -0.5 步：装本机 git 规则（2026-12-02 起 · 硬门）
+
+拉到最新之后、动手之前，**必须先装钩子**：
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File Tools\git-setup.ps1   # Windows
+    sh Tools/git-setup.sh                                                      # macOS
+
+为什么单列一步：`core.hooksPath` 是**每个克隆的本地配置**，git 不会随仓库分发。
+不装的话，体积门禁（>20MB 拦）、路径门禁（禁 `:` `*` `?`）、本地目录门禁（`_attic/_data` 不许新增）**全部失效**，
+你的提交和别人的提交都不受保护。
+
+脚本会逐项报 OK/FAIL：钩子路径 → 钩子必须 LF 且可执行 → 行尾口径 → 四份新规则文件在不在 → 条线自检 → 实地验证钩子会动。
+**退出码非 0 = 先修再干活。**
+
+规则正文：`cph4/fleet/FLEET-GIT-RULES-v1.md`（一页）；正身：`FILE-MANAGEMENT-v1.md` / `LINES-v1.json` / `NESTED-REPOS-v1.md`。
+
 ## 第 0 步：确认你是哪个工位
 
 | 机器 | 工位 id | 岗位书 |

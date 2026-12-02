@@ -29,3 +29,10 @@ CEO 说：**昨晚让你们（小钢炮）开始做硅基未来世界下面的 U
 - 回执：追加到 `cph4/fleet/memory/inbox/bm-a.md`，写「改了哪些文件 / 怎么跑 / 输出长什么样」
 
 ---
+- [2026-12-02 18:10] 【git 新规生效·动手前必做】拉到最新后先跑 `Tools\git-setup.ps1`（macOS：`sh Tools/git-setup.sh`），退出码非 0 先修再干活。原因：`core.hooksPath` 是每个克隆的本地配置，git 不会分发；不装 = 体积门禁（>20MB 拦）、路径门禁（禁 `: * ? < > |`）、本地目录门禁（`_attic/_data` 不许新增）**全部失效**。
+  - 规则正文：`cph4/fleet/FLEET-GIT-RULES-v1.md`（一页）
+  - 条线：`LINES-v1.json`（11 条线，一个路径一个写者、一个仓库一个推送者；机检 `python Tools/fleet/lines_check.py`）
+  - 文件三区：`FILE-MANAGEMENT-v1.md`（A 进 git / B `_attic` `_data` `media` `build` 不进 / C `D:\FluxGroup-store`）
+  - 子仓单独算账：`python Tools/fleet/subrepo_probe.py`；**禁从旧镜像直推**（会造第二分叉）
+  - 删东西三步：先看 ReparsePoint（联接不是副本）→ 比文件数/字节 → `robocopy /L` 零差异；否则只准 Move 到 `_attic/trash/<日期>/`
+

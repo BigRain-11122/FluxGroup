@@ -11,6 +11,9 @@
 
 1. 找仓库根：依次检查 `C:\Users\sjs20\Desktop\FluxGroup`、`C:\Fluxgroup\FluxGroup`、`K:\Fluxgroup\FluxGroup`、`D:\FluxGroup`；以存在 `Tools\fleet-nodes.json` 的目录为准。找不到就在本机搜 `fleet-nodes.json`（限 3 层）。**仍找不到不要停**：跳到第 2 节用原生命令做只读取证，回执写 `repo=MISSING` 并给出建议落仓路径；不要凭猜测改配置。
 2. `git -C <root> pull --ff-only`（超时/失败：继续用本地，记录）。
+2.5 **装本机 git 规则（2026-12-02 起为硬门）**：`Tools\git-setup.ps1`（Windows）/ `sh Tools/git-setup.sh`（macOS）。
+    钩子路径是每个克隆的本地配置，git 不会分发；不跑 = 体积/路径/本地目录三道门禁全失效。
+    脚本退出码非 0 时：先修，再干活；不许跳过。规则正文见 `cph4/fleet/FLEET-GIT-RULES-v1.md`。
 3. 读 `Tools\fleet-nodes.json`：用 `$env:COMPUTERNAME` 匹配 `host`（忽略大小写）得到 `id`；匹配不到用 `bm-` + 主机名小写（如 `bm-<host>`），并在回执里建议登记。**不要**直接改 `fleet-nodes.json`（多人并发写）。
 4. 读 `tailscale status --json` 的 `Self.HostName`、`Self.DNSName`、`MagicDNSSuffix`、`Self.TailscaleIPs`。
 
