@@ -1,0 +1,8 @@
+{"t": "2026-12-02", "line": "L10", "symptom": "把目录联接当成重复副本，robocopy /MIR 顺着链接永久删除 380GB 真实数据", "root": "判重只比了文件数与总字节，两者相同恰是联接的必然结果；删除走了不可回通道", "landed": "FILE-MANAGEMENT-v1.md §四 三步判重（ReparsePoint→字节→/L 干跑）+ 硬删前必须确认双胞胎独立存在于非联接路径"}
+{"t": "2026-12-02", "line": "L8", "symptom": ".git 里堆了 73.12GB 垃圾临时包 + 25.5 万松散对象，全机 git 操作长期变慢却无人发现", "root": "打包权独占给 RepoSlim 计划任务，但该任务被停用一个月，独占责任没有心跳检查", "landed": "RepoSlim 恢复为 Ready/S4U/D盘路径（每日 09:03）；StructureCheck(09:17) 每日报 .git 体积与 garbage 数"}
+{"t": "2026-12-02", "line": "L2", "symptom": "BigLife 与远端分叉：本机领先 1,277、落后 27,955，同一份人口数据两条历史", "root": "同一仓库有两个活写入者；数据仓分叉不能用 rebase 合并", "landed": "LINES-v1.json 一仓一推送者；subrepo_probe.py 每日报未推送/伪远程；双侧 bundle + archive/pre-fork-20261127 保底"}
+{"t": "2026-12-02", "line": "L9", "symptom": "自写的 pathspec 用反斜杠，git grep 静默返回 0 引用，据此判定 20 个目录零引用（真值相反）", "root": "把工具的空输出当成结论；没有先验证工具本身跑没跑", "landed": "RULES.md 铁律 3（结论必须有可复算证据）；repo_audit.py 修 GBK 解码并规定「扫 0 个文件=故障」"}
+{"t": "2026-12-02", "line": "L9", "symptom": "给 pre-commit 加的「_attic/_data 禁止入库」把自家归档动作也拦死", "root": "目录检查用了 --diff-filter=ACRM，把移动也当成新增", "landed": "目录检查改只用 A（新增）；路径检查保留 ACRM；两组相反样例实测（新增→拦、移动→放）"}
+{"t": "2026-12-02", "line": "L11", "symptom": "AI.md 仍写「七条业务线」并指向已删除的 house/BigHouse，任何 AI 进门都按旧世界干活", "root": "入口文档没有复核日期，组织变了它不变", "landed": "AI.md 重写 v3（一主营+3子公司）；本正典体系每条线带「下次复核」日期，canon_check 每日报过期"}
+{"t": "2026-12-02", "line": "L1", "symptom": "并行设计第一版把 21 个模块捆成 7 个分区，一个 owner 拿 4-5 个模块，违背「每个 AI 负责一个模块」", "root": "用人工分组代替写集边界；没先量「写集是否相交」", "landed": "PLAN.json v2 一模块一 owner；plan_check.py 查在飞上限/同机并行/写集相交/依赖环"}
+{"t": "2026-12-02", "line": "L6", "symptom": "把 GimmeAll 当独立项目另建 GitHub 仓，而 MiniGame 仓里本来就有它的目录", "root": "只看了本地嵌套仓的伪远程，没先查子公司仓的实际结构", "landed": "LINES L6 改为归属 MiniGame 仓；RULES.md 开线/建仓前先查现有结构"}
