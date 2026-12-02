@@ -11,10 +11,10 @@
 | # | 项 | 数据 | 判断 |
 |---|---|---|---|
 | F1 | 工作区体积 | **453.4 GB** | 其中 `_attic` 263.7G / `_data` 34.1G，均在仓内 |
-| F2 | `.git` 体积 | **104.6 GB**（清理前） | 见 F3-F5 |
-| F3 | `.git` 垃圾 | **73.12 GB / 8 个 tmp_pack** | 中断的 fetch/pack 残留，git 自己判为 garbage |
-| F4 | 松散对象 | **255,427 个 / 26.28 GiB** | 该打包却没人打包 |
-| F5 | 打包对象 | 238,196 / 5.16 GiB / 6 packs | 正常 |
+| F2 | `.git` 体积 | **104.6 GB → 4.7 GB**（治理后实测） | 见 F3-F5 |
+| F3 | `.git` 垃圾 | 73.12 GB / 8 个 tmp_pack → **0** | 已清，git 自判 garbage、无引用 |
+| F4 | 松散对象 | 255,427 个 / 26.28 GiB → **0 个 / 0** | 已 `git gc --prune=now` |
+| F5 | 打包对象 | 238,196 / 5.16 GiB / 6 packs → 236,759 / **4.70 GiB / 1 pack** | 已合并 |
 | F6 | 打包责任人 | `Tools/repo-slim.ps1` 是唯一打包点，**计划任务 FluxGroup-RepoSlim 已 Disabled**（末次运行 11-30） | **政策判给它的活，开关是关的——双事实打架** |
 | F7 | 分支 | `main` 落后 126；`work/resident-design-fix` 领先 118；`wt-c04/04b/05/06/07` 落后 **17,000+** | 本地 main 已成死分支；四个僵尸分支没人删 |
 | F8 | worktree | 1 个失效登记（经桌面联接指向 `.codely-cli/tmp/wt-reperm-r1065`） | 已 prune |
