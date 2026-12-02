@@ -54,7 +54,7 @@ def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     argv = list(sys.argv[1:] if argv is None else argv)
-    day = None
+    day, out = None, None
     for i, a in enumerate(argv):
         if a == "--day" and i + 1 < len(argv):
             try:
@@ -62,10 +62,15 @@ def main(argv=None):
             except ValueError:
                 print("✗ --day 需要整数")
                 return 2
+        elif a == "--out" and i + 1 < len(argv):
+            out = argv[i + 1]
     if day is None:
-        print("用法: cli.py behavior --day <day>")
+        print("用法: cli.py behavior --day <day> [--out <文件>]")
         return 2
-    s = derive(day)
+    if out is not None and not out.lower().endswith(".json"):
+        print("✗ --out 需要 .json 文件路径")
+        return 2
+    s = derive(day, out_path=out)
     print("行为派生完成：第 %d 天 · %d 条 intent → %s" % (day, s["total"], s["path"]))
     print("（派生文件，不进 git；消费契约见 docs/behavior-contract.md）")
     return 0

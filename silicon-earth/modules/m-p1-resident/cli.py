@@ -4,11 +4,13 @@
 
   python modules/m-p1-resident/cli.py show P0101    看一个人（身份/记忆/关系/今天该做什么）
   python modules/m-p1-resident/cli.py next P0101    只输出今天最该做的一件事
-  python modules/m-p1-resident/cli.py list [N]      列人（默认全部）
+  python modules/m-p1-resident/cli.py list [N]      列人（默认前 50；--all 看全量）
   python modules/m-p1-resident/cli.py stats         世界人口/记忆/关系总账
 
   python modules/m-p1-resident/cli.py derive        从事件流重建记忆
-  python modules/m-p1-resident/cli.py behavior --day <day>   为全体居民产出当日 intent（派生，不进 git）
+  python modules/m-p1-resident/cli.py behavior --day <day> [--out <文件.json>]
+                                                    为全体居民产出当日 intent（派生，不进 git）
+                                                    --out 指到临时目录可用于测试，默认写 data/behavior/
   python modules/m-p1-resident/cli.py bonds         从事件流重建关系
   python modules/m-p1-resident/cli.py merge         分区文件 → people.json
   python modules/m-p1-resident/cli.py split         people.json → 分区文件
@@ -57,7 +59,10 @@ def main(argv=None):
         print(agent.next_action(person, memories, bonds, people)["text"])
         return 0
     if cmd == "list":
-        return agent.list_people(int(rest[0]) if rest else None)
+        if "--all" in rest:
+            return agent.list_people(all_people=True)
+        n = [a for a in rest if a.isdigit()]
+        return agent.list_people(int(n[0]) if n else agent.LIST_DEFAULT_LIMIT)
     if cmd == "stats":
         return agent.stats()
     if cmd == "derive":

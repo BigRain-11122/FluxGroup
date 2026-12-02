@@ -61,6 +61,7 @@ def main():
         ("记忆单测", [os.path.join(HERE, "test_memory.py")]),
         ("关系单测", [os.path.join(HERE, "test_bonds.py")]),
         ("行为派生", [os.path.join(HERE, "test_behavior.py")]),
+        ("CLI 冒烟", [os.path.join(HERE, "test_cli.py")]),
         ("原子写回归", [os.path.join(HERE, "test_atomic.py")]),
         ("数据与规格闸", [CLI, "selftest"]),
         ("高强度压测", stress_args),

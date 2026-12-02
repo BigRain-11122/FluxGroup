@@ -252,6 +252,8 @@
     "next": "python modules/m-p1-resident/cli.py next P0101",
     "stats": "python modules/m-p1-resident/cli.py stats",
     "derive": "python modules/m-p1-resident/cli.py derive",
+    "behavior": "python modules/m-p1-resident/cli.py behavior --day <day> [--out <文件.json>]",
+    "list": "python modules/m-p1-resident/cli.py list [--all]",
     "test_quick": "python modules/m-p1-resident/tests/run_all.py --quick",
     "test_full": "python modules/m-p1-resident/tests/run_all.py",
     "test_stress": "python modules/m-p1-resident/tests/run_all.py --rounds 25 --people 600 --days 900 --seed 2"

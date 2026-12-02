@@ -382,6 +382,7 @@ LLM **只允许**做一件事：点开一个人时，让他说一句符合身份
 | I9 / I10 | 架构约束：`module.json` 的 writes 只含本模块；玩家规则见 `DECISIONS.md` D10 |
 | I11 | `tests/test_atomic.py`：6 写者 × 40 轮并发写，读者只读到完整 JSON、无遗留 .tmp |
 | 规格不漂移 | `tests/selftest.py`：spec.decision.rules 的 code 与顺序 == `agent.RULES` |
+| 命令面（D11） | `tests/test_cli.py`：帮助与错误码（--help=0 / 无参与未知命令=2 / 查无此人=1）、census 八模块可导入且入口可调用、`coverage --min 100`=1、`behavior --out` 只落临时目录、`list` 默认 50 人 |
 | 随机世界对账 | `tests/test_memory.py` / `test_bonds.py` / `tests/stress.py`：独立重算逐条比对 |
 | 对抗负控 | `tests/stress.py`：9 种坏数据必须被不变量检查抓住（含关系外键、重复对、负数计数） |
 | 真实数据等价 | `tests/stress.py`：真实事件重算记忆/关系 == 现有派生；12661 人全量推演多次一致 |

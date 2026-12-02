@@ -66,14 +66,18 @@ python modules/m-p1-resident/cli.py derive
 python modules/m-p1-resident/cli.py selftest
 ```
 
-### 测试四层（改代码/交活前至少跑 --quick）
+### 测试九层（改代码/交活前至少跑 --quick）
 
 | 层 | 命令 | 覆盖 |
 |---|---|---|
-| 快速 | `python modules/m-p1-resident/tests/run_all.py --quick` | 规则单测 + 记忆/关系单测 + 原子写 + 数据闸，约 5 秒 |
+| 快速 | `python modules/m-p1-resident/tests/run_all.py --quick` | 规则/跨度/记忆/关系/行为单测 + CLI 冒烟 + 原子写 + 数据闸，约 10 秒 |
 | 标准 | `python modules/m-p1-resident/tests/run_all.py` | 再加 5 轮随机世界压测 |
 | 高强度 | `... run_all.py --rounds 25 --people 600 --days 900 --seed 2` | 多轮、负控、8 线程并发、真实 12661 人全量 |
 | 只跑压测 | `python modules/m-p1-resident/tests/stress.py --rounds 20` | 随机世界对账 + 九种坏数据负控 + 真实派生等价 |
+
+九层顺序：规则 → 跨度 → 记忆 → 关系 → 行为派生 → **CLI 冒烟** → 原子写 → 数据与规格闸 → 高强度压测。
+CLI 冒烟（`tests/test_cli.py`）盯的是整条命令面：帮助/错误码、census 八模块可导入、
+coverage 门槛返回码、`behavior --out` 能落临时目录、`list` 默认 50 人不刷屏。
 
 **判据**：`selftest` rc=0 且 `run_all.py` rc=0。测试全程只读真实数据，写入只发生在临时目录。
 

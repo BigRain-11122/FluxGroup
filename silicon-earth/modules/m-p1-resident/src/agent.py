@@ -23,6 +23,7 @@ from store import load_json, load_memories  # noqa: E402
 
 KIND = {"given": "被给予", "taken": "被拿走", "kept": "留下", "lost": "丢失"}
 REPAY_WINDOW = 30  # 天：最近一个月受过人好处，就会想着还
+LIST_DEFAULT_LIMIT = 50  # list 默认只打前 50 人（全量加 --all）
 
 # 记忆跨度 → 他能往回看几天（None = 不截断）。
 # 口径：age = 当下日 - 记忆日；age <= 该值才看得见（当天为 age=0）。
@@ -334,17 +335,28 @@ def show(pid):
     return 0
 
 
-def list_people(limit=None):
+def list_people(limit=LIST_DEFAULT_LIMIT, all_people=False):
+    """列人。默认只打前 LIST_DEFAULT_LIMIT 人（一万两千行直接刷屏，等于没有输出）；
+    要全量传 all_people=True（cli.py list --all）。"""
     people, memories, _, rname = load_all()
-    print("%d 个人：" % len(people))
     cnt = {}
     for m in memories:
         cnt[m["person_id"]] = cnt.get(m["person_id"], 0) + 1
-    rows = people if not limit else people[:limit]
+    total = len(people)
+    if all_people:
+        rows, shown = people, total
+        head = "%d 个人（全量）：" % total
+    else:
+        n = limit if isinstance(limit, int) and limit > 0 else LIST_DEFAULT_LIMIT
+        rows, shown = people[:n], min(n, total)
+        head = "%d 个人（显示前 %d，全量加 --all）：" % (total, shown)
+    print(head)
     for p in rows:
         print("  %s  %-10s %-6s 记忆 %d 条" % (
             p.get("id"), p.get("called", ""), rname.get(p.get("region_id"), "?"),
             cnt.get(p.get("id"), 0)))
+    if shown < total:
+        print("  ... 另有 %d 人未显示（cli.py list --all 看全量）" % (total - shown))
     return 0
 
 
@@ -394,7 +406,10 @@ def main():
         print("用法: agent.py <P0101> | --list [N] | --stats")
         return 2
     if args[0] == "--list":
-        return list_people(int(args[1]) if len(args) > 1 else None)
+        rest = args[1:]
+        if "--all" in rest:
+            return list_people(all_people=True)
+        return list_people(int(rest[0]) if rest else LIST_DEFAULT_LIMIT)
     if args[0] == "--stats":
         return stats()
     return show(args[0])
