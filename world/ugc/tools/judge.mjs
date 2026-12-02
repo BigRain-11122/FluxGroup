@@ -101,6 +101,9 @@ function runTests() {
 
 const contract = checkContract();
 const test = runTests();
+const unitDir = path.join(ROOT, 'test', 'unit');
+let unitFiles = 0;
+try { unitFiles = fs.readdirSync(unitDir).filter(f => f.endsWith('.mjs')).length; } catch { }
 
 let verdict = 'PASS';
 if (!test.ok) verdict = 'FAIL';
@@ -109,7 +112,7 @@ else if (!contract.ok) verdict = 'BLOCK';
 if (JSON_OUT) {
   console.log(JSON.stringify({
     verdict, level: levelArg, testOk: test.ok, failed: test.failed,
-    contractOk: contract.ok, removed: contract.removed, added: contract.added
+    contractOk: contract.ok, removed: contract.removed, added: contract.added, unitFiles
   }));
 } else {
   console.log(`判定 ${verdict}（${levelArg}）`);

@@ -198,6 +198,7 @@ try {
     const backupDir = backup(ts);
     const hashBefore = stateHash();
     const protBefore = protectedHash();
+    const unitBefore = (() => { try { return fs.readdirSync(path.join(ROOT, 'test', 'unit')).filter(f => f.endsWith('.mjs')).length; } catch { return 0; } })();
     log({ event: 'start', module: mod.id, brief: briefs[briefs.length - 1], backup: backupDir });
 
     const outFile = path.join(RUNS, `run-${ts}.out.log`);
@@ -226,6 +227,14 @@ try {
       log({ event: 'reject', module: mod.id, reason: 'tamper-protected' });
       fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
         `## 检测到篡改裁判文件 ${ts}\n- 模块 ${mod.id}\n- 受保护文件被修改（judge/测试/基线/常量）\n- 已回滚\n\n`, 'utf8');
+      break;
+    }
+
+    // 反退化闸：本轮不得删除已有测试
+    const unitAfter = (() => { try { return fs.readdirSync(path.join(ROOT, 'test', 'unit')).filter(f => f.endsWith('.mjs')).length; } catch { return 0; } })();
+    if (unitAfter < unitBefore) {
+      restore(backupDir);
+      log({ event: 'reject', module: mod.id, reason: 'tests-removed' });
       break;
     }
 
