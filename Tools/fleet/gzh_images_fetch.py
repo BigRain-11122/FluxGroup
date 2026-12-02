@@ -64,6 +64,8 @@ TOPIC_EN = (
     ("车顶", "car roof paint"), ("门板", "car door panel paint"),
     ("雨刮", "windshield wiper"), ("后视镜", "car mirror"),
     ("仪表", "car instrument cluster"), ("氛围灯", "car ambient light"),
+    ("深色模式", "dark mode interface"), ("深色", "dark theme screen"),
+    ("图标", "interface icons"), ("菜单", "menu interface"),
     ("HUD", "head up display car"), ("抬头显示", "head up display car"),
     ("工厂", "car factory assembly line"), ("产线", "car production line"),
     ("零件", "car parts"), ("螺丝", "screw bolt metal"),
