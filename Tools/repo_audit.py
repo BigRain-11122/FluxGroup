@@ -63,7 +63,10 @@ SELF = os.path.abspath(__file__)
 
 def _git(*args):
     try:
-        p = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True)
+        # Windows 默认 GBK 解码 git 的 UTF-8 路径会抛 UnicodeDecodeError，
+        # 异常发生在读取线程里 → 整个扫描静默归零（2026-12-02 实锚）。
+        p = subprocess.run(["git", "-C", ROOT, *args], capture_output=True,
+                           text=True, encoding="utf-8", errors="replace")
         return p.stdout.splitlines() if p.returncode == 0 else []
     except Exception:                                  # noqa: BLE001
         return []
@@ -300,7 +303,8 @@ def last_commit_days(rel):
     """
     try:
         p = subprocess.run(["git", "-C", ROOT, "log", "-1", "--format=%ct", "--", rel],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
         ts = int((p.stdout or "0").strip() or 0)
     except Exception:                                  # noqa: BLE001
         ts = 0

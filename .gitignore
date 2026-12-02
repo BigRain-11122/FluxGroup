@@ -390,16 +390,21 @@ Tools/housing/.state/
 cph4/fleet/*.lock
 cph4/fleet/social/*.lock
 
-# ±¾µØ´óÄ¿Â¼/¸ôÀë¼ş£¨²»Èë¿â£©
+# æœ¬åœ°å¤§ç›®å½•/éš”ç¦»ä»¶ï¼ˆä¸å…¥åº“ï¼‰
 build/
 AndroidToolchain/
 FamilyBuild_CAR/
 car-ports/
 _quarantine_3D_20261201/
 
-# Íâ²¿É¢Âä¼şÍ³Ò»ÊÕÄÉ£¨²»Èë¿â£©
+# å¤–éƒ¨æ•£è½ä»¶ç»Ÿä¸€æ”¶çº³ï¼ˆä¸å…¥åº“ï¼‰
 _attic/
 
-# Íâ²¿×Ê²ú/ÔËĞĞÊ±Í³Ò»ÊÕÄÉ£¨²»Èë¿â£»½ûÔÚ¸ùÅÜ git clean -xdf£©
+# å¤–éƒ¨èµ„äº§/è¿è¡Œæ—¶ç»Ÿä¸€æ”¶çº³ï¼ˆä¸å…¥åº“ï¼›ç¦åœ¨æ ¹è·‘ git clean -xdfï¼‰
 _data/
 _apps/
+# 2026-12-02 main repo convergence: media outputs stay local only (REPO-MAP S3)
+media/silicon-earth/
+media/style-recon-20261130/
+cph4/fleet/h3-local-test/outbound/
+docs/.t0-row.txt
