@@ -8,6 +8,9 @@
 - **怎么验**：`python modules/m-p1-resident/cli.py selftest`
 - **下一步**：LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列
 
+> **设计怎么读**：`AGENT-DESIGN.md`（AI 阅读版白皮书）+ `spec/agent-spec.json`（机器可读规格）。
+> 实现与规格冲突时，先改代码与 `tests/selftest.py`，再同步两处文档；selftest 会拦漂移。
+
 ## 一个人有七个面（不是「有职业的人」）
 
 | 面 | 字段 | 含义 |

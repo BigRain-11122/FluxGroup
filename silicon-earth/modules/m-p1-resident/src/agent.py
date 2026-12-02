@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""m-p1-resident · 居民智能体 v1.0
+"""m-p1-resident · 居民智能体 v1.1
 
 三件事，全部确定性、可复算、不调模型：
   看   show / list / stats   —— 一个人被记住了多少、缺了哪段、认不出谁
@@ -7,8 +7,11 @@
   做   （写世界由 m-w2-clock / tools/act.py 负责，本模块只读事件流）
 
 为什么 next 是规则不是 LLM：
-  一万两千人的世界，按人上模型一天就是数万美元（见 DESIGN/WORLD-REFERENCES-v1）。
+  一万两千人的世界，按人上模型一天就是数万美元（DESIGN/WORLD-REFERENCES-v1）。
   规则版先立住「因为什么做什么」，模型只做锦上添花的那一句。
+
+**本文件的 RULES 是设计规格的可执行版**：顺序、条件、输出与
+`spec/agent-spec.json` 的 decision.rules 一一对应，`tests/selftest.py` 会校验两边不许漂移。
 """
 import os
 import sys
@@ -20,6 +23,47 @@ from store import load_json, load_memories  # noqa: E402
 
 KIND = {"given": "被给予", "taken": "被拿走", "kept": "留下", "lost": "丢失"}
 REPAY_WINDOW = 30  # 天：最近一个月受过人好处，就会想着还
+
+# 规则表：order 越小越优先；命中第一条即停止。
+# condition 是给人和 AI 读的自然语言；真正执行在 _EVAL 里，一码一函数。
+RULES = [
+    {
+        "order": 1,
+        "code": "find_unrecognized",
+        "condition": "存在 kind=lost 且 unrecognized 非空的记忆；取 (day,id) 最大的一条",
+        "output": "去找{who}，确认自己有没有认错人。",
+    },
+    {
+        "order": 2,
+        "code": "repay",
+        "condition": "收到过 help/teach（b=本人）且 last_day >= 全局最新记忆日 - 30；取 (last_day,a) 最大的一条",
+        "output": "去还{who}一次；第 {day} 天的事，还没还。",
+    },
+    {
+        "order": 3,
+        "code": "write_down",
+        "condition": "memory_span == 记不住",
+        "output": "趁还记得，把今天的事写下来——明天可能就不认得了。",
+    },
+    {
+        "order": 4,
+        "code": "seek_company",
+        "condition": "needs 含 陪伴",
+        "output": "去{place}找个人待一会儿。",
+    },
+    {
+        "order": 5,
+        "code": "recharge",
+        "condition": "needs 含 算力/温度/带宽（按此顺序取第一个命中的）",
+        "output": "去{place}换一点{need}。",
+    },
+    {
+        "order": 6,
+        "code": "unfinished",
+        "condition": "默认（没有更急的事）",
+        "output": "回到{block}，把「{unfinished}」往前推一步。",
+    },
+]
 
 
 def load_all():
@@ -42,50 +86,6 @@ def memories_of(pid, memories):
     return [m for m in memories if m.get("person_id") == pid]
 
 
-def next_action(person, memories, bonds, people):
-    """返回 {"code", "text"}；同样输入永远同样输出。"""
-    mine = memories_of(person["id"], memories)
-
-    # 1 最疼的：丢过记忆，还认不出人
-    lost = [m for m in mine if m.get("kind") == "lost" and m.get("unrecognized")]
-    if lost:
-        last = max(lost, key=lambda m: (m.get("day", 0), m.get("id", "")))
-        who = _who(people, last["unrecognized"])
-        name = (who or {}).get("called") or last["unrecognized"]
-        return {"code": "find_unrecognized",
-                "text": "去找%s，确认自己有没有认错人。" % name}
-
-    # 2 最近受过谁的好处：去还
-    received = [b for b in bonds if b.get("b") == person["id"] and b.get("last_day", 0) > 0]
-    if received:
-        last = max(received, key=lambda b: (b.get("last_day", 0), b.get("a", "")))
-        if last["last_day"] >= _latest_day(memories) - REPAY_WINDOW:
-            who = _who(people, last["a"])
-            name = (who or {}).get("called") or last["a"]
-            return {"code": "repay",
-                    "text": "去还%s一次；第 %d 天的事，还没还。" % (name, last["last_day"])}
-
-    # 3 记得住的人怕忘，记不住的人先写下来
-    if person.get("memory_span") == "记不住":
-        return {"code": "write_down",
-                "text": "趁还记得，把今天的事写下来——明天可能就不认得了。"}
-
-    # 4 需求决定去向
-    needs = person.get("needs") or []
-    if "陪伴" in needs:
-        return {"code": "seek_company",
-                "text": "去%s找个人待一会儿。" % _place(person)}
-    for need in ("算力", "温度", "带宽"):
-        if need in needs:
-            return {"code": "recharge",
-                    "text": "去%s换一点%s。" % (_place(person), need)}
-
-    # 5 没有急事：回到那件未了的事
-    return {"code": "unfinished",
-            "text": "回到%s，把「%s」往前推一步。" % (person.get("block") or _place(person),
-                                                    person.get("unfinished") or "那件事")}
-
-
 def _latest_day(memories):
     days = [int(m.get("day") or 0) for m in memories]
     return max(days) if days else 0
@@ -93,6 +93,76 @@ def _latest_day(memories):
 
 def _place(person):
     return person.get("block") or person.get("region_id") or "城里"
+
+
+# ---------- 规则实现：一条规则一个函数，返回文字或 None ----------
+
+def _r_find_unrecognized(person, mine, memories, bonds, people):
+    lost = [m for m in mine if m.get("kind") == "lost" and m.get("unrecognized")]
+    if not lost:
+        return None
+    last = max(lost, key=lambda m: (m.get("day", 0), m.get("id", "")))
+    who = _who(people, last["unrecognized"])
+    name = (who or {}).get("called") or last["unrecognized"]
+    return "去找%s，确认自己有没有认错人。" % name
+
+
+def _r_repay(person, mine, memories, bonds, people):
+    received = [b for b in bonds if b.get("b") == person["id"] and b.get("last_day", 0) > 0]
+    if not received:
+        return None
+    last = max(received, key=lambda b: (b.get("last_day", 0), b.get("a", "")))
+    if last["last_day"] < _latest_day(memories) - REPAY_WINDOW:
+        return None
+    who = _who(people, last["a"])
+    name = (who or {}).get("called") or last["a"]
+    return "去还%s一次；第 %d 天的事，还没还。" % (name, last["last_day"])
+
+
+def _r_write_down(person, mine, memories, bonds, people):
+    if person.get("memory_span") == "记不住":
+        return "趁还记得，把今天的事写下来——明天可能就不认得了。"
+    return None
+
+
+def _r_seek_company(person, mine, memories, bonds, people):
+    if "陪伴" in (person.get("needs") or []):
+        return "去%s找个人待一会儿。" % _place(person)
+    return None
+
+
+def _r_recharge(person, mine, memories, bonds, people):
+    for need in ("算力", "温度", "带宽"):
+        if need in (person.get("needs") or []):
+            return "去%s换一点%s。" % (_place(person), need)
+    return None
+
+
+def _r_unfinished(person, mine, memories, bonds, people):
+    return "回到%s，把「%s」往前推一步。" % (
+        person.get("block") or _place(person),
+        person.get("unfinished") or "那件事",
+    )
+
+
+_EVAL = {
+    "find_unrecognized": _r_find_unrecognized,
+    "repay": _r_repay,
+    "write_down": _r_write_down,
+    "seek_company": _r_seek_company,
+    "recharge": _r_recharge,
+    "unfinished": _r_unfinished,
+}
+
+
+def next_action(person, memories, bonds, people):
+    """按 RULES 顺序取第一条命中的规则；同样输入永远同样输出。"""
+    mine = memories_of(person["id"], memories)
+    for rule in RULES:
+        text = _EVAL[rule["code"]](person, mine, memories, bonds, people)
+        if text:
+            return {"code": rule["code"], "text": text}
+    raise AssertionError("规则表没有兜底：%s" % person.get("id"))
 
 
 def show(pid):

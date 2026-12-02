@@ -14,7 +14,7 @@
 | 世界 | `m-w2-clock` | 时间与事件 | usable | modules/m-w2-clock/data/time.json<br>modules/m-w2-clock/data/events.jsonl<br>modules/m-w2-clock/engine.py<br>modules/m-w2-clock/intervene.py | 从一天一条升级为八拍一日 |
 | 世界 | `m-w3-settle` | 状态结算 | usable | modules/m-w3-settle/data/state.json<br>modules/m-w3-settle/settle.py | 把年龄/人口变化也纳入结算 |
 | 世界 | `m-w4-history` | 历史与纪年 | empty | modules/m-w4-history/data/history.json | 先做「纪年」：一件大事之前的都归旧纪 |
-| 人 | `m-p1-resident` | 居民智能体 | usable | modules/m-p1-resident/data/people.json<br>modules/m-p1-resident/data/regions/<br>modules/m-p1-resident/data/seed.json<br>modules/m-p1-resident/data/memory.json<br>modules/m-p1-resident/data/bonds.json<br>modules/m-p1-resident/data/origin-map.json<br>modules/m-p1-resident/data/people.seed27.json<br>modules/m-p1-resident/cli.py<br>modules/m-p1-resident/src/<br>modules/m-p1-resident/tests/ | LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列 |
+| 人 | `m-p1-resident` | 居民智能体 | usable | modules/m-p1-resident/data/people.json<br>modules/m-p1-resident/data/regions/<br>modules/m-p1-resident/data/seed.json<br>modules/m-p1-resident/data/memory.json<br>modules/m-p1-resident/data/bonds.json<br>modules/m-p1-resident/data/origin-map.json<br>modules/m-p1-resident/data/people.seed27.json<br>modules/m-p1-resident/cli.py<br>modules/m-p1-resident/README.md<br>modules/m-p1-resident/MODULE.md<br>modules/m-p1-resident/AGENT-DESIGN.md<br>modules/m-p1-resident/spec/<br>modules/m-p1-resident/src/<br>modules/m-p1-resident/tests/ | LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列 |
 | 镜 | `m-r1-intake` | 现实采集 | empty | modules/m-r1-intake/data/raw.jsonl | 先做手工录入版 |
 | 镜 | `m-r2-translate` | 翻译规则 | empty | modules/m-r2-translate/data/rules.json | 先定 20 条对照 |
 | 表现 | `m-v1-globe` | 地球渲染 | empty | modules/m-v1-globe/src/ | 复用 CityWeb 的 three.js 栈 |

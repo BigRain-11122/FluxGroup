@@ -120,6 +120,24 @@ def main():
     rc, out = run_cli("show", p0["id"])
     check("show 可用", rc == 0 and "未了的事" in out and "记忆" in out)
 
+    # 7 设计规格与实现不许漂移
+    spec_path = os.path.join(MODULE, "spec", "agent-spec.json")
+    spec = load_json(spec_path, {}) or {}
+    check("设计规格存在", bool(spec.get("spec_version")), spec.get("spec_version", ""))
+    spec_codes = [r.get("code") for r in (spec.get("decision", {}) or {}).get("rules", [])]
+    impl_codes = [r["code"] for r in agent.RULES]
+    check("规格规则 == 实现规则（含顺序）", spec_codes == impl_codes, " / ".join(impl_codes))
+    schema = load_json(os.path.join(paths.ROOT, "CONTRACTS", "world.schema.json"), {}) or {}
+    defs = schema.get("definitions", {})
+    want_req = (defs.get("person", {}) or {}).get("required", [])
+    got_req = (spec.get("entity", {}) or {}).get("required", [])
+    check("规格必填字段 == 契约", set(want_req) == set(got_req), "、".join(got_req))
+    want_kind = set(((defs.get("memory", {}) or {}).get("properties", {})
+                     .get("kind", {}) or {}).get("enum", []))
+    got_kind = set((spec.get("memory", {}) or {}).get("kinds", {}).keys())
+    check("规格记忆种类 == 契约", want_kind == got_kind, "、".join(sorted(got_kind)))
+    check("设计白皮书存在", os.path.exists(os.path.join(MODULE, "AGENT-DESIGN.md")))
+
     print("")
     if FAILS:
         print("未通过：%d 项 · %s" % (len(FAILS), "、".join(FAILS)))

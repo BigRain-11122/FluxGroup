@@ -35,7 +35,10 @@
 ```
 m-p1-resident/
 ├── README.md          ← 你在读的这一页（接手先读）
-├── MODULE.md          ← 规格：七个面 / 数据源与派生 / 铁律 / 命令
+├── AGENT-DESIGN.md    ← 设计白皮书（AI 阅读版：公理/感知/记忆/决策/不变量）
+├── spec/
+│   └── agent-spec.json ← 机器可读规格（规则顺序、字段、验收映射）
+├── MODULE.md          ← 模块规格：七个面 / 数据源与派生 / 铁律 / 命令
 ├── module.json        ← 机器读的模块声明（writes 边界）
 ├── cli.py             ← 唯一入口
 ├── src/
