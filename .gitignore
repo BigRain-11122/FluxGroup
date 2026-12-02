@@ -396,3 +396,10 @@ AndroidToolchain/
 FamilyBuild_CAR/
 car-ports/
 _quarantine_3D_20261201/
+
+# 外部散落件统一收纳（不入库）
+_attic/
+
+# 外部资产/运行时统一收纳（不入库；禁在根跑 git clean -xdf）
+_data/
+_apps/
