@@ -16,6 +16,7 @@ function Add-Block($title, $cmd) {
 }
 
 Add-Block '条线自洽（lines_check）' 'python Tools/fleet/lines_check.py'
+Add-Block '增量体检（未登记仓/周增体积/文档失效）' 'python Tools/fleet/increment_probe.py --days 7 --write'
 Add-Block '子仓（subrepo_probe）' 'python Tools/fleet/subrepo_probe.py'
 Add-Block '.git 体积' 'git count-objects -vH | Select-String "count:|size:|in-pack:|garbage:"'
 

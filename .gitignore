@@ -413,3 +413,5 @@ docs/.t0-row.txt
 # 每日体检产物（生成物，不进 git）
 cph4/fleet/STRUCTURE-CHECK.md
 cph4/fleet/SUBREPO-STATUS.md
+# 增量体检报告（生成物）
+cph4/fleet/INCREMENT-STATUS.md
