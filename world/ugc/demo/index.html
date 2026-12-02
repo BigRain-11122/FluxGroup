@@ -27,8 +27,8 @@
 
     <div class="top-actions">
       <select id="tpl" title="载入模板">
-        <option value="blank">空白地块</option>
-        <option value="cross" selected>十字街区</option>
+        <option value="blank" selected>空白地块</option>
+        <option value="cross">十字街区</option>
         <option value="residential">住宅区</option>
         <option value="park">公园</option>
         <option value="commercial">商业街</option>
@@ -90,7 +90,8 @@
           <button id="btnExport">生成 JSON</button>
           <button id="btnWorldCenter" title="把世界视图相机居中到当前地块编号">世界里居中</button>
         </div>
-        <textarea id="json" readonly placeholder="点「生成 JSON」"></textarea>
+        <!-- 不能是 readonly：btnImport 读的就是这个框，只读等于把"导入别人分享的地块"这条路堵死 -->
+        <textarea id="json" placeholder="点「生成 JSON」，或把别人分享的地块 JSON 粘进来再点「导入 JSON」"></textarea>
         <div class="row">
           <button id="btnImport">导入 JSON</button>
           <button id="btnClear">清空地块</button>
@@ -153,8 +154,29 @@
         <div class="orders">
           <div class="row">
             <button id="btnOrderScan" class="primary">重扫开单</button>
-            <button id="btnOrderClaim">领一单</button>
+            <button id="btnOrderClaim">一键领单</button>
           </div>
+          <div id="orderFilters" class="order-filters">
+            <button class="order-chip on" data-order-status="all">全部</button>
+            <button class="order-chip" data-order-status="open">待领</button>
+            <button class="order-chip" data-order-status="claimed">在办</button>
+            <button class="order-chip" data-order-status="done">已付</button>
+            <button class="order-chip" data-order-status="mine">我的</button>
+          </div>
+          <div class="row order-picks">
+            <select id="orderKind" class="order-select" title="订单类型">
+              <option value="all">全部类型</option>
+              <option value="deadend">断头路</option>
+              <option value="vacant">空地</option>
+            </select>
+            <select id="orderSort" class="order-select" title="排序">
+              <option value="reward">赏格优先</option>
+              <option value="id">编号升序</option>
+              <option value="newest">最新优先</option>
+              <option value="kind">按类型</option>
+            </select>
+          </div>
+          <div id="orderGaps" class="order-gaps">—</div>
           <div id="orderStats" class="order-stats">—</div>
           <div id="orderList" class="order-list">还没有订单 · 点「重扫开单」</div>
         </div>
@@ -307,6 +329,7 @@
 <script src="js/plot-visitor.js"></script>
 <script src="js/plot-guestbook.js"></script>
 <script src="js/plot-orders.js"></script>
+<script src="js/plot-order-board.js"></script>
 <script src="js/edit.js"></script>
 <script src="js/world-tiles.js"></script>
 <script src="js/world-view.js"></script>

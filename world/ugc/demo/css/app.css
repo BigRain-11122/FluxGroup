@@ -347,6 +347,19 @@ body.no-compass #compass{display:none}
 .order-act{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line2);border-radius:5px;
   color:var(--txt);font-size:10px;padding:1px 6px;cursor:pointer}
 .order-act:disabled{opacity:.55;cursor:default}
+.order-act.primary{border-color:#2f7f79;color:#a8f3ee}
+
+/* 订单板筛选 · 缺口摘要（M16） */
+.order-filters{display:flex;flex-wrap:wrap;gap:4px}
+.order-chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+  color:var(--dim);font-size:10px;padding:1px 8px;cursor:pointer}
+.order-chip.on{border-color:#2f7f79;color:#a8f3ee}
+.order-picks .order-select{flex:1 1 auto;min-width:0;background:var(--panel2);
+  border:1px solid var(--line2);border-radius:6px;color:var(--txt);font-size:10.5px;padding:2px 4px}
+.order-gaps{font-size:10.5px;color:var(--dim);background:var(--panel2);
+  border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.order-row.mine b{color:#8be9a0}
+.order-more{font-size:10px;color:var(--dim);padding:2px 0 0;text-align:right}
 
 /* 门牌页 · 访客视角（M14） */
 .visitor-page{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;

@@ -27,7 +27,9 @@
     UI.loadFlow();
 
     const restored = U.io.loadLocal();
-    if (!restored) UI.applyTemplate('cross');
+    // 首屏给空地块：入世三步的第一步必须由玩家自己完成
+    // （载入"十字街区"会让"放置 3 件"一开局就打勾，新手第一个动作变成"提交别人的作品"）
+    if (!restored) UI.applyTemplate('blank');
 
     // 首次进入：把素材栏摊开（新手 3 分钟内要看到"有东西可拿"），之后记住用户的选择
     let drawerPref = null;
@@ -874,6 +876,22 @@
     const btnOrderClaim = document.getElementById('btnOrderClaim');
     if (btnOrderClaim) btnOrderClaim.onclick = function () { UI.claimNextOrder(); };
 
+    // M16：订单板筛选（状态 chip / 类型 / 排序）
+    const orderFilters = document.getElementById('orderFilters');
+    if (orderFilters) orderFilters.addEventListener('click', function (e) {
+      const chip = e.target && e.target.closest ? e.target.closest('[data-order-status]') : null;
+      if (!chip || !orderFilters.contains(chip)) return;
+      UI.setOrderFilter('status', chip.getAttribute('data-order-status'));
+    });
+    const orderKind = document.getElementById('orderKind');
+    if (orderKind) orderKind.addEventListener('change', function () {
+      UI.setOrderFilter('kind', orderKind.value);
+    });
+    const orderSort = document.getElementById('orderSort');
+    if (orderSort) orderSort.addEventListener('change', function () {
+      UI.setOrderFilter('sort', orderSort.value);
+    });
+
     // M13：时间线 / 前任痕迹开关
     const btnTrace = document.getElementById('btnTraceToggle');
     if (btnTrace) btnTrace.onclick = function () { UI.toggleTraces(); };
@@ -1431,43 +1449,105 @@
     return r;
   };
 
+  // M16：筛选状态单一来源（只活在内存，不写 localStorage，也不写地块 JSON）
+  UI.orderFilters = { status: 'all', kind: 'all', sort: 'reward' };
+  UI.orderPageSize = 10;
+
+  UI.orderBoardModel = function () {
+    const OB = U.plotOrderBoard;
+    if (!OB) return null;
+    const board = UI.orders;
+    const all = board && typeof board.dump === 'function' ? board.dump() : [];
+    const f = UI.orderFilters;
+    return OB.gapList(all, {
+      status: f.status,
+      kind: f.kind,
+      sort: f.sort,
+      q: f.q,
+      minReward: f.minReward,
+      maxReward: f.maxReward,
+      limit: UI.orderPageSize,
+      player: UI.ringAuthor()
+    });
+  };
+
+  UI.setOrderFilter = function (name, value) {
+    const f = UI.orderFilters;
+    if (name === 'status') f.status = typeof value === 'string' && value ? value : 'all';
+    else if (name === 'kind') f.kind = typeof value === 'string' && value ? value : 'all';
+    else if (name === 'sort') f.sort = typeof value === 'string' && value ? value : 'reward';
+    UI.renderOrders();
+    return f;
+  };
+
+  UI.syncOrderFilters = function () {
+    const f = UI.orderFilters;
+    const box = document.getElementById('orderFilters');
+    if (box) {
+      const chips = box.querySelectorAll('[data-order-status]');
+      for (let i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('on', chips[i].getAttribute('data-order-status') === f.status);
+      }
+    }
+    const kind = document.getElementById('orderKind');
+    if (kind) kind.value = f.kind;
+    const sort = document.getElementById('orderSort');
+    if (sort) sort.value = f.sort;
+  };
+
   UI.renderOrders = function () {
     const O = U.plotOrders;
+    const OB = U.plotOrderBoard;
     const board = UI.orders;
     const box = document.getElementById('orderList');
     const statsEl = document.getElementById('orderStats');
+    const gapsEl = document.getElementById('orderGaps');
     if (!box || !O || !board) return;
-    const s = board.stats();
+    UI.syncOrderFilters();
+    const s = OB ? OB.summary(board, { player: UI.ringAuthor() }) : board.stats();
     if (statsEl) statsEl.textContent = '待领 ' + s.open + ' · 在办 ' + s.claimed
-      + ' · 已付 ' + s.rewards.paid + ' 赏';
+      + ' · 已付 ' + (s.rewards ? s.rewards.paid : 0) + ' 赏';
+    if (!OB) {
+      if (gapsEl) gapsEl.textContent = '订单板 UI 模块未加载';
+      box.textContent = '订单板 UI 模块未加载';
+      return;
+    }
+    const page = UI.orderBoardModel();
+    if (gapsEl) {
+      gapsEl.textContent = '缺口 ' + s.gaps + ' · 赏池 ' + s.rewards.open + ' · ' + page.filterText;
+    }
     box.innerHTML = '';
-    const rows = board.list({ status: ['open', 'claimed'], limit: 8 });
-    if (!rows.length) { box.textContent = '还没有订单 · 点「重扫开单」'; return; }
-    for (const o of rows) {
-      const row = document.createElement('div');
-      row.className = 'order-row ' + o.status;
+    if (!page.rows.length) {
+      const clean = page.filters.status === 'all' && page.filters.kind === 'all' && !page.filters.q;
+      box.textContent = clean ? '还没有订单 · 点「重扫开单」' : '当前筛选没有订单 · 换一个筛选试试';
+      return;
+    }
+    for (const row of page.rows) {
+      const el = document.createElement('div');
+      el.className = 'order-row ' + row.status + (row.mine ? ' mine' : '');
       const tag = document.createElement('b');
-      tag.textContent = o.kind === 'deadend' ? '断头路' : '空地';
+      tag.textContent = row.kindLabel;
       const txt = document.createElement('span');
       txt.className = 'order-target';
-      txt.textContent = o.target + ' · 赏 ' + o.reward
-        + (o.status === 'claimed' ? ' · @' + o.claimedBy : '');
-      row.appendChild(tag);
-      row.appendChild(txt);
+      txt.textContent = row.target + ' · 赏 ' + row.reward
+        + (row.claimedBy ? ' · @' + row.claimedBy : '');
       const act = document.createElement('button');
-      act.className = 'order-act';
-      if (o.status === 'open') {
-        act.textContent = '领';
-        act.onclick = function () { UI.claimOrder(o.id); };
-      } else if (o.claimedBy === UI.ringAuthor()) {
-        act.textContent = '交付';
-        act.onclick = function () { UI.deliverOrder(o.id); };
-      } else {
-        act.textContent = '在办';
-        act.disabled = true;
-      }
-      row.appendChild(act);
-      box.appendChild(row);
+      act.className = 'order-act' + (row.action.code === 'claim' ? ' primary' : '');
+      act.textContent = row.action.label;
+      act.disabled = !row.action.enabled;
+      if (row.action.code === 'claim') act.onclick = function () { UI.claimOrder(row.id); };
+      else if (row.action.code === 'deliver') act.onclick = function () { UI.deliverOrder(row.id); };
+      el.appendChild(tag);
+      el.appendChild(txt);
+      el.appendChild(act);
+      box.appendChild(el);
+    }
+    if (page.hasMore) {
+      const more = document.createElement('div');
+      more.className = 'order-more';
+      more.textContent = '还有 ' + (page.total - (page.filters.offset + page.shown))
+        + ' 张 · 用筛选收窄或换排序';
+      box.appendChild(more);
     }
   };
 
@@ -1496,14 +1576,39 @@
 
   UI.claimNextOrder = function () {
     const board = UI.loadOrders();
+    const OB = U.plotOrderBoard;
     if (!board) { UI.toast('订单模块未加载'); return { ok: false, code: 'E_MODULE' }; }
-    let open = board.list({ status: 'open', limit: 1 });
-    if (!open.length) {
-      const r = UI.refreshOrders({ maxOpen: 8 });
-      if (!r || !r.ok || !r.opened.length) { UI.toast('暂时没有可领的订单'); return { ok: false, code: 'E_EMPTY' }; }
-      open = board.list({ status: 'open', limit: 1 });
+    if (!OB) { UI.toast('订单板 UI 模块未加载'); return { ok: false, code: 'E_MODULE' }; }
+    const f = UI.orderFilters;
+    const opts = {
+      kind: f.kind, sort: f.sort, q: f.q,
+      minReward: f.minReward, maxReward: f.maxReward, now: Date.now()
+    };
+    let r = OB.claimNext(board, UI.ringAuthor(), opts);
+    if (!r.ok && r.code === 'E_EMPTY' && f.status === 'all' && f.kind === 'all' && !f.q) {
+      const scan = UI.refreshOrders({ maxOpen: 8 });
+      if (scan && scan.ok && scan.opened.length) {
+        r = OB.claimNext(board, UI.ringAuthor(), opts);
+      }
     }
-    return open.length ? UI.claimOrder(open[0].id) : { ok: false, code: 'E_EMPTY' };
+    if (!r.ok) {
+      const msg = {
+        TAKEN: '这单已被别人领走',
+        E_PLAYER: '先填作者名',
+        CLOSED: '这单已经结案',
+        E_EMPTY: '当前筛选没有可领的订单',
+        E_BOARD: '订单模块未加载'
+      }[r.code] || ('领单失败：' + r.code);
+      UI.toast(msg);
+      UI.renderOrders();
+      return r;
+    }
+    UI.saveOrders();
+    UI.renderOrders();
+    const target = r.order && r.order.target;
+    if (target) UI.jumpToPlot(target);
+    UI.toast('已领单 · ' + (target || r.id) + ' · 完工后点「交付」');
+    return r;
   };
 
   UI.deliverOrder = function (id) {

@@ -5,7 +5,13 @@
     build: function () {
       const s = U.state;
       const b = U.rules.budget();
-      const edgeArr = function (kind) {
+      // 边契约必须无损往返（威胁模型 #7）：导入时把原始 offset/width 存进 state.edgesRaw，
+      // 只要这一边没被玩家手动改过（state.edgesDirty[key] === false），就原样写回。
+      // 以前固定写 32/8，导致"导入→保存"把匹配的边全部抹掉，邻居必判不匹配。
+      const edgeArr = function (kind, key) {
+        const raw = s.edgesRaw && s.edgesRaw[key];
+        const dirty = !!(s.edgesDirty && s.edgesDirty[key]);
+        if (!dirty && Array.isArray(raw) && raw.length) return raw.map(function (e) { return Object.assign({}, e); });
         if (kind === 'open') return [];
         if (kind === 'wall') return [{ kind: 'wall', offset: 32 }];
         return [{ kind: 'road', offset: 32, width: 8 }];
@@ -63,8 +69,8 @@
         origin: s.origin ? { x: s.origin.x, z: s.origin.z } : { x: 0, z: 0 },
         terrain: { type: 'flat', elevation: 0 },
         edges: {
-          n: edgeArr(s.edges.n), e: edgeArr(s.edges.e),
-          s: edgeArr(s.edges.s), w: edgeArr(s.edges.w)
+          n: edgeArr(s.edges.n, 'n'), e: edgeArr(s.edges.e, 'e'),
+          s: edgeArr(s.edges.s, 's'), w: edgeArr(s.edges.w, 'w')
         },
         render: { mode: 'isometric2d', pxPerMeter: 8 },
         palette: s.palette,
@@ -160,6 +166,21 @@
       };
       if (obj.edges) {
         s.edges = { n: toKind(obj.edges.n), e: toKind(obj.edges.e), s: toKind(obj.edges.s), w: toKind(obj.edges.w) };
+        // 原始边（含 offset/width/water）留档；玩家没动过就原样导出（威胁模型 #7）
+        s.edgesRaw = {};
+        s.edgesDirty = { n: false, e: false, s: false, w: false };
+        ['n', 'e', 's', 'w'].forEach(function (k) {
+          const arr = obj.edges[k];
+          s.edgesRaw[k] = Array.isArray(arr) ? arr.slice(0, 4).map(function (e) {
+            const out = { kind: ['road', 'wall', 'water'].indexOf(e && e.kind) >= 0 ? e.kind : 'open' };
+            if (e && typeof e === 'object') {
+              const off = Number(e.offset), wid = Number(e.width);
+              if (Number.isFinite(off)) out.offset = off;
+              if (Number.isFinite(wid)) out.width = wid;
+            }
+            return out;
+          }) : null;
+        });
       }
       if (obj.palette && ['warm', 'cool', 'neutral', 'neon', 'mono'].indexOf(obj.palette) >= 0) s.palette = obj.palette;
 

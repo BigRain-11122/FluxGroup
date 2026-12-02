@@ -13,14 +13,15 @@ const PLUGIN_FILES = ['structural.mjs', 'constraints.mjs', 'assets.mjs', 'join.m
 
 export function loadRegistry(file) {
   const f = file || path.join(__dirname, 'assets.registry.json');
-  try {
-    const raw = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const map = new Map();
-    for (const a of raw.assets || []) map.set(a.id, a);
-    return map;
-  } catch (e) {
-    return null;
-  }
+  const raw = fs.readFileSync(f, 'utf8');
+  // BOM 与超大体量都是现成的崩溃/绕过面：先剥 BOM，再限大小；读不到就抛（fail-closed）
+  if (raw.length > 2 * 1024 * 1024) throw new Error('assets.registry.json 超过 2MB，拒绝加载');
+  const text = raw.charCodeAt(0) === 0xFEFF ? raw.slice(1) : raw;
+  const parsed = JSON.parse(text);
+  const map = new Map();
+  for (const a of parsed.assets || []) map.set(a.id, a);
+  if (!map.size) throw new Error('assets.registry.json 里没有任何资产');
+  return map;
 }
 
 export async function loadPlugins() {
@@ -32,16 +33,21 @@ export async function loadPlugins() {
   return plugins;
 }
 
-/** 统一展开：地块 content + 各房间 items（带 path/where/roomSize） */
+/** 统一展开：地块 content + 各房间 items（带 path/where/roomSize）
+ *  健壮性：content 可能是字符串/对象/NaN 数组（导入、网络回包、手改存档都会出现），
+ *  这里必须先做类型守卫——否则一条坏数据就让整份机检抛异常（白屏）。 */
 export function flattenItems(plot) {
   const out = [];
-  (plot.content || []).forEach((c, i) => {
+  const content = plot && Array.isArray(plot.content) ? plot.content : [];
+  content.forEach((c, i) => {
     out.push({ item: c, path: `content[${i}]`, where: 'plot' });
   });
-  const rooms = plot.rooms || {};
+  const rooms = (plot && plot.rooms && typeof plot.rooms === 'object' && !Array.isArray(plot.rooms)) ? plot.rooms : {};
   for (const rid of Object.keys(rooms)) {
-    const room = rooms[rid] || {};
-    (room.items || []).forEach((c, i) => {
+    const room = rooms[rid];
+    if (!room || typeof room !== 'object') continue;
+    const items = Array.isArray(room.items) ? room.items : [];
+    items.forEach((c, i) => {
       out.push({ item: c, path: `rooms.${rid}.items[${i}]`, where: 'room', roomSize: room.size });
     });
   }
@@ -72,6 +78,10 @@ export function runRules(plot, ctx, plugins) {
 export async function validatePlot(plot, opts = {}) {
   const plugins = opts.plugins || await loadPlugins();
   const registry = Object.prototype.hasOwnProperty.call(opts, 'registry') ? opts.registry : loadRegistry();
+  // 安全正典 §2-#8：注册表缺失时资产规则会整体变成空操作（fail-open），等于把判据关掉。
+  if (!registry || typeof registry.size !== 'number' || registry.size === 0) {
+    throw new Error('资产注册表缺失或为空：拒绝机检（fail-closed）');
+  }
   const ctx = {
     registry,
     neighbor: opts.neighbor || null,

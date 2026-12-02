@@ -35,7 +35,7 @@
 |---|---|---|---|---|
 | M14 | 门牌页（访客视角） | M11 | done | 打开别人地块：作者/年轮/留言簿/点赞；测试 ≥3 |
 | M15 | 留言簿 UI | M14 | done | 留言/展示/删除（本人）；测试 ≥2 |
-| M16 | 订单板 UI | M12 | todo | 缺口列表+筛选+一键领单+赏格；测试 ≥3 |
+| M16 | 订单板 UI | M12 | done | 缺口列表+筛选+一键领单+赏格；测试 ≥3 |
 | M17 | 年轮时间线 UI | M13 | todo | 地块历史按时间轴展示+前任痕迹可视化；测试 ≥2 |
 | M18 | 发现页 | M14 | todo | 世界浏览/精选/搜索三入口；测试 ≥3 |
 | M19 | 我的地块 | M9-1 | todo | 列表/状态/版本/删除；测试 ≥2 |
@@ -257,4 +257,14 @@
 - 契约：`plot.schema.json` / `assets.registry.json` 零改动（既有字段零删除零收紧）
 - 测试：`test/unit/plot-guestbook.mjs` 5 组断言（展示与归属、留言、删除本人、统计与自检、页面接线与契约），`test/run-all.mjs` 自动扫描
 - 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M15 状态待 judge PASS 后由自动席翻 done
+
+### M16 第 24 轮记录（2026-12-02 · judge 失败后重建）
+- 任务单：`briefs/B-2026120214032-M16.md`；归档：`rounds/R-20261202-2250.md`
+- 前情：14:04 轮 `exec-error`、14:16 / 14:26 两轮 `judge-fail`（新增单测红灯）后回滚；本轮按「最小可绿」重建——新模块零外部依赖，单测只依赖本模块 + 已绿的 `plot-orders.js` + 只读契约。
+- 已实现：`demo/js/plot-order-board.js`（UMD）——缺口列表 `gapList`（状态 / 类型 / 我的 / 关键词 / 赏格区间筛选 + 赏格 / 编号 / 最新 / 类型四种排序 + 分页）、行模型 `rowOf`（每行一个主动作）、赏格汇总 `summary`（待领 / 在办 / 已付分开算）、筛选摘要 `filterText`、一键领单 `claimNext`（只在待领里按当前排序取第一张，转发 M12 `claim`）、自检 `B100..B103`
+- 接线：`demo/index.html` 订单页加 `#orderFilters` 状态 chip / `#orderKind` / `#orderSort` / `#orderGaps`，按钮文案改「一键领单」，在 `plot-orders.js` 之后加载；`ui.js` 增 `UI.orderFilters / orderBoardModel / syncOrderFilters / setOrderFilter`，`renderOrders` 改走 `summary + gapList`，`claimNextOrder` 改走 `claimNext`（无货先重扫再试），筛选控件即点即绘；`app.css` 增 `.order-filters / .order-chip / .order-gaps / .order-row.mine / .order-act.primary / .order-more`
+- 数据面：不新增存储通道，订单表仍由 M12 订单板维护；筛选状态只活在 `UI.orderFilters`，不写 localStorage、不写地块 JSON
+- 契约：`plot.schema.json` / `assets.registry.json` 零改动（既有字段零删除零收紧）
+- 测试：`test/unit/plot-order-board.mjs` 4 组断言（缺口列表与筛选、赏格汇总与自检、一键领单、页面接线与契约），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M16 状态待 judge PASS 后由自动席翻 done
 

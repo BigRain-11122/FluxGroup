@@ -178,7 +178,9 @@
           if (U.ui && U.ui.updateMode) U.ui.updateMode();
           return;
         }
-        if (!U.assetMap[s.selected]) {   // 取消放置后空手点地：给一句明确的下一步
+        // 手里没拿东西就不许落地：默认 selected 有值，但没有 armed 时点空地会"凭空多一件"，
+        // 首屏第一次触摸/点击尤其容易踩（产品化评审 2-1）。
+        if (!s.armed || !U.assetMap[s.selected]) {
           if (U.ui && U.ui.toast) U.ui.toast('先从下方素材栏选一件东西');
           return;
         }
