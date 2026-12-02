@@ -68,6 +68,23 @@ function dirHash(dir) {
 
 const stateHash = () => ['demo', 'rules', 'test'].map(dirHash).join('|');
 
+// 反幻觉：这些文件是"裁判"，任何一轮自动开发都不得修改
+const PROTECTED = [
+  'tools/judge.mjs',
+  'test/run-tests.mjs',
+  'test/run-all.mjs',
+  'test/contract-baseline.json',
+  'rules/constants.mjs',
+];
+function protectedHash() {
+  const h = crypto.createHash('md5');
+  for (const f of PROTECTED) {
+    const p = path.join(ROOT, f);
+    try { h.update(f + ':' + fs.readFileSync(p)); } catch { h.update(f + ':missing'); }
+  }
+  return h.digest('hex');
+}
+
 function parseQueue() {
   const md = read(QUEUE);
   const rows = [];
@@ -180,6 +197,7 @@ try {
     const ts = now().replace(/[-:T.Z]/g, '').slice(0, 14);
     const backupDir = backup(ts);
     const hashBefore = stateHash();
+    const protBefore = protectedHash();
     log({ event: 'start', module: mod.id, brief: briefs[briefs.length - 1], backup: backupDir });
 
     const outFile = path.join(RUNS, `run-${ts}.out.log`);
@@ -200,6 +218,17 @@ try {
     }
 
     const changed = stateHash() !== hashBefore;
+
+    // 反幻觉闸：裁判文件被改 = AI 在自证，直接判失败并回滚
+    const protAfter = protectedHash();
+    if (protAfter !== protBefore) {
+      restore(backupDir);
+      log({ event: 'reject', module: mod.id, reason: 'tamper-protected' });
+      fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
+        `## 检测到篡改裁判文件 ${ts}\n- 模块 ${mod.id}\n- 受保护文件被修改（judge/测试/基线/常量）\n- 已回滚\n\n`, 'utf8');
+      break;
+    }
+
     let judgeOut = '';
     let pass = false;
     if (execOk) {

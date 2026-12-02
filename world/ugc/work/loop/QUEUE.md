@@ -115,3 +115,11 @@
 - 测试：`test/unit/plot-history.mjs` 4 组约 130 条断言（规范化、追加语义、读取接口、契约与机检），`test/cases` 增 good-history / bad-history 两条回归用例并登记 manifest，`test/run-all.mjs` 自动扫描（本轮共 7 组）
 - 未动：`assets.registry.json`、`validate-plot.mjs`、`rules/{constraints,assets,join}.mjs`、`test/contract-baseline.json`、`demo/js/world*.js`、`demo/js/rules.js`、`demo/js/submit-flow.js`；M8-1 状态待 judge PASS 后由自动席翻 done
 
+### M8-2 第 1 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120205132-M8-2.md`；归档：`rounds/R-20261202-1400.md`
+- 已实现：门 / 传送门——`demo/js/plot-portal.js` 纯数据层：地址分型（`<domain>/p-XXXX[#room]` / `scheme://…`）、关系分类（self/other/world/invalid）、`validateDoor/validateRoom/validatePlot`、入口渲染数据 `entry/entries`（墙侧、标签、配色）与地块级 `plotEntries/drawEntries`（锚到建筑外墙，世界坐标）、`summary`
+- 规则：`rules/constraints.mjs` C116 的 portal 分支接受他地地块地址（可带房间）或世界 URI；新增 C124 禁自指（地块地址与世界 URI 两条路径同判）；新增 C125 协议白名单（拦 `javascript:`/`data:`）、C126 门数上限提醒；C119 仍要求普通门回所属地块；`rules/constants.mjs` 新增门地址常量、`SAFE_SCHEMES`、`MAX_ROOM_DOORS`
+- 接线：`render.js` 房间视图按门类型渲染（普通门青色 / 传送门紫蓝黄红双箭头 + 目的地标签），地块视图新增入口标记；`world.js` 当前地块传送门在世界视图留紫色「门 N」；`rules.js` 房间机检接 `validateDoor`；`ui.js` 右栏「入口 / 传送门」面板（列入口、添加他地/世界入口、移除）；`index.html` / `app.css` 加载与样式
+- 测试：`test/unit/plot-portal.mjs` 4 组约 95 条断言 + `test/unit/portal-guard.mjs` 4 组（协议白名单、世界 URI 自环、入口锚点与绘制、加载顺序/契约）；`test/cases` 增 good-room-portal-plot / good-cross-portal / bad-room-portal / bad-room-portal-loop / bad-portal-address / bad-portal-scheme / bad-portal-loop 并登记 manifest；修正 good-room-portal 的世界 URI 自指
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`test/contract-baseline.json`、`rules/{structural,assets,join}.mjs`、`demo/js/{core,io,plot-history,submit-flow,asset-pipeline,world-tiles,world-view,world-scene}.js`；M8-2 状态待 judge PASS 后由自动席翻 done
+

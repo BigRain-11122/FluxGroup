@@ -158,10 +158,22 @@
       ctx.stroke();
     }
 
-    // 门洞：按 rooms[*].doors 开洞（不再硬编码左墙），门口净空与 C122 同口径
-    for (const d of room.doors || []) {
+    // 门洞：按 rooms[*].doors 开洞（不再硬编码左墙），门口净空与 C122 同口径。
+    // M8-2：普通门青色，传送门按目的地着色（世界紫 / 他地蓝 / 本域黄 / 非法红）并标注入口。
+    const ownEl = document.getElementById('plotId');
+    const ownId = (ownEl && ownEl.value ? ownEl.value.trim() : '') || 'city-01/p-0001';
+    const plotForDoors = { id: ownId, rooms: s.rooms };
+    const doorList = room.doors || [];
+    let portalCount = 0;
+    for (let di = 0; di < doorList.length; di++) {
+      const d = doorList[di];
       const side = U.roomDoorSide(room, d);
       if (!side) continue;
+      const info = U.plotPortal ? U.plotPortal.entry(plotForDoors, s.roomId, d, di) : null;
+      const isPortal = !!info && info.kind === 'portal';
+      if (isPortal) portalCount++;
+      const color = info ? info.tone.color : '#4fe3dc';
+      const fill = info ? info.tone.fill : 'rgba(79,227,220,.16)';
       const half = cell * U.DOOR_CLEAR;   // 1.5m 门洞
       let gx0, gy0, gw, gh;
       if (side === 'w' || side === 'e') {
@@ -173,10 +185,14 @@
         gy0 = (side === 'n' ? oy : oy + size) - 3;
         gw = half * 2; gh = 6;
       }
-      ctx.fillStyle = '#0f151b';
+      ctx.fillStyle = isPortal ? '#141024' : '#0f151b';
       ctx.fillRect(gx0, gy0, gw, gh);
-      ctx.strokeStyle = '#4fe3dc';
-      ctx.lineWidth = 3;
+      if (isPortal) {
+        ctx.fillStyle = fill;
+        ctx.fillRect(gx0 + 2, gy0 + 2, Math.max(0, gw - 4), Math.max(0, gh - 4));
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = isPortal ? 4 : 3;
       ctx.beginPath();
       if (side === 'w' || side === 'e') {
         const lx = side === 'w' ? ox + 1 : ox + size - 1;
@@ -186,21 +202,44 @@
         ctx.moveTo(gx0 + 2, ly); ctx.lineTo(gx0 + gw - 2, ly);
       }
       ctx.stroke();
-      // 箭头指向屋内，提示“出门”方向
+
+      // 箭头指向屋内：普通门一支，传送门两支（入口更醒目）
       const arrow = 7, mx = gx0 + gw / 2, my = gy0 + gh / 2;
-      ctx.fillStyle = 'rgba(79,227,220,.9)';
-      ctx.beginPath();
-      if (side === 'w') { ctx.moveTo(ox + 10, my); ctx.lineTo(ox + 10 + arrow, my - arrow / 2); ctx.lineTo(ox + 10 + arrow, my + arrow / 2); }
-      else if (side === 'e') { ctx.moveTo(ox + size - 10, my); ctx.lineTo(ox + size - 10 - arrow, my - arrow / 2); ctx.lineTo(ox + size - 10 - arrow, my + arrow / 2); }
-      else if (side === 'n') { ctx.moveTo(mx, oy + 10); ctx.lineTo(mx - arrow / 2, oy + 10 + arrow); ctx.lineTo(mx + arrow / 2, oy + 10 + arrow); }
-      else { ctx.moveTo(mx, oy + size - 10); ctx.lineTo(mx - arrow / 2, oy + size - 10 - arrow); ctx.lineTo(mx + arrow / 2, oy + size - 10 - arrow); }
-      ctx.closePath();
-      ctx.fill();
+      const marks = isPortal ? [12, 20] : [10];
+      ctx.fillStyle = color;
+      for (const dist of marks) {
+        ctx.beginPath();
+        if (side === 'w') { ctx.moveTo(ox + dist, my); ctx.lineTo(ox + dist + arrow, my - arrow / 2); ctx.lineTo(ox + dist + arrow, my + arrow / 2); }
+        else if (side === 'e') { ctx.moveTo(ox + size - dist, my); ctx.lineTo(ox + size - dist - arrow, my - arrow / 2); ctx.lineTo(ox + size - dist - arrow, my + arrow / 2); }
+        else if (side === 'n') { ctx.moveTo(mx, oy + dist); ctx.lineTo(mx - arrow / 2, oy + dist + arrow); ctx.lineTo(mx + arrow / 2, oy + dist + arrow); }
+        else { ctx.moveTo(mx, oy + size - dist); ctx.lineTo(mx - arrow / 2, oy + size - dist - arrow); ctx.lineTo(mx + arrow / 2, oy + size - dist - arrow); }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 入口标签：世界 / 他地 · p-0605#r-main / 本域 · r-main / 地址非法
+      if (info) {
+        let text = info.label;
+        if (text.length > 20) text = text.slice(0, 19) + '…';
+        ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.fillStyle = color;
+        const tw = ctx.measureText ? ctx.measureText(text).width : text.length * 6;
+        let lx, ly;
+        if (side === 'w') { lx = ox + 8; ly = gy0 - 7; }
+        else if (side === 'e') { lx = ox + size - 8 - tw; ly = gy0 - 7; }
+        else if (side === 'n') { lx = Math.max(ox + 4, Math.min(ox + size - tw - 4, mx - tw / 2)); ly = oy + 17; }
+        else { lx = Math.max(ox + 4, Math.min(ox + size - tw - 4, mx - tw / 2)); ly = oy + size - 9; }
+        ctx.fillText(text, lx, ly);
+      }
     }
 
     ctx.fillStyle = '#7d8b9f';
     ctx.font = '12px "Segoe UI","Microsoft YaHei",sans-serif';
-    ctx.fillText('小屋 ' + s.roomId + ' · 8m × 8m · 1m 网格', ox, oy - 18);
+    ctx.fillText(
+      '小屋 ' + s.roomId + ' · 8m × 8m · 1m 网格'
+      + (doorList.length ? ' · 门 ' + doorList.length + (portalCount ? '（传送 ' + portalCount + '）' : '') : ''),
+      ox, oy - 18
+    );
   }
 
   /* ───── 初始化 / 尺寸 ───── */
@@ -423,6 +462,22 @@
           project(x0, 0.02, z0), project((o.gx + a.w) * C, 0.02, z0),
           project((o.gx + a.w) * C, 0.02, (o.gz + a.d) * C), project(x0, 0.02, (o.gz + a.d) * C),
         ], a.top, 'rgba(0,0,0,.15)', 0.6);
+      }
+    }
+
+    // M8-2 入口：房间门锚到建筑外墙，传送门按目的地配色（世界紫 / 他地蓝 / 本域黄 / 非法红）
+    if (U.plotPortal && typeof U.plotPortal.plotEntries === 'function') {
+      const pidEl = document.getElementById('plotId');
+      const pid = pidEl && pidEl.value ? pidEl.value.trim() : 'city-01/p-0001';
+      const doorContent = [];
+      for (const o of U.state.objects) {
+        const a = U.assetMap[o.id];
+        if (!a || !o.room || !U.state.rooms[o.room]) continue;
+        doorContent.push({ kind: 'building', asset: o.id, room: o.room, tiles: [a.w, a.d], pos: [o.gx * C + 1, 0, o.gz * C + 1] });
+      }
+      if (doorContent.length) {
+        const portals = U.plotPortal.plotEntries({ id: pid, content: doorContent, rooms: U.state.rooms });
+        U.plotPortal.drawEntries(ctx, portals, function (x, z) { return project(x, 0.4, z); }, { radius: 4, maxLabels: 4 });
       }
     }
 

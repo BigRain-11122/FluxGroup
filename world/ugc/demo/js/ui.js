@@ -11,6 +11,7 @@
     UI.bindEdges();
     UI.bindMeta();
     UI.bindButtons();
+    UI.bindPortals();
     UI.bindKeys();
     UI.loadFlow();
 
@@ -646,6 +647,134 @@
     if (quest) quest.style.display = on ? 'none' : '';
     const title = document.getElementById('roomTitle');
     if (title && on) title.textContent = '小屋 ' + U.state.roomId;
+    UI.renderPortals();
+  };
+
+  /* ─── 门 / 传送门（M8-2） ─── */
+  UI.renderPortals = function () {
+    const box = document.getElementById('portalList');
+    if (!box) return;
+    box.innerHTML = '';
+    const s = U.state;
+    if (!s.roomMode || !s.rooms[s.roomId]) {
+      box.textContent = '进屋后可添加入口';
+      return;
+    }
+    const PP = U.plotPortal;
+    if (!PP) { box.textContent = '传送门模块未加载'; return; }
+    const plot = { id: UI.flowId(), rooms: s.rooms };
+    const list = PP.entries(plot, s.roomId);
+    if (!list.length) { box.textContent = '还没有入口'; return; }
+    for (const e of list) {
+      const row = document.createElement('div');
+      row.className = 'portal-row' + (e.ok ? '' : ' bad');
+      row.title = (e.target && e.target.raw) || '';
+      const tag = document.createElement('b');
+      tag.textContent = e.kind === 'portal' ? '传送门' : '门';
+      tag.style.color = e.tone.color;
+      const txt = document.createElement('span');
+      txt.textContent = e.label;
+      row.appendChild(tag);
+      row.appendChild(txt);
+      box.appendChild(row);
+    }
+  };
+
+  // 找一面没门、门口也没家具的墙；四面都占满则返回 null
+  UI.portalSlot = function (room) {
+    const w = (room.size && room.size.w) || U.ROOM_M;
+    const h = (room.size && room.size.h) || U.ROOM_M;
+    const cands = [
+      { pos: [0, 0, 4], facing: 'w' }, { pos: [w, 0, 4], facing: 'e' },
+      { pos: [4, 0, 0], facing: 'n' }, { pos: [4, 0, h], facing: 's' },
+      { pos: [0, 0, 2], facing: 'w' }, { pos: [w, 0, 2], facing: 'e' },
+      { pos: [2, 0, 0], facing: 'n' }, { pos: [2, 0, h], facing: 's' },
+      { pos: [0, 0, 6], facing: 'w' }, { pos: [w, 0, 6], facing: 'e' },
+      { pos: [6, 0, 0], facing: 'n' }, { pos: [6, 0, h], facing: 's' }
+    ];
+    const doors = room.doors || [];
+    for (const c of cands) {
+      // 同一条墙 1.5m 内已有门就算占用
+      const busy = doors.some(function (d) {
+        const ds = U.roomDoorSide(room, d);
+        if (ds !== c.facing || !d || !Array.isArray(d.pos)) return false;
+        return c.facing === 'w' || c.facing === 'e'
+          ? Math.abs(d.pos[2] - c.pos[2]) < 1.5
+          : Math.abs(d.pos[0] - c.pos[0]) < 1.5;
+      });
+      if (busy) continue;
+      const zone = U.roomDoorZones({ size: room.size, doors: [c] })[0];
+      if (!zone) continue;
+      let blocked = false;
+      for (const it of room.items || []) {
+        const a = U.assetMap[it.id];
+        if (!a) continue;
+        const x0 = it.gx, z0 = it.gz, x1 = x0 + a.w, z1 = z0 + a.d;
+        if (x0 < zone.x1 - 1e-9 && zone.x0 < x1 - 1e-9
+          && z0 < zone.z1 - 1e-9 && zone.z0 < z1 - 1e-9) { blocked = true; break; }
+      }
+      if (!blocked) return c;
+    }
+    return null;
+  };
+
+  UI.addPortal = function () {
+    const s = U.state;
+    const PP = U.plotPortal;
+    if (!s.roomMode || !s.rooms[s.roomId]) { UI.toast('先进屋再添加入口'); return false; }
+    if (!PP) { UI.toast('传送门模块未加载'); return false; }
+    const kindEl = document.getElementById('portalKind');
+    const toEl = document.getElementById('portalTo');
+    const kind = kindEl ? kindEl.value : 'plot';
+    const to = toEl ? String(toEl.value || '').trim() : '';
+    const t = PP.parse(to);
+    if (!t.ok) { UI.toast('地址非法 · 例：city-01/p-0605#r-main 或 flux://world/portal'); return false; }
+    if (kind === 'world' && t.kind !== 'world') { UI.toast('世界入口要写 scheme://…'); return false; }
+    if (kind === 'plot' && t.kind !== 'plot') { UI.toast('他地入口要写 domain/p-XXXX#room'); return false; }
+    if (t.kind === 'plot' && t.plotId === UI.flowId() && t.roomId === s.roomId) {
+      UI.toast('传送门不能指向当前小屋'); return false;
+    }
+    const room = s.rooms[s.roomId];
+    const slot = UI.portalSlot(room);
+    if (!slot) { UI.toast('四面墙没有空位了'); return false; }
+    U.pushHistory();
+    let n = 1;
+    while ((room.doors || []).some(function (d) { return d && d.id === 'p' + n; })) n++;
+    const id = 'p' + n;
+    room.doors = (room.doors || []).concat([{ id: id, kind: 'portal', to: to, pos: slot.pos.slice(), facing: slot.facing }]);
+    U.markDirty(true);
+    if (toEl) toEl.value = '';
+    U.render.draw();
+    UI.refreshRoom();
+    UI.recordRing('edit', '传送门 → ' + to);
+    UI.toast('已添加入口 · ' + PP.label(t, UI.flowId()));
+    return true;
+  };
+
+  UI.removePortal = function () {
+    const s = U.state;
+    const room = s.roomMode ? s.rooms[s.roomId] : null;
+    if (!room || !Array.isArray(room.doors)) { UI.toast('先进屋再管理入口'); return false; }
+    let idx = -1;
+    for (let i = room.doors.length - 1; i >= 0; i--) {
+      if (room.doors[i] && room.doors[i].kind === 'portal') { idx = i; break; }
+    }
+    if (idx < 0) { UI.toast('还没有传送门'); return false; }
+    U.pushHistory();
+    const gone = room.doors.splice(idx, 1)[0];
+    U.markDirty(true);
+    U.render.draw();
+    UI.refreshRoom();
+    UI.recordRing('remove', '传送门 ' + (gone && gone.id ? gone.id : ''));
+    UI.toast('已移除传送门');
+    return true;
+  };
+
+  UI.bindPortals = function () {
+    const add = document.getElementById('btnAddPortal');
+    if (add) add.onclick = function () { UI.addPortal(); };
+    const del = document.getElementById('btnRemovePortal');
+    if (del) del.onclick = function () { UI.removePortal(); };
   };
 
   UI.refreshRoom = function () {

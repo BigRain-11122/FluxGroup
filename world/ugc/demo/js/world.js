@@ -297,6 +297,27 @@
       ctx.stroke();
     }
 
+    // M8-2：当前地块的传送门入口在世界视图留痕（缩得太小时不画，避免糊成一片）
+    if (w >= 24 && U && U.state && U.state.rooms) {
+      let portalN = 0;
+      for (const rid of Object.keys(U.state.rooms)) {
+        for (const d of (U.state.rooms[rid] || {}).doors || []) {
+          if (d && d.kind === 'portal') portalN++;
+        }
+      }
+      if (portalN > 0) {
+        const mx = x + w - 12, my = y + 12;
+        ctx.fillStyle = '#b48cff';
+        ctx.beginPath();
+        ctx.moveTo(mx, my - 6); ctx.lineTo(mx + 6, my); ctx.lineTo(mx, my + 6); ctx.lineTo(mx - 6, my);
+        ctx.closePath();
+        ctx.fill();
+        ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.fillStyle = 'rgba(180,140,255,.92)';
+        ctx.fillText('门 ' + portalN, mx + 9, my + 4);
+      }
+    }
+
     if (w >= 46 && T) {
       ctx.font = '12px "Segoe UI","Microsoft YaHei",sans-serif';
       ctx.fillStyle = 'rgba(79,227,220,.92)';

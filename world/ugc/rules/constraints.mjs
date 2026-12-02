@@ -2,11 +2,43 @@
 // 注意：content 与 rooms[*].items 都要校验（flatten 后统一遍历）
 import {
   PLOT_SIZE, MARGIN, MAX_TRIS, MAX_DRAWS, MAX_ITEMS, MAX_TILE,
-  PALETTES, EDGE_KINDS, NEEDS_OFFSET, SIDE_LABEL, CONTENT_KINDS
+  PALETTES, EDGE_KINDS, NEEDS_OFFSET, SIDE_LABEL, CONTENT_KINDS,
+  DOOR_KINDS, PLOT_ADDR_PATTERN, WORLD_URI_PATTERN, MAX_DOOR_TO,
+  MAX_ROOM_DOORS, SAFE_SCHEMES
 } from './constants.mjs';
 
 const E = (code, msg, path) => ({ code, level: 'error', msg, path });
 const W = (code, msg, path) => ({ code, level: 'warn', msg, path });
+
+const PLOT_ADDR_RE = new RegExp(PLOT_ADDR_PATTERN);
+const WORLD_URI_RE = new RegExp(WORLD_URI_PATTERN, 'i');
+const DOOR_ROOM_RE = /^[a-z0-9-]+\/p-[0-9]{4}#[a-z0-9-]{1,24}$/;
+
+// 门地址分型：portal 允许地块地址（可带房间）或世界 URI；普通门必须落到具体房间
+function portalTargetOk(v) {
+  return typeof v === 'string' && v.length <= MAX_DOOR_TO
+    && (WORLD_URI_RE.test(v) || PLOT_ADDR_RE.test(v));
+}
+
+function plotAddr(v) {
+  if (typeof v !== 'string' || v.length > MAX_DOOR_TO) return null;
+  const m = v.match(/^([a-z0-9-]+\/p-[0-9]{4})(?:#([a-z0-9-]{1,24}))?$/);
+  return m ? { plotId: m[1], roomId: m[2] || null } : null;
+}
+
+// 世界 URI 的协议与地址：从路径里尽力还原地块/房间，用于自环与协议白名单判定
+function worldParts(v) {
+  if (typeof v !== 'string' || v.length > MAX_DOOR_TO) return null;
+  const m = v.match(/^([a-z][a-z0-9+.-]*):\/\/(\S+)$/i);
+  if (!m) return null;
+  const scheme = m[1].toLowerCase();
+  const rest = m[2];
+  const pm = rest.match(/([a-z0-9-]+\/p-[0-9]{4})(?:\/([a-z0-9-]{1,24}))?/);
+  let roomId = pm ? (pm[2] || null) : null;
+  const hm = rest.match(/#([a-z0-9-]{1,24})$/);
+  if (hm) roomId = hm[1];
+  return { scheme: scheme, plotId: pm ? pm[1] : null, roomId: roomId };
+}
 
 // 统一取待校验项：地块 content + 各房间 items
 function itemsOf(p, ctx) {
@@ -240,11 +272,13 @@ export default {
           const h = (room.size && room.size.h) || 8;
           for (const d of room.doors || []) {
             if (!d) continue;
+            if (d.kind !== undefined && DOOR_KINDS.indexOf(d.kind) < 0)
+              out.push(E('C116', `房间 ${rid} 门 kind 非法：${d.kind}`, `rooms.${rid}.doors`));
             if (d.kind === 'portal') {
-              // M8：传送门指向世界 URI，不按地块地址校验
-              if (typeof d.to !== 'string' || !/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(d.to))
+              // M8-2：传送门指向他地（地块地址，可带房间）或世界 URI
+              if (!portalTargetOk(d.to))
                 out.push(E('C116', `房间 ${rid} 传送门地址非法：${d.to}`, `rooms.${rid}.doors`));
-            } else if (typeof d.to !== 'string' || !/^[a-z0-9-]+\/p-\d{4}#[a-z0-9-]{1,24}$/.test(d.to)) {
+            } else if (typeof d.to !== 'string' || !DOOR_ROOM_RE.test(d.to)) {
               out.push(E('C116', `房间 ${rid} 门地址非法：${d.to}`, `rooms.${rid}.doors`));
             }
             if (d && d.id) {
@@ -382,6 +416,54 @@ export default {
           const room = p.rooms[rid] || {};
           if (!Array.isArray(room.doors) || !room.doors.length)
             out.push(W('C123', `房间 ${rid} 没有门，进得去出不来`, `rooms.${rid}.doors`));
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C124',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          for (const d of room.doors || []) {
+            if (!d || d.kind !== 'portal') continue;
+            const t = plotAddr(d.to);
+            const w = t ? null : worldParts(d.to);
+            const dest = t || w;
+            if (dest && dest.plotId === p.id && dest.roomId === rid)
+              out.push(E('C124', `房间 ${rid} 的传送门指向自身：${d.to}`, `rooms.${rid}.doors`));
+          }
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C125',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          for (const d of room.doors || []) {
+            if (!d || d.kind !== 'portal') continue;
+            if (plotAddr(d.to)) continue;
+            const w = worldParts(d.to);
+            if (w && SAFE_SCHEMES.indexOf(w.scheme) < 0)
+              out.push(E('C125', `房间 ${rid} 的传送门协议不在白名单：${w.scheme}://（仅 ${SAFE_SCHEMES.join('/')}）`, `rooms.${rid}.doors`));
+          }
+        }
+        return out;
+      }
+    },
+    {
+      code: 'C126',
+      check(p) {
+        const out = [];
+        for (const rid of Object.keys(p.rooms || {})) {
+          const room = p.rooms[rid] || {};
+          const n = Array.isArray(room.doors) ? room.doors.length : 0;
+          if (n > MAX_ROOM_DOORS)
+            out.push(W('C126', `房间 ${rid} 有 ${n} 个门，超过上限 ${MAX_ROOM_DOORS}`, `rooms.${rid}.doors`));
         }
         return out;
       }

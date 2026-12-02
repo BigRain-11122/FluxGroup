@@ -40,7 +40,14 @@
         }
       }
       const pid = (document.getElementById('plotId') || {}).value || 'city-01/p-0001';
+      const PP = U.plotPortal;
       for (const d of room.doors || []) {
+        if (PP) {
+          // M8-2：与引擎 C116 / C119 / C124 同口径（门户地址、回所属地块、禁自指）
+          const issues = PP.validateDoor(d, { plotId: pid, roomId: room.id, path: 'doors' });
+          for (const it of issues) list.push({ lvl: it.level === 'error' ? 'err' : 'warn', code: it.code, msg: it.msg });
+          continue;
+        }
         if (d.kind === 'portal') continue;
         if (d.to !== pid + '#' + room.id)
           list.push({ lvl: 'err', code: 'C119', msg: `门应返回所属地块 ${pid}#${room.id}` });

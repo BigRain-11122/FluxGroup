@@ -185,3 +185,18 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
 .ring-row em{color:var(--dim);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ring-empty{font-size:10.5px;color:var(--dim);line-height:1.6;padding:2px 0}
 
+/* 门 / 传送门（M8-2） */
+.portal-panel{display:flex;flex-direction:column;gap:6px}
+.portal-panel .row{margin:0}
+.portal-panel .row select{flex:1;font-size:12px}
+#portalTo{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;
+  padding:6px 8px;font-size:12px;color:var(--txt);outline:none}
+#portalTo:focus{border-color:var(--acc2)}
+.portal-list{font-size:10.5px;color:var(--dim);background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:4px 8px;line-height:1.6;max-height:110px;overflow:auto}
+.portal-row{display:flex;gap:6px;align-items:baseline;padding:2px 0;border-bottom:1px dashed #1a2530}
+.portal-row:last-child{border-bottom:0}
+.portal-row b{font-weight:600;flex:0 0 auto}
+.portal-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.portal-row.bad{color:var(--err)}
+

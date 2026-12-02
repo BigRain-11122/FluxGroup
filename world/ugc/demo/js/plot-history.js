@@ -7,7 +7,9 @@
  *  - append 永远返回新数组（输入零改写），只追加、不删改已有笔迹；
  *  - 同一 op 重放 = REPLAY，不重复落笔（幂等键由调用方给）；
  *  - at 是毫秒时间戳（整数），按落笔顺序单调不减，回拨的时间夹到上一笔；
- *  - 上限 MAX_ENTRIES（与 plot.schema.json 的 maxItems 一致），超出只裁最旧。
+ *  - 上限 MAX_ENTRIES（与 plot.schema.json 的 maxItems 一致），超出只裁最旧；
+ *  - read 宽容净化：坏条目跳过、op 去重（先到先得）、倒序时间夹取、超上限裁最旧，
+ *    读出即可原样写回并通过 S012。
  */
 (function (root, factory) {
   const api = factory();
@@ -110,7 +112,7 @@
     return out.length > MAX_ENTRIES ? out.slice(out.length - MAX_ENTRIES) : out;
   }
 
-  /** 读取接口：地块 JSON → 合法年轮数组（跳过坏条目，不改输入）。 */
+  /** 读取接口：地块 JSON → 合法年轮数组（跳坏条目、去重 op、夹取时间、裁到上限；不改输入）。 */
   function read(plot) {
     if (!plot || typeof plot !== 'object' || Array.isArray(plot)) return [];
     return sanitize(plot[KEY]);

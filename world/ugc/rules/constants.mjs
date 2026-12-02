@@ -24,4 +24,13 @@ export const MAX_RING_NOTE = 120;
 export const MAX_RING_OP = 64;
 export const RING_ACTIONS = ['create', 'place', 'remove', 'move', 'edit', 'submit', 'publish', 'import', 'clear'];
 
+// 门 / 传送门地址（M8-2）：地块地址（可带房间）或世界 URI
+export const DOOR_KINDS = ['door', 'portal'];
+export const PLOT_ADDR_PATTERN = '^[a-z0-9-]+/p-[0-9]{4}(#[a-z0-9-]{1,24})?$';
+export const WORLD_URI_PATTERN = '^[a-z][a-z0-9+.-]*://\\S+$';
+export const MAX_DOOR_TO = 200;
+export const MAX_ROOM_DOORS = 8;        // 单房间门数上限（与 plot-portal.js 一致）
+// 世界 URI 只允许这些协议：禁 javascript:/data: 之类会变成页面注入的去向
+export const SAFE_SCHEMES = ['flux', 'ugc', 'world', 'ipfs', 'ipns', 'ar', 'https', 'http'];
+
 export const LEVEL = { ERROR: 'error', WARN: 'warn', INFO: 'info' };

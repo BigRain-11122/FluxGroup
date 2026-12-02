@@ -7,6 +7,8 @@
     { "name": "good-l0-room",    "file": "good/good-l0-room.json", "expectOk": true,  "expectErrors": 0 },
     { "name": "good-room-door-clear", "file": "good/good-room-door-clear.json", "expectOk": true, "expectErrors": 0 },
     { "name": "good-room-portal", "file": "good/good-room-portal.json", "expectOk": true, "expectErrors": 0 },
+    { "name": "good-room-portal-plot", "file": "good/good-room-portal-plot.json", "expectOk": true, "expectErrors": 0 },
+    { "name": "good-cross-portal", "file": "good/good-cross-portal.json", "expectOk": true, "expectErrors": 0 },
     { "name": "good-history",    "file": "good/good-history.json",   "expectOk": true,  "expectErrors": 0 },
 
     { "name": "bad-schema",      "file": "bad/bad-schema.json",      "expectOk": false, "expect": ["S001"] },
@@ -29,6 +31,11 @@
     { "name": "bad-room-door-blocked", "file": "bad/bad-room-door-blocked.json", "expectOk": false, "expect": ["C122"] },
     { "name": "bad-room-outdoor", "file": "bad/bad-room-outdoor.json", "expectOk": false, "expect": ["A305"] },
     { "name": "bad-room-kind",   "file": "bad/bad-room-kind.json",   "expectOk": false, "expect": ["C121"] },
+    { "name": "bad-room-portal", "file": "bad/bad-room-portal.json", "expectOk": false, "expect": ["C116"] },
+    { "name": "bad-room-portal-loop", "file": "bad/bad-room-portal-loop.json", "expectOk": false, "expect": ["C124"] },
+    { "name": "bad-portal-address", "file": "bad/bad-portal-address.json", "expectOk": false, "expect": ["C116"] },
+    { "name": "bad-portal-scheme", "file": "bad/bad-portal-scheme.json", "expectOk": false, "expect": ["C125"] },
+    { "name": "bad-portal-loop-uri", "file": "bad/bad-portal-loop.json", "expectOk": false, "expect": ["C124"] },
     { "name": "bad-history",     "file": "bad/bad-history.json",     "expectOk": false, "expect": ["S012"] },
 
     { "name": "join-ok",   "file": "join/join-ok-a.json",   "neighbor": "join/join-ok-b.json",   "expectOk": true,  "forbid": ["J201"] },
