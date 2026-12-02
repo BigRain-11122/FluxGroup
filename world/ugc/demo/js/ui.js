@@ -30,6 +30,10 @@
     // 首屏给空地块：入世三步的第一步必须由玩家自己完成
     // （载入"十字街区"会让"放置 3 件"一开局就打勾，新手第一个动作变成"提交别人的作品"）
     if (!restored) UI.applyTemplate('blank');
+    // 坏档不再被模板静默顶掉：已经备份到 ugc.plot.v1.bak，这里明确告诉玩家
+    if (U.state.loadError === 'CORRUPT') {
+      setTimeout(function () { UI.toast('本地存档损坏 · 已备份到 ugc.plot.v1.bak'); }, 60);
+    }
 
     // 首次进入：把素材栏摊开（新手 3 分钟内要看到"有东西可拿"），之后记住用户的选择
     let drawerPref = null;
@@ -901,14 +905,14 @@
   UI.bindKeys = function () {
     window.addEventListener('keydown', function (e) {
       const tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-
       const visitorPage = document.getElementById('visitorPage');
+      // 模态优先：Esc 必须在输入框里也生效（"留一句话"点进去后仍能关窗）
       if (visitorPage && visitorPage.hidden === false && e.key === 'Escape') {
         e.preventDefault();
         UI.closeVisitorPage();
         return;
       }
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
       if (e.ctrlKey && e.key.toLowerCase() === 'z') { e.preventDefault(); document.getElementById('undo').click(); return; }
       if (e.ctrlKey && e.key.toLowerCase() === 'y') { e.preventDefault(); document.getElementById('redo').click(); return; }
@@ -2051,6 +2055,8 @@
   };
 
   /* ─── 保存状态 ─── */
+  // 不再"先写未保存、定时器一到就写已保存"——必须看 saveLocal 的真实返回值。
+  // 配额满/隐私模式下要停在「未保存 · 存储不可用」，并给一次导出引导。
   UI.saveState = function (dirty) {
     const el = document.getElementById('saveState');
     if (!el) return;
@@ -2059,9 +2065,16 @@
     el.className = 'save-dirty';
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      U.io.saveLocal();
-      el.textContent = '已保存';
-      el.className = 'save-idle';
+      const okSaved = U.io.saveLocal();
+      if (okSaved) {
+        el.textContent = '已保存';
+        el.className = 'save-idle';
+      } else {
+        el.textContent = '未保存 · 存储不可用';
+        el.className = 'save-dirty';
+        el.title = '浏览器拒绝写入本地存储（配额满/隐私模式）。请用「生成 JSON」导出，避免丢失。';
+        UI.toast('无法写入本地存储 · 请用「生成 JSON」导出备份');
+      }
     }, 700);
   };
 

@@ -488,3 +488,9 @@ body.no-compass #compass{display:none}
 button.wide{width:100%;margin-top:8px}
 /* 生成面板输入框：ID 选择器优先于 .gen-panel textarea，这里用更高特异度压回 36px */
 .gen-panel #assetPrompt{height:36px}
+
+@media (max-width:820px){
+  #app{grid-template-columns:150px 1fr 200px}
+  #top .brand span{display:none}
+  #top #flowState{display:none}
+}

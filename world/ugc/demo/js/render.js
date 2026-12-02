@@ -66,6 +66,45 @@
   }
   R.project = project;
 
+  /* ───── 重绘调度 + 地面缓存（性能席 #2/#3） ─────
+     - invalidate()：事件里只排一帧，pointermove 120Hz 不会直接跑满 120 次整帧
+     - 地面 Path2D 缓存：相机签名不变时，1024 格不再重投 4096 次 */
+  R._raf = 0;
+  R.invalidate = function () {
+    if (R._raf) return;
+    R._raf = requestAnimationFrame(function () { R._raf = 0; R.draw(); });
+  };
+
+  R._ground = null;
+
+  function camSignature() {
+    return [
+      cam.dist.toFixed(3), cam.pitch, cam.yaw,
+      cam.target.x.toFixed(3), cam.target.z.toFixed(3),
+      R.W, R.H, cam.padX.toFixed(2), cam.padY.toFixed(2), cam.aspect.toFixed(4)
+    ].join('|');
+  }
+
+  function buildGroundPaths() {
+    const C = U.CELL_M;
+    const odd = new Path2D();
+    const even = new Path2D();
+    for (let gx = 0; gx < U.G; gx++) {
+      for (let gz = 0; gz < U.G; gz++) {
+        const a = project(gx * C, 0, gz * C);
+        const b = project((gx + 1) * C, 0, gz * C);
+        const c = project((gx + 1) * C, 0, (gz + 1) * C);
+        const e = project(gx * C, 0, (gz + 1) * C);
+        if (!a || !b || !c || !e) continue;
+        const p = (gx + gz) % 2 ? odd : even;
+        p.moveTo(a.x, a.y); p.lineTo(b.x, b.y); p.lineTo(c.x, c.y); p.lineTo(e.x, e.y);
+        p.closePath();
+      }
+    }
+    return { key: camSignature(), a: odd, b: even };
+  }
+
+
   /* ───── 房间视图（M4）：正交俯视 8m×8m，1m 网格 ───── */
   R.roomGeo = null;
 
@@ -443,17 +482,14 @@
       project(U.G * C + pad, 0, U.G * C + pad), project(-pad, 0, U.G * C + pad),
     ], 'rgba(12,17,23,.45)', 'rgba(79,227,220,.08)', 1);
 
-    // 地面棋盘
-    for (let gx = 0; gx < U.G; gx++) {
-      for (let gz = 0; gz < U.G; gz++) {
-        const a = project(gx * C, 0, gz * C);
-        const b = project((gx + 1) * C, 0, gz * C);
-        const c = project((gx + 1) * C, 0, (gz + 1) * C);
-        const e = project(gx * C, 0, (gz + 1) * C);
-        if (!a || !b || !c || !e) continue;
-        quad([a, b, c, e], (gx + gz) % 2 ? '#171f29' : '#19222d', '#1c2632', 0.4);
-      }
-    }
+    // 地面棋盘：投影只依赖相机，悬停/放置时相机没变就不该重投 4096 次（性能席 #3）。
+    // 两种颜色各建一条 Path2D 缓存，命中时整块地面只要 2 次 fill + 2 次 stroke。
+    const sig = camSignature();
+    if (!R._ground || R._ground.key !== sig) R._ground = buildGroundPaths();
+    ctx.fillStyle = '#171f29'; ctx.fill(R._ground.a);
+    ctx.fillStyle = '#19222d'; ctx.fill(R._ground.b);
+    ctx.strokeStyle = '#1c2632'; ctx.lineWidth = 0.4;
+    ctx.stroke(R._ground.a); ctx.stroke(R._ground.b);
 
     // 悬停格：虚线 + 淡填充，和"选中"（实线加粗 + 名字牌）明显区分
     if (U.state.hover && U.state.hover.inside) {

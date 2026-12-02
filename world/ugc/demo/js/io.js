@@ -197,19 +197,33 @@
       return true;
     },
 
+    // 落盘诚实化（产品化评审 3-1）：必须返回成败。配额满 / 隐私模式 / 企业策略下
+    // 静默失败会让玩家"改了半天、看到已保存、刷新全没了"。
     saveLocal: function () {
       try {
         localStorage.setItem(KEY, JSON.stringify(U.io.build()));
         U.state.dirty = false;
-      } catch (e) { }
+        U.state.saveError = null;
+        return true;
+      } catch (e) {
+        U.state.saveError = (e && e.name) || 'SAVE_FAILED';
+        return false;
+      }
     },
 
+    // 读档区分"没有"和"坏了"：坏档先备份原始串再放弃，
+    // 否则会被首屏模板顶掉且不可恢复（评审 3-2）
     loadLocal: function () {
+      let raw = null;
+      try { raw = localStorage.getItem(KEY); } catch (e) { return false; }
+      if (!raw) return false;
       try {
-        const raw = localStorage.getItem(KEY);
-        if (!raw) return false;
         return U.io.apply(JSON.parse(raw));
-      } catch (e) { return false; }
+      } catch (e) {
+        try { localStorage.setItem(KEY + '.bak', raw); } catch (e2) { }
+        U.state.loadError = 'CORRUPT';
+        return false;
+      }
     },
 
     clearLocal: function () {

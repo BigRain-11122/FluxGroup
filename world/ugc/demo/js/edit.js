@@ -20,7 +20,7 @@
     if (!E.canPlace(gx, gz, a)) return false;
     s.objects.push({ gx, gz, id: a.id, variant: 0 });
     U.rebuildOcc();
-    U.render.draw();
+    U.render.invalidate();
     if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
@@ -34,7 +34,7 @@
     s.objects.splice(i, 1);
     if (s.selectedObj === o) s.selectedObj = null;
     U.rebuildOcc();
-    U.render.draw();
+    U.render.invalidate();
     if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
@@ -48,7 +48,7 @@
     if (!a || !Array.isArray(a.place) || !a.place.includes('indoor')) return false;
     if (!U.roomFreeAt(room, gx, gz, a)) return false;
     room.items.push({ gx, gz, id: a.id, variant: 0 });
-    U.render.draw();
+    U.render.invalidate();
     if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
@@ -63,7 +63,7 @@
     if (i < 0) return false;
     room.items.splice(i, 1);
     if (s.roomSelected === it) s.roomSelected = null;
-    U.render.draw();
+    U.render.invalidate();
     if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
@@ -77,7 +77,7 @@
     const i = room.items.indexOf(sel);
     if (i >= 0) room.items.splice(i, 1);
     s.roomSelected = null;
-    U.render.draw();
+    U.render.invalidate();
     U.markDirty(true);
     return true;
   };
@@ -98,7 +98,7 @@
       const copy = { gx, gz, id: sel.id, variant: sel.variant || 0 };
       room.items.push(copy);
       s.roomSelected = copy;
-      U.render.draw();
+      U.render.invalidate();
       U.markDirty(true);
       return true;
     }
@@ -111,6 +111,8 @@
     cv.addEventListener('pointerdown', function (e) {
       const s = U.state;
       if (s.worldMode) return;             // 世界视图由 world.js 独占画布事件
+      // 多指：只让主指针参与编辑，否则捏合时第二根手指会在另一条轨迹上落件
+      if (e.isPrimary === false) return;
       cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
 
       // 房间模式：左键放/选，右键删，全部吸附 1m 网格
@@ -132,7 +134,7 @@
           s.roomSelected = hit;
           const ha = U.assetMap[hit.id];
           if (U.ui && U.ui.toast) U.ui.toast('已选中 ' + (ha ? ha.name : '') + ' · Del 删除');
-          U.render.draw();
+          U.render.invalidate();
           if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
           return;
         }
@@ -173,7 +175,7 @@
           s.armed = false;                 // 选中物件 = 收拾手里的东西，避免"点空地又凭空多一件"
           const a = U.assetMap[hit.id];
           if (U.ui && U.ui.toast) U.ui.toast('已选中 ' + (a ? a.name : '') + ' · V 换配色 / Ctrl+D 复制 / Del 删除');
-          U.render.draw();
+          U.render.invalidate();
           if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
           if (U.ui && U.ui.updateMode) U.ui.updateMode();
           return;
@@ -209,14 +211,14 @@
         const h = s.roomHover;
         if (!h || h.gx !== rp.gx || h.gz !== rp.gz || h.inside !== rp.inside) {
           s.roomHover = rp.inside ? rp : null;
-          U.render.draw();
+          U.render.invalidate();
         }
         return;
       }
       if (panning) {
         U.render.panBy(e.clientX - lastPan.x, e.clientY - lastPan.y);
         lastPan = { x: e.clientX, y: e.clientY };
-        U.render.draw();
+        U.render.invalidate();
         return;
       }
       const p = U.render.pick(e.clientX, e.clientY);
@@ -234,7 +236,7 @@
       // 悬停高亮
       if (!s.hover || s.hover.gx !== p.gx || s.hover.gz !== p.gz || s.hover.inside !== p.inside) {
         s.hover = p.inside ? p : null;
-        U.render.draw();
+        U.render.invalidate();
       }
     });
 
@@ -280,7 +282,7 @@
     if (i >= 0) s.objects.splice(i, 1);
     s.selectedObj = null;
     U.rebuildOcc();
-    U.render.draw();
+    U.render.invalidate();
     U.markDirty(true);
     return true;
   };
@@ -301,7 +303,7 @@
           s.objects.push(o);
           U.rebuildOcc();
           s.selectedObj = o;
-          U.render.draw();
+          U.render.invalidate();
           U.markDirty(true);
           return true;
         }
@@ -317,7 +319,7 @@
     U.exitRoomState();
     U.rebuildOcc();
     if (U.ui && U.ui.syncRoom) U.ui.syncRoom();
-    U.render.draw();
+    U.render.invalidate();
     U.markDirty(true);
   };
 })(window.UGC);
