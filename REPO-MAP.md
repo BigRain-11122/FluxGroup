@@ -53,6 +53,7 @@ cat cph4/fleet/SYNC-CONTRACT-v1.md      # 3 看跨机规则与共享边界
 | `Tools/fleet/slo_budget.py` | SLI 与错误预算（算不出的写 NO-DATA） | 10/10 |
 | `Tools/fleet/cost_attrib.py` | 机器时间成本归集，最贵 TOP5 | 10/10 |
 | `Tools/fleet/res_alloc.py --status` | 当前哪个平台有租约 | — |
+| **`Tools/fleet/lines_check.py`** | **条线册机检：路径重叠 / 顶层无主 / 循环重复** | **11 线 26 顶层项** |
 
 ## 五之二、BigLoom 六席（2026-11-25 立于 AGENT-TEAMS）
 账与标准在 control：`C-LOOM-STD`（内容标准）`C-LOOM-BOOK`（两本账）`C-LOOM-DISPATCH`（派单回执）
