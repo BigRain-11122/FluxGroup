@@ -9,7 +9,7 @@ import tempfile
 import time
 
 
-def load_json(path, default=None, tries=50, delay=0.01):
+def load_json(path, default=None, tries=200, delay=0.02):
     """读。Windows 上写入瞬间可能短暂占用文件：重试而不是报错。"""
     if not os.path.exists(path):
         return default
@@ -24,7 +24,7 @@ def load_json(path, default=None, tries=50, delay=0.01):
     raise last
 
 
-def _replace_with_retry(src, dst, tries=100, delay=0.01):
+def _replace_with_retry(src, dst, tries=200, delay=0.02):
     """Windows 上读者短暂占用目标文件时，os.replace 会抛 WinError 5；重试到读者放手。"""
     last = None
     for _ in range(tries):
