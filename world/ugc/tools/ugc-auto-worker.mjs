@@ -68,13 +68,23 @@ function dirHash(dir) {
 
 const stateHash = () => ['demo', 'rules', 'test'].map(dirHash).join('|');
 
-// 反幻觉：这些文件是"裁判"，任何一轮自动开发都不得修改
+// 反幻觉：这些文件是"裁判"，任何一轮自动开发都不得修改。
+// 2026-12-02 扩表（威胁模型 #10）：原来只护 5 个文件，而 rules/* 与 test/unit/* 才是真正的判据——
+// 实测把某条规则改成 return []、把守卫单测换成 process.exit(0)，judge 照样 PASS。
 const PROTECTED = [
   'tools/judge.mjs',
   'test/run-tests.mjs',
   'test/run-all.mjs',
   'test/contract-baseline.json',
   'rules/constants.mjs',
+  'plot.schema.json',
+  'assets.registry.json',
+  'validate-plot.mjs',
+  'rules/structural.mjs',
+  'rules/constraints.mjs',
+  'rules/join.mjs',
+  'rules/assets.mjs',
+  'test/cases/manifest.json',
 ];
 function protectedHash() {
   const h = crypto.createHash('md5');

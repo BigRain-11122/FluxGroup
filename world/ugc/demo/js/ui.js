@@ -547,6 +547,9 @@
         const next = order[(order.indexOf(U.state.edges[k]) + 1) % order.length];
         U.state.edges[k] = next;
         U.state.edgeTouched = true;
+        // 玩家手动改过这一边 → 记脏，导出时不再沿用导入的原始 offset/width（威胁模型 #7）
+        if (!U.state.edgesDirty) U.state.edgesDirty = { n: false, e: false, s: false, w: false };
+        U.state.edgesDirty[k] = true;
         d.className = 'edge ' + next;
         d.querySelector('.v').textContent = names[next];
         U.markDirty(true);
