@@ -86,11 +86,7 @@
       "blocked_reason": "算力大脑未入网" },
     { "id": "m-r2-translate", "owner": "长线席", "machine": "算力大脑", "state": "blocked", "order": 2, "depends_on": [],
       "deliverable": "20 条翻译对照规则", "acceptance": "20 条规则可批量跑",
-      "blocked_reason": "算力大脑未入网" },
-
-    { "id": "m-v1-globe", "owner": null, "machine": null, "state": "retired", "retired": true, "depends_on": [], "deliverable": "旧 3D 方案，留档", "acceptance": "-" },
-    { "id": "m-v2-city", "owner": null, "machine": null, "state": "retired", "retired": true, "depends_on": [], "deliverable": "旧 3D 方案，留档", "acceptance": "-" },
-    { "id": "m-v4-audio", "owner": null, "machine": null, "state": "retired", "retired": true, "depends_on": [], "deliverable": "留档", "acceptance": "-" }
+      "blocked_reason": "算力大脑未入网" }
   ],
   "critical_path": ["m-a1-tile", "m-a2-bake", "m-a3-scene"],
   "rules": [

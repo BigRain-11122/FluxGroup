@@ -17,10 +17,7 @@
 | 人 | `m-p1-resident` | 居民智能体 | usable | modules/m-p1-resident/data/people.json<br>modules/m-p1-resident/data/regions/<br>modules/m-p1-resident/data/seed.json<br>modules/m-p1-resident/data/memory.json<br>modules/m-p1-resident/data/bonds.json<br>modules/m-p1-resident/data/origin-map.json<br>modules/m-p1-resident/data/people.seed27.json<br>modules/m-p1-resident/cli.py<br>modules/m-p1-resident/README.md<br>modules/m-p1-resident/MODULE.md<br>modules/m-p1-resident/AGENT-DESIGN.md<br>modules/m-p1-resident/spec/<br>modules/m-p1-resident/src/<br>modules/m-p1-resident/tests/ | LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列 |
 | 镜 | `m-r1-intake` | 现实采集 | empty | modules/m-r1-intake/data/raw.jsonl | 先做手工录入版 |
 | 镜 | `m-r2-translate` | 翻译规则 | empty | modules/m-r2-translate/data/rules.json | 先定 20 条对照 |
-| 表现 | `m-v1-globe` | 地球渲染 | empty | modules/m-v1-globe/src/ | 复用 CityWeb 的 three.js 栈 |
-| 表现 | `m-v2-city` | 城市渲染 | empty | modules/m-v2-city/src/ | 把 CityWeb 接成一个区 |
 | 表现 | `m-v3-interact` | 交互与介入 | usable | modules/m-v3-interact/show.py<br>modules/m-v3-interact/build_people.py<br>modules/m-v3-interact/check.py<br>modules/m-v3-interact/check_people.py<br>modules/m-v3-interact/dist/ | 先做「点开一个人，看到他的记忆链」 |
-| 表现 | `m-v4-audio` | 声音与氛围 | empty | modules/m-v4-audio/data/ | 先做一条广播 |
 | 生意 | `m-b1-output` | 内容与分发 | empty | modules/m-b1-output/out/ | 先出第一条 |
 | 生意 | `m-b3-archive` | 保管 | empty | modules/m-b3-archive/data/ | 先定「存什么、怎么找得到」 |
 | 生意 | `m-b4-billing` | 结算与定价 | empty | modules/m-b4-billing/data/ | 先定「看免费、动收费」的分界 |

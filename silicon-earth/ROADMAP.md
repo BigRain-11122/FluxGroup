@@ -19,7 +19,7 @@
 | S7 | 每日一轮：推进+日报+人物页 | python tools/daily_cycle.py | python tools/world_ops.py validate | done |
 | S112723270 | 推进 50 天并刷新派生 | `python tools/advance.py 10` | `python tools/world_ops.py validate` | done |
 | S112723271 | 刷新人物页 | `python modules/m-v3-interact/build_people.py` | `python modules/m-v3-interact/check_people.py` | done |
-| S112723272 | 刷新地球页 | `python modules/m-v1-globe/build.py` | `python modules/m-v1-globe/check.py` | todo |
+| S112723272 | 刷新地球页 | —（模块已于 2026-12-02 删除） | — | dropped |
 | S112723290 | 推进 50 天并刷新派生 | `python tools/advance.py 10` | `python tools/world_ops.py validate` | todo |
 | S112723291 | 刷新人物页 | `python modules/m-v3-interact/build_people.py` | `python modules/m-v3-interact/check_people.py` | todo |
-| S112723292 | 刷新地球页 | `python modules/m-v1-globe/build.py` | `python modules/m-v1-globe/check.py` | todo |
+| S112723292 | 刷新地球页 | —（模块已于 2026-12-02 删除） | — | dropped |

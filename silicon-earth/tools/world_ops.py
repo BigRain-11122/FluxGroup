@@ -110,19 +110,6 @@ MODULES = [
      "先定 20 条对照",
      ["modules/m-r2-translate/data/rules.json"], ["modules/m-r1-intake/data/raw.jsonl"]),
 
-    ("m-v1-globe", "地球渲染", "表现",
-     "能转的球：九块区域、状态色、一眼看出谁在长谁在等",
-     "regions.json / state.json", "3D 球面", "empty",
-     "复用 CityWeb 的 three.js 栈",
-     ["modules/m-v1-globe/src/"],
-     ["modules/m-w1-regions/data/regions.json", "modules/m-w3-settle/data/state.json"]),
-
-    ("m-v2-city", "城市渲染", "表现",
-     "放大到一座城：街区、人流、灯火",
-     "区域数据", "3D 城景", "empty",
-     "把 CityWeb 接成一个区",
-     ["modules/m-v2-city/src/"], ["modules/m-w1-regions/data/regions.json"]),
-
     ("m-v3-interact", "交互与介入", "表现",
      "进入、点开一个人、做一件事、看后果",
      "memory.json / state.json", "用户动作 / 人物页", "usable",
@@ -133,12 +120,6 @@ MODULES = [
       "modules/m-v3-interact/check_people.py",
       "modules/m-v3-interact/dist/"],
      ["modules/m-p1-resident/data/memory.json", "modules/m-p1-resident/data/people.json"]),
-
-    ("m-v4-audio", "声音与氛围", "表现",
-     "城里的底噪、广播、一个人的声音",
-     "事件", "音频", "empty",
-     "先做一条广播",
-     ["modules/m-v4-audio/data/"], ["modules/m-w2-clock/data/events.jsonl"]),
 
     ("m-b1-output", "内容与分发", "生意",
      "每日一条《今天发生了什么》，交给 BigStream",

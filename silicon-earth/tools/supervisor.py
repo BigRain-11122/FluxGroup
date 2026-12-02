@@ -28,7 +28,6 @@ LOG = os.path.join(ROOT, "REPORTS", "SUPERVISOR-%s.md" % time.strftime("%Y%m%d")
 POOL = [
     ("推进 50 天并刷新派生", "python tools/advance.py 10", "python tools/world_ops.py validate"),
     ("刷新人物页", "python modules/m-v3-interact/build_people.py", "python modules/m-v3-interact/check_people.py"),
-    ("刷新地球页", "python modules/m-v1-globe/build.py", "python modules/m-v1-globe/check.py"),
     ("仓库规范体检", "python tools/repo_check.py", "python tools/repo_check.py"),
     ("日报归档瘦身", "python tools/prune_daily.py", "python tools/prune_daily.py"),
     ("每日一轮", "python tools/daily_cycle.py", "python tools/world_ops.py validate"),
