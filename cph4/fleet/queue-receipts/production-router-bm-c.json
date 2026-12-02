@@ -1,14 +1,14 @@
 {
- "ts": "2026-12-03T06:16:16",
+ "ts": "2026-12-03T06:25:37",
  "node": "bm-c",
  "kind": "production-router",
  "gpu": {
   "util": 0,
-  "mem_used_mb": 10484,
+  "mem_used_mb": 10267,
   "mem_total_mb": 16384
  },
  "comfy": {
-  "8189": true,
+  "8189": false,
   "8188": false
  },
  "batches": {
@@ -17,8 +17,10 @@
  "throughput": {
   "pl_ql_last10min": 0
  },
- "stalls": [],
- "plan": "gpu-mainline",
+ "stalls": [
+  "both-comfy-down"
+ ],
+ "plan": "switch-comfy-guard-revive",
  "lanes": {
   "gpu-mainline": "heroine-lora-factory (ql in-flight, then tm/hk...)",
   "gpu-alt-1": "main-dispatch KF batches (8188)",
