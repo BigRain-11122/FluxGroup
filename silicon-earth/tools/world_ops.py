@@ -26,7 +26,7 @@ STATUS = ["empty", "building", "usable", "stable"]
 # id, 名称, 域, 职责, 输入, 输出, 状态, 下一步, writes(独占), reads
 MODULES = [
     ("m-f1-contracts", "契约与数据", "平台",
-     "维护 CONTRACTS/：区域/人/记忆/事件/模块的字段与校验规则",
+     "维护 CONTRACTS/：区域/人/记忆/关系/事件/模块的字段与校验规则",
      "各模块的需求", "world.schema.json / module.schema.json", "usable",
      "给事件补 causes 的环检测规则",
      [], ["CONTRACTS/world.schema.json", "CONTRACTS/module.schema.json"]),
@@ -438,6 +438,34 @@ def validate():
                 if c == e.get("id"):
                     problems.append(f"{e.get('id')}: causes 自指")
 
+    # 7.5 关系（bonds）：契约 + 外键 + 重复对（D4：过去 bonds 完全裸奔，validate 不查）
+    eids_all = set(e.get("id") for e in events)
+    bp = os.path.join(MOD, "m-p1-resident", "data", "bonds.json")
+    bonds = []
+    if os.path.exists(bp):
+        bonds = _load(bp).get("bonds", [])
+        _check_val(bonds, {"type": "array", "items": defs["bond"]}, "bonds", problems)
+        seen_pair = set()
+        for i, b in enumerate(bonds):
+            tag = "bonds[%d](%s→%s)" % (i, b.get("a"), b.get("b"))
+            if b.get("a") not in person_ids:
+                problems.append(f"{tag}: a 指向不存在的人 {b.get('a')}")
+            if b.get("b") not in person_ids:
+                problems.append(f"{tag}: b 指向不存在的人 {b.get('b')}")
+            if b.get("a") == b.get("b"):
+                problems.append(f"{tag}: 自指（自己欠自己）")
+            pair = (b.get("a"), b.get("b"))
+            if pair in seen_pair:
+                problems.append(f"{tag}: (a,b) 重复——同一对关系必须合并成一条")
+            seen_pair.add(pair)
+            for field in ("helped", "taught", "breached", "last_day"):
+                v = b.get(field)
+                if isinstance(v, int) and not isinstance(v, bool) and v < 0:
+                    problems.append(f"{tag}: {field} 为负数 {v}")
+            eid = b.get("last_event")
+            if eid and eids_all and eid not in eids_all:
+                problems.append(f"{tag}: last_event {eid} 不存在")
+
     # 8 记忆的事件锚点
     eids_all = set(e.get("id") for e in events)
     for m in memories:
@@ -508,7 +536,7 @@ def validate():
     runnable = sum(1 for mid, *_ in MODULES
                    if os.path.exists(os.path.join(MOD, mid, "module.json"))
                    and _load(os.path.join(MOD, mid, "module.json")).get("status") in ("usable", "stable"))
-    print(f"  区域 {len(regions)} · 人 {len(people)} · 记忆 {len(memories)} · 事件 {len(events)}")
+    print(f"  区域 {len(regions)} · 人 {len(people)} · 记忆 {len(memories)} · 事件 {len(events)} · 关系 {len(bonds)}")
     print(f"  模块 {len(MODULES)} 个登记，其中可执行 {runnable} 个")
     if problems:
         print(f"\n✗ 发现 {len(problems)} 个问题：")

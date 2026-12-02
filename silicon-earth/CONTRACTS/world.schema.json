@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "silicon-earth/world.schema.json",
-  "version": "1.3",
+  "version": "1.4",
   "definitions": {
     "region": {
       "type": "object",
@@ -237,6 +237,53 @@
             "null"
           ],
           "pattern": "^P\\d{4,}$"
+        }
+      }
+    },
+    "bond": {
+      "type": "object",
+      "required": [
+        "a",
+        "b",
+        "helped",
+        "taught",
+        "breached",
+        "last_day"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "string",
+          "pattern": "^P\\d{4,}$",
+          "description": "给出方（帮/教/失约的一方）"
+        },
+        "b": {
+          "type": "string",
+          "pattern": "^P\\d{4,}$",
+          "description": "接受方（被帮/被教/被负的一方，欠一条）"
+        },
+        "helped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taught": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "breached": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_event": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^E\\d{4,}$"
         }
       }
     },
