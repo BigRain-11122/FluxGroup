@@ -392,3 +392,21 @@ cph4/fleet/social/*.lock
 cph4/fleet/social/train-write/RUNS/**/*.safetensors
 cph4/fleet/social/train-write/RUNS/**/ckpt*/
 cph4/fleet/social/train-write/RUNS/**/optimizer*
+# 本地大目录/隔离件（不入库）
+build/
+AndroidToolchain/
+FamilyBuild_CAR/
+car-ports/
+_quarantine_3D_20261201/
+
+# 外部散落件统一收纳（不入库）
+_attic/
+
+# 外部资产/运行时统一收纳（不入库；禁在根跑 git clean -xdf）
+_data/
+_apps/
+# 2026-12-02 main repo convergence: media outputs stay local only (REPO-MAP S3)
+media/silicon-earth/
+media/style-recon-20261130/
+cph4/fleet/h3-local-test/outbound/
+docs/.t0-row.txt

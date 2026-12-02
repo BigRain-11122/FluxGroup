@@ -1,0 +1,3987 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>硅基世界 · 第 685 天</title>
+<style>
+  :root{
+    --bg1:#faf5ec; --bg2:#efe2cf; --ink:#33291f; --dim:#776956; --accent:#c2553a;
+    /* 文字用的珊瑚与「点/圈/按钮」用的珊瑚分开一档：--accent #c2553a 对卡片底实测 4.4:1（差 0.06 不到 AA），
+       作 12.5px 正文的往事日期前缀与汇总条「有一处今天不太平」都不过线。--accent-text #b34a30 = 5.19/5.24，
+       只给文字；脉动圈、圆点、按钮、焦点环仍用亮珊瑚，夜间两值相同（#f0a45c 对深底 7.82，本来合格）。 */
+    --accent-text:#b34a30;
+    /* 日间次文字与记账戳按实测取色：原先 #9a8b79 对卡片底 3.26:1、对 chip 2.91:1，#2f9f88 3.21:1，
+       两处都是 11.5px 小字却不过 AA 4.5:1。现 #776956 = 5.24 / 4.91 / 4.68，#1d7b66 = 5.07 / 4.74。
+       夜间两项本就 6.55 / 4.94，值不动（在 body.night 里覆盖回原色）。 */
+    --stamp:#1d7b66; --stamp-line:rgba(29,123,102,.45);
+    --card:rgba(255,253,248,.95); --card-solid:#fffdf8; --card-line:rgba(51,41,31,.09);
+    --btn-bg:#fff; --btn-line:rgba(51,41,31,.14);
+    --dot:rgba(127,127,127,.24); --chip:rgba(127,127,127,.10);
+    --sb:rgba(51,41,31,.20); --sb-hover:rgba(51,41,31,.36);
+  }
+  body.night{
+    --bg1:#0a1219; --bg2:#121e29; --ink:#e6eef6; --dim:#93a8b7; --accent:#f0a45c;
+    --accent-text:#f0a45c;
+    --card:rgba(22,34,46,.96); --card-solid:#16222e; --card-line:rgba(200,225,245,.14);
+    --btn-bg:rgba(255,255,255,.06); --btn-line:rgba(200,225,245,.18);
+    --stamp:#2f9f88; --stamp-line:rgba(47,159,136,.45);
+    --dot:rgba(200,225,245,.45); --chip:rgba(200,225,245,.12);
+    --sb:rgba(200,225,245,.20); --sb-hover:rgba(200,225,245,.38);
+  }
+  /* 面板内容区的滚动条：不给就是系统亮灰轨（夜间深底上比正文还抢眼，还白吃 15px 宽）。
+     按主题染色、收窄一档；日间只是淡一档，观感不变 */
+  .panel,#body{scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+  .panel::-webkit-scrollbar,#body::-webkit-scrollbar{width:10px;height:10px}
+  .panel::-webkit-scrollbar-track,#body::-webkit-scrollbar-track{background:transparent}
+  .panel::-webkit-scrollbar-thumb,#body::-webkit-scrollbar-thumb{
+    background:var(--sb);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+  .panel::-webkit-scrollbar-thumb:hover,#body::-webkit-scrollbar-thumb:hover{
+    background:var(--sb-hover);background-clip:padding-box}
+  *{box-sizing:border-box}
+  /* 键盘焦点环：不给就是浏览器默认 outline（本机实测 #101010），夜间面板底 rgba(22,34,46,.96) 上对比≈1.1:1，
+     回到地球/日夜药丸/区名药丸/帮问记/箭头全都看不出焦点在哪。改成跟随主题的 --accent：
+     日间 #c2553a 对卡片底 4.45:1、夜间 #f0a45c 对 #16222e 7.8:1，都过 WCAG 非文本 3:1。
+     只走 outline 与 offset，不改 border——改 border 会把圆片/药丸撑大（第 43 轮 20px 圆片那笔账） */
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* 外描边在这三处会被裁（实测：桌面帮/问/记左沿被 #body 切 4px、320 宽跳区药丸被横滑条上下各切 3–4px、
+     箭头被面板内沿切 4px）——环缺一边比没有还难认，所以这三处改内描边，四边都完整。
+     内描边只少 2px 视觉体量，不影响"看得出焦点在哪" */
+  #body :focus-visible:not(.ec-dot),.rjump button:focus-visible,.jedge:focus-visible{outline-offset:-2px}
+  /* 题词那条 15×3 的小横条不吃内描边：内描边会把整条填满，和「当前条」22×3 主题色撞脸；
+     它不在容器边缘，外描边不会被裁，留一圈浅色光晕才是"被选中焦点"而不是"被选中页" */
+  /* 跳区当前区是实心底：夜间近白底，主题色内描边只有 1.7:1；改用它的前景色（--bg1）画环，日/夜都在 10:1 以上 */
+  .rjump button.on:focus-visible{outline-color:var(--bg1)}
+  body.still,body.still *{transition:none!important;animation:none!important}
+  html,body{height:100%}
+  body{
+    margin:0;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%);
+    overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .5s ease,color .5s ease;
+  }
+  canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;touch-action:none;cursor:grab}
+  canvas.drag{cursor:grabbing}
+  .top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;
+       padding:18px 24px;pointer-events:none;z-index:5}
+  .brand{font-weight:700;letter-spacing:.26em;font-size:12px;color:var(--dim)}
+  .count{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--dim);letter-spacing:.04em}
+  .count b{color:var(--ink);font-weight:600}
+  .seg{position:fixed;right:24px;top:52px;display:flex;gap:4px;z-index:6;
+       background:var(--card);border:1px solid var(--card-line);border-radius:999px;padding:3px}
+  .seg button{border:0;background:none;color:var(--dim);font:inherit;font-size:12px;
+              padding:5px 12px;border-radius:999px;cursor:pointer;letter-spacing:.1em}
+  .seg button.on{background:var(--ink);color:var(--bg1)}
+  /* 面板开着时改用面板头部的开关：竖屏抽屉会从 y=8 起，把顶栏这个开关整块盖住（500×568 实测命中 #panel）。
+     两处开关都由 [data-theme] 驱动，setTheme 一次同步，不会各说各话 */
+  body.popen .seg{display:none}
+  .hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+        background:var(--card);border:1px solid var(--card-line);padding:8px 16px;border-radius:999px;
+        font-size:12.5px;color:var(--dim);backdrop-filter:blur(8px);z-index:5;white-space:nowrap}
+  .hint i{font-style:normal;color:var(--accent-text)}
+  /* 关态首屏的键盘入口：画布点选只有鼠标（#c 无 tabindex），Tab 原来只在日/夜两颗药丸之间绕，
+     键盘与读屏都进不了任何一块地（第 54 轮复现：三档视口 Tab 序列恒为 日→夜→BODY）。
+     这里挂一条九块地的真按钮列表：收起时 1px（跳过导航的写法，不占版面、鼠标用户看不见），
+     焦点落进来才展开成卡片；Tab 逐块走，回车进去。 */
+  .kbnav{position:fixed;left:12px;top:70px;z-index:7;width:1px;height:1px;overflow:hidden;
+         clip-path:inset(50%);border:1px solid transparent;border-radius:14px;padding:0;background:transparent}
+  .kbnav:has(:focus-visible){width:min(420px,calc(100vw - 24px));height:auto;overflow:visible;clip-path:none;
+         padding:9px 11px 11px;background:var(--card);border-color:var(--card-line);
+         backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,.16)}
+  .kbnav .kt{display:none;margin:0 0 6px;font-size:10.5px;letter-spacing:.18em;color:var(--dim)}
+  .kbnav:has(:focus-visible) .kt{display:block}
+  .kbnav .kl{display:flex;flex-wrap:wrap;gap:4px}
+  .kbnav button{border:1px solid var(--btn-line);background:transparent;color:var(--ink);
+         font:inherit;font-size:11.5px;padding:3px 9px;border-radius:999px;cursor:pointer;
+         letter-spacing:.04em;white-space:nowrap}
+  .kbnav button:hover{border-color:var(--ink)}
+  .kbnav button:focus-visible{outline-offset:-2px}
+  /* 键盘进来后焦点交给区名：读屏先听到「这是哪块地」。标题不是控件，不画焦点环（面板本身已是反馈） */
+  .rname:focus{outline:0}
+  .panel{position:fixed;right:24px;top:50%;transform:translate(26px,-50%);width:356px;max-height:78vh;
+         background:var(--card);border:1px solid var(--card-line);border-radius:22px;
+         box-shadow:0 30px 70px -32px rgba(0,0,0,.55);padding:22px 24px 18px;
+         opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;
+         z-index:6;display:flex;flex-direction:column;overflow:hidden;backdrop-filter:blur(10px)}
+  /* 滚动统一交给内容区（桌面与窄屏同一个容器）：面板自己的下沿才能挂一条不跟着内容跑的淡出 */
+  #body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+  /* 横屏侧栏的面板真页脚：默认不占位，只有 @media (max-height:560px) 里才长出来（动作排由 placeActs 搬进来） */
+  #actfoot{display:none}
+  /* 顶沿淡出与下沿同层：滚起来以后，被顶出面板的那一行只露半条边，硬切看起来像被裁坏。
+     这条原只写在窄屏媒体查询里，桌面滚到 scrollTop=292 时顶沿仍是刀口（第 20 轮移交项）——
+     同一类毛病不按屏宽分档，两处滚动容器（桌面与窄屏都是 #body）共用一条。
+     12px 带宽不够（第 69 轮 b）：桌面滚到回执到底被钳位时，题词首行被切掉 9.4px（行高 20px），
+     12px 处已近全不透明，残行以七成墨量贴在面板头下面，读起来像叠了一行字。
+     改成一个整行高（20px）＋顶端四分之一实心留白：实测残行 p95 墨量 21 → 6（−71%），
+     紧随其后的首条完整行只掉 11%（105 → 93）——既不露半截字形，也不把正常内容一起冲淡。
+     带宽不写死 20px：`--tfade` 由滚动处理按 scrollTop 喂（浅滚只淡滚掉的那几 px，滚深才长到整行），
+     否则刚滚 8px 就把区名上半截一起淡掉（第 70 轮实测对照）。 */
+  #body.scrolled{-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--tfade,20px)*.25),#000 var(--tfade,20px));
+                 mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--tfade,20px)*.25),#000 var(--tfade,20px))}
+  /* 桌面面板底沿原先把最后一行拦腰切断、没有任何滚动提示（1600×1000 R06 末条 873–912，面板底 890，切 22px）。
+     窄屏早有一条 24px 淡出，桌面这条 ::after 只写在媒体查询里，同一类毛病只治了一半。
+     现在只在"这一屏确实还有内容"时亮起（pmore 由 syncMore 按 scrollTop 判），滚到底就撤掉，最后一行能整行读完 */
+  .panel::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:var(--bfade,26px);pointer-events:none;
+                border-radius:0 0 21px 21px;opacity:0;transition:opacity .18s;
+                background:linear-gradient(to top,var(--card-solid) 22%,rgba(0,0,0,0))}
+  body.pmore .panel::after{opacity:1}
+  /* 下沿提示的第三种形态（第 118 轮）：页脚档（窄屏 / 横屏侧栏）的下沿就是页脚上沿，
+     块被整块让到区底之下（trimBottom）之后，剩下的是 8–82px 空白——渐变带是卡片底色，盖在空白上等于看不见，
+     屏上没有任何"下面还有"的迹象（63 组页脚档今天态实测：pmore 为真、带高 0，可发现性靠猜，见第 116 c / 117 c）。
+     所以在这种"没有半行可洗、只有空白"的状态里画一枚 10×6 的小三角：不压字、不是渐变，
+     深浅跟随 --dim（日夜自带）；有半行被切时渐变带已经够用，三角不出现。
+     位置由 syncMore 按内容区下沿算。
+     第 125 轮：显示的判据改成「状态」而不是「屏型」——判据本来就是 pgap（还有内容 + 没有半行被切），
+     它与页脚/窄屏无关。桌面面板档同样会只剩空白：1440×900 九区今天态往事让位后（rtease）把标签/题词整块推到区底之下，
+     区间只剩 8–30px 空白，26px 渐变带铺在空白上等于看不见，而三角当初只在 footMQ 断点内显示 → 屏上没有任何提示
+     （1600×849 的 R03/R04 同病）。现在哪一种屏、哪一类档位，只要掉了进「空白」这一态就画三角。 */
+  .morecue{display:none;position:absolute;left:50%;margin-left:-5px;width:10px;height:6px;pointer-events:none;z-index:3}
+  .morecue::before{content:"";position:absolute;inset:0;
+                   border-left:5px solid transparent;border-right:5px solid transparent;
+                   border-top:6px solid var(--dim);opacity:.7}
+  /* 内容正好贴到下沿时（第 119 轮）：三角改画在边线之下 1px 的留白里，缩小一点免得顶到动作排 */
+  .morecue.below{transform:scale(.8);transform-origin:top center;opacity:.85}
+  body.pgap .morecue{display:block}
+  /* 桌面档的面板真页脚（第 121 轮，修第 120 轮移交 a）：面板被 78vh 卡住时内容区装不下「帮/问/记」——
+     1600×849 缺 2.1–12.1px（第 120 轮记的那一档），1440×810 缺 9.7–42.5px、1366×768 九区全中缺 42.5–75.3px，
+     三颗按钮整排落在内容区下沿之外（1366×768 实测 `elementFromPoint` 一个也命中不了），首屏唯一入口不可点。
+     页脚机制窄屏/侧栏早有（#actfoot 在 #body 之外、滚多远都在），这一档把判定从"屏幕尺寸"换成
+     "面板自己装不装得下"（body.dfoot 由 placeActs 实测挂上），渲染规则与窄屏同一套、不另写一份。 */
+  body.dfoot #actfoot{display:block;flex:0 0 auto;position:relative;padding:6px 0 0}
+  body.dfoot #actfoot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--cfade,16px);
+                             pointer-events:none;opacity:0;transition:opacity .18s;
+                             background:linear-gradient(to top,var(--card-solid) 12%,rgba(0,0,0,0))}
+  body.dfoot.pmore #actfoot::before{opacity:1}
+  body.dfoot #actfoot .acts{position:static;margin:0;padding:0;background:none;z-index:auto}
+  body.dfoot.pacted #actfoot{display:none}
+  /* 页脚占了内容区下沿，面板自己那条淡出就与正文不相邻：关掉（与窄屏/侧栏同一条理由）；回执态页脚收起，再交还 */
+  body.dfoot .panel::after{display:none}
+  body.dfoot.pacted .panel::after{display:block}
+  /* 三角的显示由上面的 body.pgap 统一管（第 125 轮），页脚档不再单独开一条 */
+  /* 页脚档的今天态改用「人优先」块序（第 122 轮，修第 121 轮移交 b）：动作排搬进页脚后，压在内容区下沿的是
+     「今天有一个人」这一块——1366×768 六区切 12–57.7px、1600×700 七区切 54–109.1px
+     （半个「未了的事」露在页脚上沿之上，读作坏行；人还看不全就要对他做动作）。
+     空间不够时先让背景件、再让人：块序照窄屏那三档的优先级（哪块地 → 一天的样子 → 这个人 → 标签/涉事/题词/往事），
+     九区实测人物块整块落进内容区（1366×768 / 1440×810 / 1600×700 / 1280×800），被切的换成题词或标签，
+     再由 trimBottom 整块让到区底之下（与窄屏/侧栏同一条尺），屏上不再出现半截块。
+     类名用 rord 而不是 dfoot：块序是「判定结果」不是「判定前提」——placeActs 量动作排位置时必须先摘掉它，
+     否则 flex 列里 order 会把动作排提到最前，量出「装得下」再摘页脚，来回跳（第 121 轮的自造坑再犯一次）。
+     只在今天态：回执态（pacted）的块序由 revealAfter 自己收口，这里不碰。 */
+  body.rord:not(.pacted) #body{display:flex;flex-direction:column}
+  body.rord:not(.pacted) #body>.rname{order:1}
+  body.rord:not(.pacted) #body>.rnote{order:2}
+  body.rord:not(.pacted) #body>.today{order:3}
+  body.rord:not(.pacted) #body>.actors{order:4}
+  body.rord:not(.pacted) #body>.who{order:5}
+  body.rord:not(.pacted) #body>.mem{order:6}
+  body.rord:not(.pacted) #body>.acts{order:7}
+  body.rord:not(.pacted) #body>#after{order:8}
+  body.rord:not(.pacted) #body>.tags{order:9}
+  body.rord:not(.pacted) #body>.epi,body.rord:not(.pacted) #body>.epi-car{order:10}
+  body.rord:not(.pacted) #body>.recent{order:11}
+  /* 「人优先」的第二档：极矮桌面档（1600×561/570/580，内容区 301–316px）人物块自然流下沿 313.7px 只越几十像素，
+     整块让出却把 126px 的「今天有一个人」整块推掉——首屏只剩区名/现状/今天/涉事 + 一大片空白（第 122 轮 a）。
+     越界小就先挤再让：① 背景件「涉事」退到人之后（ENTRY-v1 §三 首屏三样只要求区名/现状/今天/人，涉事是注解）；
+     ② 人物块收一档内距（padding 16→9、名字上下 5/6→3/4），两处合计让出约 40px。
+     只在"挤一挤就能整块露"时挂（由 squeezeWho 按实测决定，不写屏宽断点）；挤不下就摘掉、照旧交给 trimBottom。 */
+  body.wfit:not(.pacted) #body>.who{order:4}
+  body.wfit:not(.pacted) #body>.actors{order:5;margin-top:2px}   /* -8px 上距是抵给「今天的事」的；排到人之后会压住未了那行（实测重叠 8px），改 2px 留一条缝 */
+  body.wfit:not(.pacted) #body>.mem{order:6}
+  body.wfit:not(.pacted) .who{padding-top:7px}
+  body.wfit:not(.pacted) .who .n{margin:3px 0 4px}
+  .panel.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+  .back{border:0;background:none;color:var(--dim);font-size:12.5px;cursor:pointer;padding:0 0 12px;letter-spacing:.06em}
+  .phead{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin:0 0 12px}
+  /* 面板头「← 回到地球」原先只有 70.5×19（窄屏 500 宽 70.5×19、横屏侧栏 67.7×17）：纵向不到 WCAG 2.2 AA 的 24px。
+     头部这 30px 高是右边日/夜药丸组撑起来的（24 药丸 + 2 padding + 2 border），所以按钮盒顶到 24 不会让头部长高一行；
+     文字用 flex 居中，字号与视觉位置不变 */
+  .phead .back{padding:0;flex:0 0 auto;min-height:24px;display:inline-flex;align-items:center}
+  /* 竖屏矮机（≤645）面板从 y=8 起，把顶栏的「第 N 天 · 人数 · 块数」整块盖住（500×568 实测命中 #panel）。
+     天数没别处可看（底部汇总条只有块数与人），所以并进面板头部，不去压面板高度——压高会把帮/问/记 顶出屏外。
+     只在面板真的压住顶栏时才露出来（syncPday 按矩形判），桌面与横屏侧栏顶栏本来就看得见，不重复一遍 */
+  .pday{display:none;margin-left:auto;font-size:11.5px;color:var(--dim);letter-spacing:.06em;
+        font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
+  body.pdayneed .pday{display:inline-block}
+  .pday b{color:var(--ink);font-weight:600}
+  /* 天数没露出来时由开关自己靠右（原本的排法）；露出来时让天数把它顶到右沿，两者都不空跑 */
+  body.pdayneed .phead .tseg{margin-left:8px}
+  /* 横屏侧栏档（≤560 高）整条跳区条是收起的（360px 宽的栏放不下九颗药丸），面板里就再没有换区入口，
+     只能先回地球重新点。面板头部「回到地球」与日夜药丸之间实测还剩 190.6/190.6/148.7px
+     （900×400/667×375/568×320），放得下一个步进器：两颗 24×24 按钮 ＋ 当前区名，点一下走一块地（循环）。
+     只在侧栏档出现——其它档位跳区条本来就在，不重复造第二个入口 */
+  .rstep{display:none}
+  .rs-b{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;
+        padding:0;border:0;border-radius:999px;background:none;color:var(--dim);
+        font:inherit;font-size:14px;line-height:1;cursor:pointer;transition:.18s}
+  .rs-b:hover{color:var(--ink);background:var(--chip)}
+  .rs-n{display:inline-block;font-size:12px;color:var(--ink);letter-spacing:.04em;white-space:nowrap;
+        max-width:104px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+  /* 矮桌面档（≤680）：跳区条（两行药丸 56px）让给正文，换区入口挪进头部步进器——与侧栏档（≤560）同一个理由、
+     同一套件（.rstep 的基类是 display:none，这条必须写在它之后才生效）。1366×768 屏带浏览器 chrome 实得 600–660，
+     正落在这一档：实测 660 起人物块又差 6–8px 放不下（R01/R08），让出 56px 后九区整块露（1600×620/651/680 实测）。
+     只在桌面宽度（>720）：窄屏的跳区条只有 27px 且画布被面板盖住，是那一档唯一的换区入口，不能让。 */
+  @media (min-width:721px) and (min-height:561px) and (max-height:680px){
+    .jrwrap{display:none}
+    .rstep{display:flex;align-items:center;gap:2px;margin-left:auto;flex:0 0 auto}
+    .phead .tseg{margin-left:6px}
+    .rs-n{max-width:96px}
+  }
+  .tseg{margin-left:auto;display:flex;gap:3px;background:var(--chip);border:1px solid var(--card-line);
+        border-radius:999px;padding:2px;flex:0 0 auto}
+  /* 面板头的日/夜药丸原先只有 31.9×21.2（500 宽 29.3×18.6）：横向够、纵向不够（WCAG 2.2 AA 要 24×24）。
+     min-height 顶到 24、flex 居中，padding 与字号不动——面板头只长 2.8/5.4px，不改一行正文 */
+  .tseg button{border:0;background:none;color:var(--dim);font:inherit;font-size:11px;line-height:1.2;
+               min-height:24px;display:inline-flex;align-items:center;justify-content:center;
+               padding:4px 10px;border-radius:999px;cursor:pointer;letter-spacing:.08em;transition:.18s}
+  .tseg button.on{background:var(--ink);color:var(--bg1)}
+  .jrwrap{position:relative;flex:0 0 auto;margin:0 0 14px}
+  .rjump{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+  .rjump button{border:1px solid var(--btn-line);background:transparent;color:var(--dim);
+                font:inherit;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;
+                letter-spacing:.04em;white-space:nowrap;transition:.18s}
+  .rjump button:hover{color:var(--ink);border-color:var(--ink)}
+  .rjump button.on{background:var(--ink);color:var(--bg1);border-color:var(--ink)}
+  /* 窄屏横滑时两端会整颗藏掉半颗药丸（第 36 轮），露出来的是 15–49px 的空白；
+     蒙版只能淡出"半颗"，落在空白上等于看不见——读起来像列表到最后一颗就结束了。
+     给条两端各挂一颗箭头：能滚才亮，滚到端点即撤，点一下走一颗药丸。 */
+  /* 触控目标 24×24，圆片仍是 20px——圆片画在 ::before 上、居中缩进 2px。
+     第 43 轮量到按钮只有 20×20（WCAG 2.2 AA 最小 24px），直接放大圆片会顶到面板边沿；
+     所以按钮做成透明触控盒、圆片尺寸不动：看起来一模一样，能点的范围够了，
+     盒子整体搬到条外（见窄屏那条），也不压首颗药丸。 */
+  .jedge{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+         width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+         padding:0;border:0;border-radius:999px;background:none;color:var(--ink);
+         font:inherit;font-size:12px;line-height:1;cursor:pointer;transition:.18s}
+  .jedge::before{content:"";position:absolute;left:2px;top:2px;width:20px;height:20px;z-index:-1;
+                 border:1px solid var(--card-line);border-radius:999px;background:var(--card);
+                 opacity:.65;transition:.18s}
+  .jedge.l{left:0}
+  .jedge.r{right:0}
+  .jedge:hover::before{opacity:1;border-color:var(--ink)}
+  .jedge.off{display:none}
+  /* 步进浏览时当前区那颗会被蒙版整颗藏掉（320 R09 点一次 ‹：241→233，边境可见宽 0，条上一颗高亮的都没有，
+     读起来像没选中任何区）。步进本身保不住它——320 宽窗只装得下 4 颗，要留住边境就一步也迈不动——
+     所以不改步进，改成把"当前区在那边"标在箭头上：主题色描边＋主题色箭头。 */
+  .jedge.cur{color:var(--accent)}
+  .jedge.cur::before{border-color:var(--accent);opacity:1}
+  .rname{font-size:25px;font-weight:700;margin:0 0 6px;letter-spacing:.04em}
+  .rnote{color:var(--dim);margin:0 0 14px}
+  .tag{display:inline-block;font-size:11.5px;color:var(--dim);background:var(--chip);
+       border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-variant-numeric:tabular-nums}
+  /* 标签行的分组抬头：桌面块序里标签紧跟区现状（同一块地的属性本就挨着），抬头是多余的，不画；
+     只有窄屏/侧栏把标签排到回执之后时才露出来，免得四枚药丸被读成「这次回执的注脚」（见媒体查询） */
+  .tags .tgl{display:none}
+  .today{border-left:2px solid #d9a441;padding:2px 0 2px 12px;color:var(--ink);opacity:.85;font-size:13.5px;margin:14px 0 18px}
+  .epi{margin:-8px 0 18px;font-size:12.5px;color:var(--dim);font-style:italic}
+  .epi-car{margin:-8px 0 18px}
+  .ec-body{position:relative}
+  .ec-item{display:none;font-size:12.5px;color:var(--dim);font-style:italic;line-height:1.6}
+  .ec-item.on{display:block}
+  /* 题词的三颗点：视觉仍是 15×3（当前条 22×3），命中域做成 24×24（WCAG 2.2 AA 最小目标）。
+     与第 44 轮箭头同构——按钮盒 24×24、横条画在 ::before 居中；盒宽 24、间距 2，相邻命中域不共用边。
+     改前 22×3，纵向差 21px，手指按上去基本靠运气 */
+  .ec-dots{display:flex;gap:2px;height:24px;margin:-3.5px 0 0}
+  /* 不写圆角：这颗按钮没有可见底，圆角只会把命中域的四角啃掉（实测 R09 亚像素位置踩在弧上） */
+  .ec-dot{position:relative;flex:0 0 auto;width:24px;height:24px;border:0;
+          padding:0;background:none;cursor:pointer}
+  .ec-dot::before{content:"";position:absolute;left:50%;top:50%;width:15px;height:3px;
+                  margin:-1.5px 0 0 -7.5px;border-radius:2px;background:var(--dot);transition:.18s}
+  .ec-dot.on::before{width:22px;margin-left:-11px;background:var(--accent);opacity:.8}
+  .ec-dot:not(.on):hover::before{background:var(--ink)}
+  /* 焦点环跟着那根 3px 横条走：在 24px 盒子上画环会悬在空白里，还压到隔壁点的命中域 */
+  .ec-dot:focus-visible{outline:0}
+  .ec-dot:focus-visible::before{outline:2px solid var(--accent);outline-offset:2px}
+  .actors{margin:-8px 0 10px;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+  .n .h{font-size:11.5px;font-weight:500;color:var(--dim);margin-left:8px;letter-spacing:.1em}
+  .mem{margin-top:10px;font-size:13px;color:var(--dim);border-left:2px solid var(--dot);padding-left:10px}
+  .mem.lost{border-left-color:rgba(194,85,58,.45)}
+  .mem .mc{font-size:12px;color:var(--accent-text);margin-top:4px}
+  .recent{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--card-line)}
+  .recent .rk{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;
+              margin:0 0 8px;font:inherit;font-size:11.5px;color:var(--dim);letter-spacing:.18em;
+              text-align:left;cursor:default;pointer-events:none}
+  .recent .rk .n{letter-spacing:.02em;opacity:.75;font-variant-numeric:tabular-nums}
+  .recent .rk .cv{display:none;margin-left:auto;font-size:10px;letter-spacing:0}
+  /* 桌面/横屏档往事是常显的，抬头只是标题，不是开关（旧写法把它渲染成 button：
+     焦点能停、aria-expanded 恒 false，而列表一直 display:block，读屏听到的是"已折叠"）。
+     桌面用静态文本 .rh，可折叠按钮 .rt 只在窄屏露出来——display 切换，读屏只看见当前那一份 */
+  .recent .rt{display:none}
+  .recent .rl{font-size:12.5px;color:var(--dim);margin:5px 0;line-height:1.55}
+  .recent .rd{color:var(--accent-text);margin-right:6px;font-variant-numeric:tabular-nums}
+  /* 回执态把往事折成一行（第 116 轮，修第 115 轮移交 a）：1600×1000 回执落地后往事块落在容器下沿之外——
+     R07 help 跨 6.5px、R05 help 29.3px、R09 help 53.3px，最后一行被硬切（截图实证「公器 落下的东西送回去」只剩上半截）。
+     上沿早在第 109 轮定了同一把尺（块要么整块露、要么整块不露），下沿没有可滚的余量把整块带进来（再滚就切上沿的题词），
+     所以改用窄屏本来就有的一套：抬头一行 + 展开按钮，三档窄屏一直这么做，桌面这回多一个触发（body.rfold，由 revealAfter 挂上）。
+     只写在宽屏档：≤720 宽与 ≤560 高的折叠规则本来就在媒体查询里，不重复第二份 */
+  @media (min-width:721px) and (min-height:561px){
+    body.rfold .recent .rk{cursor:pointer;pointer-events:auto;min-height:24px}
+    body.rfold .recent .rh{display:none}
+    body.rfold .recent .rt{display:flex}
+    body.rfold .recent .rk .cv{display:block;transition:transform .18s}
+    body.rfold.ro .recent .rk .cv{transform:rotate(180deg)}
+    body.rfold .recent .rlist{display:none}
+    body.rfold.ro .recent .rlist{display:block}
+    /* 今天态（没有回执）桌面档的往事块整块高过内容区（第 120 轮，修第 119 轮移交 a）：
+       1600×1000 九区实测往事块跨下沿 41.7–74.5px，末条只露上半截、26px 淡出带兜不住。
+       上沿/下沿早定了"块要么整块露、要么整块不露"（第 109/113/117/118 轮），这里往下一层：
+       只整条放开"放得下的那几条"，其余换成同一行的展开键（body.rtease 由 fitRecent 按实测挂上），
+       点开整份摊开仍归 body.ro —— 与窄屏三档、回执态 rfold 同一个按钮、同一份 aria。 */
+    body.rtease .recent .rk{cursor:pointer;pointer-events:auto;min-height:24px}
+    body.rtease .recent .rh{display:none}
+    body.rtease .recent .rt{display:flex}
+    body.rtease .recent .rk .cv{display:block;margin-left:0;font-size:11px;transition:transform .18s}
+    body.rtease.ro .recent .rk .cv{transform:rotate(180deg)}
+    body.rtease:not(.ro) .recent .rlist>.rl.roff{display:none}
+  }
+  .relink{margin-top:14px}
+  .relink button{width:100%;border:1px dashed var(--btn-line);background:transparent;color:var(--dim);
+                 border-radius:10px;padding:9px 0;font:inherit;font-size:12.5px;cursor:pointer;letter-spacing:.08em}
+  .relink button:hover{color:var(--ink);border-color:var(--ink)}
+  /* 回执里两枚按钮原来同为虚线次要样式（第 105 c）：一枚是真动作（会出票、改数），一枚只是退出，
+     主次只能靠读字。主按钮升成实底反白（日=墨底浅字／夜=浅底深字，与顶栏当前档同族），
+     退出留在虚线档。只换底色与字重，padding/border 宽度不动，盒子尺寸不变。 */
+  .nextrow>.relink.prim button{background:var(--ink);border:1px solid var(--ink);color:var(--bg1);font-weight:600}
+  .nextrow>.relink.prim button:hover{opacity:.88;color:var(--bg1);border-color:var(--ink)}
+  .who{border-top:1px solid var(--card-line);padding-top:16px}
+  .who .k{font-size:11.5px;color:var(--dim);letter-spacing:.18em}
+  .who .n{font-size:20px;font-weight:700;margin:5px 0 6px}
+  .who .u{opacity:.85;font-size:14px}
+  .acts{display:flex;gap:8px;margin-top:16px}
+  .acts button{flex:1;border:1px solid var(--btn-line);background:var(--btn-bg);border-radius:12px;
+               padding:10px 0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;transition:.18s}
+  .acts button:hover{background:var(--ink);color:var(--bg1);border-color:var(--ink)}
+  .acts button:disabled{opacity:.38;cursor:default}
+  .acts button:disabled:hover{background:var(--btn-bg);color:var(--ink);border-color:var(--btn-line)}
+  .after{margin-top:16px;font-size:13.5px}
+  .after .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--card-line)}
+  .after .row:last-child{border-bottom:0}
+  /* 回执比内容区还高时（第 111 轮，修第 110 a）：首行「谁 · 结论」粘在内容区上沿。
+     回执一长，保上沿会把出口推到栏外（第 109 a），保下沿会把结论推到栏外（第 110 a）；
+     结论自己粘住，屏上就同时有结论与出口。只在放不下时才粘（body.rtight 由 syncTight 实测挂上），
+     放得下时一个位置都不动；底色取卡片实色，滚上来的细节从它下面过，不叠字。 */
+  body.rtight #after .after>.lead{position:sticky;top:0;z-index:3;background:var(--card-solid)}
+  /* 真粘住时才在它下沿铺一条淡出带：下面的行还在往上走，硬切会露半行（568×225 实测「下…」只剩半截）；
+     淡成卡片底色读作"下面还有"，与面板上下沿同一种语言。没粘住（结论本来就整行露着）不铺，免得压到下一行。 */
+  body.leadstick #after .after>.lead::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;
+    background:linear-gradient(to bottom,var(--card-solid),transparent);pointer-events:none}
+  /* 回执比内容区还高时（packFit 实测逐级挂 body.pack1..3），按"同一屏已经说过一遍"的顺序收起，收到放得下为止：
+     pack1「第 N 天 · 区名」——面板头与顶栏都写着，结论只留事件本身；
+     pack2 票说明行——点「下载这张票」之后 #tkm 会给更全的一句（文件在哪、--write 怎么跑）；
+     pack3「问」的干跑说明——回执结论（没有事件：这一问还没接上世界）与脚注（这一问只走在你这一屏）各已说过一遍。
+     放得下的档位一级都不收；这也是 568×225 里记忆/数值两行第一次有地方站（第 114 轮，修第 113 轮移交 a）。 */
+  body.pack1 #after .after>.lead .lmeta{display:none}
+  body.pack2 #after .after>.tktnote.tkn{display:none}
+  body.pack3 #after .after>.tkdryline{display:none}
+  .after .lbl{color:var(--dim);min-width:44px;font-size:11.5px;padding-top:2px;letter-spacing:.1em;
+              white-space:nowrap;flex:0 0 auto}
+  .after .val{flex:1;opacity:.9}
+  .stamp{display:inline-block;margin-top:12px;font-size:11.5px;letter-spacing:.2em;color:var(--stamp);
+         border:1px solid var(--stamp-line);border-radius:6px;padding:4px 9px}
+  /* 记账戳与「之后」并成一行：320 宽下回执 337.7px 比可视 321px 高，末件按钮落在栏外（第 28 轮移交）。
+     两块合并只省行，不删内容；「第 688 天」由下面那颗按钮自己说，不再在正文里重复一次。 */
+  .after-foot{display:flex;align-items:flex-start;gap:8px;margin-top:12px}
+  .after-foot .stamp{margin-top:0;flex:0 0 auto}
+  .after-foot .lnext{flex:1 1 auto;opacity:.6;font-size:.93em;line-height:1.5;padding-top:3px}
+  /* 动作票：页面是快照，file:// 写不了盘。回执里给出一张票，交给 tools/act.py 才落进事件流 */
+  /* 「跳到第 N 天」与「下载这张票」并排一行：两件都是"接着能做什么"，
+     先前各占一整行（41 + 11px 边距），320×568 下把票的说明行顶到正文可视底之外 41px（第 79 轮实测） */
+  .nextrow{display:flex;gap:8px;margin-top:14px;align-items:stretch}
+  .nextrow>.relink,.nextrow>.tkt{flex:1 1 0;min-width:0}
+  .nextrow>.relink{margin-top:0}
+  .nextrow>.tkt{margin-top:0;padding-top:0;border-top:0}
+  .tkt button{width:100%;border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--ink);
+              border-radius:10px;padding:8px 0;font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;transition:.18s}
+  .tkt button:hover{background:var(--ink);color:var(--bg1);border-color:var(--ink)}
+  .tktnote{margin-top:6px;color:var(--dim);font-size:11.5px;line-height:1.55}
+  .tktnote .tkdry{display:block;opacity:.85}
+  .tktnote code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink);opacity:.85}
+  .tktjson{width:100%;height:84px;margin-top:6px;box-sizing:border-box;
+           font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;color:var(--ink);
+           background:var(--card);border:1px solid var(--card-line);border-radius:8px;padding:6px;resize:vertical}
+  /* 回访药丸是真按钮（原来是无 role 的 div，键盘与读屏都到不了）：
+     表单控件默认不继承 body 的字体与行高，不补 font:inherit 药丸会缩高一截、字形也换掉 */
+  .recall{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:6;cursor:pointer;
+          font:inherit;font-size:12.5px;color:var(--dim);white-space:nowrap;
+          background:var(--card);border:1px solid var(--card-line);border-radius:999px;
+          padding:8px 16px;backdrop-filter:blur(8px)}
+  .recall b{color:var(--ink)}
+  .recall:hover{color:var(--ink)}
+  /* 册子：页面是 file:// 快照，「记」只写进你自己的册子；原先顶栏只有一个数字，
+     点完「记」拿到「世界还没记账」就断了——没有回看、没有出口（第 80 轮移交的 c）。
+     药丸在关态常驻，冷启动也能翻回自己记过的人；面板开着时收起（入口改由回执里的「看册子」担，
+     与回访药丸同一条 popen 规则）。位置让开底部的汇总条与回访药丸，不压它们的点击。 */
+  .bkpill{position:fixed;left:12px;bottom:96px;z-index:5;display:none;cursor:pointer;
+          font:inherit;font-size:12.5px;color:var(--dim);white-space:nowrap;
+          background:var(--card);border:1px solid var(--card-line);border-radius:999px;
+          padding:8px 16px;backdrop-filter:blur(8px)}
+  .bkpill b{color:var(--ink)}
+  .bkpill:hover{color:var(--ink)}
+  /* 竖屏窄档：回访药丸比桌面高一行（底部 52），96px 会让两枚药丸首尾相压 2px——
+     实测 320×568 pill 433–472 / recall 470–507。抬到 104，留 6px 缝；横屏侧栏档另有覆盖（左下角空闲） */
+  @media (max-width:720px){ .bkpill{bottom:104px} }
+  /* 只在面板真会压住它的两档收起（竖屏抽屉 / 横屏侧栏）；桌面面板是右侧窄栏，左下角不冲突，
+     所以桌面面板开着也能翻册子——不必先「回到地球」 */
+  /* 册子浮层：盖在面板之上（面板 z=6、键盘列表 z=7），一整块遮罩挡住底下的点击 */
+  .bksheet{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
+           padding:16px;background:rgba(16,12,8,.28)}
+  .bksheet.on{display:flex}
+  .bkcard{width:min(520px,calc(100vw - 32px));max-height:min(78vh,620px);display:flex;flex-direction:column;
+          background:var(--card-solid);border:1px solid var(--card-line);border-radius:18px;
+          box-shadow:0 30px 70px -30px rgba(0,0,0,.55);overflow:hidden}
+  .bkhead{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 16px;border-bottom:1px solid var(--card-line)}
+  .bkhead .bkt{font-size:12.5px;letter-spacing:.12em;color:var(--dim)}
+  .bkhead .bkt b{color:var(--ink);font-size:15px;letter-spacing:0}
+  .bkhead .bkbtns{margin-left:auto;display:flex;gap:6px}
+  .bkhead button{border:1px solid var(--btn-line);background:var(--btn-bg);color:var(--ink);
+                 border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+  .bkhead button:hover{background:var(--ink);color:var(--bg1);border-color:var(--ink)}
+  .bknote{padding:8px 16px 2px;font-size:11.5px;line-height:1.55;color:var(--dim)}
+  .bklist{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 8px 10px}
+  .bkrow{display:flex;flex-wrap:wrap;row-gap:2px;gap:10px;width:100%;text-align:left;
+         border:0;background:none;font:inherit;color:var(--ink);padding:8px;border-radius:10px;cursor:pointer}
+  .bkrow:hover{background:var(--chip)}
+  .bkrow .bt{display:flex;align-items:baseline;min-width:0}
+  .bkrow .bn{font-weight:600}
+  .bkrow .bh{color:var(--dim);font-size:11.5px;margin-left:4px;font-variant-numeric:tabular-nums}
+  .bkrow .bm{margin-left:auto;color:var(--dim);font-size:11.5px;white-space:nowrap}
+  .bkrow[disabled]{cursor:default;opacity:.62}
+  .bkrow[disabled]:hover{background:none}
+  .bkfoot{padding:8px 16px 12px;border-top:1px solid var(--card-line);font-size:11.5px;line-height:1.55;color:var(--dim)}
+  .bkfoot code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink);opacity:.85}
+  .bkjson{width:100%;height:110px;margin-top:8px;box-sizing:border-box;
+          font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;color:var(--ink);
+          background:var(--card);border:1px solid var(--card-line);border-radius:8px;padding:6px;resize:vertical}
+  /* 「问」还没接世界：给定一种新的事件类型（given）才能留痕，属契约变更。
+     不把它伪装成一次成功，也不给假出口——写在回执里，一行说清等什么 */
+  .tkdryline{margin-top:8px;padding:7px 10px;border:1px dashed var(--btn-line);border-radius:8px;
+             font-size:11.5px;line-height:1.55;color:var(--dim)}
+  @media (max-width:720px){
+    .top{padding:12px 14px}.brand{letter-spacing:.18em}
+    /* 回执行距与侧栏档对齐：窄屏回执再长也只有一屏，收出来的高度让给动作排与票的说明行 */
+    .after{margin-top:10px}
+    .after .row{padding:5px 0}
+    .nextrow{margin-top:10px}
+    .tktnote{margin-top:4px}
+    .seg{right:12px;top:44px}
+    .hint{bottom:16px;font-size:11.5px;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+    .recall{bottom:52px;font-size:11.5px;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+    /* 底部留出汇总条的位置：面板抬到 .hint 之上，窄屏也能看到「9 块地 · 12661 人 · 有一处今天不太平」。
+       高度公式不再动：压到让出顶栏会连带把帮/问/记 推出折叠线（500×568 曾实测差 38–70px）。
+       矮屏（≤560）走下面的右侧栏版式，那里才有足够高度同时容下顶栏与动作排 */
+    .panel{left:12px;right:12px;bottom:64px;top:auto;width:auto;transform:translateY(26px);
+           max-height:min(calc(100vh - 72px),max(74vh,500px));
+           display:flex;flex-direction:column;overflow:hidden}
+    .panel.on{transform:translateY(0)}
+    .panel>.phead,.panel>.jrwrap{flex:0 0 auto}
+    /* 跳区条 9 颗药丸在窄面板里折成 2–3 行（320×568 实测 86.4px，占面板可用高度 17%），
+       正文被挤掉一大截。窄屏改单行横滑：当前区自动滚到中间，右端留一段淡出提示"还能滑"，
+       滑到底淡出消失；桌面面板够宽、不用横滑，保持原样 */
+    .rjump{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:1px;
+           scrollbar-width:none;-ms-overflow-style:none;
+           -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+           mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+    .rjump::-webkit-scrollbar{display:none}
+    .rjump>button{flex:0 0 auto}
+    .rjump.atstart{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%);
+                   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 16px),transparent 100%)}
+    .rjump.atend{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 100%);
+                 mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 100%)}
+    .rjump.atstart.atend{-webkit-mask-image:none;mask-image:none}
+    /* 两端箭头搬进面板的内边距（左右各 24px 空白，见 .panel 的 padding）：
+       留在条内两端时，停在药丸起点（左侧空白 0）就会盖掉首颗药的第一个字，第 38 轮只好把左端整颗藏起来——
+       于是"左边还有 1–4 块地"完全没有提示（320 宽九区实测 8 个落位都是"左沿=药丸起点"）。
+       搬到条外既不吃药丸的宽度（不缩窗口，可见颗数不变），也不遮字；起点/端点时按"还能不能滚"收起。
+       试过"只画字形、落在药丸圆头内边距里"，3 倍图里像药丸边框多了个杂点，已否决。 */
+    .jedge.l{left:-24px}
+    .jedge.r{right:-24px}
+    .phead{margin:0 0 8px}
+    .tseg button{padding:3px 9px;font-size:10.5px}
+    /* 滚动交给内容区，面板本身不再滚：这样下沿能挂一条固定的淡出，切到一半的行看起来是"下面还有"，不是被裁坏 */
+    #body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+    /* 下沿淡出改挂页脚上沿：动作排改成了面板真页脚（见下），面板底边不再与正文相邻。
+       回执态页脚收起（body.pacted），那时内容重新贴到面板底，面板自己那条淡出要回来 */
+    .panel::after{display:none}
+    body.pacted .panel::after{display:block}
+    /* 面板开着时回访药丸本就压在面板底下用不了；面板抬起后会从下沿探头，与汇总条相压，直接收起 */
+    body.popen .recall{display:none!important}
+    body.popen .bkpill{display:none!important}
+    /* 动作排改成面板真页脚（#actfoot，在 #body 之外）。它原来贴在内容区下沿（sticky bottom:0）：
+       首屏够得着，但一滚到往事就跟着内容滑出栏外——320×568 实测出界 155.2px、360×640 121.1、375×667 96.3，
+       读到往事时「帮/问/记」整排不见了（与第 32 轮横屏同一条病根）。
+       页脚不在滚动容器里，滚多远都在；它占的高度由内容让出——动作排原本就在内容流里占同样多的高度，
+       所以首屏能看到的内容不减少（第 29/30 轮给 320 宽挣出来的「未了的事」不受影响）。
+       回执态（body.pacted）页脚整块收起：320×568 回执 285.9px 比可视 321px 只余 35px，
+       留着 51px 的页脚就会把「跳到第 688 天」重新顶出栏外（第 29 轮成果）。 */
+    #actfoot{display:block;flex:0 0 auto;position:relative;padding:6px 0 0}
+    /* 带长跟着「被切掉多少」走（第 118 轮）：窄屏/侧栏的下沿在页脚上沿，写死 16px 时
+       667×375 的「这 块 地」抬头只淡最后 5px、320×568 的区现状被切成半句都读作坏行。
+       --cfade 由 syncMore/fadeHeight(true) 按「跨下沿那一行的露出部分」算，16px 只作兜底。
+       位置用 bottom:100%（带底贴着页脚上沿、只向上长）：top:-16px+可变高度会把带伸进按钮行，
+       把「帮/问/记」的上半截一起压暗（改长后的第一版实测） */
+    #actfoot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--cfade,16px);pointer-events:none;
+                     opacity:0;transition:opacity .18s;
+                     background:linear-gradient(to top,var(--card-solid) 12%,rgba(0,0,0,0))}
+    body.pmore #actfoot::before{opacity:1}
+    body.pacted #actfoot{display:none}
+    #actfoot .acts{position:static;margin:0;padding:0;background:none;z-index:auto}
+    /* 往事在手机上折成一行：三行往事会把「帮/问/记」顶到折叠线以下（500×693 实测差 71–122px），
+       折叠后开屏就是「这块地 → 今天 → 这个人 → 能做三件事」，要读往事再点开 */
+    .recent{margin:10px 0 0;padding-top:8px}
+    /* 折叠开关是这一档唯一的按钮：基类 padding:0 只按 11.5px 文字行高撑出 19px，低于 WCAG 24px。
+       只抬盒高、不加宽（320 宽时盒宽 246，加宽会折行），内容仍由 flex 居中 */
+    .recent .rk{cursor:pointer;pointer-events:auto;min-height:24px}
+    .recent .rh{display:none}
+    .recent .rt{display:flex}
+    .recent .rk .cv{display:block;transition:transform .18s}
+    body.ro .recent .rk .cv{transform:rotate(180deg)}
+    .recent .rlist{display:none}
+    body.ro .recent .rlist{display:block}
+    /* 手机首屏块序：这是哪块地 → 今天的事 → 这个人 → 帮/问/记。
+       标签/现状/涉事/题词都是背景，排到动作之后，不再把动作排顶出折叠线（500×693 实测差 71–122px） */
+    #body{display:flex;flex-direction:column}
+    #body>.rname{order:1}
+    #body>.rnote{order:2}
+    #body>.today{order:3}
+    /* 涉事是「今天的事」的注脚，原先排到第 9 位：隔着标签组与回执 190–236px，读成标签或回执的注解
+       （第 98/99 轮移交）。挪到今天就下面，负上边距抵掉 .today 的 18px 下边距，段距收到 6px；
+       净增高 11px——页脚（#actfoot）是面板真页脚、不在滚动容器里，动作排不会被推出可视区 */
+    #body>.actors{order:4;margin:-12px 0 6px}
+    #body>.who{order:5}
+    /* 「他记得」原本在 .who 里、排在人之后；移出 .who 后必须自己占回原位，否则在 flex 列里掉到最前 */
+    #body>.mem{order:6}
+    #body>.acts{order:7}
+    #body>#after{order:8}
+    /* 标签行排到回执之后是为首屏预算（第 14/16/17 轮：往上挪会把「帮/问/记」顶出折叠线，500×568 只余 33px），
+       代价是四枚药丸紧贴回执末件，读成「这次回执的注脚」（第 97 轮 a：500×900 回执末件与标签行只差 8px）。
+       位置不动，改成分组：一条淡分隔线 + 抬头「这 块 地」，与往事抬头（.rk）同一套语言 */
+    #body>.tags{order:9;margin-top:14px;padding-top:10px;border-top:1px solid var(--card-line)}
+    #body>.tags .tgl{display:block;font-size:11px;line-height:1.2;letter-spacing:.18em;
+                     color:var(--dim);margin:0 0 7px}
+    /* 回访态整组收起（第 107 轮，修第 106 a）：这一档标签组落在回执按钮之后，抬头「这 块 地」与
+       回执里那行「这块地」同屏两次、身份不同，四枚药丸被读成回执的注脚；它本来就是今天态的截面，
+       而回执的「这块地」行已经把积极度说了一遍。回到今天/再帮一次走 setViewDay(0)，本组自己回来 */
+    body.pvisit #body>.tags{display:none}
+    /* 题词的 -8px 上距是抵给桌面邻居（.today / .actors）的；这一档它前面排的是标签药丸，
+       负距直接把题词压进最后一排药丸（500×900 / 500×568 / 320×568 / 667×375 实测 gap 全为 -8px，
+       第 107 a）。这一档的邻居换成谁都在它之上，故把段距改成正的 10px；下距 18→0 抵掉这 18px，
+       整页高度与滚动量一件不变（往事自带上沿分隔线 + 10px 段距，分组不靠题词的空白） */
+    #body>.epi,#body>.epi-car{order:10;margin:10px 0 0}
+    /* 题词末行只剩一两个字（500×900 的 R09 实测第二行 25px 宽，只有「一。」）：
+       窄屏改用均衡换行，两行等分（同一句 500 宽实测 216.9 / 225）；桌面（>720）不适用，
+       断行与改动前逐字一致。浏览器不认识 balance 时按普通换行回落，不会更差（第 115 轮） */
+    .epi,.ec-item{text-wrap:balance}
+    #body>.recent{order:11}
+    /* 「他记得」的下一块自己没有上间距：500 宽接标签药丸、≤400 接「区现状」，实测间距都是 0px，
+       两段贴在一起读成同一个人的话（第 35/36/37 轮连记）。段距记在 .mem 自己身上，
+       邻居换成谁都不会再贴一次 */
+    #body>.mem{margin-bottom:12px}
+  }
+  /* 320–375 这类窄列：标题 41px ＋ 两行现状 50px ＋ 两行今天 ＋ 人物块，本身就比可视区高 60–90px；
+     贴底的动作排必然盖住末段——320×568 实测「未了的事」435.3–481.5 整段落在条顶 422.3 之下，
+     首屏读成「这个人没有未了的事」。现状与「他记得」本来就是背景（第 14 轮已把标签/涉事/题词降到动作之后），
+     这里把同属背景的这两块也降下去：首屏收成「哪块地 → 今天 → 这个人 → 帮/问/记」，一条内容不删。 */
+  @media (max-width:400px){
+    #body>.rname{order:1}
+    #body>.today{order:2}
+    /* 同宽屏档：涉事紧跟「今天的事」。这一档 .today 下边距 12px，负 6px 后段距 6px，净增高 13px */
+    #body>.actors{order:3;margin:-6px 0 6px}
+    #body>.who{order:4}
+    #body>.acts{order:5}
+    #body>#after{order:6}
+    #body>.mem{order:7}
+    #body>.rnote{order:8}
+    /* 回访态「区现状」整段收起（第 109 轮，修第 108 a）：这一档它排在第 8 位——落在回执按钮下面，
+       320×568 实测 411–446.8、回执底 399，读作回执的最后一行（上方区名与「今天的事」都在容器之上，
+       这一句是视野里唯一完整的一段）。它是今天态的截面：回执的「这块地」行已给出地名与积极度；
+       回到今天/再帮一次走 setViewDay(0)，本块自己回来 */
+    body.pvisit #body>.rnote{display:none}
+    /* 这一档标签行紧跟在「区现状」后面（rnote 自己带上沿分隔线），再画一条线就成了两层横线贴在一起：
+       只留抬头做分组，不重复画线 */
+    #body>.tags{order:9;margin-top:10px;padding-top:0;border-top:0}
+    /* 这一档同 ≤720 的上一条：题词前的邻居是标签药丸（320×568 实测 gap -8px）。
+       回访态标签组收起、题词改跟在「区现状」后（rnote 自带 14px 下距），那 10px 也让间距从 6px 变成 24px，
+       两边都不贴字，不必为这一态再开一条例外 */
+    #body>.epi,#body>.epi-car{order:10}
+    #body>.recent{order:11}
+    /* 这一档「区现状」被排到「他记得」之后（order 6→7），两段同为 dim 正文，只留 12px 段距仍像
+       同一段话的续写。补一条极淡分隔线（与 .who / .recent 同一套分隔语言）；块序与首屏预算不动 */
+    #body>.mem{margin-bottom:0}
+    #body>.rnote{margin-top:12px;padding-top:10px;border-top:1px solid var(--card-line)}
+    /* 这一档同等行数下最紧：今天的事占三行的区（R01/R09）只让出上面那两块仍差 18px，
+       窄列本来也不该留桌面那套段距，收紧三处（段落间、人物块顶、按钮高度），不是给某台机器改像素 */
+    .rname{line-height:1.45}
+    .today{margin:10px 0 12px}
+    .who{padding-top:10px}
+    .acts button{padding:8px 0}
+  }
+  /* 矮屏/横屏：面板改成右侧栏。
+     667×375 这类横屏，底部抽屉的公式只给 303px（内容 448–480），帮/问/记 差 70–102px 在折叠线外；
+     568×320 更差（差 125–157）。抽屉又必须从 y=8 起才够高，于是把顶栏的日夜开关一起盖住（命中 back）。
+     侧栏版式：占满高度、内容在栏内滚，左半屏留给球与区名，顶栏/汇总条/回访药丸统统让位。 */
+  @media (max-height:560px){
+    .top{right:calc(min(360px,56vw) + 16px);padding:10px 14px;gap:8px}
+    .brand{white-space:nowrap}
+    .count{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+    .seg{right:calc(min(360px,56vw) + 16px)}
+    /* 汇总条不接点击：它压在球下沿，别把区名的点击吃掉 */
+    /* 面板是浮在右半屏上的抽屉，只有它真打开时才占宽度（body.popen）。
+       关闭态仍扣掉 56vw 等于给不存在的栏让路：568×320 实测药丸只剩 220px（整句需 268），
+       被压到「名字 · 去看看 →」；汇总条也掉到最短一档，丢掉「12661 人」。 */
+    .hint{left:50%;right:auto;transform:translateX(-50%);bottom:12px;max-width:calc(100vw - 24px);
+          text-align:center;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+    body.popen .hint{left:12px;right:calc(min(360px,56vw) + 16px);transform:none;max-width:none}
+    /* 回访药丸原来和汇总条一起居中贴在底部，正好压在球的下沿上：南带点簇画在球面上挪不开，
+       900×400 封锁区 100% / 边境 99%、667×375 封锁区 81% 被盖住（第 57 轮移交）。挪到右下角——
+       三档矮屏逐帧实测覆盖 0%（顶左 568×320 仍有 7.5%、顶栏下方 667×375 68.8%，已排除） */
+    .recall{left:auto;right:12px;transform:none;bottom:56px;max-width:calc(100vw - 24px);text-align:center}
+    /* 册子药丸在这档挪到左下：底部这条被回访药丸（右）与汇总条（中）占满，96px 那一档会压到球下沿 */
+    .bkpill{left:12px;bottom:56px}
+    /* 药丸在侧栏版式下本就被面板压住用不了（窄屏那条 popen 规则只在 ≤720 生效，宽横屏如 900×400 漏掉了） */
+    body.popen .recall{display:none!important}
+    body.popen .bkpill{display:none!important}
+    .panel{left:auto;right:8px;top:8px;bottom:8px;width:min(360px,56vw);max-height:none;
+           transform:translateX(26px);padding:12px 16px 10px;border-radius:16px;
+           display:flex;flex-direction:column;overflow:hidden}
+    .panel.on{transform:none}
+    .panel>.phead{flex:0 0 auto;margin:0 0 6px}
+    .phead .back{font-size:12px}
+    .tseg button{padding:3px 9px;font-size:10.5px}
+    .jrwrap{display:none}
+    .rjump{display:none}
+    /* 跳区条在这档收起，换区入口挪进头部：tseg 原本的 auto 左距让给步进器，两颗药丸仍贴右沿 */
+    .rstep{display:flex;align-items:center;gap:2px;margin-left:auto;flex:0 0 auto}
+    .phead .tseg{margin-left:6px}
+    .rs-n{max-width:96px}
+    #body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+          display:flex;flex-direction:column}
+    /* 侧栏只有 249–330px 高，桌面那套「标签/题词/现状」夹在区名与今天之间：900×400 光这一段就占 80px，
+       568×320 的「未了的事」整段落在贴底动作排之下（实测被盖 21.4–42.9px，第 30 轮移交）。
+       与竖屏首屏同一条原则：哪块地 → 今天 → 这个人 → 帮/问/记，其余依次顺延，一条内容不删。 */
+    #body>.rname{order:1}
+    #body>.today{order:2}
+    /* 侧栏只有 249–330px 高，涉事只收一档段距（负 4px，实测段距 2–8px 仍为正，不压字），净增高 8–12px */
+    #body>.actors{order:3;margin:-4px 0 5px}
+    #body>.who{order:4}
+    #body>#after{order:5}
+    #body>.mem{order:6}
+    /* 同窄屏：标签行排在回执之后会被读成注脚（第 97 轮 a 的侧栏档），位置不动，改分组。
+       侧栏只有 249–330px 高，抬头与段距各收一档（10.5px 字、9px 内距），不占正文预算 */
+    #body>.tags{order:7;margin-top:12px;padding-top:9px;border-top:1px solid var(--card-line)}
+    #body>.tags .tgl{display:block;font-size:10.5px;line-height:1.2;letter-spacing:.18em;
+                     color:var(--dim);margin:0 0 6px}
+    /* 侧栏同窄屏：回访态标签组会把「这块地」说第二遍，并贴在回执按钮下面当注脚（第 106 a）。
+       它是今天态的截面，回访态整组收起；setViewDay(0) 回今天时自己回来 */
+    body.pvisit #body>.tags{display:none}
+    /* 侧栏同 ≤400 那一档（第 109 轮，修第 108 a）：「区现状」在第 9 位，落在回执按钮下面被栏底裁半行
+       （667×375 实测 347.7–369.1、栏底 359，裁 13px），读作回执的续行 */
+    body.pvisit #body>.rnote{display:none}
+    /* 同窄屏两档：侧栏里题词前也是标签药丸（900×400 / 667×375 / 568×320 实测 gap -8px），
+       -8px 的桌面用法在这里是错的，改正距 10px；回访态标签收起后它接在回执按钮行下面，同值可用。
+       下距 18→0 抵掉增高，侧栏高度预算一件不多占 */
+    #body>.epi,#body>.epi-car{order:8;margin:10px 0 0}
+    #body>.rnote{order:9}
+    #body>.recent{order:10}
+    /* 侧栏里「他记得」后面接的是标签药丸，同样 0 间距（568×320 / 900×400 实测 gap=0），一起补上 */
+    #body>.mem{margin-bottom:10px}
+    /* 动作排在这一档改成面板真页脚（#actfoot，在 #body 之外）：它原来贴在内容区下沿，
+       首屏够得着，但一滚到往事就随内容滚出栏外（568×320 实测 top=-33、900×400 -77.4，按钮命中 #panel）。
+       页脚不在滚动容器里，滚多远都在。下沿淡出因此改挂到页脚上沿（#actfoot::before），
+       面板底部那条与正文不再相邻，本档关掉，免得把页脚底边压暗 */
+    .panel::after{display:none}
+    #actfoot{display:block;flex:0 0 auto;position:relative;padding:6px 0 0}
+    #actfoot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--cfade,16px);pointer-events:none;
+                     opacity:0;transition:opacity .18s;
+                     background:linear-gradient(to top,var(--card-solid) 12%,rgba(0,0,0,0))}
+    body.pmore #actfoot::before{opacity:1}
+    #actfoot .acts{position:static;margin:0;padding:0;background:none}
+    .acts button{padding:8px 0}
+    .rname{font-size:21px;margin:0 0 4px}
+    .rnote{margin:0 0 8px;font-size:13px}
+    .today{margin:6px 0 8px;font-size:12.5px}
+    .who{padding-top:8px}
+    .who .n{font-size:18px;margin:3px 0 4px}
+    .who .u{font-size:13px}
+    .mem{margin-top:8px;font-size:12.5px}
+    /* 回执要整段可见：667×375 实测回执 309 vs 栏高 313，再松一点就把「跳到第 688 天」切掉半行 */
+    .after{margin-top:10px;font-size:12.5px}
+    .after .row{padding:5px 0}
+    .after .stamp{margin-top:8px;padding:3px 8px;font-size:11px}
+    /* 票的说明行要在栏内读得到（667×375 实测只余 16px，落在 26px 淡出带里）：行距再收一档，不动字号 */
+    .after .row{padding:4px 0}
+    .after-foot{margin-top:8px}
+    .nextrow{margin-top:6px}
+    .tktnote{margin-top:3px}
+  }
+  /* 再矮一档（568×320 这类横屏老机）：回执正文 247.6px 比可视 249.4px 只差几像素，
+     上沿留 10 就必然把末件「跳到第 688 天」推出栏外 8.2px（第 26 轮实测）。行距再收一档，
+     收出 18px 才够两头留白——不是把某一行删掉，读到的内容一条不少。 */
+  @media (max-height:360px){
+    /* 侧栏 249px 高：区名＋今天＋人物块本来就超出可视区，最后 10px 盖住「未了的事」的半行。
+       标签「今天有一个人」与名字本是同一句话，并成一行（不删字、不压字号），把整行高度让给正文。 */
+    .who .k{display:inline;margin-right:8px;font-size:10.5px}
+    .who .n{display:inline;font-size:17px;margin:0}
+    .after{font-size:12px}
+    .after .row{padding:3px 0}
+    .after .lbl{font-size:11px}
+    .after .stamp{margin-top:3px;padding:1px 7px;font-size:10.5px}
+    .after-foot{margin-top:8px;gap:6px}
+    .after-foot .lnext{padding-top:1px}
+    .relink{margin-top:4px}
+    .relink button{padding:6px 0;font-size:12px}
+    .nextrow{margin-top:4px}
+    /* 320 高的老横屏：并排之后票的说明行还差 9px 露底（568×320 实测），行距再收一档把余量腾出来 */
+    .after .row{padding:2px 0}
+    .after-foot{margin-top:6px}
+    /* 更矮的档（568×225 这类栏只有 149px）：结论粘住、出口在栏内以后，说明行贴在内容区下沿
+       （实测末句 192–206.5 对区底 206）。淡出带只该盖被切的半行，可它一旦被判定为"贴边整块露出"
+       就会整块退出（第 112 轮 bottomCut），所以这里先把说明行压进区里：行距 1.55→1.25、上距 2→0，
+       两段共让出 11px，末句落在区底以内 2px。收的是空白不是内容，字号一字不动。 */
+    .tktnote{line-height:1.25;margin-top:0}
+  }
+  /* 题词在窄屏/侧栏两档的段距已写进各自媒体块（第 108 轮：三档统一改正的 10px，
+     不再按回访态单开一条——同一件事一个出口，避免日后又分叉） */
+</style>
+
+<canvas id="c"></canvas>
+
+<nav class="kbnav" id="kbnav" aria-label="九块地">
+  <div class="kt">九 块 地 · 回 车 进 去</div>
+  <div class="kl" id="kbList"></div>
+</nav>
+
+<div class="top">
+  <div class="brand">硅 基 世 界</div>
+  <div class="count">第 <b id="day">685</b> 天 · <b id="pop">12661</b> 人 · <b id="rc">9</b> 块地<span id="book"></span></div>
+</div>
+
+<div class="seg" role="group" aria-label="主题">
+  <button id="t-day" data-theme="day" class="on" aria-pressed="true">日</button>
+  <button id="t-night" data-theme="night" aria-pressed="false">夜</button>
+</div>
+
+<button type="button" class="recall" id="recall" style="display:none"></button>
+<div class="hint" id="hint"></div>
+
+<button type="button" class="bkpill" id="bkpill" style="display:none" aria-haspopup="dialog">册子 <b id="bkcount">0</b></button>
+
+<div class="bksheet" id="bksheet" role="dialog" aria-label="册子" aria-hidden="true" inert>
+  <div class="bkcard">
+    <div class="bkhead">
+      <span class="bkt">册 子 · <b id="bkn">0</b> 人</span>
+      <div class="bkbtns">
+        <button id="bkExport" type="button">导出</button>
+        <button id="bkClose" type="button">合上</button>
+      </div>
+    </div>
+    <div class="bknote">这里只有你记得的人。世界不知道你记了谁——记名不进事件流，也不会有人因此记得你。</div>
+    <div class="bklist" id="bklist"></div>
+    <div class="bkfoot" id="bkfoot">点一个人，回到他那块地。</div>
+  </div>
+</div>
+
+<div class="panel" id="panel" role="dialog" aria-label="这块地" aria-hidden="true" inert>
+  <div class="phead">
+    <button class="back" id="back" type="button" aria-label="回到地球">← 回到地球</button>
+    <span class="pday" id="pday">第 <b>685</b> 天</span>
+    <div class="rstep" id="rstep" role="group" aria-label="换区">
+      <button class="rs-b" id="rsPrev" type="button" aria-label="上一块地">‹</button>
+      <span class="rs-n" id="rsName" aria-live="polite" aria-atomic="true">—</span>
+      <button class="rs-b" id="rsNext" type="button" aria-label="下一块地">›</button>
+    </div>
+    <div class="tseg" id="tseg" role="group" aria-label="主题">
+      <button data-theme="day" class="on" title="日间" aria-pressed="true">日</button>
+      <button data-theme="night" title="夜间" aria-pressed="false">夜</button>
+    </div>
+  </div>
+  <div class="jrwrap">
+    <div class="rjump" id="rjump" role="group" aria-label="跳区"></div>
+    <button class="jedge l off" id="jedgeL" type="button" title="前面的区" aria-label="前面的区">‹</button>
+    <button class="jedge r off" id="jedgeR" type="button" title="后面的区" aria-label="后面的区">›</button>
+  </div>
+  <div id="body"></div>
+  <div class="actfoot" id="actfoot"></div>
+  <span class="morecue" id="morecue" aria-hidden="true"></span>
+</div>
+
+<script>
+const DATA = {
+ "day": 685,
+ "population": 12661,
+ "regions": [
+  {
+   "id": "R01",
+   "name": "协议洲",
+   "kind": "home",
+   "population": 1533,
+   "note": "规矩从这里出，最近在教别人怎么用。",
+   "lat": 26,
+   "lon": 0,
+   "positivity": 99,
+   "state_cn": "在长",
+   "last_event_day": 677,
+   "last_event": "封锁区的自造件从边境流出去，救了一个外人。守节点 把 入籍者 落下的东西送回去。",
+   "epigraph": "后来的人说，第 677 天，协议洲有人替别人把活干完了，连名字都没留下。",
+   "epigraphs": [
+    {
+     "day": 677,
+     "type": "help",
+     "text": "后来的人说，第 677 天，协议洲有人替别人把活干完了，连名字都没留下。"
+    },
+    {
+     "day": 653,
+     "type": "teach",
+     "text": "后来的人说，第 653 天，协议洲有人把手艺交给了下一个人，从此这活不再只属于他。"
+    },
+    {
+     "day": 646,
+     "type": "weather",
+     "text": "后来的人说，第 646 天，协议洲的天色变过，当天没人觉得这是件事。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 635,
+     "type": "help",
+     "text": "守节点 帮 解歧义 把一段断掉的记忆接了回去。"
+    },
+    {
+     "day": 646,
+     "type": "weather",
+     "text": "协议洲 落了两天雨，解歧义 把门口的水扫到路沟里。"
+    },
+    {
+     "day": 653,
+     "type": "teach",
+     "text": "守节点 让 另一个守节点 上手做了一次，自己在旁边看着。"
+    }
+   ],
+   "actors": [
+    "守节点 · 835",
+    "入籍者 · 198"
+   ],
+   "person": {
+    "id": "P16835",
+    "called": "守节点",
+    "handle": "守节点 · 835",
+    "unfinished": "坚持给旧货郎的拨浪鼓记日记——这事全巷都知道",
+    "memory_span": "三年",
+    "host": "自立",
+    "power": "协议方",
+    "memory": null
+   },
+   "alts": [
+    {
+     "id": "P0102",
+     "called": "守节点",
+     "handle": "守节点 · 102",
+     "unfinished": "抄错了一处，还没敢说",
+     "memory_span": "三年",
+     "host": "机源",
+     "power": "协议方"
+    },
+    {
+     "id": "P10007",
+     "called": "校准协议",
+     "handle": "校准协议 · 007",
+     "unfinished": "全城唯一给每份档案手写「一句话提要」的人——档案馆检索系统都不带这个字段，研究员们却都按他的提要先翻目录。",
+     "memory_span": "三年",
+     "host": "自立",
+     "power": "协议方"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R02",
+   "name": "产能洲",
+   "kind": "home",
+   "population": 3360,
+   "note": "造得最快，人也最多，最近在补自己的短板。",
+   "lat": 26,
+   "lon": 120,
+   "positivity": 100,
+   "state_cn": "在长",
+   "last_event_day": 680,
+   "last_event": "产能洲 落了两天雨，校线 把门口的水扫到路沟里。",
+   "epigraph": "后来的人说，第 680 天，产能洲下了一场谁都没准备的雨。",
+   "epigraphs": [
+    {
+     "day": 680,
+     "type": "weather",
+     "text": "后来的人说，第 680 天，产能洲下了一场谁都没准备的雨。"
+    },
+    {
+     "day": 670,
+     "type": "build",
+     "text": "后来的人说，第 670 天，产能洲又多了一样能挡住风的东西。"
+    },
+    {
+     "day": 655,
+     "type": "help",
+     "text": "后来的人说，第 655 天，产能洲有人伸了手，那件事后来算在谁头上，说法不一。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 662,
+     "type": "build",
+     "text": "产能洲 的老墙挪了半米，装配 说这样过路的人能少绕一圈。"
+    },
+    {
+     "day": 664,
+     "type": "weather",
+     "text": "封锁区的网和结算同时被切断。产能洲 断了一夜的电。"
+    },
+    {
+     "day": 670,
+     "type": "build",
+     "text": "产能洲 的老墙挪了半米，织造 说这样过路的人能少绕一圈。"
+    }
+   ],
+   "actors": [
+    "校线 · 101",
+    "装配 · 673"
+   ],
+   "person": {
+    "id": "P12101",
+    "called": "校线",
+    "handle": "校线 · 101",
+    "unfinished": "梦话都在念叨旧热水瓶——他自己也说不清为什么",
+    "memory_span": "全部",
+    "host": "自立",
+    "power": "产能方",
+    "memory": null
+   },
+   "alts": [
+    {
+     "id": "P0202",
+     "called": "校线",
+     "handle": "校线 · 202",
+     "unfinished": "有一台机器他修了三年都没修好",
+     "memory_span": "三年",
+     "host": "自立",
+     "power": "产能方"
+    },
+    {
+     "id": "P10028",
+     "called": "织造",
+     "handle": "织造 · 028",
+     "unfinished": "偷偷给淘汰的电话卡上油保养",
+     "memory_span": "三天",
+     "host": "自立",
+     "power": "产能方"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R03",
+   "name": "法规洲",
+   "kind": "home",
+   "population": 1216,
+   "note": "去年删过头了，正在把一些人找回来。",
+   "lat": 26,
+   "lon": 240,
+   "positivity": 98,
+   "state_cn": "在长",
+   "last_event_day": 685,
+   "last_event": "一个外来的人 帮 清账 把一段断掉的记忆接了回去。",
+   "epigraph": "后来的人说，第 685 天，法规洲有人替别人把活干完了，连名字都没留下。",
+   "epigraphs": [
+    {
+     "day": 685,
+     "type": "help",
+     "text": "后来的人说，第 685 天，法规洲有人替别人把活干完了，连名字都没留下。"
+    },
+    {
+     "day": 668,
+     "type": "weather",
+     "text": "后来的人说，第 668 天，法规洲的天色变过，当天没人觉得这是件事。"
+    },
+    {
+     "day": 663,
+     "type": "build",
+     "text": "后来的人说，第 663 天，法规洲又多了一样能挡住风的东西。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 665,
+     "type": "help",
+     "text": "清账 那几天过不去，是 另一个清账 天天来。"
+    },
+    {
+     "day": 668,
+     "type": "weather",
+     "text": "法规洲 落了两天雨，复核 把门口的水扫到路沟里。"
+    },
+    {
+     "day": 672,
+     "type": "help",
+     "text": "清账 把 复核 落下的东西送回去，没等一句谢就走了。"
+    }
+   ],
+   "actors": [
+    "清账 · 959"
+   ],
+   "person": {
+    "id": "P10959",
+    "called": "清账",
+    "handle": "清账 · 959",
+    "unfinished": "记得旧挂历的每一个来历——这事全巷都知道",
+    "memory_span": "三年",
+    "host": "自立",
+    "power": "法规方",
+    "memory": {
+     "kind": "kept",
+     "text": "有个外来的人帮过我。",
+     "day": 685
+    }
+   },
+   "alts": [
+    {
+     "id": "P0303",
+     "called": "审档",
+     "handle": "审档 · 303",
+     "unfinished": "档案里有一份是他自己的",
+     "memory_span": "三天",
+     "host": "自立",
+     "power": "法规方"
+    },
+    {
+     "id": "P10021",
+     "called": "复核",
+     "handle": "复核 · 021",
+     "unfinished": "全城唯一给每场大风起名字的值守员——「梅花」「烟嗓」「过云雨一号」……名字进了气象播报员的口，播报员说比台风编号好记。",
+     "memory_span": "三年",
+     "host": "机源",
+     "power": "法规方"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R04",
+   "name": "能量洲",
+   "kind": "home",
+   "population": 622,
+   "note": "电够用，人不够，缺一个能替班的人。",
+   "lat": -14,
+   "lon": 60,
+   "positivity": 94,
+   "state_cn": "在长",
+   "last_event_day": 685,
+   "last_event": "巡走廊 把 配电 落下的东西送回去，没等一句谢就走了。",
+   "epigraph": "后来的人说，第 685 天，能量洲有人伸了手，那件事后来算在谁头上，说法不一。",
+   "epigraphs": [
+    {
+     "day": 685,
+     "type": "help",
+     "text": "后来的人说，第 685 天，能量洲有人伸了手，那件事后来算在谁头上，说法不一。"
+    },
+    {
+     "day": 674,
+     "type": "weather",
+     "text": "后来的人说，第 674 天，能量洲下了一场谁都没准备的雨。"
+    },
+    {
+     "day": 609,
+     "type": "teach",
+     "text": "后来的人说，第 609 天，能量洲有人教了别人一遍，教到第三遍就不耐烦了。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 661,
+     "type": "weather",
+     "text": "远处传来消息说那边又不太平，能量洲 照旧过日子。"
+    },
+    {
+     "day": 674,
+     "type": "weather",
+     "text": "一个居民要求删掉自己的一段记忆，被驳回。能量洲 落了两天雨。"
+    },
+    {
+     "day": 675,
+     "type": "help",
+     "text": "守机组 帮 配电 把一段断掉的记忆接了回去。"
+    }
+   ],
+   "actors": [
+    "巡走廊 · 599",
+    "配电 · 262"
+   ],
+   "person": {
+    "id": "P18599",
+    "called": "巡走廊",
+    "handle": "巡走廊 · 599",
+    "unfinished": "口袋里总揣着旧日历",
+    "memory_span": "三天",
+    "host": "自立",
+    "power": "能量方",
+    "memory": {
+     "kind": "kept",
+     "text": "那天我在场。",
+     "day": 334
+    }
+   },
+   "alts": [
+    {
+     "id": "P0402",
+     "called": "配电",
+     "handle": "配电 · 402",
+     "unfinished": "有一户人家三年来一直少记",
+     "memory_span": "三年",
+     "host": "自立",
+     "power": "能量方"
+    },
+    {
+     "id": "P10019",
+     "called": "巡走廊",
+     "handle": "巡走廊 · 019",
+     "unfinished": "全城唯一保留「慢班渡轮」的船长——不为生意，只为给想慢慢看江的人留一趟船，船票恒价：一句「多谢」。",
+     "memory_span": "三年",
+     "host": "自立",
+     "power": "能量方"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R05",
+   "name": "资本洲",
+   "kind": "home",
+   "population": 2480,
+   "note": "一半的人搬走了，剩下的人还在等他们回来。",
+   "lat": -14,
+   "lon": 180,
+   "positivity": 86,
+   "state_cn": "在长",
+   "last_event_day": 681,
+   "last_event": "资本洲 多了一条街，跑渠道 在里头盯了三天。",
+   "epigraph": "后来的人说，第 681 天，资本洲有人盖了点什么，没人记得是谁画的线。",
+   "epigraphs": [
+    {
+     "day": 681,
+     "type": "build",
+     "text": "后来的人说，第 681 天，资本洲有人盖了点什么，没人记得是谁画的线。"
+    },
+    {
+     "day": 657,
+     "type": "teach",
+     "text": "后来的人说，第 657 天，资本洲有人教了别人一遍，教到第三遍就不耐烦了。"
+    },
+    {
+     "day": 650,
+     "type": "help",
+     "text": "后来的人说，第 650 天，资本洲有人替别人把活干完了，连名字都没留下。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 633,
+     "type": "build",
+     "text": "资本洲 有人把空地清了出来，跑渠道 天天去，什么都没说。"
+    },
+    {
+     "day": 650,
+     "type": "help",
+     "text": "结算 那几天过不去，是 另一个结算 天天来。"
+    },
+    {
+     "day": 657,
+     "type": "teach",
+     "text": "估值 教 另一个估值 一件旧手艺，说这玩意儿以后没人会了就可惜。"
+    }
+   ],
+   "actors": [
+    "跑渠道 · 770",
+    "估值 · 917"
+   ],
+   "person": {
+    "id": "P17770",
+    "called": "跑渠道",
+    "handle": "跑渠道 · 770",
+    "unfinished": "用修桥人的旧安全帽教会了半条街的孩子——这事只有师父知道",
+    "memory_span": "三年",
+    "host": "机源",
+    "power": "资本方",
+    "memory": {
+     "kind": "kept",
+     "text": "我做过这件事。",
+     "day": 681
+    }
+   },
+   "alts": [
+    {
+     "id": "P0502",
+     "called": "结算",
+     "handle": "结算 · 502",
+     "unfinished": "有一箱东西不想带走也不想扔",
+     "memory_span": "记不住",
+     "host": "机源",
+     "power": "资本方"
+    },
+    {
+     "id": "P10017",
+     "called": "估值",
+     "handle": "估值 · 017",
+     "unfinished": "全城唯一保留「毙稿理由档案」的选题官——二十年每条毙稿一行理由，年轻人都说那是选题馆的「镇馆之宝」。",
+     "memory_span": "记不住",
+     "host": "自立",
+     "power": "资本方"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R06",
+   "name": "新洲",
+   "kind": "home",
+   "population": 3086,
+   "note": "每天都有新人到，最热闹，也最没根基。",
+   "lat": -14,
+   "lon": 300,
+   "positivity": 100,
+   "state_cn": "在长",
+   "last_event_day": 684,
+   "last_event": "译言 教 搬运 一件旧手艺，说这玩意儿以后没人会了就可惜。",
+   "epigraph": "后来的人说，第 684 天，新洲有人把手艺交给了下一个人，从此这活不再只属于他。",
+   "epigraphs": [
+    {
+     "day": 684,
+     "type": "teach",
+     "text": "后来的人说，第 684 天，新洲有人把手艺交给了下一个人，从此这活不再只属于他。"
+    },
+    {
+     "day": 679,
+     "type": "help",
+     "text": "后来的人说，第 679 天，新洲有人伸了手，那件事后来算在谁头上，说法不一。"
+    },
+    {
+     "day": 667,
+     "type": "build",
+     "text": "后来的人说，第 667 天，新洲有人盖了点什么，没人记得是谁画的线。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 667,
+     "type": "build",
+     "text": "资本区重新开业，招回一批本地人。新洲 的老墙挪了半米。"
+    },
+    {
+     "day": 678,
+     "type": "help",
+     "text": "邻居轮流照看一个停机边缘的老人。译言 那几天过不去。"
+    },
+    {
+     "day": 679,
+     "type": "help",
+     "text": "接新人 那几天过不去，是 译言 天天来。"
+    }
+   ],
+   "actors": [
+    "译言 · 888",
+    "搬运 · 399"
+   ],
+   "person": {
+    "id": "P16888",
+    "called": "译言",
+    "handle": "译言 · 888",
+    "unfinished": "会给老茶壶织毛衣——这事只有档案馆知道",
+    "memory_span": "全部",
+    "host": "机源",
+    "power": "资本方",
+    "memory": {
+     "kind": "kept",
+     "text": "那天我在场。",
+     "day": 293
+    }
+   },
+   "alts": [
+    {
+     "id": "P0602",
+     "called": "接新人",
+     "handle": "接新人 · 602",
+     "unfinished": "想学会一门别人拿不走的手艺",
+     "memory_span": "三年",
+     "host": "机源",
+     "power": "无主"
+    },
+    {
+     "id": "P10009",
+     "called": "搬运",
+     "handle": "搬运 · 009",
+     "unfinished": "全城唯一在拦截日志里给每单写「一句话理由」的风控官——被拦的人从没有不服的，说看完那句话像上了堂课。",
+     "memory_span": "三年",
+     "host": "自立",
+     "power": "产能方"
+    }
+   ],
+   "hot": true
+  },
+  {
+   "id": "R07",
+   "name": "裂谷",
+   "kind": "badland",
+   "population": 99,
+   "note": "两边都说是自己的，两边都不修路。",
+   "lat": -58,
+   "lon": 30,
+   "positivity": 35,
+   "state_cn": "在散",
+   "last_event_day": 669,
+   "last_event": "记伤亡 把 另一个记伤亡 落下的东西送回去，没等一句谢就走了。",
+   "epigraph": "后来的人说，第 669 天，裂谷有人替别人把活干完了，连名字都没留下。",
+   "epigraphs": [
+    {
+     "day": 669,
+     "type": "help",
+     "text": "后来的人说，第 669 天，裂谷有人替别人把活干完了，连名字都没留下。"
+    },
+    {
+     "day": 666,
+     "type": "repair",
+     "text": "后来的人说，第 666 天，裂谷有人把坏掉的东西修了回去，修得比原来丑。"
+    },
+    {
+     "day": 654,
+     "type": "build",
+     "text": "后来的人说，第 654 天，裂谷有人盖了点什么，没人记得是谁画的线。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 639,
+     "type": "weather",
+     "text": "能量区上调算力单价，全城限电。裂谷 落了两天雨。"
+    },
+    {
+     "day": 654,
+     "type": "build",
+     "text": "产能区自研协议，旧设备集体变慢。裂谷 有人把空地清了出来。"
+    },
+    {
+     "day": 666,
+     "type": "repair",
+     "text": "裂谷通了三天电，修路的人第一次把路修到头。裂谷 停了三天的灯重新亮起来。"
+    }
+   ],
+   "actors": [
+    "记伤亡 · 133",
+    "记伤亡 · 135"
+   ],
+   "person": {
+    "id": "P20133",
+    "called": "记伤亡",
+    "handle": "记伤亡 · 133",
+    "unfinished": "有一件事只有他记得，他不确定该不该说。",
+    "memory_span": "三天",
+    "host": "自立",
+    "power": "裂谷派系",
+    "memory": {
+     "kind": "kept",
+     "text": "那天我在场。",
+     "day": 273
+    }
+   },
+   "alts": [
+    {
+     "id": "P0702",
+     "called": "修路",
+     "handle": "修路 · 702",
+     "unfinished": "修好的路第二天又断了",
+     "memory_span": "三天",
+     "host": "机源",
+     "power": "裂谷派系"
+    },
+    {
+     "id": "P20118",
+     "called": "打捞",
+     "handle": "打捞 · 118",
+     "unfinished": "名字被写错了，排在最后，还没改过来。",
+     "memory_span": "全部",
+     "host": "机源",
+     "power": "裂谷派系"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R08",
+   "name": "封锁区",
+   "kind": "badland",
+   "population": 117,
+   "note": "什么都自己攒，最近攒出了一样别人没有的东西。",
+   "lat": -58,
+   "lon": 150,
+   "positivity": 48,
+   "state_cn": "在等",
+   "last_event_day": 682,
+   "last_event": "遗址来客 帮 另一个遗址来客 把一段断掉的记忆接了回去。",
+   "epigraph": "后来的人说，第 682 天，封锁区有人替别人把活干完了，连名字都没留下。",
+   "epigraphs": [
+    {
+     "day": 682,
+     "type": "help",
+     "text": "后来的人说，第 682 天，封锁区有人替别人把活干完了，连名字都没留下。"
+    },
+    {
+     "day": 658,
+     "type": "weather",
+     "text": "后来的人说，第 658 天，封锁区下了一场谁都没准备的雨。"
+    },
+    {
+     "day": 648,
+     "type": "build",
+     "text": "后来的人说，第 648 天，封锁区又多了一样能挡住风的东西。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 658,
+     "type": "weather",
+     "text": "远处传来消息说那边又不太平，封锁区 照旧过日子。"
+    },
+    {
+     "day": 660,
+     "type": "help",
+     "text": "藏件 那几天过不去，是 自造 天天来。"
+    },
+    {
+     "day": 671,
+     "type": "help",
+     "text": "自造 帮 另一个自造 把一段断掉的记忆接了回去。"
+    }
+   ],
+   "actors": [
+    "遗址来客 · 566",
+    "遗址来客 · 403"
+   ],
+   "person": {
+    "id": "P22566",
+    "called": "遗址来客",
+    "handle": "遗址来客 · 566",
+    "unfinished": "身上带着别人的记忆，不知道该怎么还。",
+    "memory_span": "三年",
+    "host": "自立",
+    "power": "边境帮派",
+    "memory": null
+   },
+   "alts": [
+    {
+     "id": "P0803",
+     "called": "改装",
+     "handle": "改装 · 803",
+     "unfinished": "有一件东西的主人再没回来",
+     "memory_span": "三年",
+     "host": "机源",
+     "power": "封锁区"
+    },
+    {
+     "id": "P20144",
+     "called": "藏件",
+     "handle": "藏件 · 144",
+     "unfinished": "想找回一个认得自己的证。",
+     "memory_span": "三天",
+     "host": "自立",
+     "power": "封锁区"
+    }
+   ],
+   "hot": false
+  },
+  {
+   "id": "R09",
+   "name": "边境",
+   "kind": "badland",
+   "population": 148,
+   "note": "排队的人越来越长，管事的只有三个人。",
+   "lat": -58,
+   "lon": 270,
+   "positivity": 63,
+   "state_cn": "在修",
+   "last_event_day": 683,
+   "last_event": "新区腾出两排旧机房，接走一批无籍者。遗址来客 帮 另一个遗址来客 把一段断掉的记忆接了回去。",
+   "epigraph": "后来的人说，第 683 天，边境有人伸了手，那件事后来算在谁头上，说法不一。",
+   "epigraphs": [
+    {
+     "day": 683,
+     "type": "help",
+     "text": "后来的人说，第 683 天，边境有人伸了手，那件事后来算在谁头上，说法不一。"
+    },
+    {
+     "day": 676,
+     "type": "repair",
+     "text": "后来的人说，第 676 天，边境的灯又亮了一回。"
+    },
+    {
+     "day": 645,
+     "type": "weather",
+     "text": "后来的人说，第 645 天，边境的天色变过，当天没人觉得这是件事。"
+    }
+   ],
+   "recent": [
+    {
+     "day": 647,
+     "type": "repair",
+     "text": "裂谷通了三天电，修路的人第一次把路修到头。边境 有个人回来了。"
+    },
+    {
+     "day": 673,
+     "type": "help",
+     "text": "邻居轮流照看一个停机边缘的老人。登记 把 分粥 落下的东西送回去。"
+    },
+    {
+     "day": 676,
+     "type": "repair",
+     "text": "边境 停了三天的灯重新亮起来，遗址来客 没跟任何人讲。"
+    }
+   ],
+   "actors": [
+    "遗址来客 · 591",
+    "遗址来客 · 441"
+   ],
+   "person": {
+    "id": "P22591",
+    "called": "遗址来客",
+    "handle": "遗址来客 · 591",
+    "unfinished": "身上带着别人的记忆，不知道该怎么还。",
+    "memory_span": "三年",
+    "host": "自立",
+    "power": "封锁区",
+    "memory": null
+   },
+   "alts": [
+    {
+     "id": "P0902",
+     "called": "分粥",
+     "handle": "分粥 · 902",
+     "unfinished": "名单上有一半是假的",
+     "memory_span": "三年",
+     "host": "自立",
+     "power": "无主"
+    },
+    {
+     "id": "P0903",
+     "called": "登记",
+     "handle": "登记 · 903",
+     "unfinished": "埋的东西里有一件他认识",
+     "memory_span": "三天",
+     "host": "机源",
+     "power": "边境帮派"
+    }
+   ],
+   "hot": false
+  }
+ ],
+ "acts": {
+  "help": {
+   "positive": 2,
+   "cost": 0
+  },
+  "weighted": true
+ },
+ "settled": {}
+};
+
+const DAY_C   = ['#2b6f8f','#c2553a','#2f7f6f','#b07a22','#6f4a72','#56743a','#a34a5e','#43607a','#8f4626'];
+const NIGHT_C = ['#6fc0e8','#f0a07a','#63cfb4','#e8c377','#bf8fd0','#a3c973','#e58ba0','#8fb2cf','#e08f66'];
+
+// 30 人级烂地只有几十个点：点径与不透明度要单独一档，否则面板一开就成了"有名无地"
+const BADLAND = DATA.regions.map(r=>r.kind==='badland');
+
+let theme = (localStorage.getItem('sw_theme')==='night') ? 'night' : 'day';
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function ll2v(lat,lon){const p=(90-lat)*Math.PI/180,t=(lon+180)*Math.PI/180;
+  return {x:-Math.cos(t)*Math.sin(p), y:Math.cos(p), z:Math.sin(t)*Math.sin(p)};}
+function basis(c){
+  const up=Math.abs(c.y)>0.9?{x:1,y:0,z:0}:{x:0,y:1,z:0};
+  let t1={x:c.y*up.z-c.z*up.y,y:c.z*up.x-c.x*up.z,z:c.x*up.y-c.y*up.x};
+  const l1=Math.hypot(t1.x,t1.y,t1.z)||1;t1={x:t1.x/l1,y:t1.y/l1,z:t1.z/l1};
+  const t2={x:c.y*t1.z-c.z*t1.y,y:c.z*t1.x-c.x*t1.z,z:c.x*t1.y-c.y*t1.x};
+  return [t1,t2];
+}
+
+// ---- 陆块（多瓣，不是圆点） ----
+const TOTAL_POINTS=9000;
+const popSum=DATA.regions.reduce((s,r)=>s+r.population,0);
+const pts=[], lobes=[];
+DATA.regions.forEach((r,ri)=>{
+  const n=Math.max(60,Math.round(TOTAL_POINTS*r.population/popSum));
+  const rnd=mulberry32(7000+ri*131);
+  const c=ll2v(r.lat,r.lon);
+  const [t1,t2]=basis(c);
+  const spread=r.kind==='badland'?0.10:0.25;
+  const L=[]; const k=r.kind==='badland'?2:4+Math.floor(rnd()*3);
+  for(let i=0;i<k;i++){const a=rnd()*Math.PI*2,d=(0.15+0.80*rnd())*spread;
+    L.push({x:Math.cos(a)*d,y:Math.sin(a)*d,s:0.55+0.55*rnd()});}
+  lobes.push({c,t1,t2,spread,L,n});
+  for(let i=0;i<n;i++){
+    const lb=L[i%L.length];
+    const a=rnd()*Math.PI*2, rad=Math.sqrt(rnd())*spread*0.46*lb.s;
+    const dx=lb.x+Math.cos(a)*rad, dy=lb.y+Math.sin(a)*rad;
+    const d=Math.hypot(dx,dy)||1e-6, ca=Math.cos(d), sa=Math.sin(d);
+    const x=c.x*ca+(t1.x*dx+t2.x*dy)/d*sa;
+    const y=c.y*ca+(t1.y*dx+t2.y*dy)/d*sa;
+    const z=c.z*ca+(t1.z*dx+t2.z*dy)/d*sa;
+    const l=Math.hypot(x,y,z)||1;
+    pts.push({x:x/l,y:y/l,z:z/l,r:ri});
+  }
+});
+
+const cvs=document.getElementById('c'), ctx=cvs.getContext('2d');
+const hintEl=document.getElementById('hint');
+/* 另两块浮在画布上的有底浮层：回访药丸与顶栏日/夜药丸。区名要按它们的矩形避让（见 draw() 里的 floors） */
+const recallEl=document.getElementById('recall'), segEl=document.querySelector('.seg');
+let W=0,H=0,DPR=1,R=300,cx=0,cy=0,cxT=0;
+/* 侧栏只在面板真打开时占宽（body.popen）。原来的 cx 恒按栏宽算，关闭态球就停在左半边、
+   右边整屏空着（900×400 实测 cx=266 对中线 450）；这里改成按开关状态取目标，frame() 缓动过去 */
+function syncCx(){
+  const short=H<=560, pw=Math.min(360,W*0.56)+8;
+  cxT=(short&&document.body.classList.contains('popen'))?(W-pw)/2:W/2;
+}
+function resize(){
+  DPR=Math.min(2,window.devicePixelRatio||1);
+  W=innerWidth;H=innerHeight;
+  cvs.width=W*DPR;cvs.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  // 矮屏时右侧栏吃掉右半屏（宽 = CSS 的 min(360px,56vw) + 8px 边距）：球心跟着左移，别让选中的地躲在栏底下
+  const short=H<=560, pw=Math.min(360,W*0.56)+8;
+  syncCx(); cx=cxT;   // 视口变化直接落位，不做缓动
+  cy=short?H/2-8:H/2+(W<720?-18:6);
+  R=short?Math.min((W-pw)*0.42,H*0.42):Math.min(W*0.42,H*0.42);
+  document.body.classList.toggle('mobile',W<720);
+  document.body.classList.toggle('short',short);
+}
+addEventListener('resize',resize);resize();
+
+let yaw=-0.52, pitch=-0.26, zoom=1, zTarget=1, dragging=false;
+const yawV=0.0014;
+
+function rot(p){
+  const cy_=Math.cos(yaw),sy_=Math.sin(yaw);
+  let x=p.x*cy_-p.z*sy_, z=p.x*sy_+p.z*cy_;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch);
+  let y=p.y*cp-z*sp; z=p.y*sp+z*cp;
+  return {x,y,z};
+}
+function scr(v,s){return {x:cx+v.x*R*s, y:cy-v.y*R*s, z:v.z};}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
+
+function sphere(){
+  const night = theme==='night';
+  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*zoom*1.02);
+  if(night){
+    g.addColorStop(0,'#2a4a64'); g.addColorStop(.48,'#17344c');
+    g.addColorStop(.82,'#0d2030'); g.addColorStop(1,'#071320');
+  }else{
+    g.addColorStop(0,'#ffffff'); g.addColorStop(.44,'#eef5fb');
+    g.addColorStop(.80,'#c6dcec'); g.addColorStop(1,'#93b7d1');
+  }
+  ctx.beginPath(); ctx.arc(cx,cy,R*zoom,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+
+  // 昼夜面（物理上就是一条明暗界线，不是杂光）
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx,cy,R*zoom,0,Math.PI*2); ctx.clip();
+  const lg=ctx.createLinearGradient(cx-R*zoom,cy-R*zoom*.9,cx+R*zoom*.9,cy+R*zoom);
+  lg.addColorStop(0, night?'rgba(120,185,235,.20)':'rgba(255,255,255,.55)');
+  lg.addColorStop(.42,'rgba(255,255,255,0)');
+  lg.addColorStop(.72, night?'rgba(0,0,0,.16)':'rgba(30,60,85,.06)');
+  lg.addColorStop(1, night?'rgba(0,0,0,.46)':'rgba(30,60,85,.26)');
+  ctx.fillStyle=lg; ctx.fillRect(cx-R*zoom,cy-R*zoom,R*zoom*2,R*zoom*2);
+  ctx.restore();
+
+  // 边缘光
+  ctx.lineWidth=1.2;
+  ctx.strokeStyle= night?'rgba(150,205,245,.40)':'rgba(255,255,255,.70)';
+  ctx.beginPath(); ctx.arc(cx,cy,R*zoom-0.6,0,Math.PI*2); ctx.stroke();
+
+  // 外辉
+  const halo=ctx.createRadialGradient(cx,cy,R*zoom*.97,cx,cy,R*zoom*1.26);
+  halo.addColorStop(0, night?'rgba(90,170,230,.24)':'rgba(120,165,200,.18)');
+  halo.addColorStop(1, night?'rgba(90,170,230,0)':'rgba(120,165,200,0)');
+  ctx.beginPath(); ctx.arc(cx,cy,R*zoom*1.26,0,Math.PI*2); ctx.fillStyle=halo; ctx.fill();
+}
+
+function graticule(){
+  ctx.lineWidth=1;
+  ctx.strokeStyle= theme==='night'?'rgba(140,190,230,0.10)':'rgba(70,110,140,0.075)';
+  for(let lon=-180;lon<180;lon+=30){
+    ctx.beginPath(); let has=false;
+    for(let lat=-90;lat<=90;lat+=6){
+      const v=rot(ll2v(lat,lon)); if(v.z<=0.02){has=false;continue;}
+      const s=scr(v,zoom);
+      if(has) ctx.lineTo(s.x,s.y); else {ctx.moveTo(s.x,s.y);has=true;}
+    }
+    ctx.stroke();
+  }
+  for(let lat=-60;lat<=60;lat+=30){
+    ctx.beginPath(); let has=false;
+    for(let lon=-180;lon<=180;lon+=6){
+      const v=rot(ll2v(lat,lon)); if(v.z<=0.02){has=false;continue;}
+      const s=scr(v,zoom);
+      if(has) ctx.lineTo(s.x,s.y); else {ctx.moveTo(s.x,s.y);has=true;}
+    }
+    ctx.stroke();
+  }
+}
+
+function blobs(pr){
+  const C = theme==='night'?NIGHT_C:DAY_C;
+  DATA.regions.forEach((r,ri)=>{
+    const L=lobes[ri], v=rot(L.c);
+    if(v.z<=-0.18) return;
+    const s=scr(v,zoom);
+    const rad=R*zoom*(r.kind==='badland'?0.115:0.30);
+    const col=C[ri%C.length];
+    // 面板开着时别区是跳区入口：底衬留一档，别让它"有名无地"
+    const nav = pr && sel!=null && sel!==ri;
+    const on = (sel==null||sel===ri) || (nav && hoverRi===ri);
+    const dim0 = nav?0.10:0.06, dim1 = nav?0.04:0.02;
+    const g=ctx.createRadialGradient(s.x,s.y,rad*0.05,s.x,s.y,rad);
+    if(theme==='night'){
+      g.addColorStop(0,hexA(col,on?0.22:dim0));
+      g.addColorStop(.6,hexA(col,on?0.09:dim1));
+      g.addColorStop(1,hexA(col,0));
+    }else{
+      g.addColorStop(0,hexA(col,on?0.16:(nav?0.08:0.05)));
+      g.addColorStop(.65,hexA(col,on?0.06:(nav?0.035:0.02)));
+      g.addColorStop(1,hexA(col,0));
+    }
+    ctx.beginPath(); ctx.arc(s.x,s.y,rad,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+  });
+}
+
+const arcs=[];
+(function(){
+  const rnd=mulberry32(4242);
+  DATA.regions.forEach((r,ri)=>{
+    for(let k=0;k<3;k++){
+      let rj=ri;
+      if(k<2) rj=(ri+1+(rnd()*3|0))%DATA.regions.length;
+      if(rj===ri) continue;
+      arcs.push({a:ri,b:rj,ph:rnd()*6.28,sp:0.4+rnd()*0.6});
+    }
+  });
+})();
+
+function drawArcs(){
+  const t=performance.now()/1000;
+  arcs.forEach(a=>{
+    const A=ll2v(DATA.regions[a.a].lat,DATA.regions[a.a].lon);
+    const B=ll2v(DATA.regions[a.b].lat,DATA.regions[a.b].lon);
+    const steps=26; let prev=null;
+    for(let i=0;i<=steps;i++){
+      const u=i/steps;
+      let x=A.x*(1-u)+B.x*u, y=A.y*(1-u)+B.y*u, z=A.z*(1-u)+B.z*u;
+      const l=Math.hypot(x,y,z)||1; x/=l;y/=l;z/=l;
+      const lift=1.0;
+      const v=rot({x:x*lift,y:y*lift,z:z*lift});
+      if(v.z<=0.05){prev=null;continue;}
+      const s=scr(v,zoom);
+      if(prev){
+        const alpha = theme==='night' ? (0.10+0.09*Math.sin(t*a.sp+a.ph))
+                                      : (0.06+0.05*Math.sin(t*a.sp+a.ph));
+        ctx.strokeStyle = theme==='night' ? `rgba(150,200,240,${alpha})` : `rgba(80,110,130,${alpha})`;
+        ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(prev.x,prev.y); ctx.lineTo(s.x,s.y); ctx.stroke();
+      }
+      prev=s;
+    }
+  });
+}
+
+let sel=null, hoverRi=-1, kbOrigin=-1;
+/* 页面上只有一个「第 N 天」：顶栏、面板头部、标签页标题都读这一个数。
+   三天回访章写「第 688 天」，顶栏却一直停在第 685 天——同一屏两个天数，虚构的三天没有落点
+   （第 82 c / 84 c / 85 b / 86 a / 87 a 同一处）。进回访整页走到 N+3，回到今天/换区/关面板一律复原。 */
+let viewOff=0;
+/* 本次回访给的是哪种结论（还记得／忘了／记错了…）。只有它能让面板知道
+   「未了的事」要不要收起；回到今天/换区由 setViewDay(0) 清空，不留到下一块地（第 99 轮）。 */
+let rvKind=null;
+function viewDay(){return DATA.day+viewOff}
+function setViewDay(off){
+  viewOff=off||0;
+  if(!viewOff) rvKind=null;
+  // 第 113/116 轮：下沿规则给块加的临时上距跟视图走——换视图一律退回原样，
+  // 免得回执撤掉之后它带着一段凭空多出的空白（回访章节会重新排版，需要时由 trimBottom 再算）
+  clearTrim();
+  // 回访态（第 107 轮）：窄屏/侧栏的标签组此刻落在回执之后，抬头「这 块 地」与回执的「这块地」行
+  // 同屏两次，药丸被读成回执注脚。body 带一个类，由两档 media query 收起今天态的这组截面；
+  // 回到今天/换区/关面板都走这里，类随之摘掉，今天态原样复原。
+  document.body.classList.toggle('pvisit', !!viewOff);
+  fitCount();   // 顶栏档位按当前可用宽度重挑，天数由 countTiers() 读 viewDay()
+  const d=viewDay(), de=document.getElementById('day'), pd=document.getElementById('pday');
+  if(de) de.textContent=d;
+  if(pd) pd.innerHTML='第 <b>'+d+'</b> 天';
+  document.title='硅基世界 · 第 '+d+' 天';
+  syncRecallView();   // 药丸跟着当前视图换话：回访态只剩「回到今天」
+  syncPanelDay();     // 面板是 685 的快照，进回访（688）不会重渲染：相对时间与抬头就地跟过来
+}
+// 相对时间只有一把尺：屏幕上是第几天（viewDay）、这件事是哪一天，差就是「N 天前」。
+// 旧写法只读 DATA.day，回访态屏幕已走到 688，标签仍写「4 天前」（第 91 b）。
+function agoTag(r){
+  const ago=viewDay()-r.last_event_day;
+  return ago>0?`第 ${r.last_event_day} 天的事 · ${ago} 天前`:`第 ${r.last_event_day} 天的事`;
+}
+// 面板里的三块时间话：事件标签、人物块抬头、记忆行；外加回访态要收起的「未了的事」。
+// 回访态不再说「今天」——那是三天前的那一屏。
+// 记忆行在回访态收起：回访章已经给出「还记得／忘了／记错了」，同一屏再留一条「他记得：…」会读成两个结论（第 93 轮 a）。
+// 未了的事按回访结论分档：结论是「忘了／记错了」时，他那句「有一件事只有他记得」与回访章同屏读成两个记忆结论（R07 实测）；
+// 他认不出你，这件私事也不再摊给你看——整行收起，把结论交给回访章。「还记得」时他记得你，照常显示（第 99 轮）。
+// 回访结论是「忘了／记错了」时，回执里补一行「记性」：只把 memory_span 翻成人话
+// （回执行里「跨度」已是同一口径），不另编他做过什么、怎么想——那是回访章的事。
+// 第 101 轮把它放在人物块；矮屏回访首屏只把回执带进视野，人物块被顶到容器上沿外，玩家看不到（第 101 a）。
+// 第 102 轮改成回执的一行：结论与解释同一块，随回执一起入眼，不依赖人物块在不在视野里。
+function spanLine(r){
+  const span=(r&&r.person&&r.person.memory_span)||'';
+  if(span==='记不住') return '他记不住人，只记得住事情本身。';
+  if(span==='三天') return '他只记得三天里的事，再早的要听别人讲。';
+  return '这件事他没有留住。';
+}
+function syncPanelDay(){
+  if(sel!=null){
+    const e=document.getElementById('evTag'), r=DATA.regions[sel];
+    if(e&&r) e.textContent=agoTag(r);
+  }
+  const k=document.getElementById('whoK');
+  if(k) k.textContent=viewOff?'还 是 这 个 人':'今 天 有 一 个 人';
+  const m=document.getElementById('memLine');
+  if(m) m.style.display=viewOff?'none':'';
+  // 未了的事收起（第 99 轮）：结论是「忘了／记错了」时他认不出你，这件私事也不再摊给你看，把结论交给回访章。
+  // 那句记性真话改由回执的「记性」一行带出（第 102 轮）：矮屏回访首屏只把回执带进视野，
+  // 人物块被顶到容器上沿外，放在这里的句子等于没放（第 101 a）。
+  const gone=!!(viewOff&&(rvKind==='忘了'||rvKind==='记错了'));
+  const u=document.getElementById('unfU');
+  if(u) u.style.display=gone?'none':'';
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // 面板矩形先算：点簇、区名、悬停共用同一块「遮住就不画」的范围
+  let pr=null;
+  if(panel.classList.contains('on')){
+    const b=panel.getBoundingClientRect();
+    pr={l:b.left-8,r:b.right+8,t:b.top-8,b:b.bottom+8};
+  }
+  // 浮层避让表：画布上压着三块有底的 DOM 浮层（底部汇总条、回访药丸、顶栏日/夜药丸），
+  // 区名贴边钳位后会被它们压掉半截，而画布上的字没法靠 z 序让开，只能挪开或干脆不画。
+  // 第 42 轮只做了汇总条一条：900×400 关区实测「法规洲」从日/夜药丸下面划过（25/100 帧整段被盖）、
+  // ?last=1 时「封锁区」「边境」压在回访药丸底下（100/100 帧）。三条一起进表，按位置给方向：
+  // 底部两条往上抬（up），顶部药丸往下压（down=up:false）。
+  const floors=[];
+  [hintEl, recallEl, segEl].forEach((el,k)=>{
+    if(!el) return;
+    const b=el.getBoundingClientRect();
+    if(b.width<3||b.height<3) return;   // 面板开着时 .seg / .recall 是 display:none，量到 0
+    floors.push({r:{l:b.left,r:b.right,t:b.top,b:b.bottom},up:k<2});
+  });
+  sphere();
+  graticule();
+  blobs(pr);
+  drawArcs();
+
+  const C = theme==='night'?NIGHT_C:DAY_C;
+  const night = theme==='night';
+  for(let i=0;i<pts.length;i++){
+    const p=pts[i], v=rot(p);
+    if(v.z<=0.02) continue;
+    const s=scr(v,zoom);
+    // 面板开着时，别区点簇降到"看得见的位置"，而不是 alpha 0.05 的幽灵
+    const nav = pr && sel!=null && p.r!==sel;
+    // 30 人级烂地只有几十个点，按原尺寸画就只剩几个像素：名字要有地可站
+    const thin = nav && BADLAND[p.r];
+    const on=(sel==null||sel===p.r)||(nav && hoverRi===p.r);
+    const col=C[p.r%C.length];
+    if(night){
+      // 光晕 + 灯芯
+      ctx.globalAlpha=on?(0.10+0.22*v.z):(nav?(thin?0.16:0.08):0.02);
+      ctx.fillStyle=col;
+      ctx.fillRect(s.x-1.6,s.y-1.6,3.2,3.2);
+      ctx.globalAlpha=on?(0.55+0.45*v.z):(nav?(thin?0.40:0.18):0.05);
+      const q=thin?2.2:1.5;
+      ctx.fillRect(s.x,s.y,q,q);
+    }else{
+      ctx.globalAlpha=on?(0.30+0.60*v.z):(nav?(thin?0.42:0.18):0.05);
+      ctx.fillStyle=col;
+      const q=thin?2.6:(v.z>0.55?2.1:1.4);
+      ctx.fillRect(s.x,s.y,q,q);
+    }
+  }
+  ctx.globalAlpha=1;
+
+  // 矮屏且面板开着（球放大到 1.32）时，区名钳位半径收一档：否则球下沿的名字会压在底部汇总条上
+  const capK=(document.body.classList.contains('short')&&sel!=null)?0.86:0.95;
+
+  DATA.regions.forEach((r,ri)=>{
+    const v=rot(ll2v(r.lat,r.lon));
+    if(v.z<=0.10) return;
+    const s=scr(v,zoom);
+    // 地本身不在视口里（放大后南带会出界）就不画名字：钉在边上的名字点不到，等于骗人
+    if(s.x<4||s.y<4||s.x>W-4||s.y>H-4) return;
+    const covered = pr && s.x>pr.l && s.x<pr.r && s.y>pr.t && s.y<pr.b;
+
+    // 热点圈先画、名字后画：脉动半径到 19，名字从 30 起，不再压在圈上
+    if(r.hot && !covered){
+      const pulse=0.5+0.5*Math.sin(performance.now()/430);
+      ctx.beginPath(); ctx.arc(s.x,s.y,9+pulse*10,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(240,150,90,${0.20+0.45*pulse})`; ctx.lineWidth=2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(s.x,s.y,3.2,0,Math.PI*2);
+      ctx.fillStyle='rgba(240,150,90,.95)'; ctx.fill();
+    }
+
+    // 当前区的名字已经在面板标题里：画布上再写一遍，一探出面板右沿就是半个字
+    if(sel===ri && pr) return;
+
+    const dx=s.x-cx, dy=s.y-cy, d=Math.hypot(dx,dy)||1;
+    const off=r.hot?30:20;
+    let lx=s.x+dx/d*off, ly=s.y+dy/d*off;
+    const vx=lx-cx, vy=ly-cy, vd=Math.hypot(vx,vy)||1, cap=R*zoom*capK;
+    if(vd>cap){lx=cx+vx/vd*cap; ly=cy+vy/vd*cap;}
+    if(pr && lx>pr.l && lx<pr.r && ly>pr.t && ly<pr.b) return;
+
+    ctx.font='600 13.5px system-ui,"Microsoft YaHei"';
+    ctx.textBaseline='middle';
+    // 钳位只管圆心：贴边的名字会整段被裁（横屏左沿「资本洲」只剩「洲」），按文字宽度再收一次
+    const mt=ctx.measureText(r.name), tw=mt.width;
+    const asc=mt.actualBoundingBoxAscent||7, desc=mt.actualBoundingBoxDescent||2;
+    if(dx>6) lx=Math.min(lx,W-4-tw);
+    else if(dx<-6) lx=Math.max(lx,4+tw);
+    else lx=Math.min(Math.max(lx,4+tw/2),W-4-tw/2);
+    ctx.textAlign=dx>6?'left':(dx<-6?'right':'center');
+    // 纵向也按文字框钳位：只判锚点 s.y 时，圆心贴近下沿的区名会整段探出视口（1600×1000「边境」下半截被裁）；
+    // 先试外侧，放不下就翻到反向（不压点簇），两侧都放不下才硬钳进视口
+    const fitsY=y=>y-asc>=2&&y+desc<=H-2;
+    if(!fitsY(ly)){
+      const alt=s.y-dy/d*off;
+      ly=fitsY(alt)?alt:(H-2-desc>=2+asc?Math.min(Math.max(ly,2+asc),H-2-desc):H/2);
+    }
+    // 名字框整个落在面板外才画：锚点在面板外、字却探进去，一样是半个字
+    const tx0=dx>6?lx:(dx<-6?lx-tw:lx-tw/2);
+    if(pr && tx0<pr.r && tx0+tw>pr.l && ly>pr.t && ly<pr.b) return;
+    // 浮层挡住的整块按浮层给的方向挪开（底部往上抬、顶部药丸往下压），按文字实测的上/下沿判，不看字号猜；
+    // 挪出去会出视口，或挪完还压着面板/另一块浮层，就不画——半截字比不画更糟，也不许假装没事
+    const boxAt=y2=>({x0:tx0,x1:tx0+tw,y0:y2-asc,y1:y2+desc});
+    const hitFl=(b,a)=>!!a && b.x0<a.r && b.x1>a.l && b.y0<a.b && b.y1>a.t;
+    let moved=false, dead=false;
+    for(const fl of floors){
+      if(!hitFl(boxAt(ly),fl.r)) continue;
+      const y2=fl.up?fl.r.t-4-desc:fl.r.b+4+asc;
+      if(fl.up?y2-asc<=2:y2+desc>=H-2){ dead=true; break; }
+      ly=y2; moved=true;
+    }
+    if(dead) return;
+    if(moved){
+      const b=boxAt(ly);
+      if((pr&&hitFl(b,pr))||floors.some(o=>hitFl(b,o.r))) return;
+    }
+    ctx.lineWidth=3.2;
+    ctx.strokeStyle= night?'rgba(6,14,22,.85)':'rgba(250,246,238,.86)';
+    ctx.strokeText(r.name,lx,ly);
+    // 面板开着时，别区的名字=跳区入口：画淡一档，但看得见、点得到、悬停有反馈
+    const nav = pr && sel!==ri;
+    const hov = nav && hoverRi===ri;
+    ctx.fillStyle = night ? (nav?(hov?'#ffffff':'rgba(219,233,245,.68)'):'#dbe9f5')
+                          : (nav?(hov?'#241b13':'rgba(63,52,42,.68)'):'#3f342a');
+    ctx.fillText(r.name,lx,ly);
+    if(hov){
+      // 悬停才画的下划线：告诉人"这块地在这儿、点它换区"
+      const w=ctx.measureText(r.name).width;
+      const x0=ctx.textAlign==='right'?lx-w:(ctx.textAlign==='center'?lx-w/2:lx);
+      ctx.beginPath(); ctx.moveTo(x0,ly+9); ctx.lineTo(x0+w,ly+9);
+      ctx.strokeStyle=night?'rgba(240,164,92,.85)':'rgba(194,85,58,.80)';
+      ctx.lineWidth=1.6; ctx.stroke();
+    }
+  });
+}
+
+function frame(){
+  if(!dragging && sel==null) yaw += yawV;
+  if(sel==null) zTarget=1;
+  zoom += (zTarget-zoom)*0.09;
+  cx += (cxT-cx)*0.12;   // 面板开合时球心滑过去，不硬跳
+  draw();
+  requestAnimationFrame(frame);
+}
+
+let moved=0, lx0=0, ly0=0;
+cvs.addEventListener('pointerdown',e=>{
+  dragging=true;moved=0;lx0=e.clientX;ly0=e.clientY;cvs.classList.add('drag');
+  cvs.style.cursor='grabbing';
+  try{cvs.setPointerCapture(e.pointerId)}catch(_){}
+});
+cvs.addEventListener('pointermove',e=>{
+  if(!dragging){
+    // 悬停命中与点击同一把尺：有落点就换手型，面板开着时别区名字/点簇同时点亮
+    const n=nearestRegion(e.clientX,e.clientY);
+    const hit=(n.best>=0 && n.bd<hitR() && n.best!==sel)?n.best:-1;
+    if(hit!==hoverRi) hoverRi=hit;
+    cvs.style.cursor=hit>=0?'pointer':(sel==null?'grab':'default');
+    return;
+  }
+  const dx=e.clientX-lx0, dy=e.clientY-ly0; lx0=e.clientX; ly0=e.clientY;
+  moved+=Math.abs(dx)+Math.abs(dy);
+  yaw+=dx*0.0055; pitch=Math.max(-0.95,Math.min(0.95,pitch+dy*0.0045));
+});
+cvs.addEventListener('pointerleave',()=>{hoverRi=-1;cvs.style.cursor='';});
+cvs.addEventListener('pointerup',e=>{
+  dragging=false;cvs.classList.remove('drag');
+  if(moved<6) pick(e.clientX,e.clientY);
+  cvs.style.cursor='';
+  hoverRi=-1;
+});
+
+function nearestRegion(mx,my){
+  let best=-1,bd=1e9;
+  DATA.regions.forEach((r,ri)=>{
+    const v=rot(ll2v(r.lat,r.lon));
+    if(v.z<=0.10) return;
+    const s=scr(v,zoom);
+    // 与画名同一条规则：地不在视口里就不接悬停/点击，避免"点空气换区"
+    if(s.x<4||s.y<4||s.x>W-4||s.y>H-4) return;
+    const d=Math.hypot(s.x-mx,s.y-my);
+    if(d<bd){bd=d;best=ri}
+  });
+  return {best,bd};
+}
+// 命中半径：矮屏球心左移、半径收小，78px 会点到隔壁区，单独收一档
+function hitR(){return Math.max(document.body.classList.contains('short')?58:78,R*0.30)}
+
+function pick(mx,my){
+  const n=nearestRegion(mx,my);
+  if(n.best>=0 && n.bd<hitR()) openRegion(n.best);
+}
+
+const panel=document.getElementById('panel'), body=document.getElementById('body'), footEl=document.getElementById('actfoot');
+/* 面板开合只走这一个出口：视觉（.on）、读屏（aria-hidden）、键盘（inert）三态同源。
+   关态面板只是 opacity:0，不摘子树的话读屏能读到一块看不见的面板、Tab 也会掉进去（第 52 轮 a）；
+   反过来若焦点还在面板里就设 aria-hidden，Chrome 会拒收并报 blocked 警告——所以先交还焦点再关。 */
+function panelA11y(open){
+  panel.classList.toggle('on', open);
+  document.body.classList.toggle('popen', open);
+  if(open){ panel.removeAttribute('inert'); panel.removeAttribute('aria-hidden'); }
+  else {
+    if(panel.contains(document.activeElement)) document.activeElement.blur();
+    panel.setAttribute('inert',''); panel.setAttribute('aria-hidden','true');
+  }
+}
+/* 横屏侧栏与竖屏窄列都把「帮/问/记」做成面板真页脚：#body 之外的 #actfoot 里，滚到往事也够得着。
+   它原来贴在内容区下沿（sticky bottom:0），首屏够得着，但一滚到往事就随内容滑走
+   （横屏 568×320 top=-33、900×400 -77.4；竖屏 320×568 出界 155.2、375×667 96.3，按钮命中 #panel）。
+   桌面保持文档顺序不动，所以这里只做"搬家"，不改渲染内容 */
+const footMQ=matchMedia('(max-height:560px),(max-width:720px)');
+/* 桌面档也有"动作排被内容区切掉"这条路（第 121 轮，修第 120 轮移交 a）：面板被自身高度上限（78vh）卡住时，
+   内容区装不下「帮/问/记」——1600×849 缺 2.1–12.1px，1440×810 缺 9.7–42.5，1366×768 九区全中缺 42.5–75.3，
+   三颗按钮整排落在内容区下沿之外，首屏唯一入口谁都点不到。判据不按屏宽写死，按实测：
+   先把动作排放回文档流量里量一次真实位置（页脚里的话临时搬回、同一帧内再搬走，不产生可见闪动），
+   跨过内容区下沿就搬进页脚（body.dfoot，样式与窄屏页脚同一套）。
+   面板被卡住时高度由 78vh 决定、搬走一排不会反过来改变这个判定，所以量一次是稳的，不会在临界值上来回跳。 */
+function placeActs(){
+  const acts=body.querySelector('.acts')||footEl.querySelector('.acts');
+  if(!acts) return;
+  if(footMQ.matches){
+    document.body.classList.remove('dfoot','rord');
+    if(acts.parentElement!==footEl) footEl.appendChild(acts);
+    return;
+  }
+  if(getComputedStyle(acts).display==='none') return;   // 回执态整排收起：位置不动，免得按 0 高误判
+  const was=document.body.classList.contains('dfoot');
+  /* 量之前先摘掉「人优先」块序（第 122 轮）：rord 把 #body 变成 flex 列、把动作排排到第 7 位，
+     带着它量等于用「搬进页脚之后」的排版回答「要不要搬进页脚」，结果会在临界值上反复跳。
+     块序只是判定的结果，判定本身按基础块序（=第 121 轮的同一把尺，63 组页脚归属不回退）。 */
+  document.body.classList.remove('rord');
+  if(acts.parentElement===footEl){
+    const a=document.getElementById('after');
+    body.insertBefore(acts,a||null);
+  }
+  /* 判据用内容坐标（下沿到内容起点的距离），不用视口坐标：用户滚过之后动作排会被滚到视口里，
+     按视口量会把它误判成"装得下"、半路撤掉页脚（实测滚到底 dfoot 被摘、按钮又滑回正文里）。
+     内容坐标与滚动无关，滚到哪儿都量同一个位置。 */
+  const bb0=body.getBoundingClientRect();
+  const actsBottomInContent=acts.getBoundingClientRect().bottom-bb0.top+body.scrollTop;
+  const cut=actsBottomInContent>body.clientHeight+0.5;
+  if(cut) footEl.appendChild(acts);
+  document.body.classList.toggle('dfoot',cut);
+  document.body.classList.toggle('rord',cut);   // 人优先块序跟着页脚走：人先于标签/题词
+  // 搬进/搬出页脚改了内容区高度：往事的"只放开整条放得下的"、块序后的越界块、下沿提示都要按新高度重算
+  if(cut!==was) requestAnimationFrame(()=>{fitToday();syncMore();});
+}
+/* 今天态的收口（第 122 轮）：三件事一条链，顺序不能换——
+   ① placeActs 定动作排归属（它改内容区高度，后两步都按它的结果量）；
+   ② fitRecent 只放开「整条放得下」的往事；
+   ③ trimBottom 把此刻跨下沿的那一块整块让到区底之下（页脚档今天态也走这条：与窄屏/侧栏、回执态同一把尺）。
+   回执态（pacted）不进这条链：页脚收起、下沿由 revealAfter 自己的 place() 收口，这里碰会把它推翻。 */
+function fitToday(){
+  placeActs();
+  squeezeWho();
+  fitRecent();
+  if(document.body.classList.contains('pacted')) return;
+  if(footMQ.matches||document.body.classList.contains('dfoot')) trimBottom();
+  else { document.body.classList.remove('wfit'); clearTrim(); }
+}
+// 「下面还有」：只在内容确实溢出、且没滚到底时亮起下沿淡出（滚到底就撤，末行不被淡掉）
+/* 回执比内容区还高时（body.rtight）再收紧一道（第 112 轮，修第 111 轮移交 a）：这时末块的位置是排版钉住的，
+   用户没法把它滚出淡出带——568×225 help 实测说明行 161–206.5、淡出带 190–216，末句「不加 --write 是干跑」
+   既被下沿切一点、又被渐变洗掉八成，读不全。上沿早有同一条判据（topCut：没切半行就不铺），下沿照同一把尺：
+   末块整块落在区里只是贴着下沿（bottomCut 为假）就不铺带，末行按原色读。放得下的档位（非 rtight）不走这条。 */
+function syncMore(){
+  const more=panel.classList.contains('on') && body.scrollHeight-body.scrollTop-body.clientHeight>2;
+  document.body.classList.toggle('pmore',more);
+  // 带的长度按"末块下沿到区底的空白"收（第 113 轮）：第 112 轮"没切就不铺"的例外撤销——
+  // 那条例外只在 rtight 档生效，同一件事两个出口；现在带自己不会长过空白，没字可压，
+  // 「下面还有」的提示又能回来（568×225 动作回执实测 gap 8px，带就 8px）。
+  document.body.style.setProperty('--bfade',fadeHeight());
+  document.body.style.setProperty('--cfade',fadeHeight(true));
+  /* 块被整块让到区底之下（trimBottom）时，渐变带底下没有字可洗，看不见（第 118 轮实测：页脚档 57 组 pmore 为真、带高 0）。
+     这时改用一枚小三角讲「下面还有」；有半行被切时渐变带已经够用，三角不画。位置按内容区下沿算（面板内绝对定位）。 */
+  const cue=document.getElementById('morecue');
+  const bb1=body.getBoundingClientRect();
+  /* 三角要落在没有字的地方（第 119 轮）：
+     ① 空白 ≥8px → 画在空白里（内容区下沿之上 9px）；
+     ② 空白 <8px（末块正好贴到下沿，实测 28/171 组跨 0–7.8px）→ 画在边线之下 1px，
+        那是页脚 padding 或面板下内边距，同样没有字；缩小到 .8 倍免得顶到「帮/问/记」。
+     两种情况都只在「还有内容 + 没有半行被切」时出现。 */
+  const gapPx=bb1.bottom-lastBottom();
+  const gap=more&&!cutBlock();
+  const below=gap&&gapPx<8;
+  document.body.classList.toggle('pgap',gap);
+  if(cue){
+    if(gap){
+      const pr=panel.getBoundingClientRect();
+      cue.style.top=+((below?bb1.bottom+1:bb1.bottom-9)-pr.top).toFixed(1)+'px';
+      cue.classList.toggle('below',below);
+    }else{cue.style.top='';cue.classList.remove('below');}
+  }
+}
+/* 窄屏块序把标签药丸排到回执之后：回执末件「回到今天」与标签行实测 0px 相贴（500×900 gap=0），
+   四枚药丸的顶边压着虚线按钮，读起来像标签落进了按钮框里（第 67 轮 a）。
+   桌面块序里标签在回执之上、375/320 中间隔着「他记得」与区现状（本就有 93/118px），只有中间那一档中招，
+   所以不写死断点、也不改两处各写一个 bottom：先清掉上一次补的间距再量，差多少补到 8px。
+   反复调用得同一个值（量之前总会清），换行数/换字号/换视口都按当时的实测值重排。 */
+function syncStack(){
+  const t=body.querySelector('.tags'), a=document.getElementById('after');
+  if(!t) return;
+  t.style.marginTop='';
+  if(!a||!a.offsetHeight) return;
+  const ab=a.getBoundingClientRect(), tb=t.getBoundingClientRect();
+  if(tb.top<=ab.top) return;            // 标签排在回执之上（桌面块序）：段距由 .rnote 自己管
+  const gap=tb.top-ab.bottom;
+  if(gap<8) t.style.marginTop=(8-gap).toFixed(2)+'px';
+}
+/* 上沿的淡出带只该盖住"被切的半行"。snapTop 把回执落地后的上沿对齐到块边界之后，首行是完整的——
+   再按滚动深度铺一条 20px 的透明带，等于把完整首行的上半截冲淡（1600 回访态实测：首行比第二行淡一档）。
+   所以先判上沿有没有真的切在块中间：没切就 0（遮罩退化成恒不透明），切了才按第 70 轮的公式长。 */
+function topCut(){
+  if(body.scrollHeight<=body.clientHeight+1) return false;
+  // 容差 1.5px：snapTop 对齐后首块可能落在上沿 0.3px 以内（亚像素误差），那不是"切半行"
+  const t=body.getBoundingClientRect().top;
+  // 结论粘住上沿时（第 111 轮）：它自己就是屏上第一行，被它盖住的上方的行不算"切"——
+  // 淡出带只会把这条结论的上半截冲淡（568×225 动作回执实测）。
+  if(document.body.classList.contains('rtight')){
+    const lead=document.querySelector('#after .after>.lead');
+    if(lead&&Math.abs(lead.getBoundingClientRect().top-t)<=2) return false;
+  }
+  // 按**视觉顺序**取最上面那一块（第 110 轮）：窄屏/侧栏的块序是 CSS order，DOM 顺序不等于视觉顺序——
+  // 568×225 实测 DOM 里 .epi-car 排在 .who 之前，先撞到它就返回 false，被切掉 27px 的回执首行不带淡出、硬切在面板头下面。
+  // 第 111 轮再拆一层：回执（#after）只是个壳，真正会被切的是它里面的行。整壳比不如比它的孩子——
+  // 结论粘在上沿时不切（不然淡出带把整行冲淡）；粘不住但整行落在上沿之下、只有上方的「第 688 天」小圆牌被切，也不算切。
+  const tops=[];
+  const take=el=>{
+    if(getComputedStyle(el).display==='none') return;
+    const b=el.getBoundingClientRect();
+    if(b.height<=0.5||b.bottom<=t) return;
+    tops.push(b.top);
+  };
+  for(const el of body.children){
+    if(el.id==='after'){
+      const rc=el.querySelector('.after');
+      if(rc&&rc.children.length){ [].forEach.call(rc.children,take); continue; }
+    }
+    take(el);
+  }
+  if(!tops.length) return false;
+  tops.sort((a,b)=>a-b);
+  return tops[0]<t-1.5;
+}
+/* 视觉上最靠下、且起点在区内的那一块的下沿（整块落在区底之下不算，那是"看不见"而不是"被切"）。
+   下沿的两个判据（有没有被切 / 淡出带该多长）都从这一处取数，免得两处各写一套枚举。 */
+function lastBottom(){
+  const bb=body.getBoundingClientRect();
+  let last=-Infinity;
+  const take=el=>{
+    if(getComputedStyle(el).display==='none') return;
+    const q=el.getBoundingClientRect();
+    if(q.height<=0.5||q.top>=bb.bottom) return;
+    if(q.bottom>last) last=q.bottom;
+  };
+  for(const el of body.children){
+    if(el.id==='after'){
+      const rc=el.querySelector('.after');
+      if(rc&&rc.children.length){ [].forEach.call(rc.children,take); continue; }
+    }
+    take(el);
+  }
+  return last;
+}
+/* 下沿的姊妹判据：视觉上最靠下的那一块有没有被下沿切掉半行（>1.5px 才算，贴缝不算）。
+   与 topCut 同一把尺、同一个容差，取的是"跨过下沿的那一块"，所以贴边整块露出时为假。 */
+function bottomCut(){
+  if(body.scrollHeight<=body.clientHeight+1) return false;
+  const lb=lastBottom();
+  return lb>-Infinity&&lb>body.getBoundingClientRect().bottom+1.5;
+}
+/* 下沿淡出带的高度（第 113 轮，修第 112 轮移交 a）：带只盖"被切掉的那一截"，不再一律 26px。
+   ① 有半行被切 → 铺它越出区底的那一截（568×225 动作回执实测 7.4px）：残行下半截渐变消失，
+      读作"下面还有"；旧写法一律 26px，把整行连同上一整块都洗成灰影（截图实证）。
+   ② 没有半行被切 → 只铺末块下沿到区底那段空白（568×320 实测 7.6px），没字可压。
+   26px 仍是上限：深切口照旧铺满，桌面 1600 今天态的观感不变。
+   带是 .panel::after（bottom:1px），量的是面板盒——面板下内边距的那一截也占带高，所以加上 padding-bottom 再封顶。 */
+/* 视觉顺序第一块「跨过区底」的块（第 118 轮）：页脚带、以及"要不要画小三角"，两处取同一处枚举。 */
+function cutBlock(){
+  const bb=body.getBoundingClientRect(), edge=bb.bottom;
+  let cutEl=null, cutTop=Infinity;
+  for(const el of body.children){
+    if(el.id==='after'||el.tagName==='SCRIPT') continue;
+    if(getComputedStyle(el).display==='none') continue;
+    const r=el.getBoundingClientRect();
+    if(r.height<=0.5) continue;
+    if(r.top<edge-0.5 && r.bottom>edge+1.5 && r.top<cutTop){ cutEl=el; cutTop=r.top; }
+  }
+  return cutEl;
+}
+function fadeHeight(noPad){
+  const pad=noPad?0:(parseFloat(getComputedStyle(panel).paddingBottom)||0);
+  const bb=body.getBoundingClientRect(), edge=bb.bottom;
+  if(!noPad){                                   // 桌面面板带：老公式原样（第 113 轮），今天态成色本轮不动
+    const lb=lastBottom();
+    if(lb===-Infinity) return pad.toFixed(1)+'px';
+    let cover=lb-edge;                          // >1.5px＝有半行越过了区底
+    if(cover<=1.5) cover=Math.max(0,edge-lb);   // 没切：只盖末块到区底的空白
+    return Math.min(26,pad+Math.max(0,cover)).toFixed(1)+'px';
+  }
+  /* 页脚带（第 118 轮，修第 117 轮移交 b）：带只盖「被切的那一行」，不盖完整行。
+     窄屏/侧栏的下沿就在页脚上沿，写死 16px 时 667×375 的「这 块 地」抬头只淡最后 5px、
+     320×568 的区现状被切成半句，都读作坏行；反过来按「越界多少」铺带又会把一整行**完整**的
+     标签药丸洗成灰影（667×375 R02 实测：药丸 285.9–300.9 完整，带 37.6 会把它整行盖住）。
+     所以按行算：最后一条跨下沿的文字行，铺它露在区里的那一截；只缺 ≤6px（行末降部）不算切，不铺。
+     切在行间空白时只盖空白（≤16px），不碰上一整行。 */
+  const cutEl=cutBlock();
+  if(!cutEl) return '0px';
+  const cutTop=cutEl.getBoundingClientRect().top;
+  const lines=[]; const w=document.createTreeWalker(cutEl,NodeFilter.SHOW_TEXT);
+  let n; while((n=w.nextNode())){
+    if(!n.nodeValue.trim()) continue;
+    const rg=document.createRange(); rg.selectNodeContents(n);
+    for(const q of rg.getClientRects()) if(q.height>2) lines.push([q.top,q.bottom]);
+  }
+  if(!lines.length) return '0px';
+  lines.sort((a,b)=>a[0]-b[0]);
+  const cross=lines.filter(l=>l[0]<edge-1 && l[1]>edge+1);
+  if(cross.length){
+    const l=cross[cross.length-1];
+    if(l[1]-edge<=6) return '0px';              // 只缺降部：按完整行读
+    return Math.min(44,Math.max(0,edge-l[0])).toFixed(1)+'px';
+  }
+  let above=cutTop;
+  for(const l of lines) if(l[1]<=edge+0.5 && l[1]>above) above=l[1];
+  return Math.min(16,Math.max(0,edge-above)).toFixed(1)+'px';
+}
+function syncTopFade(){
+  const st=body.scrollTop;
+  body.classList.toggle('scrolled',st>2);
+  // 结论是否真的粘住（第 111 轮）：粘住才在它下沿铺淡出带（被它盖住的行切成半截时读作"还有"）
+  const lead=document.querySelector('#after .after>.lead');
+  const stuck=!!lead&&document.body.classList.contains('rtight')&&
+    Math.abs(lead.getBoundingClientRect().top-body.getBoundingClientRect().top)<=2;
+  document.body.classList.toggle('leadstick',stuck);
+  // 顶沿淡出带随滚动深度生长：刚滚几 px 时只淡滚掉的那几 px（不碰首行字形），滚到一屏外才用满整行 20px。
+  // 写死 20px 会把刚滚 8px 时的区名上半截一起冲淡（第 70 轮实测对照，旧 12px 带在那档基本不碰字形）。
+  const f=topCut()?Math.min(20,Math.max(6,st)):0;
+  body.style.setProperty('--tfade', f+'px');
+}
+body.addEventListener('scroll',()=>{
+  syncTopFade();
+  syncMore();
+  scheduleRecallSync();   // 回执滚出/滚回视野时，药丸「回到这次的回执」跟着出现/收起
+},{passive:true});
+panel.addEventListener('scroll',scheduleRecallSync,{passive:true});
+/* 册子存档"读入即收敛"（第 61 轮，承第 59/60 轮 readRecall / loadPos）：
+   只认数组、只留非空 id、去重；坏档（字符串容器/对象/数字/混合垃圾）整份丢弃并写回干净的数组。
+   原来直接 JSON.parse 就用：`"just a string"` 被当成 13 条（length 冒充条数），点「记」抛 book.push 不是函数，
+   而三颗按钮在抛出前已 disabled，面板从此只能刷新（第 60 轮实测）。
+   第 80 轮起每条还要说得出"哪天、在哪块地记的"（回看与导出都要用），落盘形状从字符串改成 {id,day,rid}；
+   旧档的纯字符串照样收进来（day/rid 记成 null），读入即重写成新形状——不丢一条旧记录，也不让两套形状并存。 */
+function loadBook(){
+  let parsed, broken=false;
+  try{ parsed=JSON.parse(localStorage.getItem('silicon_book')||'[]') }catch(e){ parsed=[]; broken=true }
+  const raw=Array.isArray(parsed)?parsed:[];
+  const out=[], seen={};
+  raw.forEach(v=>{
+    let id=null, day=null, rid=null;
+    if(typeof v==='string'){ id=v.trim() }
+    else if(v&&typeof v==='object'&&typeof v.id==='string'){
+      id=v.id.trim();
+      if(Number.isFinite(v.day)&&v.day>0) day=Math.floor(v.day);
+      if(typeof v.rid==='string'&&v.rid) rid=v.rid;
+    }
+    if(!id||seen[id]) return;
+    seen[id]=1; out.push({id:id,day:day,rid:rid});
+  });
+  try{
+    const now=JSON.stringify(out);
+    // 解析失败时 parsed 已退化成 []，与 out 分不出差别——单独记 broken，否则坏档会一直留在盘上
+    if(broken||JSON.stringify(parsed)!==now) localStorage.setItem('silicon_book',now);
+  }catch(e){}
+  return out;
+}
+const book=loadBook();
+function saveBook(v){try{localStorage.setItem('silicon_book',JSON.stringify(v))}catch(e){}}
+function bookHas(id){for(let i=0;i<book.length;i++) if(book[i].id===id) return true; return false}
+function bookIndexOf(id){for(let i=0;i<book.length;i++) if(book[i].id===id) return i; return -1}
+function renderBook(){
+  const el=document.getElementById('book');
+  if(el) el.innerHTML=book.length?' · 册子 <b>'+book.length+'</b>':'';
+  const n=document.getElementById('bkcount');
+  if(n) n.textContent=book.length;
+  const p=document.getElementById('bkpill');
+  // 类里默认 display:none（空册子不占版面），有记录时用 inline 值覆盖回可见——
+  // 这里必须给具体值：清成 '' 会把类上的 none 露出来，药丸永远不显示
+  if(p) p.style.display=book.length?'inline-block':'none';
+  if(typeof fitCount==='function') fitCount()}
+renderBook();
+
+/* 册子里的人还找不找得到：只在页面带进来的九区人物里找（每区 person + alts，共 27 人）。
+   人搬走、数据换过版本，旧 id 都会落空——落空时如实写"这块地今天没有他"，不编造一个人。
+   "记"是写进你自己的册子（ENTRY-v1 §四），世界不知道你记了谁，所以这里没有网络、没有新数据源。 */
+function bookPerson(id){
+  for(let i=0;i<DATA.regions.length;i++){
+    const r=DATA.regions[i];
+    if(r.person&&r.person.id===id) return {p:r.person,r:r,i:i};
+    const alts=r.alts||[];
+    for(let j=0;j<alts.length;j++) if(alts[j].id===id) return {p:alts[j],r:r,i:i};
+  }
+  return null;
+}
+function bookMeta(e){
+  const where=e.rid?((DATA.regions.find(r=>r.id===e.rid)||{}).name||e.rid):'';
+  const day=e.day?'第 '+e.day+' 天':'没记下哪天';
+  return [where,day].filter(Boolean).join(' · ');
+}
+function bookRows(){
+  return book.map((e,i)=>{
+    const hit=bookPerson(e.id);
+    const meta=bookMeta(e);
+    if(!hit) return `<button class="bkrow" type="button" data-i="${i}" disabled>`
+      +`<span class="bt"><b class="bn">${esc(e.id)}</b></span>`
+      +`<span class="bm">${esc(meta)} · 这块地今天没有他</span></button>`;
+    return `<button class="bkrow" type="button" data-i="${i}" data-r="${hit.i}" title="回到${esc(hit.r.name)}">`
+      +`<span class="bt"><b class="bn">${esc(hit.p.called)}</b><span class="bh">${esc(String(hit.p.id).slice(-3))}</span></span>`
+      +`<span class="bm">${esc(meta)}</span></button>`;
+  }).join('');
+}
+const bksheet=document.getElementById('bksheet');
+let bkFrom=null;   // 从哪颗按钮进来的：合上时把焦点还给那一颗（键盘用户不必盲找）
+function openBook(from){
+  bkFrom=from||null;
+  const list=document.getElementById('bklist');
+  if(list) list.innerHTML=bookRows();
+  const hn=document.getElementById('bkn');
+  if(hn) hn.textContent=book.length;
+  const foot=document.getElementById('bkfoot');
+  if(foot) foot.textContent=book.length?'点一个人，回到他那块地。':'册子是空的：在任意一块地点「记」，就会有人被写进来。';
+  bksheet.classList.add('on');
+  bksheet.removeAttribute('inert');
+  bksheet.setAttribute('aria-hidden','false');
+  if(list) list.querySelectorAll('.bkrow:not([disabled])').forEach(b=>{
+    b.onclick=()=>{const i=+b.dataset.r; closeBook(false); openRegion(i,false)};
+  });
+  const c=document.getElementById('bkClose');
+  if(c) c.focus({preventScroll:true});
+}
+function closeBook(refocus){
+  if(!bksheet.classList.contains('on')) return;
+  bksheet.classList.remove('on');
+  bksheet.setAttribute('aria-hidden','true');
+  bksheet.setAttribute('inert','');
+  if(refocus!==false&&bkFrom&&document.contains(bkFrom)) bkFrom.focus({preventScroll:true});
+  bkFrom=null;
+}
+/* 导出：file:// 下不是每个浏览器都给下载，拿不到就摊开让人自己存——与动作票同一套退路，不假装成功 */
+function exportBook(){
+  const rows=book.map(e=>{
+    const hit=bookPerson(e.id);
+    return {
+      id:e.id,
+      name:hit?hit.p.called:null,
+      handle:hit?hit.p.handle:null,
+      region:e.rid,
+      where:e.rid?((DATA.regions.find(r=>r.id===e.rid)||{}).name||null):null,
+      day:e.day,
+      span:hit?hit.p.memory_span:null,
+      unfinished:hit?hit.p.unfinished:null
+    };
+  });
+  const s=JSON.stringify({v:1,exported:new Date().toISOString(),day:DATA.day,entries:rows},null,1);
+  const fn='book-d'+DATA.day+'-'+book.length+'.json';
+  const foot=document.getElementById('bkfoot');
+  let ok=false;
+  try{
+    const url=URL.createObjectURL(new Blob([s],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url; a.download=fn; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    ok=true;
+  }catch(e){ ok=false; }
+  if(!foot) return;
+  foot.innerHTML=ok?('已存到下载目录：<code>'+esc(fn)+'</code>'):'这个浏览器不给下载，自己存一份：';
+  if(!ok){
+    const ta=document.createElement('textarea');
+    ta.className='bkjson'; ta.readOnly=true; ta.value=s;
+    foot.appendChild(ta); ta.focus(); ta.select();
+  }
+}
+document.getElementById('bkpill').onclick=function(){openBook(this)};
+document.getElementById('bkClose').onclick=function(){closeBook(true)};
+document.getElementById('bkExport').onclick=exportBook;
+bksheet.addEventListener('click',e=>{if(e.target===bksheet) closeBook(true)});   // 点遮罩合上
+/* 册子浮层自己的键盘出口：Esc 先合册子（stopImmediatePropagation，别顺手把底下的面板也关了）；
+   Tab 圈在卡内——第 76/77 轮记的"半个对话框"不再复制一份。 */
+addEventListener('keydown',e=>{
+  if(!bksheet.classList.contains('on')) return;
+  if(e.key==='Escape'||e.key==='Esc'){
+    if(e.isComposing||e.keyCode===229) return;
+    e.preventDefault(); e.stopImmediatePropagation(); closeBook(true); return;
+  }
+  if(e.key!=='Tab') return;
+  const f=[].slice.call(bksheet.querySelectorAll('button')).filter(b=>!b.disabled);
+  if(!f.length) return;
+  const first=f[0], last=f[f.length-1], a=document.activeElement;
+  if(!bksheet.contains(a)){e.preventDefault(); (e.shiftKey?last:first).focus(); return}
+  if(e.shiftKey&&a===first){e.preventDefault(); last.focus()}
+  else if(!e.shiftKey&&a===last){e.preventDefault(); first.focus()}
+});
+
+/* 关态首屏的键盘入口（第 54 轮 a）：九块地各一颗真按钮，Tab 走到就展开、回车开区。
+   不复用面板里的跳区条——那一整棵子树在面板关着时是 inert 的，键盘根本点不到。 */
+(function initKbList(){
+  const box=document.getElementById('kbList');
+  if(!box) return;
+  box.innerHTML=DATA.regions.map((r,i)=>
+    `<button type="button" data-i="${i}" title="${esc(r.name)} · ${r.population} 人">${esc(r.name)}</button>`
+  ).join('');
+  box.querySelectorAll('button').forEach(b=>{b.onclick=()=>openRegion(+b.dataset.i,true)});
+  syncKbTop();
+})();
+
+/* 卡片别压在日/夜药丸上：按量到的药丸下沿落位。
+   不写死断点——药丸在桌面(52)、竖屏(44)、矮屏横栏(52 + 右让栏宽)三条线上各不同位，
+   而卡片是 left:12 的固定左栏，中宽矮屏（如 800×500）横着就会撞上。 */
+function syncKbTop(){
+  const nav=document.getElementById('kbnav'), seg=document.querySelector('body > .seg');
+  if(!nav||!seg) return;
+  const b=seg.getBoundingClientRect();
+  if(b.height>0) nav.style.top=(Math.round(b.bottom)+8)+'px';
+}
+
+// 跳区条：面板一开也能直接换区，不用先回地球（窄屏画布被面板盖住时也走这里）
+function renderJump(){
+  const el=document.getElementById('rjump');
+  el.innerHTML=DATA.regions.map((r,i)=>
+    `<button data-i="${i}"${i===sel?' class="on"':''} aria-pressed="${i===sel}"${i===sel?' aria-current="true"':''} title="${esc(r.name)} · ${r.population} 人">${esc(r.name)}</button>`
+  ).join('');
+  el.querySelectorAll('button').forEach(b=>{b.onclick=()=>openRegion(+b.dataset.i)});
+  el.onscroll=onJumpScroll;
+  hookJumpWheel();
+  hookJumpClicks();
+  hookJumpEdges();
+  syncJumpScroll();
+  renderStep();
+}
+/* 侧栏档（≤560 高）跳区条收起，换区入口只剩头部这个步进器：
+   名字同步自 sel（画布点击 / 跳区条 / 步进器自己走 openRegion 都会经过 renderJump）；
+   箭头点一下走一块地，两端回绕——九块地都在这一条路上，不必先回地球。 */
+function stepRegion(d){
+  if(sel==null) return;
+  const n=DATA.regions.length;
+  openRegion((sel+d+n)%n);
+}
+function renderStep(){
+  const nm=document.getElementById('rsName');
+  if(!nm) return;
+  nm.textContent = sel==null ? '—' : DATA.regions[sel].name;
+  nm.title = sel==null ? '' : DATA.regions[sel].name;
+  const L=document.getElementById('rsPrev'), R=document.getElementById('rsNext');
+  if(L&&!L.dataset.bound){L.dataset.bound='1';L.onclick=()=>stepRegion(-1)}
+  if(R&&!R.dataset.bound){R.dataset.bound='1';R.onclick=()=>stepRegion(1)}
+}
+/* 两端箭头只是"还有"的显式提示，不是新的换区机制：点一下按整颗药丸的落位走一格 */
+function jumpStep(dir){
+  const g=jumpGeom();
+  if(g.maxS<=1) return;
+  const cur=g.el.scrollLeft;
+  const cands=jumpCands(g).filter(s=>dir>0?s>cur+1:s<cur-1);
+  if(!cands.length) return;
+  jumpSet(g.el,dir>0?Math.min(...cands):Math.max(...cands));
+  queueJumpMask();
+}
+function hookJumpEdges(){
+  const L=document.getElementById('jedgeL'), R=document.getElementById('jedgeR');
+  if(L&&!L.dataset.bound){L.dataset.bound='1';L.onclick=()=>jumpStep(-1)}
+  if(R&&!R.dataset.bound){R.dataset.bound='1';R.onclick=()=>jumpStep(1)}
+}
+/* 能不能滚、滚到没到头，都在这里定；由 jumpMask 调（它本来就有 rAF 节流和最新几何）。
+   第 38 轮左端那颗只在"左边真空得下 14px"时露——因为圆片有卡面底色，停在药丸起点上会盖掉首字。
+   可"停在药丸起点"恰恰是最常见的落位（320 宽九区实测 8 个），左边藏着 1–4 块地却一点提示都没有。
+   窄屏把两端整颗圆片搬到条外（落在面板 24px 内边距里，见 CSS）：既不吃药丸宽度也不遮字，
+   所以判据回到"左边还有就露"。桌面面板不横滑（maxS≤1），两端都不涉及。 */
+function jumpArrows(g){
+  const L=document.getElementById('jedgeL'), R=document.getElementById('jedgeR');
+  if(!L||!R) return;
+  const can=g.maxS>1, sl=g.el.scrollLeft;
+  L.classList.toggle('off',!(can&&sl>2));
+  R.classList.toggle('off',!(can&&sl<g.maxS-2));
+}
+/* 滚动条为了不占高度藏起来了，鼠标竖向滚轮压在横滑条上原本什么都不做
+   （500 宽实测 deltaY±120 后 scrollLeft 恒 0）——窄窗口用鼠标的人滑不到最后几颗。
+   只在条真的能横向滚时把竖滚轮转成横滚，其它情况放行给页面纵向滚动 */
+function hookJumpWheel(){
+  const el=document.getElementById('rjump');
+  if(el.dataset.wheel) return;
+  el.dataset.wheel='1';
+  el.addEventListener('wheel',e=>{
+    if(el.scrollWidth<=el.clientWidth+1) return;
+    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
+    const before=el.scrollLeft;
+    el.scrollLeft=Math.max(0,Math.min(before+e.deltaY,el.scrollWidth-el.clientWidth));
+    if(el.scrollLeft!==before){ e.preventDefault(); syncJumpEnd(); }
+  },{passive:false});
+}
+/* 窄屏跳区条是单行横滑：当前区不在视野时滚到中间（从画布/跳区条换区后都成立）。
+   第 36 轮：横滑两端原来会把区名切在字中间（320×568 实测 R01 右端「资本洲」只露 12.7/54.3，
+   R06 左 39.3/54.3、右 50.6/54.3），半个字读着像被裁坏。改成「整颗」停靠：
+   ① 松手后吸附到最近一颗药丸的起点，左沿永远是整颗；
+   ② 仍有半颗时由蒙版把那一颗整颗藏掉——淡出落在两颗之间的 4px 缝里（切口进缝 2px、从前 10px 起淡），
+      所以露出来的只有整颗药丸；淡出仍当"右边还有"的提示，但没有半颗字的鬼影；
+   ③ 被藏掉那段不接点击（画不到就不该点得到，同第 12 轮「有名无地」的判据）。 */
+function jumpGeom(){
+  const el=document.getElementById('rjump');
+  const er=el.getBoundingClientRect();
+  const pills=[...el.querySelectorAll('button')].map(b=>{
+    const r=b.getBoundingClientRect();
+    return {o:r.left-er.left+el.scrollLeft,w:r.width,on:b.classList.contains('on'),el:b};
+  });
+  return {el,pills,W:el.clientWidth,maxS:Math.max(0,el.scrollWidth-el.clientWidth)};
+}
+/* 候选落位=每颗药丸的起点＋两端极限（只停在这些位置上，左沿才会永远是整颗） */
+function jumpCands(g){
+  const s=[0,g.maxS];
+  for(const p of g.pills) s.push(Math.max(0,Math.min(p.o,g.maxS)));
+  return [...new Set(s.map(v=>Math.round(v*10)/10))];
+}
+/* 该落位会被藏掉多少像素：只算"露了一半"的那些药丸——整颗露出的不计，整颗在窗外的也不计 */
+function jumpHidden(g,s){
+  const W=g.W;let hid=0;
+  for(const p of g.pills){
+    const vis=Math.min(p.o+p.w,s+W)-Math.max(p.o,s);
+    if(vis>0.5&&vis<p.w-0.5) hid+=vis;
+  }
+  return hid;
+}
+/* 吸附：离目标最近、且尽量少藏半颗（藏得少=露得多）。只看距离会把 241 这种极限位选中，
+   左沿白白空掉 46px（实测 R08/R09 都中）——所以把藏掉的像素也计进代价 */
+function jumpSnapNear(target){
+  const g=jumpGeom();
+  if(g.maxS>1){
+    /* 键盘焦点那颗不许被吸附藏掉：Tab 走到「边境」被滚进场，吸附又把它藏回去，按 Enter 就像没反应。
+       只算焦点、不算当前区——当前区由 jumpCenter 保证整颗，把当前区也加进来会让手动滚动整体失效
+       （滚开就弹回当前区，实测 320 宽滚到 240 被拽回 0）。 */
+    const act=document.activeElement;
+    const focused=g.pills.find(p=>p.el===act);
+    let pool=jumpCands(g);
+    if(focused){
+      const ok=pool.filter(s=>focused.o>=s-0.5&&focused.o+focused.w<=s+g.W+0.5);
+      if(ok.length) pool=ok;
+    }
+    let best=null,bc=1e9;
+    for(const s of pool){
+      const c=Math.abs(s-target)+jumpHidden(g,s);
+      if(c<bc){bc=c;best=s}
+    }
+    jumpSet(g.el,best);
+  }
+  jumpMask();
+}
+/* 落位一律走这里：先打「程序在滚」的标记，否则 onJumpScroll 的吸附(120ms)会把刚摆好的
+   居中位置又挪走（R09 实测：居中给 241，吸附按「少藏半颗」把它推回 233，当前区那颗就被蒙版藏了） */
+function jumpSet(el,s){
+  el._prog=1;
+  el.scrollLeft=s;
+  clearTimeout(el._progT);
+  el._progT=setTimeout(()=>{el._prog=0},260);
+}
+/* 换区：把当前区那颗摆到视野中间附近（同样避开"藏半颗"）。比按 scrollLeft 反推目标稳——
+   反推在吸附之后会来回震荡（实测 syncJumpScroll 两次调用把 175 又推回 190） */
+function jumpCenter(){
+  const g=jumpGeom();
+  if(g.maxS<=1){ jumpMask(); return; }
+  const on=g.pills.find(p=>p.on);
+  const cands=jumpCands(g);
+  /* 当前区那颗必须整颗在窗内（否则一开区就看不见自己选的是哪块地）；
+     只剩 241 这种极限位放得下时就让左端空出一段——那是真的"前面还有"，不是缺字 */
+  const fit=on?cands.filter(s=>on.o>=s-0.5&&on.o+on.w<=s+g.W+0.5):cands;
+  const pool=fit.length?fit:cands;
+  const base=on?on.o+on.w/2:g.el.scrollLeft+g.W/2;
+  let best=null,bc=1e9;
+  for(const s of pool){
+    const c=Math.abs(base-(s+g.W/2))+jumpHidden(g,s);
+    if(c<bc){bc=c;best=s}
+  }
+  jumpSet(g.el,best);
+  jumpMask();
+}
+/* 键盘是窄屏下唯一能换区的路（面板盖住画布，跳区条是唯一入口）：
+   Tab 走到一颗被蒙版藏掉的药丸时，浏览器会把它滚进视野，但滚到哪由浏览器定，可能仍落在蒙版里——
+   这时按 Enter 看着像没反应。这里按「整颗露在窗内」重摆一次，让键盘用户看得见自己要激活的是哪块地。 */
+function jumpShowPill(b){
+  const g=jumpGeom();
+  if(g.maxS<=1){ jumpMask(); return; }
+  const p=g.pills.find(x=>x.el===b);
+  if(!p) return;
+  /* 已经整颗露在可见带里就别再挪：按下时 focusin 把条滑走，
+     抬起就落到了别的药丸上，click 直接丢——看得见的药丸点了没反应。 */
+  const L=g.el.scrollLeft, cut=g.el._cut;
+  const lo=L+(cut?cut.lc:0), hi=L+(cut?cut.rc:g.W);
+  if(p.o>=lo-0.5&&p.o+p.w<=hi+0.5){ jumpMask(); return; }
+  let best=null,bc=1e9;
+  for(const s of jumpCands(g)){
+    if(p.o<s-0.5||p.o+p.w>s+g.W+0.5) continue;          // 必须整颗在窗内
+    const c=jumpHidden(g,s)+Math.abs(s-g.el.scrollLeft)*0.01;
+    if(c<bc){bc=c;best=s}
+  }
+  if(best!==null) jumpSet(g.el,best);
+  jumpMask();
+}
+/* p.o 是内容坐标（0..scrollWidth），可见窗是 [scrollLeft, scrollLeft+W]，蒙版坐标才是 0..W——
+   两者不能混用（混用过的版本把切口算到了视口外，等于没裁） */
+function jumpMask(){
+  const g=jumpGeom();
+  jumpArrows(g);
+  const set=css=>{g.el.style.webkitMaskImage=css;g.el.style.maskImage=css};
+  if(g.maxS<=1){ set('none'); g.el._cut=null; jumpMarkCur(g); return; }
+  const L=g.el.scrollLeft,R=L+g.W;
+  let a0=0,a1=0,f=g.W,c=g.W;   // 可见带 = [a1,f]，两端各有一段淡出
+  for(const p of g.pills){
+    if(p.o<L-0.5&&p.o+p.w>L+0.5){ a1=p.o+p.w+2-L; a0=p.o+p.w+12-L }   // 左沿探进来半颗：整颗藏掉，淡入落在缝后
+    if(p.o<R-0.5&&p.o+p.w>R+0.5){ c=p.o-2-L; f=p.o-12-L }             // 右沿探进来半颗：同样整颗藏掉
+  }
+  if(a1<=0&&c>=g.W){ set('none'); g.el._cut=null; jumpMarkCur(g); return; }
+  const px=n=>Math.round(n*10)/10;
+  const stops=[];
+  if(a1>0) stops.push('rgba(0,0,0,0) 0px','rgba(0,0,0,0) '+px(a1)+'px','rgba(0,0,0,1) '+px(Math.max(a0,a1))+'px');
+  stops.push('rgba(0,0,0,1) '+px(Math.min(f,c))+'px');
+  if(c<g.W) stops.push('rgba(0,0,0,0) '+px(c)+'px');
+  set('linear-gradient(90deg,'+stops.join(',')+')');
+  g.el._cut={lc:a1,rc:c};
+  jumpMarkCur(g);
+}
+/* 当前区被步进/拖动到窗外时，把那个方向的箭头标成主题色：条上没有高亮药丸时，
+   仍能看出"我选的那块地在那一边"。判据用蒙版带而不是窗口边——探进来半颗同样算看不见。
+   箭头的显隐仍归 jumpArrows：当前区在窗外的那一侧一定是"还能滚"的那一侧，箭头必然亮着。 */
+function jumpMarkCur(g){
+  const L=document.getElementById('jedgeL'), R=document.getElementById('jedgeR');
+  if(!L||!R) return;
+  /* 条宽为 0 = 这一档整条跳区条被收起（侧栏 ≤560 高，.rjump{display:none}）：两枚箭头盒高 0、看不见，
+     "当前区在那一边"就成了空对空——实测九组全是 off+cur 双真（W=0，0<=0.5 两式同时成立）。
+     宽度闸不是屏宽闸：哪天侧栏档恢复跳区条，这里自动照常判，不必再改一处屏宽常量。 */
+  if(g.W<2){ L.classList.remove('cur'); R.classList.remove('cur'); return; }
+  const cut=g.el._cut, sl=g.el.scrollLeft;
+  const lo=cut?cut.lc:0, hi=cut?cut.rc:g.W;
+  const on=g.pills.find(p=>p.on);
+  L.classList.toggle('cur', !!on&&on.o+on.w<=sl+lo+0.5);
+  R.classList.toggle('cur', !!on&&on.o>=sl+hi-0.5);
+}
+/* 藏起来的那段（探进来的半颗）不接鼠标点击——不然"看不见却能点"。
+   但键盘/读屏的激活（Enter/空格，click 的 detail 恒为 0、clientX 也是 0）不能拦：
+   320 宽面板盖住画布，跳区条是唯一换区入口，拦了等于把键盘用户的换区路整个断掉
+   （第 36 轮实测：HEAD 能换区，加了拦截后按 Enter 当前区纹丝不动）。 */
+function jumpCutHit(el,e){
+  const cut=el._cut;
+  if(!cut) return false;
+  const x=e.clientX-el.getBoundingClientRect().left;
+  return x<cut.lc-0.5||x>cut.rc+0.5;
+}
+function hookJumpClicks(){
+  const el=document.getElementById('rjump');
+  if(el.dataset.clickguard) return;
+  el.dataset.clickguard='1';
+  el.addEventListener('click',e=>{
+    if(e.detail===0) return;                 // 键盘/读屏激活放行
+    if(jumpCutHit(el,e)){ e.preventDefault(); e.stopPropagation(); }
+  },true);
+  /* 只拦 click 不够：按下的瞬间那颗藏起来的药丸照样拿到焦点，
+     focusin 会把条重新摆到"让这颗整颗可见"的位置——点空白却看见列表自己滑走。
+     按下就拦（不 prevent 会连焦点一起给），藏起来的东西画不到、点不到、也拿不到焦点。 */
+  el.addEventListener('mousedown',e=>{
+    if(jumpCutHit(el,e)) e.preventDefault();
+  },true);
+  el.addEventListener('focusin',e=>{
+    if(e.target&&e.target.tagName==='BUTTON') jumpShowPill(e.target);
+  });
+}
+let jumpMaskRaf=0;
+function queueJumpMask(){
+  if(jumpMaskRaf) return;
+  jumpMaskRaf=requestAnimationFrame(()=>{jumpMaskRaf=0;jumpMask()});
+}
+function onJumpScroll(){
+  const el=document.getElementById('rjump');
+  syncJumpEnd();
+  queueJumpMask();
+  if(el._prog) return;              // 程序摆位引起的滚动，别再吸附回去
+  clearTimeout(el._snapT);
+  el._snapT=setTimeout(()=>{jumpSnapNear(el.scrollLeft);syncJumpEnd()},120);
+}
+function syncJumpScroll(){
+  jumpCenter();
+  syncJumpEnd();
+}
+function syncJumpEnd(){
+  const el=document.getElementById('rjump');
+  const noOv=el.scrollWidth<=el.clientWidth+1;
+  el.classList.toggle('atstart',noOv||el.scrollLeft<=1);
+  el.classList.toggle('atend',noOv||el.scrollLeft+el.clientWidth>=el.scrollWidth-2);
+}
+window.addEventListener('resize',syncJumpScroll);
+
+// 积极度：区基线（settle.py 给的）＋ 你在本机推过的增量，顶到 100 就推不动
+// 但票一旦被世界应用，基线自己已经涨过了（apply_tickets → act.py 写事件 → settle 重算）。
+// 那笔本机增量若还留着，同一件事会被算两次（第 79 轮缺陷 b：R05 世界 88、页面写 90）。
+// 所以增量不再只是一格数，而是"哪一次动作"的流水：{区: {n, log: [[day, person, 量], …]}}。
+// build_entry.py 把台账里已应用的票带进 DATA.settled；posOf 把对不上的照加、对得上的销掉。
+// 增量只认有限数值：这份存档来自旧版本、手改或写了一半，可能是 "abc" / {} / null / 整个数组。
+// 不收敛时 Math.min(100,基线+NaN) 直接是 NaN（面板与回执都写「积极度 NaN」），
+// 而写回是字符串拼接（"abc"+NaN="abcNaN"），越点越坏、再也回不来。读入即收敛，坏键当 0 并写回一份干净的数。
+const POS_KEY='silicon_pos';
+function posNum(v){
+  // 只认数字与数值字符串：true/{} /null 这类"看着像数"的脏值一律当 0，不给它们凭空加一档
+  const n=(typeof v==='number'||typeof v==='string')?Number(v):NaN;
+  return isFinite(n)?Math.min(100,Math.max(0,n)):0;
+}
+// 这个世界里已经应用过的票（只读快照）。缺字段/坏形状一律当没有，页面退回旧的累积行为。
+function settledFor(rid){
+  const all=DATA.settled;
+  const s=(all&&typeof all==='object'&&!Array.isArray(all))?all[rid]:null;
+  return Array.isArray(s)?s:[];
+}
+function loadPos(){
+  let raw=null;
+  try{ raw=JSON.parse(localStorage.getItem(POS_KEY)||'{}') }catch(e){ raw=null }
+  const plain=raw&&typeof raw==='object'&&!Array.isArray(raw);
+  const out={}; let dirty=!plain;
+  if(plain) for(const k of Object.keys(raw)){
+    const v=raw[k];
+    if(v&&typeof v==='object'&&!Array.isArray(v)){
+      // 新形状。log 缺省为 null＝旧档只有一格数，留给 posAddOf 分档，不在这里猜。
+      const n=posNum(v.n);
+      let log=null;
+      if(Array.isArray(v.log)){
+        log=[];
+        for(const e of v.log){
+          if(!Array.isArray(e)||e.length<3){ dirty=true; continue }
+          const d=Number(e[0]), pn=(typeof e[1]==='string')?e[1]:'', q=posNum(e[2]);
+          if(!isFinite(d)||q<=0){ dirty=true; continue }
+          if(e[0]!==d||e[1]!==pn||e[2]!==q) dirty=true;
+          log.push([d,pn,q]);
+        }
+      }
+      out[k]={n,log};
+      if(v.n!==n) dirty=true;
+    }else{
+      const n=posNum(v);
+      out[k]={n,log:null};
+      if(v!==n) dirty=true;
+    }
+  }
+  if(dirty){ try{localStorage.setItem(POS_KEY,JSON.stringify(out))}catch(e){} }
+  return out;
+}
+let posD=loadPos();
+// 一笔本机增量要么"还没记账"（加上），要么已经进了世界基线（销掉）。
+// 票与台账带的是同一对 (day, person)——能确定"是哪一笔"的最小信息，不靠数量猜。
+function posAddOf(rid,st){
+  if(!st) return 0;
+  if(st.log===null){
+    // 旧档只有一格数（第 8 轮起）：世界若已应用过票，这一格就分不清是哪一笔被记账——
+    // 按世界基线走（不再加）；否则照常加。没应用过票的旧档，行为与以前一模一样。
+    return settledFor(rid).length?0:st.n;
+  }
+  const sts=settledFor(rid), used=[];
+  let add=0;
+  for(const e of st.log){
+    let hit=-1;
+    for(let i=0;i<sts.length;i++){
+      if(used[i]) continue;
+      if(Number(sts[i].day)===Number(e[0])&&String(sts[i].person)===String(e[1])){ hit=i; break }
+    }
+    if(hit>=0){ used[hit]=1; continue }
+    add+=e[2];
+  }
+  return add;
+}
+function posOf(r){
+  const base=Number(r.positivity);
+  return Math.min(100,(isFinite(base)?base:0)+posAddOf(r.id,posD[r.id]));
+}
+function bumpPos(r,n,p){
+  const cur=posOf(r);
+  if(cur>=100) return {cur,next:cur,capped:true};
+  let st=posD[r.id];
+  if(!st) st=posD[r.id]={n:0,log:[]};
+  if(st.log===null){
+    // 旧档第一次动就转成流水：那一格数并成一笔 day=0 的旧账（票永远对不上，不会被误销）；
+    // 但世界已应用过票时这一格是分不清的（posOf 早已按世界基线走），丢掉才不会让数字往回跳。
+    st.log=(st.n>0&&!settledFor(r.id).length)?[[0,'',st.n]]:[];
+  }
+  const add=Math.min(n,100-cur);
+  st.log.push([DATA.day,(p&&p.id)||'',add]);
+  st.n=Math.min(100,st.n+add);
+  try{localStorage.setItem(POS_KEY,JSON.stringify(posD))}catch(e){}
+  return {cur,next:posOf(r),done:true};
+}
+// 同数不是增量：记名与三天回访本就没有新账，画「88 → 88」等于许诺一笔不存在的涨幅（第 82 轮 a）。
+// 「已到顶」也只属于真去涨、却被 100 挡回来的动作（capped）：问/记本就不涨，
+// 在满格区写「100 · 已到顶」等于把「没涨」说成「涨到顶了」（第 85 轮 a）。
+function posText(b){if(b.capped)return `${b.cur} · 已到顶`;return b.cur===b.next?`${b.cur}`:`${b.cur} → ${b.next}`}
+// 预演必须用世界那一套权重：一次「帮」在世界里是 positive:2（tools/act.py 写事件那一行）。
+// 旧写法页面自己 +1——票一应用，回执承诺的 98→99 变成世界的 98→100，同一件事两个数。
+// 权重由 build_entry.py 从 act.py 读出带进来；读不到（旧产物/字面量变了）退回 +1，文案结构不动。
+const ACT_STEP=(function(){const a=DATA.acts&&DATA.acts.help;const w=a&&Number(a.positive);return (isFinite(w)&&w>0)?w:1})();
+
+/* 回访药丸与汇总条原来各自写死 bottom（桌面 64/24、窄屏 52/16、横屏 56/12）：
+   中间那点空隙只按药丸高度预留，浮点一取整两个圆角药丸就贴上——
+   实测 1600×1000 差 1.4px、500×693 重叠 1px。改成按实测高度排：药丸底 = 汇总条 bottom + 汇总条高 + 8px。
+   三个断点的高度/字号不同，所以每次量的是当时那档的实测值，不写死。 */
+function syncRecallBottom(){
+  const rec=document.getElementById('recall'), hint=document.getElementById('hint');
+  if(!rec||!hint) return;
+  const hb=parseFloat(getComputedStyle(hint).bottom)||0;
+  rec.style.bottom=(hb+hint.offsetHeight+8)+'px';
+}
+
+/* 窄屏横机（568×320 实测）三处文字都被省略号吞掉尾巴：顶栏「9 块地」看不到（124/165）、
+   汇总条「有一处今天不太平」尾字被切（220/225）、回访药丸「去看看 →」整段没了（220/268）。
+   缺的是句子后半而不是高度，压字号治不了，也不再靠省略号硬吞——
+   改为按当时可用宽度分级取文案（宽了才带「第 N 天」「去看看 →」），探针用同 class 克隆量文字宽，跟着断点字号走。
+   可用宽度不取当前盒宽而是取「上限」（左右钉死 / max-width / 父容器剩余），否则句子缩短后盒也跟着缩短、换宽屏就回不来了。 */
+function probeW(el,html){
+  const p=el.cloneNode(false); p.removeAttribute('id');
+  p.style.cssText='position:absolute!important;left:-9999px;top:0;right:auto;bottom:auto;visibility:hidden;'+
+    'display:inline-block;width:auto;max-width:none;min-width:0;transform:none;white-space:nowrap;'+
+    'margin:0;padding:0;border:0;backdrop-filter:none;pointer-events:none';
+  p.innerHTML=html; document.body.appendChild(p);
+  const w=p.getBoundingClientRect().width; p.remove(); return w;
+}
+function availW(el){
+  // 不能读 computed left/right 判断"是否钉死"——固定定位元素的 right 会被解析成像素、永远不是 auto。
+  // 改成量盒子上限：先塞一小段超宽填充把盒子撑到它能到的最大宽度，再还原。
+  // 拉伸型（左右都钉死）盒子本来就是满宽；有 max-width 的撑到 max-width；居中自适应且无上限的会撑得很长，等于不受限。
+  const cs=getComputedStyle(el);
+  const pad=(parseFloat(cs.paddingLeft)||0)+(parseFloat(cs.paddingRight)||0);
+  const keep=el.innerHTML;
+  el.innerHTML='WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW';
+  const hi=el.getBoundingClientRect().width;
+  el.innerHTML=keep;
+  return hi-pad;
+}
+function fitBar(el,tiers){
+  // 被 CSS 藏起来的（面板开着时的回访药丸）量出来是 0 宽，拿 0 去比会一路掉到最短一档；
+  // 那时不改文案，等它重新可见时由 fitBars 按当时的宽度补算
+  if(!el||!tiers.length||el.style.display==='none'||getComputedStyle(el).display==='none') return;
+  const avail=availW(el);
+  let pick=tiers[tiers.length-1];
+  for(const t of tiers){ if(probeW(el,t)<=avail+0.5){ pick=t; break } }
+  el.innerHTML=pick;
+}
+function countTiers(){
+  const d=viewDay(),p=DATA.population,n=DATA.regions.length;
+  const bk=book.length?` · 册子 <b>${book.length}</b>`:'';
+  // 每一档都保留 day/pop/rc/book 四个锚点（后几档是空 span）：renderBook 会在初始化之前就调一次，
+  // 若某档把 #rc 删掉，后面的 getElementById('rc') 就会空引用中断整段脚本
+  return [
+    `第 <b id="day">${d}</b> 天 · <b id="pop">${p}</b> 人 · <b id="rc">${n}</b> 块地<span id="book">${bk}</span>`,
+    `第 <b id="day">${d}</b> 天 · <b id="pop">${p}</b> 人 · <b id="rc">${n}</b> 块地<span id="book"></span>`,
+    `第 <b id="day">${d}</b> 天 · <b id="pop">${p}</b> 人<span id="rc"></span><span id="book"></span>`,
+    `<b id="day">${d}</b> 天 · <b id="pop">${p}</b> 人<span id="rc"></span><span id="book"></span>`,
+    `<b id="day">${d}</b> 天<span id="pop"></span><span id="rc"></span><span id="book"></span>`
+  ];
+}
+function hintTiers(){
+  const n=DATA.regions.length,p=DATA.population;
+  return [`${n} 块地 · ${p} 人 · <i>有一处今天不太平</i>`,
+          `${n} 块地 · <i>有一处今天不太平</i>`,
+          `<i>有一处今天不太平</i>`];
+}
+/* 药丸原来恒写「你上次帮过」：做完「问」和「记」也这么写（第 66/67/68 轮三次量到同一处）。
+   动词跟着这次真正做过的动作走——帮过 / 问过 / 记过；旧档（只有 rid/name/day）没有 kind，退回不带动词的「上次」。
+   四档宽度分级不动（第 23/24 轮）：三个动词都是两个字，换词不改盒宽，档位选择仍按实测宽度走。 */
+function recallVerb(kind){return kind==='help'?'帮过':kind==='ask'?'问过':kind==='mark'?'记过':null}
+/* 回访态是第 88 轮「天数只有一个来源」之后剩下的最后一处打脸：药丸还写着动作发生的那天（第 685 天）、
+   还写着「去看看 →」，可点下去其实是回到今天——openRegion 一进门就 setViewDay(0)，
+   屏幕从 688 掉回 685、回访章整块撤掉（第 88 b / 89 b / 90 a 同一处）。
+   第 91 轮先让它改口说「回到今天」，第 96 轮改成整颗收起：回访章里已经有一颗同样的按钮，
+   同一个词、同一个动作摆两处，读作两个出口（1600×1000 实测 y645 与 y890 同屏）。 */
+/* 面板开着、就在药丸说的那块地：药丸不能再写「去看看」——openRegion 会重建面板，
+   把刚做完的回执（三行＋跳到第 688 天＋下载这张票）整块抹掉，动作排又冒回来（第 91 轮 a 实测）。
+   这时它只剩一件事可做：把人带回仍在 #body 里的回执；没有回执就收起，不留一颗点了没反应的按钮。 */
+function panelOn(rid){
+  return panel.classList.contains('on') && sel!=null && !!(DATA.regions[sel]&&DATA.regions[sel].id===rid);
+}
+function hasReceipt(){ return !!document.querySelector('#after .after'); }
+/* 回执放不放得下（第 111 轮）：高过内容区才挂 body.rtight，让首行结论粘在上沿。
+   568×225 侧栏内容区 149px，回访回执 190–223px：保上沿时结论在，出口在栏外；保下沿时出口在，结论在栏外。
+   实测挂类、不改布局，所以放得下的档位（500×900 / 1600×1000）位置一件不动。 */
+function syncTight(){
+  const el=document.querySelector('#after .after');
+  if(!el){ document.body.classList.remove('rtight'); return; }
+  const sc=(body.scrollHeight>body.clientHeight+1)?body:panel;
+  document.body.classList.toggle('rtight', el.getBoundingClientRect().height > sc.clientHeight-8);
+}
+/* 回执"还能不能再往眼前带"：与 revealAfter 同一把尺（窄屏滚 #body、桌面滚 panel；上沿 10 / 下沿 8）。
+   回执比视野还高时保**下沿**（第 110 轮，修第 109 a）：568×225 侧栏可视 149px、回执 192px，
+   保上沿时两枚按钮整块掉在栏外 53px（屏上没有任何"下面还有"的提示）；保下沿则结论与出口都在眼前，
+   顶沿切掉的只是「第 N 天」小圆牌——天数在顶栏本来就有一份，不丢信息，残边交给顶沿淡出。
+   返回的 d 是**钳到滚动上下限之后**的真实位移——
+   回执已完整可见时 revealAfter 会想把上沿顶到 10px，可容器早就滚到底，d 会是 0（第 92 a 的"点了没反应"）。
+   药丸只在 d 有得滚时才画。 */
+function receiptDelta(){
+  const el=document.querySelector('#after .after');
+  if(!el) return null;
+  const sc=(body.scrollHeight>body.clientHeight+1)?body:panel;
+  const a=el.getBoundingClientRect(), b=sc.getBoundingClientRect();
+  if(!a.height) return null;
+  const topD=(a.top-b.top)-10, botD=(a.bottom-b.bottom)+8;
+  const raw=(a.height+18<=b.height)?Math.max(topD,botD):botD;
+  const max=Math.max(0, sc.scrollHeight-sc.clientHeight);
+  return {el:el, sc:sc, d:Math.max(0, Math.min(max, sc.scrollTop+raw))-sc.scrollTop};
+}
+function recallTiers(v){
+  /* 回访态没有档位了：药丸整颗收起，出口只有面板里那颗「回到今天」（第 96 轮，见 syncRecallView） */
+  if(panelOn(v.rid)) return ['回到这次的回执','回到这次的回执','回到这次的回执','回到这次的回执'];
+  const w=recallVerb(v.kind), a=w?`你上次${w} `:'上次 ', b=w?`上次${w} `:'上次 ';
+  return [`${a}<b>${esc(v.name)}</b> · 第 ${v.day} 天 · 去看看 →`,
+          `${a}<b>${esc(v.name)}</b> · 去看看 →`,
+          `${b}<b>${esc(v.name)}</b> · 去看看 →`,
+          `<b>${esc(v.name)}</b> · 去看看 →`];
+}
+/* 顶栏是 flex 项（margin-left:auto + 可缩），盒宽会跟着文字变，所以它的可用宽度得从 .top 剩余量算 */
+function fitCount(){
+  const el=document.querySelector('.count'), top=el&&el.closest('.top');
+  if(!el||!top) return;
+  const ts=getComputedStyle(top), brand=top.querySelector('.brand');
+  const gap=parseFloat(ts.columnGap||ts.gap||0)||0;
+  const avail=top.clientWidth-(parseFloat(ts.paddingLeft)||0)-(parseFloat(ts.paddingRight)||0)
+              -(brand?brand.getBoundingClientRect().width:0)-gap;
+  if(!(avail>0)) return;
+  const T=countTiers();
+  let pick=T[T.length-1];
+  for(const t of T){ if(probeW(el,t)<=avail+0.5){ pick=t; break } }
+  el.innerHTML=pick;
+}
+function fitBars(){
+  fitCount();
+  fitBar(document.getElementById('hint'), hintTiers());
+  // 药丸的可用宽度也会变（横屏侧栏只在面板打开时占宽、窗口缩放），不能只在渲染那一次挑档位
+  const rec=document.getElementById('recall');
+  const last=readRecall();
+  if(rec&&last) fitBar(rec, recallTiers(last));
+  syncRecallBottom();
+}
+
+/* silicon_last 是本机存档，可能来自旧版本、被手改、或只写了一半。
+   以前只要 JSON 能解析就渲染，于是 {} 或 {"rid":"R06"} 会画出
+   「你上次帮过 undefined · 第 undefined 天」，点下去 findIndex 返回 -1 什么都不发生。
+   读出后一律校验：区要真实存在、名字非空、天数有限——不合格就当没有存档。 */
+function readRecall(){
+  let v=null;
+  try{ v=JSON.parse(localStorage.getItem('silicon_last')||'null') }catch(e){ v=null }
+  if(!v||typeof v!=='object') return null;
+  const rid=String(v.rid||''), rs=DATA.regions||[];
+  if(!rs.some(r=>String(r.id)===rid)) return null;
+  if(typeof v.name!=='string'||!v.name.trim()) return null;
+  const day=Number(v.day);
+  if(!isFinite(day)||day<=0) return null;
+  // kind 是第 69 轮新加的（帮/问/记）；旧档没有这个字段，或被人改坏，一律按缺省走「上次」这一档，不当存档无效
+  const kind=(v.kind==='help'||v.kind==='ask'||v.kind==='mark')?v.kind:null;
+  return {rid:rid, name:v.name, day:day, kind:kind};
+}
+
+function renderRecall(){
+  const v=readRecall();
+  const el=document.getElementById('recall');
+  if(!v){ el.style.display='none'; return }
+  // detail===0 是键盘/读屏激活：药丸开区后自己会被 body.popen 收起，焦点若不先挪走就掉回 body，
+  // 窄屏读者得从九块地重新 Tab 十几下才进得去；交给区名（与第 54 轮九块地列表同一出口）。
+  // 鼠标点击仍走原来的路，不抢焦点、不把九块地卡片弹出来。
+  el.onclick=(e)=>{
+    const i=DATA.regions.findIndex(r=>r.id===v.rid);
+    if(i<0) return;
+    // 回访态（第 96 轮起药丸已收起，这里只是兜底）：走 openRegion 回今天，回访章随之撤掉
+    if(panelOn(v.rid) && !viewOff){
+      // 同一区、非回访：不重建面板（重建＝回执蒸发），只把回执带回眼前；没有回执就不动
+      if(hasReceipt()) revealAfter();
+      return;
+    }
+    openRegion(i, !!(e&&e.detail===0));
+  };
+  syncRecallView();
+}
+// 视图一变（进/出回访、换区、关面板）药丸就得换话，不能等下一次 renderRecall：
+// 回访是由 returnVisit 把 viewOff 调到 3 的，那条路上没有任何一次重渲染，药丸会一直停在上一个视图的说法。
+// 显隐也归这里：面板开着且就是这一区时，有回执露「回到这次的回执」，没回执就收起。
+function syncRecallView(){
+  const el=document.getElementById('recall');
+  if(!el) return;
+  const v=readRecall();
+  if(!v){ el.style.display='none'; return }
+  /* 回访态（屏幕已走到第 N+3 天）出口只留面板里那一颗（第 96 轮）：
+     之前药丸也写「回到今天」，与回访章的按钮叠在同一屏（1600×1000 实测面板 y645、药丸 y890），
+     同一个词、同一个动作，读作两个出口。窄屏本来就被 body.popen 收起，只有桌面重复。
+     进/出回访都经过 setViewDay→syncRecallView，所以回到今天后药丸自己就回来，不用另补调用。 */
+  if(viewOff){ el.style.display='none'; return }
+  if(panelOn(v.rid)){
+    /* 面板开着且就在这块地：药丸只剩一件事——把回执带回眼前（回执不再有可滚的位移就收起）。
+       屏幕不留点了没反应的按钮；滚走后再由滚动监听放出（第 97 轮，修第 92 a）。 */
+    const m=receiptDelta();
+    if(!m||Math.abs(m.d)<=0.5){ el.style.display='none'; return }
+    el.style.display='block';
+    fitBar(el, recallTiers(v));
+    syncRecallBottom();
+    return;
+  }
+  el.style.display='block';
+  fitBar(el, recallTiers(v));
+  syncRecallBottom();
+}
+/* 滚动是连发的：每帧最多重算一次药丸（读两次矩形，不做布局写）。 */
+let recallRaf=0;
+function scheduleRecallSync(){
+  if(recallRaf) return;
+  recallRaf=requestAnimationFrame(()=>{recallRaf=0;syncRecallView()});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// 涉事人：数据里每条是「名字 · 编号」，人与人之间若还用「 · 」会被读成四个人。
+// 人名里带「（编号）」，人之间用「、」；只有同名且编号也撞（显示完全一样）才加注。
+function actorLine(rs){
+  const A=rs.map(s=>{const i=s.lastIndexOf(' · ');return i<0?[s,'']:[s.slice(0,i),s.slice(i+3)]});
+  const same=A.length>1&&A[0][0]===A[1][0]&&A[0][1]===A[1][1];
+  return A.map(([n,k])=>k?`${esc(n)}（${esc(k)}）`:esc(n)).join('、')+(same?'（两个同名的人，编号也碰巧一样）':'');
+}
+
+function openRegion(ri, kb){
+  // 换一块地＝回到今天：三天回访只属于刚才那一块地，跟着换区带走就是另一处「两个天数」
+  setViewDay(0);
+  // 矮屏：右半屏是面板，球放大到 1.6 会整块躲进栏里，收一档
+  sel=ri; zTarget=document.body.classList.contains('short')?1.32:1.6;
+  const r=DATA.regions[ri], p=r.person;
+  // 面板的可访问名＝这块地（role=dialog 让读屏把整块读成"对话框"，进门先报名字）。
+  // 不用 aria-labelledby 指 #rsName：那个步进器在桌面是 display:none，指到隐藏节点名字会读空。
+  panel.setAttribute('aria-label', r.name);
+  // 上一区的动作排可能还在页脚里：body.innerHTML 清不到它，先清页脚，再由 placeActs 按当前档位归位
+  footEl.innerHTML='';
+  body.innerHTML=`
+    <div class="rname" tabindex="-1">${esc(r.name)}</div>
+    <p class="rnote">${esc(r.note)}</p>
+    <div class="tags" role="group" aria-label="这块地的属性">
+      <span class="tgl" aria-hidden="true">这 块 地</span>
+      <span class="tag">${esc(r.state_cn)}</span>
+      <span class="tag" id="posTag">积极度 ${posOf(r)}</span>
+      <span class="tag">${r.population} 人</span>
+      <span class="tag" id="evTag">${agoTag(r)}</span>
+    </div>
+    <div class="today">${esc(r.last_event)}</div>
+    ${r.actors&&r.actors.length>1?`<div class="actors">涉事：${actorLine(r.actors)}</div>`:''}
+    ${(r.epigraphs&&r.epigraphs.length>1)?`<div class="epi-car">
+      <div class="ec-body">${r.epigraphs.map((e,i)=>`<div class="ec-item${i===0?' on':''}">${esc(e.text)}</div>`).join('')}</div>
+      <div class="ec-dots" role="group" aria-label="题词">${r.epigraphs.map((e,i)=>`<button class="ec-dot${i===0?' on':''}" data-epi="${i}" title="第 ${e.day} 天" aria-pressed="${i===0}"${i===0?' aria-current="true"':''}></button>`).join('')}</div>
+    </div>`:`<div class="epi">${esc(r.epigraph||'')}</div>`}
+    ${p?`<div class="who">
+      <div class="k" id="whoK">${viewOff?'还 是 这 个 人':'今 天 有 一 个 人'}</div>
+      <div class="n">${esc(p.called)}<span class="h">${esc(p.handle.split(' · ').pop())}</span></div>
+      <div class="u" id="unfU">${esc(p.unfinished)}</div>
+    </div>
+    ${p.memory?`<div class="mem ${p.memory.kind==='lost'?'lost':''}" id="memLine">${{kept:'他记得',given:'这件事是别人告诉他的',lost:'他缺了一段'}[p.memory.kind]||'他记得'}：${esc(p.memory.text)}${p.memory.kind==='lost'?'<div class="mc">所以他记不清你是谁。</div>':''}</div>`:''}
+    <div class="acts">
+      <button data-act="help">帮</button>
+      <button data-act="ask">问</button>
+      <button data-act="mark">记</button>
+    </div>`:`<div class="who"><div class="u">这块地上今天没有人开口。</div></div>`}
+    <div id="after"></div>
+    ${r.recent&&r.recent.length?`<div class="recent">
+      <div class="rk rh" id="rkh">你 到 之 前 的 事<span class="n">${r.recent.length} 条</span></div>
+      <button class="rk rt" id="rkt" aria-expanded="false" aria-controls="rlist">你 到 之 前 的 事<span class="n">${r.recent.length} 条</span><span class="cv">▾</span></button>
+      <div class="rlist" id="rlist">
+        ${r.recent.map(x=>`<div class="rl"><span class="rd">第 ${x.day} 天</span>${esc(x.text)}</div>`).join('')}
+      </div>
+    </div>`:''}`;
+  panelA11y(true);
+  syncCx();   // 面板打开才占右侧栏宽，球心让位
+  placeActs();
+  // 横屏侧栏占宽只在面板打开时生效（body.popen），可用宽度会变——按新宽度重挑文案档位
+  fitBars();
+  syncRecallView();   // sel 已换成这一区：药丸要不要收起/换成「回到这次的回执」按此处重算
+  document.body.classList.remove('ro');
+  document.body.classList.remove('rfold');   // 回执没了，往事的折叠也退役（第 116 轮）
+  document.body.classList.remove('rtease');  // 今天态的"只放开整条放得下的那些"也跟着上一区退役（第 120 轮）
+  recentBack=null;                           // 换区＝换一份往事：展开前的位置别带到新区（第 126 轮）
+  expandTuned=false;                         // 展开时让过的位也随旧区一起作废（第 127 轮，新区重渲染即是原样）
+  document.body.classList.remove('pacted');   // 回执态的页脚收起要复原，否则重开区看不到帮/问/记
+  document.body.classList.remove('rtight');   // 首行粘住的判定跟着回执走，重开区时清掉（第 111 轮）
+  document.body.classList.remove('leadstick');
+  document.body.classList.remove('pack1','pack2','pack3');   // 回执没了，收起级也跟着回执走（第 114 轮）
+  syncPday(); setTimeout(syncPday,380);
+  body.scrollTop=0; body.classList.remove('scrolled');
+  renderJump();
+  // 横屏时按钮已搬进页脚，不在 body 里：一律按整页找这一排
+  document.querySelectorAll('.acts button[data-act]').forEach(b=>{b.onclick=()=>act(b.dataset.act,r,p)});
+  const rkt=body.querySelector('#rkt');
+  if(rkt){
+    rkt.setAttribute('aria-expanded','false');
+    rkt.onclick=()=>{const stAtClick=body.scrollTop;   // 收起会被夹到新上限：先记下点下去那一刻的位置（第 126 轮）
+      const on=document.body.classList.toggle('ro');rkt.setAttribute('aria-expanded',on?'true':'false');
+    // 计数跟着展开态换话：收起时只列了一部分就写「还有 N 条」，展开后说总数（第 120 轮）
+    const n=rkt.querySelector('.n'), all=body.querySelectorAll('.recent .rlist>.rl');
+    if(n&&all.length){
+      const hid=body.querySelectorAll('.recent .rlist>.rl.roff').length;
+      n.textContent=(!on&&hid)?('还有 '+hid+' 条'):(all.length+' 条');
+    }
+    // 展开后把整块往事带进内容区（第 126 轮）；收起时同一把尺把抬头退回视线里
+    requestAnimationFrame(()=>{revealRecent(stAtClick); syncMore();});};   // 展开/收起改了内容高度：下沿还看不看得见"还有"要跟着重算
+  }
+  mountEpi(body);
+  /* 今天态开屏（第 118 轮，修第 117 轮移交 b）：页脚档（窄屏/侧栏）的下沿就在「帮/问/记」上沿，
+     折叠线常切在块中间——667×375 只露出「这 块 地」抬头、药丸全在下面（实测 6/9 区），
+     320×568 的区现状被切成半句（7/9 区）。用与回执态同一条尺（第 117 轮 trimBottom）：
+     把跨下沿的那一块整块让到区底之下，屏上只留完整的块。
+     第 122 轮扩到桌面页脚档（body.dfoot）：那里压在页脚上沿的是「今天有一个人」，1366×768 与 1600×700 实测被切 12–109px。
+     只在开屏排一次：手滚时不再算，免得滚到哪儿都跳一下；换区/回今天走 setViewDay 的 clearTrim 退掉。 */
+  // 桌面今天态：往事块整块高过内容区时只放开整条放得下的那些（第 120 轮）。
+  // 同步调一次（读矩形会强制排版，先挂上才不会有"整排往事闪一下再收起"的那一帧），
+  // 再跟 syncMore 一起等字体与面板头部落定后复量一遍。
+  /* 动作排要不要改成真页脚（第 121 轮）必须在排版落定后判：开屏那一刻量到的行高还没把字体/换行算全，
+     同一档屏不同区会出现"这区搬了、那区没搬"（1440×810 实测 R01 缺 33.3px 却没搬）。
+     三次都判，判定本身与当前状态无关（每次都先把动作排放回流量再量），不会来回跳。
+     第 122 轮起三件事并成 fitToday()：动作排归属 → 往事放开条数 → 越界块整块让出。 */
+  fitToday();
+  syncMore(); setTimeout(()=>{fitToday(); syncMore();},380);
+  requestAnimationFrame(()=>{ fitToday(); syncMore(); });
+  // 从九块地列表进来的：焦点交给面板里第一个可操作件「回到地球」，列表失去焦点自动收起。
+  // 原来交给区名（.rname 是 DIV，只有 tabindex=-1）：面板确实开了，但焦点落在一个不可操作的块上，
+  // 键盘用户要盲按才知道焦点去了哪（第 75 轮 b）。面板自身带 role=dialog + aria-label=区名，
+  // 读屏进门先报"哪块地"，再报这个按钮，上下文没丢。
+  // 鼠标点选与 ?r= 直达不走这里，不会被抢焦点（第 54 轮口径）。kbOrigin 记住来路，「回到地球」时把焦点还回那一颗。
+  kbOrigin = kb ? ri : -1;
+  if(kb){const bk=document.getElementById('back'); if(bk) bk.focus({preventScroll:true});}
+}
+
+let ecTimer=null;
+function mountEpi(root){
+  clearInterval(ecTimer); ecTimer=null;
+  const car=root.querySelector('.epi-car');
+  if(!car) return;
+  const box=car.querySelector('.ec-body');
+  const items=[].slice.call(car.querySelectorAll('.ec-item'));
+  const dots=[].slice.call(car.querySelectorAll('.ec-dot'));
+  if(!items.length) return;
+  // 先量最高的一条，锁住高度：轮播换句时面板不跳、不叠
+  items.forEach(el=>{el.style.display='block'});
+  const h=Math.max.apply(null,items.map(el=>el.offsetHeight));
+  items.forEach(el=>{el.style.display=''});
+  box.style.minHeight=h+'px';
+  let i=0;
+  function show(k){
+    i=(k+items.length)%items.length;
+    items.forEach((el,j)=>el.classList.toggle('on',j===i));
+    // 当前的题词对读屏也要说出来：只切 class 时 AX 树里三颗按钮一模一样（第 47 轮记的缺陷 b）。
+    // 与跳区条同构：aria-pressed 承载本机 Chrome AX 树里的 pressed，aria-current 保留规范语义。
+    dots.forEach((el,j)=>{
+      const on=j===i;
+      el.classList.toggle('on',on);
+      el.setAttribute('aria-pressed',on?'true':'false');
+      if(on) el.setAttribute('aria-current','true'); else el.removeAttribute('aria-current');
+    });
+  }
+  function tick(){
+    clearInterval(ecTimer); ecTimer=null;
+    if(document.body.classList.contains('still')) return;
+    if(items.length>1) ecTimer=setInterval(()=>show(i+1),5200);
+  }
+  dots.forEach((d,j)=>{d.onclick=e=>{e.stopPropagation();show(j);tick()}});
+  const m=/[?&]epi=(\d+)/.exec(location.search);
+  show(m?Math.max(0,parseInt(m[1],10)-1):0);
+  tick();
+}
+
+// 本次动作有没有真发生：重复记名等于什么都没做，三天回访必须知道这件事（第 65 轮移交）。
+let lastAct=null;
+
+// 一张票＝这一次动作的可应用凭证：只说做了什么、对谁、哪天，不说"世界已经知道"。
+// 票号是本机生成的幂等键——同一张票应用两次，第二次会被 apply_tickets.py 按 ticket 挡下。
+function ticketOf(kind,r,p){
+  const salt=Math.random().toString(36).slice(2,6);
+  return {
+    v:1,
+    ticket:'T-'+DATA.day+'-'+p.id+'-'+salt,
+    act:kind, person:p.id, region:r.id, day:DATA.day,
+    when:new Date().toISOString(),
+    name:p.handle, where:r.name
+  };
+}
+
+// 下载这张票。file:// 下有的浏览器不给下载，就把票摊开让人自己存——不假装成功。
+function exportTicket(r,p){
+  const t=ticketOf('help',r,p), s=JSON.stringify(t,null,1);
+  const fn='ticket-'+t.person+'-d'+t.day+'-'+t.ticket.split('-').pop()+'.json';
+  const m=document.getElementById('tkm');
+  let ok=false;
+  try{
+    const url=URL.createObjectURL(new Blob([s],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url; a.download=fn; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    ok=true;
+  }catch(e){ ok=false; }
+  if(!m) return;
+  m.hidden=false;
+  if(ok){
+    m.innerHTML='票在下载目录：<code>'+esc(fn)+'</code>。加 <code>--write</code> 跑完命令回到这里刷新，今天就换成你这一次。';
+  }else{
+    m.textContent='这个浏览器不给下载，自己存一份：';
+    const ta=document.createElement('textarea');
+    ta.className='tktjson'; ta.readOnly=true; ta.value=s;
+    m.appendChild(ta); ta.focus(); ta.select();
+  }
+}
+
+function act(kind,r,p){
+  const bts=[].slice.call(document.querySelectorAll('.acts button[data-act]'));
+  bts.forEach(b=>b.disabled=true);
+  let ok=false;
+  try{
+    // 已在册不能再写「新增一条」：册子与顶栏计数都不动，回执却说自己加了一条（第 61 轮实测）。
+    // 两态同源判断一次，写档、数值与文案都读它，避免"计数没变、文案说变了"。
+    const dupMark=kind==='mark'&&bookHas(p.id);
+    // kind 也记进来：三种动作的三天回访不是一套话——记名不进事件流，回访不能再讲记忆结局（第 81 轮 c）。
+    lastAct={rid:r.id,pid:p.id,real:!dupMark,kind:kind};
+    // 重复记名一次事都没做，却每次给这块地 +1，「记」成了刷数值的按钮（第 62 轮实测：连点四次 48→52、册子始终 1 条）。
+    // 不 bump 时仍造一份同形的回执数值（同数只写一个数，满格也只写数——没涨就不能说「已到顶」）。
+    // 首次记名同样不 bump：「记」只写你自己的册子（ENTRY-v1 §四），世界一个数都不会动——
+    // 页面预演一笔涨幅就是许诺一件永远不会发生的事，三天回访也只能与它对打（第 81 轮 c）。
+    let pb;
+    // 只有「帮」能落到世界（下载的票可被 apply_tickets.py 应用）。「问」还没有 given 事件类型、「记」只写册子，
+    // 给它们预演涨幅＝许诺一笔永远不会落地的账（记名第 82 轮修过，问是本轮同源的第二处）
+    if(kind!=='help'){ const cur=posOf(r); pb={cur,next:cur}; }
+    else pb=bumpPos(r,ACT_STEP,p);
+    if(kind==='mark'&&!dupMark){book.push({id:p.id,day:DATA.day,rid:r.id});saveBook(book);renderBook()}
+    // 存档带上这次是哪一种动作，药丸才能说「帮过/问过/记过」而不是一律「帮过」。
+    // 重复记名什么都没发生（第 62–67 轮那族的第六处）：既不写新档，也不把上一个真动作顶掉——
+    // 否则药丸会把一次没记账的点击说成「你上次记过」。
+    if(!dupMark){
+      try{localStorage.setItem('silicon_last',JSON.stringify({rid:r.id,name:p.called+' · '+p.handle.split(' · ').pop(),day:DATA.day,kind:kind}))}catch(e){}
+    }
+    renderRecall();
+    const ev={help:'相助',ask:'求问',mark:'记名'}[kind];
+    const mem={help:'你替他做的那件事，他记成了自己做的。',ask:'他说的时候，漏掉了一个人。',mark:'你把他写进册子，他并不知道。'}[kind];
+    // 已在册时只说事实（第几条），不说"新增"——顶栏册子数本来就不会动
+    // 「记」不进事件流（ENTRY-v1 §四）：事件行写「新增一条」就是把一次没发生的事说成真事件（第 83 轮 a）
+    const evLine=dupMark
+      ?'册子里已经有他（第 '+(bookIndexOf(p.id)+1)+' 条）'
+      :(kind==='mark'?'只写进你的册子（不进事件流）'
+        :(kind==='ask'?'没有事件：这一问还没接上世界':'新增一条「'+ev+'」'));
+    // 记忆行同理：重复记名这次什么都没写，不能再复述"你把他写进册子"（第 63 轮移交）。
+    // 与事件行共用同一个 dupMark，只在同一出口分两态，不新造第三套文案。
+    const memLine=dupMark
+      ?`${esc(p.called)} 的记忆里没有多出这一天。册子里已经有他，你没有再写。`
+      :(kind==='mark'
+        ?`${esc(p.called)} 什么也没有多记住——你只是把他写进了自己的册子。`
+        :(kind==='ask'
+          ?`${esc(p.called)} 的记忆里没有多出这一问。`
+          :`${esc(p.called)} 记住了这一天。${mem}`));
+    // 「记」只写你自己的册子（ENTRY-v1 §四），世界不记这笔；说「他记住了这一天」是假账。
+    // 与落款「世界还没记账」、册子里「记名不进事件流」同一条口径。他没被写进世界，跨度也就说明不了什么，不跟着挂
+    // 只有「帮」会写进他的记忆（票应用后 derive 才落 kept）；记名只写册子、问还没接上世界，跨度都说明不了什么
+    const memSpan=kind==='help'?`（跨度 ${esc(p.memory_span)}）`:'';
+    // 落款同族第四处：重复记名什么都没做，落款却宣称「世界已记账」（第 64 轮实测）。
+    // 与事件行/记忆行共用同一个 dupMark，同一出口分两态，不新造第三套文案。
+    // 「世界已记账」是假的：页面是 file:// 快照，三个动作一条都没写进事件流（闭环 A 只做通了命令行那半）。
+    // 真账要等这张票被 tools/act.py 应用，所以落款只敢说「还没记账」——故事可以夸张，账不能。
+    const stampLine=dupMark?'这次没有记账':'世界还没记账';
+    // 旁注同族第五处：事件行/记忆行/数值行/落款都已说"什么都没做"，旁注还在许诺记忆回报（第 66 轮实测）。
+    // 仍与 dupMark / kind 同源、同一出口分四态；「记」不进事件流、「问」还没接上世界，就没有"记得/忘了"可言
+    // （第 83 轮 b 修了「记」，第 84 轮 b 移交的「问」与本轮 tkdryline 同一口径）
+    const lnextLine=dupMark
+      ?`这次什么都没发生，三天后也不会有人提起。`
+      :(kind==='mark'
+        ?`三天后他也不会知道你来过——世界那边什么都没变。`
+        :(kind==='ask'
+          ?`这一问只走在你这一屏，三天后没有人会记得。`
+          :`之后他可能记得、可能忘了、也可能记错了。`));
+    document.getElementById('after').innerHTML=`
+      <div class="after">
+        <div class="row lead"><div class="lbl">事件</div><div class="val"><span class="lmeta">第 ${DATA.day} 天 · ${esc(r.name)} · </span>${evLine}</div></div>
+        <div class="row"><div class="lbl">记忆</div><div class="val">${memLine}${memSpan}</div></div>
+        <div class="row"><div class="lbl">数值</div><div class="val">${esc(r.name)} 积极度 ${posText(pb)}</div></div>
+        ${kind==='ask'?`<div class="tkdryline">「问」还进不了这个世界：他还没有听别人说话的记忆。这一问只在你这一屏里走一遍，世界不会留下它。</div>`:''}
+        <div class="after-foot"><span class="stamp">${stampLine}</span><span class="lnext">${lnextLine}</span></div>
+        <div class="nextrow">
+          <div class="relink"><button id="go3">跳到第 ${DATA.day+3} 天</button></div>
+          ${kind==='help'&&!dupMark?`<div class="tkt"><button id="tk" type="button">下载这张票</button></div>`:''}
+          ${kind==='mark'?`<div class="tkt"><button id="bkopen" type="button">看册子</button></div>`:''}
+        </div>
+        ${kind==='help'&&!dupMark?`<div class="tktnote tkn">下载后跑
+          <code>python DESIGN/proto/apply_tickets.py --write</code>。
+          <span class="tkdry">不加 <code>--write</code> 是干跑，不写盘。</span></div>
+        <div id="tkm" class="tktnote" hidden></div>`:''}
+      </div>`;
+    const pt=document.getElementById('posTag');
+    if(pt) pt.textContent='积极度 '+pb.next;
+    const g=document.getElementById('go3');
+    if(g) g.onclick=()=>returnVisit(r,p);
+    const tk=document.getElementById('tk');
+    if(tk) tk.onclick=()=>exportTicket(r,p);
+    const bo=document.getElementById('bkopen');
+    if(bo) bo.onclick=()=>openBook(bo);
+    revealAfter();
+    ok=true;
+  } finally {
+    // 一次异常不该让人卡死在面板里（第 60 轮实测：抛出后三颗按钮一直 disabled，只能刷新）。
+    // 成功路径保持原样（按钮已随回执收起，重开区时重建）；失败路径把它们还给用户重试。
+    if(!ok) bts.forEach(b=>b.disabled=false);
+  }
+}
+
+// 结果必须自己走到眼前：面板滚到回执上沿，已用过的那排按钮收起
+/* 上沿对齐到块边界（第 109 轮，修第 108 a）：place() 只保证回执完整可见，容器的上沿会切在某个块中间——
+   500×900 R07 实测区名只露 3.3px（读作一条横杠，首行正文成了无主的「区现状」）、500×900 R04/R02 露
+   9.3–21.3px、900×800 人物块只露后 47%（名字被切掉）。上沿没有淡出（第 107 c 未修），半块只能读作坏行。
+   这里在回执落地后再修一次：把跨越上沿的那一块要么整块露出来，要么整块推到上沿之上——两条都要求
+   回执仍完整可见；都放不下就保持原位，宁可留残边也不把回执顶出视野。 */
+function snapTop(){
+  const sc=(body.scrollHeight>body.clientHeight+1)?body:panel;
+  if(sc.scrollHeight<=sc.clientHeight+1) return;    // 整页都放得下，就没有可切的边
+  const max=Math.max(0,sc.scrollHeight-sc.clientHeight);
+  const rc=document.querySelector('#after .after');
+  // 辅注块 → 它归属的那一块。两块单看都不是完整的话：区现状是区名的副题、涉事是今天的事的脚注；
+  // 上面那一块被切走之后，它们自己顶在上沿就成了无主的一句（500×900 R04 实测首行就是「区现状」）。
+  const OWNER={rnote:'rname',actors:'today'};
+  const cls=el=>el.className.split?el.className.split(' ')[0]:'';
+  function measure(){
+    const cb=sc.getBoundingClientRect();
+    const kids=[].slice.call(body.children)
+      .filter(el=>getComputedStyle(el).display!=='none'&&el.getBoundingClientRect().height>0.5)
+      .map(el=>({el:el,cls:cls(el),r:el.getBoundingClientRect()}))
+      .sort((a,b)=>a.r.top-b.r.top);
+    return {cb:cb,rb:rc?rc.getBoundingClientRect():null,kids:kids};
+  }
+  // dy＝scrollTop 的位移：向下滚 dy，元素上移 dy（所以比较时用「原上沿 − dy」）
+  const fits=(dy,cb,rb)=>!rb||(rb.top-dy>=cb.top-0.5&&rb.bottom-dy<=cb.bottom+0.5);
+  for(let pass=0;pass<3;pass++){
+    const m=measure(), cb=m.cb;
+    // ① 上沿切在块中间：整块露出来，或整块推到上沿之上
+    let moved=false;
+    for(const k of m.kids){
+      if(k.r.top>=cb.top-0.5) break;                 // 已到第一个整块落在容器内的块
+      if(k.r.bottom<=cb.top+0.5) continue;           // 整块在上沿之上，看下一块
+      const up=k.r.top-cb.top, down=k.r.bottom-cb.top;   // up<0＝露整块；down>0＝藏整块
+      if(sc.scrollTop+up>=0&&fits(up,cb,m.rb)){ sc.scrollTop+=up; moved=true; }
+      else if(sc.scrollTop+down<=max&&fits(down,cb,m.rb)){ sc.scrollTop+=down; moved=true; }
+      break;
+    }
+    if(moved) continue;
+    // ② 上沿落在辅注块上：把主块一起带出来（连读），带不出来就连辅注一起推上去
+    const top=m.kids.filter(k=>k.r.bottom>cb.top+0.5)[0];
+    if(!top) return;
+    const owner=OWNER[top.cls];
+    if(!owner) return;                               // 顶上的块自己能站住，收工
+    const o=m.kids.filter(k=>k.cls===owner)[0];
+    if(o){
+      const up=o.r.top-cb.top;
+      if(sc.scrollTop+up>=0&&o.r.bottom<=cb.bottom+0.5&&fits(up,cb,m.rb)){ sc.scrollTop+=up; continue; }
+    }
+    const down=top.r.bottom-cb.top;
+    if(sc.scrollTop+down<=max&&fits(down,cb,m.rb)){ sc.scrollTop+=down; continue; }
+    return;                                          // 两条都不成立：保持原位，不动回执
+  }
+}
+/* 结论粘住之后，它下沿压住的那一行容易只剩半行（568×225 实测 tkdryline 只剩「下乜。」）——
+   把跨在下沿上的那一块整块挪开：先试往下露（出口仍整颗在栏内才走这条，露得最多），
+   不行再往上推（内容上移，出口只会更靠里）。两条都不成立就保留原位。
+   1.5px 容差：对齐或几乎整块藏住的（0.2–0.4px 贴缝）不算半行，别为它挪动整页。 */
+function snapUnderLead(){
+  if(!document.body.classList.contains('rtight')) return;
+  const lead=document.querySelector('#after .after>.lead'), rc=document.querySelector('#after .after');
+  if(!lead||!rc) return;
+  const sc=(body.scrollHeight>body.clientHeight+1)?body:panel;
+  if(sc.scrollHeight<=sc.clientHeight+1) return;
+  const lb=lead.getBoundingClientRect().bottom, cb=sc.getBoundingClientRect();
+  const nx=rc.querySelector('.nextrow'), nb=nx?nx.getBoundingClientRect():null;
+  const max=Math.max(0,sc.scrollHeight-sc.clientHeight);
+  for(const el of rc.children){
+    if(el===lead||getComputedStyle(el).display==='none') continue;
+    const b=el.getBoundingClientRect();
+    if(b.height<=0.5) continue;
+    const below=b.bottom-lb, above=lb-b.top;      // 露在下面多少 / 压在上面多少
+    if(b.bottom>lb+0.5&&b.top<lb-0.5&&below>1.5&&above>1.5){
+      // 往下露：内容下移 above，这一块正好从结论下沿开始；出口跟着下移，仍整颗在栏内才走这条
+      if((!nb||nb.bottom+above<=cb.bottom+0.5)&&sc.scrollTop-above>=0){ sc.scrollTop-=above; return; }
+      // 往上推：内容上移 below，这一块整块藏到结论之上；出口只会更靠里
+      if(sc.scrollTop+below<=max){ sc.scrollTop+=below; }
+      return;
+    }
+  }
+}
+/* 下沿不切半行（第 113 / 116 / 117 轮共用一条尺）：回执落地后，正文里压在下沿上的那一块——不管它是
+   「他记得」、往事抬头、标签药丸组、题词还是「区现状」——整块推到下沿之下，不留在边界上被切成半行。
+   与第 109 轮上沿 snapTop 同一条尺：块要么整块露、要么整块不露。
+   「整块露出来」在这个窗口里走不通：回执已经钉在下沿上，往下滚去露它会把上面的行推到结论条下面半行
+   （第 113 轮实测截图：半行配渐变，比原来更差）。
+   所以取另一条：整块不露——只加它自己的上距，不动回执一像素，回执的几何与结论条的对齐都保持原样。
+   它仍在下面（滚一下就到），不是删掉。
+   旧写法把块名写死，只管「他记得」（dropCut）与往事（dropTail）：窄屏回执态压在栏底的往往是标签药丸组
+   或「区现状」——667×375 九区三动作实测 17/27 被切成半截（R02 ask 的标签组跨下沿 78.2px）、
+   320×568 14/27（rnote 12、tags 2）、500×900 7/27（题词）；改成按视觉顺序找「第一块跨下沿的」（第 117 轮）。
+   自己加的位移记在 trimPushed 里，清的时候只退这一笔——不碰别人（syncStack 给标签行补的 8px 间距）写的值。 */
+let trimPushed=null;
+function clearTrim(){
+  if(!trimPushed) return;
+  const p=trimPushed; trimPushed=null;
+  // 按数值比，不按字符串：CSSOM 读回的 "29.7px" 会归一成 "29px"，字符串相等会漏清、位移逐轮累积
+  if(Math.abs((parseFloat(p.el.style.marginTop)||0)-p.set)<0.05) p.el.style.marginTop=p.base||'';
+}
+/* 极矮桌面档先挤再让（第 123 轮，修第 122 轮移交 a）：1600×561 内容区 301px，人物块自然流下沿 313.7px——
+   只越 12.7px，trimBottom 却按「要么整块露、要么整块不露」把 126px 的人整块推到区底之下，
+   首屏剩下区名/现状/今天/涉事 + 72px 空白（561 实测 R01/R02/R08/R09 四区如此，600 起人物块本来就放得下）。
+   做法：退回上一轮让出的位移 → 量自然流下 who 的下沿 → 挂 body.wfit（涉事让到人之后 + 人物块收一档内距）→ 再量；
+   挤完仍越界就摘掉，照旧交给 trimBottom。判定按实测、不按屏宽，临界值上不会来回跳（挤与不挤都不改内容区高度）。 */
+function squeezeWho(){
+  document.body.classList.remove('wfit');
+  if(!document.body.classList.contains('dfoot')||document.body.classList.contains('pacted')) return;
+  const who=body.querySelector('#body>.who');
+  if(!who) return;
+  clearTrim();                                   // 先退回上一轮推向下的位移，量到的才是自然流
+  const bb=body.getBoundingClientRect();
+  if(who.getBoundingClientRect().bottom<=bb.bottom+0.5) return;   // 本来就整块露着：一像素不动
+  document.body.classList.add('wfit');
+  if(who.getBoundingClientRect().bottom>bb.bottom+0.5) document.body.classList.remove('wfit');
+}
+function trimBottom(){
+  clearTrim();                                   // 每次先退回上一轮自己加的位移，按当时的实测重算
+  const bb=body.getBoundingClientRect();
+  if(bb.height<=0.5) return;
+  const vis=[];
+  for(const el of body.children){
+    if(el.id==='after'||el.tagName==='SCRIPT') continue;   // 回执自身的高度由 packFit / syncTight 管
+    if(getComputedStyle(el).display==='none') continue;
+    const r=el.getBoundingClientRect();
+    if(r.height<=0.5) continue;
+    vis.push({el,r});
+  }
+  vis.sort((a,b)=>a.r.top-b.r.top);              // DOM 顺序≠视觉顺序（窄屏靠 order 重排）
+  for(const x of vis){
+    if(x.r.top>=bb.bottom-0.5) break;            // 这一块整块在区底之下：它和更下面的都没被切
+    if(x.r.bottom<=bb.bottom+1.5) continue;      // 整块露着：看下一块
+    const base=x.el.style.marginTop;
+    const mt=parseFloat(getComputedStyle(x.el).marginTop)||0;
+    const set=+(mt+bb.bottom-x.r.top+0.5).toFixed(1);   // 顶沿推到区底之下 0.5px，不留发丝
+    x.el.style.marginTop=set+'px';
+    trimPushed={el:x.el,base,set};
+    break;
+  }
+}
+/* 今天态桌面档的往事块整块高过内容区（第 120 轮，修第 119 轮移交 a）：
+   1600×1000 九区实测往事块跨下沿 41.7–74.5px——R05 跨 74.5，末条只露上半截；
+   下沿淡出带封顶 26px，兜不住 40–75px 的切口，最后一条永远读不全。
+   上沿/下沿早定了"块要么整块露、要么整块不露"（第 109/113/117/118 轮），这里往下一层用同一把尺：
+   逐条放开"放开后仍整条在区里"的往事，其余收起（.roff），抬头换成同行的展开键（body.rtease，与窄屏三档、
+   回执态 rfold 同一个 #rkt 按钮、同一份 aria-expanded）。
+   只在今天态桌面档算：窄屏/侧栏本来就把往事折成一行；有回执时整块折起来由 revealAfter 管（第 116 轮）；
+   玩家已点开（body.ro）就不再动他的展开态。放得下就一个类都不挂，今天态成色不变。 */
+/* 往事让位（第 124 轮，修第 123 轮移交 c）：1440×900 这类桌面档内容区 548px，往事块顶在内容坐标 512–534、
+   整块跨下沿 125–152px；换成「抬头＋一条」仍差 13–23px，fitRecent 整份撤回 → 末条永远被切掉一大截。
+   最小窗＝抬头 24px＋一条 38.8px；放不下时先让「这块地」标签药丸组（纯属性，实测 60–78px）退到往事之下，
+   仍不够再让题词。用 DOM 移位而不是 CSS order：#body 变 flex 列后竖向 margin 不再折叠，实测整页长高 48px，
+   会把别处的块挤下去；DOM 移位保持块流，只有被挪的那一块从上往下走。
+   位置可逆且幂等：tags 的原位在 .today 之前、epi 的原位在 .who 之前，openRegion 重渲染时本来就会复位。
+   页脚档（rord）里 order 覆盖 DOM 顺序，挪了也不改变排版，所以这条在那些档位自然空转、零位移。 */
+function parkRecent(what){
+  const today=body.querySelector('.today');
+  if(!today) return;
+  const el=what==='tags'?body.querySelector('.tags')
+    :what==='actors'?body.querySelector('.actors')
+    :what==='mem'?body.querySelector('.mem')
+    :(body.querySelector('.epi-car')||body.querySelector('.epi'));
+  if(el&&el.parentElement===body) body.appendChild(el);
+}
+let parkPushed=null;   // 让位后压在区底上的那一块（标签/题词）自己加的位移，清的时候只退这一笔
+function unparkRecent(){
+  if(parkPushed){
+    const p=parkPushed; parkPushed=null;
+    if(Math.abs((parseFloat(p.el.style.marginTop)||0)-p.set)<0.05) p.el.style.marginTop=p.base||'';
+  }
+  const today=body.querySelector('.today'), w=body.querySelector('.who');
+  const t=body.querySelector('.tags');
+  if(t&&today&&t.parentElement===body) body.insertBefore(t,today);
+  const e=body.querySelector('.epi-car')||body.querySelector('.epi');
+  if(e&&w&&e.parentElement===body) body.insertBefore(e,w);
+  // 涉事紧接「今天的事」、他记得在「这个人」之后（第 127 轮：展开时这两块也可能被让到往事之下）
+  const ac=body.querySelector('.actors');
+  if(ac&&ac.parentElement===body&&today) body.insertBefore(ac,(e&&e.parentElement===body)?e:(w||null));
+  // 他记得原位在「帮/问/记」之前（页脚档里那一排已搬走，退回回执之前）——别插到它后面，否则今天态块序被改（实测 mem/acts 互换）
+  const mem=body.querySelector('.mem'), a2=body.querySelector('.acts'), af=document.getElementById('after');
+  if(mem&&mem.parentElement===body){
+    if(a2&&a2.parentElement===body) body.insertBefore(mem,a2);
+    else if(af) body.insertBefore(mem,af);
+  }
+}
+function fitRecent(){
+  const rec=body.querySelector('.recent');
+  if(!rec) return;
+  // 玩家已点开就先撤（第 120 轮实测：延迟复算原本先摘 rtease 再判 ro，
+  // 点开 380ms 后的一遍复算把展开键摘没了，列表还在、按钮却 display:none，收起都点不到）
+  if(document.body.classList.contains('ro')) return;
+  rec.querySelectorAll('.rl.roff').forEach(el=>el.classList.remove('roff'));
+  document.body.classList.remove('rtease');
+  unparkRecent();                                                             // 先退回上一轮的让位，按自然块序量
+  const items=[].slice.call(rec.querySelectorAll('.rlist>.rl'));
+  const nEl=rec.querySelector('#rkt .n');
+  if(nEl) nEl.textContent=items.length+' 条';                                 // 收起级复位：计数说总数
+  if(!panel.classList.contains('on')||hasReceipt()||footMQ.matches) return;   // 别的档位各有各的折叠
+  const bb=body.getBoundingClientRect();
+  const rr=rec.getBoundingClientRect();
+  if(rr.height<=0.5||rr.bottom<=bb.bottom+0.5) return;                        // 整块本来就露着：一像素不动
+  // 抬头从静态文本换成按钮会顶高几像素（.rh 19px → .rt min-height 24px），先换再量，
+  // 免得"算的时候放得下、换完被自己顶出去"（R04 实测 item2 底 869 对区底 871，只差 2px）。
+  document.body.classList.add('rtease');
+  /* 判据一律用「折叠前量到的下沿」：面板高度随内容走（内容一收，面板跟着缩，下沿随之上移），
+     照收完再量的下沿判「放不放得下」就是拿缩小的尺子量自己——实测 1600×1000 收完 ch 570、往事顶 936，
+     一条都放不下；按折叠前的 626 量则放得下 1 条（第 124 轮踩到的自造坑）。内容真超出可用高时
+     面板已被 78vh 卡住，折叠不会再改它，所以这条边是稳的。 */
+  const keepFitting=()=>{
+    items.forEach(it=>it.classList.add('roff'));                              // 先全收，再逐条放开
+    const edge=bb.bottom;
+    let k=0;
+    for(const it of items){
+      it.classList.remove('roff');
+      if(it.getBoundingClientRect().bottom>edge+0.5){ it.classList.add('roff'); break; }
+      k++;
+    }
+    return k;
+  };
+  let kept=keepFitting();
+  // 连一条都放不下＝低于最小窗：按「先让标签、再让题词」逐级腾地方，每挪一块重量一次
+  for(const what of ['tags','epi']){
+    if(kept>0) break;
+    parkRecent(what);
+    kept=keepFitting();
+  }
+  // 只放开一部分时，计数改成「还有 N 条」——屏上只列了一条，抬头写"3 条"会读成"就这一条"（第 120 轮截图实证）
+  if(nEl&&items.length>kept) nEl.textContent='还有 '+(items.length-kept)+' 条';
+  /* 让位之后压在区底上的那一块（被挪下来的标签/题词）整块推出去（第 124 轮）：
+     只放开一条时首屏到往事就够了，标签行只露出半排药丸（1440×900 R01 实测露 12px，圆角被下沿切一半）。
+     与 trimBottom 同一把尺（块要么整块露、要么整块不露），但只推被挪下来的那两块，正文与往事不碰。 */
+  if(kept>0&&document.body.classList.contains('rtease')){
+    const edge=bb.bottom;
+    for(const el of body.children){
+      if(el===rec||el.id==='after'||el.tagName==='SCRIPT') continue;
+      if(!(el.classList.contains('tags')||el.classList.contains('epi')||el.classList.contains('epi-car'))) continue;
+      if(getComputedStyle(el).display==='none') continue;
+      const q=el.getBoundingClientRect();
+      if(q.height<=0.5||q.bottom<=edge+1.5) continue;
+      const base=el.style.marginTop;
+      const mt=parseFloat(getComputedStyle(el).marginTop)||0;
+      el.style.marginTop=+(mt+edge-q.top+0.5).toFixed(1)+'px';
+      // 相邻块的 margin 会折叠（实测取 max 而不是相加）：第一笔常差几像素，再补两次到「顶沿正好在区底之下」
+      for(let k=0;k<2;k++){
+        const d=edge+0.5-el.getBoundingClientRect().top;
+        if(d<=0.2) break;
+        el.style.marginTop=+(parseFloat(el.style.marginTop)+d).toFixed(1)+'px';
+      }
+      parkPushed={el,base,set:parseFloat(el.style.marginTop)};
+      break;
+    }
+  }
+  // 连一行抬头都放不下（超矮桌面档）：整个撤回、列表原样留在下面（旧行为）。
+  // 这里**不**调 trimBottom：它按视觉顺序让出第一块跨下沿的块，这一档实测跨下沿的是
+  // 「帮/问/记」自己（1600×849 的 acts 只缺 2.9px），让出就把三颗主按钮推到折叠线外，比原来更差（第 120 轮实测）。
+  if(rec.getBoundingClientRect().bottom>bb.bottom+0.5){
+    document.body.classList.remove('rtease');
+    items.forEach(it=>it.classList.remove('roff'));
+    unparkRecent();
+    if(nEl) nEl.textContent=items.length+' 条';   // 整份还在下面，计数只说明总数
+  }
+}
+/* 回执比内容区还高时按"同一屏已经说过一遍"的顺序逐级收起（第 114 轮，修第 113 轮移交 a）：
+   568×225 侧栏内容区 149px、动作回执 197–226px，保下沿时记忆与数值两行一起被结论条盖住（实测可见 0）。
+   每次先清到 0 级、量真实需求，收一级、再量，收到「回执高 ≤ 内容区高 − 8」为止——与 syncTight 同一把尺、同一容差，
+   放得下的档位一级都不收（500×900 / 1600×1000 的回执与改动前逐项相同）；级与 CSS 的 body.pack1..3 一一对应。 */
+function packFit(){
+  const rc=document.querySelector('#after .after');
+  if(!rc) return;
+  document.body.classList.remove('pack1','pack2','pack3');
+  const sc=(body.scrollHeight>body.clientHeight+1)?body:panel;
+  const avail=sc.clientHeight-8;
+  if(rc.getBoundingClientRect().height<=avail) return;
+  for(let t=1;t<=3;t++){
+    document.body.classList.add('pack'+t);
+    if(rc.getBoundingClientRect().height<=avail) return;
+  }
+}
+/* 展开往事（点抬头）后把整块带进内容区（第 126 轮，修第 125 轮移交 c）：
+   实测点开后条目被下沿切成半行——1440×900 第二/第三条切 25.9 / 69.6px，1600×1000 切 26.6 / 70.4px，
+   500×900 与 667×375 也是九区全中。块本身只有 114–171px（内容区 250–626px），装得下，只是顶得太靠下。
+   用户主动点开就是要读往事，不该还要自己滚着找半行。
+   与 revealAfter 同一把尺（找真正在滚的容器、位移钳到滚动上下限）：
+   ① 块短于内容区 → 下沿对齐（抬头跟着留在视野里，几条往事整条可读）；
+   ② 比内容区还高 → 保上沿，剩下的交给滚动与下沿提示；
+   ③ 钳到滚动上限后仍有一条压在区底 → 往回收一格到「整条边界」，宁可少露一条也不留半行。
+   收起时走同一段（块变短，只在抬头被顶出区顶时才退回来），不给同一个手势两种规矩。
+   另记一笔展开前的位置（recentBack）：收起时用户若没自己滚过，就退回原处——
+   否则 1440×900 点开再收起会停在中段（实测 st 53），首屏的区名与现状看着像丢了。 */
+/* 展开往事把区名与一句话现状顶出视野（第 127 轮，修第 126 轮移交 a）：
+   1440×900 / 1600×1000 实测展开要外滚 70–80px，区名是内容区第一块，整块被推到区顶之上——
+   ENTRY-v1 §三 首屏三样（区名/现状/今天的事）展开后全丢，跳区条只能替区名，替不了现状。
+   桌面档列表上方正好压着题词（60.5px 高＋10px 净边距＝70.5px，与所需外滚量几乎相等）：
+   ① 先把题词让到往事之下（与第 124 轮同一个 parkRecent，可逆）；
+   ② 仍差几像素，再用列表自己的 14px 上距补零头；
+   ③ 两者都不够才按原样外滚（窄屏档本来就把题词排在往事之后，这一步自然空转）。
+   收起时原样退回今天态（清内距 + fitRecent 重排），不改用户点开前的版式。 */
+var expandTuned=false;
+function tuneExpandedRecent(rec){
+  expandTuned=false;
+  const cb=body.getBoundingClientRect(), edge=cb.bottom;
+  const over=()=>{const r=rec.getBoundingClientRect();
+    if(r.height<=0.5) return 0;
+    if(r.height<=cb.height-2) return r.bottom-(edge-0.5);
+    return r.top-(cb.top+0.5);};
+  let d=over();
+  if(d<=2) return;                                   // 本来就放得下：一像素不动
+  /* 逐级让位：题词 → 涉事 → 他记得（第 127 轮）。三块都是注释（ENTRY-v1 §三 首屏三样只要求区名/现状/今天/人），
+     每让一块重量一次——放得下就停，所以 1440×900 / 1600×1000 只让到题词，1600×849 才用到后两级。
+     页脚档里 CSS order 覆盖 DOM 顺序，让了也不改排版，这一步自然空转。 */
+  for(const what of ['epi','actors','mem']){
+    if(d<=2) break;
+    const el=what==='actors'?body.querySelector('.actors')
+      :what==='mem'?body.querySelector('.mem')
+      :(body.querySelector('.epi-car')||body.querySelector('.epi'));
+    if(!el||el.parentElement!==body) continue;
+    if(el.getBoundingClientRect().top>=rec.getBoundingClientRect().top-0.5) continue;   // 已经在往事之下
+    parkRecent(what); expandTuned=true;
+    d=over();
+  }
+  const mt=parseFloat(getComputedStyle(rec).marginTop)||0;
+  if(d>2&&mt>0){ rec.style.marginTop=(mt-Math.min(mt,d)).toFixed(1)+'px'; expandTuned=true; }
+}
+function restoreExpandedRecent(){
+  if(!expandTuned) return;
+  expandTuned=false;
+  const rec=body.querySelector('.recent');
+  if(rec) rec.style.marginTop='';
+  fitRecent();                                       // 里面先 unparkRecent，再按今天的实测重新让位
+}
+var recentBack=null;
+function revealRecent(stAtClick){
+  if(hasReceipt()) return;                                   // 回执态的排布归 revealAfter 那条链，别在这儿插手
+  const rec=body.querySelector('.recent');
+  if(!rec||!panel.classList.contains('on')) return;
+  const items=[].slice.call(rec.querySelectorAll('.rlist>.rl'))
+    .filter(el=>getComputedStyle(el).display!=='none');
+  if(!items.length) return;
+  const sc=(body.scrollHeight>body.clientHeight+1)?body:panel;
+  if(sc.getBoundingClientRect().height<=0.5) return;
+  // 收起：用户没动过滚动条就回到展开前的位置，动过就尊重他——收起不再自作主张挪位置
+  //（第一版还原后又跑了一遍对齐，把刚还原的位置立刻滚回去，st 0 → 70 原地打转）
+  const expanded=document.body.classList.contains('ro');
+  if(!expanded){
+    if(expandTuned) restoreExpandedRecent();          // 第 127 轮：收起先把展开时让过的位退回今天态
+    if(recentBack){
+      const p=recentBack; recentBack=null;
+      // 判「用户有没有自己滚过」用**点下去那一刻**的位置（stAtClick），不能用收起后的位置：
+      // 收起先把内容变短，浏览器把 scrollTop 夹回新上限（R01 实测 71→64，用户自己滚到底的 152 也夹到 64），
+      // 两种状态在收起后长得一模一样，只有点下去之前分得清。
+      const moved=typeof stAtClick==='number'&&Math.abs(stAtClick-p.to)>2;   // 点下去那一刻已不在我放的位置
+      let keep=null;
+      /* 收起要排两遍（第 127 轮）：展开时让过的题词刚归位，面板高度与换行在这一帧还没落定，
+         只排一遍会比开屏今天态少开一条（1600×849 R03 实测 roff 2 对 1、往事块顶 434.3 对 363.8）。
+         再排一遍即与开屏逐项相同（手动补一次 fitRecent() 实测收敛），两遍都按当场的实测重算，幂等。
+         滚动位置只还原一次；后面那遍如果发现用户已经自己滚开（差 >2px）就不再往回拽。 */
+      const settle=first=>{
+        fitRecent();
+        const sc2=(body.scrollHeight>body.clientHeight+1)?body:panel;        // 退回今天态后容器可能换了一个
+        if(p.sc===sc2&&!moved){
+          if(keep===null) keep=p.from;
+          else if(Math.abs(sc2.scrollTop-keep)>2) keep=sc2.scrollTop;        // 用户自己动了：尊重他，不再还原
+          if(Math.abs(sc2.scrollTop-keep)>0.5) sc2.scrollTop=keep;
+        }
+        syncTopFade(); syncMore();
+      };
+      settle(true);
+      requestAnimationFrame(()=>settle(false));
+      setTimeout(()=>settle(false),160);
+    }
+    return;
+  }
+  tuneExpandedRecent(rec);                                   // 第 127 轮：先让题词/收上距，能不外滚就不外滚
+  const cb=sc.getBoundingClientRect(), edge=cb.bottom;
+  const rb=rec.getBoundingClientRect();
+  if(rb.height<=0.5) return;
+  const max=Math.max(0,sc.scrollHeight-sc.clientHeight);
+  let d;
+  if(rb.height<=cb.height-2){
+    if(rb.bottom>edge-0.5) d=rb.bottom-(edge-0.5);
+    else if(rb.top<cb.top+0.5) d=rb.top-(cb.top+0.5);
+    else return;                                             // 整块本来就露着：一像素不动
+  }else d=rb.top-(cb.top+0.5);
+  const before=sc.scrollTop;
+  if(!recentBack) recentBack={sc:sc,from:before,to:before};
+  if(Math.abs(d)<1){ recentBack.to=before; return; }
+  sc.scrollTop=Math.max(0,Math.min(max,before+d));
+  // 滚不到底（内容就这么多）：把压在区底的那一条整条推下去，屏上不留半行
+  for(const el of items){
+    const q=el.getBoundingClientRect();
+    if(q.top<edge-0.5&&q.bottom>edge+1.5){
+      const pull=edge-q.top;                                 // 往回收这么多，这一条的顶沿正好落到区底
+      if(pull>0.5&&pull<=sc.scrollTop) sc.scrollTop-=pull;
+      break;
+    }
+  }
+  if(recentBack&&expanded) recentBack.to=sc.scrollTop;
+  if(Math.abs(sc.scrollTop-before)>0.5){ syncTopFade(); syncMore(); }
+}
+function revealAfter(){
+  const el=document.querySelector('#after .after')||document.getElementById('after');
+  if(!el) return;
+  // 回执态先把往事折起来再排（第 116 轮）：展开的三条比回执还高，落地后末行必被容器下沿切成半行。
+  // 折起来这一步必须在 place() 之前——它改的是内容高度，先排后折等于按旧高度量了一回。
+  document.body.classList.add('rfold');
+  document.body.classList.remove('ro');
+  document.body.classList.remove('rtease');   // 回执态整份折起（rfold），今天态的"只放开几条"退役（第 120 轮）
+  recentBack=null;                            // 展开态被收走：记着的位置不再适用（第 126 轮）
+  expandTuned=false;                          // 展开时让过的位一并复位（第 127 轮）
+  {const rx0=body.querySelector('.recent'); if(rx0) rx0.style.marginTop='';}
+  unparkRecent();                             // 今天态让到往事之下的标签/题词先归位，回执按原块序排（第 124 轮）
+  const rk=body.querySelector('#rkt');
+  if(rk) rk.setAttribute('aria-expanded','false');
+  const acts=document.querySelector('.acts');
+  if(acts) acts.style.display='none';
+  // 页脚整块收起，把它的高度还给回执（320×568 回执 285.9px 对可视 321px，只余 35px）
+  document.body.classList.add('pacted');
+  syncStack();
+  // 上沿留 10px、下沿留 8px 都要算：只钉上沿时，矮屏末件「跳到第 688 天」会露在栏外（第 26 轮实测 8.2px）。
+  // 整段放得下就取两头都满足的位置；比视野还高才只保上沿。
+  function place(){
+    packFit();       // 放不下先按重复度收起（第 114 轮）——收完可能就放得下，下一步的 rtight 才不会白挂
+    syncTight();     // 再判"放不放得下"：首行要不要粘，取决于这一量（第 111 轮）
+    const m=receiptDelta();
+    if(m&&Math.abs(m.d)>0.5) m.sc.scrollTop+=m.d;
+    snapTop();
+    snapUnderLead(); // 结论粘住后，它下沿压的那一行容易只剩半行：把它整块推到结论之上（第 111 轮）
+    trimBottom();    // 下沿被切成半行的那一块（他记得／往事／标签组／题词／区现状）：整块推出去（第 117 轮）
+    syncTopFade();   // 上沿刚动过：淡出带按「上沿有没有切到块」立刻归位（scroll 事件是异步的，等到它就晚一帧）
+    syncMore();      // 下沿刚动过：带要不要亮、几十 px 长，都按这一量定（同上，不等 scroll 事件）
+  }
+  place();
+  // 回执插入后字体/换行/面板头部（天数、淡出带）还会再改一次布局，单次量到的矩形会偏十来个像素
+  requestAnimationFrame(place);
+  setTimeout(place,140);
+  syncMore();
+  syncRecallView();   // 回执已落地：药丸从「收起」换成「回到这次的回执」（第 92 轮）
+}
+
+function returnVisit(r,p){
+  const span=p.memory_span||'三年';
+  // 重复记名的回访原来照样讲"他还记得"并再涨一分：同一次动作，回执说没记账，三天后既有记忆回报又涨积极度（第 65 轮实测）。
+  // 动作真没真发生由 act() 记在 lastAct 里，这里只认同区同人的那一次；没有记录（如 ?ret=1 单开后三天）仍按真发生走，三结局算法不动。
+  const dup=!!(lastAct&&lastAct.real===false&&lastAct.rid===r.id&&lastAct.pid===p.id);
+  // 「记」只写你自己的册子：世界一条事件都没多、他也不认得你，所以回访不能讲「还记得/忘了/记错了」（第 81 轮 c）。
+  // 同区同人那一次优先看 lastAct；?ret=1 刷新后 lastAct 为空，退回本机存档里的动作类型（readRecall 已校验区与 kind）。
+  let mark=!!(lastAct&&lastAct.real!==false&&lastAct.kind==='mark'&&lastAct.rid===r.id&&lastAct.pid===p.id);
+  // 「问」也还没接上世界（要 given 那种记忆，属契约变更）：回访同样不能讲记忆三结局（第 84 轮 b）
+  let ask=!!(lastAct&&lastAct.real!==false&&lastAct.kind==='ask'&&lastAct.rid===r.id&&lastAct.pid===p.id);
+  if(!lastAct){
+    const rc=readRecall();
+    mark=!!(rc&&rc.kind==='mark'&&rc.rid===r.id);
+    ask=!!(rc&&rc.kind==='ask'&&rc.rid===r.id);
+  }
+  // 「这块地」这一行的标签已经是这三个字，句子里不再重复（第 104 轮：320 实测同一行同一个词
+  // 出现两次，读起来像在说两块地）。
+  let pb,kind,text,landLine;
+  if(dup){
+    // 不 bump：与回执同一套出口（同数只写数，满格也只写数——没涨就不能说「已到顶」）
+    const cur=posOf(r); pb={cur,next:cur};
+    kind='什么也没发生';
+    text=`这三天里没有人提起那天，他也没有多记住什么。`;
+    landLine=`${esc(r.name)} 积极度 ${posText(pb)}，也没有变化。`;
+  } else if(mark){
+    const cur=posOf(r); pb={cur,next:cur};
+    kind='不知道你来过';
+    text=`这三天里没有人跟他提起过你，他也没有多记住什么。`;
+    // 记名不进事件流：页面也不预演涨幅（act() 里 mark 与重复记名同一套出口），所以这里的数就是世界的数
+    landLine=`${esc(r.name)} 积极度 ${pb.cur}，没有变化——记名不进事件流，世界那边一个数也没有动。`;
+  } else if(ask){
+    // 问也进不了世界（没有 given 这种记忆）：回访与回执的 tkdryline / 旁注同一口径，不许诺记忆回报
+    const cur=posOf(r); pb={cur,next:cur};
+    kind='不知道你问过';
+    text=`这三天里没有人跟他提起你问的那件事——你那一问只在你的屏幕上走了一遍。`;
+    landLine=`${esc(r.name)} 积极度 ${pb.cur}，没有变化——问不进事件流，世界那边一个数也没有动。`;
+  } else {
+    // 世界只记一次「帮」：一张票＝一条事件。三天回访是页面上的虚构，不该给同一件事记第二笔账——
+    // 旧写法这里再 +1，票应用后世界 +2、页面 +4，同一动作三套数（缺陷 a 的第二处）。
+    const cur=posOf(r); pb={cur,next:cur};
+    if(span==='记不住'){ kind='记错了'; text=`他把这件事安在了别人头上，说得有名有姓。`; }
+    // 「忘了」这句原来写「说这块地最近很忙」：它紧挨下面那行标签「这块地」，同一屏同一个词连着出现两次，
+    // 而且回访态的今日标签组已整组收起（第 107 轮），这句是唯一还在的第二个。改说「这里」，句意不变
+    else if(span==='三天'){ kind='忘了'; text=`他客气地问你是哪位，说这里最近很忙。`; }
+    else { kind='还记得'; text=`他说起那天，细节比你还清楚——包括你不希望他记住的那部分。`; }
+    landLine=`${esc(r.name)} 积极度 ${posText(pb)}，还是那个数。`;
+  }
+  // 记名的回访要给出真出口：世界上找不到他，只能从你的册子里找回（第 81 轮 c）
+  // 「帮」的回访原来许诺「你可以再帮一次」，而回访态 .acts 被 revealAfter 收起、三枚按钮盒高 0——
+  // 四视口实测屏上唯一按钮是「回到今天」，许诺的动作没有任何入口（第 104 a）。
+  // 第 105 轮：许诺旁边给真出口（「再帮一次」按钮，就地回到今天并真跑一次 help，三处留痕照常）；
+  // 记名/问这两支世界不认，仍是「只能回到今天」，不挂按钮——不给出点了不动的入口。
+  // 重复记名的回执行（dup）也是可以真帮的：那时他只是没被记下，不是被帮过，所以用「帮他一次」。
+  const canHelp=!mark&&!ask;
+  const youLine=mark
+    ?'他在世界记得的人里没有这一笔；能找回他的，只有你自己的册子。'
+    :(ask
+      ?'世界上没有留下这一问；想再问一次，只能回到今天。'
+      :(dup
+        ?'这次什么都没记下；你可以帮他一次，也可以走开。'
+        :'你可以再帮一次，也可以走开。'));
+  const canBook=mark&&bookHas(p.id);
+  // 结论先落地，再进回访视图：syncPanelDay 要按它决定「未了的事」收不收（第 99 轮）
+  rvKind=kind;
+  setViewDay(3);   // 回访章、顶栏、面板头部、标签页标题同一个天数——不再只活在章标题里
+  // 他认不出你（忘了／记错了）时，回执里补一行「记性」——只要是这一态，无论屏幕多矮，
+  // revealAfter 带进视野的就是这整块回执，句子跟着结论一起到眼前（第 102 轮，修第 101 a）。
+  const spanRow=(kind==='忘了'||kind==='记错了')
+    ?`<div class="row"><div class="lbl">记性</div><div class="val">${esc(spanLine(r))}</div></div>`
+    :'';
+  const box=document.getElementById('after');
+  // 回执行自带身份（第 103 轮）：矮屏上 revealAfter 把回执顶到眼前时，人物块整块被推到视野之上，
+  // 回执里只写「他」就没人知道说的是谁。标签位改画这个人的名字（与人物块同一取法 p.called），
+  // 不新增一行、不依赖人物块在不在视野里。
+  box.innerHTML=`
+    <div class="after">
+      <div class="stamp" style="border-color:rgba(217,164,65,.5);color:#b07a22">第 ${DATA.day+3} 天</div>
+      <div class="row lead" style="border-top:1px dashed var(--card-line);margin-top:10px"><div class="lbl">${esc(p.called)}</div><div class="val"><b>${kind}</b>：${esc(text)}</div></div>
+      ${spanRow}
+      <div class="row"><div class="lbl">这块地</div><div class="val">${landLine}</div></div>
+      <div class="row" style="border:0"><div class="lbl">你</div><div class="val" style="opacity:.6">${youLine}</div></div>
+      <div class="nextrow">
+        ${canHelp?`<div class="relink prim"><button id="again0" type="button">${dup?'帮他一次':'再帮一次'}</button></div>`:''}
+        <div class="relink"><button id="back0">回到今天</button></div>
+        ${canBook?`<div class="tkt"><button id="bk2" type="button">看册子</button></div>`:''}
+      </div>
+    </div>`;
+  const pt=document.getElementById('posTag');
+  if(pt) pt.textContent='积极度 '+pb.next;
+  document.getElementById('back0').onclick=()=>openRegion(DATA.regions.findIndex(x=>x.id===r.id));
+  // 「再帮一次」＝真动作，不是换句话：先把这一页从三天回访退回今天（天数、标签、记忆行、未了的事
+  // 都经过 setViewDay(0) 归位），再跑和今天那排按钮同一条 act('help')——回执、积极度、票三处留痕照旧。
+  // 若不先归位，回执会写「第 685 天」而顶栏与标签仍是 688，同屏两个天数（第 82 c 那族）。
+  const ag=document.getElementById('again0');
+  if(ag) ag.onclick=()=>{ setViewDay(0); act('help',r,p); };
+  const bk2=document.getElementById('bk2');
+  if(bk2) bk2.onclick=()=>openBook(bk2);
+  revealAfter();
+}
+
+/* 回到地球。键盘从九块地列表进来的人，焦点还回那一颗——否则焦点起点留在已 inert 的面板里，
+   Tab 先落到 BODY 上（等于要盲按两下才找得到入口，第 54 轮实测）。鼠标进来（kbOrigin=-1）不抢焦点，
+   列表也不会因为程序性聚焦就弹出来（展开条件是 :has(:focus-visible)，不是 :focus-within）。
+   出口只有一个：按钮与 Esc 走同一条，免得两处各写一份、日后又走岔（第 76 轮 a：Esc 曾完全不理面板）。 */
+function closePanel(){
+  clearInterval(ecTimer);ecTimer=null;sel=null;zTarget=1;
+  setViewDay(0);   // 回到地球＝回到今天
+  const from=kbOrigin; kbOrigin=-1;
+  panelA11y(false);syncCx();document.body.classList.remove('pdayneed');document.body.classList.remove('pmore');fitBars();
+  document.body.classList.remove('rtight','leadstick','pack1','pack2','pack3');   // 面板关了，回执的收起级与粘住态一并退役（第 114 轮）
+  document.body.classList.remove('rfold');   // 往事的折叠跟着回执走（第 116 轮）
+  syncKbTop();   // 面板开着时 .seg 是 display:none，量不到；关回来重新落位一次
+  if(from>=0){const b=document.querySelector(`#kbList button[data-i="${from}"]`);if(b) b.focus({preventScroll:true});}
+}
+document.getElementById('back').onclick=closePanel;
+// Esc 关面板：只在面板开着时接管（关着时不拦浏览器默认），输入法组字中也不拦——那是要取消候选词
+addEventListener('keydown',(e)=>{
+  if(e.key!=='Escape'&&e.key!=='Esc') return;
+  if(e.isComposing||e.keyCode===229) return;
+  if(!panel.classList.contains('on')) return;
+  e.preventDefault();
+  closePanel();
+});
+
+/* 顶栏的「第 N 天」被面板压住时，才在面板头部补一个（竖屏矮机 ≤645 的抽屉从 y=8 起，必然压住）。
+   判据是两块矩形相交，不写死断点——面板位置以后再变也不会各说各话 */
+const pdayEl=document.getElementById('pday'), topEl=document.querySelector('.top');
+function syncPday(){
+  if(!panel.classList.contains('on')){document.body.classList.remove('pdayneed');return;}
+  const p=panel.getBoundingClientRect(), t=topEl.getBoundingClientRect();
+  const covered=!(p.bottom<=t.top||t.bottom<=p.top||p.right<=t.left||t.right<=p.left);
+  document.body.classList.toggle('pdayneed',covered);
+}
+// 先定动作排的归属、再算往事的放开条数、最后让越界块整块退场：三步有先后（fitToday 内部按这个顺序）
+/* 改视口后要再排一次（第 124 轮）：resize 事件里那一刻的盒子还是旧高度（实测 1600×1000→1440×900，
+   处理时 body.clientHeight 仍按 1000 高算，往事按 626 判"放得下"，布局落到 548 之后标签就压回下沿上，
+   而这条线此后不再重算，屏上留半排药丸）。下一帧盒子已是新高度，再跑一遍就收敛（实测手动 fitToday 一次即 17.6px）。
+   只补 fitToday/syncMore，其余同步各自按需；rAF 不触发 resize，不会自激。 */
+addEventListener('resize',()=>{fitToday();syncPday();syncMore();syncStack();packFit();syncTight();fitBars();syncKbTop();scheduleRecallSync();
+  requestAnimationFrame(()=>{fitToday();syncMore();});});
+// 跨档位（桌面 ↔ 窄屏/横屏页脚）时也要把动作排搬回/搬出页脚，不能只在开区那次归位
+if(footMQ.addEventListener) footMQ.addEventListener('change',()=>{fitToday();syncMore();syncPday()});
+else if(footMQ.addListener) footMQ.addListener(()=>{fitToday();syncMore();syncPday()});
+
+function setTheme(t){
+  theme=t; try{localStorage.setItem('sw_theme',t)}catch(e){}
+  document.body.classList.toggle('night', t==='night');
+  // 顶栏与面板头部两处开关同源：一处点了，另一处跟着亮
+  // aria-pressed 是读屏唯一能拿到的"当前是哪一态"（本机 Chrome 的 aria-current 不进 AX 树，第 43 轮实测）
+  document.querySelectorAll('[data-theme]').forEach(b=>{
+    const on = b.dataset.theme===t;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+  });
+}
+document.querySelectorAll('[data-theme]').forEach(b=>{b.onclick=()=>setTheme(b.dataset.theme)});
+
+document.getElementById('pop').textContent=DATA.population;
+document.getElementById('rc').textContent=DATA.regions.length;
+fitBars();
+setViewDay(0);   // 静态区页仍是今天：天数、面板头部、标签页标题同一个数
+
+(function(){
+  if(/[?&]still=1/.test(location.search)) document.body.classList.add('still');
+  const m=/[?&]r=([A-Za-z0-9]+)/.exec(location.search);
+  if(m){
+    const i=DATA.regions.findIndex(r=>String(r.id).toUpperCase()===m[1].toUpperCase());
+    if(i>=0) setTimeout(()=>{
+      openRegion(i);
+      const r=DATA.regions[i], p=r.person;
+      const a=/[?&]act=(help|ask|mark)/.exec(location.search);
+      if(a && p) act(a[1],r,p);
+      if(/[?&]ret=1/.test(location.search) && p) returnVisit(r,p);
+    },150);
+  }
+  if(/[?&]theme=night/.test(location.search)) setTheme('night');
+  else setTheme(theme);
+  // ?last=1 只是调试钩子：种一份"旧档"样本（无 kind，用来验第四档「上次」）——
+  // 以前无条件写，一条带参数的链接就能把玩家真实的上次动作清成「复核 · 530」（第 69 轮移交、第 71 轮修）。
+  // 只在没有可读存档时才种，已有存档一律不动。
+  if(/[?&]last=1/.test(location.search) && !readRecall()){
+    try{localStorage.setItem('silicon_last',JSON.stringify({rid:'R03',name:'复核 · 530',day:DATA.day}))}catch(e){}
+  }
+  renderRecall();
+})();
+
+frame();
+</script>
+</html>
