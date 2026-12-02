@@ -149,10 +149,13 @@ if (fs.existsSync(STOP)) { log({ event: 'skip', reason: 'stopped' }); process.ex
 
 // ── 护栏 1：单飞锁 ──
 if (fs.existsSync(LOCK)) {
+  let alive = false;
   try {
     const lk = JSON.parse(read(LOCK));
+    if (lk.pid) { try { process.kill(lk.pid, 0); alive = true; } catch { alive = false; } }
     const age = (Date.now() - new Date(lk.ts).getTime()) / 60000;
-    if (age < 120) { process.exit(0); }
+    // 进程活着且锁未过期 → 让路；否则视为死锁，接管
+    if (alive && age < 120) process.exit(0);
   } catch { }
   fs.rmSync(LOCK, { force: true });
 }
