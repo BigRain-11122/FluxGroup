@@ -275,5 +275,23 @@
 - 数据面：不新增存储通道，订单表仍由 M12 订单板维护；筛选状态只活在 `UI.orderFilters`，不写 localStorage、不写地块 JSON
 - 契约：`plot.schema.json` / `assets.registry.json` 零改动（既有字段零删除零收紧）
 - 测试：`test/unit/plot-order-board.mjs` 4 组断言（缺口列表与筛选、赏格汇总与自检、一键领单、页面接线与契约），`test/run-all.mjs` 自动扫描
-- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M16 状态待 judge PASS 后由自动席翻 done
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M16 状态待 judge PASS 后由自动席翻 done\n
+## 阶段六：地基 / 资产 / 打磨（2026-12-02 排）
 
+| ID | 模块 | 依赖 | 状态 | 验收标准 |
+|---|---|---|---|---|
+| M37 | 资产：4 件体素入库 + 图集重打包 | M1 | todo | registry 补 art{w,h,anchor}，render-voxel 重出 atlas；断言：atlas.json 覆盖≥8 件且 checkpoint 绿 |
+| M38 | 资产：相机对照图（56° vs 40°）定视角 | M37 | todo | 同一批模型两种 pitch 各出一张 sheet；断言：两张图存在 + PROCESS-LEDGER 记一行决策 |
+| M39 | 生成器：cli/gen-plot.mjs 单块生成 | M1 | todo | --seed/--at/--out/--check；断言：同 seed 字节一致 + 过机检 |
+| M40 | 生成器：区域 manifest + 2×2 扇区 shard | M39 | todo | 按 streamer 扇区切分；断言：每块在 manifest 恰好出现一次 |
+| M41 | 生成器：--resume 断点续跑 | M40 | todo | 每 shard 写 .state.json，tmp→rename 原子写；断言：中断后续跑 hash 与不间断一致 |
+| M42 | 契约：schema 子集校验（required/additionalProperties/enum/maximum） | M1 | todo | validate-plot 先过 schema 再跑规则；断言：3 条坏例变红 |
+| M43 | 契约：origin 唯一 + 64 网格重叠即错（J204） | M2 | todo | 断言：同 origin、重叠坐标各一条 bad 用例 |
+| M44 | 判据：run-all 输出 .results.json，judge 只读它 | M2 | todo | 断言：删一条用例后 judge 必红（不再靠正则读中文） |
+| M45 | UI：抽 core-pure.js（roomDoorZones/roomFreeAt/snapshot/canPlace） | M3 | todo | 断言：node 侧可直接测房间门净空与撤销快照（≥5 条） |
+| M46 | UI：手持/选中收敛为 selectReducer | M45 | todo | 断言：hold/pickObject/cancel 三态互斥（≥3 条） |
+| M47 | 无障碍：卡片/边/配色改 button + canvas tabindex + 模态焦点锁 | M3 | todo | 断言：Tab 可完成选件与放置（人工 checklist 1 条 + DOM 结构断言） |
+| M48 | 触屏：pointerup 放置 + 双指缩放 + 820px 抽屉化 | M3 | todo | 断言：390px 宽不塌（截图）+ 多指不落件（isPrimary 已有，补 8px 阈值） |
+| M49 | 持久化：自建资产 dataURL 随存档回灌 | M7 | todo | 断言：刷新后自建资产与其摆件仍在 |
+| M50 | 性能：首屏 fit 去重 + 渐变移 CSS | M3 | todo | 断言：首屏 draw ≤2 次（打点计数） |
+| M51 | 流程：meta-retro + pin 接进 LoopGuard（每 5 轮自动复盘） | M2 | todo | 断言：R30 自动产出 META-RETRO-R30.md |
