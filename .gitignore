@@ -418,3 +418,14 @@ cph4/fleet/INCREMENT-STATUS.md
 
 # 2026-12-02 日志不进版本库（单个日志曾被提交 1200+ 次，纯噪音）
 *.log
+
+# === 2026-12-02 bm-c 对齐后补：B 区（仓内本地）兜底（传家宝=视觉工位） ===
+# 依据 cph4/fleet/FILE-MANAGEMENT-v1.md 三区制：媒体产物/模型权重/过程件只留本机，不提交。
+media/
+cph4/fleet/selfmedia/panel/**/_work/
+cph4/fleet/mv0001-handover/**/panel/
+cph4/fleet/mv-album-001-jay/cpu-qc/**/*.mp4
+cph4/fleet/selfmedia/logs/
+
+cph4/fleet/mv-album-001-jay/*.jsonl
+cph4/fleet/selfmedia/**/*.mp4
