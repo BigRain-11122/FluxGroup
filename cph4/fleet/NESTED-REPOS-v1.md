@@ -9,10 +9,10 @@
 
 | 路径 | 远程 | 分支 | 脏文件 | 未推送 | 判读 |
 |---|---|---|---|---|---|
-| `life/BigLife` | `BigRain-11122/Biglife.git` | main | **61** | **1274** | **最危险**：人口生产线，1274 个提交只在本机；盘一坏全没 |
-| `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll` | **本地路径** `...\vacuum-hero-cloud-mirror.git` | main | **419** | **1142** | **伪远程**：所谓 mirror 就在同一个盘上，等于没有备份 |
-| `compute/BigCompute` | `BigRain-11122/BigCompute.git` | main | 0 | 1 | 正常，等一次推送 |
-| `domain/BigDomain` | `BigRain-11122/BigDomain.git` | main | 0 | 1 | 正常，等一次推送 |
+| `life/BigLife` | `BigRain-11122/Biglife.git` | main | **55** | **领先 1,277 / 落后 27,955** | **P0 分叉**：本机与远端各长各的，人口数据两条历史 |
+| `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll` | **本地路径** `...\vacuum-hero-cloud-mirror.git` | main | **419** | **1,142** | **伪远程**：所谓 mirror 在同盘，等于没有备份 |
+| `compute/BigCompute` | `BigRain-11122/BigCompute.git` | main | 0 | 领先 1 / 落后 344 | 本机是过时镜像，别从它推 |
+| `domain/BigDomain` | `BigRain-11122/BigDomain.git` | main | 0 | 领先 1 / 落后 2,467 | 同上 |
 | `quant/bigmoney` | `BigRain-11122/BigMoney.git` | main | 0 | 落后 75 | 需要先 pull |
 
 ## 二、第三方克隆（25）——vendor，只读，不进主仓
@@ -37,11 +37,18 @@ tick-stock-panel、vectorbt、Vibe-Trading、vnpy（共 28 个目录，含少量
 
 ## 四、必须立刻处理的（按风险排序）
 
-1. **BigLife 1274 个未推送提交** —— 这是人口数据，丢了就重建不出来。下一步：`git -C life/BigLife push origin main`，并在推送前后各记一次 `rev-list` 数字。
-2. **GimmeAll 的伪远程** —— 远程指向同盘目录，必须换成 GitHub 仓或异地路径；1142 个未推送提交同样是单点。
+0. **BigLife 历史分叉（P0，禁止自动处理）**：本机落后 27,955、领先 1,277。
+   说明至少有两个活写入者在往同一个 `Biglife.git` 长历史，且**已经分叉**。
+   代码分叉可以 rebase，**人口数据分叉不行**——合并语义要人定（谁的人口是真、编号冲不冲突、记忆链怎么接）。
+   处置顺序（未执行，等裁决）：
+   ① 先确认另一侧是谁（另一台机 / 另一个 worktree），记下它的 `rev-parse`；
+   ② **冻结一侧**（停其 OSLoop），只留一侧产；
+   ③ 以冻结侧为基线，把另一侧增量按人判规则并进来；
+   ④ 合并后双向核对人口总数、户籍数、事件数三个数，缺一不算完。
+1. **GimmeAll 的伪远程** —— 远程指向同盘目录，必须换成 GitHub 仓或异地路径；1,142 个未推送提交同样是单点。
+2. **BigCompute / BigDomain 本机是过时镜像** —— 不要从本机推（会制造第二分叉），要推先 `pull --rebase` 并确认自己的 1 个提交是不是废案。
 3. **quant/bigmoney 落后 75** —— 先 `pull --ff-only`，别直接推。
-4. **BigCompute / BigDomain 各 1 个未推送** —— 顺手推掉。
-5. **shangqi8838 空仓遗骸** —— 删除。
+4. **shangqi8838 空仓遗骸** —— 删除。
 
 ---
 
