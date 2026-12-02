@@ -132,6 +132,43 @@
       <div id="ringList" class="ring-list"></div>
     </div>
 
+    <div class="panel-title">时间线 / 前任痕迹</div>
+    <div class="timeline">
+      <div class="row">
+        <button id="btnTraceToggle">隐藏痕迹</button>
+        <span id="traceStats" class="trace-stats">还没有前任痕迹</span>
+      </div>
+      <div id="timelineList" class="timeline-list">还没有记录</div>
+    </div>
+
+    <div class="panel-title">门牌 / 访客</div>
+    <div class="doorplate">
+      <div class="door-summary" id="doorSummary">未挂牌</div>
+      <div class="row">
+        <input id="doorNo" placeholder="门牌号（空=地块号）" maxlength="12">
+        <button id="btnStamp" class="primary">挂牌</button>
+      </div>
+      <div class="row">
+        <button id="btnVisit">我到访了</button>
+        <span id="visitCount" class="visit-count">访客 0</span>
+      </div>
+      <div class="row">
+        <input id="msgText" placeholder="留一句给下一位…" maxlength="120">
+        <button id="btnLeave">留言</button>
+      </div>
+      <div id="msgList" class="msg-list">还没有留言</div>
+    </div>
+
+    <div class="panel-title">订单板</div>
+    <div class="orders">
+      <div class="row">
+        <button id="btnOrderScan" class="primary">重扫开单</button>
+        <button id="btnOrderClaim">领一单</button>
+        <span id="orderStats" class="order-stats">—</span>
+      </div>
+      <div id="orderList" class="order-list">还没有订单 · 点「重扫开单」</div>
+    </div>
+
     <div class="panel-title">四边接口</div>
     <div id="edges" class="edges"></div>
 
@@ -170,12 +207,18 @@
 
 <script src="js/core.js"></script>
 <script src="js/plot-history.js"></script>
+<script src="js/plot-timeline.js"></script>
 <script src="js/plot-portal.js"></script>
+<script src="js/plot-version.js"></script>
+<script src="js/plot-distribution.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/asset-pipeline.js"></script>
 <script src="js/render.js"></script>
 <script src="js/rules.js"></script>
 <script src="js/submit-flow.js"></script>
+<script src="js/plot-check-service.js"></script>
+<script src="js/plot-doorplate.js"></script>
+<script src="js/plot-orders.js"></script>
 <script src="js/edit.js"></script>
 <script src="js/world-tiles.js"></script>
 <script src="js/world-view.js"></script>

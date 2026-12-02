@@ -465,6 +465,32 @@
       }
     }
 
+    // M13 前任痕迹：别人的施工动作留一枚淡印记（位置由年轮哈希确定性摆出，不落盘）
+    if (U.plotTimeline && Array.isArray(U.state.traces) && U.state.traces.length) {
+      const Ct = U.CELL_M;
+      ctx.save();
+      for (const t of U.state.traces) {
+        const p = project((t.x + 0.5) * Ct, 0.05, (t.z + 0.5) * Ct);
+        if (!p) continue;
+        ctx.globalAlpha = t.fresh ? 0.85 : 0.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(10,14,20,.55)';
+        ctx.fill();
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = t.tone;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = t.tone;
+        ctx.font = '9px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(t.author || '?').slice(0, 1), p.x, p.y + 0.5);
+      }
+      ctx.restore();
+    }
+
     // M8-2 入口：房间门锚到建筑外墙，传送门按目的地配色（世界紫 / 他地蓝 / 本域黄 / 非法红）
     if (U.plotPortal && typeof U.plotPortal.plotEntries === 'function') {
       const pidEl = document.getElementById('plotId');

@@ -139,6 +139,35 @@
         }
       }
     },
+    "doorplate": {
+      "type": "object",
+      "description": "门牌与访客（M11）：门牌号、访客计数、留言簿；可选字段，旧地块无需迁移",
+      "additionalProperties": false,
+      "properties": {
+        "no": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]{1,12}$",
+          "description": "门牌号；缺省取地块号 p-XXXX 的后四位"
+        },
+        "visits": { "type": "integer", "minimum": 0, "description": "访客计数，只增不减" },
+        "book": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "留言簿：append-only，超出只裁最旧",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "author", "at", "text"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^m-[0-9]{4,}$", "description": "留言序号，如 m-0001" },
+              "author": { "type": "string", "minLength": 1, "maxLength": 24 },
+              "at": { "type": "integer", "minimum": 0, "description": "毫秒时间戳" },
+              "text": { "type": "string", "minLength": 1, "maxLength": 120 }
+            }
+          }
+        }
+      }
+    },
     "extensions": {
       "type": "object",
       "description": "第三方扩展位（S011 允许）"

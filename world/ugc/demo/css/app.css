@@ -185,6 +185,21 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
 .ring-row em{color:var(--dim);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ring-empty{font-size:10.5px;color:var(--dim);line-height:1.6;padding:2px 0}
 
+/* 时间线 / 前任痕迹（M13） */
+.timeline{display:flex;flex-direction:column;gap:6px}
+.timeline .row{margin:0;align-items:center}
+.trace-stats{font-size:10.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timeline-list{max-height:210px;overflow:auto;background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:5px 8px;font-size:10.5px;line-height:1.55}
+.tl-day{color:#a8f3ee;font-weight:600;padding:4px 0 2px;border-top:1px solid #1a2530}
+.tl-day:first-child{border-top:0;padding-top:0}
+.tl-session{color:var(--dim);font-size:10px;padding:1px 0 2px}
+.tl-row{display:flex;gap:6px;align-items:baseline;padding:2px 0 2px 6px;
+  border-left:1px solid #22303d}
+.tl-row b{color:var(--dim);font-weight:500;flex:0 0 auto}
+.tl-row em{color:#efcf3f;font-style:normal;flex:0 0 auto}
+.tl-row span{color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 /* 门 / 传送门（M8-2） */
 .portal-panel{display:flex;flex-direction:column;gap:6px}
 .portal-panel .row{margin:0}
@@ -199,4 +214,35 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
 .portal-row b{font-weight:600;flex:0 0 auto}
 .portal-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .portal-row.bad{color:var(--err)}
+
+.doorplate{display:flex;flex-direction:column;gap:6px}
+.door-summary{font-size:11px;color:var(--txt);background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:6px 8px;line-height:1.5;word-break:break-all}
+.doorplate .row{margin:0}
+.doorplate .row input{flex:1;min-width:0;font-size:12px}
+.visit-count{font-size:11px;color:var(--dim);flex:0 0 auto;align-self:center;padding:0 4px}
+.msg-list{max-height:140px;overflow:auto;background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:6px 8px;font-size:10.5px;color:var(--dim);line-height:1.6}
+.msg-row{display:flex;gap:6px;align-items:baseline;padding:2px 0;border-bottom:1px dashed #1a2530}
+.msg-row:last-child{border-bottom:0}
+.msg-row b{color:#a8f3ee;font-weight:600;flex:0 0 auto}
+.msg-row em{color:var(--dim);font-style:normal;flex:0 0 auto}
+.msg-row span{color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 订单板（M12） */
+.orders{display:flex;flex-direction:column;gap:6px}
+.orders .row{margin:0}
+.order-stats{font-size:10.5px;color:var(--dim);margin-left:auto;align-self:center;padding:0 4px}
+.order-list{max-height:150px;overflow:auto;background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:4px 8px;font-size:10.5px;color:var(--dim);line-height:1.6}
+.order-row{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #1a2530}
+.order-row:last-child{border-bottom:0}
+.order-row b{color:#ffd479;font-weight:600;flex:0 0 auto}
+.order-row.claimed b{color:#b48cff}
+.order-row .order-target{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;color:var(--txt)}
+.order-act{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line2);border-radius:5px;
+  color:var(--txt);font-size:10px;padding:1px 6px;cursor:pointer}
+.order-act:disabled{opacity:.55;cursor:default}
+
 

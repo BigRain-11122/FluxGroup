@@ -56,6 +56,22 @@
   W.plotIndexFromId = S.plotIndexFromId;
   W.tileAtScreen = S.tileAtScreen;
 
+  // M11：世界视图跳转的纯换算——格位 ↔ 地块编号，真正的切换由 UI.jumpToPlot 收口
+  W.jumpTarget = function (i, j) {
+    const gi = Math.floor(Number(i));
+    const gj = Math.floor(Number(j));
+    if (!isFinite(gi) || !isFinite(gj) || gi < 0 || gj < 0 || gi >= GRID || gj >= GRID)
+      return { ok: false, i: -1, j: -1, id: '' };
+    return { ok: true, i: gi, j: gj, id: T.tileId(gi, gj) };
+  };
+
+  W.jumpToPlotId = function (id) {
+    const pid = typeof id === 'string' ? id.trim() : '';
+    const idx = S.plotIndexFromId(pid);
+    if (idx < 0) return { ok: false, i: -1, j: -1, id: '' };
+    return { ok: true, i: idx % GRID, j: Math.floor(idx / GRID), id: pid };
+  };
+
   W.planScene = function (camera, vw, vh, opts) {
     const c = camera || S.fitWorld(null, vw, vh);
     return S.buildScene(c, vw, vh, opts);
@@ -156,6 +172,27 @@
       cam = S.centerOnTile(cam, hit.i, hit.j);
       W.draw();
       if (U && U.ui && U.ui.toast && T) U.ui.toast('已居中 ' + T.tileId(hit.i, hit.j));
+    });
+
+    // M11：双击地块 = 跳转到那块地；双击空白 = 收起世界视图
+    cv.addEventListener('dblclick', function (e) {
+      const rect = rectOf();
+      const hit = S.tileAtScreen(ensureCamera(rect), e.clientX - rect.left, e.clientY - rect.top, rect.width, rect.height);
+      if (!hit.inside) {
+        W.show(false);
+        const btn = document.getElementById('btnWorld');
+        if (btn) btn.textContent = '世界视图';
+        if (U && U.ui && U.ui.toast) U.ui.toast('已收起世界视图');
+        return;
+      }
+      const id = T.tileId(hit.i, hit.j);
+      if (U && U.ui && U.ui.jumpToPlot) {
+        U.ui.jumpToPlot(id);
+      } else {
+        cam = S.centerOnTile(cam, hit.i, hit.j);
+        W.draw();
+        if (U && U.ui && U.ui.toast) U.ui.toast('已跳转 ' + id);
+      }
     });
 
     cv.addEventListener('wheel', function (e) {
@@ -322,6 +359,15 @@
       ctx.font = '12px "Segoe UI","Microsoft YaHei",sans-serif';
       ctx.fillStyle = 'rgba(79,227,220,.92)';
       ctx.fillText(T.tileId(i, j), x + 3, y - 5);
+
+      // M11：当前地块门牌（号 / 访客 / 留言），放得下才画
+      const DP = U && U.plotDoorplate;
+      if (DP && U.state && U.state.doorplate) {
+        const info = DP.plate({ id: W.currentPlotId(), doorplate: U.state.doorplate });
+        ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
+        ctx.fillStyle = 'rgba(196,214,230,.88)';
+        ctx.fillText(info.label + ' · 访客 ' + info.visits + ' · 留言 ' + info.messages, x + 3, y + 15);
+      }
     }
   }
 

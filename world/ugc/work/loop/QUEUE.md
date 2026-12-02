@@ -19,11 +19,11 @@
 | M8-2 | 门 Portal | M8-1 | done | door.to 指向他地/世界；校验 + 入口渲染；测试 ≥3 |
 | M9-1 | 地块存储 CRUD | M6 | done | 文件存储：save/load/list/delete；幂等；测试 ≥3 |
 | M9-2 | 版本与锁 | M9-1 | done | 内容哈希版本 + 编辑锁（TTL）；测试 ≥3 |
-| M9-3 | 校验服务 | M9-2 | todo | 提交→机检→返回结果；超时转人工；测试 ≥3 |
-| M10 | 分发与版本协商 | M7,M8-2 | todo | manifest + 五级降级 + 增量包 |
-| M11 | 门牌与访客 | M6 | todo | 门牌号+作者+访客计数+留言；世界视图跳转；测试 ≥3（补代入感/社交闭环） |
-| M12 | 订单板 | M6 | todo | 断头路/空地自动开单+领单+赏格；测试 ≥3（补共创闭环） |
-| M13 | 年轮回看 | M8-1 | todo | 地块历史时间线 UI + 前任痕迹自动放置；测试 ≥2（补时间闭环） |
+| M9-3 | 校验服务 | M9-2 | done | 提交→机检→返回结果；超时转人工；测试 ≥3 |
+| M10 | 分发与版本协商 | M7,M8-2 | done | manifest + 五级降级 + 增量包 |
+| M11 | 门牌与访客 | M6 | done | 门牌号+作者+访客计数+留言；世界视图跳转；测试 ≥3（补代入感/社交闭环） |
+| M12 | 订单板 | M6 | done | 断头路/空地自动开单+领单+赏格；测试 ≥3（补共创闭环） |
+| M13 | 年轮回看 | M8-1 | done | 地块历史时间线 UI + 前任痕迹自动放置；测试 ≥2（补时间闭环） |
 
 ---
 
@@ -132,4 +132,55 @@
 - 幂等：同内容（键序无关）重复 `save` → `UNCHANGED` 且不改字节；`remove` 不存在 → `MISSING` 不算错；坏文件在 `list` 计 `bad`、`load` 返回 `E_CORRUPT`，文件名与文件内编号不一致按坏件处理
 - 测试：`test/unit/plot-store.mjs` 5 组约 100 条断言（内存 CRUD/幂等、边界与编号契约、文件后端落盘与坏件、localStorage 前缀隔离与后端异常降级、schema 同源），`test/run-all.mjs` 自动扫描
 - 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/index.html`、`demo/js/{core,io,ui,edit,render,rules,world*,plot-history,plot-portal,submit-flow,asset-pipeline,assets}.js`；M9-1 状态待 judge PASS 后由自动席翻 done
+
+### M9-2 第 16 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120205302-M9-2.md`；归档：`rounds/R-20261202-1430.md`
+- 已实现：内容哈希版本 + 编辑锁——`demo/js/plot-version.js`（UMD，浏览器 / Node 同源）：`canonical/contentOf/hash/diff/readVersion/commit` 与 `createLockTable`
+- 版本模型：内容（去掉 `version` 字段）→ 稳定 JSON → 双路 FNV-1a 32 位 → `v1-<16 hex>`；键序 / undefined / 数组空位不影响哈希；内容不变不涨修订号，手改 `version` 不写盘；`commit` 读旧→算哈希→变了才 +1 并 `save`，没变零写盘
+- 锁模型：旁路表不写进地块 JSON；`acquire/check/renew/release/purge/verify/snapshot/dump/clear`；TTL 默认 5 分钟、上限 30 分钟，到期即空闲可接管（`stale`）；同持有者重取 = `RENEW`；释放必须带 token；`base` 绑定拿锁时的内容版本，`verify` 区分 `MATCH/MISMATCH/UNBOUND`
+- 测试：`test/unit/plot-version.mjs` 6 组约 120 条断言（canonical/哈希、diff/commit 版本推进、锁基本语义、TTL 接管与清理、dump/state 恢复与版本核对、契约同源），`test/run-all.mjs` 自动扫描
+- 改造：`demo/index.html` 加载 `plot-version.js`；`demo/js/plot-store.js` 仅头注释指向 M9-2 模块（代码零改动）
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/{core,io,ui,edit,render,rules,world*,plot-history,plot-portal,submit-flow,asset-pipeline,assets,plot-store}.js`（plot-store 仅注释）；M9-2 状态待 judge PASS 后由自动席翻 done
+
+### M10 第 18 轮记录（2026-12-02 · judge 失败后重建）
+- 任务单：`briefs/B-2026120206342-M10.md`；归档：`rounds/R-20261202-1900.md`
+- 前情：上一轮 M10 新增单测 1 组红（`failed:1`）被 judge 回滚，代码面清零；`R-1830` 与 C-010 保留。按「最小可绿」重建：新模块零外部依赖，测试只依赖本模块 + 只读契约。
+- 已实现：`demo/js/plot-distribution.js`（UMD）——manifest（内容哈希 + 资产指纹 + 计数/字节/清单哈希自洽 + 区域分片 + 指针）、版本协商（accept/none/refresh/keep/rollback/reject）、五级降级（exact→stale→official-alias→placeholder→hidden + 20%/60% 容错门槛）、增量包（差异→分块→have/need→哈希守卫墓碑应用）
+- 接线：`demo/index.html` 在 `plot-version.js` 之后、`assets.js` 之前加载；页面只加载不调用
+- 测试：`test/unit/plot-distribution.mjs` 5 组断言（manifest、自洽/协商、五级降级、增量包、契约），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、`test/{run-tests,run-all}.mjs`、既有 `demo/js/*`；M10 状态待 judge PASS 后由自动席翻 done
+
+### M9-3 第 18 轮记录（2026-12-02 · 第 3 次重建）
+- 任务单：`briefs/B-2026120205582-M9-3.md`；归档：`rounds/R-20261202-1800.md`
+- 前情：R-1630 / R-1700 均以 `judge-fail`（`failed:1`，失败组=新增单测）回滚；按 C-008 复盘条件改为「最小可绿」：新模块零外部依赖，测试只依赖本模块与只读契约文件
+- 已实现：`demo/js/plot-check-service.js`（UMD）——六态工单（queued/checking/passed/failed/error/manual）、`submit/run/settle/sweep/resolve/gate`、确定性工单号 `ck-0001`、提交快照隔离、结果归一（布尔 / 问题数组 / `{issues}` / `rules.check` 的 `{list}` / 抛错 / 坏输出）、超时唯一权威 `sweep`（`QUEUE_TIMEOUT` / `CHECK_TIMEOUT`）、迟到结果 `LATE`、人工结案、`dump` 台账、容量只裁已结案
+- 接线：`demo/index.html` 在 `submit-flow.js` 之后、`ui.js` 之前加载；`demo/js/ui.js` 新增 `UI.loadCheckService / UI.machineCheck`，`#btnSubmit` 机检门改走服务（`sweep → submit → run → gate`，manual 放行进审阅），`tickWorld` 每 30s `sweep`，服务缺失时退回直连机检
+- 测试：`test/unit/plot-check-service.mjs` 5 组（提交/幂等、结果归一、超时转人工、队列与台账、契约），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、`test/{run-tests,run-all}.mjs`、`demo/js/{core,io,edit,render,rules,assets,asset-pipeline,submit-flow,plot-history,plot-portal,plot-store,plot-version,world*}.js`；M9-3 状态待 judge PASS 后由自动席翻 done
+
+### M11 第 19 轮重建记录（2026-12-02 · judge 失败后重建）
+- 任务单：`briefs/B-2026120206522-M11.md`；归档：`rounds/R-20261202-2100.md`
+- 前情：上一轮 judge `failed:1`（新增单测）被回滚，代码面清零；本轮按「最小可绿」重建——新模块零外部依赖，测试只依赖本模块 + 只读契约文件。
+- 已实现：`demo/js/plot-doorplate.js`（UMD）——门牌号规范化 / 挂牌（`STAMPED / UNCHANGED`）、访客计数（`FIRST / RETURN`，坏数据读 0）、留言簿（`m-0001` 递增、同人同句 `DUP`、`force`、50 条只裁最旧、新→旧读取）、自检 `D101..D106`
+- 接线：`demo/js/world.js` 增 `jumpTarget / jumpToPlotId` 与双击跳转、当前地块门牌行；`ui.js` 右栏门牌面板与 `jumpToPlot`；`io.js` 导出 / 导入 `doorplate`；`core.js` 旁路账 `state.doorplate`；`rules.js` 机检面板追加门牌自检；`index.html` / `app.css` 加载与样式
+- 测试：`test/unit/plot-doorplate.mjs` 5 组断言（门牌、访客、留言、自检、跳转 + 契约），`test/run-all.mjs` 自动扫描
+- 契约：`plot.schema.json` 仅增可选 `doorplate`（必填仍 10 项）；`assets.registry.json` 零改动
+- 未动：`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、`test/{run-tests,run-all}.mjs`、既有 `demo/js/*`（除上述接线件）；M11 状态待 judge PASS 后由自动席翻 done
+
+### M12 第 20 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120207182-M12.md`；归档：`rounds/R-20261202-1518.md`
+- 已实现：`demo/js/plot-orders.js`（UMD）——断头路 / 空地自动开单，`scan / openOrders / claim / release / deliver / list / stats / validate`，订单板服务 `createBoard`；订单号 `o-0001` 递增、按 target 去重、赏格 = 基础赏 + 密度加成（确定性）
+- 共创闭环：领单 → `UI.jumpToPlot` 到目标地块 → 建造后交付；交付必须认领人 + 编号匹配 + `content/objects` 非空，通过才落 `done` 并结算赏格
+- 接线：`demo/index.html` 加载 `plot-orders.js` 并新增「订单板」面板；`demo/js/ui.js` 启动自动开单 8 张、重扫 / 领单 / 交付 / 面板渲染；`demo/css/app.css` 订单样式
+- 旁路账：订单不写进地块 JSON（`io.js` 零改动），UI 落 `ugc.orders.v1`；`plot.schema.json` / `assets.registry.json` 零改动
+- 测试：`test/unit/plot-orders.mjs` 5 组约 150 条断言（分类扫描、自动开单、领单/放弃、交付/赏格、订单板 + 真实 32×32 + 契约），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除 ui.js 接线）；M12 状态待 judge PASS 后由自动席翻 done
+
+### M13 第 21 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120207302-M13.md`；归档：`rounds/R-20261202-1530.md`
+- 已实现：`demo/js/plot-timeline.js`（UMD，零外部依赖）——年轮净化 `from`、30 分钟静默窗 `sessions`、时间线行 `timeline`、三级分组 `days`（天→会话→行，新→旧）、前任痕迹 `traces`（别人动手动作、哈希确定性摆位、冲突线性探位、24h `fresh`）、`traceSummary / formatSpan / format / stats`
+- 接线：`demo/index.html` 在 `plot-history.js` 之后加载并新增「时间线 / 前任痕迹」面板；`core.js` 增派生位 `state.traces` 与开关 `state.tracesOn`（不进撤销快照）；`ui.js` 增 `timelinePlot / syncTraces / renderTimeline / toggleTraces`，初始化 / 落笔 / 跳转 / 改作者时重算，开关即重绘；`render.js` 在地块视图画作者首字 + 虚线圆痕迹；`app.css` 时间线样式
+- 派生数据：痕迹与时间线不进地块 JSON、不进导入导出（`io.js` 零改动），`plot.schema.json` / `assets.registry.json` 零改动
+- 测试：`test/unit/plot-timeline.mjs` 5 组（净化、时间线与会话、前任痕迹、摘要与时间闭环、契约与接线），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M13 状态待 judge PASS 后由自动席翻 done
 

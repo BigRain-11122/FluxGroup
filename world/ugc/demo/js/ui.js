@@ -22,6 +22,9 @@
     UI.refresh();
     UI.saveState(false);
     UI.renderRing();
+    UI.renderTimeline();
+    UI.loadOrders();
+    UI.refreshOrders({ maxOpen: 8 });
     U.state.dirty = false;
 
     // 世界状态：真实时间/天气/共建进度
@@ -304,6 +307,7 @@
       el.addEventListener('input', function () {
         U.state.palette = document.getElementById('palette').value;
         if (id === 'plotId') { UI.syncDoorTargets(el.value); UI.syncFlow(); }
+        if (id === 'plotId' || id === 'plotAuthor') { UI.renderDoorplate(); UI.renderOrders(); UI.renderTimeline(); }
         U.markDirty(true);
         if (U.state.roomMode) UI.refreshRoom();
         if (U.state.worldMode) U.world.draw();
@@ -374,11 +378,10 @@
 
       const built = U.io.build();
       const plotId = built.id || UI.flowId();
-      const r = U.rules.check();
-      const errs = r.list.filter(function (x) { return x.lvl === 'err'; });
+      const checked = UI.machineCheck(built);
       const gate = {
-        ok: errs.length === 0,
-        errors: errs.map(function (x) { return { code: x.code, msg: x.msg }; })
+        ok: checked.ok,
+        errors: checked.errors
       };
 
       // 逐格推进：draft → checking → reviewing → live（重复点击幂等）
@@ -396,7 +399,7 @@
       });
 
       if (!res.ok) {
-        if (res.code === 'E_GATE') UI.toast('机检未过（' + (res.errors || errs || []).length + ' 项）· 停在' + F.label(F.statusOf(UI.flow, plotId)));
+        if (res.code === 'E_GATE') UI.toast('机检未过（' + (res.errors || gate.errors || []).length + ' 项）· 停在' + F.label(F.statusOf(UI.flow, plotId)));
         else if (res.code === 'IDEMPOTENT' || res.code === 'REPLAY') UI.toast('已处理 · ' + F.label(res.state || F.statusOf(UI.flow, plotId)));
         else UI.toast('流转被拒：' + res.code);
         UI.updateFlow(F.statusOf(UI.flow, plotId));
@@ -519,6 +522,33 @@
     if (btnAuto) btnAuto.onclick = UI.roomTemplate;
     const btnAuto2 = document.getElementById('btnRoomAuto2');
     if (btnAuto2) btnAuto2.onclick = UI.roomTemplate;
+
+    // M11：门牌 / 访客 / 留言
+    const btnStamp = document.getElementById('btnStamp');
+    if (btnStamp) btnStamp.onclick = function () { UI.stampPlate(); };
+    const btnVisit = document.getElementById('btnVisit');
+    if (btnVisit) btnVisit.onclick = function () { UI.visitPlot(); };
+    const btnLeave = document.getElementById('btnLeave');
+    if (btnLeave) btnLeave.onclick = function () { UI.leaveMessage(); };
+    const msgText = document.getElementById('msgText');
+    if (msgText) msgText.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); UI.leaveMessage(); }
+    });
+
+    // M12：订单板
+    const btnOrderScan = document.getElementById('btnOrderScan');
+    if (btnOrderScan) btnOrderScan.onclick = function () {
+      const r = UI.refreshOrders({ maxOpen: 8 });
+      if (!r) { UI.toast('订单模块未加载'); return; }
+      if (!r.ok) { UI.toast(r.code === 'E_PROVIDER' ? '世界瓦片未加载' : '开单失败：' + r.code); return; }
+      UI.toast(r.opened.length ? '已开单 ' + r.opened.length + ' 张' : '没有新的断头路 / 空地');
+    };
+    const btnOrderClaim = document.getElementById('btnOrderClaim');
+    if (btnOrderClaim) btnOrderClaim.onclick = function () { UI.claimNextOrder(); };
+
+    // M13：时间线 / 前任痕迹开关
+    const btnTrace = document.getElementById('btnTraceToggle');
+    if (btnTrace) btnTrace.onclick = function () { UI.toggleTraces(); };
   };
 
   /* ─── 快捷键 ─── */
@@ -604,6 +634,7 @@
 
   /* ─── 刷新预算/问题 ─── */
   UI.refresh = function () {
+    UI.renderDoorplate();
     if (U.state.roomMode) { UI.refreshRoom(); UI.zoomLabel(); return; }
     const r = U.rules.check();
     const b = r.budget;
@@ -648,6 +679,293 @@
     const title = document.getElementById('roomTitle');
     if (title && on) title.textContent = '小屋 ' + U.state.roomId;
     UI.renderPortals();
+  };
+
+  /* ─── 门牌 / 访客（M11） ─── */
+  UI.dpPlot = function () {
+    return {
+      id: UI.flowId(),
+      author: { id: 'local-player', name: UI.ringAuthor() },
+      doorplate: U.state.doorplate
+    };
+  };
+
+  UI.renderDoorplate = function () {
+    const box = document.getElementById('doorSummary');
+    const DP = U.plotDoorplate;
+    if (!box || !DP) return;
+    const plot = UI.dpPlot();
+    const info = DP.plate(plot);
+    box.textContent = info.label + ' · 作者 ' + info.author
+      + ' · 访客 ' + info.visits + ' · 留言 ' + info.messages;
+    const vc = document.getElementById('visitCount');
+    if (vc) vc.textContent = '访客 ' + info.visits;
+
+    const noEl = document.getElementById('doorNo');
+    if (noEl && document.activeElement !== noEl) noEl.value = info.no || '';
+
+    const list = document.getElementById('msgList');
+    if (!list) return;
+    list.innerHTML = '';
+    const rows = DP.read(plot, { limit: 6 });
+    if (!rows.length) { list.textContent = '还没有留言'; return; }
+    for (const m of rows) {
+      const row = document.createElement('div');
+      row.className = 'msg-row';
+      const head = document.createElement('b');
+      head.textContent = m.author;
+      const time = document.createElement('em');
+      time.textContent = new Date(m.at).toLocaleString('zh-CN', {
+        hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+      const body = document.createElement('span');
+      body.textContent = m.text;
+      row.appendChild(head);
+      row.appendChild(time);
+      row.appendChild(body);
+      list.appendChild(row);
+    }
+  };
+
+  UI.stampPlate = function () {
+    const DP = U.plotDoorplate;
+    if (!DP) { UI.toast('门牌模块未加载'); return null; }
+    const el = document.getElementById('doorNo');
+    const r = DP.stamp(UI.dpPlot(), { no: el ? el.value.trim() : '' });
+    if (!r.ok) {
+      UI.toast(r.code === 'E_NO' ? '门牌号需 1..12 位字母/数字/短横线' : '挂牌失败：' + r.code);
+      return r;
+    }
+    U.state.doorplate = r.doorplate;
+    U.markDirty(true);
+    UI.renderDoorplate();
+    UI.recordRing('edit', '门牌 ' + r.doorplate.no);
+    UI.toast(r.code === 'UNCHANGED' ? '门牌已是 ' + r.doorplate.no : '已挂牌 ' + r.doorplate.no);
+    if (U.state.worldMode) U.world.draw();
+    return r;
+  };
+
+  UI.visitPlot = function () {
+    const DP = U.plotDoorplate;
+    if (!DP) { UI.toast('门牌模块未加载'); return null; }
+    const r = DP.visit(UI.dpPlot());
+    if (!r.ok) { UI.toast('到访失败：' + r.code); return r; }
+    U.state.doorplate = r.doorplate;
+    U.markDirty(true);
+    UI.renderDoorplate();
+    UI.toast(r.code === 'FIRST' ? '首次到访 · 门牌点亮' : '欢迎回来 · 第 ' + r.visits + ' 次到访');
+    if (U.state.worldMode) U.world.draw();
+    return r;
+  };
+
+  UI.leaveMessage = function () {
+    const DP = U.plotDoorplate;
+    if (!DP) { UI.toast('门牌模块未加载'); return null; }
+    const el = document.getElementById('msgText');
+    const r = DP.leave(UI.dpPlot(), { author: UI.ringAuthor(), text: el ? el.value : '' });
+    if (!r.ok) {
+      const msg = {
+        E_TEXT: '先写一句留言',
+        E_LONG: '留言最多 120 字',
+        E_AUTHOR: '先填作者名',
+        DUP: '这句话已经留过了'
+      }[r.code] || ('留言失败：' + r.code);
+      UI.toast(msg);
+      return r;
+    }
+    U.state.doorplate = r.doorplate;
+    if (el) el.value = '';
+    U.markDirty(true);
+    UI.renderDoorplate();
+    UI.recordRing('edit', '留言 ' + r.entry.id);
+    UI.toast('已留言');
+    if (U.state.worldMode) U.world.draw();
+    return r;
+  };
+
+  // 世界视图双击的落点：退小屋 / 切编号 / 同步门地址 / 居中；不承诺目标地内容已载入
+  UI.jumpToPlot = function (id) {
+    const pid = typeof id === 'string' ? id.trim() : '';
+    if (!pid) return { ok: false, code: 'E_ID' };
+    const info = U.world && U.world.jumpToPlotId ? U.world.jumpToPlotId(pid) : { ok: false };
+    if (!info.ok) return { ok: false, code: 'E_ID' };
+    if (U.state.roomMode) UI.exitRoom(true);
+    const el = document.getElementById('plotId');
+    if (el) el.value = pid;
+    UI.syncDoorTargets(pid);
+    UI.syncFlow();
+    if (U.state.worldMode) { U.world.centerOnCurrent(); UI.zoomLabel(); }
+    UI.renderDoorplate();
+    UI.renderRing();
+    UI.renderTimeline();
+    UI.renderOrders();
+    if (!U.state.roomMode) U.render.draw();
+    UI.toast('已跳转 · ' + pid);
+    return { ok: true, code: 'JUMPED', i: info.i, j: info.j, id: pid };
+  };
+
+  /* ─── 订单板（M12） ─── */
+  UI.ordersKey = 'ugc.orders.v1';
+  UI.orders = null;
+
+  UI.orderCenter = function () {
+    const info = U.world && U.world.jumpToPlotId ? U.world.jumpToPlotId(UI.flowId()) : null;
+    return info && info.ok ? { i: info.i, j: info.j } : null;
+  };
+
+  UI.orderProvider = function () {
+    const T = U.worldTiles;
+    if (!T || typeof T.tileAt !== 'function') return null;
+    return function (i, j) { return T.tileAt(i, j); };
+  };
+
+  UI.loadOrders = function () {
+    if (UI.orders) return UI.orders;
+    const O = U.plotOrders;
+    if (!O) return null;
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(UI.ordersKey) || 'null'); } catch (e) { saved = null; }
+    UI.orders = O.createBoard({
+      orders: Array.isArray(saved) ? saved : [],
+      provider: UI.orderProvider()
+    });
+    return UI.orders;
+  };
+
+  UI.saveOrders = function () {
+    if (!UI.orders) return false;
+    try {
+      localStorage.setItem(UI.ordersKey, JSON.stringify(UI.orders.dump()));
+      return true;
+    } catch (e) { return false; }
+  };
+
+  // 自动开单：断头路 / 空地按世界瓦片扫一遍；已有目标的单不重复开
+  UI.refreshOrders = function (opts) {
+    const O = U.plotOrders;
+    const board = UI.loadOrders();
+    if (!O || !board) { UI.renderOrders(); return null; }
+    if (!board.setProvider(UI.orderProvider())) {
+      UI.renderOrders();
+      return { ok: false, code: 'E_PROVIDER' };
+    }
+    const o = opts || {};
+    const r = board.refresh({
+      center: UI.orderCenter(),
+      maxOpen: typeof o.maxOpen === 'number' ? o.maxOpen : 8,
+      now: Date.now()
+    });
+    if (r.ok && r.opened.length) UI.saveOrders();
+    UI.renderOrders();
+    return r;
+  };
+
+  UI.renderOrders = function () {
+    const O = U.plotOrders;
+    const board = UI.orders;
+    const box = document.getElementById('orderList');
+    const statsEl = document.getElementById('orderStats');
+    if (!box || !O || !board) return;
+    const s = board.stats();
+    if (statsEl) statsEl.textContent = '待领 ' + s.open + ' · 在办 ' + s.claimed
+      + ' · 已付 ' + s.rewards.paid + ' 赏';
+    box.innerHTML = '';
+    const rows = board.list({ status: ['open', 'claimed'], limit: 8 });
+    if (!rows.length) { box.textContent = '还没有订单 · 点「重扫开单」'; return; }
+    for (const o of rows) {
+      const row = document.createElement('div');
+      row.className = 'order-row ' + o.status;
+      const tag = document.createElement('b');
+      tag.textContent = o.kind === 'deadend' ? '断头路' : '空地';
+      const txt = document.createElement('span');
+      txt.className = 'order-target';
+      txt.textContent = o.target + ' · 赏 ' + o.reward
+        + (o.status === 'claimed' ? ' · @' + o.claimedBy : '');
+      row.appendChild(tag);
+      row.appendChild(txt);
+      const act = document.createElement('button');
+      act.className = 'order-act';
+      if (o.status === 'open') {
+        act.textContent = '领';
+        act.onclick = function () { UI.claimOrder(o.id); };
+      } else if (o.claimedBy === UI.ringAuthor()) {
+        act.textContent = '交付';
+        act.onclick = function () { UI.deliverOrder(o.id); };
+      } else {
+        act.textContent = '在办';
+        act.disabled = true;
+      }
+      row.appendChild(act);
+      box.appendChild(row);
+    }
+  };
+
+  UI.claimOrder = function (id) {
+    const board = UI.loadOrders();
+    if (!board) { UI.toast('订单模块未加载'); return { ok: false, code: 'E_MODULE' }; }
+    const r = board.claim(id, UI.ringAuthor(), { now: Date.now() });
+    if (!r.ok) {
+      const msg = {
+        TAKEN: '这单已被别人领走',
+        E_PLAYER: '先填作者名',
+        CLOSED: '这单已经结案'
+      }[r.code] || ('领单失败：' + r.code);
+      UI.toast(msg);
+      UI.renderOrders();
+      return r;
+    }
+    UI.saveOrders();
+    UI.renderOrders();
+    if (r.code === 'HELD') { UI.toast('这单本来就在你手上'); return r; }
+    const target = r.order && r.order.target;
+    if (target) UI.jumpToPlot(target);
+    UI.toast('已领单 · ' + (target || id) + ' · 完工后点「交付」');
+    return r;
+  };
+
+  UI.claimNextOrder = function () {
+    const board = UI.loadOrders();
+    if (!board) { UI.toast('订单模块未加载'); return { ok: false, code: 'E_MODULE' }; }
+    let open = board.list({ status: 'open', limit: 1 });
+    if (!open.length) {
+      const r = UI.refreshOrders({ maxOpen: 8 });
+      if (!r || !r.ok || !r.opened.length) { UI.toast('暂时没有可领的订单'); return { ok: false, code: 'E_EMPTY' }; }
+      open = board.list({ status: 'open', limit: 1 });
+    }
+    return open.length ? UI.claimOrder(open[0].id) : { ok: false, code: 'E_EMPTY' };
+  };
+
+  UI.deliverOrder = function (id) {
+    const board = UI.loadOrders();
+    if (!board) { UI.toast('订单模块未加载'); return { ok: false, code: 'E_MODULE' }; }
+    const order = board.get(id);
+    if (!order) { UI.toast('订单不存在'); return { ok: false, code: 'E_ORDER' }; }
+    if (order.target !== UI.flowId()) {
+      UI.jumpToPlot(order.target);
+      UI.toast('先走到 ' + order.target + ' 再交付');
+      return { ok: false, code: 'E_TARGET' };
+    }
+    const r = board.deliver(id, {
+      by: UI.ringAuthor(),
+      at: Date.now(),
+      plot: U.io.build()
+    });
+    if (!r.ok) {
+      const msg = {
+        E_CLAIM: '还没领这单',
+        E_OWNER: '这单不在你手上',
+        E_EMPTY: '这块地还是空的，先建点东西',
+        E_TARGET: '地块编号对不上',
+        E_PROOF: '拿不到当前地块内容'
+      }[r.code] || ('交付失败：' + r.code);
+      UI.toast(msg);
+      return r;
+    }
+    UI.saveOrders();
+    UI.renderOrders();
+    UI.recordRing('publish', '订单 ' + id + ' 交付 · 赏 ' + r.reward);
+    UI.toast('交付成功 · 赏格 ' + r.reward + ' 已入账');
+    return r;
   };
 
   /* ─── 门 / 传送门（M8-2） ─── */
@@ -959,6 +1277,76 @@
     }
   };
 
+  /* ─── 时间线 / 前任痕迹（M13） ─── */
+  UI.timelinePlot = function () {
+    return { id: UI.flowId(), history: U.state.ring || [] };
+  };
+
+  // 由年轮重算痕迹：不落盘、不进撤销栈，换作者 / 换地块即自动重摆
+  UI.syncTraces = function () {
+    const T = U.plotTimeline;
+    if (!T) { U.state.traces = []; return null; }
+    const r = T.traces(UI.timelinePlot(), { me: UI.ringAuthor(), grid: U.G, now: Date.now() });
+    U.state.traces = U.state.tracesOn === false ? [] : r.traces;
+    const el = document.getElementById('traceStats');
+    if (el) {
+      const s = T.traceSummary(r);
+      el.textContent = s.count
+        ? '前任 ' + s.authors.length + ' 人 · 痕迹 ' + s.count + ' 处' + (s.fresh ? ' · 近 24h ' + s.fresh : '')
+        : '还没有前任痕迹';
+    }
+    return r;
+  };
+
+  UI.renderTimeline = function () {
+    const T = U.plotTimeline;
+    const box = document.getElementById('timelineList');
+    UI.syncTraces();
+    const btn = document.getElementById('btnTraceToggle');
+    if (btn) btn.textContent = U.state.tracesOn === false ? '显示痕迹' : '隐藏痕迹';
+    if (!box) return;
+    box.innerHTML = '';
+    if (!T) { box.textContent = '时间线模块未加载'; return; }
+    const groups = T.days(U.state.ring || [], { maxDays: 3, maxRows: 4 });
+    if (!groups.length) { box.textContent = '还没有记录'; return; }
+    for (const day of groups) {
+      const head = document.createElement('div');
+      head.className = 'tl-day';
+      head.textContent = day.label + ' · ' + day.count + ' 笔';
+      box.appendChild(head);
+      for (const g of day.sessions.slice(0, 3)) {
+        const s = document.createElement('div');
+        s.className = 'tl-session';
+        s.textContent = g.label + ' · ' + g.count + ' 笔 · ' + T.formatSpan(g.span);
+        box.appendChild(s);
+        for (const r of g.rows) {
+          const row = document.createElement('div');
+          row.className = 'tl-row';
+          row.title = T.format(r);
+          const t = document.createElement('b');
+          t.textContent = r.clock;
+          const a = document.createElement('em');
+          a.textContent = r.label;
+          const who = document.createElement('span');
+          who.textContent = r.author + (r.note ? ' · ' + r.note : '');
+          row.appendChild(t);
+          row.appendChild(a);
+          row.appendChild(who);
+          box.appendChild(row);
+        }
+      }
+    }
+  };
+
+  UI.toggleTraces = function () {
+    U.state.tracesOn = U.state.tracesOn === false;
+    UI.renderTimeline();
+    U.render.draw();
+    if (U.state.worldMode) U.world.draw();
+    UI.toast(U.state.tracesOn === false ? '已隐藏前任痕迹' : '已显示前任痕迹');
+    return U.state.tracesOn;
+  };
+
   // 只增不删：append 失败不落笔、不弹半成品
   UI.recordRing = function (action, note) {
     const H = U.plotHistory;
@@ -971,6 +1359,8 @@
     if (!r.ok) return r;
     U.state.ring = r.list;
     UI.renderRing();
+    UI.renderTimeline();
+    if (!U.state.roomMode && U.state.traces.length) U.render.draw();
     return r;
   };
 
@@ -997,6 +1387,59 @@
     const el = document.getElementById('plotId');
     const id = el && typeof el.value === 'string' ? el.value.trim() : '';
     return id || 'city-01/p-0001';
+  };
+
+  /* ─── 校验服务（M9-3）：提交 → 机检 → 结果，超时转人工 ─── */
+  UI.checkSvc = null;
+
+  UI.loadCheckService = function () {
+    const Svc = U.plotCheckService;
+    if (!Svc) { UI.checkSvc = null; return null; }
+    if (!UI.checkSvc) {
+      UI.checkSvc = Svc.createService({
+        validator: function () { return U.rules.check(); }
+      });
+    }
+    return UI.checkSvc;
+  };
+
+  /**
+   * 机检门：返回 { ok, manual, errors }。
+   * 服务未加载 / 编号不合契约 / 工单表满时退回直连机检，行为与旧版一致。
+   */
+  UI.machineCheck = function (plot) {
+    const r = U.rules.check();
+    const errs = r.list.filter(function (x) { return x.lvl === 'err'; });
+    const fallback = {
+      ok: errs.length === 0,
+      manual: false,
+      errors: errs.map(function (x) { return { code: x.code, msg: x.msg }; })
+    };
+
+    const Svc = U.plotCheckService;
+    if (!Svc || !plot || !plot.id) return fallback;
+    if (!UI.loadCheckService()) return fallback;
+
+    const svc = UI.checkSvc;
+    svc.sweep();
+    const sub = svc.submit(plot, { source: 'editor' });
+    if (!sub.ok) return fallback;
+
+    let job = sub.job;
+    if (sub.code !== 'REUSE') job = svc.run(job.id).job || job;
+    let g = svc.gate(job.id);
+    if (g.code === 'PENDING') {
+      job = svc.run(job.id).job || job;
+      g = svc.gate(job.id);
+    }
+    if (g.code === 'PASS') return { ok: true, manual: false, errors: [] };
+    if (g.code === 'MANUAL') return { ok: true, manual: true, errors: [] };
+    if (g.code === 'PENDING') return fallback;
+
+    const bad = (job.issues || [])
+      .filter(function (x) { return x.level === 'error'; })
+      .map(function (x) { return { code: x.code, msg: x.msg }; });
+    return { ok: false, manual: false, errors: bad.length ? bad : fallback.errors };
   };
 
   UI.loadFlow = function () {
@@ -1067,6 +1510,7 @@
     const pct = Math.min(100, Math.round(plots / goal * 100));
     const el = document.getElementById('worldState');
     if (el) el.textContent = `${w} · ${t} · 数据中心新区 ${plots}/${goal}（${pct}%）`;
+    if (UI.checkSvc) UI.checkSvc.sweep();
   };
 
   /* ─── Toast ─── */

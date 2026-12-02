@@ -88,6 +88,16 @@
       const roads = ['n', 'e', 's', 'w'].filter(k => e[k] === 'road').length;
       if (roads >= 2) list.push({ lvl: 'info', code: 'I201', msg: `${roads} 条道路接口，记得用「广场」连通内部` });
 
+      // M11：门牌自检（与 plot-doorplate 同源）；没有门牌不算错
+      const DP = U.plotDoorplate;
+      if (DP) {
+        const pidEl = document.getElementById('plotId');
+        const pid = (pidEl && pidEl.value ? pidEl.value.trim() : '') || 'city-01/p-0001';
+        const d = DP.validate({ id: pid, doorplate: s.doorplate });
+        for (const it of d.issues)
+          list.push({ lvl: it.level === 'error' ? 'err' : 'warn', code: it.code, msg: it.msg });
+      }
+
       if (!list.some(x => x.lvl === 'err')) {
         list.unshift({ lvl: 'ok', code: 'PASS', msg: '机检通过' });
       }

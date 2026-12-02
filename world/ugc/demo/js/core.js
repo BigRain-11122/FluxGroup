@@ -32,6 +32,9 @@ window.UGC = window.UGC || {};
     history: [],
     future: [],
     ring: [],        // 年轮：append-only 变更记录（M8-1），不进撤销快照
+    traces: [],      // 前任痕迹（M13）：由年轮重算，派生数据，不落盘、不进撤销快照
+    tracesOn: true,  // 痕迹显示开关（M13）
+    doorplate: null, // 门牌 / 访客 / 留言（M11），旁路账，不进撤销快照
     dirty: false,
   };
 
