@@ -1,6 +1,6 @@
 /* plot-doorplate.js — M11 门牌与访客（纯数据；浏览器 / Node 同源）
  *
- * 门牌 = 一块地对外的“门面”：门牌号、作者、访客计数、留言簿。
+ * 门牌 = 一块地对外的“门面”：门牌号、作者、访客计数、留言簿、点赞。
  * 纯逻辑，不碰 DOM；写操作一律返回新对象，输入零改写。
  *
  * 约定：
@@ -87,7 +87,7 @@
     return out.slice(-MAX_BOOK);
   }
 
-  /** 门牌规范化（读侧宽容）：raw 可以是任意旧数据，返回 { no, visits, book }。 */
+  /** 门牌规范化（读侧宽容）：raw 可以是任意旧数据，返回 { no, visits, likes, book }。 */
   function normalize(raw, opts) {
     const o = isObj(opts) ? opts : {};
     const d = isObj(raw) ? raw : {};
@@ -96,11 +96,12 @@
     return {
       no: validNo(wanted) ? wanted : fallback,
       visits: isCount(d.visits) ? d.visits : 0,
+      likes: isCount(d.likes) ? d.likes : 0,
       book: normalizeBook(d.book)
     };
   }
 
-  /** 展示模型：号 / 标签 / 作者 / 访客 / 留言数 / 最新一条。 */
+  /** 展示模型：号 / 标签 / 作者 / 访客 / 点赞 / 留言数 / 最新一条。 */
   function plate(plot) {
     const p = isObj(plot) ? plot : {};
     const dp = normalize(p.doorplate, { plotId: p.id });
@@ -110,6 +111,7 @@
       label: dp.no ? '门牌 ' + dp.no : '未挂牌',
       author: authorOf(p) || '匿名',
       visits: dp.visits,
+      likes: dp.likes,
       messages: dp.book.length,
       last: last ? Object.assign({}, last) : null,
       book: dp.book.map(function (e) { return Object.assign({}, e); })
@@ -123,6 +125,7 @@
       label: info.label,
       author: info.author,
       visits: info.visits,
+      likes: info.likes,
       messages: info.messages,
       lastAt: info.last ? info.last.at : null
     };
@@ -131,7 +134,7 @@
   function format(plot) {
     const info = plate(plot);
     return info.label + ' · 作者 ' + info.author
-      + ' · 访客 ' + info.visits + ' · 留言 ' + info.messages;
+      + ' · 访客 ' + info.visits + ' · 赞 ' + info.likes + ' · 留言 ' + info.messages;
   }
 
   /**
@@ -151,7 +154,7 @@
 
     const had = isObj(plot.doorplate) && typeof plot.doorplate.no === 'string'
       && plot.doorplate.no.trim() === no;
-    const next = { no: no, visits: dp.visits, book: dp.book };
+    const next = { no: no, visits: dp.visits, likes: dp.likes, book: dp.book };
     return {
       ok: true,
       code: had ? 'UNCHANGED' : 'STAMPED',
@@ -168,7 +171,7 @@
     if (!isObj(plot)) return { ok: false, code: 'E_PLOT' };
     const dp = normalize(plot.doorplate, { plotId: plot.id });
     const visits = dp.visits + 1;
-    const next = { no: dp.no, visits: visits, book: dp.book };
+    const next = { no: dp.no, visits: visits, likes: dp.likes, book: dp.book };
     return {
       ok: true,
       code: dp.visits === 0 ? 'FIRST' : 'RETURN',
@@ -213,7 +216,7 @@
       book.splice(0, book.length - MAX_BOOK);
       code = 'ADDED_TRIMMED';
     }
-    const next = { no: dp.no, visits: dp.visits, book: book };
+    const next = { no: dp.no, visits: dp.visits, likes: dp.likes, book: book };
     return {
       ok: true,
       code: code,
@@ -237,7 +240,7 @@
   }
 
   /**
-   * 自检：D101 牌号 / D102 计数 / D103 簿形状与上限 / D104 条目 / D105 重 id / D106 牌号漂移（warn）。
+   * 自检：D101 牌号 / D102 计数 / D107 点赞 / D103 簿形状与上限 / D104 条目 / D105 重 id / D106 牌号漂移（warn）。
    * 返回 { ok, issues: [{ code, level, msg }] }；没有 doorplate 不算错。
    */
   function validate(plot) {
@@ -252,6 +255,8 @@
           issues.push({ code: 'D101', level: 'error', msg: '门牌号必须是 1..' + MAX_NO + ' 位字母/数字/短横线' });
         if (d.visits !== undefined && !isCount(d.visits))
           issues.push({ code: 'D102', level: 'error', msg: '访客计数必须是 ≥0 的整数' });
+        if (d.likes !== undefined && !isCount(d.likes))
+          issues.push({ code: 'D107', level: 'error', msg: '点赞数必须是 ≥0 的整数' });
         if (d.book !== undefined) {
           if (!Array.isArray(d.book)) {
             issues.push({ code: 'D103', level: 'error', msg: '留言簿必须是数组' });

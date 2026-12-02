@@ -6,7 +6,9 @@
   /* ───── 相机（RTS 透视：魔兽/星际参数） ───── */
   const cam = U.cam = {
     pitch: 56,          // 俯角（度）——War3 实测 56°
-    yaw: 45,            // 偏航（等距方向）
+    // 偏航 0 = 正北朝向：北在上、X 轴向右、Z 轴向下，只看到建筑正面与屋顶。
+    // 暴雪 RTS（SC2/War3）就是这么看的；45° 斜角是"等距菱形"，不是暴雪口径。
+    yaw: 0,
     fov: 30,            // 垂直视场角（度）——SC2 实测 27.8，略放宽
     dist: 110,          // 相机距离（米）
     target: { x: 32, z: 32 },
@@ -238,7 +240,7 @@
     ctx.fillText(
       '小屋 ' + s.roomId + ' · 8m × 8m · 1m 网格'
       + (doorList.length ? ' · 门 ' + doorList.length + (portalCount ? '（传送 ' + portalCount + '）' : '') : ''),
-      ox, oy - 18
+      ox, oy + size + 20
     );
   }
 
@@ -367,7 +369,16 @@
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 0.6; ctx.stroke(); }
   }
 
-  // 3D 盒子：8 顶点 + 5 个面，按深度排序
+  // 3D 盒子：8 顶点 + 5 个面。先按法线剔除背面，再按深度从远到近画。
+  // 只画背面剔除后的面，正面永远在最上层——不会出现"看得见内部"的翻面感。
+  const FACES = [
+    { idx: [4, 5, 6, 7], n: { x: 0, y: 1, z: 0 }, side: 'top' },   // 顶
+    { idx: [0, 1, 5, 4], n: { x: 0, y: 0, z: -1 }, side: 'back' }, // 北（背墙）
+    { idx: [3, 2, 6, 7], n: { x: 0, y: 0, z: 1 }, side: 'front' }, // 南（正墙）
+    { idx: [1, 2, 6, 5], n: { x: 1, y: 0, z: 0 }, side: 'side' },  // 东
+    { idx: [0, 3, 7, 4], n: { x: -1, y: 0, z: 0 }, side: 'side' }, // 西
+  ];
+
   function drawBox3D(gx, gz, w, d, hMeters, colTop, colL, colR) {
     const C = U.CELL_M;
     const x0 = gx * C, z0 = gz * C, x1 = (gx + w) * C, z1 = (gz + d) * C;
@@ -381,19 +392,21 @@
     // 先画接地阴影（画在面之前，避免盖住建筑）
     quad([P[0], P[1], P[2], P[3]], 'rgba(0,0,0,.22)', null);
 
-    const faces = [
-      { idx: [4, 5, 6, 7], color: colTop },   // 顶
-      { idx: [0, 1, 5, 4], color: colL },     // 北
-      { idx: [1, 2, 6, 5], color: colR },     // 东
-      { idx: [3, 0, 4, 7], color: colR },     // 西
-      { idx: [2, 3, 7, 6], color: colL },     // 南
-    ];
+    const list = [];
+    for (const f of FACES) {
+      if (dot(f.n, cam.forward) >= -1e-6) continue;      // 背面 / 侧接边 → 不画
+      let sy = 0;
+      for (const i of f.idx) sy += P[i].y;
+      list.push({ f: f, y: sy / f.idx.length });
+    }
+    // 屏幕 Y 越小越远 → 先画（顶面与墙共边，按 y 排序即自然衔接）
+    list.sort((a, b) => a.y - b.y);
 
-    // 俯视下屏幕 Y 与深度强相关：上方（远）先画
-    const cy = f => f.idx.reduce((s, i) => s + P[i].y, 0) / 4;
-    faces.sort((a, b) => cy(a) - cy(b));
-
-    for (const f of faces) quad(f.idx.map(i => P[i]), f.color, null);
+    for (const it of list) {
+      const f = it.f;
+      const color = f.side === 'top' ? colTop : (f.side === 'front' ? colR : colL);
+      quad(f.idx.map(i => P[i]), color, null);
+    }
 
     // 顶面高光边
     quad([P[4], P[5], P[6], P[7]], null, 'rgba(255,255,255,.14)', 1);
@@ -440,12 +453,15 @@
       ], 'rgba(79,227,220,.16)', '#4fe3dc', 1);
     }
 
-    // 物体：按到相机距离排序，远的先画
-    const objs = U.state.objects.slice().sort((p, q) => {
-      const dp = Math.hypot(p.gx * C + C - cam.eye.x, cam.eye.y, p.gz * C + C - cam.eye.z);
-      const dq = Math.hypot(q.gx * C + C - cam.eye.x, cam.eye.y, q.gz * C + C - cam.eye.z);
-      return dq - dp;
-    });
+    // 物体：按"到相机的视线深度"排序，远的先画（用体心而非落地点，高楼不会穿到前景）
+    const depthOf = function (o) {
+      const a = U.assetMap[o.id];
+      const cx = (o.gx + (a ? a.w : 1) / 2) * C;
+      const cz = (o.gz + (a ? a.d : 1) / 2) * C;
+      const cy = a && a.h > 0 ? a.h * 1.5 : 0;
+      return dot(sub({ x: cx, y: cy, z: cz }, cam.eye), cam.forward);
+    };
+    const objs = U.state.objects.slice().sort(function (p, q) { return depthOf(q) - depthOf(p); });
 
     for (const o of objs) {
       const a = U.assetMap[o.id];
@@ -456,8 +472,6 @@
         drawBox3D(o.gx, o.gz, a.w, a.d, a.h * 3, cTop, cL, cR); // 每层 3 米
       } else {
         const x0 = o.gx * C, z0 = o.gz * C;
-        const pts = [];
-        for (let i = 0; i < a.w; i++) for (let j = 0; j < a.d; j++) { /* 平面件按格铺 */ }
         quad([
           project(x0, 0.02, z0), project((o.gx + a.w) * C, 0.02, z0),
           project((o.gx + a.w) * C, 0.02, (o.gz + a.d) * C), project(x0, 0.02, (o.gz + a.d) * C),

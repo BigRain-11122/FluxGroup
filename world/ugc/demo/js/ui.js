@@ -138,12 +138,69 @@
 
   UI.selectAsset = function (id) {
     U.state.selected = id;
+    U.state.armed = true;
     [...document.querySelectorAll('#assetList .asset')].forEach(function (el) {
       el.classList.toggle('on', el.dataset.id === id);
     });
     document.getElementById('emptyHint').style.opacity = '0';
     const a = U.assetMap[id];
     if (a && a.passport) UI.showPassport(a.passport, a.img);
+    UI.updateMode();
+  };
+
+  /* ─── 模式条：任何"非默认态"都要有一条看得见的退路 ─── */
+  UI.updateMode = function () {
+    const s = U.state;
+    const bar = document.getElementById('modeBar');
+    document.body.classList.toggle('no-compass', !!(s.roomMode || s.worldMode));
+    if (!bar) return;
+
+    // 小屋自带操作条（含「出门」与倒计时），不再叠一条
+    if (s.roomMode) { bar.hidden = true; bar.dataset.act = 'room'; return; }
+
+    const txt = document.getElementById('modeText');
+    const btn = document.getElementById('modeCancel');
+
+    let text = '', label = '', act = '';
+    if (s.worldMode) {
+      text = '世界视图 · 只读浏览 · 拖拽平移 / 滚轮缩放';
+      label = '返回编辑'; act = 'world';
+    } else if (s.armed && s.selected && U.assetMap[s.selected]) {
+      text = '放置：' + U.assetMap[s.selected].name + ' · 左键放下、拖动连放、右键删除';
+      label = '取消放置'; act = 'place';
+    }
+
+    if (!act) {
+      bar.hidden = true;
+      bar.dataset.act = '';
+      return;
+    }
+    bar.hidden = false;
+    bar.dataset.act = act;
+    txt.textContent = text;
+    btn.textContent = label + ' · Esc';
+  };
+
+  // 统一取消：小屋 → 出门，世界视图 → 返回编辑，放置 → 收回资产
+  UI.cancelMode = function () {
+    const s = U.state;
+    if (s.roomMode) { UI.exitRoom(); return true; }
+    if (s.worldMode) {
+      const wb = document.getElementById('btnWorld');
+      if (wb) wb.click();
+      return true;
+    }
+    if (s.armed) {
+      s.armed = false;
+      s.selected = null;
+      s.selectedObj = null;
+      UI.renderAssets();
+      U.render.draw();
+      UI.updateMode();
+      UI.toast('已取消放置');
+      return true;
+    }
+    return false;
   };
 
   /* ─── 资产管线（M7：提示词 → 生成 → 后处理 → 机检 → 入册） ─── */
@@ -351,6 +408,9 @@
       UI.zoomLabel();
     };
 
+    const modeCancel = document.getElementById('modeCancel');
+    if (modeCancel) modeCancel.onclick = function () { UI.cancelMode(); };
+
     document.getElementById('tpl').onchange = function (e) {
       UI.applyTemplate(e.target.value);
       UI.refresh();
@@ -445,6 +505,8 @@
       const on = !U.state.worldMode;
       U.world.show(on);
       this.textContent = on ? '返回编辑' : '世界视图';
+      document.body.classList.toggle('no-compass', on);
+      UI.updateMode();
       UI.zoomLabel();
     };
     const btnWorldCenter = document.getElementById('btnWorldCenter');
@@ -535,6 +597,18 @@
       if (e.key === 'Enter') { e.preventDefault(); UI.leaveMessage(); }
     });
 
+    // M14：门牌页（访客视角）
+    const btnVisitorOpen = document.getElementById('btnVisitorOpen');
+    if (btnVisitorOpen) btnVisitorOpen.onclick = function () { UI.openVisitorPage(); };
+    const btnVisitorClose = document.getElementById('btnVisitorClose');
+    if (btnVisitorClose) btnVisitorClose.onclick = function () { UI.closeVisitorPage(); };
+    const btnVisitorLike = document.getElementById('btnVisitorLike');
+    if (btnVisitorLike) btnVisitorLike.onclick = function () { UI.likePlot(); };
+    const visitorPage = document.getElementById('visitorPage');
+    if (visitorPage) visitorPage.addEventListener('click', function (e) {
+      if (e.target === visitorPage) UI.closeVisitorPage();
+    });
+
     // M12：订单板
     const btnOrderScan = document.getElementById('btnOrderScan');
     if (btnOrderScan) btnOrderScan.onclick = function () {
@@ -556,6 +630,13 @@
     window.addEventListener('keydown', function (e) {
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      const visitorPage = document.getElementById('visitorPage');
+      if (visitorPage && visitorPage.hidden === false && e.key === 'Escape') {
+        e.preventDefault();
+        UI.closeVisitorPage();
+        return;
+      }
 
       if (e.ctrlKey && e.key.toLowerCase() === 'z') { e.preventDefault(); document.getElementById('undo').click(); return; }
       if (e.ctrlKey && e.key.toLowerCase() === 'y') { e.preventDefault(); document.getElementById('redo').click(); return; }
@@ -619,7 +700,15 @@
         }
       }
 
-      if (e.key === 'Escape') { U.state.selected = null; U.state.selectedObj = null; U.render.draw(); UI.renderAssets(); return; }
+      if (e.key === 'Escape') {
+        if (UI.cancelMode()) return;
+        U.state.selected = null;
+        U.state.selectedObj = null;
+        U.render.draw();
+        UI.renderAssets();
+        UI.updateMode();
+        return;
+      }
       if (/^[1-9]$/.test(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
         const list = U.assets.filter(function (a) {
@@ -679,6 +768,7 @@
     const title = document.getElementById('roomTitle');
     if (title && on) title.textContent = '小屋 ' + U.state.roomId;
     UI.renderPortals();
+    UI.updateMode();
   };
 
   /* ─── 门牌 / 访客（M11） ─── */
@@ -697,9 +787,13 @@
     const plot = UI.dpPlot();
     const info = DP.plate(plot);
     box.textContent = info.label + ' · 作者 ' + info.author
-      + ' · 访客 ' + info.visits + ' · 留言 ' + info.messages;
+      + ' · 访客 ' + info.visits + ' · 赞 ' + info.likes + ' · 留言 ' + info.messages;
     const vc = document.getElementById('visitCount');
     if (vc) vc.textContent = '访客 ' + info.visits;
+    const dl = document.getElementById('doorLikes');
+    if (dl) dl.textContent = '赞 ' + info.likes;
+    const page = document.getElementById('visitorPage');
+    if (page && page.hidden === false) UI.renderVisitorPage();
 
     const noEl = document.getElementById('doorNo');
     if (noEl && document.activeElement !== noEl) noEl.value = info.no || '';
@@ -725,6 +819,140 @@
       row.appendChild(body);
       list.appendChild(row);
     }
+  };
+
+  /* ─── 门牌页 · 访客视角（M14） ─── */
+  UI.visitorPlot = function () {
+    return {
+      id: UI.flowId(),
+      author: { id: 'local-player', name: UI.ringAuthor() },
+      history: (U.state.ring || []).slice(),
+      doorplate: U.state.doorplate
+    };
+  };
+
+  UI.visitorModel = function (opts) {
+    const V = U.plotVisitor;
+    if (!V) return null;
+    return V.view(UI.visitorPlot(), Object.assign({
+      viewer: UI.ringAuthor(),
+      ringLimit: 8,
+      bookLimit: 10
+    }, opts || {}));
+  };
+
+  UI.renderVisitorPage = function () {
+    const V = U.plotVisitor;
+    const page = document.getElementById('visitorPage');
+    const title = document.getElementById('vpTitle');
+    if (!V || !page || !title) return null;
+    const m = UI.visitorModel();
+    if (!m) return null;
+
+    title.textContent = m.label;
+    const mode = document.getElementById('vpMode');
+    if (mode) mode.textContent = m.owner ? '本人门牌' : '访客视角';
+    const who = document.getElementById('vpAuthor');
+    if (who) who.textContent = '作者 ' + m.author;
+    const stats = document.getElementById('vpStats');
+    if (stats) {
+      stats.textContent = '访客 ' + m.visits + ' · 赞 ' + m.likes
+        + ' · 留言 ' + m.messages + ' · 年轮 ' + m.ringTotal;
+    }
+
+    const fmt = function (at) {
+      return new Date(at).toLocaleString('zh-CN', {
+        hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+    };
+    const row = function (head, time, body, wrap) {
+      const el = document.createElement('div');
+      el.className = 'vp-row';
+      const h = document.createElement('b');
+      h.textContent = head;
+      const t = document.createElement('em');
+      t.textContent = time;
+      const b = document.createElement('span');
+      if (wrap) b.className = 'vp-note-text';
+      b.textContent = body;
+      el.appendChild(h);
+      el.appendChild(t);
+      el.appendChild(b);
+      return el;
+    };
+
+    const ring = document.getElementById('vpRing');
+    if (ring) {
+      ring.innerHTML = '';
+      if (!m.ring.length) ring.textContent = '还没有年轮';
+      else {
+        for (const e of m.ring) {
+          ring.appendChild(row(e.label || V.label(e.action), fmt(e.at),
+            e.author + (e.note ? ' · ' + e.note : '')));
+        }
+      }
+    }
+
+    const book = document.getElementById('vpBook');
+    if (book) {
+      book.innerHTML = '';
+      if (!m.book.length) book.textContent = '还没有留言';
+      else {
+        for (const e of m.book) {
+          book.appendChild(row(e.author, fmt(e.at), e.text, true));
+        }
+      }
+    }
+
+    const like = document.getElementById('btnVisitorLike');
+    if (like) like.textContent = '点赞 ' + m.likes;
+    const note = document.getElementById('vpLikeNote');
+    if (note) {
+      note.textContent = m.owner
+        ? '这是你自己的地块 · 也可以给自己点个赞'
+        : '喜欢这块地就点个赞';
+    }
+    return m;
+  };
+
+  UI.openVisitorPage = function (id) {
+    const V = U.plotVisitor;
+    const page = document.getElementById('visitorPage');
+    if (!V || !page) { UI.toast('访客门牌模块未加载'); return null; }
+    const pid = typeof id === 'string' ? id.trim() : '';
+    if (pid && pid !== UI.flowId()) {
+      const j = UI.jumpToPlot(pid);
+      if (!j || !j.ok) {
+        UI.toast('打不开 ' + pid);
+        return { ok: false, code: (j && j.code) || 'E_ID' };
+      }
+    }
+    page.hidden = false;
+    page.classList.add('on');
+    const model = UI.renderVisitorPage();
+    return { ok: true, code: 'OPENED', model: model };
+  };
+
+  UI.closeVisitorPage = function () {
+    const page = document.getElementById('visitorPage');
+    if (!page) return false;
+    page.hidden = true;
+    page.classList.remove('on');
+    return true;
+  };
+
+  UI.likePlot = function () {
+    const V = U.plotVisitor;
+    if (!V) { UI.toast('访客门牌模块未加载'); return null; }
+    const r = V.like(UI.visitorPlot());
+    if (!r.ok) { UI.toast('点赞失败：' + r.code); return r; }
+    U.state.doorplate = r.doorplate;
+    U.markDirty(true);
+    UI.renderDoorplate();
+    UI.renderVisitorPage();
+    if (U.state.worldMode) U.world.draw();
+    UI.toast('已点赞 · 共 ' + r.likes + ' 个赞');
+    return r;
   };
 
   UI.stampPlate = function () {
@@ -784,9 +1012,10 @@
   };
 
   // 世界视图双击的落点：退小屋 / 切编号 / 同步门地址 / 居中；不承诺目标地内容已载入
-  UI.jumpToPlot = function (id) {
+  UI.jumpToPlot = function (id, opts) {
     const pid = typeof id === 'string' ? id.trim() : '';
     if (!pid) return { ok: false, code: 'E_ID' };
+    const o = opts && typeof opts === 'object' ? opts : {};
     const info = U.world && U.world.jumpToPlotId ? U.world.jumpToPlotId(pid) : { ok: false };
     if (!info.ok) return { ok: false, code: 'E_ID' };
     if (U.state.roomMode) UI.exitRoom(true);
@@ -800,6 +1029,9 @@
     UI.renderTimeline();
     UI.renderOrders();
     if (!U.state.roomMode) U.render.draw();
+    const page = document.getElementById('visitorPage');
+    if (o.visit) UI.openVisitorPage(pid);
+    else if (page && page.hidden === false) UI.renderVisitorPage();
     UI.toast('已跳转 · ' + pid);
     return { ok: true, code: 'JUMPED', i: info.i, j: info.j, id: pid };
   };

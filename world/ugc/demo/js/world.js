@@ -187,7 +187,7 @@
       }
       const id = T.tileId(hit.i, hit.j);
       if (U && U.ui && U.ui.jumpToPlot) {
-        U.ui.jumpToPlot(id);
+        U.ui.jumpToPlot(id, { visit: true });
       } else {
         cam = S.centerOnTile(cam, hit.i, hit.j);
         W.draw();
@@ -381,15 +381,15 @@
     ctx.fillStyle = '#6f8499';
     ctx.fillText(
       '档位 ' + frame.lod.id + ' ' + frame.lod.label
-      + ' · 本帧 ' + scene.tiles.length + ' 单元 / ' + scene.drawnPlots + ' 地块'
+      + ' · 本帧 ' + scene.tiles.length + ' 单元'
       + ' · 预算 ' + frame.units + '/' + frame.budget,
       20, 46
     );
 
     ctx.fillStyle = '#6f8499';
     ctx.fillText(
-      '当前 ' + W.currentPlotId() + ' · 缩放 ' + zoom + '%'
-      + ' · ' + scene.pxPerTile.toFixed(1) + ' px/地块',
+      '当前 ' + W.currentPlotId() + ' · ' + zoom + '%'
+      + ' · ' + scene.pxPerTile.toFixed(1) + 'px/地块',
       20, 66
     );
 

@@ -12,19 +12,21 @@ body{
 }
 #app{
   display:grid;height:100vh;
-  grid-template-columns:186px 1fr 292px;
-  grid-template-rows:48px 1fr 26px;
+  grid-template-columns:200px 1fr 280px;
+  grid-template-rows:52px 1fr 26px;
   grid-template-areas:"top top top" "left stage right" "bottom bottom bottom";
 }
 
 /* ── 顶栏 ── */
-#top{grid-area:top;display:flex;align-items:center;justify-content:space-between;
+#top{grid-area:top;display:flex;align-items:center;gap:12px;
   padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:8px}
+.brand{display:flex;align-items:baseline;gap:8px;flex:0 0 auto}
 .brand b{font-size:14px;letter-spacing:.5px}
 .brand span{font-size:10px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase}
-.top-actions{display:flex;align-items:center;gap:6px}
-.top-actions .sep{width:1px;height:18px;background:var(--line2);margin:0 4px}
+.top-actions{display:flex;align-items:center;gap:6px;min-width:0}
+.top-actions .sep{width:1px;height:18px;background:var(--line2);margin:0 4px;flex:0 0 auto}
+.top-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex:0 0 auto}
+#top #btnSubmit{padding:6px 16px;font-weight:600;letter-spacing:.4px}
 #zoomLabel{font-size:11px;color:var(--dim);min-width:38px;text-align:center}
 .save-idle{font-size:11px;color:var(--dim)}
 .save-dirty{font-size:11px;color:var(--warn)}
@@ -47,10 +49,31 @@ button:active{transform:translateY(1px)}
 button.primary{background:#12333a;border-color:var(--acc2);color:#a8f3ee}
 button.primary:hover{background:#17444c}
 button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid #2f7f79;outline-offset:1px}
+
+/* ── 折叠分组 ── */
+.sec{border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.sec>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;
+  padding:9px 2px;font-size:10px;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase;
+  font-weight:600;transition:.12s}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::before{content:'▸';font-size:9px;color:#46586b;transition:transform .15s;flex:0 0 auto}
+.sec[open]>summary::before{content:'▾'}
+.sec>summary:hover{color:var(--txt)}
+.sec[open]>summary{color:#9fb0c2}
+.sec[open]{padding-bottom:10px}
+.hint{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:5px}
 
 /* ── 侧栏 ── */
 aside{background:var(--panel);overflow-y:auto;padding:10px}
-#left{grid-area:left;border-right:1px solid var(--line)}
+#left{grid-area:left;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;overflow:hidden}
+#assetList{flex:1 1 auto;min-height:110px;overflow-y:auto;overflow-x:hidden;margin:0 -4px;padding:0 4px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent)}
+#passportSec{flex:0 0 auto;margin-top:10px}
 #right{grid-area:right;border-left:1px solid var(--line)}
 aside::-webkit-scrollbar{width:8px}
 aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
@@ -86,6 +109,23 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
   background:#16232c;border:1px solid var(--acc2);color:#a8f3ee;padding:6px 14px;border-radius:20px;
   font-size:12px;opacity:0;pointer-events:none;transition:.22s}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── 模式条 / 罗盘 ── */
+#modeBar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;
+  display:flex;align-items:center;gap:10px;max-width:min(620px,78%);
+  background:rgba(10,16,22,.94);border:1px solid var(--acc2);border-radius:999px;
+  padding:5px 6px 5px 14px;font-size:12px;color:#c9d7e5;
+  backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#modeBar[hidden]{display:none}
+#modeBar #modeText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modeBar button{flex:0 0 auto;border-radius:999px;padding:3px 12px;font-size:11px;
+  background:#16333a;border-color:#2f7f79;color:#a8f3ee}
+#modeBar button:hover{background:#1c444c}
+#compass{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;
+  align-items:center;gap:0;font-size:10px;color:#5b7186;pointer-events:none;
+  letter-spacing:.12em;opacity:.85}
+#compass i{font-style:normal;font-size:11px;color:var(--acc);opacity:.65;line-height:1.1}
+body.no-compass #compass{display:none}
 
 /* ── 右栏控件 ── */
 .meta{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
@@ -245,4 +285,54 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
   color:var(--txt);font-size:10px;padding:1px 6px;cursor:pointer}
 .order-act:disabled{opacity:.55;cursor:default}
 
+/* 门牌页 · 访客视角（M14） */
+.visitor-page{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:rgba(5,9,13,.72);backdrop-filter:blur(2px)}
+.visitor-page[hidden]{display:none}
+.vp-card{width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--panel);
+  border:1px solid var(--line2);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.vp-head{display:flex;align-items:center;gap:10px}
+.vp-head b{font-size:16px;color:#a8f3ee}
+.vp-head button{margin-left:auto;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:6px;color:var(--txt);font-size:12px;padding:4px 10px;cursor:pointer}
+.vp-mode{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:999px;
+  padding:1px 8px}
+.vp-author{font-size:12px;color:var(--txt)}
+.vp-stats{font-size:11px;color:var(--dim);background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:6px 9px}
+.vp-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vp-cols section{min-width:0}
+.vp-h{font-size:11px;color:#7fe0d8;letter-spacing:.08em;margin-bottom:4px}
+.vp-list{max-height:280px;overflow:auto;background:var(--panel2);border:1px solid var(--line);
+  border-radius:7px;padding:6px 8px;font-size:11px;color:var(--dim);line-height:1.65}
+.vp-row{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dashed #1a2530}
+.vp-row:last-child{border-bottom:0}
+.vp-row b{color:#a8f3ee;font-weight:600;flex:0 0 auto}
+.vp-row em{color:var(--dim);font-style:normal;flex:0 0 auto;font-size:10px}
+.vp-row span{color:var(--txt);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp-row .vp-note-text{white-space:normal;overflow:visible}
+.vp-foot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.vp-foot button{background:var(--panel2);border:1px solid var(--line2);border-radius:7px;
+  color:var(--txt);font-size:12px;padding:5px 14px;cursor:pointer}
+.vp-foot button.primary{border-color:#2f7f79;color:#a8f3ee}
+.vp-note{font-size:11px;color:var(--dim)}
+@media (max-width:640px){
+  .vp-cols{grid-template-columns:1fr}
+  .visitor-page{padding:10px}
+}
 
+
+
+/* ── 窄屏收敛（桌面优先，先把顶栏挤爆的问题挡住） ── */
+#top select{min-width:0;max-width:132px}
+@media (max-width:1180px){
+  .brand span{display:none}
+  #top{gap:8px}
+  #top select{max-width:104px}
+  #flowState{display:none}
+}
+@media (max-width:980px){
+  #app{grid-template-columns:168px 1fr 244px}
+  #quest{display:none}
+}

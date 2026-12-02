@@ -25,6 +25,7 @@ window.UGC = window.UGC || {};
     edges: { n: 'road', e: 'road', s: 'road', w: 'road' },
     palette: 'warm',
     selected: 'res-01',
+    armed: false,    // 是否处于"已拿资产、待放置"状态（决定是否显示取消入口）
     selectedObj: null,
     view: { ox: 0, oy: 0, zoom: 1, pitch: 0.78 },
     hover: null,

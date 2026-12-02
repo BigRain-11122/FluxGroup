@@ -150,6 +150,7 @@
           "description": "门牌号；缺省取地块号 p-XXXX 的后四位"
         },
         "visits": { "type": "integer", "minimum": 0, "description": "访客计数，只增不减" },
+        "likes": { "type": "integer", "minimum": 0, "description": "点赞数（M14），只增不减；旧地块缺省 0" },
         "book": {
           "type": "array",
           "maxItems": 50,

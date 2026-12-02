@@ -169,6 +169,10 @@
           U.render.draw();
           return;
         }
+        if (!U.assetMap[s.selected]) {   // 取消放置后空手点地：给一句明确的下一步
+          if (U.ui && U.ui.toast) U.ui.toast('先从左侧选一件资产');
+          return;
+        }
         U.pushHistory();
         txStart = U.snapshot();
         painting = true;

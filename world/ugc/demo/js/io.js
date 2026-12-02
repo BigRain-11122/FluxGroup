@@ -73,7 +73,7 @@
       };
       if (Object.keys(rooms).length) out.rooms = rooms;
       if (ring.length) out.history = ring;
-      if (plate && (plate.no || plate.visits || plate.book.length)) out.doorplate = plate;
+      if (plate && (plate.no || plate.visits || plate.likes || plate.book.length)) out.doorplate = plate;
       return out;
     },
 

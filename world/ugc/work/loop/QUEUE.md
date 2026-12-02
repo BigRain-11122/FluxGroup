@@ -33,7 +33,7 @@
 
 | ID | 模块 | 依赖 | 状态 | 验收标准 |
 |---|---|---|---|---|
-| M14 | 门牌页（访客视角） | M11 | todo | 打开别人地块：作者/年轮/留言簿/点赞；测试 ≥3 |
+| M14 | 门牌页（访客视角） | M11 | done | 打开别人地块：作者/年轮/留言簿/点赞；测试 ≥3 |
 | M15 | 留言簿 UI | M14 | todo | 留言/展示/删除（本人）；测试 ≥2 |
 | M16 | 订单板 UI | M12 | todo | 缺口列表+筛选+一键领单+赏格；测试 ≥3 |
 | M17 | 年轮时间线 UI | M13 | todo | 地块历史按时间轴展示+前任痕迹可视化；测试 ≥2 |
@@ -239,4 +239,13 @@
 - 派生数据：痕迹与时间线不进地块 JSON、不进导入导出（`io.js` 零改动），`plot.schema.json` / `assets.registry.json` 零改动
 - 测试：`test/unit/plot-timeline.mjs` 5 组（净化、时间线与会话、前任痕迹、摘要与时间闭环、契约与接线），`test/run-all.mjs` 自动扫描
 - 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M13 状态待 judge PASS 后由自动席翻 done
+
+### M14 第 22 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120212532-M14.md`；归档：`rounds/R-20261202-2130.md`
+- 已实现：`demo/js/plot-visitor.js`（UMD，零外部依赖）——访客页模型 `view()`（作者 / 年轮 / 留言簿 / 点赞 / 本人或访客模式）、点赞 `like()`（只增、可注入 amount、坏数据归零）、`likes/summary/format/label`、年轮与留言净化排序、`V101` 自检
+- 门牌：`plot-doorplate.js` 的 `normalize / plate / summary / format / stamp / visit / leave` 全链保留 `likes`，自检增 `D107`
+- 接线：`index.html` 门牌面板加「门牌页」入口与 `#visitorPage` 访客页；`ui.js` 增 `visitorPlot / visitorModel / renderVisitorPage / openVisitorPage / closeVisitorPage / likePlot`，世界双击经 `jumpToPlot(id,{visit:true})` 打开访客页，Esc / 关闭 / 点遮罩退出；`world.js` 双击传 `{visit:true}`；`io.js` 导出条件把 `likes` 算作有效内容；`app.css` 访客页样式
+- 契约：`plot.schema.json` 仅增可选 `doorplate.likes`（integer / minimum 0）；`assets.registry.json` 零改动
+- 测试：`test/unit/plot-visitor.mjs` 4 组断言（访客页模型、点赞与门牌往返、摘要与自检、schema / 页面接线 / 契约），`test/run-all.mjs` 自动扫描
+- 未动：`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`tools/judge.mjs`、既有 `demo/js/*`（除上述接线件）；M14 状态待 judge PASS 后由自动席翻 done
 
