@@ -15,9 +15,7 @@
   "verify": "",
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "把 CityWeb 接成一个区",
-  "writes": [
-    "modules/m-v2-city/src/"
-  ],
+  "writes": [],
   "reads": [
     "modules/m-w1-regions/data/regions.json"
   ]

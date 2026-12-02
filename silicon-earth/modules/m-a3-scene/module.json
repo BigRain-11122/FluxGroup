@@ -1,0 +1,27 @@
+{
+  "id": "m-a3-scene",
+  "name": "场景拼装器",
+  "domain": "表现",
+  "status": "empty",
+  "owner": "表现席",
+  "duty": "用 tile 按区域数据拼出可浏览的地块，输出供交互层直接加载的静态页面或图",
+  "inputs": "tile 图集、regions.json、state.json",
+  "outputs": "拼装结果（页面或整图）+ 拼装规则说明",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "",
+  "verify": "",
+  "forbidden": "不得修改其他模块目录；不得私改契约；不得把世界状态写回 data/",
+  "next": "先用 3 种 tile 拼出一块 4×4 的地块，证明规则可复现",
+  "writes": [
+    "modules/m-a3-scene/src/",
+    "modules/m-a3-scene/out/"
+  ],
+  "reads": [
+    "modules/m-a1-tile/data/",
+    "modules/m-w1-regions/data/regions.json",
+    "modules/m-w3-settle/data/state.json"
+  ]
+}

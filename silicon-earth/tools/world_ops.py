@@ -157,6 +157,31 @@ MODULES = [
      "订单", "结算", "empty",
      "先定「看免费、动收费」的分界",
      ["modules/m-b4-billing/data/"], []),
+
+    ("m-a1-tile", "2D 体素块库", "表现",
+     "定义并产出 12m 网格的 2D 体素块（地面/建筑/街道家具）",
+     "美术风格裁定 / 参考图 / 调色板",
+     "tile 图集 + 规格说明", "empty",
+     "先出第一块 12m tile：地面 + 一栋建筑 + 一件街道家具",
+     ["modules/m-a1-tile/data/", "modules/m-a1-tile/src/"],
+     ["modules/m-w1-regions/data/regions.json"]),
+
+    ("m-a2-bake", "3D→2D 烘焙管线", "表现",
+     "把 3D 单体在固定俯视角下渲染成 2D 图，供 tile 与拼装器使用",
+     "3D 单体 / 相机与光照参数",
+     "固定视角烘焙图 + 参数记录", "empty",
+     "先定死相机角度、分辨率、输出格式三件事",
+     ["modules/m-a2-bake/src/", "modules/m-a2-bake/pipeline/"],
+     ["modules/m-a1-tile/data/"]),
+
+    ("m-a3-scene", "场景拼装器", "表现",
+     "用 tile 按区域数据拼出可浏览的地块",
+     "tile 图集 / regions.json / state.json",
+     "拼装页面或整图 + 规则说明", "empty",
+     "先用 3 种 tile 拼出一块 4×4 的地块",
+     ["modules/m-a3-scene/src/", "modules/m-a3-scene/out/"],
+     ["modules/m-a1-tile/data/", "modules/m-w1-regions/data/regions.json",
+      "modules/m-w3-settle/data/state.json"]),
 ]
 
 RUN_VERIFY = {

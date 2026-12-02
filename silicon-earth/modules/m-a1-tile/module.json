@@ -1,0 +1,25 @@
+{
+  "id": "m-a1-tile",
+  "name": "2D 体素块库",
+  "domain": "表现",
+  "status": "empty",
+  "owner": "表现席",
+  "duty": "定义并产出 12m 网格的 2D 体素块（地面/建筑/街道家具），供拼装器直接使用",
+  "inputs": "美术风格裁定、参考图、调色板",
+  "outputs": "tile 图集（PNG）+ 规格说明（尺寸/锚点/边界规则）",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "",
+  "verify": "",
+  "forbidden": "不得修改其他模块目录；不得私改契约；不得把 3D 资产直接塞进来冒充 2D 块",
+  "next": "先出第一块 12m tile：地面 + 一栋建筑 + 一件街道家具，附规格说明",
+  "writes": [
+    "modules/m-a1-tile/data/",
+    "modules/m-a1-tile/src/"
+  ],
+  "reads": [
+    "modules/m-w1-regions/data/regions.json"
+  ]
+}

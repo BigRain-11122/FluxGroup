@@ -15,9 +15,7 @@
   "verify": "",
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "先做一条广播",
-  "writes": [
-    "modules/m-v4-audio/data/"
-  ],
+  "writes": [],
   "reads": [
     "modules/m-w2-clock/data/events.jsonl"
   ]

@@ -15,10 +15,7 @@
   "verify": "python modules/m-v1-globe/check.py",
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "复用 CityWeb 的 three.js 栈",
-  "writes": [
-    "modules/m-v1-globe/build.py",
-    "modules/m-v1-globe/dist/"
-  ],
+  "writes": [],
   "reads": [
     "modules/m-w1-regions/data/regions.json",
     "modules/m-w3-settle/data/state.json"
