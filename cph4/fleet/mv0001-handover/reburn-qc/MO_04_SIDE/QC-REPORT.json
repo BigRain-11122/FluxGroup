@@ -1,0 +1,47 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\v2-reburn\\MO_04_SIDE.mp4",
+ "probe": {
+  "dur": 4.458333,
+  "size": 878777,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 4.458,
+   "target": 4.458,
+   "n": 107,
+   "yavg": 22.72,
+   "yavg_min": 21.75,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 4,
+   "dup_ratio": 0.038,
+   "motion": 0.6,
+   "sharp": 137.98,
+   "rb": 26.92,
+   "cx": 0.431,
+   "cy": 0.688,
+   "bars": [
+    0.0,
+    0.125,
+    0.1978,
+    0.0
+   ],
+   "notes": [
+    "单侧暗区 20%（构图，非黑边）"
+   ],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 4.458
+  }
+ ]
+}

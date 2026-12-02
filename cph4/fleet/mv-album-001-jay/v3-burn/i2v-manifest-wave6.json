@@ -1,0 +1,59 @@
+{
+ "policy": "v8 补镜：表演/过场/结尾",
+ "wave": "v3-burn-wave6",
+ "total": 4,
+ "units": [
+  {
+   "id": "P1_he_looks_window",
+   "track": "MV0001",
+   "win_s": 5.2,
+   "speed": 1.0,
+   "src_s": 5.2,
+   "policy_band": "5s",
+   "kind": "wave6",
+   "why": "替代「叹气」表演（禁表演字面化）",
+   "frame": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P1_he_looks_window.png",
+   "note": "替代「叹气」表演（禁表演字面化）",
+   "i2v_prompt": "Single continuous take at 24fps, 16:9. Locked medium close-up. He is looking down, then his head lifts and his eyes settle on something off-frame; he holds it, then blinks once, slowly. The lamp light breathes. Very small push. No speaking, no exaggerated breathing, no text."
+  },
+  {
+   "id": "P2_she_walks_past",
+   "track": "MV0001",
+   "win_s": 5.2,
+   "speed": 1.0,
+   "src_s": 5.2,
+   "policy_band": "5s",
+   "kind": "wave6",
+   "why": "桥段：她走过长廊（替呆镜）",
+   "frame": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P2_she_walks_past.png",
+   "note": "桥段：她走过长廊（替呆镜）",
+   "i2v_prompt": "Single continuous take at 24fps, 16:9. Locked wide shot down the corridor. She walks away from camera and slows a half-step as she passes the lit case, then keeps walking; her shadow travels with her. Very slow push. No face to camera, no text."
+  },
+  {
+   "id": "P3_his_hand_on_stone",
+   "track": "MV0001",
+   "win_s": 5.2,
+   "speed": 1.0,
+   "src_s": 5.2,
+   "policy_band": "5s",
+   "kind": "wave6",
+   "why": "过场：手贴黑岩（质感镜）",
+   "frame": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P3_his_hand_on_stone.png",
+   "note": "过场：手贴黑岩（质感镜）",
+   "i2v_prompt": "Single continuous take at 24fps, 16:9. Locked close shot of the hand on the stone. The fingers press once, the hand slides a centimetre, powder lifts in the light. No camera move. No face, no text."
+  },
+  {
+   "id": "P4_empty_stele_hall",
+   "track": "MV0001",
+   "win_s": 5.2,
+   "speed": 1.0,
+   "src_s": 5.2,
+   "policy_band": "5s",
+   "kind": "wave6",
+   "why": "结尾空镜：碑与光（更静谧收尾）",
+   "frame": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P4_empty_stele_hall.png",
+   "note": "结尾空镜：碑与光（更静谧收尾）",
+   "i2v_prompt": "Single continuous take at 24fps, 16:9. Locked wide shot. Dust turns inside the shaft of light; the beam dims a touch and returns. Nothing else moves. Very slow push. No people, no text."
+  }
+ ]
+}

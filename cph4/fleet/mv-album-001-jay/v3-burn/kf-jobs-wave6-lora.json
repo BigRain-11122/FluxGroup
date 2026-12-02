@@ -1,0 +1,23 @@
+[
+ {
+  "id": "P1_he_looks_window",
+  "prompt": "jman young East Asian man in a denim jacket sitting at a lamp-lit desk at night, lifting his head to look past the lamp toward a dark window, tired but composed, one warm desk lamp as the only light, no exaggerated breathing, 2000s Taiwanese music-video look, 35mm film grain, single motivated light source, warm amber against deep black, no letters, no on-screen text, cinematic 16:9",
+  "char": "jman",
+  "seed": 81300,
+  "out": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P1_he_looks_window.png"
+ },
+ {
+  "id": "P2_she_walks_past",
+  "prompt": "ljher young woman in a cream knit sweater walking along a dim museum corridor at night, her back to camera in three-quarter view, lit glass cases on one side, one warm pool of light on the floor, 2000s Taiwanese music-video look, 35mm film grain, single motivated light source, warm amber against deep black, no letters, no on-screen text, cinematic 16:9",
+  "char": "ljher",
+  "seed": 81301,
+  "out": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P2_she_walks_past.png"
+ },
+ {
+  "id": "P3_his_hand_on_stone",
+  "prompt": "jman a young man's hand resting flat on a black basalt slab covered in cut cuneiform, only a lamp at the edge lighting the stone, dust in the creases of the fingers, 2000s Taiwanese music-video look, 35mm film grain, single motivated light source, warm amber against deep black, no letters, no on-screen text, cinematic 16:9",
+  "char": "jman",
+  "seed": 81302,
+  "out": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v3-burn\\kf\\P3_his_hand_on_stone.png"
+ }
+]

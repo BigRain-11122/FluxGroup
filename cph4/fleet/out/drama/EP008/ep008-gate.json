@@ -1,0 +1,23 @@
+{
+ "ts": "2026-12-02T15:43:45",
+ "input": "cph4/fleet/out/drama/EP008/ep008.mp4",
+ "spec": "DRAMA-QUALITY-SPEC-v2",
+ "verdict": "FAIL",
+ "gaps": [
+  "前 3 秒几乎不动（帧差 0.016，钩子不成立）"
+ ],
+ "measured": {
+  "w": 1080,
+  "h": 1920,
+  "subs": "burned",
+  "fps": 30.0,
+  "duration_s": 60.67,
+  "has_audio": true,
+  "audio_sr": 48000,
+  "mean_volume_db": -13.73,
+  "first3s_motion": 0.0163,
+  "cuts": 18,
+  "avg_shot_s": 3.19
+ },
+ "status": "FAIL"
+}

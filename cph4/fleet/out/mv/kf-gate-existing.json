@@ -1,0 +1,1610 @@
+[
+ {
+  "file": "A10_D01v2_carver_alt.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A10_D01v2_carver_alt.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.220"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.179"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.008/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.147"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "5/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "A11_B02v2_far_home.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A11_B02v2_far_home.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.198"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.138"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.001/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.165"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "1/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "A1_C01v2_carver_face.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A1_C01v2_carver_face.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.273"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.240"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.008/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.134"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "5/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "A2_B01v2_weary.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A2_B01v2_weary.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.182"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.151"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.007/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.106"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "5/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "A3_D01v2_carver_words.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A3_D01v2_carver_words.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.230"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.178"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.003/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.132"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "1/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "A4_KF3v2_male_carver.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A4_KF3v2_male_carver.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.201"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.137"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.003/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.132"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "3/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "A4v2_stele_rect.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A4v2_stele_rect.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.223"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.161"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.003/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.169"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "4/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "A4v3_slab_cuneiform.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A4v3_slab_cuneiform.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.212"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.161"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.004/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.130"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "2/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "A5_SIL2v2_tablet_hand.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A5_SIL2v2_tablet_hand.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.211"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.193"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.010/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.126"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "9/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "A6_E04v2_replay_faces.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A6_E04v2_replay_faces.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.253"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.207"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.003/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.176"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "11/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "A7_R02v2_she_turns.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A7_R02v2_she_turns.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.236"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.232"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.013/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.132"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "26/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "A8_C01v3_carver_alt.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A8_C01v3_carver_alt.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.228"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.199"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.008/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.143"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "4/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "A9_C01v4_carver_wide.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\A9_C01v4_carver_wide.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.173"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.133"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.003/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.094"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "1/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B1_N_plain_burial.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B1_N_plain_burial.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.354"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.153"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.000/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.213"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "0/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B1v2_N_burial_solid.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B1v2_N_burial_solid.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.390"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.267"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.015/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.172"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "14/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "B2_N_river_flow.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B2_N_river_flow.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.214"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.175"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.005/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.121"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "2/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B2v2_N_river_wedges.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B2v2_N_river_wedges.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.191"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.167"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.004/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.117"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "4/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B2v3_N_river_night.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B2v3_N_river_night.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.156"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.161"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.006/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.069"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "4/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B3_N_gold_glyph_wall.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B3_N_gold_glyph_wall.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.162"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.142"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.001/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.087"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "3/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B4_N_modern_her_glass.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B4_N_modern_her_glass.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.223"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.236"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.009/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.131"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "31/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "B5_N_loop_lights_out.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B5_N_loop_lights_out.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.242"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.185"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.011/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.134"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "19/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "B6_N_tablet_close.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B6_N_tablet_close.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.273"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.199"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.002/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.231"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "6/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "B7_N_stars_time.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B7_N_stars_time.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.288"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.220"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.003/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.135"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "1/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "B8_N_glyph_fade_out.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B8_N_glyph_fade_out.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.149"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.198"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.026/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.100"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "64/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "B8v2_N_glyph_wedge.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\B8v2_N_glyph_wedge.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": false,
+    "detail": "luma 0.098"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.195"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.033/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.032"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "30/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "曝光",
+   "亮点团"
+  ]
+ },
+ {
+  "file": "N10_N_fire_embers_close.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\N10_N_fire_embers_close.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.161"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.159"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.008/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.128"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "16/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "N11_N_hand_chisel_close.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\N11_N_hand_chisel_close.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.268"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.205"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.001/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.219"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "4/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "N12_N_dust_light_hall.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\N12_N_dust_light_hall.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.197"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.223"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.023/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.099"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "5/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "N9_N_her_back_glow.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\N9_N_her_back_glow.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.227"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.234"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.017/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.159"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "16/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "P1_he_looks_window.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\P1_he_looks_window.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.152"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.153"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.007/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.085"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "3/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格"
+  ]
+ },
+ {
+  "file": "P2_she_walks_past.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\P2_she_walks_past.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.323"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.156"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.004/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.235"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "12/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格",
+   "亮点团"
+  ]
+ },
+ {
+  "file": "P3_his_hand_on_stone.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\P3_his_hand_on_stone.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.171"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.143"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.000/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.081"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "0/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格"
+  ]
+ },
+ {
+  "file": "P4_empty_stele_hall.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\P4_empty_stele_hall.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.220"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.226"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.024/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.122"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "11/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "W10_glass_audience.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W10_glass_audience.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.284"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.290"
+   },
+   "高光占比": {
+    "ok": false,
+    "detail": "hot 0.059/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.124"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "14/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "高光占比",
+   "亮点团"
+  ]
+ },
+ {
+  "file": "W1_first_strike.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W1_first_strike.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.220"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.191"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.010/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.074"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "25/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "W2_incision_lit.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W2_incision_lit.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.256"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.280"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.038/0.040"
+   },
+   "色温": {
+    "ok": false,
+    "detail": "warmth -0.030"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "71/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "色温",
+   "亮点团"
+  ]
+ },
+ {
+  "file": "W3_chips_and_hand.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W3_chips_and_hand.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.252"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.226"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.002/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.092"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "16/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "W4_slab_torch_sweep.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W4_slab_torch_sweep.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.175"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.138"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.005/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.068"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "3/≤4 团"
+   }
+  },
+  "verdict": "PASS",
+  "fails": []
+ },
+ {
+  "file": "W5_incisions_in_dark.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W5_incisions_in_dark.png",
+  "size": [
+   1344,
+   768
+  ],
+  "checks": {
+   "规格": {
+    "ok": true,
+    "detail": "1344x768"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.175"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.176"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.006/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth -0.006"
+   },
+   "亮点团": {
+    "ok": false,
+    "detail": "25/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "亮点团"
+  ]
+ },
+ {
+  "file": "W6_she_at_glass.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W6_she_at_glass.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.261"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.196"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.000/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.127"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "0/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格"
+  ]
+ },
+ {
+  "file": "W7_he_looks_up.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W7_he_looks_up.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.338"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.221"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.000/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.061"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "0/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格"
+  ]
+ },
+ {
+  "file": "W8_gaze_through_glass.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W8_gaze_through_glass.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.277"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.202"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.000/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.055"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "0/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格"
+  ]
+ },
+ {
+  "file": "W9_she_turns_soft.png",
+  "path": "media\\mv-album-001-jay\\v3-burn\\kf\\W9_she_turns_soft.png",
+  "size": [
+   1216,
+   688
+  ],
+  "checks": {
+   "规格": {
+    "ok": false,
+    "detail": "1216x688"
+   },
+   "曝光": {
+    "ok": true,
+    "detail": "luma 0.296"
+   },
+   "对比": {
+    "ok": true,
+    "detail": "contrast 0.211"
+   },
+   "高光占比": {
+    "ok": true,
+    "detail": "hot 0.000/0.040"
+   },
+   "色温": {
+    "ok": true,
+    "detail": "warmth +0.177"
+   },
+   "亮点团": {
+    "ok": true,
+    "detail": "0/≤4 团"
+   }
+  },
+  "verdict": "FAIL",
+  "fails": [
+   "规格"
+  ]
+ }
+]

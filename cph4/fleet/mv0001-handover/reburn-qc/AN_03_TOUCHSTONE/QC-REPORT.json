@@ -1,0 +1,45 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\v2-reburn\\AN_03_TOUCHSTONE.mp4",
+ "probe": {
+  "dur": 4.458008,
+  "size": 2337671,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 4.458,
+   "target": 4.458,
+   "n": 107,
+   "yavg": 74.95,
+   "yavg_min": 64.82,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 1,
+   "dup_ratio": 0.0,
+   "motion": 6.507,
+   "sharp": 644.13,
+   "rb": 52.73,
+   "cx": 0.469,
+   "cy": 0.606,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 4.458
+  }
+ ]
+}

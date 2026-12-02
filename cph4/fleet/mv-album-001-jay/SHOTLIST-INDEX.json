@@ -1,0 +1,17 @@
+{
+ "note": "影片注册表：mv_loop 从所有影片的 shotlist 补货，实现一套机制产出多支 MV",
+ "films": [
+  {
+   "id": "ayxq",
+   "name": "爱在西元前",
+   "shotlist": "SHOTLIST-v3.json",
+   "status": "active"
+  },
+  {
+   "id": "xq",
+   "name": "星晴",
+   "shotlist": "SHOTLIST-xq-pilot.json",
+   "status": "active"
+  }
+ ]
+}

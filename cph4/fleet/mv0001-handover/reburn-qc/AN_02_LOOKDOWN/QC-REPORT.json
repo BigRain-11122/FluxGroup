@@ -1,0 +1,45 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\v2-reburn\\AN_02_LOOKDOWN.mp4",
+ "probe": {
+  "dur": 4.458333,
+  "size": 1667689,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 4.458,
+   "target": 4.458,
+   "n": 107,
+   "yavg": 63.01,
+   "yavg_min": 61.34,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 1,
+   "dup_ratio": 0.0,
+   "motion": 5.019,
+   "sharp": 495.25,
+   "rb": 46.4,
+   "cx": 0.504,
+   "cy": 0.643,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 4.458
+  }
+ ]
+}

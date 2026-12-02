@@ -1,0 +1,45 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\v2-reburn\\MO_06_WIDE.mp4",
+ "probe": {
+  "dur": 4.458008,
+  "size": 1588347,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 4.458,
+   "target": 4.458,
+   "n": 107,
+   "yavg": 45.99,
+   "yavg_min": 37.46,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 2.432,
+   "sharp": 369.08,
+   "rb": 36.97,
+   "cx": 0.575,
+   "cy": 0.616,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 4.458
+  }
+ ]
+}

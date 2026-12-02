@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MV 生产流程思维导图 v2</title>
+<style>
+  :root{--bg:#0f1012;--fg:#e9e6df;--dim:#9a968c;--gold:#d8a04a;--line:#2a2c31;--ok:#4ea36a;--warn:#c2603f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:38px 24px 70px}
+  h1{font:600 26px/1.3 "Noto Serif SC",serif;letter-spacing:.14em;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:13px;letter-spacing:.06em;margin-bottom:26px}
+  .map{position:relative;padding-left:24px}
+  .map:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .node{position:relative;margin:0 0 14px}
+  .node:before{content:"";position:absolute;left:-21px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#15161a}
+  .card h3{margin:0 0 4px;font-size:15px;letter-spacing:.05em}
+  .card p{margin:0;color:var(--dim);font-size:13px}
+  .gate{display:inline-block;margin-top:7px;font-size:12px;color:#0f1012;background:var(--gold);border-radius:20px;padding:1px 10px}
+  .gate.hard{background:var(--ok)}
+  .tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:26px}
+  .col{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#131418}
+  .col h4{margin:0 0 8px;font-size:13px;color:var(--gold);letter-spacing:.08em}
+  .col ul{margin:0;padding-left:16px;color:var(--dim);font-size:13px}
+  .col li{margin:3px 0}
+  .foot{margin-top:30px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+  .bad{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MV 生产流程 · 思维导图 v2</h1>
+  <div class="sub">首尾帧驱动 · 本地算力 · 每站一道闸</div>
+
+  <div class="map">
+    <div class="node"><div class="card">
+      <h3>① D0 立项</h3>
+      <p>定曲目·定篇幅·定本地方案</p>
+      <span class="gate hard">闸：本地化 0 云端痕迹</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>② D1 剧本 · 12 拍</h3>
+      <p>他为什么刻 / 她为什么看 / 千年后为什么重逢</p>
+      <span class="gate hard">闸：每拍能被"因为/所以"连上</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>③ D2 镜头表（核心）</h3>
+      <p>每镜 5 元组：<b>首帧意图 · 尾帧意图 · 运动主体(人/机/光) · 幅度 · 时长(整拍)</b></p>
+      <span class="gate hard">闸：运动主体唯一 + 首尾意图必须不同</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>④ D3 关键帧对（首 + 尾，各一张）</h3>
+      <p>环境 Qwen-Image-2512 / 人物 SDXL + jman_v4·ljher_v1</p>
+      <span class="gate hard">闸：身份 SAME · 构图差异 8–24 · 光向同号</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>⑤ D4 试烧 480P（首+尾+运动句）</h3>
+      <p>先便宜验证，再烧正片</p>
+      <span class="gate hard">闸：尾帧命中 ≥0.60 · 运动量 0.6–3.0</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>⑥ D5 正烧 768P int8</h3>
+      <p>fl2va，141–181 帧（5.2–7.5s）</p>
+      <span class="gate hard">闸：尾帧命中 ≥0.70</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>⑦ D6 逐镜验收</h3>
+      <p>运动量 / 尾帧命中 / 光向 / 身份</p>
+      <span class="gate">FAIL 只准改"尾帧或运动句"重烧一次，禁换种子盲烧</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>⑧ D7 装配（<span class="bad">只一次调色</span>）</h3>
+      <p>整拍剪辑 → 调色 → 字幕 → 压缩</p>
+      <span class="gate hard">闸：素材 1:1 · 复读 0 · 拍点 ≥80% · -14 LUFS</span>
+    </div></div>
+
+    <div class="node"><div class="card">
+      <h3>⑨ D8 群审 → D9 定版</h3>
+      <p>十席硬门 → 写锁 → 本地 4K/60</p>
+      <span class="gate hard">闸：全硬门 PASS + FINAL-LOCK sha 匹配</span>
+    </div></div>
+  </div>
+
+  <div class="tree">
+    <div class="col"><h4>三条物理约束</h4><ul>
+      <li>AI 可控性 = 约束数量（首帧+尾帧+运动句，缺一就靠先验→俗/呆）</li>
+      <li>一个镜头只允许一个运动主体</li>
+      <li>画质预算固定：每加一层后期扣一次对比度</li>
+    </ul></div>
+    <div class="col"><h4>四禁（承历史判例）</h4><ul>
+      <li>禁后期堆滤镜（泛光/焦散默认关）</li>
+      <li>禁单帧自由发挥（动态镜必给尾帧）</li>
+      <li>禁表演字面化（不拍呼吸/叹气）</li>
+      <li>禁同脸连出（男主全片露脸 ≤2 次）</li>
+    </ul></div>
+    <div class="col"><h4>为什么这么改（证据）</h4><ul>
+      <li>12 镜运动量 &lt;0.45（still 1.00）＝单帧 i2v 自由发挥</li>
+      <li>v5→v8 滤镜叠加，文件变大但画面更糊</li>
+      <li>人物镜变性/变老＝无首尾帧约束＋数据集标注污染</li>
+    </ul></div>
+  </div>
+
+  <div class="foot">bm-c 传家宝 · 2026-11-30 · 正身：cph4/fleet/mv-album-001-jay/METHOD-v2-FIRSTLAST.md</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+ "ts": "2026-12-02T15:43:35",
+ "input": "cph4/fleet/out/drama/EP006/ep006.mp4",
+ "spec": "DRAMA-QUALITY-SPEC-v2",
+ "verdict": "FAIL",
+ "gaps": [
+  "前 3 秒几乎不动（帧差 0.009，钩子不成立）"
+ ],
+ "measured": {
+  "w": 1080,
+  "h": 1920,
+  "subs": "burned",
+  "fps": 30.0,
+  "duration_s": 66.73,
+  "has_audio": true,
+  "audio_sr": 48000,
+  "mean_volume_db": -14.03,
+  "first3s_motion": 0.0094,
+  "cuts": 15,
+  "avg_shot_s": 4.17
+ },
+ "status": "FAIL"
+}
