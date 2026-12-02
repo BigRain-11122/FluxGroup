@@ -17,7 +17,9 @@
 | M7 | 资产管线 | M1 | done | 提示词→生成→后处理→机检→入册；资产护照 |
 | M8-1 | 地块年轮 | M6 | done | history 字段（author/at/action）+ 读取接口；测试 ≥3 |
 | M8-2 | 门 Portal | M8-1 | done | door.to 指向他地/世界；校验 + 入口渲染；测试 ≥3 |
-| M9 | 后端 API | M6 | todo | CRUD + 版本 + 锁 + 校验服务；单机可跑 |
+| M9-1 | 地块存储 CRUD | M6 | done | 文件存储：save/load/list/delete；幂等；测试 ≥3 |
+| M9-2 | 版本与锁 | M9-1 | todo | 内容哈希版本 + 编辑锁（TTL）；测试 ≥3 |
+| M9-3 | 校验服务 | M9-2 | todo | 提交→机检→返回结果；超时转人工；测试 ≥3 |
 | M10 | 分发与版本协商 | M7,M8-2 | todo | manifest + 五级降级 + 增量包 |
 | M11 | 门牌与访客 | M6 | todo | 门牌号+作者+访客计数+留言；世界视图跳转；测试 ≥3（补代入感/社交闭环） |
 | M12 | 订单板 | M6 | todo | 断头路/空地自动开单+领单+赏格；测试 ≥3（补共创闭环） |
@@ -122,4 +124,12 @@
 - 接线：`render.js` 房间视图按门类型渲染（普通门青色 / 传送门紫蓝黄红双箭头 + 目的地标签），地块视图新增入口标记；`world.js` 当前地块传送门在世界视图留紫色「门 N」；`rules.js` 房间机检接 `validateDoor`；`ui.js` 右栏「入口 / 传送门」面板（列入口、添加他地/世界入口、移除）；`index.html` / `app.css` 加载与样式
 - 测试：`test/unit/plot-portal.mjs` 4 组约 95 条断言 + `test/unit/portal-guard.mjs` 4 组（协议白名单、世界 URI 自环、入口锚点与绘制、加载顺序/契约）；`test/cases` 增 good-room-portal-plot / good-cross-portal / bad-room-portal / bad-room-portal-loop / bad-portal-address / bad-portal-scheme / bad-portal-loop 并登记 manifest；修正 good-room-portal 的世界 URI 自指
 - 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`test/contract-baseline.json`、`rules/{structural,assets,join}.mjs`、`demo/js/{core,io,plot-history,submit-flow,asset-pipeline,world-tiles,world-view,world-scene}.js`；M8-2 状态待 judge PASS 后由自动席翻 done
+
+### M9-1 第 15 轮记录（2026-12-02）
+- 任务单：`briefs/B-2026120205251-M9-1.md`；归档：`rounds/R-20261202-1415.md`
+- 已实现：地块文件存储 CRUD——`demo/js/plot-store.js`（UMD，浏览器 / Node 同源）：`save/load/list/remove/has/ids`，三种可插拔后端（`createFsStore(dir)` 真文件、`createMemoryStore()` 内存、`createLocalStore(storage, prefix)` 浏览器 localStorage）
+- 存储模型：一块地一个文件 `<domain>__<p-XXXX>.json`；排序键 JSON，文件内不写时间戳/序号；Node 侧临时文件 + rename 原子写；单文件上限 512KB；编号必须匹配 schema 的 `^[a-z0-9-]+/p-[0-9]{4}$`（防路径穿越）
+- 幂等：同内容（键序无关）重复 `save` → `UNCHANGED` 且不改字节；`remove` 不存在 → `MISSING` 不算错；坏文件在 `list` 计 `bad`、`load` 返回 `E_CORRUPT`，文件名与文件内编号不一致按坏件处理
+- 测试：`test/unit/plot-store.mjs` 5 组约 100 条断言（内存 CRUD/幂等、边界与编号契约、文件后端落盘与坏件、localStorage 前缀隔离与后端异常降级、schema 同源），`test/run-all.mjs` 自动扫描
+- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/index.html`、`demo/js/{core,io,ui,edit,render,rules,world*,plot-history,plot-portal,submit-flow,asset-pipeline,assets}.js`；M9-1 状态待 judge PASS 后由自动席翻 done
 
