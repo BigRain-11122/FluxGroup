@@ -179,7 +179,17 @@ try {
     }
 
     const mod = nextModule();
-    if (!mod) { log({ event: 'starved' }); break; }
+    if (!mod) {
+      log({ event: 'starved' });
+      try {
+        fs.writeFileSync(path.join(LOOP, 'NEED-PLANNING.md'),
+          `# 需要规划\n\n- 时间：${now()}\n- 队列已无 todo（依赖可能未满足）\n- 请委员会产出下一批模块，或检查依赖链\n`, 'utf8');
+      } catch { }
+      try {
+        spawnSync('node', ['test/run-all.mjs', '--level', 'milestone'], { cwd: ROOT, encoding: 'utf8', timeout: 600000 });
+      } catch { }
+      break;
+    }
 
     const briefs = fs.existsSync(path.join(LOOP, 'briefs'))
       ? fs.readdirSync(path.join(LOOP, 'briefs')).filter(n => n.endsWith('-' + mod.id + '.md')).sort()
