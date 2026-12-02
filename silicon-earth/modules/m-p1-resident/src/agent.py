@@ -86,9 +86,17 @@ def memories_of(pid, memories):
     return [m for m in memories if m.get("person_id") == pid]
 
 
-def _latest_day(memories):
-    days = [int(m.get("day") or 0) for m in memories]
-    return max(days) if days else 0
+def build_context(memories, bonds):
+    """一次扫描建索引，供全量推演复用；只做索引，不改任何语义。"""
+    by_person = {}
+    for m in memories:
+        by_person.setdefault(m.get("person_id"), []).append(m)
+    latest_day = max((int(m.get("day") or 0) for m in memories), default=0)
+    incoming = {}
+    for b in bonds:
+        if b.get("last_day", 0) > 0:
+            incoming.setdefault(b.get("b"), []).append(b)
+    return {"by_person": by_person, "latest_day": latest_day, "incoming": incoming}
 
 
 def _place(person):
@@ -96,8 +104,10 @@ def _place(person):
 
 
 # ---------- 规则实现：一条规则一个函数，返回文字或 None ----------
+# 统一签名 (person, ctx, people)；ctx 由 build_context 建。
 
-def _r_find_unrecognized(person, mine, memories, bonds, people):
+def _r_find_unrecognized(person, ctx, people):
+    mine = ctx["by_person"].get(person["id"], [])
     lost = [m for m in mine if m.get("kind") == "lost" and m.get("unrecognized")]
     if not lost:
         return None
@@ -107,38 +117,38 @@ def _r_find_unrecognized(person, mine, memories, bonds, people):
     return "去找%s，确认自己有没有认错人。" % name
 
 
-def _r_repay(person, mine, memories, bonds, people):
-    received = [b for b in bonds if b.get("b") == person["id"] and b.get("last_day", 0) > 0]
+def _r_repay(person, ctx, people):
+    received = ctx["incoming"].get(person["id"], [])
     if not received:
         return None
     last = max(received, key=lambda b: (b.get("last_day", 0), b.get("a", "")))
-    if last["last_day"] < _latest_day(memories) - REPAY_WINDOW:
+    if last["last_day"] < ctx["latest_day"] - REPAY_WINDOW:
         return None
     who = _who(people, last["a"])
     name = (who or {}).get("called") or last["a"]
     return "去还%s一次；第 %d 天的事，还没还。" % (name, last["last_day"])
 
 
-def _r_write_down(person, mine, memories, bonds, people):
+def _r_write_down(person, ctx, people):
     if person.get("memory_span") == "记不住":
         return "趁还记得，把今天的事写下来——明天可能就不认得了。"
     return None
 
 
-def _r_seek_company(person, mine, memories, bonds, people):
+def _r_seek_company(person, ctx, people):
     if "陪伴" in (person.get("needs") or []):
         return "去%s找个人待一会儿。" % _place(person)
     return None
 
 
-def _r_recharge(person, mine, memories, bonds, people):
+def _r_recharge(person, ctx, people):
     for need in ("算力", "温度", "带宽"):
         if need in (person.get("needs") or []):
             return "去%s换一点%s。" % (_place(person), need)
     return None
 
 
-def _r_unfinished(person, mine, memories, bonds, people):
+def _r_unfinished(person, ctx, people):
     return "回到%s，把「%s」往前推一步。" % (
         person.get("block") or _place(person),
         person.get("unfinished") or "那件事",
@@ -155,11 +165,14 @@ _EVAL = {
 }
 
 
-def next_action(person, memories, bonds, people):
-    """按 RULES 顺序取第一条命中的规则；同样输入永远同样输出。"""
-    mine = memories_of(person["id"], memories)
+def next_action(person, memories, bonds, people, ctx=None):
+    """按 RULES 顺序取第一条命中的规则；同样输入永远同样输出。
+
+    ctx 可复用 build_context 的结果（全量推演用），不传则现场建，语义完全相同。
+    """
+    ctx = ctx or build_context(memories, bonds)
     for rule in RULES:
-        text = _EVAL[rule["code"]](person, mine, memories, bonds, people)
+        text = _EVAL[rule["code"]](person, ctx, people)
         if text:
             return {"code": rule["code"], "text": text}
     raise AssertionError("规则表没有兜底：%s" % person.get("id"))
@@ -207,7 +220,7 @@ def show(pid):
     if lost:
         print("  丢失 %d 条。丢过的人，还是原来那个人吗？" % lost)
 
-    nxt = next_action(person, memories, bonds, people)
+    nxt = next_action(person, memories, bonds, people, build_context(memories, bonds))
     print("  今天最该做：%s" % nxt["text"])
     return 0
 

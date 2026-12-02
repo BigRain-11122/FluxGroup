@@ -172,7 +172,8 @@
     {"id": "I7", "text": "bonds 无自指（a != b）"},
     {"id": "I8", "text": "next_action 确定性：同样输入两次结果相同"},
     {"id": "I9", "text": "本模块只读事件流，不写 m-w2-clock / m-w3-settle / 其他模块"},
-    {"id": "I10", "text": "玩家的动作不产生户籍、不产生玩家记忆"}
+    {"id": "I10", "text": "玩家的动作不产生户籍、不产生玩家记忆"},
+    {"id": "I11", "text": "派生写入原子（mkstemp 唯一临时名 + 重试）；并发读永远读到完整 JSON"}
   ],
 
   "failure_modes": [
@@ -206,6 +207,9 @@
     "show": "python modules/m-p1-resident/cli.py show P0101",
     "next": "python modules/m-p1-resident/cli.py next P0101",
     "stats": "python modules/m-p1-resident/cli.py stats",
-    "derive": "python modules/m-p1-resident/cli.py derive"
+    "derive": "python modules/m-p1-resident/cli.py derive",
+    "test_quick": "python modules/m-p1-resident/tests/run_all.py --quick",
+    "test_full": "python modules/m-p1-resident/tests/run_all.py",
+    "test_stress": "python modules/m-p1-resident/tests/run_all.py --rounds 25 --people 600 --days 900 --seed 2"
   }
 }

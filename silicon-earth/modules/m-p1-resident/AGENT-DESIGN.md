@@ -255,6 +255,7 @@ LLM **只允许**做一件事：点开一个人时，让他说一句符合身份
 | I8 | next_action 确定性 | 无法复算、无法验收 |
 | I9 | 只读事件流，不写别人模块 | 双 writer，数据损坏 |
 | I10 | 玩家不留户籍、不产生玩家记忆 | 人口污染、记忆伪造 |
+| I11 | 派生写入原子（唯一临时名 + 重试）；并发读永远读到完整文件 | 半截 JSON、并发派生互相踩踏 |
 
 ---
 
@@ -300,15 +301,27 @@ LLM **只允许**做一件事：点开一个人时，让他说一句符合身份
 | 不变量 | 测试位置 |
 |---|---|
 | I1 / I2 | `tests/selftest.py`：id 唯一、格式、区域外键、分区合计 |
-| I3 / I4 | `tests/selftest.py`：记忆外键、lost 必带认出、unrecognized 是真人 |
-| I5 | `tests/selftest.py`：种子仍在记忆里 |
-| I6 | `tests/selftest.py`：derive 连跑两次字节一致 |
-| I7 | `tests/selftest.py`：bonds 无自指 |
-| I8 | `tests/selftest.py`：next 两次相同 |
+| I3 / I4 | `tests/test_memory.py` + `selftest.py`：事件规则、外键、lost 必带认出、unrecognized 是真人 |
+| I5 | `tests/test_memory.py`：种子原样保留、ID 从种子最大号往后接 |
+| I6 | `tests/test_memory.py`：连跑两次、删掉重跑、换目录重算，字节一致 |
+| I7 | `tests/test_bonds.py`：方向、计数、自指跳过、幂等 |
+| I8 | `tests/test_rules.py`：六条规则命中/优先级/边界/确定性（含 ctx 与无 ctx） |
 | I9 / I10 | 架构约束：`module.json` 的 writes 只含本模块；玩家规则见 `DECISIONS.md` D10 |
+| I11 | `tests/test_atomic.py`：6 写者 × 40 轮并发写，读者只读到完整 JSON、无遗留 .tmp |
 | 规格不漂移 | `tests/selftest.py`：spec.decision.rules 的 code 与顺序 == `agent.RULES` |
+| 随机世界对账 | `tests/test_memory.py` / `test_bonds.py` / `tests/stress.py`：独立重算逐条比对 |
+| 对抗负控 | `tests/stress.py`：6 种坏数据必须被不变量检查抓住 |
+| 真实数据等价 | `tests/stress.py`：真实事件重算记忆/关系 == 现有派生；12661 人全量推演多次一致 |
 
-**交付判据**：`python modules/m-p1-resident/cli.py selftest` 全过，rc=0。
+**运行方式**：
+
+```bash
+python modules/m-p1-resident/tests/run_all.py --quick   # 1 分钟内：单测 + 数据闸
+python modules/m-p1-resident/tests/run_all.py           # 标准：+ 5 轮随机世界
+python modules/m-p1-resident/tests/run_all.py --rounds 25 --people 600 --days 900 --seed 2
+```
+
+**交付判据**：`cli.py selftest` rc=0（模块闸）+ `tests/run_all.py` rc=0（全量闸）。
 
 ---
 

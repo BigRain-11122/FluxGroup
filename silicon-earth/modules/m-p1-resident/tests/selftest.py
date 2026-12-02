@@ -98,17 +98,36 @@ def main():
     seed_lost = [m.get("id") for m in seed if m.get("id") not in mem_by_id]
     check("种子仍在记忆里", not seed_lost, "丢 %d" % len(seed_lost))
 
-    # 4 关系可重建
-    rc, out = run_cli("bonds")
+    # 4 关系与派生的一致性（只读：在临时目录重算，绝不写真实 data/）
+    import shutil  # noqa: E402
+    import tempfile  # noqa: E402
+
+    import bonds as bonds_mod  # noqa: E402
+    import memory as memory_mod  # noqa: E402
+
     bonds = (load_json(paths.BONDS, {}) or {}).get("bonds", [])
-    check("关系派生", rc == 0 and isinstance(bonds, list), "%d 对" % len(bonds))
     check("关系无自指", all(b.get("a") != b.get("b") for b in bonds))
 
-    # 5 派生幂等
-    before_mem, before_bonds = sha(paths.MEMORY), sha(paths.BONDS)
-    rc, out = run_cli("derive")
-    same = sha(paths.MEMORY) == before_mem and sha(paths.BONDS) == before_bonds
-    check("derive 幂等（字节一致）", rc == 0 and same)
+    tmp = tempfile.mkdtemp(prefix="resident-selftest-")
+    try:
+        ev = os.path.join(tmp, "events.jsonl")
+        sd = os.path.join(tmp, "seed.json")
+        mo = os.path.join(tmp, "memory.json")
+        bo = os.path.join(tmp, "bonds.json")
+        shutil.copyfile(paths.EVENTS, ev)
+        shutil.copyfile(paths.SEED, sd)
+        memory_mod.derive(events_path=ev, seed_path=sd, out_path=mo)
+        bonds_mod.derive(events_path=ev, out_path=bo)
+        der_m = (load_json(mo, {}) or {}).get("memories", [])
+        der_b = (load_json(bo, {}) or {}).get("bonds", [])
+        check("真实 memory == 重算", der_m == memories, "%d 条" % len(der_m))
+        check("真实 bonds == 重算", der_b == bonds, "%d 对" % len(der_b))
+        h1, h2 = sha(mo), sha(bo)
+        memory_mod.derive(events_path=ev, seed_path=sd, out_path=mo)
+        bonds_mod.derive(events_path=ev, out_path=bo)
+        check("derive 幂等（字节一致）", sha(mo) == h1 and sha(bo) == h2)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
     # 6 智能体
     import agent  # noqa: E402

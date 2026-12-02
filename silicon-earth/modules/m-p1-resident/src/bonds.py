@@ -24,9 +24,12 @@ from store import dump_json, load_events  # noqa: E402
 FIELDS = {"help": "helped", "teach": "taught", "breach": "breached"}
 
 
-def derive():
+def derive(events_path=None, out_path=None):
+    """派生关系。路径可注入（测试用），缺省读模块自己的 data/。"""
+    events_path = events_path or paths.EVENTS
+    out_path = out_path or paths.BONDS
     idx = {}
-    for ev in load_events(paths.EVENTS):
+    for ev in load_events(events_path):
         field = FIELDS.get(ev.get("type"))
         actors = ev.get("actors") or []
         if not field or len(actors) < 2:
@@ -47,7 +50,7 @@ def derive():
             rec["last_event"] = ev.get("id")
 
     bonds = sorted(idx.values(), key=lambda r: (r["a"], r["b"]))
-    dump_json(paths.BONDS, {
+    dump_json(out_path, {
         "version": "1.0",
         "note": "派生自事件流；删掉重跑即可重建。help/teach 的 a=给出方 b=接受方。",
         "bonds": bonds,

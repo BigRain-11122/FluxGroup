@@ -5,7 +5,8 @@
 - **输入**：契约 / `m-w2-clock/data/events.jsonl` / `m-w1-regions/data/regions.json`
 - **输出**：`people.json` / `memory.json` / `bonds.json` / 推演与查看
 - **怎么跑**：`python modules/m-p1-resident/cli.py derive`
-- **怎么验**：`python modules/m-p1-resident/cli.py selftest`
+- **怎么验**：`python modules/m-p1-resident/cli.py selftest`（模块闸，22 项）
+  与 `python modules/m-p1-resident/tests/run_all.py`（全量闸：单测 + 随机世界 + 负控 + 并发 + 真实全量）
 - **下一步**：LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列
 
 > **设计怎么读**：`AGENT-DESIGN.md`（AI 阅读版白皮书）+ `spec/agent-spec.json`（机器可读规格）。
