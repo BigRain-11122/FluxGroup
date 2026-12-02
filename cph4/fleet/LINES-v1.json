@@ -90,10 +90,10 @@
       "paths": ["gaming/", "FamilyBuild_CAR/"],
       "owner": "游戏席",
       "machines": ["公司生产力机"],
-      "git": { "repo": "GimmeAll.git（当前 origin=同盘本地路径=伪备份）", "publisher": "游戏席（新仓=CEO 物理件，待批）" },
+      "git": { "repo": "MiniGame.git（子目录 吸嘟嘟_车机版_主工程/GimmeAll）", "publisher": "游戏席" },
       "output": "可玩包（车机主项目 + 独立小游戏）",
       "loops": [],
-      "status": "主项目，待真远端"
+      "status": "主项目；代码归属 MiniGame 仓（2026-12-02 更正：不另建独立仓）"
     },
     {
       "id": "L7-compute",

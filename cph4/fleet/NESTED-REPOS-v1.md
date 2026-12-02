@@ -47,7 +47,7 @@ tick-stock-panel、vectorbt、Vibe-Trading、vnpy（共 28 个目录，含少量
 3. 主分支归一：`--force-with-lease` 推本机历史，`origin/main` = 本机 = `94c2a60bd`（0 落后 0 领先）
 结果：**不再分叉**；旧历史两条路可回（bundle + archive 分支）。
 
-### 4.1 待 CEO 一批：GimmeAll 伪远程（游戏子公司主项目）
+### 4.1 已定案：GimmeAll 归属 MiniGame 仓（2026-12-02 更正）
 
 **定位**：BigGame 的**主项目**（吸嘟嘟车机），不是附属 demo。1,552 个提交，`.git` 2.06 GB，工作树 10.35 GB。
 
