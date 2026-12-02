@@ -148,6 +148,7 @@ def make_world(tmp, n_people=60, days=120, seed=7, bad_lines=0):
 # ---------------- 独立重算（不调用被测实现） ----------------
 
 def expected_memories(events, seed_mem):
+    """独立重算期望记忆。witnesses 不写入（v1.5）：在场不等于被记住。"""
     rows = [(m["person_id"], m["kind"], m["text"], m.get("unrecognized"), None) for m in seed_mem]
     for ev in events:
         etype = ev.get("type")
@@ -164,9 +165,13 @@ def expected_memories(events, seed_mem):
             rows.append((actors[1], "given", "有人教过我一件事。", None, ev["id"]))
         elif etype == "blackout" and len(actors) >= 2:
             rows.append((actors[0], "lost", "那一段被断电截断了。", actors[1], ev["id"]))
-        for w in ev.get("witnesses") or []:
-            rows.append((w, "kept", "那天我在场。", None, ev["id"]))
+        # witnesses：故意不产生记忆。这里没有 elif 是设计，不是遗漏。
     return rows
+
+
+def substantive(memories):
+    """实质被记住的人（排除任何在场类文案）。"""
+    return {m["person_id"] for m in memories if m.get("text") != "那天我在场。"}
 
 
 def expected_bonds(events):

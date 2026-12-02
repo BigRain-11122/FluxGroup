@@ -297,12 +297,16 @@ def list_people(limit=None):
     return 0
 
 
+WITNESS_TEXT = "那天我在场。"  # 在场类文案，不计入「被记住」
+
+
 def stats():
     people, memories, bonds, _ = load_all()
     ctx = build_context(memories, bonds)
 
-    # 两个口径：档案里有记录的人（全部）／按他自己的跨度此刻真记得的人（可见）
+    # 三个口径，逐层收紧：档案有记录 → 剔除在场水分 → 按他自己的跨度此刻真记得
     named_all = {m["person_id"] for m in memories}
+    named_real = {m["person_id"] for m in memories if m.get("text") != WITNESS_TEXT}
     named_visible = 0
     hidden_total = 0
     for p in people:
@@ -317,8 +321,11 @@ def stats():
     lost = sum(1 for m in memories if m.get("kind") == "lost")
     unrecognized = sum(1 for m in memories if m.get("unrecognized"))
     n_people = max(1, len(people))
-    print("%d 人 · %d 条记忆 · %d 人被点名过（%.2f%%）" % (
-        len(people), len(memories), len(named_all), len(named_all) * 100.0 / n_people))
+    print("%d 人 · %d 条记忆" % (len(people), len(memories)))
+    print("实质被记住（对外口径 · 剔除在场）：%d 人（%.2f%%）" % (
+        len(named_real), len(named_real) * 100.0 / n_people))
+    print("全部有记录（含历史在场水分）：%d 人（%.2f%%）" % (
+        len(named_all), len(named_all) * 100.0 / n_people))
     print("按各自记忆跨度此刻真记得：%d 人（%.2f%%）· 跨度之外 %d 条（看不见，没删）" % (
         named_visible, named_visible * 100.0 / n_people, hidden_total))
     print("lost %d 条 · 认不出人 %d 条 · 关系 %d 对（help %d / teach %d / breach %d）" % (

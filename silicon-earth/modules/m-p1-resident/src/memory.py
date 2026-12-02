@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
-"""m-p1-resident · 记忆派生 v1.0
+"""m-p1-resident · 记忆派生 v1.5
 
 不变量（不许破）：
   memory.json = seed.json + events.jsonl 的纯函数，可删可重建；
   种子记忆只存 seed.json，派生记忆永远不写回种子。
 
-规则（v0.4 原样保留，勿改语义）：
+写入记忆的规则：
   build / repair  → actors[0] 记 kept「我做过这件事。」
   help（≥2 人）   → actors[1] 记 kept「有人帮过我。」
   help + by=player → actors[0] 记 kept「有个外来的人帮过我。」
                      （玩家没有户籍，不写玩家记忆）
   teach（≥2 人）  → actors[1] 记 given「有人教过我一件事。」
   blackout（≥2 人）→ actors[0] 记 lost「那一段被断电截断了。」并记下认不出谁
-  witnesses[]     → 每人记 kept「那天我在场。」
+
+witnesses[] **不写入记忆**（v1.5 起）。在场只是「他当时在场」，不是「他被记住了」；
+以前每人一条「那天我在场。」把 8804 条记忆灌成 94% 的水分，实质被记住只有 389 人。
+在场关系仍完整保留在事件的 witnesses 字段里，谁要查都在，只是不再冒充一个人的记忆。
 
 ID 从种子里最大编号往后接，不用列表位置，新增种子不会让已有记忆重编号。
 """
@@ -91,15 +94,9 @@ def derive(events_path=None, seed_path=None, out_path=None):
                 "unrecognized": unrecognized,
             })
 
-        for wid in ev.get("witnesses", []):
-            n += 1
-            memories.append({
-                "id": "M%04d" % n, "person_id": wid, "day": ev["day"],
-                "kind": "kept", "text": "那天我在场。",
-                "event_id": ev["id"], "unrecognized": None,
-            })
+        # witnesses 不写记忆（v1.5）：在场不等于被记住，见模块文档头。
 
-    dump_json(out_path, {"version": "1.4", "memories": memories}, indent=2)
+    dump_json(out_path, {"version": "1.5", "memories": memories}, indent=2)
     lost = sum(1 for m in memories if m["kind"] == "lost")
     return {"total": len(memories), "seed": len(seeded), "lost": lost, "bad": bad}
 

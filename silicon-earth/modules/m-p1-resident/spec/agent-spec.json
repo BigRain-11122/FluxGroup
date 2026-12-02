@@ -89,8 +89,17 @@
       {"event_type": "help", "person": "actors[1]", "kind": "kept", "text": "有人帮过我。", "when": "len(actors) >= 2"},
       {"event_type": "help", "person": "actors[0]", "kind": "kept", "text": "有个外来的人帮过我。", "when": "by == player 且 len(actors) == 1"},
       {"event_type": "teach", "person": "actors[1]", "kind": "given", "text": "有人教过我一件事。", "when": "len(actors) >= 2"},
-      {"event_type": "blackout", "person": "actors[0]", "kind": "lost", "text": "那一段被断电截断了。", "when": "len(actors) >= 2", "unrecognized": "actors[1]"},
-      {"event_type": "*", "person": "witnesses[]", "kind": "kept", "text": "那天我在场。"}
+      {"event_type": "blackout", "person": "actors[0]", "kind": "lost", "text": "那一段被断电截断了。", "when": "len(actors) >= 2", "unrecognized": "actors[1]"}
+    ],
+    "non_rules": [
+      {
+        "event_type": "*",
+        "person": "witnesses[]",
+        "writes_memory": false,
+        "since": "memory v1.5",
+        "why": "在场不等于被记住；以前每人一条「那天我在场。」把记忆灌成 94% 水分",
+        "where": "在场关系仍完整保留在事件的 witnesses 字段里，要查都在，只是不再冒充某个人的记忆"
+      }
     ]
   },
 

@@ -98,6 +98,14 @@ def main():
     seed_lost = [m.get("id") for m in seed if m.get("id") not in mem_by_id]
     check("种子仍在记忆里", not seed_lost, "丢 %d" % len(seed_lost))
 
+    # 3.6 实质覆盖率（D2）：在场不等于被记住，水分必须为 0
+    witness = [m.get("id") for m in memories if m.get("text") == "那天我在场。"]
+    check("「那天我在场」出现 0 次", not witness, "有 %d 条" % len(witness))
+    real_named = {m.get("person_id") for m in memories if m.get("text") != "那天我在场。"}
+    rate = len(real_named) * 100.0 / max(1, len(people))
+    check("实质被记住覆盖率在 3%–5%", 3.0 <= rate <= 5.0,
+          "%d 人 · %.2f%%" % (len(real_named), rate))
+
     # 3.5 记忆跨度时效（D1）：跨度必须真的在筛，且实现与独立口径一致
     import agent  # noqa: E402
     span_map = {"三天": 3, "三年": 1095, "全部": None, "记不住": 0}

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src"))
 
 import memory  # noqa: E402
 from harness import (Suite, cleanup, expected_memories, fresh_dir, make_world,  # noqa: E402
-                     sha)
+                     sha, substantive)
 
 
 def write(path, text):
@@ -87,8 +87,17 @@ def main():
         lost = [m for m in out if m["kind"] == "lost"]
         s.check("blackout 记 lost 并写认不出谁",
                 len(lost) == 1 and lost[0]["unrecognized"] == "P0002", lost[0]["unrecognized"] if lost else "无")
-        s.check("witness 记「那天我在场」",
-                any(m["person_id"] == "P0004" and m["text"] == "那天我在场。" for m in out))
+        # D2：见证不写记忆——在场不等于被记住
+        # P0004 在 E0001 是见证（不应有记忆），在 E0005 是被帮者（应有 1 条）
+        p4 = [m for m in out if m["person_id"] == "P0004"]
+        s.check("见证人 P0004 只保留被帮记忆，不含在场记忆",
+                len(p4) == 1 and p4[0]["event_id"] == "E0005",
+                "%d 条 %s" % (len(p4), [m["event_id"] for m in p4]))
+        s.check("「那天我在场。」出现 0 次",
+                not any(m["text"] == "那天我在场。" for m in out))
+        s.check("实质被记住的人数 == 全部有记忆人数（无在场水分）",
+                len(substantive(out)) == len({m["person_id"] for m in out}),
+                "%d 人" % len(substantive(out)))
 
         # 幂等与可重建
         h1 = sha(out_p)
