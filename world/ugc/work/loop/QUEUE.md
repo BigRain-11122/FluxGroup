@@ -18,7 +18,7 @@
 | M8-1 | 地块年轮 | M6 | done | history 字段（author/at/action）+ 读取接口；测试 ≥3 |
 | M8-2 | 门 Portal | M8-1 | done | door.to 指向他地/世界；校验 + 入口渲染；测试 ≥3 |
 | M9-1 | 地块存储 CRUD | M6 | done | 文件存储：save/load/list/delete；幂等；测试 ≥3 |
-| M9-2 | 版本与锁 | M9-1 | done | 内容哈希版本 + 编辑锁（TTL）；测试 ≥3 |
+| M9-2 | 版本与锁 | M9-1 | todo | 内容哈希版本 + 编辑锁（TTL）；测试 ≥3 |
 | M9-3 | 校验服务 | M9-2 | todo | 提交→机检→返回结果；超时转人工；测试 ≥3 |
 | M10 | 分发与版本协商 | M7,M8-2 | todo | manifest + 五级降级 + 增量包 |
 | M11 | 门牌与访客 | M6 | todo | 门牌号+作者+访客计数+留言；世界视图跳转；测试 ≥3（补代入感/社交闭环） |
@@ -132,13 +132,4 @@
 - 幂等：同内容（键序无关）重复 `save` → `UNCHANGED` 且不改字节；`remove` 不存在 → `MISSING` 不算错；坏文件在 `list` 计 `bad`、`load` 返回 `E_CORRUPT`，文件名与文件内编号不一致按坏件处理
 - 测试：`test/unit/plot-store.mjs` 5 组约 100 条断言（内存 CRUD/幂等、边界与编号契约、文件后端落盘与坏件、localStorage 前缀隔离与后端异常降级、schema 同源），`test/run-all.mjs` 自动扫描
 - 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/index.html`、`demo/js/{core,io,ui,edit,render,rules,world*,plot-history,plot-portal,submit-flow,asset-pipeline,assets}.js`；M9-1 状态待 judge PASS 后由自动席翻 done
-
-### M9-2 第 16 轮记录（2026-12-02）
-- 任务单：`briefs/B-2026120205302-M9-2.md`；归档：`rounds/R-20261202-1430.md`
-- 已实现：内容哈希版本 + 编辑锁——`demo/js/plot-version.js`（UMD，浏览器 / Node 同源）：`canonical/contentOf/hash/diff/readVersion/commit` 与 `createLockTable`
-- 版本模型：内容（去掉 `version` 字段）→ 稳定 JSON → 双路 FNV-1a 32 位 → `v1-<16 hex>`；键序 / undefined / 数组空位不影响哈希；内容不变不涨修订号，手改 `version` 不写盘；`commit` 读旧→算哈希→变了才 +1 并 `save`，没变零写盘
-- 锁模型：旁路表不写进地块 JSON；`acquire/check/renew/release/purge/verify/snapshot/dump/clear`；TTL 默认 5 分钟、上限 30 分钟，到期即空闲可接管（`stale`）；同持有者重取 = `RENEW`；释放必须带 token；`base` 绑定拿锁时的内容版本，`verify` 区分 `MATCH/MISMATCH/UNBOUND`
-- 测试：`test/unit/plot-version.mjs` 6 组约 120 条断言（canonical/哈希、diff/commit 版本推进、锁基本语义、TTL 接管与清理、dump/state 恢复与版本核对、契约同源），`test/run-all.mjs` 自动扫描
-- 改造：`demo/index.html` 加载 `plot-version.js`；`demo/js/plot-store.js` 仅头注释指向 M9-2 模块（代码零改动）
-- 未动：`plot.schema.json`、`assets.registry.json`、`validate-plot.mjs`、`rules/*`、`test/cases/*`、`test/contract-baseline.json`、`demo/js/{core,io,ui,edit,render,rules,world*,plot-history,plot-portal,submit-flow,asset-pipeline,assets,plot-store}.js`（plot-store 仅注释）；M9-2 状态待 judge PASS 后由自动席翻 done
 

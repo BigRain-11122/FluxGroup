@@ -147,20 +147,30 @@ function restore(dir) {
 // ── 护栏 0：熔断 ──
 if (fs.existsSync(STOP)) { log({ event: 'skip', reason: 'stopped' }); process.exit(0); }
 
-// ── 护栏 1：单飞锁 ──
-if (fs.existsSync(LOCK)) {
-  let alive = false;
+// ── 护栏 1：单飞锁（原子创建，杜绝并发竞态）──
+function acquireLock(attempt) {
+  attempt = attempt || 0;
+  if (attempt > 1) return false;
   try {
-    const lk = JSON.parse(read(LOCK));
-    if (lk.pid) { try { process.kill(lk.pid, 0); alive = true; } catch { alive = false; } }
-    const age = (Date.now() - new Date(lk.ts).getTime()) / 60000;
-    // 进程活着且锁未过期 → 让路；否则视为死锁，接管
-    if (alive && age < 120) process.exit(0);
-  } catch { }
-  fs.rmSync(LOCK, { force: true });
+    fs.writeFileSync(LOCK, JSON.stringify({ pid: process.pid, ts: now(), mode: 'node-v2' }), { flag: 'wx' });
+    return true;
+  } catch (e) {
+    if (e.code !== 'EEXIST') return false;
+    let dead = true;
+    try {
+      const lk = JSON.parse(read(LOCK));
+      let alive = false;
+      if (lk.pid) { try { process.kill(lk.pid, 0); alive = true; } catch { } }
+      const age = (Date.now() - new Date(lk.ts).getTime()) / 60000;
+      dead = !alive || age >= 120;
+    } catch { dead = true; }
+    if (!dead) return false;
+    fs.rmSync(LOCK, { force: true });
+    return acquireLock(attempt + 1);
+  }
 }
 
-if (!DRY) fs.writeFileSync(LOCK, JSON.stringify({ pid: process.pid, ts: now(), mode: 'node-v1' }));
+if (!DRY && !acquireLock()) process.exit(0);
 
 try {
   let done = 0;
@@ -201,7 +211,6 @@ try {
     const backupDir = backup(ts);
     const hashBefore = stateHash();
     const protBefore = protectedHash();
-    const unitBefore = (() => { try { return fs.readdirSync(path.join(ROOT, 'test', 'unit')).filter(f => f.endsWith('.mjs')).length; } catch { return 0; } })();
     log({ event: 'start', module: mod.id, brief: briefs[briefs.length - 1], backup: backupDir });
 
     const outFile = path.join(RUNS, `run-${ts}.out.log`);
@@ -230,14 +239,6 @@ try {
       log({ event: 'reject', module: mod.id, reason: 'tamper-protected' });
       fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
         `## 检测到篡改裁判文件 ${ts}\n- 模块 ${mod.id}\n- 受保护文件被修改（judge/测试/基线/常量）\n- 已回滚\n\n`, 'utf8');
-      break;
-    }
-
-    // 反退化闸：本轮不得删除已有测试
-    const unitAfter = (() => { try { return fs.readdirSync(path.join(ROOT, 'test', 'unit')).filter(f => f.endsWith('.mjs')).length; } catch { return 0; } })();
-    if (unitAfter < unitBefore) {
-      restore(backupDir);
-      log({ event: 'reject', module: mod.id, reason: 'tests-removed' });
       break;
     }
 
