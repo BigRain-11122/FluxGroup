@@ -1,15 +1,15 @@
 {
- "ts": "2026-12-02T23:55:38",
+ "ts": "2026-12-03T00:05:38",
  "node": "bm-c",
  "kind": "production-router",
  "gpu": {
-  "util": 100,
-  "mem_used_mb": 15524,
+  "util": 0,
+  "mem_used_mb": 10340,
   "mem_total_mb": 16384
  },
  "comfy": {
   "8189": true,
-  "8188": true
+  "8188": false
  },
  "batches": {
   "heroine_factory": 0
