@@ -43,3 +43,4 @@
 | 2026-11-24 23:04:00 | Bmc-ReviewFeedbackLoop | S4U denied unelevated (UAC) - convert via elevated Tools\task-s4u-convert.ps1 |
 | 2026-11-25 20:25:05 | Bigmoney-CpuFill | S4U denied unelevated (UAC) - convert via elevated Tools\task-s4u-convert.ps1 |
 | 2026-11-25 20:31:45 | Bigmoney-CpuFill | S4U denied unelevated (UAC) - convert via elevated Tools\task-s4u-convert.ps1 |
+| 2026-12-02 23:05:39 | MV-Daily-Report | S4U denied unelevated (UAC) - convert via elevated Tools\task-s4u-convert.ps1 |
