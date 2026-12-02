@@ -78,15 +78,15 @@ RULES = [
     },
     {
         "order": 3,
-        "code": "repay",
-        "condition": "收到过 help/teach（b=本人）且 last_day >= 全局最新记忆日 - 30；取 (last_day,a) 最大的一条",
-        "output": "去还{who}一次；第 {day} 天的事，还没还。",
-    },
-    {
-        "order": 4,
         "code": "write_down",
         "condition": "memory_span == 记不住",
         "output": "趁还记得，把今天的事写下来——明天可能就不认得了。",
+    },
+    {
+        "order": 4,
+        "code": "repay",
+        "condition": "收到过 help/teach（b=本人）且 last_day >= 全局最新记忆日 - 30；取 (last_day,a) 最大的一条",
+        "output": "去还{who}一次；第 {day} 天的事，还没还。",
     },
     {
         "order": 5,

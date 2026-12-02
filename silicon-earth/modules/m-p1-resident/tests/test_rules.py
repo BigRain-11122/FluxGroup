@@ -119,6 +119,16 @@ def main():
     r = run(person(memory_span="记不住"), people=everyone)
     s.check("记不住 → write_down", r["code"] == "write_down", r["text"])
 
+    # D6：记忆断裂优先于债务——记不住的人不能被派去还人情
+    r = run(person(memory_span="记不住"), glob,
+            [bond("P0003", "P0001", last_day=95)], everyone)
+    s.check("记不住 + 欠人情 → write_down 压过 repay（D6）",
+            r["code"] == "write_down", r["code"])
+    r = run(person(memory_span="三年"), glob,
+            [bond("P0003", "P0001", last_day=95)], everyone)
+    s.check("非记不住的人仍走 repay（write_down 不误伤）",
+            r["code"] == "repay", r["code"])
+
     # 5 陪伴优先于补给
     r = run(person(needs=["陪伴", "算力"]), people=everyone)
     s.check("陪伴优先于算力", r["code"] == "seek_company", r["text"])

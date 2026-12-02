@@ -143,17 +143,17 @@
       },
       {
         "order": 3,
+        "code": "write_down",
+        "selector": {"memory_span": "记不住"},
+        "output_template": "趁还记得，把今天的事写下来——明天可能就不认得了。",
+        "why": "记忆断裂优先于债务（公理 2/4）：记不住的人明天可能连欠谁都忘了，先保当下才有以后；实测曾有「记不住」的人被先派去还人情，即本条排序的修正依据（D6）"
+      },
+      {
+        "order": 4,
         "code": "repay",
         "selector": {"bond_b": "self", "last_day_gt": 0, "window_days": 30, "pick": "max(last_day,a)"},
         "output_template": "去还{who}一次；第 {day} 天的事，还没还。",
         "why": "最近受过人好处，先还"
-      },
-      {
-        "order": 4,
-        "code": "write_down",
-        "selector": {"memory_span": "记不住"},
-        "output_template": "趁还记得，把今天的事写下来——明天可能就不认得了。",
-        "why": "记不住的人，先保当下"
       },
       {
         "order": 5,
