@@ -171,6 +171,147 @@ def search_openverse(query, limit=6, width=MIN_WIDTH):
 SOURCES = {"commons": search_commons, "openverse": search_openverse}
 
 
+
+# ---------------------------------------------------------------- 网页图（新闻稿/出处页）
+
+import struct
+
+AI_HINTS = ("stable diffusion", "comfyui", "midjourney", "dall-e", "dalle",
+            "novelai", "automatic1111", "sdxl", "flux.1", "trainedalgorithmicmedia",
+            "ai-generated", "ai generated")
+AI_HOSTS = ("midjourney.com", "replicate.delivery", "lexica.art", "civitai.com",
+            "openai.com", "oaidalleapi", "stablediffusionweb", "nightcafe")
+
+
+def image_size(data):
+    """不依赖 Pillow 读宽高。返回 (w, h)，读不出返回 (0, 0)。"""
+    try:
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", data[16:24])
+            return int(w), int(h)
+        if data[:2] == b"\xff\xd8":
+            i = 2
+            while i < len(data) - 9:
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = data[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3):
+                    h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                    return int(w), int(h)
+                seg = struct.unpack(">H", data[i + 2:i + 4])[0]
+                i += 2 + seg
+            return 0, 0
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            chunk = data[12:16]
+            if chunk == b"VP8X":
+                w = 1 + int.from_bytes(data[24:27], "little")
+                h = 1 + int.from_bytes(data[27:30], "little")
+                return w, h
+            if chunk == b"VP8 ":
+                w = int.from_bytes(data[26:28], "little") & 0x3FFF
+                h = int.from_bytes(data[28:30], "little") & 0x3FFF
+                return w, h
+    except Exception:
+        pass
+    return 0, 0
+
+
+def ai_suspect(data, url="", name=""):
+    """这张图是不是 AI 生成的。返回 (suspect, why)。
+
+    CEO 2026-12-02：「绝对不能自己用 ai 跑图，也不能用他们 ai 出的图」。
+    判据按可靠性排序：文件内嵌元数据 > 站点域名 > 文件名。
+    """
+    low_url = (url or "").lower()
+    for h in AI_HOSTS:
+        if h in low_url:
+            return True, "来源站点疑似 AI 图站（%s）" % h
+    tail = (name or low_url.rsplit("/", 1)[-1]).lower()
+    for w in ("ai-generated", "ai_generated", "_midjourney", "dalle", "sd-xl", "sdxl"):
+        if w in tail:
+            return True, "文件名疑似 AI 生成（%s）" % w
+    head = data[:400000].lower()
+    for hint in AI_HINTS:
+        if hint.encode() in head:
+            return True, "文件元数据命中「%s」" % hint
+    return False, ""
+
+
+PAGE_IMG_SKIP = ("logo", "icon", "sprite", "avatar", "placeholder", "qr", "wechat",
+                 "favicon", "banner-ad", "loading", "spacer")
+
+
+def _abs_url(base, href):
+    return urllib.parse.urljoin(base, href)
+
+
+def search_page(url, limit=8, min_w=800):
+    """从一网页里挑高清图（og:image 与 <img>），来源即该页。
+
+    CEO 2026-12-02 允许用网页图/新闻稿图：只要"合适"，并保留原页面作为出处。
+    相关性由"它本来就在本文引用的来源页上"保证，不再走关键词闸。
+    """
+    try:
+        html, ctype = _get(url, timeout=25)
+    except Exception:
+        return []
+    if "html" not in (ctype or "") and "<html" not in html[:400].lower():
+        return []
+    cands = []
+
+    def push(u, w=0, h=0, note=""):
+        u = _abs_url(url, u.strip())
+        if not u.lower().startswith("http"):
+            return
+        if any(x in u.lower() for x in PAGE_IMG_SKIP):
+            return
+        if u in [c["file_url"] for c in cands]:
+            return
+        cands.append({"source": "page", "title": note or u.rsplit("/", 1)[-1][:60],
+                      "page_url": url, "file_url": u,
+                      "width": w, "height": h,
+                      "license": "网页图（授权以原页面为准）",
+                      "license_url": url, "author": "", "credit": urllib.parse.urlparse(url).netloc,
+                      "query": "source-page"})
+
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html, re.I)
+    if m:
+        push(m.group(1), note="og:image")
+    for m in re.finditer(r'<img[^>]+>', html, re.I):
+        tag = m.group(0)
+        src = re.search(r'(?:data-src|data-original|src)=["\']([^"\']+)', tag, re.I)
+        if not src:
+            continue
+        w = re.search(r'width=["\']?(\d+)', tag, re.I)
+        h = re.search(r'height=["\']?(\d+)', tag, re.I)
+        wid = int(w.group(1)) if w else 0
+        if wid and wid < min_w:
+            continue
+        push(src.group(1), wid, int(h.group(1)) if h else 0)
+        if len(cands) >= limit:
+            break
+    return cands
+
+
+def source_pages(d, limit=4):
+    """从稿件的 SOURCES.md 里取引用页面，最多 limit 个。"""
+    try:
+        txt = open(os.path.join(d, "SOURCES.md"), encoding="utf-8").read()
+    except Exception:
+        return []
+    urls = re.findall(r"https?://[^\s）)\]，。、]+", txt)
+    out, seen = [], set()
+    for u in urls:
+        u = u.rstrip(".,;")
+        if u in seen:
+            continue
+        seen.add(u)
+        out.append(u)
+        if len(out) >= limit:
+            break
+    return out
+
 # ---------------------------------------------------------------- 过滤与落盘
 
 def _magic_ok(data):
@@ -254,9 +395,13 @@ def relevant(cand, query):
 
 
 def acceptable(cand, min_width=MIN_WIDTH):
-    """合规筛查。返回 (ok, why)。判定顺序＝授权 → 尺寸 → 出处。"""
+    """合规筛查。返回 (ok, why)。判定顺序＝出处 → 授权（网页图豁免白名单）→ 尺寸。"""
     if not cand.get("file_url"):
         return False, "没有直链"
+    if not cand.get("page_url"):
+        return False, "没有原页面（无法追出处）"
+    if cand.get("source") == "page":
+        return (cand.get("width") or min_width) >= min_width, "尺寸不足 %d" % (cand.get("width") or 0)
     if not license_ok(cand.get("license")):
         return False, "授权不明或受限：%s" % (cand.get("license") or "（空）")
     if (cand.get("width") or 0) < min_width:
@@ -292,6 +437,16 @@ def fetch_one(cand, dest_dir, slot_no, slug):
         raise ValueError("文件过大 %d bytes" % len(data))
     if not _magic_ok(data):
         raise ValueError("文件头不是图片")
+    bad, why = ai_suspect(data, cand.get("file_url"), cand.get("title"))
+    if bad:
+        raise ValueError("疑似 AI 生成：%s" % why)
+    w, h = image_size(data)
+    if w and cand.get("source") == "page" and w < 800:
+        raise ValueError("网页图太窄 %dpx" % w)
+    if w and (w / max(h, 1) > 2.6 or h / max(w, 1) > 2.6):
+        raise ValueError("长宽比异常 %dx%d（多半是横幅/图标）" % (w, h))
+    if cand.get("source") == "page":
+        cand["width"], cand["height"] = w or cand.get("width"), h or cand.get("height")
     os.makedirs(dest_dir, exist_ok=True)
     name = "slot%02d-%s%s" % (slot_no, re.sub(r"[^\w\-]", "", slug)[:24], _ext(data))
     path = os.path.join(dest_dir, name)
@@ -323,6 +478,9 @@ def run(d, limit=6, dry_run=False, sources=("commons", "openverse"), log=print):
     if not slots:
         log("没有 IMAGES.json 图位（先跑 gzh_images.py --plan）")
         return manifest
+    page_urls = source_pages(d)
+    if page_urls:
+        log("  引用页 %d 个，先从中找图" % len(page_urls))
     used_hashes = set()
     for idx, slot in enumerate(slots, 1):
         time.sleep(1.2)
@@ -332,6 +490,28 @@ def run(d, limit=6, dry_run=False, sources=("commons", "openverse"), log=print):
         label = slot.get("slot")
         qs = queries_for(title, slot)
         picked = None
+        # ① 先看本文引用的出处页有没有高清图：相关性天然成立，出处也最硬
+        for pu in page_urls:
+            try:
+                for c in search_page(pu, limit=6):
+                    if c.get("width") and c["width"] < MIN_WIDTH:
+                        continue
+                    try:
+                        got = fetch_one(c, os.path.join(d, "images"), no, os.path.basename(d))
+                    except Exception as e:  # noqa: BLE001
+                        manifest["rejected"].append({"slot": no, "title": c.get("title", "")[:40],
+                                                     "why": "网页图不可用：%s" % str(e)[:46]})
+                        continue
+                    if got["sha256"] in used_hashes:
+                        os.remove(got["path"])
+                        continue
+                    used_hashes.add(got["sha256"])
+                    picked = dict(c, **got)
+                    break
+            except Exception:
+                continue
+            if picked:
+                break
         for q in qs:
             for src in sources:
                 fn = SOURCES.get(src)
@@ -460,6 +640,15 @@ def self_test():
     ok_rel3, _ = relevant({"title": "Nice sunset over the sea"}, "car paint surface")
     if ok_rel3:
         fails.append("毫不相干的图被判相关")
+    # ③'' AI 图必须拒（元数据/域名/文件名三条都验）
+    if not ai_suspect(b"x" * 100 + b"Software: ComfyUI")[0]:
+        fails.append("ComfyUI 元数据没被识别为 AI 图")
+    if not ai_suspect(b"jpeg", url="https://cdn.midjourney.com/a.png")[0]:
+        fails.append("AI 图站域名没被识别")
+    if not ai_suspect(b"jpeg", name="car_ai-generated.png")[0]:
+        fails.append("AI 文件名没被识别")
+    if ai_suspect(b"\xff\xd8\xff\xe0 EXIF: Canon EOS", url="https://www.autohome.com.cn/a.jpg")[0]:
+        fails.append("正常媒体图被误判成 AI")
     # ④ 检索词只按词表映射，且按标题命中
     qs = queries_for("车顶那道光：清漆决定它", {"type": "车顶", "caption": "车顶高光"})
     if not qs or not any("paint" in q or "roof" in q or "clear" in q for q in qs):
@@ -479,7 +668,7 @@ def self_test():
         for f in fails:
             print("  -", f, file=sys.stderr)
         return 4
-    print("SELF-TEST OK 11/11（CC BY 收/NC 拒/ARR 拒/空授权拒/尺寸拒/无页面拒/缺作者拒/"
+    print("SELF-TEST OK 15/15（CC BY 收/NC 拒/ARR 拒/空授权拒/尺寸拒/无页面拒/缺作者拒/"
           "HTML 冒充拒/留空必写原因/无关场景拒/相关图不误杀）")
     return 0
 
