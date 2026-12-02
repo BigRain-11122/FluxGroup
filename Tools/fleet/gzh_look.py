@@ -89,8 +89,13 @@ def check(md):
     long_paras = [i for i, p in enumerate(paras, 1) if n(p) > 110]
     if long_paras:
         why.append("%d 段超过 110 字（第 %s 段）" % (len(long_paras), long_paras[:3]))
-    if len(heads) < 1 or len(heads) > 3:
-        why.append("小标题 %d 个（1-3 之间最稳）" % len(heads))
+    # 2026-12-02 修：这里原来固定 1-3 个，而结构闸（长文）要求 3-4 个——
+    # 两处判据打架，一篇长文无论写几个小标题都必有一处红。按体量分档：
+    # 长文（≥1500 字）3-4 个符合结构闸；短评 1-3 个。
+    total_chars = n("".join(paras)) + sum(n(h) for h in heads)  # 与结构闸同口径：含标题
+    heads_lo, heads_hi = (3, 4) if total_chars >= 1500 else (1, 3)
+    if len(heads) < heads_lo or len(heads) > heads_hi:
+        why.append("小标题 %d 个（%d-%d 之间最稳）" % (len(heads), heads_lo, heads_hi))
     long_heads = [h for h in heads if len(h) > 12]
     if long_heads:
         why.append("小标题超过 12 字会在窄屏折行：%s" % long_heads[:2])

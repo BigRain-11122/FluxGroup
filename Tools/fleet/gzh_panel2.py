@@ -62,13 +62,24 @@ GATE5 = [
 
 
 def gate_readable(body):
+    """读得下去：只拦真正的长句堆积，不拦正常的三十来字句。
+
+    2026-12-02 重标：原来「超 40 字的句子占三成即红」是拍出来的，拿对标账号验一下就崩——
+    42 号车库 12 篇 1265 句里，超 40 字的占 38%、超 45 字占 30%、超 50 字占 22%。
+    也就是说原阈值会把标杆本身判成"读不下去"，而它逼出来的改法（把 25 字以上的句子
+    都断开）正好是 CEO 说的"不流畅"：句子碎成一片，读着一直被顿号打断。
+
+    现在按语料标定：超 50 字的尾巴超过 35% 才红（标杆 22%，留一档缓冲），
+    中位句长交给成文闸（30-42），两道闸各管一头，不再互相打架。
+    """
     why = []
     sents = _sents(body)
     if sents:
         lens = [len(re.sub(r"\s", "", x)) for x in sents]
-        long_ratio = sum(1 for x in lens if x > 40) / len(lens)
-        if long_ratio > 0.3:
-            why.append("四成以上的句子超过 40 字，手机上读着累（%.0f%%）" % (100 * long_ratio))
+        tail_ratio = sum(1 for x in lens if x > 50) / len(lens)
+        if tail_ratio > 0.35:
+            why.append("超长句（50 字以上）占 %.0f%%，标杆是 22%%（长句堆起来手机上读着累）"
+                       % (100 * tail_ratio))
     hits = [w for w in JARGON if w in body]
     if len(hits) >= 5:
         why.append("术语 %d 个（%s），普通读者要查词" % (len(hits), "、".join(hits[:3])))
@@ -226,6 +237,12 @@ def _title(t):
 
 def _sents(t):
     body = re.sub(r"(?m)^#.*$", "", t)
+    # 2026-12-02 修：图片 Markdown 与署名行不是散文句子，不许计入句长。
+    # 实锚：一篇 3 张图的稿子，「超 40 字」比例算成 33% 被判「读得下去」红，
+    # 而真正的正文只有 29%——多出来的三句是 ![图注](images/xxx.jpg) 那三行，
+    # 每行九十来个字。配图越多越容易被判读不下去，方向完全错了。
+    body = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", body)
+    body = re.sub(r"(?m)^\s*(图片来源|图片：|图：|来源：|署名：).*$", "", body)
     return [s.strip() for s in re.split(r"[。！？\n]", body) if s.strip()]
 
 

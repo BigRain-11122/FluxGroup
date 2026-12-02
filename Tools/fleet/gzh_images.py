@@ -90,6 +90,27 @@ def caption_for(anchor, typ):
 
 def plan(path):
     md = open(path, encoding="utf-8").read()
+
+    # 2026-12-02 加：已经有真图的稿子，图位不许重算。
+    # 实锚：这篇三张图已经下到 images/ 并写进 IMAGES.json（含作者与许可），
+    # READY 阶段又跑了一次本工具，把 IMAGES.json 覆盖回「首图/正文图 1…」的
+    # prompt 占位，发布包于是告诉 CEO「图还没生成，只有图注与 prompt」。
+    # 真图被自己的工具擦掉，比没有图更糟——所以先认已有记录。
+    out0 = os.path.join(os.path.dirname(path), "IMAGES.json")
+    if os.path.exists(out0):
+        try:
+            prev = json.load(open(out0, encoding="utf-8"))
+            have = [s for s in (prev.get("slots") or [])
+                    if s.get("file") and os.path.exists(
+                        os.path.join(os.path.dirname(path), "images", s["file"]))]
+            if have:
+                prev["draft"] = os.path.relpath(path, ROOT)
+                prev["chars"] = len(re.sub(r"\s", "", md))
+                json.dump(prev, open(out0, "w", encoding="utf-8"),
+                          ensure_ascii=False, indent=1)
+                return prev, out0
+        except Exception:
+            pass
     bs = blocks(md)
     title = next((t for k, t in bs if k == "H"), "")
     heads = [(i, t) for i, (k, t) in enumerate(bs) if k == "h"]
@@ -207,7 +228,7 @@ def main():
         rec, out = plan(a.plan)
         print("图位 %d 张（%d 字）｜%s" % (len(rec["slots"]), rec["chars"], os.path.relpath(out, ROOT)))
         for s in rec["slots"]:
-            print("  %-8s %-8s %s" % (s["slot"], s["type"], s["caption"][:40]))
+            print("  %-8s %-10s %s" % (s.get("slot") or "-", ("已就位" if s.get("file") else (s.get("type") or "-")), (s.get("caption") or "-")[:40]))
         return 0
     if a.check:
         ok, why = check(a.check)

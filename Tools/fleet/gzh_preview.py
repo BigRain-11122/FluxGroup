@@ -82,6 +82,12 @@ def build(d, max_w=414):
     imgs = images_of(d)
     rel = os.path.relpath(d, os.path.dirname(__file__))
     img_html = ""
+    # 2026-12-02 修：正文 HTML 里已经有 <figure>（图在正文该在的位置）时，
+    # 不许再在顶部叠一组「图 1/图 2…」的图库。
+    # 实锚：这篇正文三张真图位置正确，预览顶部却又多出 slot01/slot02 两张，
+    # 同一张中控屏出现两次，读者第一眼看到的是重复配图。
+    if "<figure" in body:
+        imgs = []
     for i, im in enumerate(imgs, 1):
         src = os.path.relpath(im["path"], d)
         cap = "图 %d" % i

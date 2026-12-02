@@ -57,10 +57,18 @@ CONTENT_SEATS = {"事实", "权威", "不骗人", "有观点", "读者价值", "
 # 中文数词 → 阿拉伯数字（只在后面紧跟量词时替换，避免把「一直/一样」改坏）
 CN_NUM = {"两": "2", "二": "2", "三": "3", "四": "4", "五": "5",
           "六": "6", "七": "7", "八": "8", "九": "9", "十": "10"}
-MEASURE = "层步种道项条次个年周天轮处款根张段秒分时"
+# 只改"层/步/道/轮"这类结构计数。个/种/次/条/项/处/款/张/根 一律不碰——
+# 2026-12-02 实锚：把"一个区域"改成"1 个区域"、把"那一个目标"改成"那 1 个目标"，
+# 通篇变成机翻腔，读者一眼看出是机器改的。中文量词前的"一"永远不该数字化。
+MEASURE = "层步道轮"
 CN_COUNT = re.compile(r"(?<!第)([两二三四五六七八九十])([%s])" % MEASURE)
 
 DIGIT = re.compile(r"\d+(?:\.\d+)?")
+
+# 署名行不是正文段落：断句/断段/并段都不许碰它。
+# 2026-12-02 实锚：「图片来源：…CC BY-SA 4.0；中控屏地图…」被按分号切成两段，
+# 还在「4.0」后面补了个句号——署名被切碎，CC BY 要求的那句可查信息就断了。
+CREDIT_HEAD = ("图片来源", "图片：", "图：", "来源：", "署名：", "Source:", "Credit:")
 
 
 def _read(path, default=""):
@@ -79,33 +87,26 @@ def _write(path, text):
 # ---------------------------------------------------------------- 确定性层
 
 def arabic_counts(md):
-    """结构型计数改成阿拉伯数字。返回 (新文本, 改动数)。
+    """清掉「实测」口径。返回 (新文本, 改动数)。
 
-    为什么要这一步：结构闸要 10-40 个数字/千字，而事实闸禁止无出处数字。
-    唯一的合法交集是「本文自己就能数出来的结构计数」——三层菜单、五道工序、
-    两种做法、第三层。改成阿拉伯数字既不新增事实，又把密度补回来。
+    2026-12-02 改：不再把结构计数改成阿拉伯数字。
+
+    原来这一步是为了补数字密度（结构闸曾要求 10-40 个/千字），唯一合法来源是
+    「本文自己数得出来的结构计数」：三层菜单、五道工序。但改完的结果是
+    「电阻屏是2 层透明导电膜」「5 层深的菜单」——中文散文里这个写法就是机翻腔，
+    CEO 当天原话「你的文笔非常非常糟糕」，实锚就在这几处。
+
+    而且它的收益早就没了：数字密度下限已从 FAIL 降为 WARN（观点稿天然少数字），
+    改成阿拉伯数字不再换来任何通过。**用可读性换一个不判红的警告，这笔买卖不成立。**
     """
     n = 0
 
-    def _one(m):
-        nonlocal n
-        n += 1
-        return CN_NUM[m.group(1)] + " " + m.group(2)
-
     # 「实测」是权威词：写了它就必须有设备/环境/样本/次数，否则等于编（严谨闸 S1）。
     # 模型没有手，这类句子直接改成中性的"试过"，不保留任何实测口径。
-    md = re.sub(r"实测(过)?", "试过", md)
-    out = CN_COUNT.sub(_one, md)
-    # 「第三层」「第二步」这类序数同样是结构计数
-    n2 = 0
-
-    def _ord(m):
-        nonlocal n2
-        n2 += 1
-        return "第 " + CN_NUM[m.group(1)]
-
-    out = re.sub(r"第([两二三四五六七八九十])(?=[%s])" % MEASURE, _ord, out)
-    return out, n + n2
+    if "实测" in md:
+        n = len(re.findall(r"实测", md))
+        md = re.sub(r"实测(过)?", "试过", md)
+    return md, n
 
 
 def fix_short_title(md, lo=16, hi=32):
@@ -152,7 +153,7 @@ def retitle_to_body(md, lo=16, hi=32):
     return md, 0
 
 
-def split_first_para(md, limit=40):
+def split_first_para(md, limit=75):
     """开篇第一段超过 limit 字就按句切成两段。
 
     注意：这里的"段"必须和好看闸同口径——闸的 paras 是**不以 # 开头**的块。
@@ -223,7 +224,8 @@ def split_long_paras(md, limit=110):
     n_changed = 0
     out = []
     for b in blocks:
-        if b.startswith("#") or len(re.sub(r"\s", "", b)) <= limit:
+        if (b.lstrip().startswith("#") or b.lstrip().startswith(CREDIT_HEAD)
+                or len(re.sub(r"\s", "", b)) <= limit):
             out.append(b)
             continue
         sents = re.split(r"(?<=[。！？])", b)
@@ -238,6 +240,41 @@ def split_long_paras(md, limit=110):
         if buf.strip():
             out.append(buf.strip())
     return "\n\n".join([b for b in out if b.strip()]) + "\n", n_changed
+
+
+def fix_headings(md):
+    """小标题两件事：去重、删正文里混进来的目录行。
+
+    2026-12-02 校订：原来还有「去残句」一条，做法是把标题截断或整条删掉，
+    结果是「## 它不是漆，是长出来的」被判成残句、因为逗号前只有四个字不够截，
+    标题被删而正文一字未动——读者看到文章少了一节。判据分不清「的」是残句
+    还是名词化，也没有能力补出正确的标题，所以这一条整个撤掉：标题一律原样保留，
+    残句问题交给好看闸报红、由人改。机器可以删，不能写；删掉一整节不是删字。
+    """
+    blocks = md.split("\n\n")
+    seen, out, changed = set(), [], 0
+    for b in blocks:
+        if b.startswith("## "):
+            h = b[3:].strip()
+            if h in seen:                       # 重复小标题：去掉标题保留内容由排版层处理
+                changed += 1
+                continue
+            if len(h) < 5:
+                # 只剩两三个字的标题没有信息量，删掉不会丢一节内容；
+                # 五字以上一律保留（判据见函数说明：截不准就不许动）。
+                changed += 1
+                continue
+            seen.add(h)
+            out.append("## " + h)
+            continue
+        # 正文里整行等于标题/目录名 → 删
+        line = b.strip()
+        if line and not line.startswith("#") and len(line) <= 40 and \
+                re.search(r"[：:]", line) and re.search(r"从.*到.*", line):
+            changed += 1
+            continue
+        out.append(b)
+    return "\n\n".join(out), changed
 
 
 def shorten_headings(md, limit=12):
@@ -256,8 +293,48 @@ def shorten_headings(md, limit=12):
     return "\n\n".join(out), n_changed
 
 
+def dedupe(md, min_len=14):
+    """删掉"几乎逐字重复"的句子。返回 (新文本, 删除数)。
+
+    2026-12-02 实锚：补写层把"这种逻辑的改变，让操作者的身份发生了微妙的降级"
+    写了两遍，读者一眼就看出是拼接的。按前 14 个汉字判重——中文实词足够判同句。
+    """
+    def _key(sent):
+        return re.sub(r"[^\u4e00-\u9fff]", "", sent)[:14]
+
+    seen, dropped = set(), 0
+    out_blocks = []
+    for b in md.split("\n\n"):
+        if b.startswith("#"):
+            out_blocks.append(b)
+            continue
+        keep = []
+        for sent in re.split(r"(?<=[。！？])", b):
+            st = sent.strip()
+            if len(st) < min_len:
+                keep.append(sent)
+                continue
+            k = _key(st)
+            if k and k in seen:
+                dropped += 1
+                continue
+            seen.add(k)
+            keep.append(sent)
+        body = "".join(keep).strip()
+        if body:
+            out_blocks.append(body)
+    return "\n\n".join(out_blocks).strip() + "\n", dropped
+
+
 def promote_short(md, need=2):
-    """把 ≤20 字、带判断或具体物的句子单独成段（读者要截得到图）。"""
+    """把 ≤20 字、带判断或具体物的句子单独成段（读者要截得到图）。
+
+    2026-12-02 修：原文是 `blocks[i:i+1] = [rest, st]`——不管这句原来在段首、段中
+    还是段尾，一律塞到段尾。实锚：段首「那不是屏幕不够灵敏，是它本来就要你用力。」
+    被搬到「那一代屏幕叫电阻屏…」后面，两句的因果直接反了，读起来像作者写岔了。
+
+    现在按它在段内的原位置切开：段首的留在段首，段中的夹在中间，段尾的留在段尾。
+    """
     import gzh_look
     blocks = md.split("\n\n")
     paras = [i for i, b in enumerate(blocks) if b.strip() and not b.startswith("#")]
@@ -267,16 +344,21 @@ def promote_short(md, need=2):
         if have >= need:
             break
         b = blocks[i]
-        for sent in re.split(r"(?<=[。！？])", b):
+        sents = re.split(r"(?<=[。！？])", b)
+        words = list(gzh_look.CONCRETE) + list(gzh_look.CONCRETE_EXTRA) + ["代价", "我选", "不是", "而是"]
+        for k, sent in enumerate(sents):
             st = sent.strip()
-            words = list(gzh_look.CONCRETE) + list(gzh_look.CONCRETE_EXTRA) + ["代价", "我选", "不是", "而是"]
-            if 6 <= len(st) <= 22 and any(w in st for w in words):
-                rest = b.replace(st, "", 1).strip()
-                if len(re.sub(r"\s", "", rest)) >= 8:
-                    blocks[i:i + 1] = [rest, st]
-                    have += 1
-                    moved += 1
-                    break
+            if not (6 <= len(st) <= 22 and any(w in st for w in words)):
+                continue
+            before = "".join(sents[:k]).strip()
+            after = "".join(sents[k + 1:]).strip()
+            rest_len = len(re.sub(r"\s", "", before + after))
+            if rest_len < 8:
+                continue
+            blocks[i:i + 1] = [x for x in (before, st, after) if x]
+            have += 1
+            moved += 1
+            break
     return ("\n\n".join(blocks), moved) if moved else (md, 0)
 
 
@@ -359,34 +441,16 @@ def break_flat_trios(md, gap=4):
 
 
 def lift_concrete_opening(md, first_n=6):
-    """开篇没有具体物时，把前几段里含具体物的那一句提到最前面独立成段。
+    """【2026-12-02 停用】开篇提具体物原来是「把前几段里含具体物的那句搬到最前面」。
 
-    只搬动已有句子，不添一个字：好看席要的是"读者第一眼看见车上一个东西"，
-    这件事用重排就能做到；靠模型新写一句反而会引入原文没有的物件。
+    停用理由（当天实锚）：它搬的是**句子**，而句子带因果。「一直到智能手机普及之后，
+    车载导航、收银台、医院仪器、工厂操作面板，还大量留着电阻屏。」被搬到文章最前面，
+    另一半留在原地——开头凭空出现一句没有上下文的列举，正文断了一处因果。
+
+    本质问题和「模型自由改写」是同一个：重排也是改写。机器看得到「这句含具体物」，
+    看不到「这句在替下一句当主语」。开篇缺具体物就交给好看席报 WARN、留给人改，
+    或者出稿阶段在提示词里要求，不许事后搬句子。
     """
-    blocks = md.split("\n\n")
-    if not blocks or not blocks[0].startswith("# "):
-        return md, 0
-    concrete = gzh_look_concrete()
-    if not concrete:
-        return md, 0
-    body_idx = [i for i in range(1, len(blocks)) if not blocks[i].startswith("#")]
-    if not body_idx:
-        return md, 0
-    head = blocks[body_idx[0]]
-    if any(w in head for w in concrete):
-        return md, 0
-    for i in body_idx[:first_n]:
-        for sent in re.split(r"(?<=[。！？])", blocks[i]):
-            sent = sent.strip()
-            # 以代词开头的句子搬走会读不懂（"这层…"指代上文），跳过
-            if (6 <= len(sent) <= 40 and any(w in sent for w in concrete)
-                    and not re.match(r"^[这那它他她其此]", sent)):
-                rest = blocks[i].replace(sent, "", 1).strip()
-                blocks[i] = rest
-                idx = body_idx[0]
-                blocks.insert(idx, sent)
-                return "\n\n".join([b for b in blocks if b.strip()]), 1
     return md, 0
 
 
@@ -629,6 +693,30 @@ def complete_thesis(d, log=print, timeout=180):
     md = _read(os.path.join(d, "draft.md"))
     if not md:
         return False, "没有正文"
+
+    # 2026-12-02 停用「把模型写的论点段补进正文」。
+    #
+    # 实锚：同一篇手稿跑一轮，正文末尾多出一段——
+    # 「如果换成手指在大屏幕上直接划动就不容易点错，就说明精度本身限制了设计的自由度，
+    #  被困在层层菜单里的最直接受害者是主驾，他在开车时很难精准点中。」
+    # 三个问题：①这句中文本身不通（「如果换成…就不容易点错」缺主语）；
+    # ②它把主驾写成「最直接受害者」，是原文没有的判断；③它被钉在文末，跟上一段不接。
+    #
+    # 根因不是模型写得差，是**这一步的位置错了**：反例/代价/自验本来就该长在叙述里，
+    # 靠事后往文末钉三段永远接不上。缺这三样应当退回写作阶段重写，
+    # 而不是在成品上贴补丁——贴上去的东西读者一眼看得见接缝。
+    # 现在只报缺口，不碰正文（宁缺不脏）。
+    if True:
+        need0 = []
+        if not re.search(r"如果[^。]{0,60}就说明", md):
+            need0.append("反例")
+        if not (re.search(OPINION_PAT, md) and re.search(COST_PAT, md)):
+            need0.append("代价")
+        if not (re.search(ACTION_PAT, md) or re.search(STEP_PAT, md)):
+            need0.append("自验")
+        if not need0:
+            return True, "三段齐全"
+        return False, "正文缺 %s（不自动补写，退回写作阶段重写）" % "、".join(need0)
     # need 按**正文**判，不按论点卡判：卡齐而正文缺句时，闸照样红。
     need = []
     if not re.search(r"如果[^。]{0,60}就说明", md):
@@ -882,12 +970,89 @@ def deai_words(md):
     return out, n
 
 
-def split_long_sentences(md, limit=40):
-    """把超过 limit 字的句子在逗号处断开。纯排版，不增删一个字。"""
+# 句首是这些词＝它不能独立成句（"…容错引导。让你变成…"），切了就成病句
+CONT_WORDS = ("让", "使", "而", "就", "才", "并", "且", "也", "却", "则", "因为", "所以",
+              "但是", "不过", "如果", "当", "把", "被", "对", "在", "从", "到")
+
+
+def repair_breaks(md):
+    """把被误切成句的地方接回逗号：X。让… / X。而… / X。所以…
+
+    2026-12-02 实锚：自动断句把「通过容错引导。让你变成一个随意的覆盖者」切成了两句，
+    读者一眼看出是机器在断句。断句只许断在能独立成句的地方。
+    """
+    n = 0
+    for w in CONT_WORDS:
+        for pat in ("。" + w, "！" + w, "？" + w):
+            if pat in md:
+                n += md.count(pat)
+                md = md.replace(pat, "，" + w)
+    return md, n
+
+
+DANGLING_END = ("时", "后", "前", "时候", "阶段", "情况下", "的话", "当中", "过程中")
+COND_START = ("只要", "如果", "若", "一旦", "即便", "哪怕", "虽然", "除非", "只有")
+
+
+def join_dangling(md):
+    """把"时间/条件从句单独成句"的地方接回去。
+
+    实锚（2026-12-02）：「…在过弯或者经过减速带时。这种设计就是一种灾难。」
+    「只要手指顺着感觉扫过去。目标就会被触发。」——都是从句被切成独立句，
+    读起来像断气。判据：上句以 时/后/前/阶段 结尾，或下句以 只要/如果/一旦 开头。
+
+    2026-12-02 再修：必须**逐段**跑，不能对整篇切句。整篇切的话，一段的最后一句
+    和下一段的第一句在列表里是紧挨着的，于是「…在你有没有时间低头。」会被接到
+    下一段开头「如果让我在两者之间挑…」——两段并成一段，段落结构被吃掉。
+    段落边界本来就是最强的句界，不许跨过去接。
+    """
     n = 0
     out_blocks = []
     for block in md.split("\n\n"):
-        if block.lstrip().startswith("#") or len(block) <= limit:
+        if not block.strip() or block.lstrip().startswith("#"):
+            out_blocks.append(block)
+            continue
+        sents = re.split(r"(?<=[。！？])", block)
+        out = []
+        for sent in sents:
+            if out and sent.strip():
+                prev = out[-1].rstrip()
+                prev_body = prev.rstrip("。！？")
+                nxt = sent.strip()
+                if (prev_body.endswith(DANGLING_END)
+                        or nxt.startswith(COND_START)
+                        or (prev_body.startswith(COND_START) and nxt.startswith(("就", "那", "也")))) \
+                        and len(re.sub(r"\s", "", prev_body)) > 12:
+                    out[-1] = prev_body + "，" + nxt
+                    n += 1
+                    continue
+            out.append(sent)
+        out_blocks.append("".join(out))
+    return "\n\n".join(out_blocks), n
+
+
+def split_long_sentences(md, limit=40):
+    """【2026-12-02 停用】原来把超过 limit 字的句子在逗号/分号处断开。
+
+    停用理由：断句不是排版，是**写作**。中文的逗号是呼吸点，断在哪里决定语气；
+    同一个意思断成两句还是三句，读起来是两个人的手笔。机器只按字数断，
+    断出来的东西必然合语法、不合语感。
+
+    当天两处实锚：
+      · 「一直到智能手机普及之后，车载导航、收银台、医院仪器、工厂操作面板，
+         还大量留着电阻屏。」被切成「…工厂操作面板。」+「还大量留着电阻屏。」
+        —— 前一句是宾语列举，没有谓语，读者一眼看出是机器断的。
+      · 「指甲不导电，不行；普通塑料笔不行；戴着手套不行；湿手容易乱跳。」
+        这是四项并列，从分号处断开会把并列拆散。
+
+    长句交给严谨闸的句长起伏（R1）报 WARN，由人改；机器不许替作者断句。
+    """
+    return md, 0
+    n = 0
+    out_blocks = []
+    for block in md.split("\n\n"):
+        if (block.lstrip().startswith("#") or len(block) <= limit
+                or block.lstrip().startswith(CREDIT_HEAD)):
             out_blocks.append(block)
             continue
         sents = re.split(r"(?<=[。！？])", block)
@@ -896,8 +1061,17 @@ def split_long_sentences(md, limit=40):
             if len(s) <= limit:
                 new_sents.append(s)
                 continue
-            # 在逗号处切，攒到 limit 附近就断句
-            parts = re.split(r"(?<=[，,；;])", s)
+            # 2026-12-02 改：只在分号处断，不在逗号/顿号处断。
+            #
+            # 实锚（当天改稿）：「一直到智能手机普及之后，车载导航、收银台、医院仪器、
+            # 工厂操作面板，还大量留着电阻屏。」这是 45 字，原来在最后一个逗号处切开，
+            # 得到「…工厂操作面板。」+「还大量留着电阻屏。」——前一句是宾语列举，
+            # 没有谓语，读者一看就知道是机器断的。中文的逗号是呼吸点，不是句界；
+            # 在逗号处断句＝替作者改语气，而机器并不知道「还」必须挂在前面的列举上。
+            #
+            # 分号是真句界，断在那里永远合语法；没有分号就让它长着，
+            # 由严谨闸的句长起伏（R1）报 WARN 交人处理，不硬改。
+            parts = re.split(r"(?<=[；;])", s)
             buf, pieces = "", []
             for p in parts:
                 if buf and len(buf) + len(p) > limit:
@@ -913,7 +1087,9 @@ def split_long_sentences(md, limit=40):
                 for i, p in enumerate(pieces):
                     p = p.strip()
                     if i < len(pieces) - 1:
-                        p = re.sub(r"[，,；;]$", "。", p)
+                        nxt = pieces[i + 1].strip()[:2]
+                        if not any(nxt.startswith(w) for w in CONT_WORDS):
+                            p = re.sub(r"[，,；;]$", "。", p)
                     fixed.append(p)
                 new_sents.append("".join(fixed))
             else:
@@ -1354,6 +1530,8 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     # 却凭空多了一条原文没有的工艺事实。读感问题用断句解决，事实问题只用删除解决。
     md = _read(os.path.join(d, "draft.md"))
     md2, acts = md, []
+    md2, nrb2 = repair_breaks(md2)
+    md2, njd = join_dangling(md2)
     md2, ns = split_long_sentences(md2)
     md2, nw = deai_words(md2)
     md2, nt = fix_short_title(md2)
@@ -1367,6 +1545,8 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     md2, nfp = split_first_para(md2)
     md2, nlp = split_long_paras(md2)
     md2, nhs = shorten_headings(md2)
+    md2, nhf = fix_headings(md2)
+    md2, ndp = dedupe(md2)
     md2, npr = promote_short(md2)
     md2, nft = break_flat_trios(md2)
     md2, nfs = limit_front_screen(md2)
@@ -1379,6 +1559,10 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("删无源数字 %d 处" % len(acts))
     if ns:
         steps.append("断长句 %d 处" % ns)
+    if nrb2:
+        steps.append("接回误断 %d 处" % nrb2)
+    if njd:
+        steps.append("接回从句断句 %d 处" % njd)
     if nw:
         steps.append("换 AI 腔词 %d 处" % nw)
     if nt:
@@ -1395,6 +1579,10 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
         steps.append("断超长段 %d 处" % nlp)
     if nhs:
         steps.append("压小标题 %d 处" % nhs)
+    if nhf:
+        steps.append("修小标题/删混入标题 %d 处" % nhf)
+    if ndp:
+        steps.append("删重复句 %d 处" % ndp)
     if npr:
         steps.append("提短句段 %d 处" % npr)
     if nft:
@@ -1404,7 +1592,7 @@ def one_round(d, round_no, log=print, timeout=240, measure_fn=None):
     if nrb:
         steps.append("并碎段 %d 处" % nrb)
     if (acts or ns or nw or nt or nh or nop or nfp or nlp or nhs or npr or nft
-            or nrt or nfs or nrb):
+            or nrt or nfs or nrb or nhf or ndp or nrb2 or njd):
         snapb = snapshot(d, tag + "-b")
         sideb = _sidecar_snap(d)
         _write(os.path.join(d, "draft.md"), md2)
@@ -1494,12 +1682,17 @@ def report(log=print):
 def self_test():
     import tempfile
     fails = []
-    # ① 计数改阿拉伯数字：三层→3 层；「一直/一样」不许动
+    # ① 结构计数【不许】改阿拉伯数字（2026-12-02 契约反转），「实测」必须清掉
     t, n = arabic_counts("这套菜单分三层，我一直觉得两层就够，一样好用。")
-    if "3 层" not in t or n != 2:
-        fails.append("计数改写不对：%s（n=%d）" % (t, n))
-    if "一直" not in t or "一样" not in t:
-        fails.append("把「一直/一样」改坏了：%s" % t)
+    if ("3 层" in t) or ("2 层" in t):
+        fails.append("还在把结构计数改成阿拉伯数字（机翻腔）：%s" % t)
+    if "三层" not in t or "两层" not in t:
+        fails.append("把中文计数改坏了：%s" % t)
+    if n != 0:
+        fails.append("没有实测词却报了改动：n=%d" % n)
+    t2, n2 = arabic_counts("我实测过三次，都这样。")
+    if "实测" in t2 or n2 != 1:
+        fails.append("实测词没清掉：%s（n=%d）" % (t2, n2))
     # ② 删编造：履历句必须删，正常句必须留
     md = ("# 车顶那道光\n\n洗车抬头看车顶，那道光散成一团。\n\n"
           "我的团队在重构某旗舰车型，我摸过刚下线的样车。\n\n"

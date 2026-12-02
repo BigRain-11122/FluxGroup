@@ -345,8 +345,19 @@ def _release_md(d):
         pass
     frz = os.path.join(ROOT, "cph4", "fleet", "social", "gzh", "PUBLISH-FREEZE.json")
     frozen = os.path.exists(frz)
-    rows = "\n".join("| %s | %s | %s |" % (s.get("slot") or "-", s.get("type") or "-",
-                                           (s.get("caption") or "-")[:40]) for s in slots) or "| - | - | - |"
+    # 2026-12-02 改：图位表要如实反映「图到底有没有」。
+    # 原来固定写「图还没生成，只有图注与 prompt」，而实际三张真图已经在 images/ 里，
+    # 发布包里却叫 CEO 去按 prompt 生成——假的待办比没有待办更糟。
+    ready = [s for s in slots if s.get("file")]
+    rows = "\n".join(
+        "| %s | %s | %s | %s |" % (
+            s.get("slot") or "-",
+            ("已就位：" + (s.get("file") or "")) if s.get("file") else "缺图",
+            (s.get("caption") or "-")[:34],
+            ((s.get("author") or "-") + "／" + (s.get("license") or "-")) if s.get("file") else "-")
+        for s in slots) or "| - | - | - | - |"
+    img_head = ("## 图位（%d 处，已就位 %d 处；非 AI 生成，许可见右列）" % (len(slots), len(ready))
+                if ready else "## 图位（%d 处，图还没生成，只有图注与 prompt）" % len(slots))
     return """# 发布包：%s
 
 > 由 gzh.py 生成｜发布动作是人工 30 秒作业（账号在 CEO 手上）
@@ -362,9 +373,9 @@ def _release_md(d):
 - 公众号排版版：`draft.wechat.html`
 - 重排版 Markdown：`draft.display.md`
 
-## 图位（%d 处，图还没生成，只有图注与 prompt）
-| 位置 | 类型 | 图注 |
-|---|---|---|
+%s
+| 位置 | 图片 | 图注 | 作者／许可 |
+|---|---|---|---|
 %s
 
 ## 闸结论
@@ -378,12 +389,12 @@ def _release_md(d):
 ## 人工 30 秒清单
 1. 打开公众号后台 → 新建图文
 2. 粘标题 → 粘 `draft.wechat.html` 的正文
-3. 按上面图位表传图（或先空着，图注留在文里）
+3. 按上面图位表传图（`images/` 下已有真图，直接上传即可）
 4. 存草稿，先预览手机端
 5. 发布前确认：冻结是否解除（当前 %s）
 """ % (title,
        "已冻结（CEO 2026-11-29「不能发布 继续存稿」）" if frozen else "未冻结",
-       claim or "（论点卡缺主张）", title, len(slots), rows,
+       claim or "（论点卡缺主张）", title, img_head, rows,
        (presets.get("admission") or {}).get("verdict") or g.get("verdict") or "-",
        (presets.get("strict") or {}).get("verdict") or "-",
        len(src), "冻结中" if frozen else "未冻结")

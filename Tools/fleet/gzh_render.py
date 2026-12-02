@@ -94,10 +94,27 @@ def render(md, images=None):
 
     title_done = False
     img_slots = list((images or {}).get("slots") or [])
+    # 2026-12-02 修：正文里自带 ![](path) 时，按它自己的位置出真图；
+    # IMAGES.json 的 slot 只用于「正文没写图」的旧路径。
+    # 原来的行为是每段都 pop 一个 slot、src 写占位符 [首图]，于是
+    # ①真图 Markdown 被 html.escape 成一行字，②前四段各插一张 src="[首图]" 的空图。
+    # 闸是绿的（它只查 inline style），产物却不能用——这类假绿必须堵在渲染器里。
+    has_md_img = any(re.match(r"^!\[[^\]]*\]\([^)]+\)$", b.strip()) for b in blocks)
+    if has_md_img:
+        img_slots = []
     for b in blocks:
         if b.startswith("# "):
             out.append('<h1 style="%s">%s</h1>' % (st["head"], html.escape(b[2:].strip())))
             title_done = True
+            continue
+        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", b.strip())
+        if m_img:
+            cap, src = m_img.group(1).strip(), m_img.group(2).strip()
+            out.append('<figure style="margin:0;padding:0;">'
+                       '<img src="%s" alt="%s" style="%s"/>'
+                       '<figcaption style="%s">%s</figcaption></figure>'
+                       % (html.escape(src), html.escape(cap),
+                          st["img"], st["caption"], html.escape(cap)))
             continue
         if b.startswith("## "):
             out.append('<h2 style="%s">%s</h2>' % (st["head"], html.escape(b[3:].strip())))
@@ -107,13 +124,20 @@ def render(md, images=None):
             out.append('<p style="%s">%s</p>' % (st["quote"], html.escape(body)))
         else:
             out.append('<p style="%s">%s</p>' % (st["body"], html.escape(body)))
-        # 图位：首图放标题后，其余跟在小标题段落后
+        # 图位：首图放标题后，其余跟在小标题段落后。
+        # 2026-12-02 修：没有真文件就**不插图**。
+        # 原来无条件输出 <img src="[首图]">，粘进公众号是一串破图，
+        # 而闸只查 inline style，照样判绿——产物不能用而闸是绿的，属假绿。
+        # 宁缺不脏：这一篇没有图，就让它没有图，图注与 prompt 留在 IMAGES.json 里等人补。
         if img_slots:
             slot = img_slots.pop(0)
+            src = (slot.get("file") or "").strip()
+            if not src or src.startswith("["):
+                continue
             out.append('<figure style="margin:0;padding:0;">'
-                       '<img src="[%s]" alt="%s" style="%s"/>'
+                       '<img src="%s" alt="%s" style="%s"/>'
                        '<figcaption style="%s">%s</figcaption></figure>'
-                       % (slot["slot"], html.escape(slot.get("caption") or ""),
+                       % (html.escape(src), html.escape(slot.get("caption") or ""),
                           st["img"], st["caption"], html.escape(slot.get("caption") or "")))
     if not title_done:
         out.insert(0, '<h1 style="%s">未命名</h1>' % st["head"])
@@ -176,9 +200,17 @@ def self_test():
     # 金句应当居中加粗
     if "text-align:center" not in out:
         fails.append("金句没有居中处理")
-    # 图注必须在
-    if "figcaption" not in out:
-        fails.append("图注没渲染")
+    # 2026-12-02 改：没有真文件的 slot 不许渲染成 <img src="[首图]">
+    # （粘进公众号是一串破图，而闸只查 inline style，会判绿）
+    if '<img src="[' in out:
+        fails.append("没有真文件却渲染了占位图")
+    if "figcaption" in out:
+        fails.append("没有真文件却输出了图注")
+    # 正控：给出真文件时，图与图注都要渲染
+    out2 = render(md, {"slots": [{"slot": "首图", "file": "images/demo.jpg",
+                                  "caption": "中控台上没有杯架——看层的顺序"}]})
+    if "<img" not in out2 or "figcaption" not in out2:
+        fails.append("有真文件却没渲染图与图注")
     # 负控 1：把行高改掉，check 必须红
     bad = out.replace("line-height:1.8", "line-height:1.4")
     if check(bad, md)[0]:
