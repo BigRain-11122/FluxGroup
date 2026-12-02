@@ -1,4 +1,15 @@
 (function (U) {
+  /*
+    地块工坊 UI 层
+    ─────────────────────────────────────────────────────────────
+    界面正典：world/ugc/UGC-UI-CANON-v1.md（四区布局 + 12 条交互铁律 + 验收清单）
+    本文件的四个入口点：
+      renderAssets()     素材抽屉：分类 chip / 卡片网格 / 搜索（唯一素材入口）
+      renderInspector()  右栏检查器：选中物属性 + 地块状态（唯一"我现在选中了谁"）
+      setTab()           左栏模块页切换（地块/小屋/门牌/订单/年轮）
+      updateMode()       模式条：放置中/世界视图必须有可见退路（Esc 同效）
+    state 真值只有一份（U.state），本文件只做呈现与转发，不要在 DOM 里另存状态。
+  */
   const UI = U.ui = {};
   let saveTimer = null;
 
@@ -17,6 +28,16 @@
 
     const restored = U.io.loadLocal();
     if (!restored) UI.applyTemplate('cross');
+
+    // 首次进入：把素材栏摊开（新手 3 分钟内要看到"有东西可拿"），之后记住用户的选择
+    let drawerPref = null;
+    try { drawerPref = localStorage.getItem('ugc.drawer'); } catch (e) { }
+    if (drawerPref === 'closed') {
+      const dc = document.getElementById('drawerClose');
+      if (dc) dc.textContent = '▴ 展开素材';
+    } else {
+      UI.openDrawer(UI.activeCat || '建筑');
+    }
 
     U.render.fit();
     UI.refresh();
@@ -96,12 +117,31 @@
     UI.recordRing(hadObjects ? 'edit' : 'create', '模板 ' + name);
   };
 
-  /* ─── 资产面板 ─── */
-  UI.renderAssets = function () {
-    const box = document.getElementById('assetList');
+  /* ─── 素材抽屉（分类 chip + 卡片网格） ─── */
+  // 当前分类随模式变化：地块编辑用地面/建筑/道具/居民，屋内只剩家具。
+  UI.activeCat = '建筑';
+
+  UI.catsFor = function () {
+    const indoor = U.state.roomMode;
+    return U.categories().filter(function (c) {
+      return indoor ? c === '家具' : c !== '家具';
+    });
+  };
+
+  // 卡片列表（搜索 + 分类过滤后的结果，键盘 1–9 也用它）
+  UI.cardList = function () {
     const q = (document.getElementById('assetSearch').value || '').toLowerCase();
+    return U.assets.filter(function (a) {
+      if (a.cat !== UI.activeCat) return false;
+      return !q || a.name.toLowerCase().includes(q);
+    });
+  };
+
+  UI.renderAssets = function () {
     const inRoom = !!U.state.roomMode;
     const indoor = function (a) { return Array.isArray(a.place) && a.place.includes('indoor'); };
+
+    // 换模式时把选中件切到当前模式合法的第一件
     if (inRoom) {
       const cur = U.assetMap[U.state.selected];
       if (!cur || !indoor(cur)) {
@@ -112,34 +152,207 @@
       const cur = U.assetMap[U.state.selected];
       if (cur && indoor(cur)) U.state.selected = 'res-01';
     }
-    box.innerHTML = '';
-    const cats = U.categories();
-    for (const cat of cats) {
-      const items = U.assets.filter(a => a.cat === cat && (!q || a.name.toLowerCase().includes(q)) && (inRoom ? indoor(a) : !indoor(a)));
-      if (!items.length) continue;
-      const h = document.createElement('div');
-      h.className = 'panel-title';
-      h.style.margin = '9px 0 5px';
-      h.textContent = cat;
-      box.appendChild(h);
-      for (const a of items) {
-        const d = document.createElement('div');
-        d.className = 'asset' + (a.id === U.state.selected ? ' on' : '');
-        d.dataset.id = a.id;
-        const sw = a.img
-          ? `<span class="sw" style="background:#333 url('${a.img}') center/cover"></span>`
-          : `<span class="sw" style="background:${a.top || '#888'}"></span>`;
-        d.innerHTML = sw + `<span class="nm">${a.name}</span><span class="sz">${a.w}×${a.d}</span>`;
-        d.onclick = function () { UI.selectAsset(a.id); };
-        box.appendChild(d);
+
+    // 分类 chip：只在分类集合变化时重建，避免每次重绘闪烁
+    const cats = UI.catsFor();
+    if (cats.indexOf(UI.activeCat) < 0) UI.activeCat = cats[0] || '建筑';
+    const tabs = document.getElementById('catTabs');
+    if (tabs && tabs.dataset.sig !== cats.join('|')) {
+      tabs.dataset.sig = cats.join('|');
+      tabs.innerHTML = '';
+      for (const c of cats) {
+        const b = document.createElement('button');
+        b.className = 'cat';
+        b.dataset.cat = c;
+        b.textContent = c;
+        b.onclick = function () { UI.toggleDrawer(c); };
+        tabs.appendChild(b);
       }
     }
+    if (tabs) {
+      [...tabs.children].forEach(function (b) { b.classList.toggle('on', b.dataset.cat === UI.activeCat); });
+    }
+
+    // 卡片网格
+    const box = document.getElementById('assetGrid');
+    if (!box) return;
+    box.innerHTML = '';
+    const list = UI.cardList();
+    if (!list.length) {
+      const e = document.createElement('div');
+      e.className = 'asset-empty';
+      e.textContent = '这个分类下没有匹配的资产';
+      box.appendChild(e);
+      return;
+    }
+    for (const a of list) {
+      const d = document.createElement('div');
+      d.className = 'card' + (a.id === U.state.selected ? ' on' : '');
+      d.dataset.id = a.id;
+      d.title = a.name + ' · ' + a.w + '×' + a.d;
+      const bg = a.img
+        ? `#333 url('${a.img}') center/cover`
+        : (a.top || '#888');
+      d.innerHTML = `<span class="thumb" style="background:${bg}"></span>`
+        + `<span class="nm">${a.name}</span><span class="sz">${a.w}×${a.d}</span>`;
+      d.onclick = function () { UI.selectAsset(a.id); };
+      box.appendChild(d);
+    }
+  };
+
+  /* ─── 抽屉开合 ─── */
+  UI.openDrawer = function (cat) {
+    if (cat) UI.activeCat = cat;
+    const app = document.getElementById('app');
+    if (app) app.classList.add('drawer-open');
+    const dc = document.getElementById('drawerClose');
+    if (dc) { dc.textContent = '▾ 收起'; dc.title = '收起素材栏 (Esc)'; }
+    try { localStorage.setItem('ugc.drawer', 'open'); } catch (e) { }
+    UI.renderAssets();
+    UI.syncCanvas();
+  };
+
+  UI.closeDrawer = function () {
+    const app = document.getElementById('app');
+    if (app) app.classList.remove('drawer-open');
+    const dc = document.getElementById('drawerClose');
+    if (dc) { dc.textContent = '▴ 展开素材'; dc.title = '展开素材栏'; }
+    try { localStorage.setItem('ugc.drawer', 'closed'); } catch (e) { }
+    UI.syncCanvas();
+  };
+
+  UI.toggleDrawer = function (cat) {
+    const app = document.getElementById('app');
+    const open = app && app.classList.contains('drawer-open');
+    if (open && (!cat || cat === UI.activeCat)) UI.closeDrawer();
+    else UI.openDrawer(cat);
+  };
+
+  // 抽屉开合会改变视口高度：等布局落定再重算相机，避免画面停在中途尺寸
+  UI.syncCanvas = function () {
+    requestAnimationFrame(function () {
+      if (!U.render) return;
+      U.render.resize();
+      U.render.fit();
+    });
+  };
+
+  /* ─── 左栏模块页（地块 / 小屋 / 门牌 / 订单 / 年轮） ─── */
+  UI.setTab = function (name) {
+    document.querySelectorAll('#tabs .tab').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.tab === name);
+    });
+    document.querySelectorAll('.pages .page').forEach(function (p) {
+      p.classList.toggle('on', p.dataset.page === name);
+    });
+  };
+
+  /* ─── 检查器（选中物 + 地块状态） ─── */
+  UI.row = function (k, v) {
+    return '<div class="irow"><span>' + k + '</span><span>' + v + '</span></div>';
+  };
+
+  UI.swatches = function (a, cur) {
+    return '<div class="vts">' + [0, 1, 2].map(function (v) {
+      return '<i data-var="' + v + '" class="' + (cur === v ? 'on' : '') + '"'
+        + ' style="background:' + (a.top || '#888') + ';filter:brightness(' + [1, 1.18, 0.84][v] + ')"'
+        + '></i>';
+    }).join('') + '<em>配色</em></div>';
+  };
+
+  UI.renderInspector = function () {
+    const s = U.state;
+    const sel = document.getElementById('inspSel');
+    const plot = document.getElementById('inspPlot');
+    if (!sel || !plot) return;
+
+    if (s.roomMode) {
+      const room = s.rooms[s.roomId];
+      const n = room ? room.items.length : 0;
+      const it = s.roomSelected;
+      const a = it ? U.assetMap[it.id] : null;
+      sel.innerHTML = it && a
+        ? '<b>' + a.name + '</b>'
+          + UI.row('占格', a.w + '×' + a.d + ' m')
+          + UI.row('位置', it.gx + ', ' + it.gz)
+          + UI.swatches(a, (it.variant || 0))
+          + '<div class="ibtns"><button id="inspDup">复制</button><button id="inspDel">删除</button></div>'
+        : '小屋 ' + s.roomId + ' · 家具 ' + n + ' 件<br>点家具可选中，右键删除';
+      const dup = document.getElementById('inspDup');
+      if (dup) dup.onclick = function () { if (U.edit.duplicateRoomSelected()) { UI.refresh(); UI.toast('已复制家具'); } };
+      const del = document.getElementById('inspDel');
+      if (del) del.onclick = function () {
+        const nm = a ? a.name : '家具';
+        if (U.edit.deleteRoomSelected()) { UI.refresh(); UI.recordRing('remove', nm); UI.toast('已删除家具'); }
+      };
+      document.querySelectorAll('#inspSel .vts i').forEach(function (el) {
+        el.onclick = function () {
+          if (!s.roomSelected) return;
+          s.roomSelected.variant = parseInt(el.dataset.var, 10) || 0;
+          U.render.draw(); UI.renderInspector(); U.markDirty(true);
+        };
+      });
+    } else {
+      const o = s.selectedObj;
+      const a = o ? U.assetMap[o.id] : null;
+      sel.innerHTML = o && a
+        ? '<b>' + a.name + '</b>'
+          + UI.row('尺寸', a.w + '×' + a.d + ' 格 · ' + (a.h > 0 ? a.h * 3 + 'm 高' : '地面层'))
+          + UI.row('位置', o.gx + ', ' + o.gz)
+          + UI.row('房间', o.room ? o.room : '—')
+          + UI.swatches(a, (o.variant || 0))
+          + '<div class="ibtns">'
+          + (a.cat === '建筑' ? '<button id="inspRoom">进屋</button>' : '')
+          + '<button id="inspDup">复制</button><button id="inspDel">删除</button></div>'
+        : '未选中 · 点地块上的物件';
+      const dupBtn = document.getElementById('inspDup');
+      if (dupBtn) dupBtn.onclick = function () {
+        const nm = a ? a.name : '';
+        if (U.edit.duplicateSelected()) { UI.refresh(); UI.recordRing('place', nm + '（复制）'); UI.toast('已复制'); }
+      };
+      const delBtn = document.getElementById('inspDel');
+      if (delBtn) delBtn.onclick = function () {
+        const nm = a ? a.name : '';
+        if (U.edit.deleteSelected()) { UI.refresh(); UI.recordRing('remove', nm); UI.toast('已删除'); }
+      };
+      const roomBtn = document.getElementById('inspRoom');
+      if (roomBtn) roomBtn.onclick = function () { UI.enterRoomFor(s.selectedObj); };
+      document.querySelectorAll('#inspSel .vts i').forEach(function (el) {
+        el.onclick = function () {
+          if (!s.selectedObj) return;
+          s.selectedObj.variant = parseInt(el.dataset.var, 10) || 0;
+          U.render.draw(); UI.renderInspector(); U.markDirty(true);
+        };
+      });
+    }
+
+    // 地块状态：只放左栏没有的信息（边契约已在左栏可点，这里不重复罗列以免"两处显示只有一处能点"）
+    const names = { road: '道路', wall: '墙', open: '开放' };
+    const pidEl = document.getElementById('plotId');
+    const pid = pidEl && pidEl.value ? pidEl.value : '—';
+    const edgeSum = names[s.edges.n] + '·' + names[s.edges.e] + '·' + names[s.edges.s] + '·' + names[s.edges.w];
+    plot.innerHTML = UI.row('编号', pid)
+      + UI.row('四边', (s.edgeTouched ? '<b>已确认</b>' : '待确认') + ' ' + edgeSum)
+      + UI.row('物件', s.objects.length + ' 件 · ' + Object.keys(s.rooms).length + ' 间小屋');
+  };
+
+  /* ─── 试玩：隐藏编辑辅助，只留画面 ─── */
+  UI.togglePreview = function (on) {
+    const s = U.state;
+    const want = on === undefined ? !document.body.classList.contains('preview') : !!on;
+    if (want && s.worldMode) { const wb = document.getElementById('btnWorld'); if (wb) wb.click(); }
+    document.body.classList.toggle('preview', want);
+    const btn = document.getElementById('btnPreview');
+    if (btn) btn.textContent = want ? '退出试玩' : '试玩';
+    setTimeout(function () { if (U.render) U.render.resize(); }, 30);
+    U.render.draw();
+    if (want) UI.toast('试玩模式 · 按 Esc 或点「退出试玩」回来');
   };
 
   UI.selectAsset = function (id) {
     U.state.selected = id;
     U.state.armed = true;
-    [...document.querySelectorAll('#assetList .asset')].forEach(function (el) {
+    [...document.querySelectorAll('#assetGrid .card')].forEach(function (el) {
       el.classList.toggle('on', el.dataset.id === id);
     });
     document.getElementById('emptyHint').style.opacity = '0';
@@ -551,15 +764,17 @@
       img.src = url;
     };
 
+    // 生成资产：底栏「生成」与抽屉里「提示词生成」是同一个动作
     const btnAssetGen = document.getElementById('btnAssetGen');
-    if (btnAssetGen) btnAssetGen.onclick = function () {
+    const btnAssetGen2 = document.getElementById('btnAssetGen2');
+    const doAssetGen = function () {
       const P = U.assetPipeline;
       if (!P) { UI.toast('资产管线未加载'); return; }
       const el = document.getElementById('assetPrompt');
       const kindEl = document.getElementById('assetKind');
       const kind = kindEl ? kindEl.value : 'prop';
       const desc = (el && el.value || '').trim();
-      if (!desc) { UI.toast('先写一句资产描述'); return; }
+      if (!desc) { UI.toast('先写一句资产描述'); if (el) el.focus(); return; }
       const prompt = P.buildPrompt(desc, kind);
       if (!prompt.ok) { UI.toast(prompt.msg); return; }
       const sprite = P.proceduralSprite(prompt);
@@ -570,8 +785,30 @@
         model: { name: 'offline-procedural', version: '1', mode: 'placeholder' }
       });
     };
+    if (btnAssetGen) btnAssetGen.onclick = doAssetGen;
+    if (btnAssetGen2) btnAssetGen2.onclick = doAssetGen;
 
     document.getElementById('assetSearch').oninput = UI.renderAssets;
+
+    // 左栏模块 tab（暴雪系：一个 tab 一个模块，不堆折叠面板）
+    document.querySelectorAll('#tabs .tab').forEach(function (b) {
+      b.onclick = function () { UI.setTab(b.dataset.tab); };
+    });
+
+    // 底栏：收起 / 试玩
+    const drawerClose = document.getElementById('drawerClose');
+    if (drawerClose) drawerClose.onclick = function () { UI.toggleDrawer(); };
+    const btnPreview = document.getElementById('btnPreview');
+    if (btnPreview) btnPreview.onclick = function () { UI.togglePreview(); };
+
+    // 四边确认：边契约是"改 + 认"两件事，认过才算走完入世第二步
+    const btnConfirmEdges = document.getElementById('btnConfirmEdges');
+    if (btnConfirmEdges) btnConfirmEdges.onclick = function () {
+      U.state.edgeTouched = true;
+      UI.refresh();
+      UI.recordRing('edit', '确认四边契约');
+      UI.toast('四边已确认 · 可以提交入世了');
+    };
 
     const btnRoom = document.getElementById('btnRoom');
     if (btnRoom) btnRoom.onclick = function () {
@@ -701,21 +938,21 @@
       }
 
       if (e.key === 'Escape') {
+        if (document.body.classList.contains('preview')) { UI.togglePreview(false); return; }
         if (UI.cancelMode()) return;
+        const app = document.getElementById('app');
+        if (app && app.classList.contains('drawer-open')) { UI.closeDrawer(); return; }
         U.state.selected = null;
         U.state.selectedObj = null;
         U.render.draw();
         UI.renderAssets();
+        UI.renderInspector();
         UI.updateMode();
         return;
       }
       if (/^[1-9]$/.test(e.key)) {
         const idx = parseInt(e.key, 10) - 1;
-        const list = U.assets.filter(function (a) {
-          if (a.img) return false;
-          const ind = Array.isArray(a.place) && a.place.includes('indoor');
-          return U.state.roomMode ? ind : !ind;
-        });
+        const list = UI.cardList ? UI.cardList() : [];
         if (list[idx]) UI.selectAsset(list[idx].id);
       }
     });
@@ -742,10 +979,20 @@
 
     const box = document.getElementById('issues');
     box.innerHTML = '';
+    // 结论先说清楚：通过/不通过 + 计数；建议和错误分开数，避免"PASS 与黄字同框"的自相矛盾
+    const errs = r.list.filter(function (x) { return x.lvl === 'error'; }).length;
+    const warns = r.list.filter(function (x) { return x.lvl === 'warn' || x.lvl === 'info'; }).length;
+    const head = document.createElement('div');
+    head.className = 'issue ' + (errs ? 'err' : 'ok');
+    head.innerHTML = '<span>' + (errs
+      ? '不通过 · ' + errs + ' 个错误'
+      : '通过' + (warns ? ' · ' + warns + ' 条建议' : '')) + '</span>';
+    box.appendChild(head);
     for (const it of r.list) {
+      if (it.lvl === 'ok') continue;   // 通过结论已由上面的汇总行给出，避免"通过"重复两次
       const d = document.createElement('div');
       d.className = 'issue ' + (it.lvl === 'info' ? 'warn' : it.lvl);
-      d.innerHTML = `<span class="c">${it.code}</span><span>${it.msg}</span>`;
+      d.innerHTML = `<span>${it.msg}</span><span class="c">${it.code}</span>`;
       box.appendChild(d);
     }
 
@@ -756,6 +1003,7 @@
     UI.updateQuest();
     UI.syncFlow();
     UI.syncRoom();
+    UI.renderInspector();
   };
 
   /* ─── 小屋（M4） ─── */
@@ -1334,10 +1582,19 @@
     const r = U.rules.roomCheck(room);
     const box = document.getElementById('issues');
     box.innerHTML = '';
+    const rErrs = r.list.filter(function (x) { return x.lvl === 'error'; }).length;
+    const rWarns = r.list.filter(function (x) { return x.lvl === 'warn' || x.lvl === 'info'; }).length;
+    const rHead = document.createElement('div');
+    rHead.className = 'issue ' + (rErrs ? 'err' : 'ok');
+    rHead.innerHTML = '<span>' + (rErrs
+      ? '小屋不通过 · ' + rErrs + ' 个错误'
+      : '小屋通过' + (rWarns ? ' · ' + rWarns + ' 条建议' : '')) + '</span>';
+    box.appendChild(rHead);
     for (const it of r.list) {
+      if (it.lvl === 'ok') continue;   // 通过结论已由上面的汇总行给出，避免"通过"重复两次
       const d = document.createElement('div');
       d.className = 'issue ' + (it.lvl === 'info' ? 'warn' : it.lvl);
-      d.innerHTML = `<span class="c">${it.code}</span><span>${it.msg}</span>`;
+      d.innerHTML = `<span>${it.msg}</span><span class="c">${it.code}</span>`;
       box.appendChild(d);
     }
     const n = room ? room.items.length : 0;
@@ -1358,6 +1615,7 @@
     const right = document.getElementById('statusRight');
     if (right) right.textContent = `小屋 ${s.roomId} · 家具 ${n} 件`;
     UI.syncRoom();
+    UI.renderInspector();
   };
 
   UI.enterRoomFor = function (obj) {
@@ -1449,7 +1707,7 @@
     if (!s.roomMode) { el.textContent = ''; return; }
     const sec = Math.max(0, Math.floor((Date.now() - (s.roomStartedAt || Date.now())) / 1000));
     el.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')
-      + (sec <= 180 ? ' · 3 分钟窗内' : ' · 已超 3 分钟');
+      + (sec <= 180 ? ' · 建议 3 分钟内完成' : ' · 已超 3 分钟');
   };
 
   UI.updateEmpty = function () {

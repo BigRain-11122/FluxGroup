@@ -160,6 +160,17 @@
       ctx.stroke();
     }
 
+    // 空房引导：进屋后第一眼要看到"从哪儿开始"
+    if (!room.items.length) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(143,163,184,.92)';
+      ctx.font = '14px "Segoe UI","Microsoft YaHei",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('从下方选一件家具放下，或点「一键布置」', ox + size / 2, oy + size / 2);
+      ctx.restore();
+    }
+
     // 门洞：按 rooms[*].doors 开洞（不再硬编码左墙），门口净空与 C122 同口径。
     // M8-2：普通门青色，传送门按目的地着色（世界紫 / 他地蓝 / 本域黄 / 非法红）并标注入口。
     const ownEl = document.getElementById('plotId');
@@ -219,9 +230,9 @@
         ctx.fill();
       }
 
-      // 入口标签：世界 / 他地 · p-0605#r-main / 本域 · r-main / 地址非法
+      // 入口标签：普通门说人话，传送门才显示目的地
       if (info) {
-        let text = info.label;
+        let text = isPortal ? info.label : '门 · 回地块';
         if (text.length > 20) text = text.slice(0, 19) + '…';
         ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
         ctx.fillStyle = color;
@@ -444,13 +455,16 @@
       }
     }
 
-    // 悬停格
+    // 悬停格：虚线 + 淡填充，和"选中"（实线加粗 + 名字牌）明显区分
     if (U.state.hover && U.state.hover.inside) {
       const { gx, gz } = U.state.hover;
+      ctx.save();
+      ctx.setLineDash([4, 3]);
       quad([
         project(gx * C, 0, gz * C), project((gx + 1) * C, 0, gz * C),
         project((gx + 1) * C, 0, (gz + 1) * C), project(gx * C, 0, (gz + 1) * C),
-      ], 'rgba(79,227,220,.16)', '#4fe3dc', 1);
+      ], 'rgba(79,227,220,.10)', 'rgba(79,227,220,.75)', 1);
+      ctx.restore();
     }
 
     // 物体：按"到相机的视线深度"排序，远的先画（用体心而非落地点，高楼不会穿到前景）
@@ -544,10 +558,25 @@
         const C2 = U.CELL_M;
         const sx0 = so.gx * C2, sz0 = so.gz * C2;
         const sx1 = (so.gx + sa.w) * C2, sz1 = (so.gz + sa.d) * C2;
-        quad([
+        const q = [
           project(sx0, 0.06, sz0), project(sx1, 0.06, sz0),
           project(sx1, 0.06, sz1), project(sx0, 0.06, sz1),
-        ], 'rgba(79,227,220,.16)', '#4fe3dc', 2);
+        ];
+        quad(q, 'rgba(79,227,220,.16)', '#4fe3dc', 2.5);
+        // 选中角标：悬停只是虚线框，选中要有名字牌，避免"删错件"
+        if (q[0]) {
+          const tag = sa.name + ' ' + sa.w + '×' + sa.d;
+          ctx.font = '11px "Segoe UI","Microsoft YaHei",sans-serif';
+          const tw = ctx.measureText(tag).width;
+          const tx = q[0].x, ty = q[0].y - 16;
+          ctx.fillStyle = 'rgba(18,51,58,.95)';
+          ctx.fillRect(tx, ty, tw + 12, 15);
+          ctx.strokeStyle = '#2f7f79';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(tx + .5, ty + .5, tw + 11, 14);
+          ctx.fillStyle = '#a8f3ee';
+          ctx.fillText(tag, tx + 6, ty + 11);
+        }
       }
     }
 

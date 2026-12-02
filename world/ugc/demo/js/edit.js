@@ -21,6 +21,7 @@
     s.objects.push({ gx, gz, id: a.id, variant: 0 });
     U.rebuildOcc();
     U.render.draw();
+    if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
 
@@ -31,8 +32,10 @@
     const i = s.objects.indexOf(o);
     if (i < 0) return false;
     s.objects.splice(i, 1);
+    if (s.selectedObj === o) s.selectedObj = null;
     U.rebuildOcc();
     U.render.draw();
+    if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
 
@@ -46,6 +49,7 @@
     if (!U.roomFreeAt(room, gx, gz, a)) return false;
     room.items.push({ gx, gz, id: a.id, variant: 0 });
     U.render.draw();
+    if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
 
@@ -60,6 +64,7 @@
     room.items.splice(i, 1);
     if (s.roomSelected === it) s.roomSelected = null;
     U.render.draw();
+    if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
     return true;
   };
 
@@ -128,6 +133,7 @@
           const ha = U.assetMap[hit.id];
           if (U.ui && U.ui.toast) U.ui.toast('已选中 ' + (ha ? ha.name : '') + ' · Del 删除');
           U.render.draw();
+          if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
           return;
         }
         U.pushHistory();
@@ -164,13 +170,16 @@
         if (hit) {
           if (e.detail >= 2 && U.ui && U.ui.enterRoomFor) { U.ui.enterRoomFor(hit); return; }
           s.selectedObj = hit;
+          s.armed = false;                 // 选中物件 = 收拾手里的东西，避免"点空地又凭空多一件"
           const a = U.assetMap[hit.id];
           if (U.ui && U.ui.toast) U.ui.toast('已选中 ' + (a ? a.name : '') + ' · V 换配色 / Ctrl+D 复制 / Del 删除');
           U.render.draw();
+          if (U.ui && U.ui.renderInspector) U.ui.renderInspector();
+          if (U.ui && U.ui.updateMode) U.ui.updateMode();
           return;
         }
         if (!U.assetMap[s.selected]) {   // 取消放置后空手点地：给一句明确的下一步
-          if (U.ui && U.ui.toast) U.ui.toast('先从左侧选一件资产');
+          if (U.ui && U.ui.toast) U.ui.toast('先从下方素材栏选一件东西');
           return;
         }
         U.pushHistory();

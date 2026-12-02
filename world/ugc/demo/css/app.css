@@ -12,10 +12,12 @@ body{
 }
 #app{
   display:grid;height:100vh;
-  grid-template-columns:200px 1fr 280px;
-  grid-template-rows:52px 1fr 26px;
-  grid-template-areas:"top top top" "left stage right" "bottom bottom bottom";
+  --drawer-h:34px;
+  grid-template-columns:206px 1fr 286px;
+  grid-template-rows:52px 1fr var(--drawer-h) 26px;
+  grid-template-areas:"top top top" "left stage right" "left drawer right" "bottom bottom bottom";
 }
+#app.drawer-open{--drawer-h:172px}
 
 /* ── 顶栏 ── */
 #top{grid-area:top;display:flex;align-items:center;gap:12px;
@@ -66,15 +68,86 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .sec[open]{padding-bottom:10px}
 .hint{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:5px}
 
-/* ── 侧栏 ── */
+/* ── 左栏：模块 tab（暴雪系写法）+ 每 tab 一页 ── */
+#left{grid-area:left;border-right:1px solid var(--line);display:flex;flex-direction:column;
+  padding:0;overflow:hidden}
+#tabs{display:flex;gap:2px;padding:7px 7px 0;border-bottom:1px solid var(--line);flex:0 0 auto}
+.tab{flex:1;border:0;background:transparent;color:var(--dim);font-size:11px;padding:6px 0 7px;
+  border-radius:6px 6px 0 0;cursor:pointer;position:relative;transition:.12s}
+.tab:hover{color:var(--txt);background:#151d26}
+.tab.on{color:#a8f3ee;background:var(--panel2)}
+.tab.on::after{content:'';position:absolute;left:10%;right:10%;bottom:-1px;height:2px;
+  background:var(--acc);border-radius:2px}
+.pages{flex:1 1 auto;overflow-y:auto;padding:10px}
+.page{display:none}
+.page.on{display:block}
+.pages::-webkit-scrollbar{width:8px}
+.pages::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
+
 aside{background:var(--panel);overflow-y:auto;padding:10px}
-#left{grid-area:left;border-right:1px solid var(--line);
-  display:flex;flex-direction:column;overflow:hidden}
-#assetList{flex:1 1 auto;min-height:110px;overflow-y:auto;overflow-x:hidden;margin:0 -4px;padding:0 4px;
-  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent);
-  mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent)}
-#passportSec{flex:0 0 auto;margin-top:10px}
 #right{grid-area:right;border-left:1px solid var(--line)}
+aside::-webkit-scrollbar{width:8px}
+aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
+
+/* ── 右栏检查器：字段-值两列（对象编辑器式） ── */
+.insp{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+  padding:6px 8px;font-size:11px;line-height:1.6;color:var(--dim);min-height:30px}
+.insp b{color:#a8f3ee;font-weight:600}
+.irow{display:flex;gap:10px;justify-content:space-between;padding:2px 0;
+  border-bottom:1px dashed #1a2530}
+.irow:last-child{border-bottom:0}
+.irow>span:first-child{color:var(--dim);flex:0 0 auto}
+.irow>span:last-child{color:var(--txt);text-align:right;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibtns{display:flex;gap:5px;margin-top:7px}
+.ibtns button{flex:1;font-size:11px;padding:4px 6px}
+.vts{display:flex;gap:5px;margin-top:6px;align-items:center}
+.vts i{width:20px;height:20px;border-radius:5px;cursor:pointer;border:1px solid transparent;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.3)}
+.vts i.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc2)}
+.vts em{font-style:normal;font-size:10px;color:var(--dim);margin-left:auto}
+
+/* ── 素材抽屉（天际线式底栏 + 卡片网格） ── */
+#drawer{grid-area:drawer;background:var(--panel);border-top:1px solid var(--line);
+  display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.drawer-bar{display:flex;align-items:center;gap:8px;padding:4px 10px;flex:0 0 auto;height:34px}
+.db-label{font-size:10px;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase;flex:0 0 auto}
+.cat-tabs{display:flex;gap:4px;flex:0 0 auto}
+.cat{background:transparent;border:1px solid transparent;color:var(--dim);font-size:11.5px;
+  padding:3px 10px;border-radius:999px;cursor:pointer;transition:.12s}
+.cat:hover{color:var(--txt);border-color:var(--line2)}
+.cat.on{color:#0b1418;background:var(--acc);border-color:var(--acc);font-weight:600}
+#assetSearch{width:118px;font-size:11px;padding:3px 8px;flex:0 0 auto}
+#drawer .upload{margin:0;padding:3px 9px;flex:0 0 auto}
+#btnAssetGen{padding:3px 10px;font-size:11px;flex:0 0 auto}
+#drawerClose{margin-left:auto;padding:2px 9px;font-size:12px;line-height:1;flex:0 0 auto}
+.drawer-body{flex:1 1 auto;display:flex;gap:10px;padding:0 10px 8px;overflow:hidden;min-height:0}
+#app:not(.drawer-open) .drawer-body{display:none}
+.gen-panel{flex:0 0 228px;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:auto}
+.gen-panel .row{margin:0}
+.gen-panel textarea{width:100%;height:36px;resize:none;background:var(--panel2);
+  border:1px solid var(--line2);border-radius:6px;padding:5px 7px;font-size:11.5px;outline:none}
+.gen-panel .row select{flex:0 0 66px;font-size:11.5px}
+.gen-panel .passport-box{margin:0;flex:1 1 auto;overflow:auto;max-height:none}
+.asset-grid{flex:1 1 auto;overflow-y:auto;display:grid;gap:6px;align-content:start;
+  grid-template-columns:repeat(auto-fill,minmax(84px,1fr));padding-right:2px}
+.asset-grid::-webkit-scrollbar{width:8px}
+.asset-grid::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 6px 5px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:.12s}
+.card:hover{border-color:var(--line2);background:#16202b}
+.card.on{border-color:var(--acc);background:#10282b}
+.card .thumb{width:34px;height:34px;border-radius:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.28)}
+.card .nm{font-size:10.5px;line-height:1.2;text-align:center;color:var(--txt);
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .sz{font-size:9px;color:var(--dim)}
+.asset-empty{grid-column:1/-1;color:var(--dim);font-size:11.5px;padding:10px 2px}
+
+/* ── 试玩（隐藏编辑辅助） ── */
+body.preview #left,body.preview #right,body.preview #drawer,body.preview #quest,
+body.preview #modeBar{display:none}
+body.preview #app{grid-template-columns:0 1fr 0;--drawer-h:0px}
+
 aside::-webkit-scrollbar{width:8px}
 aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
 
@@ -82,20 +155,10 @@ aside::-webkit-scrollbar-thumb{background:#1e2a37;border-radius:4px}
   margin:12px 0 7px;font-weight:600}
 .panel-title:first-child{margin-top:2px}
 
-#assetSearch{width:100%;margin-bottom:8px;font-size:12px}
-
-.asset{display:flex;align-items:center;gap:9px;padding:7px 8px;border:1px solid transparent;
-  border-radius:7px;cursor:pointer;transition:.12s;margin-bottom:3px}
-.asset:hover{background:#18222d}
-.asset.on{background:#10282b;border-color:var(--acc2)}
-.asset .sw{width:20px;height:20px;border-radius:4px;flex:0 0 auto;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
-.asset .nm{font-size:12px}
-.asset .sz{font-size:10px;color:var(--dim);margin-left:auto}
-
-.tip{margin-top:14px;padding:9px 10px;background:var(--panel2);border:1px solid var(--line);
-  border-radius:7px;font-size:11px;color:var(--dim);line-height:1.7}
-.upload{display:block;margin-top:10px;text-align:center;padding:8px;border:1px dashed var(--line2);
-  border-radius:7px;font-size:11px;color:var(--dim);cursor:pointer}
+/* 素材栏里的「＋图片」小胶囊（旧版是整块虚线框，抽屉里放不下） */
+.upload{display:inline-flex;align-items:center;justify-content:center;
+  padding:3px 9px;border:1px dashed var(--line2);border-radius:999px;
+  font-size:11px;color:var(--dim);cursor:pointer;white-space:nowrap}
 .upload:hover{border-color:var(--acc2);color:var(--acc)}
 
 /* ── 舞台 ── */
@@ -324,6 +387,70 @@ body.no-compass #compass{display:none}
 
 
 
+/* ── 工艺校正（视觉评审 2026-12-02）：节奏 / 对比度 / 可点感 / 字号下限 ── */
+/* 1 垂直节奏统一到 4/6/8/12，别再出现 3/5/7/9 混用 */
+.pages{padding:12px}
+.panel-title{margin:12px 0 8px}
+#tabs{padding:8px 8px 0}
+.hint{margin-top:6px;font-size:11px;line-height:1.55;color:#8fa3b6}
+.card{gap:4px}
+.ibtns{margin-top:8px;gap:6px}
+.irow{padding:4px 0}
+
+/* 2 只读展示层去描边，靠底色下沉；描边只留给可交互件 */
+.insp,#json,.bar{border-color:transparent;background:#0e141c}
+
+/* 3 对比度：预算条文字不再压在 55% 青上；罗盘与机检编号提到可读线 */
+.bar i{opacity:.22}
+.bar em{color:#cfdbe8;font-variant-numeric:tabular-nums}
+#compass{color:#8fa3b6;opacity:1}
+.issue .c{opacity:1;color:#9fb0c2}
+.issue{font-size:11px;line-height:1.5}
+
+/* 4 数值列右对齐等宽，右缘不再参差 */
+.irow>span:last-child{font-variant-numeric:tabular-nums}
+
+/* 5 卡片可点感：缩略图放大、边框分档、选中用内描边而非换底色 */
+.card{padding:8px 6px 6px;border-color:#22303c}
+.card .thumb{width:40px;height:40px}
+.card:hover{background:#16202b;border-color:#33506a}
+.card.on{background:#10282b;box-shadow:inset 0 0 0 1px var(--acc)}
+
+/* 6 底栏控件同一高度与字号，基线不再歪 */
+.cat,.upload,#assetSearch,#btnAssetGen,#drawerClose{
+  height:22px;font-size:11px;padding:0 10px;line-height:20px}
+.drawer-bar{gap:6px;padding:0 12px}
+
+/* 7 主色只留给唯一主按钮：分类 chip 改成"描边染色" */
+.cat.on{color:#a8f3ee;background:#12333a;border-color:#2f7f79;font-weight:600}
+
+/* 8 破坏性动作与普通动作分开 */
+#btnClear{color:#ef8b91;border-color:#452a2e}
+#btnClear:hover{background:#2a1619;border-color:#ef6f76}
+
+/* 9 字号下限 10px，不再出现 9px */
+.card .sz{font-size:10px;color:#8fa3b6}
+
+/* 10 收掉两块常驻空盒子，把密度还回来 */
+#json{height:96px}
+.gen-panel .passport-box{min-height:44px}
+
+/* ── 交互评审修正（2026-12-02 二轮） ── */
+/* 收起态只留「素材 + 分类 + 展开」：搜索/生成/上传在闭着的抽屉里点了没反应 */
+#app:not(.drawer-open) #assetSearch,
+#app:not(.drawer-open) #btnAssetGen{display:none}
+#app:not(.drawer-open) .gen-panel,
+#app:not(.drawer-open) #drawer .upload{display:none}
+#drawerClose{min-width:78px;padding:0 10px}
+
+/* 首屏引导提亮：原来 13px 的 #3c4c5e 在深底上几乎看不见 */
+#emptyHint{font-size:15px;color:#8fa3b8;line-height:1.7;text-align:center;
+  text-shadow:0 1px 0 rgba(0,0,0,.5)}
+
+/* 生成是次要入口：实心青只留给「提交入世」一个主按钮 */
+#btnAssetGen,#btnAssetGen2{background:var(--panel2);border-color:var(--line2);color:var(--txt)}
+#btnAssetGen:hover,#btnAssetGen2:hover{background:#16202b;border-color:#3c5063}
+
 /* ── 窄屏收敛（桌面优先，先把顶栏挤爆的问题挡住） ── */
 #top select{min-width:0;max-width:132px}
 @media (max-width:1180px){
@@ -336,3 +463,6 @@ body.no-compass #compass{display:none}
   #app{grid-template-columns:168px 1fr 244px}
   #quest{display:none}
 }
+button.wide{width:100%;margin-top:8px}
+/* 生成面板输入框：ID 选择器优先于 .gen-panel textarea，这里用更高特异度压回 36px */
+.gen-panel #assetPrompt{height:36px}

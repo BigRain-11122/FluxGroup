@@ -1,4 +1,17 @@
 <!doctype html>
+<!--
+  地块工坊 · 硅基未来世界的 UGC 编辑入口
+  ─────────────────────────────────────────────────────────────
+  界面正典：world/ugc/UGC-UI-CANON-v1.md（改布局前必读，改完过 §7 清单）
+  布局契约（本文件唯一职责）：
+    顶栏  = 全局一次性动作（模板/视角/撤销/缩放/流转/试玩/世界/提交）
+    左栏  = 低频但结构化：地块身份·边契约·导出 / 小屋 / 门牌 / 订单 / 年轮（tab 切换）
+    视口  = 画面 + 模式条 + 入世三步 + 房内操作条
+    右栏  = 高频反馈：检查器（选中物）· 地块状态 · 预算 · 机检
+    底栏  = 素材抽屉（分类 chip + 卡片网格 + 搜索 + 生成），收起只留一条 34px 的栏
+  规则：非默认态必须有可见退路；选中与手持互斥；机检结论先行。
+  脚本按依赖顺序加载，末尾 ui.js 统一 init()。
+-->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -8,6 +21,7 @@
 </head>
 <body>
 <div id="app">
+
   <header id="top">
     <div class="brand"><b>地块工坊</b><span>Silicon Future · Plot Studio</span></div>
 
@@ -37,48 +51,138 @@
     <div class="top-right">
       <span id="flowState" class="flow-state flow-draft">流转：草稿</span>
       <span id="saveState" class="save-idle">已保存</span>
+      <button id="btnPreview" title="隐藏编辑辅助，看成品">试玩</button>
       <button id="btnWorld" title="看整座城市">世界视图</button>
       <button id="btnSubmit" class="primary" title="过机检并入世">提交入世</button>
     </div>
   </header>
 
   <aside id="left">
-    <div class="panel-title">资产</div>
-    <input id="assetSearch" placeholder="搜索资产…" autocomplete="off">
-    <div id="assetList"></div>
+    <nav id="tabs" role="tablist">
+      <button class="tab on" data-tab="plot" role="tab">地块</button>
+      <button class="tab" data-tab="room" role="tab">小屋</button>
+      <button class="tab" data-tab="door" role="tab">门牌</button>
+      <button class="tab" data-tab="orders" role="tab">订单</button>
+      <button class="tab" data-tab="rings" role="tab">年轮</button>
+    </nav>
 
-    <div class="tip">
-      <div><b>左键</b> 放置 / 拖动连放 · <b>右键</b> 删除</div>
-      <div><b>中键</b> 平移 · <b>滚轮</b> 缩放 · <b>Esc</b> 取消</div>
-      <div><b>1–6</b> 快选资产 · <b>双击</b> 建筑进屋</div>
-    </div>
-
-    <details class="sec" id="passportSec">
-      <summary>资产护照 · 生成新资产</summary>
-      <div class="passport">
-        <textarea id="assetPrompt" rows="2" placeholder="描述一件资产，如：街角圆冠树"></textarea>
-        <div class="row">
-          <select id="assetKind">
-            <option value="prop" selected>道具</option>
-            <option value="building">建筑</option>
-            <option value="surface">地面</option>
-            <option value="landmark">地标</option>
-          </select>
-          <button id="btnAssetGen" class="primary">提示词生成</button>
+    <div class="pages">
+      <section class="page on" data-page="plot">
+        <div class="panel-title">地块身份</div>
+        <div class="meta">
+          <div><label>编号</label><input id="plotId" value="city-01/p-0001"></div>
+          <div><label>作者</label><input id="plotAuthor" value="本地作者"></div>
+          <div><label>配色</label>
+            <select id="palette">
+              <option value="warm">暖</option><option value="cool">冷</option>
+              <option value="neutral">中性</option><option value="neon">霓虹</option><option value="mono">单色</option>
+            </select>
+          </div>
         </div>
-        <div id="passportBox" class="passport-box">未生成资产。上传图片也会走同一条管线。</div>
-      </div>
-      <label class="upload">
-        <input type="file" id="imgUpload" accept="image/*" hidden>
-        <span>＋ 用图片作资产</span>
-      </label>
-    </details>
+
+        <div class="panel-title">四边接口</div>
+        <div id="edges" class="edges"></div>
+        <button id="btnConfirmEdges" class="wide">✓ 确认这四条边</button>
+        <div class="hint">四边契约必须与邻居一致才能拼；点一次换一种，确认后入世第二步才会打勾。</div>
+
+        <div class="panel-title">导出 / 导入</div>
+        <div class="row">
+          <button id="btnExport">生成 JSON</button>
+          <button id="btnWorldCenter" title="把世界视图相机居中到当前地块编号">世界里居中</button>
+        </div>
+        <textarea id="json" readonly placeholder="点「生成 JSON」"></textarea>
+        <div class="row">
+          <button id="btnImport">导入 JSON</button>
+          <button id="btnClear">清空地块</button>
+        </div>
+      </section>
+
+      <section class="page" data-page="room">
+        <div class="panel-title">小屋</div>
+        <div class="room-panel">
+          <div class="row">
+            <button id="btnRoom" class="primary">进屋 / 建屋</button>
+            <button id="btnRoomAuto">一键布置</button>
+          </div>
+          <div class="hint">先在地块上点选一栋建筑，再点「进屋」；房间内点「出门」（或 Esc）回到地块。</div>
+        </div>
+
+        <div class="panel-title">入口 / 传送门</div>
+        <div class="portal-panel">
+          <div class="row">
+            <select id="portalKind">
+              <option value="plot" selected>他地小屋</option>
+              <option value="world">世界 URI</option>
+            </select>
+          </div>
+          <input id="portalTo" placeholder="city-01/p-0605#r-main 或 flux://world/portal">
+          <div class="row">
+            <button id="btnAddPortal" class="primary">添加入口</button>
+            <button id="btnRemovePortal">移除传送门</button>
+          </div>
+          <div id="portalList" class="portal-list">进屋后可添加入口</div>
+        </div>
+      </section>
+
+      <section class="page" data-page="door">
+        <div class="panel-title">门牌 / 访客</div>
+        <div class="doorplate">
+          <div class="door-summary" id="doorSummary">未挂牌</div>
+          <div class="row">
+            <button id="btnVisitorOpen" class="primary">打开门牌页</button>
+            <span id="doorLikes" class="visit-count">赞 0</span>
+          </div>
+          <div class="row">
+            <input id="doorNo" placeholder="门牌号（空=地块号）" maxlength="12">
+            <button id="btnStamp">挂牌</button>
+          </div>
+          <div class="row">
+            <button id="btnVisit">我到访了</button>
+            <span id="visitCount" class="visit-count">访客 0</span>
+          </div>
+          <div class="row">
+            <input id="msgText" placeholder="留一句给下一位…" maxlength="120">
+            <button id="btnLeave">留言</button>
+          </div>
+          <div id="msgList" class="msg-list">还没有留言</div>
+        </div>
+      </section>
+
+      <section class="page" data-page="orders">
+        <div class="panel-title">订单板</div>
+        <div class="orders">
+          <div class="row">
+            <button id="btnOrderScan" class="primary">重扫开单</button>
+            <button id="btnOrderClaim">领一单</button>
+          </div>
+          <div id="orderStats" class="order-stats">—</div>
+          <div id="orderList" class="order-list">还没有订单 · 点「重扫开单」</div>
+        </div>
+      </section>
+
+      <section class="page" data-page="rings">
+        <div class="panel-title">年轮</div>
+        <div class="ring">
+          <div id="ringSummary" class="ring-summary">还没有记录</div>
+          <div id="ringList" class="ring-list"></div>
+        </div>
+
+        <div class="panel-title">时间线 / 前任痕迹</div>
+        <div class="timeline">
+          <div class="row">
+            <button id="btnTraceToggle">隐藏痕迹</button>
+            <span id="traceStats" class="trace-stats">还没有前任痕迹</span>
+          </div>
+          <div id="timelineList" class="timeline-list">还没有记录</div>
+        </div>
+      </section>
+    </div>
   </aside>
 
   <main id="stage">
     <canvas id="cv"></canvas>
     <canvas id="cvWorld"></canvas>
-    <div id="emptyHint">从左侧选资产，在地块上点击或拖动放置</div>
+    <div id="emptyHint">从下方素材栏选一件，在地块上点击或拖动放置</div>
     <div id="toast"></div>
     <div id="compass"><i>▲</i><span>北</span></div>
 
@@ -97,135 +201,58 @@
     <div id="roomBar">
       <span id="roomTitle">小屋</span>
       <span id="roomTimer"></span>
-      <button id="btnRoomAuto2">一键布置</button>
-      <button id="btnExitRoom" class="primary">出门</button>
+      <button id="btnRoomAuto2" class="primary">一键布置</button>
+      <button id="btnExitRoom">出门</button>
     </div>
   </main>
 
   <aside id="right">
-    <details class="sec" open>
-      <summary>地块</summary>
-      <div class="meta">
-        <div><label>编号</label><input id="plotId" value="city-01/p-0001"></div>
-        <div><label>作者</label><input id="plotAuthor" value="本地作者"></div>
-        <div><label>配色</label>
-          <select id="palette">
-            <option value="warm">暖</option><option value="cool">冷</option>
-            <option value="neutral">中性</option><option value="neon">霓虹</option><option value="mono">单色</option>
-          </select>
-        </div>
-      </div>
-    </details>
+    <div class="panel-title">检查器</div>
+    <div id="inspSel" class="insp">未选中 · 点地块上的物件</div>
 
-    <details class="sec" open>
-      <summary>四边接口</summary>
-      <div id="edges" class="edges"></div>
-      <div class="hint">四边契约必须与邻居一致才能拼上；点击切换。</div>
-    </details>
+    <div class="panel-title">地块状态</div>
+    <div id="inspPlot" class="insp">—</div>
 
-    <details class="sec" open>
-      <summary>预算与机检</summary>
-      <div class="budget">
-        <div class="bar"><i id="barTris"></i><em id="txtTris">三角 0 / 30000</em></div>
-        <div class="bar"><i id="barDraws"></i><em id="txtDraws">批次 0 / 12</em></div>
-        <div class="bar"><i id="barItems"></i><em id="txtItems">内容 0 / 200</em></div>
-      </div>
-      <div id="issues" class="issues"></div>
-    </details>
+    <div class="panel-title">预算</div>
+    <div class="budget">
+      <div class="bar"><i id="barTris"></i><em id="txtTris">三角 0 / 30000</em></div>
+      <div class="bar"><i id="barDraws"></i><em id="txtDraws">批次 0 / 12</em></div>
+      <div class="bar"><i id="barItems"></i><em id="txtItems">内容 0 / 200</em></div>
+    </div>
 
-    <details class="sec">
-      <summary>小屋</summary>
-      <div class="room-panel">
-        <div class="row">
-          <button id="btnRoom" class="primary">进屋 / 建屋</button>
-          <button id="btnRoomAuto">一键布置</button>
-        </div>
-        <div class="hint">先在地块上点选建筑，再点「进屋」；房间内点「出门」（或 Esc）回到地块。</div>
-      </div>
-    </details>
-
-    <details class="sec">
-      <summary>入口 / 传送门</summary>
-      <div class="portal-panel">
-        <div class="row">
-          <select id="portalKind">
-            <option value="plot" selected>他地小屋</option>
-            <option value="world">世界 URI</option>
-          </select>
-        </div>
-        <input id="portalTo" placeholder="city-01/p-0605#r-main 或 flux://world/portal">
-        <div class="row">
-          <button id="btnAddPortal" class="primary">添加入口</button>
-          <button id="btnRemovePortal">移除传送门</button>
-        </div>
-        <div id="portalList" class="portal-list">进屋后可添加入口</div>
-      </div>
-    </details>
-
-    <details class="sec">
-      <summary>门牌 / 访客</summary>
-      <div class="doorplate">
-        <div class="door-summary" id="doorSummary">未挂牌</div>
-        <div class="row">
-          <button id="btnVisitorOpen">门牌页</button>
-          <span id="doorLikes" class="visit-count">赞 0</span>
-        </div>
-        <div class="row">
-          <input id="doorNo" placeholder="门牌号（空=地块号）" maxlength="12">
-          <button id="btnStamp" class="primary">挂牌</button>
-        </div>
-        <div class="row">
-          <button id="btnVisit">我到访了</button>
-          <span id="visitCount" class="visit-count">访客 0</span>
-        </div>
-        <div class="row">
-          <input id="msgText" placeholder="留一句给下一位…" maxlength="120">
-          <button id="btnLeave">留言</button>
-        </div>
-        <div id="msgList" class="msg-list">还没有留言</div>
-      </div>
-    </details>
-
-    <details class="sec">
-      <summary>订单板</summary>
-      <div class="orders">
-        <div class="row">
-          <button id="btnOrderScan" class="primary">重扫开单</button>
-          <button id="btnOrderClaim">领一单</button>
-          <span id="orderStats" class="order-stats">—</span>
-        </div>
-        <div id="orderList" class="order-list">还没有订单 · 点「重扫开单」</div>
-      </div>
-    </details>
-
-    <details class="sec">
-      <summary>年轮 / 前任痕迹</summary>
-      <div class="ring">
-        <div id="ringSummary" class="ring-summary">还没有记录</div>
-        <div id="ringList" class="ring-list"></div>
-      </div>
-      <div class="timeline">
-        <div class="row">
-          <button id="btnTraceToggle">隐藏痕迹</button>
-          <span id="traceStats" class="trace-stats">还没有前任痕迹</span>
-        </div>
-        <div id="timelineList" class="timeline-list">还没有记录</div>
-      </div>
-    </details>
-
-    <details class="sec">
-      <summary>导出 / 导入</summary>
-      <div class="row">
-        <button id="btnExport">生成 JSON</button>
-        <button id="btnWorldCenter" title="把世界视图相机居中到当前地块编号">世界里居中</button>
-      </div>
-      <textarea id="json" readonly placeholder="点「生成 JSON」"></textarea>
-      <div class="row">
-        <button id="btnImport">导入 JSON</button>
-        <button id="btnClear">清空</button>
-      </div>
-    </details>
+    <div class="panel-title">机检</div>
+    <div id="issues" class="issues"></div>
   </aside>
+
+  <section id="drawer">
+    <div class="drawer-bar">
+      <span class="db-label">素材</span>
+      <div id="catTabs" class="cat-tabs"></div>
+      <input id="assetSearch" placeholder="搜索…" autocomplete="off">
+      <label class="upload" title="用图片作资产">
+        <input type="file" id="imgUpload" accept="image/*" hidden>
+        <span>＋图片</span>
+      </label>
+      <button id="btnAssetGen" class="primary" title="按提示词生成一件资产">生成</button>
+      <button id="drawerClose" title="收起 (Esc)">▾</button>
+    </div>
+    <div class="drawer-body">
+      <aside class="gen-panel">
+        <textarea id="assetPrompt" rows="2" placeholder="描述一件资产，如：街角圆冠树"></textarea>
+        <div class="row">
+          <select id="assetKind">
+            <option value="prop" selected>道具</option>
+            <option value="building">建筑</option>
+            <option value="surface">地面</option>
+            <option value="landmark">地标</option>
+          </select>
+          <button id="btnAssetGen2" class="primary">提示词生成</button>
+        </div>
+        <div id="passportBox" class="passport-box">未生成资产。</div>
+      </aside>
+      <div id="assetGrid" class="asset-grid"></div>
+    </div>
+  </section>
 
   <footer id="bottom">
     <span id="statusLeft">地块 64m × 64m · 32×32 格 · 俯角 56° · 正北朝上</span>
