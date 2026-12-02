@@ -32,4 +32,46 @@ git diff --cached --raw | while IFS= read -r line; do
     echo "[REPO-BLOAT-GATE] WARN: $line ($sz bytes, 5-20MB band -> repo-slim daily report)" >&2
   fi
 done
+# ---- 2026-12-02 DGF-05/06 (C-20261202-03): PATH-VALIDITY-GATE + LOCAL-AREA-GATE ----
+# DGF-05: Windows 无法检出的路径字符一旦进主干，全机队 pull/checkout 直接失败
+#         (2026-12-02 实锚: _archive-*/stray/K:/... 冒号路径让所有 Windows 机器拉不动).
+# DGF-06: _attic/ 与 _data/ 是仓内本地磁盘 (合计 300GB)，被 gitignore 保护但挡不住 -f.
+#         一旦被暂存即拒。media/ 只告警 (存在 releases 清单等需要入库的小件).
+staged=$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null)
+badpath=''
+badarea=''
+warnarea=''
+oldifs=$IFS
+IFS='
+'
+for p in $staged; do
+  case "$p" in
+    *:*|*\**|*\?*|*\<*|*\>*|*\|*) badpath="$badpath
+  $p" ;;
+  esac
+  case "$p" in
+    _attic/*|_data/*) badarea="$badarea
+  $p" ;;
+    media/*) warnarea="$warnarea
+  $p" ;;
+  esac
+done
+IFS=$oldifs
+if [ -n "$badpath" ]; then
+  echo "[PATH-VALIDITY-GATE] BLOCK: 路径含 Windows 非法字符 (: * ? < > |):" >&2
+  echo "$badpath" >&2
+  echo "  -> 改成不含这些字符的名字再提交 (DGF-05). Override: --no-verify + note." >&2
+  exit 1
+fi
+if [ -n "$badarea" ]; then
+  echo "[LOCAL-AREA-GATE] BLOCK: _attic/ 与 _data/ 是仓内本地目录, 不得入库:" >&2
+  echo "$badarea" >&2
+  echo "  -> 移到 media/ 或仓外; 见 cph4/fleet/FILE-MANAGEMENT-v1.md (DGF-06). Override: --no-verify + note." >&2
+  exit 1
+fi
+if [ -n "$warnarea" ]; then
+  echo "[LOCAL-AREA-GATE] WARN: 正在提交 media/ 下的文件, 确认是清单不是大件:" >&2
+  echo "$warnarea" >&2
+fi
+
 exit $?
