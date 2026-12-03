@@ -1,0 +1,35 @@
+{
+ "base": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9",
+ "shots": [
+  {
+   "id": "NZ-01",
+   "note": "幕一·客栈夜（铜钱/粗陶/热气）",
+   "prompt": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9, interior of a mud-brick roadside inn at night in ancient northern China, one small oil lamp on a rough wooden table, a worn copper coin on the table, a chipped earthenware bowl with steam rising, coarse hemp cloth, soot-stained beams, dust in the lamplight, plain bare walls without any decoration"
+  },
+  {
+   "id": "NZ-02",
+   "note": "幕二·黄沙横移（人贴风走）",
+   "prompt": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9, a lone traveller in coarse hemp clothing walking against a sandstorm on a vast dune ridge, seen from behind, small in a wide frame, wind-blown sand streaks across the lower third, hard overcast light, fine sand texture, cold desaturated ochre and grey"
+  },
+  {
+   "id": "NZ-03",
+   "note": "幕三·江南溪边（柳桩/湿石阶）",
+   "prompt": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9, a low stone step at the edge of a slow river in the south of China under overcast light, worn round by water, wet black stone with moss in the cracks, one old willow trunk cut down to a short stub, thin branches still hanging, pale green reflected on the water surface"
+  },
+  {
+   "id": "NZ-04",
+   "note": "幕四·江湖碎片（刀鞘缺口/布条）",
+   "prompt": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9, extreme close detail of a worn leather scabbard with a deep notch chipped out of its edge, a strip of coarse cloth wrapped around a wrist below it, rain droplets on the leather, dim grey daylight, shallow depth of field, no face"
+  },
+  {
+   "id": "NZ-05",
+   "note": "幕五·村口远景（不进去）",
+   "prompt": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9, wide shot of a small village entrance at dusk in ancient China, rammed earth wall and a broken gate, a lone traveller standing far from it with his back to camera, not entering, bare trees, thin mist, low sun behind the roofs, muted grey brown palette"
+  },
+  {
+   "id": "NZ-06",
+   "note": "尾镜·柳桩挂铜钱（红绳）",
+   "prompt": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9, close shot of a short willow stub with one worn copper coin tied to it by a faded red cord, the coin thin from long use, soft evening light, shallow focus, weathered bark texture, quiet still frame"
+  }
+ ]
+}
