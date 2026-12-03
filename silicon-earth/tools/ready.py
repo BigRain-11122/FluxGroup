@@ -138,6 +138,14 @@ def c_status():
     return rc == 0, last
 
 
+def c_handoff():
+    path = os.path.join(ROOT, "HANDOFF.md")
+    if not os.path.exists(path):
+        return False, "缺 HANDOFF.md：跑 python tools/handoff.py"
+    rc, _ = _run(["tools/handoff.py", "--check"])
+    return True, "存在" if rc == 0 else "存在，但已过期（换机器前先跑 python tools/handoff.py）"
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -153,6 +161,7 @@ def main():
     check("模块分工", c_plan, "跑 python tools/plan_check.py 查看写集、依赖和机器分派")
     check("仓库规范", c_repo, "按输出修：命名英文/无空格、单件≤95MB、无密钥")
     check("总览页", c_status, "跑 python tools/status.py 重新生成 STATUS.md")
+    check("交接件", c_handoff, "跑 python tools/handoff.py 生成 HANDOFF.md")
     check("工具自测", c_selftest, "看 agent_ops selftest 的失败项")
 
     bad = [r for r in rows if not r[1]]
