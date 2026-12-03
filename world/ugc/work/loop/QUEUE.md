@@ -289,13 +289,13 @@
 | M42-1 | 契约：schema 子集校验落地（校验器前置 + 4 条坏例入 manifest） | M42 | done | 按 work/loop/patches/M42-20261203-1600/APPLY.md §2–§4 逐字节落地（结构闸已生效）；断言：4 条坏例变红 + 51 组全绿 |
 | M43 | 契约：origin 唯一 + 64 网格重叠即错（J204） | M2 | done | 断言：同 origin、重叠坐标各一条 bad 用例 |
 | M44 | 判据：run-all 输出 .results.json，judge 只读它 | M2 | done | 断言：删一条用例后 judge 必红（不再靠正则读中文） |
-| M45 | UI：抽 core-pure.js（roomDoorZones/roomFreeAt/snapshot/canPlace） | M3 | todo | 断言：node 侧可直接测房间门净空与撤销快照（≥5 条） |
-| M46 | UI：手持/选中收敛为 selectReducer | M45 | todo | 断言：hold/pickObject/cancel 三态互斥（≥3 条） |
-| M47 | 无障碍：卡片/边/配色改 button + canvas tabindex + 模态焦点锁 | M3 | todo | 断言：Tab 可完成选件与放置（人工 checklist 1 条 + DOM 结构断言） |
-| M48 | 触屏：pointerup 放置 + 双指缩放 + 820px 抽屉化 | M3 | todo | 断言：390px 宽不塌（截图）+ 多指不落件（isPrimary 已有，补 8px 阈值） |
-| M49 | 持久化：自建资产 dataURL 随存档回灌 | M7 | todo | 断言：刷新后自建资产与其摆件仍在 |
-| M50 | 性能：首屏 fit 去重 + 渐变移 CSS | M3 | todo | 断言：首屏 draw ≤2 次（打点计数） |
-| M51 | 流程：meta-retro + pin 接进 LoopGuard（每 5 轮自动复盘） | M2 | todo | 断言：R30 自动产出 META-RETRO-R30.md |
+| M45 | UI：抽 core-pure.js（roomDoorZones/roomFreeAt/snapshot/canPlace） | M3 | parked45 断言：node 侧可直接测房间门净空与撤销快照（≥5 条） |
+| M46 | UI：手持/选中收敛为 selectReducer | M45 | parked46 断言：hold/pickObject/cancel 三态互斥（≥3 条） |
+| M47 | 无障碍：卡片/边/配色改 button + canvas tabindex + 模态焦点锁 | M3 | parked47 断言：Tab 可完成选件与放置（人工 checklist 1 条 + DOM 结构断言） |
+| M48 | 触屏：pointerup 放置 + 双指缩放 + 820px 抽屉化 | M3 | parked48 断言：390px 宽不塌（截图）+ 多指不落件（isPrimary 已有，补 8px 阈值） |
+| M49 | 持久化：自建资产 dataURL 随存档回灌 | M7 | parked49 断言：刷新后自建资产与其摆件仍在 |
+| M50 | 性能：首屏 fit 去重 + 渐变移 CSS | M3 | parked50 断言：首屏 draw ≤2 次（打点计数） |
+| M51 | 流程：meta-retro + pin 接进 LoopGuard（每 5 轮自动复盘） | M2 | parked51 断言：R30 自动产出 META-RETRO-R30.md |
 
 ### M17 第 26 轮记录（2026-12-03 · judge-fail 后人工修测试）
 - 产出：demo/js/plot-timeline-axis.js（轴模型：会话切分/按天聚合/≤8 刻度/点位/自检）、test/unit/plot-timeline-axis.mjs（149 断言）、index.html + ui.js + css 接线
@@ -601,10 +601,10 @@
 |---|---|---|---|---|
 | M52 | 一件打通：维修店 96px/m 导出 + 三字段 + 1:1 对齐 | M37 | done | 出 384px 精灵(4m@96px/m)、meta PPU192、block.json 含 facing/edges/unit；1.0× 与 0.75× 各一张不糊 |
 | M53 | 契约：world.units.json + flux.block/1 schema + validate | M42 | partial | 单位可配置；block 校验器拒绝悬挑/缺字段；3 条坏例变红（2026-12-03 核对：单位表/schema/缺字段校验已落地，悬挑规则与坏例未做） |
-| M54 | 图集：全量回填三字段 + 按真实 bbox 打包 | M52 | todo | 1×1 道具不再占整格；打包率≥60%；atlas.json 每项含 facing/edges/unit |
-| M55 | 编辑器：画布改 12m tile + 边契约改 socket | M53 | todo | 32/8 硬编码消失；四边契约由 socket 互补判定；旧用例参数化后全绿 |
-| M56 | 生成器：tile 拼装 + socket 校验 + LOD 降采样 | M53 | todo | 生成 4×4 tile 街区零冲突；LOD 48→24→12 整数重渲染 |
-| M57 | 测试：参数化 64m/2m 断言 + 新增五类断言 | M53 | todo | 全量绿；新增 block/socket/接缝像素差/打包率/4K 密度断言 |
+| M54 | 图集：全量回填三字段 + 按真实 bbox 打包 | M52 | parked54 1×1 道具不再占整格；打包率≥60%；atlas.json 每项含 facing/edges/unit |
+| M55 | 编辑器：画布改 12m tile + 边契约改 socket | M53 | parked55 32/8 硬编码消失；四边契约由 socket 互补判定；旧用例参数化后全绿 |
+| M56 | 生成器：tile 拼装 + socket 校验 + LOD 降采样 | M53 | parked56 生成 4×4 tile 街区零冲突；LOD 48→24→12 整数重渲染 |
+| M57 | 测试：参数化 64m/2m 断言 + 新增五类断言 | M53 | parked57 全量绿；新增 block/socket/接缝像素差/打包率/4K 密度断言 |
 | M58 | 生图：本地 SD1.5 批处理 + 机位标定 + 首街 16 件首版 | M52 | partial | gen.py 批量只加载一次模型、参数可追溯（PNG + manifest）；镜头措辞对照板定 1 组；16 件出图入 assets/ai；提示词集单测 ≥20 断言（2026-12-03：工具/三模型对照/单测已落地；未达：俯角严格 56°——措辞最陡约 50° 且不稳，转 M59；抠底遇径向渐变留边，转 M60） |
 | M59 | 生图：体素草模 × 本地产图（钉死 60° 机位与大小） | M58 | doing | 同一体素草模出深度 / 预览 / 遮罩；出图剪影与草模剪影 IoU ≥0.8；俯角偏差 ≤3°；人眼四项 ≥4（2026-12-03：E1/E2 深度 ControlNet 能钉机位但美术否决；E3 草模重绘 0.85 为当前最优，观感待拉） |
 | M60 | 生图：分割抠底 + 背景洁净机检 | M58 | done | 径向渐变 / 发光背景无白晕；tools/sd/matt.py（ISNet）出 qc.json：border_clean / components / largest_ratio / iou_ref（2026-12-03 落地） |
@@ -616,7 +616,7 @@
 | M61 | 寻优闭环：实验开关（ControlNet / LoRA / 负面嵌入 / 重绘）+ 指标 + 复盘台账 + 配方库 | M58 | done | gen.py 四类开关可用；work/sd-lab/LEDGER.md 逐轮可查；recipes.json 记当前最优（2026-12-03 落地，E1–E3 入账） |
 | M62 | 机位精确配方的品质拉到可用 | M59,M61 | doing | 人眼四项 ≥4 且机位偏差 ≤3°；候选：重绘 0.9/0.95、重绘+ControlNet、换底模、丰富草模、负面嵌入、LoRA |
 | M63 | 首街草模库：16 件参数化体素草模 | M59 | todo | 首街 16 件各有草模；G-buffer 全部可出；草模登记 footprint / facing / 材质分组 |
-| M64 | 模型 / LoRA / 负面嵌入巡礼 | M61 | todo | 同题 ≥6 组对照入台账；各类型（建筑 / 道具 / 人物 / 地面）各定一个最优配方 |
+| M64 | 模型 / LoRA / 负面嵌入巡礼 | M61,M6264 todo | 同题 ≥6 组对照入台账；各类型（建筑 / 道具 / 人物 / 地面）各定一个最优配方 |
 | M65 | 工作流节点化：高清修复 / 放大 / 无缝平铺 | M61 | todo | 1152px 出图有高清修复链；地面四边接缝像素差 ≤4；每步可单独重跑 |
 | M66 | 风格定稿：云端三方向提案板 → 风格圣经 | M63 | todo | 同一街景三方向各一张呈 CEO 点选；选定后写成风格圣经并升成机检项 |
 | M67 | 编辑器一体：「AI 皮肤」+ 按类铺地撒件 + 模块化建筑拼装 | M55,M62 | todo | 编辑器里搭体素 → 一键出图 → 回填资产面板；按分类铺地 / 撒件；模块拼出 ≥20 种建筑 |
@@ -626,3 +626,12 @@
 | M71 | 事件系统：接真实数据（时钟 / 天气 / 行情）驱动世界事件 | M68 | todo | 真实世界下雨 → 游戏同步下雨并触发事件；事件与世界仓 15 类协议对齐 |
 | M72 | 资产分类清单与量级估算 | M58 | done | UGC-ASSET-TAXONOMY-v1.md：七类 + 首街逐件归类 + 一座城约 400 件母版（2026-12-03） |
 | M73 | 活的世界方案文档 | - | done | UGC-DYNAMIC-LIGHT-WEATHER-v1.md：24h / 实时阴影 / 四季 / 天气做法与落地顺序（2026-12-03） |
+| M74 | **对齐关**：贴片轮廓与草模底图贴合度 ≥0.90 + 去掉颜色图自带光影 | M59,M62 | todo | 全链（生成→放大→抠底）后 IoU(最终轮廓, 草模遮罩) ≥0.90；颜色图亮度与「朝向·假定太阳」相关系数 ≤0.3；不够则改「底图跟着轮廓走」；过了才准风格定稿（专家团 R1） |
+| M75 | 契约修正：块契约机位 60 / 正交、地块原点行、多通道字段、季节 / 破损 / 风 / 来源追溯；人物层投影矛盾；单位表补太阳 / 风 / LOD 单位 | M59 | todo | block.schema 与 world.units / world.layers 零矛盾（有单测断言）；旧块重校通过 |
+| M76 | 跑器加固 v2：命名互斥锁 / Python 超时强杀 / 心跳 / 队列原子写与自恢复 / 失败原因入账 | M61,M6276 todo | 强杀 Python 后下一轮自恢复；手坏 queue.json 10 分钟内自恢复；心跳超 15 分钟可判定 |
+| M77 | 多通道打包器 + 团结导入器 + 重打光 / 投影基线着色器 | M75 | todo | 三张同尺寸图矩形全等；首街 16 件导入零警告；太阳方位 0°→180° 阴影偏移与手算误差 ≤2px |
+| M78 | AI 皮肤桥：本地回环服务 + 常驻生图 worker + 编辑器回填四候选 | M62,M76 | todo | 请求 100ms 内返回；热载 ≤60s 出 4 候选；候选过质检门 |
+| M79 | 模块库灰盒测试（十分钟流程）+ 天气预报回访假门 | M63 | todo | 10 名新手中位 ≤10 分钟且四项分 ≥4；预报推送回访率显著高于普通召回 |
+| M80 | 风格统一后处理：深度 / 法线描线 + 光照色阶化 + 时间调色表 | M77 | todo | 10 张异源资产盲评「像同一画师」≥70%；后处理合计 ≤2ms |
+| M81 | 固定视角讨巧手法验证：移轴景深带 / 空气透视 / 半调网纹 / 多层视差 / 强迫透视 / 二拍 | M77 | todo | 每项一组对照板 + 盲测；只保留不伤可读性的（见 RESEARCH-FIXED-VIEW-ART-v1.md） |
+| M82 | 产线看板：心跳 / 连续空转 / 失败原因 / RUNS 重放 | M76 | todo | 能从 RUNS.jsonl 全量重放；连续 3 次空转变黄 |

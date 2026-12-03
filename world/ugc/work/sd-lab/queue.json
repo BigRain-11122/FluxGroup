@@ -1,0 +1,125 @@
+{
+    "schema":  "flux.sd-lab-queue/1",
+    "note":  "本地产线实验清单。跑器 tools/sd/lab-runner.ps1 每轮取第一条 status=todo 的项：args 是 gen.py 的固定参数（不含 --outdir）。一次只换一个变量；看板 tmp/sd/lab/\u003cid\u003e-BOARD.png 由会话打分后写进 LEDGER.md，再把新实验排到 experiments 末尾。",
+    "experiments":  [
+                        {
+                            "id":  "E4-d090",
+                            "note":  "重绘强度 0.9（对照 E3 的 0.85）",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "42,7",
+                                         "--only",
+                                         "bld-shop-02,bld-house-01",
+                                         "--init-dir",
+                                         "tmp\\sd\\gb\\ctl",
+                                         "--denoise",
+                                         "0.9"
+                                     ],
+                            "at":  "2026-12-03 23:45",
+                            "result":  "4 张 · 背景洁净 4/4 · 单物体 4/4 · 28s"
+                        },
+                        {
+                            "id":  "E4-d095",
+                            "note":  "重绘强度 0.95",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "42,7",
+                                         "--only",
+                                         "bld-shop-02,bld-house-01",
+                                         "--init-dir",
+                                         "tmp\\sd\\gb\\ctl",
+                                         "--denoise",
+                                         "0.95"
+                                     ],
+                            "at":  "2026-12-03 23:48",
+                            "result":  "4 张 · 背景洁净 4/4 · 单物体 4/4 · 28s"
+                        },
+                        {
+                            "id":  "E5-ds-d085",
+                            "note":  "换底模 DreamShaper 8，重绘 0.85",
+                            "status":  "todo",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\dreamshaper_8.safetensors",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "42,7",
+                                         "--only",
+                                         "bld-shop-02,bld-house-01",
+                                         "--init-dir",
+                                         "tmp\\sd\\gb\\ctl",
+                                         "--denoise",
+                                         "0.85"
+                                     ]
+                        },
+                        {
+                            "id":  "E8-all-d085",
+                            "note":  "最优配方泛化：7 件（有草模的）× 3 种子，重绘 0.85",
+                            "status":  "todo",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "42,7,123",
+                                         "--only",
+                                         "bld-repair-01,bld-shop-02,bld-house-01,prop-lamp-01,prop-sign-01,prop-bench-01,nature-tree-01",
+                                         "--init-dir",
+                                         "tmp\\sd\\gb\\ctl-all",
+                                         "--denoise",
+                                         "0.85"
+                                     ]
+                        },
+                        {
+                            "id":  "E8-all-d090",
+                            "note":  "同上，重绘 0.9",
+                            "status":  "todo",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "42,7,123",
+                                         "--only",
+                                         "bld-repair-01,bld-shop-02,bld-house-01,prop-lamp-01,prop-sign-01,prop-bench-01,nature-tree-01",
+                                         "--init-dir",
+                                         "tmp\\sd\\gb\\ctl-all",
+                                         "--denoise",
+                                         "0.9"
+                                     ]
+                        }
+                    ]
+}

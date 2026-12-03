@@ -63,3 +63,5 @@ desktop.ini
 !world/ugc/assets/**/*.png
 !world/ugc/assets/**/*.json
 !world/ugc/assets/**/*.meta
+world/ugc/work/sd-lab/RUNS.jsonl
+world/ugc/work/sd-lab/runner.lock
