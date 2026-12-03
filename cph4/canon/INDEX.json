@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "review_by": "2027-03-02",
  "discipline": "每条线一份分正典；总正典只做索引与纪律；教训只进 LESSONS.jsonl",
  "lines": [
@@ -70,7 +70,7 @@
   {
    "id": "L8-hub",
    "name": "中枢（含机队运维）",
-   "owner": "总控",
+   "owner": "机队当班者（职责）",
    "canon": "cph4/canon/L8-hub.md",
    "paths": "`cph4/`（挖掉 L4 十个内容目录）、`docs/`、`AI-KB/`、`fleet-inbox/`",
    "git": "FluxGroup 主仓",
@@ -79,7 +79,7 @@
   {
    "id": "L9-tools",
    "name": "工具",
-   "owner": "总控",
+   "owner": "机队当班者（职责）",
    "canon": "cph4/canon/L9-tools.md",
    "paths": "`Tools/`",
    "git": "FluxGroup 主仓",
@@ -88,7 +88,7 @@
   {
    "id": "L10-local",
    "name": "仓内本地存储",
-   "owner": "总控",
+   "owner": "机队当班者（职责）",
    "canon": "cph4/canon/L10-local.md",
    "paths": "`media/` `_attic/` `_data/` `build/`",
    "git": "不进 git",
@@ -97,7 +97,7 @@
   {
    "id": "L11-root",
    "name": "集团根与仓规则",
-   "owner": "总控",
+   "owner": "机队当班者（职责）",
    "canon": "cph4/canon/L11-root.md",
    "paths": "根文件 + `.codely-cli/`",
    "git": "FluxGroup 主仓",

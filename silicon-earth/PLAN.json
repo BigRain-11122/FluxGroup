@@ -78,7 +78,7 @@
       "deliverable": "纪年：用一件大事给年代命名",
       "acceptance": "能给现有 686 条事件分出至少两个年代" },
 
-    { "id": "m-f1-contracts", "owner": "总控", "machine": "MacBook", "state": "queued", "order": 2, "depends_on": [],
+    { "id": "m-f1-contracts", "owner": "集成席", "machine": "MacBook", "state": "queued", "order": 2, "depends_on": [],
       "deliverable": "契约版本管理与变更广播机制",
       "acceptance": "改一次能说清谁受影响、要重跑什么" },
     { "id": "m-f5-onboard", "owner": "平台席", "machine": "MacBook", "state": "queued", "order": 3, "depends_on": [],
