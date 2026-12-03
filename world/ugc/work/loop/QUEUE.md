@@ -288,7 +288,7 @@
 | M42 | 契约：schema 子集校验（required/additionalProperties/enum/maximum） | M1 | partial | validate-plot 先过 schema 再跑规则；断言：3 条坏例变红（判据闸已放开，实现落 M42-1） |
 | M42-1 | 契约：schema 子集校验落地（校验器前置 + 4 条坏例入 manifest） | M42 | done | 按 work/loop/patches/M42-20261203-1600/APPLY.md §2–§4 逐字节落地（结构闸已生效）；断言：4 条坏例变红 + 51 组全绿 |
 | M43 | 契约：origin 唯一 + 64 网格重叠即错（J204） | M2 | done | 断言：同 origin、重叠坐标各一条 bad 用例 |
-| M44 | 判据：run-all 输出 .results.json，judge 只读它 | M2 | todo | 断言：删一条用例后 judge 必红（不再靠正则读中文） |
+| M44 | 判据：run-all 输出 .results.json，judge 只读它 | M2 | done | 断言：删一条用例后 judge 必红（不再靠正则读中文） |
 | M45 | UI：抽 core-pure.js（roomDoorZones/roomFreeAt/snapshot/canPlace） | M3 | todo | 断言：node 侧可直接测房间门净空与撤销快照（≥5 条） |
 | M46 | UI：手持/选中收敛为 selectReducer | M45 | todo | 断言：hold/pickObject/cancel 三态互斥（≥3 条） |
 | M47 | 无障碍：卡片/边/配色改 button + canvas tabindex + 模态焦点锁 | M3 | todo | 断言：Tab 可完成选件与放置（人工 checklist 1 条 + DOM 结构断言） |
@@ -600,8 +600,11 @@
 | ID | 模块 | 依赖 | 状态 | 验收标准 |
 |---|---|---|---|---|
 | M52 | 一件打通：维修店 96px/m 导出 + 三字段 + 1:1 对齐 | M37 | done | 出 384px 精灵(4m@96px/m)、meta PPU192、block.json 含 facing/edges/unit；1.0× 与 0.75× 各一张不糊 |
-| M53 | 契约：world.units.json + flux.block/1 schema + validate | M42 | todo | 单位可配置；block 校验器拒绝悬挑/缺字段；3 条坏例变红 |
+| M53 | 契约：world.units.json + flux.block/1 schema + validate | M42 | partial | 单位可配置；block 校验器拒绝悬挑/缺字段；3 条坏例变红（2026-12-03 核对：单位表/schema/缺字段校验已落地，悬挑规则与坏例未做） |
 | M54 | 图集：全量回填三字段 + 按真实 bbox 打包 | M52 | todo | 1×1 道具不再占整格；打包率≥60%；atlas.json 每项含 facing/edges/unit |
 | M55 | 编辑器：画布改 12m tile + 边契约改 socket | M53 | todo | 32/8 硬编码消失；四边契约由 socket 互补判定；旧用例参数化后全绿 |
 | M56 | 生成器：tile 拼装 + socket 校验 + LOD 降采样 | M53 | todo | 生成 4×4 tile 街区零冲突；LOD 48→24→12 整数重渲染 |
 | M57 | 测试：参数化 64m/2m 断言 + 新增五类断言 | M53 | todo | 全量绿；新增 block/socket/接缝像素差/打包率/4K 密度断言 |
+| M58 | 生图：本地 SD1.5 批处理 + 机位标定 + 首街 16 件首版 | M52 | partial | gen.py 批量只加载一次模型、参数可追溯（PNG + manifest）；镜头措辞对照板定 1 组；16 件出图入 assets/ai；提示词集单测 ≥20 断言（2026-12-03：工具/三模型对照/单测已落地；未达：俯角严格 56°——措辞最陡约 50° 且不稳，转 M59；抠底遇径向渐变留边，转 M60） |
+| M59 | 生图：体素草模深度图 + ControlNet 钉死 56° 机位 | M58 | todo | 同一体素草模出深度图；出图剪影与草模剪影 IoU ≥0.8；俯角偏差 ≤3°；首街 16 件各出 1 张 |
+| M60 | 生图：分割模型抠底（替换颜色差抠底） | M58 | todo | 径向渐变/发光背景 8 例无白晕；边缘羽化 ≤2px；单张 ≤2 秒 |

@@ -31,6 +31,7 @@ world/ugc/work/loop/STATUS.md
 world/ugc/work/loop/STATE.json
 world/ugc/work/loop/LOG.jsonl
 world/ugc/work/loop/AUTO-LOG.jsonl
+world/ugc/tmp/
 *.log
 *.tmp
 
@@ -49,6 +50,7 @@ world/ugc/shots/
 node_modules/
 dist/
 build/
+__pycache__/
 *.zip
 *.exe
 *.dll

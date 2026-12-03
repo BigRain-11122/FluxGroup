@@ -1,6 +1,6 @@
 {
   "schema": "ugc.pin/1",
-  "updatedAt": "2026-12-03T12:32:36.582Z",
+  "updatedAt": "2026-12-03T14:18:22.046Z",
   "files": {
     "tools/judge.mjs": "578d36e129100debd9d3945e36cc7bfd174945cb227e071e404a1de37531be66",
     "test/run-all.mjs": "1b53c6149d074bc882368b9ffc368d5c6cc5ec66f4f6595c57715f44fe1f089b",
@@ -20,6 +20,7 @@
     "rules/structural.mjs": "45663c3c84ee7b7923454d26974c0213007f37944193a55aaabc96dae454bb90",
     "test/unit/asset-atlas.mjs": "7151654184cf68a1a98b444e91cdb9a8de5a0e73331868b08146e2916b23323d",
     "test/unit/asset-pipeline.mjs": "3bc87a69e758dc09117d4b817ffc7a0d094ea37d9b8fd1bcb9554ee9a80324ba",
+    "test/unit/asset-prompts.mjs": "204fc5e7673c20510138f5656e56db207b84ab5994b0f875f075ce70c488f660",
     "test/unit/block-schema.mjs": "9edd0591fb676bcdeca7c6254b7e55ece16f5ab64f7e4fb00bf8e5f740d2a59f",
     "test/unit/camera-sheet.mjs": "05d957107379de5443eb4e8d7b1aa4184c3b299969e8769c38912f833deb31a1",
     "test/unit/editor-contract.mjs": "f5bb523854d2357e4b39f333de491b25eaf6c9cefb1be9f9c894cf6b7475e42c",

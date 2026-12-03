@@ -1,11 +1,12 @@
 {
   "schema": "ugc.suite/1",
   "description": "测试覆盖地板（M44）。units = test/unit/*.mjs 逐文件清单，cases = test/cases/manifest.json 逐用例名；只增不减：删一条单测判 suite-shrunk，删一条规则用例判 suite-cases。新增用例不需要改这里。",
-  "unitCount": 58,
+  "unitCount": 59,
   "caseCount": 45,
   "units": [
     "test/unit/asset-atlas.mjs",
     "test/unit/asset-pipeline.mjs",
+    "test/unit/asset-prompts.mjs",
     "test/unit/block-schema.mjs",
     "test/unit/camera-sheet.mjs",
     "test/unit/editor-contract.mjs",
