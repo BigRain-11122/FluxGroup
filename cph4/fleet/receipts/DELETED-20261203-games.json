@@ -1,0 +1,629 @@
+{
+ "ts": "2026-12-03 20:47:09",
+ "target": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games",
+ "manifest": {
+  "ts": "2026-12-03 18:05:55",
+  "machine": "bm-c",
+  "order": "CEO 2026-12-03：「你好好整理一下我本地的flux相关，你现在只有2个方向，一个是自媒体 一个是金融，其他的都给我删了」「游戏仓都给我干掉」",
+  "mode": "move to _attic/trash (same-volume rename; ORG-V3 rule 3: 删前可回，不硬删)",
+  "tasks": {
+   "unregistered_xml": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\scheduled-tasks",
+   "migrated": "MiniGameComfyKeepAlive -> K:\\Fluxgroup\\.codely-cli\\comfy\\ComfyKeepAlive_C.ps1"
+  },
+  "items": [
+   {
+    "src": "K:\\Fluxgroup\\MiniGame",
+    "dst": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\MiniGame",
+    "reason": "MiniGame 游戏仓克隆（GitHub BigRain-11122/MiniGame：8 款小游戏 + 看板）",
+    "files": 62031,
+    "bytes": 5688489344,
+    "scan_errors": 0,
+    "repos": [
+     {
+      "path": "K:\\Fluxgroup\\MiniGame",
+      "head": "ba95733c14fd",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\MiniGame"
+       ],
+       [
+        "origin",
+        "git@github.com:BigRain-11122/MiniGame.git"
+       ]
+      ],
+      "unpushed": 0,
+      "dirty_tracked": 9,
+      "untracked": 50
+     }
+    ],
+    "reparse": [],
+    "unexpected_reparse": [],
+    "moved": true,
+    "src_gone": true,
+    "dst_present": true
+   },
+   {
+    "src": "K:\\Fluxgroup\\FluxGroup\\gaming",
+    "dst": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\FluxGroup-gaming",
+    "reason": "BigGame 目录：FluxVerse 仓（远端 12-03 已删）+ 指向 MiniGame 的 junction",
+    "files": 28821,
+    "bytes": 2603194034,
+    "scan_errors": 0,
+    "repos": [
+     {
+      "path": "K:\\Fluxgroup\\FluxGroup\\gaming\\FluxVerse",
+      "head": "2b7f8ebe3917",
+      "branch": "main",
+      "remotes": [
+       [
+        "origin",
+        "git@github.com:BigRain-11122/FluxVerse.git"
+       ]
+      ],
+      "unpushed": 0,
+      "dirty_tracked": 0,
+      "untracked": 2
+     }
+    ],
+    "reparse": [
+     [
+      "K:\\Fluxgroup\\FluxGroup\\gaming\\MiniGame",
+      "\\\\?\\K:\\Fluxgroup\\MiniGame"
+     ]
+    ],
+    "unexpected_reparse": [],
+    "moved": true,
+    "src_gone": true,
+    "dst_present": true
+   },
+   {
+    "src": "K:\\Fluxgroup\\projects",
+    "dst": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\projects",
+    "reason": "16 个小游戏仓（8 个无远端，纯本地）",
+    "files": 7467,
+    "bytes": 2584716435,
+    "scan_errors": 0,
+    "repos": [
+     {
+      "path": "K:\\Fluxgroup\\projects\\ArrowRush",
+      "head": "c9f34dfa710a",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\ArrowRush"
+       ]
+      ],
+      "unpushed": 6,
+      "dirty_tracked": 4,
+      "untracked": 4
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\CarJam",
+      "head": "4ddead2fb48a",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 60,
+      "dirty_tracked": 1,
+      "untracked": 0
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\CrazyHospital",
+      "head": "3b21b41fedc5",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\CrazyHospital"
+       ]
+      ],
+      "unpushed": 18,
+      "dirty_tracked": 33,
+      "untracked": 1
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\CrazyStocks",
+      "head": "83dbc1621c4b",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\CrazyStocks"
+       ]
+      ],
+      "unpushed": 30,
+      "dirty_tracked": 0,
+      "untracked": 0
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\GlyphTower",
+      "head": "34848a6cc18d",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 290,
+      "dirty_tracked": 0,
+      "untracked": 0
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\HexTurf",
+      "head": "a476521d6d42",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 174,
+      "dirty_tracked": 2,
+      "untracked": 4
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\LineRescue",
+      "head": "bf7bc6fe6f90",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\LineRescue"
+       ]
+      ],
+      "unpushed": 33,
+      "dirty_tracked": 2,
+      "untracked": 3
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\MemeCat",
+      "head": "90089f29a6fd",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 79,
+      "dirty_tracked": 3,
+      "untracked": 1
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\MergeMania",
+      "head": "c780ffd01fab",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\MergeMania"
+       ]
+      ],
+      "unpushed": 24,
+      "dirty_tracked": 9,
+      "untracked": 3
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\ModMatch",
+      "head": "5d1c5ccd2530",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 155,
+      "dirty_tracked": 13,
+      "untracked": 10
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\OddTales",
+      "head": "50f4e6137bbf",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 103,
+      "dirty_tracked": 1,
+      "untracked": 0
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\PalacePlunder",
+      "head": "efc68864592f",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\PalacePlunder"
+       ]
+      ],
+      "unpushed": 29,
+      "dirty_tracked": 3,
+      "untracked": 1
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\SkyChef",
+      "head": "c17ae52f909e",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 46,
+      "dirty_tracked": 3,
+      "untracked": 1
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\SortIt",
+      "head": "7aa89332f06e",
+      "branch": "master",
+      "remotes": [],
+      "unpushed": 215,
+      "dirty_tracked": 4,
+      "untracked": 0
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\TimeRepairShop",
+      "head": "81e02754ab9b",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\TimeRepairShop"
+       ]
+      ],
+      "unpushed": 39,
+      "dirty_tracked": 3,
+      "untracked": 8
+     },
+     {
+      "path": "K:\\Fluxgroup\\projects\\UnboxIt",
+      "head": "ed6af8f8b355",
+      "branch": "master",
+      "remotes": [
+       [
+        "dlocal",
+        "D:\\Studios\\UnboxIt"
+       ]
+      ],
+      "unpushed": 20,
+      "dirty_tracked": 3,
+      "untracked": 1
+     }
+    ],
+    "reparse": [],
+    "unexpected_reparse": [],
+    "moved": true,
+    "src_gone": true,
+    "dst_present": true
+   },
+   {
+    "src": "K:\\Fluxgroup\\Graybox",
+    "dst": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\Graybox",
+    "reason": "SandReveal 灰盒工程",
+    "files": 451,
+    "bytes": 7719857,
+    "scan_errors": 0,
+    "repos": [],
+    "reparse": [],
+    "unexpected_reparse": [],
+    "moved": true,
+    "src_gone": true,
+    "dst_present": true
+   },
+   {
+    "src": "K:\\Fluxgroup\\data\\city-assets",
+    "dst": "K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\data-city-assets",
+    "reason": "旧像素城市线资产（Tools/cph4 零引用）",
+    "files": 270,
+    "bytes": 201740722,
+    "scan_errors": 0,
+    "repos": [],
+    "reparse": [],
+    "unexpected_reparse": [],
+    "moved": true,
+    "src_gone": true,
+    "dst_present": true
+   }
+  ],
+  "errors": [],
+  "notes": [
+   "junction removed (link only): K:\\Fluxgroup\\FluxGroup\\gaming\\MiniGame | target existed before=True after=True",
+   "Design not empty, left in place"
+  ],
+  "finished": "2026-12-03 18:06:05"
+ },
+ "repos": [
+  {
+   "repo": "FluxGroup-gaming\\FluxVerse",
+   "branch": "main",
+   "head": "2b7f8ebe",
+   "upstream": "origin/main",
+   "ahead/behind(unpushed/unpulled)": "0\t192",
+   "uncommitted": 2,
+   "remotes": [
+    "origin"
+   ],
+   "uncommitted_sample": [
+    "?? City3D-staging/motions/",
+    "?? docs/PATROL-INTAKE-20261026.md"
+   ],
+   "pack_mb": 456.1
+  },
+  {
+   "repo": "MiniGame",
+   "branch": "master",
+   "head": "ba95733c1",
+   "upstream": "dlocal/master",
+   "ahead/behind(unpushed/unpulled)": "9794\t0",
+   "uncommitted": 59,
+   "remotes": [
+    "dlocal",
+    "origin"
+   ],
+   "uncommitted_sample": [
+    "M .codely-cli/engine-tick/comfy-draft-ledger.txt",
+    " M .codely-cli/engine-tick/mode-ledger.txt",
+    " M .codely-cli/engine-tick/tick-ledger.txt",
+    " M Design/configs/GLOBAL/fleet/c.json",
+    " M Design/evidence/g34_s2_dex_c2944/editor-build-scene-C2944.log"
+   ],
+   "pack_mb": 2452.1
+  },
+  {
+   "repo": "projects\\ArrowRush",
+   "branch": "master",
+   "head": "c9f34df",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 8,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt",
+    " M ProjectSettings/ProjectSettings.asset",
+    " M docs/03_开发任务书.md",
+    " M docs/AI开发手册.md",
+    "?? .codely-cli/"
+   ],
+   "pack_mb": 0.1
+  },
+  {
+   "repo": "projects\\CarJam",
+   "branch": "master",
+   "head": "4ddead2",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 1,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt"
+   ],
+   "pack_mb": 0.2
+  },
+  {
+   "repo": "projects\\CrazyHospital",
+   "branch": "master",
+   "head": "3b21b41",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 34,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "D Logs/boot_sequence_report.txt",
+    " D Logs/build_weixin_report.json",
+    " D Logs/c1279_g1_G09.exit",
+    " D Logs/checkbundle_report.json",
+    " D Logs/compile_report.json"
+   ],
+   "pack_mb": 0.0
+  },
+  {
+   "repo": "projects\\CrazyStocks",
+   "branch": "master",
+   "head": "83dbc16",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 0,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [],
+   "pack_mb": 2.4
+  },
+  {
+   "repo": "projects\\GlyphTower",
+   "branch": "master",
+   "head": "34848a6",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 0,
+   "remotes": [],
+   "uncommitted_sample": [],
+   "pack_mb": 0.0
+  },
+  {
+   "repo": "projects\\HexTurf",
+   "branch": "master",
+   "head": "a476521",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 6,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M docs/04_开发任务书.md",
+    " M docs/07_AI开发手册.md",
+    "?? MiniGame/",
+    "?? tools/__pycache__/",
+    "?? tools/c2317_closeout_msg.txt"
+   ],
+   "pack_mb": 0.3
+  },
+  {
+   "repo": "projects\\LineRescue",
+   "branch": "master",
+   "head": "bf7bc6f",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 5,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt",
+    " M MiniGame/weixin/adapter/data/data.unityweb",
+    "?? Assets/_Game/Art/Drafts.meta",
+    "?? Assets/_Game/Art/G1_StyleGate.meta",
+    "?? Design/"
+   ],
+   "pack_mb": 8.5
+  },
+  {
+   "repo": "projects\\MemeCat",
+   "branch": "master",
+   "head": "90089f2",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 4,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M ProjectSettings/ProjectSettings.asset",
+    " M docs/04_开发任务书.md",
+    " M docs/07_AI开发手册.md",
+    "?? MiniGame/"
+   ],
+   "pack_mb": 0.3
+  },
+  {
+   "repo": "projects\\MergeMania",
+   "branch": "master",
+   "head": "c780ffd",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 12,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "D Assets/Drafts/draft_g03_board_bg_v2.png",
+    " D Assets/Drafts/draft_g03_board_bg_v2.png.meta",
+    " D Assets/Drafts/draft_g03_catmelon_hero_v1_cutout.png",
+    " D Assets/Drafts/draft_g03_catmelon_hero_v1_cutout.png.meta",
+    " D Assets/Drafts/draft_g03_catmelon_hero_v2.png"
+   ],
+   "pack_mb": 11.4
+  },
+  {
+   "repo": "projects\\ModMatch",
+   "branch": "master",
+   "head": "5d1c5cc",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 23,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M Assets/_Game/Audio/g29_au04.wav",
+    " M Assets/_Game/Audio/g29_au05.wav",
+    " M Assets/_Game/Audio/g29_au06.wav",
+    " M Assets/_Game/Audio/g29_au07.wav",
+    " M Assets/_Game/Audio/g29_au08.wav"
+   ],
+   "pack_mb": 0.1
+  },
+  {
+   "repo": "projects\\OddTales",
+   "branch": "master",
+   "head": "50f4e61",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 1,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt"
+   ],
+   "pack_mb": 0.3
+  },
+  {
+   "repo": "projects\\PalacePlunder",
+   "branch": "master",
+   "head": "efc6886",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 4,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt",
+    " M docs/04_开发任务书.md",
+    " M docs/AI开发手册.md",
+    "?? MiniGame/"
+   ],
+   "pack_mb": 0.4
+  },
+  {
+   "repo": "projects\\SkyChef",
+   "branch": "master",
+   "head": "c17ae52",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 4,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt",
+    " M docs/04_开发任务书.md",
+    " M docs/07_AI开发手册.md",
+    "?? MiniGame/"
+   ],
+   "pack_mb": 1.7
+  },
+  {
+   "repo": "projects\\SortIt",
+   "branch": "master",
+   "head": "7aa8933",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 4,
+   "remotes": [],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt",
+    " M MiniGame/weixin/adapter/data/data.unityweb",
+    " M MiniGame/weixin/adapter/framework.js.unityweb",
+    " M MiniGame/weixin/adapter/wasm.unityweb"
+   ],
+   "pack_mb": 0.0
+  },
+  {
+   "repo": "projects\\TimeRepairShop",
+   "branch": "master",
+   "head": "81e0275",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 11,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "D Assets/_Game/Art/Drafts/draft_g02_stage_icon_screw_cloudF.png",
+    " D Assets/_Game/Art/Drafts/draft_g02_stage_icon_screw_cloudF.png.meta",
+    " M 提交材料/软著/build_source_pdf.ps1",
+    "?? .codely-cli/",
+    "?? .codely.packages/"
+   ],
+   "pack_mb": 43.4
+  },
+  {
+   "repo": "projects\\UnboxIt",
+   "branch": "master",
+   "head": "ed6af8f",
+   "upstream": "",
+   "ahead/behind(unpushed/unpulled)": "",
+   "uncommitted": 4,
+   "remotes": [
+    "dlocal"
+   ],
+   "uncommitted_sample": [
+    "M Assets/_Game/VersionCode.txt",
+    " M docs/04_开发任务书.md",
+    " M docs/AI开发手册.md",
+    "?? MiniGame/"
+   ],
+   "pack_mb": 0.3
+  }
+ ],
+ "errors": [],
+ "deleted": {
+  "ts": "2026-12-03 20:48:03-20:50:21",
+  "seconds": 137,
+  "files": 122040,
+  "dirs": 10319,
+  "mb": 14144.6,
+  "errors": 0,
+  "left_on_disk": 0,
+  "order": "CEO 2026-12-03「K:\\Fluxgroup\\FluxGroup\\_attic\\trash\\20261203-games\\ 删了 以后你就是金融和自媒体了！」",
+  "scope": "以后只做金融、自媒体两条线；游戏线退役"
+ }
+}
