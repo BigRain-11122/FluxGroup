@@ -1,0 +1,39 @@
+{
+ "id": "sc07-last-chisel",
+ "type": "scene",
+ "version": 1,
+ "name": "最后一凿",
+ "look": "",
+ "wardrobe": {
+  "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+  "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+  "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "2:32–2:40",
+ "locations": [
+  "loc-scribe-desk"
+ ],
+ "characters": [
+  "char-him"
+ ],
+ "props": [
+  "prop-chisel",
+  "prop-stele-black"
+ ],
+ "action": "与场六同一处刻痕：最后一凿定住、火星落下",
+ "purpose": "「永远」被刻完的那一秒",
+ "light_key": {
+  "modern": "L4",
+  "ancient": "L1"
+ },
+ "plate_sha": {}
+}

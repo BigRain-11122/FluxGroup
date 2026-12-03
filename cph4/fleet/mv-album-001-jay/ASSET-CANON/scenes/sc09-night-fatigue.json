@@ -1,0 +1,39 @@
+{
+ "id": "sc09-night-fatigue",
+ "type": "scene",
+ "version": 1,
+ "name": "夜·疲倦",
+ "look": "",
+ "wardrobe": {
+  "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+  "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+  "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "2:52–3:07",
+ "locations": [
+  "loc-scribe-shed"
+ ],
+ "characters": [
+  "char-him"
+ ],
+ "props": [
+  "prop-oil-lamp",
+  "prop-fire-bowl"
+ ],
+ "action": "塌肩垂头、火将熄→抬眼望黑暗、眼里有火",
+ "purpose": "全片情感落点（回不去）",
+ "light_key": {
+  "modern": "L3",
+  "ancient": "L1"
+ },
+ "plate_sha": {}
+}

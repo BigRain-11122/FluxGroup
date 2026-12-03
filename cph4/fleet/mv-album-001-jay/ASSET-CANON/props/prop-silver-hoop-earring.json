@@ -1,0 +1,30 @@
+{
+ "id": "prop-silver-hoop-earring",
+ "type": "prop",
+ "version": 2,
+ "name": "银圈耳环（唯一跨时空物证）",
+ "look": "a thin silver hoop earring at her ear, worn smooth with age",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-silver-hoop-earring-v2.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.201",
+  "warmth": "warmth -0.030",
+  "hot": "hot 0.007/0.065",
+  "blobs": "3/≤40 团"
+ },
+ "plate_sha": {
+  "main": "c4e0afcce548a88f"
+ }
+}

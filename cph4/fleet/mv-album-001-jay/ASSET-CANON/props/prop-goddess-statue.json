@@ -1,0 +1,30 @@
+{
+ "id": "prop-goddess-statue",
+ "type": "prop",
+ "version": 3,
+ "name": "苏美女神像",
+ "look": "a small ancient Sumerian bronze goddess with clasped hands and a tall horned headdress, standing in a museum case",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-goddess-statue-v3.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.128",
+  "warmth": "warmth -0.059",
+  "hot": "hot 0.006/0.065",
+  "blobs": "21/≤40 团"
+ },
+ "plate_sha": {
+  "main": "abf76668babd2af6"
+ }
+}

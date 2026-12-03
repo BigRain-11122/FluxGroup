@@ -1,0 +1,30 @@
+{
+ "id": "prop-stele-face",
+ "type": "prop",
+ "version": 1,
+ "name": "碑面刻字特写（字是主体的镜）",
+ "look": "the carved face of a black basalt stele filling the frame, rows of wedge-shaped cuneiform signs cut into coarse dark stone, the cut edges pale",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-stele-face-v1.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.172",
+  "warmth": "warmth +0.004",
+  "hot": "hot 0.001/0.065",
+  "blobs": "13/≤40 团"
+ },
+ "plate_sha": {
+  "main": "0d881e5849d566ce"
+ }
+}

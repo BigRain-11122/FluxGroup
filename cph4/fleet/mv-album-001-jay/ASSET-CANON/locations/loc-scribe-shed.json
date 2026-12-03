@@ -1,0 +1,30 @@
+{
+ "id": "loc-scribe-shed",
+ "type": "location",
+ "version": 2,
+ "name": "书吏工棚（夜·疲倦）",
+ "look": "a work shed at night with walls woven from reed bundles and a low wooden table, one small wick flame in a shallow clay dish of oil at frame left as the only light",
+ "wardrobe": {},
+ "light": "L4: one cool-white desk lamp from the right as the only light, the room beyond in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black / L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/loc-scribe-shed-v2.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.186",
+  "warmth": "warmth +0.102",
+  "hot": "hot 0.001/0.040",
+  "blobs": "1/≤40 团"
+ },
+ "plate_sha": {
+  "main": "3c99b0d576c7bbf2"
+ }
+}

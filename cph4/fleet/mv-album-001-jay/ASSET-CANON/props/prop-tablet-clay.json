@@ -1,0 +1,30 @@
+{
+ "id": "prop-tablet-clay",
+ "type": "prop",
+ "version": 4,
+ "name": "泥板",
+ "look": "a small rectangular unbaked clay tablet inscribed with four lines of cuneiform signs between thin rule lines, a thin crack at one corner",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-tablet-clay-v4.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.256",
+  "warmth": "warmth +0.154",
+  "hot": "hot 0.014/0.065",
+  "blobs": "1/≤40 团"
+ },
+ "plate_sha": {
+  "main": "1dec160f79accbe5"
+ }
+}

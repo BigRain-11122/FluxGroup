@@ -1,0 +1,39 @@
+{
+ "id": "char-her",
+ "type": "character",
+ "version": 3,
+ "name": "女主：现代看碑人（古代同貌，正片只出背影与手）",
+ "look": "ljher, a young woman in her early twenties with long dark hair parted in the middle and quiet composed eyes",
+ "wardrobe": {
+  "ancient": "wearing an undyed off-white linen dress with a cloth tie at the waist and a coiled bronze arm ring on her upper arm",
+  "modern": "wearing a cream cable-knit sweater and a long dark skirt"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/char-her-v3.jpg",
+ "plates": {
+  "back_ancient": "plates/char-her-v3-back_ancient.jpg",
+  "fullbody_modern": "plates/char-her-v3-fullbody_modern.jpg"
+ },
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.405",
+  "warmth": "warmth +0.067",
+  "hot": "hot 0.000/0.020",
+  "blobs": "0/≤2 团"
+ },
+ "plate_sha": {
+  "main": "fdcd28459d2bab6a",
+  "back_ancient": "fd6cd2c825e34501",
+  "fullbody_modern": "31a6aa36c2e4637c"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "sc01-stele-king-carving",
+ "type": "scene",
+ "version": 1,
+ "name": "碑·王·刻痕",
+ "look": "",
+ "wardrobe": {
+  "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+  "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black",
+  "": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "0:00–0:46",
+ "locations": [
+  "loc-museum-hall",
+  "loc-relief-interior"
+ ],
+ "characters": [],
+ "props": [
+  "prop-stele-black",
+  "prop-glass-case",
+  "prop-chisel"
+ ],
+ "action": "全黑→单灯亮→缓推碑面→浮雕里王眼浮出→法典·凿·石屑→石面叠化为玻璃",
+ "purpose": "回环锚与「光=时间」规则（结构件）",
+ "light_key": {
+  "modern": "L3",
+  "ancient": "L2"
+ },
+ "plate_sha": {}
+}

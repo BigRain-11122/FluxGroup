@@ -1,0 +1,30 @@
+{
+ "id": "prop-chisel",
+ "type": "prop",
+ "version": 4,
+ "name": "青铜凿",
+ "look": "an ancient copper chisel with a dark worn wooden handle, the copper head dull and hammered with a green-brown patina, only the cutting edge polished pale",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-chisel-v4.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.158",
+  "warmth": "warmth +0.013",
+  "hot": "hot 0.013/0.065",
+  "blobs": "3/≤40 团"
+ },
+ "plate_sha": {
+  "main": "a8259c08b425a5f0"
+ }
+}

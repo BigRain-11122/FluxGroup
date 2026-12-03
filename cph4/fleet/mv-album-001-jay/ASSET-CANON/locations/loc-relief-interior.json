@@ -1,0 +1,30 @@
+{
+ "id": "loc-relief-interior",
+ "type": "location",
+ "version": 2,
+ "name": "碑面浮雕内部（王与行列）",
+ "look": "a black basalt relief carving, warm raking light from off frame left bringing the carved edges out of pure black",
+ "wardrobe": {},
+ "light": "L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black / L2: warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black / L5: one narrow amber glint far across black water, the only light",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/loc-relief-interior-v2.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.188",
+  "warmth": "warmth +0.071",
+  "hot": "hot 0.007/0.040",
+  "blobs": "32/≤40 团"
+ },
+ "plate_sha": {
+  "main": "e12a19abcacee20f"
+ }
+}

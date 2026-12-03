@@ -1,0 +1,30 @@
+{
+ "id": "loc-cuneiform-wall",
+ "type": "location",
+ "version": 3,
+ "name": "楔文墙",
+ "look": "a mud-plaster wall inscribed with eight lines of cuneiform signs between thin rule lines, a course of sun-dried bricks along its top edge",
+ "wardrobe": {},
+ "light": "L2m: a narrow beam of white light moving across the wall as the only light, the rest in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/loc-cuneiform-wall-v3.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.301",
+  "warmth": "warmth +0.261",
+  "hot": "hot 0.001/0.040",
+  "blobs": "1/≤40 团"
+ },
+ "plate_sha": {
+  "main": "e0dd4a1bf9334faf"
+ }
+}

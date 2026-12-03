@@ -1,0 +1,30 @@
+{
+ "id": "prop-glass-case",
+ "type": "prop",
+ "version": 2,
+ "name": "玻璃展柜",
+ "look": "a museum glass display case with a thin dark metal frame, cool-white light from a strip inside its top",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-glass-case-v2.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.188",
+  "warmth": "warmth -0.096",
+  "hot": "hot 0.063/0.065",
+  "blobs": "17/≤40 团"
+ },
+ "plate_sha": {
+  "main": "61844075aea43824"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "prop-brush",
+ "type": "prop",
+ "version": 2,
+ "name": "考古刷",
+ "look": "a fine soft brush with a wooden handle sweeping sand from a black basalt fragment on a padded grey cloth",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-brush-v2.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.269",
+  "warmth": "warmth -0.002",
+  "hot": "hot 0.043/0.065",
+  "blobs": "29/≤40 团"
+ },
+ "plate_sha": {
+  "main": "8500edd9f1123355"
+ }
+}

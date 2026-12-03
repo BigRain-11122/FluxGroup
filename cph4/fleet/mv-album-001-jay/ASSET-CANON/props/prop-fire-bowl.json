@@ -1,0 +1,30 @@
+{
+ "id": "prop-fire-bowl",
+ "type": "prop",
+ "version": 3,
+ "name": "火盆",
+ "look": "a shallow terracotta fire bowl with one small quiet flame and a half-burnt reed stick",
+ "wardrobe": {},
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "ancient",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/prop-fire-bowl-v3.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.228",
+  "warmth": "warmth +0.211",
+  "hot": "hot 0.004/0.065",
+  "blobs": "4/≤40 团"
+ },
+ "plate_sha": {
+  "main": "780371f5fc57bf41"
+ }
+}

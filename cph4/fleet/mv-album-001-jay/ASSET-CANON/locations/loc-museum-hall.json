@@ -1,0 +1,30 @@
+{
+ "id": "loc-museum-hall",
+ "type": "location",
+ "version": 2,
+ "name": "闭馆展厅（回环锚）",
+ "look": "the dark museum gallery after closing hours, one tall black basalt stele inside a single glass case under one narrow cool-white spotlight, polished dark floor, the hall beyond in pure black",
+ "wardrobe": {},
+ "light": "L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black / L2: warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/loc-museum-hall-v2.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.182",
+  "warmth": "warmth -0.104",
+  "hot": "hot 0.030/0.040",
+  "blobs": "11/≤40 团"
+ },
+ "plate_sha": {
+  "main": "fec4e7cb81399be4"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "film": "ayxq",
+ "calibrated": "2026-12-03",
+ "note": "《爱在西元前》专用尺。取样=20 块入选资产板 + 6 张标定片（asset-build-p2/calib）。曝光/对比沿用宽尺（实测 luma 0.128–0.405、contrast 0.142–0.279 全过）；色温线按实测分界：古代板 warmth +0.014～+0.276、现代板 −0.106～+0.067（偏暖的两张是人脸卡：冷光下肤色 R−B 仍为正）。「亮点团」是给人脸镜查散乱亮斑的，场景/道具板上的灯带/反光/浮雕高光本来就有十几处，对 place/macro 放开。",
+ "luma": {"min": 0.10, "max": 0.58},
+ "contrast_min": 0.070,
+ "warmth_min": null,
+ "warmth_max": null,
+ "hot_max_by_type": {"light": 0.030, "text": 0.060, "face": 0.020, "place": 0.040, "macro": 0.065},
+ "blobs_max_by_type": {"light": 3, "text": 99, "face": 2, "place": 40, "macro": 40},
+ "line": {
+  "ancient": {"warmth_min": 0.000, "why": "火光 1900–2200K 锚不校正；黑玄武岩占大面的特写最低也到 +0.014，再低就是偏冷的夜环境光"},
+  "modern": {"warmth_max": 0.080, "why": "柜灯冷白 5200–5600K；冷光下的脸（肤色）实测 +0.067，超过 +0.08 等于被画成了暖钨丝光"}
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "loc-restoration-table",
+ "type": "location",
+ "version": 1,
+ "name": "博物馆修复台",
+ "look": "a museum restoration table at night, a black basalt fragment on a padded grey cloth, one cool-white desk lamp from the right as the only light",
+ "wardrobe": {},
+ "light": "L4: one cool-white desk lamp from the right as the only light, the room beyond in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "modern",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/loc-restoration-table-v1.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.195",
+  "warmth": "warmth -0.019",
+  "hot": "hot 0.016/0.040",
+  "blobs": "16/≤40 团"
+ },
+ "plate_sha": {
+  "main": "953a4dd843b55961"
+ }
+}

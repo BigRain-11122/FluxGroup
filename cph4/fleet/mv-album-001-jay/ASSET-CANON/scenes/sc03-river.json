@@ -1,0 +1,35 @@
+{
+ "id": "sc03-river",
+ "type": "scene",
+ "version": 1,
+ "name": "河",
+ "look": "",
+ "wardrobe": {
+  "modern": "one narrow amber glint far across black water, the only light",
+  "ancient": "one narrow amber glint far across black water, the only light",
+  "": "one narrow amber glint far across black water, the only light"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "2:00–2:06",
+ "locations": [
+  "loc-river-night",
+  "loc-relief-interior"
+ ],
+ "characters": [],
+ "props": [],
+ "action": "河纹浮雕→水波叠化，水面只有光斑石纹",
+ "purpose": "副歌前唯一的跨时空系带（时空桥）",
+ "light_key": {
+  "modern": "L5",
+  "ancient": "L5"
+ },
+ "plate_sha": {}
+}

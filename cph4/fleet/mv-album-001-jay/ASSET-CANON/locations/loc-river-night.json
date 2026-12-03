@@ -1,0 +1,30 @@
+{
+ "id": "loc-river-night",
+ "type": "location",
+ "version": 1,
+ "name": "底格里斯河·夜",
+ "look": "the black surface of a wide river at night with one narrow amber glint far across the water",
+ "wardrobe": {},
+ "light": "L5: one narrow amber glint far across black water, the only light",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "plate": "plates/loc-river-night-v1.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.ayxq.json",
+  "luma": "luma 0.152",
+  "warmth": "warmth +0.001",
+  "hot": "hot 0.003/0.040",
+  "blobs": "1/≤40 团"
+ },
+ "plate_sha": {
+  "main": "8b8712ac690a9a27"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "sc04-cuneiform-wall",
+ "type": "scene",
+ "version": 1,
+ "name": "文字墙",
+ "look": "",
+ "wardrobe": {
+  "modern": "a narrow beam of white light moving across the wall as the only light, the rest in pure black",
+  "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+  "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "1:02–1:17（首）/ 2:06–2:22（复）",
+ "locations": [
+  "loc-cuneiform-wall"
+ ],
+ "characters": [],
+ "props": [
+  "prop-oil-lamp"
+ ],
+ "action": "满墙楔形文字、射灯扫过→火光里文字发亮、尘埃浮游",
+ "purpose": "「文字活得比人久」的对立（立意前提）",
+ "light_key": {
+  "modern": "L2m",
+  "ancient": "L1"
+ },
+ "plate_sha": {}
+}

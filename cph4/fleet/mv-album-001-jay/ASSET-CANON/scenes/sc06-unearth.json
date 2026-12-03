@@ -1,0 +1,37 @@
+{
+ "id": "sc06-unearth",
+ "type": "scene",
+ "version": 1,
+ "name": "出土",
+ "look": "",
+ "wardrobe": {
+  "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+  "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+  "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "2:22–2:32",
+ "locations": [
+  "loc-restoration-table"
+ ],
+ "characters": [],
+ "props": [
+  "prop-brush",
+  "prop-stele-black"
+ ],
+ "action": "刷子扫土、字迹浮现、最后一字停住",
+ "purpose": "刻痕的现代端接口（缝合件）：最浪漫的动作",
+ "light_key": {
+  "modern": "L4",
+  "ancient": "L1"
+ },
+ "plate_sha": {}
+}

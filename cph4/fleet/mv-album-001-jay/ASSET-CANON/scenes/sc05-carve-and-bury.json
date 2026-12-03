@@ -1,0 +1,42 @@
+{
+ "id": "sc05-carve-and-bury",
+ "type": "scene",
+ "version": 1,
+ "name": "刻字与埋藏",
+ "look": "",
+ "wardrobe": {
+  "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+  "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+  "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+ },
+ "light": "",
+ "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-ayxq-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "ayxq",
+ "line": "",
+ "signed_by": null,
+ "signed_at": null,
+ "sign_note": "",
+ "window": "1:17–1:48",
+ "locations": [
+  "loc-scribe-desk",
+  "loc-scribe-shed"
+ ],
+ "characters": [
+  "char-him"
+ ],
+ "props": [
+  "prop-chisel",
+  "prop-stele-black",
+  "prop-tablet-clay",
+  "prop-oil-lamp"
+ ],
+ "action": "凿落「爱」第一笔、火光唯一光源→俯拍沙土盖过泥板",
+ "purpose": "副歌主体动作；「第一笔」与「最后一凿」对位",
+ "light_key": {
+  "modern": "L4",
+  "ancient": "L1"
+ },
+ "plate_sha": {}
+}
