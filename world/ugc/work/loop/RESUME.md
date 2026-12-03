@@ -1,11 +1,11 @@
 # 续跑卡（自动生成，勿手改）
 
-> 生成时间：2026-12-02 15:52Z ｜ 由 `node tools/resume.mjs` 写入
+> 生成时间：2026-12-03 14:20Z ｜ 由 `node tools/resume.mjs` 写入
 > **新会话/新 worker 的第一件事：读这张卡，然后跑 §开工必跑。**
 
 ## 一句话状态
 
-模块 **22/57 done** · 轮次 **25** · 当前 **M17**（年轮时间线 UI） · 上次测试 通过
+模块 **51/64 done** · 轮次 **54** · 当前 **M44**（判据：run-all 输出 .results.json，judge 只读它） · 上次测试 通过
 
 ## ⚠ 有告警（work/loop/ALERT.md）
 
@@ -22,9 +22,9 @@
 
 ## 下一步（按 QUEUE 顺序）
 
-1. **M17 年轮时间线 UI** ｜ 验收：地块历史按时间轴展示+前任痕迹可视化；测试 ≥2
-2. **M18 发现页** ｜ 验收：世界浏览/精选/搜索三入口；测试 ≥3
-3. **M19 我的地块** ｜ 验收：列表/状态/版本/删除；测试 ≥2
+1. **M45 UI：抽 core-pure.js（roomDoorZones/roomFreeAt/snapshot/canPlace）** ｜ 验收：断言：node 侧可直接测房间门净空与撤销快照（≥5 条）
+2. **M46 UI：手持/选中收敛为 selectReducer** ｜ 验收：断言：hold/pickObject/cancel 三态互斥（≥3 条）
+3. **M47 无障碍：卡片/边/配色改 button + canvas tabindex + 模态焦点锁** ｜ 验收：断言：Tab 可完成选件与放置（人工 checklist 1 条 + DOM 结构断言）
 
 
 ## 开工必跑（顺序固定）
@@ -44,11 +44,11 @@ node tools/checkpoint.mjs      # 语法 + DOM 对账 + 24 组测试（约 20 秒
 ## 最近提交
 
 ```
-1655ddf feat(ugc): 世界生成地基 + 高清体素资产包（团结可导入）
-898261a chore(ugc): 复盘要能改规则——meta-retro + 判据钉死 + 流程台账
-43592b9 chore(ugc): 把"下一步/验证命令/已知坑"钉到磁盘——checkpoint + resume 两件工具
-4c4ebb0 fix(ugc): 性能两件 + 落盘诚实化 + 触屏/模态细节（评审尾款）
-b53cd87 test(ugc): 补四维测试（可扩展/健壮/安全/稳定）+ 三个真 bug
+7927c0b feat(sd): 本地生图批处理 + 三模型对照 + 提示词集锁机位
+83e1891 feat(sd): 本地生图产线骨架（diffusers + 提示词集 + 生成脚本）
+6c8aa42 feat(layers): 世界分层契约（13 层）+ 接入块校验 + 77 断言
+4fa3507 feat(units): 把单位表接进工具（根因修复）+ 13 断言
+b8641e9 feat(contract): M53 块契约 flux.block/1 + 校验器 + 11 断言
 ```
 
 ## 已知坑（踩过的，别再踩）

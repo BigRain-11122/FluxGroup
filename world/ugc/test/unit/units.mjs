@@ -32,7 +32,7 @@ ok(/^[0-9a-f]{16}$/.test(U.worldUnitsHash || ''), 'worldUnitsHash 缺失或格�
 ok(json.density.pixelsPerMeter === 96, '源密度必须 96px/m');
 ok(json.density.unityPPU === 192, 'PPU 必须 192（=96×2m 格）');
 ok(json.world.tileMeters === 12, 'tile 必须 12m');
-ok(json.camera.pitchDeg === 56 && json.camera.fovDeg === 30 && json.camera.yawDeg === 0, '机位必须 56/30/0');
+ok(json.camera.pitchDeg === 60 && json.camera.fovDeg === 30 && json.camera.yawDeg === 0, '机位必须 60/30/0（2026-12-03 CEO 定 60°，此前 56°）');
 ok(json.zoom.levels.some(l => l.default && l.pxPerMeter === 48), '默认档必须 48px/m');
 ok(json.zoom.levels.every(l => l.pxPerMeter <= json.density.pixelsPerMeter), '有缩放档位超过源密度（会放大变糊）');
 

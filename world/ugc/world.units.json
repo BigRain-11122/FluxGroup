@@ -13,10 +13,10 @@
     "plotMetersPlanned": 48
   },
   "camera": {
-    "pitchDeg": 56,
+    "pitchDeg": 60,
     "fovDeg": 30,
     "yawDeg": 0,
-    "basis": "星际 II CameraData.xml（pitch 56 / fov 27.8 / dist 34）与魔兽 III HiveWE 源码（0.977rad≈56°）；LoL/Dota 同族",
+    "basis": "2026-12-03 CEO 改定 60°。此前依据：星际 II CameraData.xml（pitch 56 / fov 27.8 / dist 34）与魔兽 III HiveWE 源码（0.977rad≈56°）；LoL/Dota 同族。56° 仍可用 node tools/voxel-gbuffer.mjs --pitch 56 随时重出对照。",
     "projection": "perspective",
     "note": "游戏内不旋转；资产贴片为露侧面可用 16–20°，那是预渲染视角"
   },

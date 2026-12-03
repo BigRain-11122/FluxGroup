@@ -72,6 +72,7 @@ def fail(msg, code=2):
 DEFAULT_NEG = ('blurry, low quality, jpeg artifacts, watermark, text, signature, extra limbs, cropped, out of frame, '
                'harsh shadow, warm dusk light, sunset, night, outline, gradient background, people, photo, realistic photograph')
 GROUND_LAYERS = {'road', 'terrain', 'water', 'decal'}
+BUILDING_LAYERS = {'building', 'foundation', 'attachment'}
 ID_RULE_OK = lambda s: s and s.replace('-', '').isalnum() and s.islower() and '-' in s
 
 
@@ -99,9 +100,6 @@ def build_jobs(a):
         if not doc.get(key):
             fail(f'{a.batch} 缺字段 {key}')
     cam = doc.get('camera') or {}
-    prefix = a.prefix or doc['stylePrefix']
-    suffix = a.suffix or doc['styleSuffix']
-    negative = a.negative or doc['negative']
     only = {x.strip() for x in a.only.split(',') if x.strip()} if a.only else None
     try:
         seeds = [int(s) for s in a.seeds.split(',') if s.strip()]
@@ -122,11 +120,17 @@ def build_jobs(a):
             continue
         if not isinstance(asset.get('subject'), str) or len(asset['subject'].strip()) < 10:
             fail(aid + ' 的 subject 缺失或过短')
-        cam_key = 'ground' if asset.get('layer') in GROUND_LAYERS else 'object'
-        cam_text = (a.camera if (cam_key == 'object' and a.camera) else cam.get(cam_key)) or ''
+        # 三套模板：地面 = 平铺纹理（不是立体资产）；建筑 = 屋顶为主的固定机位；道具/人物 = 同样俯角但不提屋顶
+        layer = asset.get('layer')
+        tpl = 'texture' if layer in GROUND_LAYERS else ('building' if layer in BUILDING_LAYERS else 'prop')
+        prefix = a.prefix or (doc.get('texturePrefix') if tpl == 'texture' else None) or doc['stylePrefix']
+        suffix = a.suffix or (doc.get('textureSuffix') if tpl == 'texture' else None) or doc['styleSuffix']
+        base_neg = (doc.get('textureNegative') if tpl == 'texture' else None) or doc['negative']
+        cam_key = {'texture': 'ground', 'building': 'object', 'prop': 'prop'}[tpl]
+        cam_text = (a.camera if (cam_key != 'ground' and a.camera) else cam.get(cam_key)) or ''
         # 逐件剔除个别负面词（例：人物件必须把 people 拿掉，否则负面词会和主体打架）
         drop = {x.strip() for x in asset.get('negativeDrop', [])}
-        negative = ','.join(w for w in (a.negative or doc['negative']).split(',') if w.strip() and w.strip() not in drop)
+        negative = ','.join(w for w in (a.negative or base_neg).split(',') if w.strip() and w.strip() not in drop)
         parts = [asset['subject'].strip().rstrip(','), prefix.strip().rstrip(','), cam_text.strip().rstrip(','), suffix.strip().rstrip(',')]
         positive = ', '.join(p for p in parts if p)
         for seed in seeds:

@@ -50,10 +50,18 @@ ok((cam.object || '').includes(pitch), `camera.object 必须写出俯角 ${pitch
 const REJECTED_VIEW = /isometric|three[- ]quarter|\b(34|45)\s*deg|corner view|rotated 45/i;
 ok(!REJECTED_VIEW.test(cam.object || ''), 'camera.object 不得回退到已被否决的 45° 三分之四视角措辞');
 ok(!REJECTED_VIEW.test(doc.stylePrefix || ''), 'stylePrefix 不得夹带等距/三分之四视角');
+ok(typeof cam.prop === 'string' && /\bfront\b/i.test(cam.prop) && cam.prop.includes(pitch) && !REJECTED_VIEW.test(cam.prop),
+  'camera.prop（道具/人物镜头）必须是正面、写出俯角 56、不带等距措辞');
+ok(typeof doc.texturePrefix === 'string' && /seamless tileable/i.test(doc.texturePrefix),
+  '缺 texturePrefix（地面要走平铺纹理模板：立体资产模板画不出可平铺的地面）');
+ok(typeof doc.textureSuffix === 'string' && /no objects/i.test(doc.textureSuffix),
+  'textureSuffix 必须排除物体（否则地面里会冒出路灯和影子）');
 ok(/\btop-down\b/i.test(cam.ground || '') && !REJECTED_VIEW.test(cam.ground || ''), 'camera.ground 必须是俯视平铺且不带等距');
 
 /* 4. 中立光：贴片不带时刻色 */
 ok(/no time-of-day tint/i.test(doc.styleSuffix || ''), 'styleSuffix 必须声明无时刻色偏');
+ok(!/color cast/i.test(doc.stylePrefix + ' ' + doc.styleSuffix),
+  '不得写 no color cast（Voxel 模型会理解成黑白灰，2026-12-03 实测 48 张里一半变灰）');
 ok(!/\b(sunset|dusk|golden hour|dawn|at night|night time)\b/i.test([doc.stylePrefix, cam.object, cam.ground, doc.styleSuffix].join(' ')),
   '正向提示词不得出现时刻光（黄昏/清晨/夜晚）');
 ok(doc.assets.every(x => !/\b(sunset|dusk|golden hour|dawn|at night|night time)\b/i.test(x.subject)), 'subject 不得带时刻色偏');
@@ -68,7 +76,8 @@ ok(typeof doc.model === 'string' && doc.model.length > 0, '提示词集必须写
 
 /* 5. gen.py 与 JSON 同字段名、同参数面 */
 const gen = read('tools/sd/gen.py');
-for (const key of ['stylePrefix', 'styleSuffix', 'negative', 'camera', 'assets', 'subject', 'layer', 'negativeDrop', 'model']) {
+for (const key of ['stylePrefix', 'styleSuffix', 'negative', 'camera', 'assets', 'subject', 'layer', 'negativeDrop', 'model',
+  'texturePrefix', 'textureSuffix']) {
   ok(gen.includes(`'${key}'`), `gen.py 没有读取字段 ${key}`);
 }
 for (const flag of ['--batch', '--outdir', '--seeds', '--only', '--skip-existing', '--dry-run', '--camera']) {

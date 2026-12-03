@@ -10,7 +10,7 @@ window.UGC = window.UGC || {};
   U.CELL_M = 2;                                                    // 每格 2m（编辑器网格）
   U.G = Math.round(U.PLOT_M / U.CELL_M);                           // 32×32 格
   U.CAMERA = {
-    pitch: cam && cam.pitchDeg ? cam.pitchDeg : 56,
+    pitch: cam && cam.pitchDeg ? cam.pitchDeg : 60,
     fov: cam && cam.fovDeg ? cam.fovDeg : 30,
     yaw: cam && cam.yawDeg ? cam.yawDeg : 0
   };
