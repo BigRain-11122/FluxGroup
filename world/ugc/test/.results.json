@@ -1,10 +1,10 @@
 {
   "schema": "ugc.results/1",
   "level": "unit",
-  "total": 54,
-  "pass": 54,
+  "total": 55,
+  "pass": 55,
   "fail": 0,
-  "unitGroups": 54,
+  "unitGroups": 55,
   "cases": {
     "manifest": 45,
     "count": 45,
@@ -71,7 +71,7 @@
       "file": "test/unit/asset-atlas.mjs",
       "ok": true,
       "code": 0,
-      "ms": 48
+      "ms": 47
     },
     {
       "kind": "unit",
@@ -79,7 +79,7 @@
       "file": "test/unit/asset-pipeline.mjs",
       "ok": true,
       "code": 0,
-      "ms": 173
+      "ms": 183
     },
     {
       "kind": "unit",
@@ -87,7 +87,7 @@
       "file": "test/unit/camera-sheet.mjs",
       "ok": true,
       "code": 0,
-      "ms": 286
+      "ms": 287
     },
     {
       "kind": "unit",
@@ -95,7 +95,7 @@
       "file": "test/unit/editor-contract.mjs",
       "ok": true,
       "code": 0,
-      "ms": 55
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -103,7 +103,7 @@
       "file": "test/unit/extensibility.mjs",
       "ok": true,
       "code": 0,
-      "ms": 42
+      "ms": 43
     },
     {
       "kind": "unit",
@@ -111,7 +111,7 @@
       "file": "test/unit/gen-plot.mjs",
       "ok": true,
       "code": 0,
-      "ms": 79
+      "ms": 76
     },
     {
       "kind": "unit",
@@ -119,7 +119,7 @@
       "file": "test/unit/gen-region-resume.mjs",
       "ok": true,
       "code": 0,
-      "ms": 212
+      "ms": 207
     },
     {
       "kind": "unit",
@@ -127,7 +127,7 @@
       "file": "test/unit/gen-region-shard.mjs",
       "ok": true,
       "code": 0,
-      "ms": 125
+      "ms": 123
     },
     {
       "kind": "unit",
@@ -135,7 +135,7 @@
       "file": "test/unit/judge-results.mjs",
       "ok": true,
       "code": 0,
-      "ms": 48
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -143,7 +143,7 @@
       "file": "test/unit/origin-unique.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 51
     },
     {
       "kind": "unit",
@@ -151,7 +151,7 @@
       "file": "test/unit/plot-a11y.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 48
     },
     {
       "kind": "unit",
@@ -159,7 +159,7 @@
       "file": "test/unit/plot-axiom.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 62
     },
     {
       "kind": "unit",
@@ -167,7 +167,7 @@
       "file": "test/unit/plot-backend.mjs",
       "ok": true,
       "code": 0,
-      "ms": 82
+      "ms": 90
     },
     {
       "kind": "unit",
@@ -175,7 +175,7 @@
       "file": "test/unit/plot-bible.mjs",
       "ok": true,
       "code": 0,
-      "ms": 59
+      "ms": 60
     },
     {
       "kind": "unit",
@@ -183,7 +183,7 @@
       "file": "test/unit/plot-check-service.mjs",
       "ok": true,
       "code": 0,
-      "ms": 52
+      "ms": 50
     },
     {
       "kind": "unit",
@@ -191,7 +191,7 @@
       "file": "test/unit/plot-discover.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -199,7 +199,7 @@
       "file": "test/unit/plot-distribution.mjs",
       "ok": true,
       "code": 0,
-      "ms": 51
+      "ms": 55
     },
     {
       "kind": "unit",
@@ -207,7 +207,7 @@
       "file": "test/unit/plot-districts.mjs",
       "ok": true,
       "code": 0,
-      "ms": 87
+      "ms": 100
     },
     {
       "kind": "unit",
@@ -215,7 +215,7 @@
       "file": "test/unit/plot-doorplate.mjs",
       "ok": true,
       "code": 0,
-      "ms": 53
+      "ms": 55
     },
     {
       "kind": "unit",
@@ -223,7 +223,7 @@
       "file": "test/unit/plot-e2e.mjs",
       "ok": true,
       "code": 0,
-      "ms": 53
+      "ms": 55
     },
     {
       "kind": "unit",
@@ -231,7 +231,7 @@
       "file": "test/unit/plot-experiments.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 48
     },
     {
       "kind": "unit",
@@ -239,7 +239,7 @@
       "file": "test/unit/plot-feedback.mjs",
       "ok": true,
       "code": 0,
-      "ms": 47
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -247,7 +247,7 @@
       "file": "test/unit/plot-first-timer.mjs",
       "ok": true,
       "code": 0,
-      "ms": 48
+      "ms": 50
     },
     {
       "kind": "unit",
@@ -255,7 +255,7 @@
       "file": "test/unit/plot-guestbook.mjs",
       "ok": true,
       "code": 0,
-      "ms": 46
+      "ms": 45
     },
     {
       "kind": "unit",
@@ -263,7 +263,7 @@
       "file": "test/unit/plot-history.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 52
     },
     {
       "kind": "unit",
@@ -287,7 +287,7 @@
       "file": "test/unit/plot-mobile.mjs",
       "ok": true,
       "code": 0,
-      "ms": 53
+      "ms": 51
     },
     {
       "kind": "unit",
@@ -295,7 +295,7 @@
       "file": "test/unit/plot-offline.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 63
     },
     {
       "kind": "unit",
@@ -303,7 +303,7 @@
       "file": "test/unit/plot-order-board.mjs",
       "ok": true,
       "code": 0,
-      "ms": 49
+      "ms": 51
     },
     {
       "kind": "unit",
@@ -319,7 +319,7 @@
       "file": "test/unit/plot-portal.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 55
     },
     {
       "kind": "unit",
@@ -335,7 +335,7 @@
       "file": "test/unit/plot-resilience.mjs",
       "ok": true,
       "code": 0,
-      "ms": 61
+      "ms": 59
     },
     {
       "kind": "unit",
@@ -351,7 +351,7 @@
       "file": "test/unit/plot-timeline-axis.mjs",
       "ok": true,
       "code": 0,
-      "ms": 52
+      "ms": 48
     },
     {
       "kind": "unit",
@@ -359,7 +359,7 @@
       "file": "test/unit/plot-timeline.mjs",
       "ok": true,
       "code": 0,
-      "ms": 49
+      "ms": 48
     },
     {
       "kind": "unit",
@@ -367,7 +367,7 @@
       "file": "test/unit/plot-version-fallback.mjs",
       "ok": true,
       "code": 0,
-      "ms": 52
+      "ms": 51
     },
     {
       "kind": "unit",
@@ -375,7 +375,7 @@
       "file": "test/unit/plot-version.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -383,7 +383,7 @@
       "file": "test/unit/plot-visitor.mjs",
       "ok": true,
       "code": 0,
-      "ms": 47
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -391,7 +391,7 @@
       "file": "test/unit/plot-world-lock.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 55
     },
     {
       "kind": "unit",
@@ -399,7 +399,7 @@
       "file": "test/unit/portal-guard.mjs",
       "ok": true,
       "code": 0,
-      "ms": 52
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -407,7 +407,7 @@
       "file": "test/unit/robustness.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 56
     },
     {
       "kind": "unit",
@@ -415,7 +415,7 @@
       "file": "test/unit/schema-subset.mjs",
       "ok": true,
       "code": 0,
-      "ms": 55
+      "ms": 56
     },
     {
       "kind": "unit",
@@ -423,7 +423,7 @@
       "file": "test/unit/security.mjs",
       "ok": true,
       "code": 0,
-      "ms": 60
+      "ms": 50
     },
     {
       "kind": "unit",
@@ -431,7 +431,7 @@
       "file": "test/unit/stability.mjs",
       "ok": true,
       "code": 0,
-      "ms": 71
+      "ms": 63
     },
     {
       "kind": "unit",
@@ -439,7 +439,7 @@
       "file": "test/unit/submit-flow.mjs",
       "ok": true,
       "code": 0,
-      "ms": 43
+      "ms": 47
     },
     {
       "kind": "unit",
@@ -447,7 +447,15 @@
       "file": "test/unit/worker-criteria-gate.mjs",
       "ok": true,
       "code": 0,
-      "ms": 41
+      "ms": 46
+    },
+    {
+      "kind": "unit",
+      "label": "L1 world-integration",
+      "file": "test/unit/world-integration.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
     },
     {
       "kind": "unit",
@@ -455,7 +463,7 @@
       "file": "test/unit/world-perf.mjs",
       "ok": true,
       "code": 0,
-      "ms": 63
+      "ms": 67
     },
     {
       "kind": "unit",
@@ -463,7 +471,7 @@
       "file": "test/unit/world-scene.mjs",
       "ok": true,
       "code": 0,
-      "ms": 51
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -471,7 +479,7 @@
       "file": "test/unit/world-tiles.mjs",
       "ok": true,
       "code": 0,
-      "ms": 60
+      "ms": 61
     },
     {
       "kind": "unit",
@@ -479,7 +487,7 @@
       "file": "test/unit/world-view.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 48
     },
     {
       "kind": "unit",

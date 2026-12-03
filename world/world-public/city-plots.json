@@ -1,0 +1,1469 @@
+{
+  "protocol": "fluxverse/0.1",
+  "ts_utc": "2026-12-03T06:44:34.354Z",
+  "zone": "gaming",
+  "plots": [
+    {
+      "id": "city-01/p-0001",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 0
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.43,
+      "counts": {
+        "items": 51,
+        "kinds": {
+          "building": 14,
+          "prop": 34,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0002",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 0
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.59,
+      "counts": {
+        "items": 71,
+        "kinds": {
+          "building": 13,
+          "prop": 58
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0003",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 0
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.61,
+      "counts": {
+        "items": 73,
+        "kinds": {
+          "building": 9,
+          "prop": 61,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0004",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 0
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.49,
+      "counts": {
+        "items": 59,
+        "kinds": {
+          "building": 17,
+          "prop": 38,
+          "surface": 4
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0005",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 64
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.54,
+      "counts": {
+        "items": 65,
+        "kinds": {
+          "building": 16,
+          "prop": 48,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0006",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 64
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.39,
+      "counts": {
+        "items": 47,
+        "kinds": {
+          "building": 10,
+          "prop": 33,
+          "surface": 4
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0007",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 64
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.49,
+      "counts": {
+        "items": 59,
+        "kinds": {
+          "building": 13,
+          "prop": 44,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0008",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 64
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.52,
+      "counts": {
+        "items": 62,
+        "kinds": {
+          "building": 15,
+          "prop": 44,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0009",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 64,
+        "kinds": {
+          "building": 15,
+          "prop": 48,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0010",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.47,
+      "counts": {
+        "items": 56,
+        "kinds": {
+          "building": 13,
+          "prop": 40,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0011",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.54,
+      "counts": {
+        "items": 65,
+        "kinds": {
+          "building": 14,
+          "prop": 49,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0012",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.61,
+      "counts": {
+        "items": 73,
+        "kinds": {
+          "building": 15,
+          "prop": 55,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0013",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 63,
+        "kinds": {
+          "building": 14,
+          "prop": 46,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0014",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 11,
+          "prop": 45,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0015",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.52,
+      "counts": {
+        "items": 62,
+        "kinds": {
+          "building": 13,
+          "prop": 44,
+          "surface": 5
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0016",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 64,
+        "kinds": {
+          "building": 16,
+          "prop": 47,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0017",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 64,
+        "kinds": {
+          "building": 15,
+          "prop": 48,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0018",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.47,
+      "counts": {
+        "items": 56,
+        "kinds": {
+          "building": 13,
+          "prop": 40,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0019",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.54,
+      "counts": {
+        "items": 65,
+        "kinds": {
+          "building": 14,
+          "prop": 49,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0020",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.61,
+      "counts": {
+        "items": 73,
+        "kinds": {
+          "building": 15,
+          "prop": 55,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0021",
+      "zone": "gaming",
+      "origin": {
+        "x": 256,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.5,
+      "counts": {
+        "items": 60,
+        "kinds": {
+          "building": 17,
+          "prop": 41,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0022",
+      "zone": "gaming",
+      "origin": {
+        "x": 320,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.43,
+      "counts": {
+        "items": 52,
+        "kinds": {
+          "building": 14,
+          "prop": 38
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0023",
+      "zone": "gaming",
+      "origin": {
+        "x": 384,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 15,
+          "prop": 39,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0024",
+      "zone": "gaming",
+      "origin": {
+        "x": 448,
+        "z": 128
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 14,
+          "prop": 41,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0025",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 63,
+        "kinds": {
+          "building": 14,
+          "prop": 46,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0026",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 11,
+          "prop": 45,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0027",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.52,
+      "counts": {
+        "items": 62,
+        "kinds": {
+          "building": 13,
+          "prop": 44,
+          "surface": 5
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0028",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 64,
+        "kinds": {
+          "building": 16,
+          "prop": 47,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0029",
+      "zone": "gaming",
+      "origin": {
+        "x": 256,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.49,
+      "counts": {
+        "items": 59,
+        "kinds": {
+          "building": 18,
+          "prop": 35,
+          "surface": 6
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0030",
+      "zone": "gaming",
+      "origin": {
+        "x": 320,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 14,
+          "prop": 41,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0031",
+      "zone": "gaming",
+      "origin": {
+        "x": 384,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.49,
+      "counts": {
+        "items": 59,
+        "kinds": {
+          "building": 17,
+          "prop": 40,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0032",
+      "zone": "gaming",
+      "origin": {
+        "x": 448,
+        "z": 192
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.56,
+      "counts": {
+        "items": 67,
+        "kinds": {
+          "building": 16,
+          "prop": 45,
+          "surface": 6
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0033",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.44,
+      "counts": {
+        "items": 53,
+        "kinds": {
+          "building": 16,
+          "prop": 32,
+          "surface": 5
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0034",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 58,
+        "kinds": {
+          "building": 15,
+          "prop": 42,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0035",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.52,
+      "counts": {
+        "items": 62,
+        "kinds": {
+          "building": 15,
+          "prop": 47
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0036",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.57,
+      "counts": {
+        "items": 68,
+        "kinds": {
+          "building": 13,
+          "prop": 54,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0037",
+      "zone": "gaming",
+      "origin": {
+        "x": 256,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.57,
+      "counts": {
+        "items": 68,
+        "kinds": {
+          "building": 17,
+          "prop": 51
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0038",
+      "zone": "gaming",
+      "origin": {
+        "x": 320,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 64,
+        "kinds": {
+          "building": 17,
+          "prop": 44,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0039",
+      "zone": "gaming",
+      "origin": {
+        "x": 384,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.5,
+      "counts": {
+        "items": 60,
+        "kinds": {
+          "building": 8,
+          "prop": 52
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0040",
+      "zone": "gaming",
+      "origin": {
+        "x": 448,
+        "z": 256
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.62,
+      "counts": {
+        "items": 74,
+        "kinds": {
+          "building": 15,
+          "prop": 57,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0041",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.56,
+      "counts": {
+        "items": 67,
+        "kinds": {
+          "building": 19,
+          "prop": 48
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0042",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.5,
+      "counts": {
+        "items": 60,
+        "kinds": {
+          "building": 16,
+          "prop": 39,
+          "surface": 5
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0043",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.56,
+      "counts": {
+        "items": 67,
+        "kinds": {
+          "building": 17,
+          "prop": 49,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0044",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.61,
+      "counts": {
+        "items": 73,
+        "kinds": {
+          "building": 13,
+          "prop": 60
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0045",
+      "zone": "gaming",
+      "origin": {
+        "x": 256,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.51,
+      "counts": {
+        "items": 61,
+        "kinds": {
+          "building": 16,
+          "prop": 43,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0046",
+      "zone": "gaming",
+      "origin": {
+        "x": 320,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.61,
+      "counts": {
+        "items": 73,
+        "kinds": {
+          "building": 17,
+          "prop": 55,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0047",
+      "zone": "gaming",
+      "origin": {
+        "x": 384,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 16,
+          "surface": 4,
+          "prop": 37
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0048",
+      "zone": "gaming",
+      "origin": {
+        "x": 448,
+        "z": 320
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.45,
+      "counts": {
+        "items": 54,
+        "kinds": {
+          "building": 18,
+          "prop": 33,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0049",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.57,
+      "counts": {
+        "items": 69,
+        "kinds": {
+          "building": 15,
+          "prop": 54
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0050",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.47,
+      "counts": {
+        "items": 56,
+        "kinds": {
+          "building": 15,
+          "prop": 41
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0051",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 58,
+        "kinds": {
+          "building": 15,
+          "prop": 41,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0052",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 64,
+        "kinds": {
+          "building": 12,
+          "prop": 51,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0053",
+      "zone": "gaming",
+      "origin": {
+        "x": 256,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.48,
+      "counts": {
+        "items": 57,
+        "kinds": {
+          "building": 15,
+          "prop": 38,
+          "surface": 4
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0054",
+      "zone": "gaming",
+      "origin": {
+        "x": 320,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.55,
+      "counts": {
+        "items": 66,
+        "kinds": {
+          "building": 12,
+          "prop": 53,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0055",
+      "zone": "gaming",
+      "origin": {
+        "x": 384,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.5,
+      "counts": {
+        "items": 60,
+        "kinds": {
+          "building": 14,
+          "prop": 45,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0056",
+      "zone": "gaming",
+      "origin": {
+        "x": 448,
+        "z": 384
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.51,
+      "counts": {
+        "items": 61,
+        "kinds": {
+          "building": 14,
+          "prop": 46,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0057",
+      "zone": "gaming",
+      "origin": {
+        "x": 0,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 63,
+        "kinds": {
+          "building": 16,
+          "prop": 47
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0058",
+      "zone": "gaming",
+      "origin": {
+        "x": 64,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.63,
+      "counts": {
+        "items": 76,
+        "kinds": {
+          "building": 16,
+          "prop": 59,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0059",
+      "zone": "gaming",
+      "origin": {
+        "x": 128,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.51,
+      "counts": {
+        "items": 61,
+        "kinds": {
+          "building": 12,
+          "prop": 47,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0060",
+      "zone": "gaming",
+      "origin": {
+        "x": 192,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.49,
+      "counts": {
+        "items": 59,
+        "kinds": {
+          "building": 17,
+          "prop": 40,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0061",
+      "zone": "gaming",
+      "origin": {
+        "x": 256,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.53,
+      "counts": {
+        "items": 63,
+        "kinds": {
+          "building": 13,
+          "prop": 45,
+          "surface": 5
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0062",
+      "zone": "gaming",
+      "origin": {
+        "x": 320,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.62,
+      "counts": {
+        "items": 74,
+        "kinds": {
+          "building": 19,
+          "prop": 54,
+          "surface": 1
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0063",
+      "zone": "gaming",
+      "origin": {
+        "x": 384,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.54,
+      "counts": {
+        "items": 65,
+        "kinds": {
+          "building": 15,
+          "prop": 47,
+          "surface": 3
+        },
+        "rooms": 0
+      }
+    },
+    {
+      "id": "city-01/p-0064",
+      "zone": "gaming",
+      "origin": {
+        "x": 448,
+        "z": 448
+      },
+      "tiles": [
+        64,
+        64
+      ],
+      "status": "draft",
+      "activity": 0.56,
+      "counts": {
+        "items": 67,
+        "kinds": {
+          "building": 14,
+          "prop": 51,
+          "surface": 2
+        },
+        "rooms": 0
+      }
+    }
+  ]
+}

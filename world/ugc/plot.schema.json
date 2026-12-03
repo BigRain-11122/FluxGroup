@@ -62,6 +62,8 @@
         "w": { "$ref": "#/definitions/edgeList" }
       }
     },
+    "zone": { "type": "string", "pattern": "^(gaming|quant|media|lab|core)$",
+      "description": "所属城区（与 FluxVerse zones[] 对齐；缺省=未归属，机检不校验）" },
     "palette": {
       "enum": ["warm", "cool", "neutral", "neon", "mono"],
       "description": "配色分组；越界视为风格不一致"

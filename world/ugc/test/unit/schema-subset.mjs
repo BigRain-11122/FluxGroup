@@ -47,7 +47,7 @@ eq(schema.type, 'object', 'schema 根是对象');
 eq(schema.additionalProperties, false, 'schema 根拒绝未知字段');
 eq(schema.required.join(','), 'schema,id,author,version,size,origin,edges,palette,budget,content', '必填十项不变');
 ok(!!schema.definitions.edgeList && !!schema.definitions.contentItem, 'definitions 有边与内容项');
-eq(Object.keys(schema.properties).length, 16, '根字段 16 个（含可选）');
+eq(Object.keys(schema.properties).length, 17, '根字段 17 个（含可选；2026-12-03 新增 zone）');
 eq(validateSchema(base, schema).length, 0, '好样本零 schema 问题');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ugc-schema-'));

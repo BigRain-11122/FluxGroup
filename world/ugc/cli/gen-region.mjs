@@ -90,6 +90,9 @@ const manifest = {
   validate: { ok: plots.length - bad.length, bad: bad.length },
   hash: digest(plots),
   generatedAt: new Date().toISOString(),
+  // 本区输出的文件名清单：下游（事件投影/参观面投影）据此只读本次生成的文件，
+  // 避免目录里残留的旧批次把计数算重（实测踩过：4×4 目录里还剩上次 8×8 的 64 块）
+  files: plots.map(p => `${domain}__${p.id.split('/')[1]}.json`),
 };
 fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 

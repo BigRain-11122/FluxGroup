@@ -11,8 +11,8 @@
     "h": 64
   },
   "origin": {
-    "x": 320,
-    "z": 0
+    "x": 64,
+    "z": 64
   },
   "terrain": {
     "type": "flat",
@@ -21,22 +21,23 @@
   "edges": {
     "n": [
       {
-        "kind": "wall",
-        "offset": 32
+        "kind": "road",
+        "offset": 24,
+        "width": 10
       }
     ],
     "s": [],
     "w": [
       {
-        "kind": "road",
-        "offset": 36,
-        "width": 6
+        "kind": "wall",
+        "offset": 32
       }
     ],
     "e": [
       {
-        "kind": "wall",
-        "offset": 32
+        "kind": "road",
+        "offset": 33,
+        "width": 10
       }
     ]
   },
@@ -44,9 +45,9 @@
     "mode": "isometric2d",
     "pxPerMeter": 8
   },
-  "palette": "cool",
+  "palette": "warm",
   "budget": {
-    "tris": 13340,
+    "tris": 10870,
     "draws": 12
   },
   "content": [
@@ -59,7 +60,7 @@
         2
       ],
       "pos": [
-        17,
+        27,
         0,
         7
       ]
@@ -73,51 +74,9 @@
         3
       ],
       "pos": [
-        17,
-        0,
-        17
-      ]
-    },
-    {
-      "kind": "building",
-      "asset": "shop-01",
-      "sprite": "shop-01",
-      "tiles": [
-        2,
-        3
-      ],
-      "pos": [
-        27,
-        0,
-        17
-      ]
-    },
-    {
-      "kind": "building",
-      "asset": "tower-01",
-      "sprite": "tower-01",
-      "tiles": [
-        2,
-        2
-      ],
-      "pos": [
         37,
         0,
-        17
-      ]
-    },
-    {
-      "kind": "building",
-      "asset": "tower-01",
-      "sprite": "tower-01",
-      "tiles": [
-        2,
-        2
-      ],
-      "pos": [
-        17,
-        0,
-        27
+        7
       ]
     },
     {
@@ -129,9 +88,9 @@
         3
       ],
       "pos": [
-        27,
+        7,
         0,
-        27
+        17
       ]
     },
     {
@@ -143,6 +102,34 @@
         2
       ],
       "pos": [
+        27,
+        0,
+        17
+      ]
+    },
+    {
+      "kind": "building",
+      "asset": "tower-01",
+      "sprite": "tower-01",
+      "tiles": [
+        2,
+        2
+      ],
+      "pos": [
+        7,
+        0,
+        27
+      ]
+    },
+    {
+      "kind": "building",
+      "asset": "res-02",
+      "sprite": "res-02",
+      "tiles": [
+        2,
+        3
+      ],
+      "pos": [
         37,
         0,
         27
@@ -157,23 +144,9 @@
         3
       ],
       "pos": [
-        27,
+        47,
         0,
-        37
-      ]
-    },
-    {
-      "kind": "building",
-      "asset": "shop-01",
-      "sprite": "shop-01",
-      "tiles": [
-        2,
-        3
-      ],
-      "pos": [
-        37,
-        0,
-        37
+        27
       ]
     },
     {
@@ -185,7 +158,7 @@
         2
       ],
       "pos": [
-        47,
+        7,
         0,
         37
       ]
@@ -197,95 +170,25 @@
       "tiles": [
         2,
         3
+      ],
+      "pos": [
+        27,
+        0,
+        37
+      ]
+    },
+    {
+      "kind": "building",
+      "asset": "tower-01",
+      "sprite": "tower-01",
+      "tiles": [
+        2,
+        2
       ],
       "pos": [
         7,
         0,
         47
-      ]
-    },
-    {
-      "kind": "building",
-      "asset": "res-02",
-      "sprite": "res-02",
-      "tiles": [
-        2,
-        3
-      ],
-      "pos": [
-        27,
-        0,
-        47
-      ]
-    },
-    {
-      "kind": "building",
-      "asset": "tower-01",
-      "sprite": "tower-01",
-      "tiles": [
-        2,
-        2
-      ],
-      "pos": [
-        37,
-        0,
-        47
-      ]
-    },
-    {
-      "kind": "surface",
-      "asset": "plaza-01",
-      "sprite": "plaza-01",
-      "tiles": [
-        3,
-        3
-      ],
-      "pos": [
-        5,
-        0,
-        5
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "sign-01",
-      "sprite": "sign-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        13,
-        0,
-        5
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "sign-01",
-      "sprite": "sign-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        21,
-        0,
-        5
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "lamp-01",
-      "sprite": "lamp-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        25,
-        0,
-        5
       ]
     },
     {
@@ -297,21 +200,21 @@
         1
       ],
       "pos": [
-        33,
+        13,
         0,
         5
       ]
     },
     {
-      "kind": "prop",
-      "asset": "lamp-01",
-      "sprite": "lamp-01",
+      "kind": "surface",
+      "asset": "water-01",
+      "sprite": "water-01",
       "tiles": [
-        1,
-        1
+        3,
+        3
       ],
       "pos": [
-        49,
+        17,
         0,
         5
       ]
@@ -325,9 +228,79 @@
         1
       ],
       "pos": [
+        33,
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "sign-01",
+      "sprite": "sign-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        49,
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-res",
+      "sprite": "npc-res",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        53,
+        0,
+        5
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "lamp-01",
+      "sprite": "lamp-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
         57,
         0,
         5
+      ]
+    },
+    {
+      "kind": "surface",
+      "asset": "plaza-01",
+      "sprite": "plaza-01",
+      "tiles": [
+        3,
+        3
+      ],
+      "pos": [
+        5,
+        0,
+        9
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-shop",
+      "sprite": "npc-shop",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        45,
+        0,
+        9
       ]
     },
     {
@@ -341,21 +314,7 @@
       "pos": [
         61,
         0,
-        5
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "npc-res",
-      "sprite": "npc-res",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        13,
-        0,
-        9
+        13
       ]
     },
     {
@@ -367,43 +326,15 @@
         1
       ],
       "pos": [
-        25,
+        5,
         0,
-        9
+        17
       ]
     },
     {
       "kind": "prop",
-      "asset": "tree-01",
-      "sprite": "tree-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        57,
-        0,
-        9
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "tree-01",
-      "sprite": "tree-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        13,
-        0,
-        13
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "npc-shop",
-      "sprite": "npc-shop",
+      "asset": "lamp-01",
+      "sprite": "lamp-01",
       "tiles": [
         1,
         1
@@ -411,49 +342,7 @@
       "pos": [
         17,
         0,
-        13
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "npc-shop",
-      "sprite": "npc-shop",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        37,
-        0,
-        13
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "tree-01",
-      "sprite": "tree-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        53,
-        0,
-        13
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "lamp-01",
-      "sprite": "lamp-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        9,
-        0,
-        21
+        17
       ]
     },
     {
@@ -465,9 +354,65 @@
         1
       ],
       "pos": [
+        37,
+        0,
+        17
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "lamp-01",
+      "sprite": "lamp-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
         53,
         0,
+        17
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-shop",
+      "sprite": "npc-shop",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        29,
+        0,
         21
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-shop",
+      "sprite": "npc-shop",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        5,
+        0,
+        25
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-res",
+      "sprite": "npc-res",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        9,
+        0,
+        25
       ]
     },
     {
@@ -479,29 +424,99 @@
         1
       ],
       "pos": [
-        57,
+        29,
         0,
-        21
+        25
       ]
     },
     {
-      "kind": "surface",
-      "asset": "plaza-01",
-      "sprite": "plaza-01",
+      "kind": "prop",
+      "asset": "lamp-01",
+      "sprite": "lamp-01",
       "tiles": [
-        3,
-        3
+        1,
+        1
       ],
       "pos": [
-        5,
+        41,
+        0,
+        25
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-walker",
+      "sprite": "npc-walker",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        49,
+        0,
+        25
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "sign-01",
+      "sprite": "sign-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        21,
         0,
         29
       ]
     },
     {
       "kind": "prop",
-      "asset": "npc-bot",
-      "sprite": "npc-bot",
+      "asset": "npc-walker",
+      "sprite": "npc-walker",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        25,
+        0,
+        29
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "lamp-01",
+      "sprite": "lamp-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        29,
+        0,
+        29
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "lamp-01",
+      "sprite": "lamp-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        57,
+        0,
+        29
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-res",
+      "sprite": "npc-res",
       "tiles": [
         1,
         1
@@ -521,93 +536,37 @@
         1
       ],
       "pos": [
-        5,
+        49,
+        0,
+        33
+      ]
+    },
+    {
+      "kind": "surface",
+      "asset": "water-01",
+      "sprite": "water-01",
+      "tiles": [
+        3,
+        3
+      ],
+      "pos": [
+        53,
+        0,
+        33
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-res",
+      "sprite": "npc-res",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        21,
         0,
         37
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "tree-01",
-      "sprite": "tree-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        17,
-        0,
-        37
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "npc-bot",
-      "sprite": "npc-bot",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        17,
-        0,
-        45
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "lamp-01",
-      "sprite": "lamp-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        45,
-        0,
-        45
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "npc-walker",
-      "sprite": "npc-walker",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        5,
-        0,
-        49
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "lamp-01",
-      "sprite": "lamp-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        25,
-        0,
-        49
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "tree-01",
-      "sprite": "tree-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        33,
-        0,
-        49
       ]
     },
     {
@@ -619,51 +578,9 @@
         1
       ],
       "pos": [
-        45,
+        33,
         0,
-        49
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "npc-bot",
-      "sprite": "npc-bot",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        57,
-        0,
-        49
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "lamp-01",
-      "sprite": "lamp-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        13,
-        0,
-        53
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "tree-01",
-      "sprite": "tree-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        29,
-        0,
-        53
+        37
       ]
     },
     {
@@ -677,7 +594,21 @@
       "pos": [
         37,
         0,
-        53
+        37
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "sign-01",
+      "sprite": "sign-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        13,
+        0,
+        41
       ]
     },
     {
@@ -689,9 +620,9 @@
         1
       ],
       "pos": [
-        9,
+        5,
         0,
-        57
+        45
       ]
     },
     {
@@ -701,6 +632,62 @@
       "tiles": [
         1,
         1
+      ],
+      "pos": [
+        41,
+        0,
+        49
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-bot",
+      "sprite": "npc-bot",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        49,
+        0,
+        49
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "sign-01",
+      "sprite": "sign-01",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        29,
+        0,
+        53
+      ]
+    },
+    {
+      "kind": "prop",
+      "asset": "npc-walker",
+      "sprite": "npc-walker",
+      "tiles": [
+        1,
+        1
+      ],
+      "pos": [
+        9,
+        0,
+        57
+      ]
+    },
+    {
+      "kind": "surface",
+      "asset": "water-01",
+      "sprite": "water-01",
+      "tiles": [
+        3,
+        3
       ],
       "pos": [
         25,
@@ -717,21 +704,7 @@
         1
       ],
       "pos": [
-        61,
-        0,
-        57
-      ]
-    },
-    {
-      "kind": "prop",
-      "asset": "sign-01",
-      "sprite": "sign-01",
-      "tiles": [
-        1,
-        1
-      ],
-      "pos": [
-        13,
+        21,
         0,
         61
       ]
