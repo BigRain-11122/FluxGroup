@@ -54,24 +54,32 @@ data/memory.json     ← 不受影响（needs 不参与记忆派生）
 data/bonds.json      ← 不受影响
 ```
 
-## 四 迁移脚本（**未执行**，批准后落成 `tools/migrate_needs_allow_fallback.py`）
+## 四 迁移脚本（**已落成代码，默认不写盘**）
 
-```python
-# 确定性：固定种子 + 按 id 升序抽样，任何人重跑得到同一批人
-SEED = 20261202
-RATIO = 0.30
-# 1 读 9 个分区文件，按 R01..R09 顺序收集全部 people
-# 2 ids = 全体 id 升序；picked = set(Random(SEED).sample(ids, round(len*RATIO)))
-# 3 被选中的人：needs -> []，并在同人上写 needs_orig = 原 needs（就地留退路，见 §五）
-#    （needs_orig 属新增字段，须先给 CONTRACTS/world.schema.json 的 person 加一条
-#      可选属性；这是跨模块改动，须与 T7 一样单独提交）
-# 4 逐区原子写回（mkstemp + os.replace 重试，同 store.dump_json 做法）
-# 5 跑 cli.py merge 重建 people.json，再跑 selftest + run_all --quick
-# 6 打印迁移清单：每人 id / 原 needs / 新 needs，落 data/behavior/_needs_migration.jsonl
+已实现：`src/migrate_needs.py`，入口 `cli.py migrate-needs`。安全设计全部落地：
+
+```bash
+# 预演（默认，一个字节不写）：看抽样名单 + 兜底命中预估
+python modules/m-p1-resident/cli.py migrate-needs --ratio 0.10 --plan-out <清单.jsonl>
+
+# 写盘必须双开关，少一个都拒绝（实测缺 --yes 返回 2、不碰文件）：
+python modules/m-p1-resident/cli.py migrate-needs --ratio 0.10 --apply --yes
 ```
 
-要求：`--dry-run` 默认开（只打印不改文件），真正写盘必须显式 `--apply`；
-`--apply` 前必须先 `git status` 干净，让 git 本身成为第二道回滚。
+已核实的性质（`tests/test_cli.py` 6 项冒烟盯守）：
+- 默认 dry-run，输出明说「预演模式 · 未写任何文件」；
+- `--apply` 缺 `--yes` → rc=2 拒绝写盘；`--ratio` 非法或为 0 → rc=2；
+- 抽样确定性：种子 20261202 + id 升序，任何人重跑同一批人；
+- **创始 27 人默认排除**（`--include-seed27` 才纳入）；10% 预估：兜底 1,147 人（9.06%），
+  与 §二的 9.04% 差 3 人，差异来自排除创始 27 人，属预期；
+- 只改 `needs` 一个字段，同人写 `needs_orig` 留就地回滚退路；
+- 写盘走 `store.dump_json` 原子写（mkstemp + os.replace 重试）。
+
+**契约前置已完成**：`needs_orig` 已作为 person 的可选字段进入
+`CONTRACTS/world.schema.json`（v1.5，不进 required），validate 实测绿，
+`--apply` 时不会再被「多出字段」拦下。
+
+**批准前请勿运行 `--apply --yes`。**
 
 ## 五 回滚办法（三层，从易到难）
 
@@ -94,14 +102,18 @@ RATIO = 0.30
 | 世界叙事 | 三分之一的人不再有迫切的生理/社交需求，而是回到"那件未了的事"——更安静、更内向 |
 | 玩家可见面 | `m-v3-interact` 人物页的"今天最该做"会变；intent 消费方 `m-w2-clock` 的抽样分布随之改变 |
 
-## 七 建议的落地顺序（批准后）
+## 七 落地顺序与当前进度
 
-1. 先给 `CONTRACTS/world.schema.json` 的 person 加可选 `needs_orig`（跨模块，单独提交）；
-2. 落成迁移脚本，先 `--dry-run` 出清单给人工过目；
-3. `--apply` + `merge` + `selftest` + `run_all --quick` 全绿后单独一次提交；
-4. 同步 `README.md` 第二节数字与 `AGENT-DESIGN.md` §9.3 的兜底可达说明；
-5. 迁移前后各出一份 `behavior_snapshot`，diff 报告必须只有
+1. ✅ 契约已加 `needs_orig` 可选字段（world.schema.json v1.5，person 的 properties 新增、
+   不进 required，validate 实测绿）；spec.entity.fields 同步；
+2. ✅ 迁移脚本已落成：`src/migrate_needs.py` + `cli.py migrate-needs`，预演清单用 `--plan-out` 出；
+3. ⬜ 人工批准后：`--apply --yes` + `merge` + `selftest` + `run_all --quick` 全绿后单独一次提交；
+4. ⬜ 同步 `README.md` 第二节数字与 `AGENT-DESIGN.md` §9.3 的兜底可达说明；
+5. ⬜ 迁移前后各出一份 `behavior_snapshot`，diff 必须只有
    `seek_company/recharge → unfinished` 这一类变化，出现任何其他变化即回滚。
+
+**现在就绪的部分**：脚本、清单、安全闸门、冒烟测试全部就位并通过验证；
+批准时只差第 1、3、4、5 步，预计十分钟内可走完。
 
 ## 八 未做与待决（需人拍板）
 

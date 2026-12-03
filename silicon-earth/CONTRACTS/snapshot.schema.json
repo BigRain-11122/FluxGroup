@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "silicon-earth/snapshot.schema.json",
+  "version": "0.1",
+  "title": "世界 → 客户端只读快照协议（M1 异步互见的地板）",
+  "note": {
+    "purpose": "世界权威（Python 模拟层，单写者）向表现层/其他玩家下发【只读】快照的唯一格式。评审会决议 REVIEW-VERDICT-v1 技术席 P0：此前所谓快照=build_entry.py 的静态 HTML，无版本号无法灰度，故立此契约。",
+    "negotiation": "客户端启动时先读 schema_version：不等于自己支持的版本 → 拒绝渲染并提示『快照协议版本不匹配（世界 vX / 客户端 vY）』，禁止尽力猜测渲染。",
+    "incremental": "cursor.incremental=true 表示增量快照，此时 cursor.from_seq 必须等于客户端上次应用的 to_seq；不相等（客户端落后或世界回滚）→ 客户端必须丢弃增量并请求全量。",
+    "integrity": "sha256 = 整份快照去掉 sha256 字段后、按 key 升序紧凑序列化（ensure_ascii=False, separators=(',',':'), sort_keys=True）的十六进制摘要。校验失败 → 丢弃快照并报警，禁止部分渲染。digests.* 用于定位是哪一类数据变了。",
+    "single_writer": "生成快照不产生任何世界副作用；客户端与 mod 永远只读此文件，不得回写（同 behavior-contract 的读取纪律）。",
+    "producer": "v0.1 生产侧生成器尚未落地为 src/snapshot.py（待 M1 立项），当前由 tests/test_snapshot.py 按本契约从真实 data/ 现算一份做自校验，证明契约可实现。"
+  },
+  "definitions": {
+    "hash64": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "world",
+    "day",
+    "seq",
+    "generated_at",
+    "events_from_to",
+    "cursor",
+    "counts",
+    "digests",
+    "rules_hash",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "world": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events_from_to": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "cursor": {
+      "type": "object",
+      "required": ["from_seq", "to_seq", "incremental"],
+      "additionalProperties": false,
+      "properties": {
+        "from_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "to_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incremental": {
+          "type": "boolean"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["people", "memories", "bonds", "events", "regions"],
+      "additionalProperties": false,
+      "properties": {
+        "people": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "memories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bonds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "regions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "digests": {
+      "type": "object",
+      "required": ["people", "memory", "bonds", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "people": {
+          "$ref": "#/definitions/hash64"
+        },
+        "memory": {
+          "$ref": "#/definitions/hash64"
+        },
+        "bonds": {
+          "$ref": "#/definitions/hash64"
+        },
+        "events": {
+          "$ref": "#/definitions/hash64"
+        }
+      }
+    },
+    "rules_hash": {
+      "$ref": "#/definitions/hash64",
+      "description": "规则指纹：rules + 契约 + 关键参数的联合摘要。变了=世界规则变过，客户端须丢弃本地缓存的重放结果。"
+    },
+    "sha256": {
+      "$ref": "#/definitions/hash64"
+    }
+  }
+}

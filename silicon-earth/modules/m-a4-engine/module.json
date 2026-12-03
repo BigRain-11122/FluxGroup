@@ -5,20 +5,22 @@
   "status": "building",
   "owner": "表现席",
   "duty": "用团结引擎 2022.3.62t17 建工程：正交相机固定俯视、Pixel Perfect、2D 渲染设置、Windows 构建；所有美术产物落在这个工程里",
-  "inputs": "DECISIONS D12 选型、tile 规格、regions.json",
-  "outputs": "可运行的团结工程（Assets/ProjectSettings 入 git，Library 不入）+ Windows 包",
+  "inputs": "D12 团结版本、首街 tile 与平台区域视图",
+  "outputs": "团结工程（Assets、Packages、ProjectSettings）与本地 Windows 验收包",
   "contracts": [
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"
   ],
-  "run": "Tuanjie.exe -createProject <path> -batchmode -quit",
-  "verify": "场景能进 Play 并出 Windows 包；Assets/Art/Tiles 存在且导入规则就位",
+  "run": "Tuanjie.exe -batchmode -nographics -quit -projectPath modules/m-a4-engine/project -buildTarget Win64 -executeMethod FirstStreetBuild.BuildWindows",
+  "verify": "团结批处理退出码为 0，生成 FirstStreet.unity 和 Build/Windows/SiliconEarth.exe",
   "forbidden": "不得修改其他模块目录；不得私改契约；Library/Temp/Logs/obj 不入 git；不得引入第二个渲染栈",
-  "next": "先建空工程 + 定相机与像素完美参数，再让 m-a1-tile 往里落图",
+  "next": "团结读取 Python 区域视图 v1，验证真实状态与版本错误反馈",
   "writes": [
     "modules/m-a4-engine/project/Assets/",
     "modules/m-a4-engine/project/ProjectSettings/",
-    "modules/m-a4-engine/docs/"
+    "modules/m-a4-engine/docs/",
+    "modules/m-a4-engine/project/Packages/",
+    "modules/m-a4-engine/project/.gitattributes"
   ],
   "reads": [
     "modules/m-a1-tile/data/",

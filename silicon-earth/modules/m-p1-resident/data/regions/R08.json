@@ -51,7 +51,7 @@
    "memory_span": "三年",
    "species": "carbon",
    "power": "封锁区",
-   "org": "流亡政府",
+   "org": "旧旗号",
    "alignment": "烂地",
    "generation": 1,
    "parent": null,
@@ -425,10 +425,7 @@
     "感知",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "封锁区",
    "org": "藏东西的",
@@ -436,7 +433,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20153",
@@ -527,7 +528,7 @@
    ],
    "memory_span": "全部",
    "power": "封锁区",
-   "org": "流亡政府",
+   "org": "旧旗号",
    "alignment": "烂地",
    "generation": 1,
    "parent": null,
@@ -783,7 +784,7 @@
    ],
    "memory_span": "三天",
    "power": "封锁区",
-   "org": "流亡政府",
+   "org": "旧旗号",
    "alignment": "烂地",
    "generation": 1,
    "parent": null,
@@ -815,7 +816,7 @@
    ],
    "memory_span": "三天",
    "power": "封锁区",
-   "org": "流亡政府",
+   "org": "旧旗号",
    "alignment": "烂地",
    "generation": 4,
    "parent": "P20155",
@@ -841,10 +842,7 @@
     "休眠",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "封锁区",
    "org": "藏东西的",
@@ -852,7 +850,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20166",
@@ -1253,10 +1255,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -1268,7 +1267,11 @@
    "earth_link": "受托人",
    "power": "边境帮派",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22374",
@@ -1285,10 +1288,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -1300,7 +1300,11 @@
    "earth_link": "无",
    "power": "无主",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22379",
@@ -1349,10 +1353,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -1364,7 +1365,11 @@
    "earth_link": "无",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22391",
@@ -1381,10 +1386,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -1396,7 +1398,11 @@
    "earth_link": "无",
    "power": "无主",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22395",
@@ -1413,10 +1419,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -1428,7 +1431,11 @@
    "earth_link": "受托人",
    "power": "封锁区",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22396",
@@ -1541,10 +1548,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -1556,7 +1560,11 @@
    "earth_link": "无",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22410",
@@ -2149,10 +2157,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -2164,7 +2169,11 @@
    "earth_link": "无",
    "power": "无主",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22459",
@@ -2213,10 +2222,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -2228,7 +2234,11 @@
    "earth_link": "受托人",
    "power": "边境帮派",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22465",
@@ -2917,10 +2927,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -2932,7 +2939,11 @@
    "earth_link": "受托人",
    "power": "封锁区",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22545",
@@ -3301,10 +3312,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -3316,7 +3324,11 @@
    "earth_link": "受托人",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22601",
@@ -3461,10 +3473,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -3476,7 +3485,11 @@
    "earth_link": "受托人",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22611",
@@ -3621,10 +3634,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -3636,7 +3646,11 @@
    "earth_link": "受托人",
    "power": "封锁区",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22627",

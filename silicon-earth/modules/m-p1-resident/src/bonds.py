@@ -61,11 +61,17 @@ def derive(events_path=None, out_path=None):
             "breach": sum(r["breached"] for r in bonds)}
 
 
-def main():
+def main(argv=None):
+    """命令行入口。支持 --out <文件>：改道输出（测试/灰度用），默认写 data/bonds.json。"""
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    s = derive()
-    print(f"关系派生完成：{s['pairs']} 对（help {s['help']} · teach {s['teach']} · breach {s['breach']}）")
+    argv = list(sys.argv[1:] if argv is None else argv)
+    out = argv[argv.index("--out") + 1] if "--out" in argv else None
+    if out is not None and not out.lower().endswith(".json"):
+        print("✗ --out 需要 .json 文件路径")
+        return 2
+    s = derive(out_path=out)
+    print(f"关系派生完成：{s['pairs']} 对（help {s['help']} · teach {s['teach']} · breach {s['breach']}）→ {out or paths.BONDS}")
     return 0
 
 

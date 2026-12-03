@@ -8,7 +8,7 @@
 ## 一 一条边界
 
 **写世界的活必须串行（一次一人）；不写世界的活可以并行。**
-世界状态只有一个写者：`engine.py` / `settle.py` / `derive.py`。
+世界状态只有一个写者：`engine.py` / 居民 CLI `derive` / `settle.py`。
 
 ---
 
@@ -27,25 +27,14 @@ D:\FluxGroup\                  git 根
 
 | 进 git | 不进 git |
 |---|---|
-| 代码、契约、文档、TASKS.json、seed.json、people.json、origin-map.json、regions.json | `modules/*/dist/`、`__pycache__/`、`*.tmp`、`TASKS.lock`、`.board/`、`STATUS.md` |
-| — | `events.jsonl`、`time.json`、`state.json`、`memory.json`（规划中移出，见 B22） |
+| 代码、契约、文档、TASKS.json、seed.json、分区户籍、origin-map.json、regions.json | `modules/*/dist/`、`__pycache__/`、`*.tmp`、`TASKS.lock`、`.board/`、`STATUS.md` |
+| — | `events.jsonl`、`time.json`、`state.json`、`memory.json`、`people.json`、`bonds.json` |
 
 ---
 
-## 三 并发怎么做（现在可用的那一种）
+## 三 并发怎么做
 
-**把任务板放到工作区之外，锁跟着板走。**
-
-```powershell
-$env:SILICON_BOARD = "D:\FluxGroup\silicon-earth\.board\TASKS.json"
-git -C D:\FluxGroup worktree add ..\wt-T03 -b agent/T03
-cd ..\wt-T03\silicon-earth
-python tools/world_ops.py claim T03 agent-a
-```
-
-实测：A 领走后，B 再领被拒，B 的 `status` 能看到同一份租约。
-
-**仍然只能一个人干的**：world 写入三件套。
+代码按模块写集独立开发，用独立分支和工作区交付；写真实世界和集成发布由指定写者串行执行。各机器的本地任务板与锁只覆盖本机，跨机器由总控按 PLAN 与任务板登记、分派和交接。写入验证在隔离副本完成。详见 [并行协议](PARALLEL.md) 和 DECISIONS D3/D8/D11。
 
 ---
 
@@ -58,14 +47,14 @@ python tools/world_ops.py claim T03 agent-a
 | 内容 / 表现 | 文案、翻译表、页面（只读数据） | 写 `modules/*/data` |
 | 算力池 | 在**副本**里跑长跑与批量实验 | 推主仓 |
 
-现役只开「总控 + 世界 + 人」三席在一台机上；其余标灰，等 B23 远端租约。
+机器、owner 和在飞状态以 PLAN.json 为准。
 
 ---
 
 ## 五 一次任务六步
 
 ```bash
-python tools/ready.py                       # 9 项，全过才开工
+python tools/ready.py                       # 全过才开工
 python tools/world_ops.py claim T03 <你>     # 领（2 小时租约）
 python tools/agent_ops.py status <你>        # 该读什么、该跑什么、只许写哪里
 python tools/agent_ops.py guard --agent <你> # 越界即红
@@ -81,7 +70,7 @@ git add -A -- . && git commit -m "T03: …"
 
 - 一交付一提交，首行 `T03: 一句意图`，≤50 字。
 - **禁止在仓库根 `git add -A`**（会扫进别的业务线），用 `git add -A -- .` 或 `git add silicon-earth`。
-- 一任务一分支 `agent/<T>`；合并只由总控 `--no-ff`；**合并后在 main 上重跑** `ready` + `validate` + `verify`。
+- 一任务一分支，默认 `codex/<task>`；合并只由总控 `--no-ff`；**合并后在 main 上重跑** `ready` + `validate` + `verify`。
 - 回滚用 `git revert`，不改写已推送历史。
 
 ---

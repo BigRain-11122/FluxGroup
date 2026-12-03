@@ -105,10 +105,7 @@
     "修复",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "边境帮派",
    "org": "管死的",
@@ -116,7 +113,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P20170",
@@ -201,10 +202,7 @@
     "感知",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "无主",
    "org": "互助会",
@@ -212,7 +210,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20173",
@@ -489,10 +491,7 @@
     "繁衍",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "边境帮派",
    "org": "管死的",
@@ -500,7 +499,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20182",
@@ -713,10 +716,7 @@
     "感知",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "边境帮派",
    "org": "管死的",
@@ -724,7 +724,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20189",
@@ -1189,10 +1193,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -1204,7 +1205,11 @@
    "earth_link": "无",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22359",
@@ -2181,10 +2186,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -2196,7 +2198,11 @@
    "earth_link": "无",
    "power": "无主",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22438",
@@ -2373,10 +2379,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -2388,7 +2391,11 @@
    "earth_link": "无",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22450",
@@ -2757,10 +2764,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -2772,7 +2776,11 @@
    "earth_link": "受托人",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22478",
@@ -2853,10 +2861,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -2868,7 +2873,11 @@
    "earth_link": "无",
    "power": "无主",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22485",
@@ -4101,10 +4110,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "无定",
@@ -4116,7 +4122,11 @@
    "earth_link": "受托人",
    "power": "边境帮派",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22585",
@@ -4549,10 +4559,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -4564,7 +4571,11 @@
    "earth_link": "受托人",
    "power": "封锁区",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22624",
@@ -4613,10 +4624,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "faction": "newcomer",
    "gender": "无定",
@@ -4628,7 +4636,11 @@
    "earth_link": "受托人",
    "power": "裂谷派系",
    "org": "打捞",
-   "alignment": "烂地"
+   "alignment": "烂地",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P22630",

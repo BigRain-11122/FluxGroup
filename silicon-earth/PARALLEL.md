@@ -15,7 +15,7 @@
 
 所以不需要再人为分组：**模块本身就是天然的并行单位。**
 
-真正需要串行的不是"模块"，而是**一个动作**：推进世界（`engine.py` / `settle.py` / `derive.py`）。
+真正需要串行的不是"模块"，而是**一个动作**：推进世界（`engine.py` / `settle.py` / 居民 CLI `derive`）。
 
 ---
 
@@ -51,18 +51,9 @@ python tools/agent_ops.py status agent-<你的名字>         # 4 我该读什�
 
 ---
 
-## 五、岗位表（正身 = `PLAN.json`）
+## 五、机器和任务的来源
 
-| 机器 | 负责人 | 在飞（第 1 件） | 排队 |
-|---|---|---|---|
-| **传家宝** | 表现席 | `m-a1-tile` 第一块 12m tile | → `m-a2-bake` → `m-a3-scene` → `m-v3-interact` |
-| **公司生产力机** | 世界席 | `m-w2-clock` 保持绿 + 八拍一日 | → `m-w3-settle` → `m-w1-regions` → `m-w4-history` |
-| **公司生产力机** | 人席 | 排队等世界席腾机 | → `m-p1-resident`（接 BigLife census） |
-| **MacBook** | 平台席 / 总控 | `m-f4-qa` 负控自测 | → `m-f1-contracts` → `m-f5-onboard` → `m-f2-service` |
-| **小钢炮** | 生意席 | `m-b4-billing` 收费分界 | → `m-b1-output` → `m-b3-archive` |
-| **算力大脑** | 长线席 | **挂起**（未入网） | `m-r1-intake`、`m-r2-translate` |
-
-关键路径只有一条：**`m-a1-tile` → `m-a2-bake` → `m-a3-scene`**。这条链上任何人卡住，P4 就停。
+PLAN.json 维护模块负责人、机器和依赖。TASKS.json 维护已登记任务与租约。产品关键路径见 ROADMAP，当前是区域视图接入团结、订单结算、共居、作品采用。
 
 ---
 
@@ -121,7 +112,21 @@ python tools/agent_ops.py handoff <Txx> agent-<名字> "做到哪、卡在哪、
 ```bash
 python tools/plan_check.py            # 在飞数/同机并行/写集相交/依赖环
 python tools/world_ops.py validate    # 契约/外键/事件流
-python tools/ready.py                 # 9 项环境
+python tools/ready.py                 # 环境与分工检查
 ```
 
 三条全绿才允许合并；合并后在 main 上再跑一遍。
+
+## 新机器与 AI 接手顺序
+
+1. 总控从 ROADMAP 选一个可独立验收的交付，在任务板登记模块、任务、分支基线和前置依赖。PLAN 记录当前机器与 owner。正在进行的 owner 先交班再转交。
+2. 每个工作者使用自己的分支与工作区。先读 START-HERE、module.json 和对应契约，运行就绪检查。以合成样本或隔离副本做写入测试。跨机器传递基准提交、接口版本和可复现命令，运行时目录、许可证与本机缓存由各机器本地准备。
+3. 修改限于模块 writes。跨模块通过版本化契约和样本协作，接口变更由总控协调生产端与消费端。多人可并行开发，正式世界运行时由现行单写者串行结算。
+4. 交付记录模块、分支或提交、改动路径、输入输出版本、验收命令及结果、剩余阻塞。总控按依赖顺序合并并复跑整体校验。
+5. UGC 底座由专用机器承担，世界侧在交接时对齐作品标识、版本、采用事件与测试样本。团结场景端可先使用平台模块导出的区域视图进行独立联调。
+
+## 架构调整的判据
+
+保留 FluxGroup 单仓与硅基模块目录。按独立职责、独占写入、可版本化接口和独立验收判断是否拆模块。代码目录够用时，在原模块内实现。出现需要独立部署、独立授权或持续交付冲突的证据，再评估拆仓，并记录迁移与回滚。跨模块契约先确认生产者、消费者、兼容范围和失败行为，再并行发任务。
+
+模块地图由 module.json 生成，PLAN.json 负责机器与依赖，TASKS.json 负责当前任务。进场的 ready.py 会检查分工。合并前用 plan_check 和 world_ops validate 验证计划与写集，并执行相关接口验收。正式世界状态由指定 writer 串行结算。

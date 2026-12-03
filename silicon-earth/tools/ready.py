@@ -111,9 +111,16 @@ def c_repo():
     return rc == 0, last
 
 
+def c_plan():
+    rc, out = _run(["tools/plan_check.py"])
+    last = out.splitlines()[-1] if out else ""
+    return rc == 0, last
+
+
 def c_runtime():
     need = ["modules/m-w2-clock/data/events.jsonl", "modules/m-w2-clock/data/time.json",
-            "modules/m-w3-settle/data/state.json", "modules/m-p1-resident/data/memory.json"]
+            "modules/m-w3-settle/data/state.json", "modules/m-p1-resident/data/memory.json",
+            "modules/m-p1-resident/data/people.json", "modules/m-p1-resident/data/bonds.json"]
     missing = [x for x in need if not os.path.exists(os.path.join(ROOT, x))]
     if missing:
         rc, out = _run(["tools/setup.py"])
@@ -139,11 +146,12 @@ def main():
     check("位置", c_location, "cd D:\\FluxGroup\\silicon-earth")
     check("Python", c_python, "装 3.8 以上")
     check("git", c_git, "先 clone 整个 FluxGroup 仓库")
+    check("运行时状态", c_runtime, "跑 python tools/setup.py 初始化")
     check("契约与数据", c_validate, "按输出修，红了别开工")
     check("派生内容", c_state, "重跑 settle/derive，别手改 state.json")
     check("任务板", c_tasks, "检查 TASKS.json 是否存在且可解析")
+    check("模块分工", c_plan, "跑 python tools/plan_check.py 查看写集、依赖和机器分派")
     check("仓库规范", c_repo, "按输出修：命名英文/无空格、单件≤95MB、无密钥")
-    check("运行时状态", c_runtime, "跑 python tools/setup.py 初始化")
     check("总览页", c_status, "跑 python tools/status.py 重新生成 STATUS.md")
     check("工具自测", c_selftest, "看 agent_ops selftest 的失败项")
 

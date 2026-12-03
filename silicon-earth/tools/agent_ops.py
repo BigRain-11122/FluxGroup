@@ -59,8 +59,7 @@ def owner_of(path, mods):
     best, best_len = None, -1
     for mid, meta in mods.items():
         for w in meta.get("writes", []):
-            w = w.replace("\\", "/").rstrip("/")
-            if path == w or path.startswith(w + "/") or path.startswith(w):
+            if in_writes(path, [w]):
                 if len(w) > best_len:
                     best, best_len = mid, len(w)
     return best
@@ -99,32 +98,40 @@ def _git(root, *args):
     return p.returncode, (p.stdout or "")
 
 
-def changed_paths(root):
-    """工作区改动 + 本分支相对 main 的改动（含已提交）。"""
+def changed_paths(root, bases=()):
+    """Return local changes and committed changes since each task baseline."""
     paths = set()
-    rc, out = _git(root, "status", "--porcelain")
-    if rc == 0:
-        for line in out.splitlines():
-            if len(line) > 3:
-                paths.add(line[3:].strip().strip('"').replace("\\", "/"))
-    rc, out = _git(root, "diff", "--name-only", "main...HEAD")
-    if rc == 0:
-        for line in out.splitlines():
-            if line.strip():
-                paths.add(line.strip().replace("\\", "/"))
+    commands = [
+        ("diff", "--name-only", "--no-renames", "-z", "HEAD", "--", "."),
+        ("ls-files", "--full-name", "--others", "--exclude-standard", "-z", "--", "."),
+    ]
+    for base in sorted(set(bases)):
+        rc, _ = _git(root, "merge-base", "--is-ancestor", base, "HEAD")
+        if rc != 0:
+            raise ValueError(f"Task baseline {base} is missing or not an ancestor of HEAD")
+        commands.append(("diff", "--name-only", "--no-renames", "-z", base, "HEAD", "--", "."))
+    for command in commands:
+        rc, out = _git(root, *command)
+        if rc != 0:
+            raise ValueError(f"Cannot inspect Git changes: {' '.join(command)}")
+        paths.update(out.split("\0"))
     rc, prefix = _git(root, "rev-parse", "--show-prefix")
-    pre = prefix.strip() if rc == 0 else ""
-    out_paths = []
-    for p in paths:
-        if not p:
-            continue
-        if pre and not p.startswith(pre):
-            continue
-        q = p[len(pre):] if pre else p
-        if q in IGNORE or "__pycache__" in q or q.endswith(".pyc"):
-            continue
-        out_paths.append(q)
-    return sorted(set(out_paths))
+    if rc != 0:
+        raise ValueError("Cannot resolve Git repository prefix")
+    prefix = prefix.rstrip("\r\n")
+    return sorted(
+        path[len(prefix):] for path in paths
+        if path and path.startswith(prefix) and path[len(prefix):] not in IGNORE
+        and "__pycache__" not in path and not path.endswith(".pyc")
+    )
+
+
+def in_writes(path, writes):
+    return any(
+        path == entry.rstrip("/") or
+        (entry.endswith("/") and path.startswith(entry))
+        for entry in (item.replace("\\", "/") for item in writes)
+    )
 
 
 def guard(root, agent):
@@ -138,13 +145,17 @@ def guard(root, agent):
     for t in mine:
         m = mods.get(t["module"])
         if m:
-            allowed += [w.replace("\\", "/").rstrip("/") for w in m.get("writes", [])]
+            allowed.extend(m.get("writes", []))
     is_controller = agent in ("总控", "controller")
 
-    paths = changed_paths(root)
+    try:
+        paths = changed_paths(root, [t["base_sha"] for t in mine if t.get("base_sha")])
+    except ValueError as exc:
+        say(f"✗ {exc}")
+        return 1
     bad = []
     for path in paths:
-        ok = any(path == a or path.startswith(a + "/") or path.startswith(a) for a in allowed)
+        ok = in_writes(path, allowed)
         if not ok and is_controller:
             ok = True
         if not ok:
@@ -155,7 +166,7 @@ def guard(root, agent):
         say("没有检测到任何改动（工作区干净）")
         return 0
     for p in paths:
-        hit = any(p == a or p.startswith(a + "/") or p.startswith(a) for a in allowed) or is_controller
+        hit = in_writes(p, allowed) or is_controller
         say(f"  {'✓' if hit else '✗'} {p}")
     if bad:
         say(f"\n✗ {len(bad)} 个文件越界（不在你领取任务所属模块的 writes 内）")
@@ -267,7 +278,7 @@ def selftest():
     # 0 基线：先建临时仓，否则 git status 无从比较
     subprocess.run(["git", "init", "-q"], cwd=dst)
     subprocess.run(["git", "add", "-A"], cwd=dst)
-    subprocess.run(["git", "commit", "-q", "-m", "base"], cwd=dst)
+    subprocess.run(["git", "-c", "user.name=Silicon Earth QA", "-c", "user.email=qa@local", "commit", "-q", "-m", "base"], cwd=dst)
 
     # 先领活：agent-a 负责 T03（m-p1-resident），否则没有授权范围
     subprocess.run([sys.executable, "tools/world_ops.py", "claim", "T03", "agent-a"],

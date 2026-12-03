@@ -3,7 +3,7 @@
 
 一次「帮」要落三条腿，缺一条就不算闭环：
   事件  events.jsonl 追加一条 type=help、by=player（只有被帮的人进 actors）
-  记忆  derive.py 从事件派生：那个人记下「有个外来的人帮过我。」
+  记忆  居民 CLI derive 从事件派生：那个人记下「有个外来的人帮过我。」
   数值  settle.py 从事件权重重算：该区 positivity 加分
 
 边界（刻意不做的事）：
@@ -130,7 +130,7 @@ def verify(eid):
     mem = next((m for m in load(MEM)["memories"]
                 if m.get("event_id") == eid and m.get("person_id") == pid), None)
     if mem is None:
-        fails.append("记忆缺失：被帮的人没有以该事件为锚的记忆（先跑 derive.py）")
+        fails.append("记忆缺失：被帮的人没有以该事件为锚的记忆（先跑居民 CLI derive）")
     elif mem.get("kind") != "kept":
         fails.append(f"记忆类型应是 kept，实际 {mem.get('kind')}")
 

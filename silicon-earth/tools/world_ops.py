@@ -239,12 +239,16 @@ def scaffold():
 
 def doc():
     lines = ["# 硅基地球 · 模块地图", "",
-             "> 由 `tools/world_ops.py doc` 生成，**不要手改**。改模块请改脚本里的 MODULES，并登记到 TASKS。", "",
+             "> 由 `tools/world_ops.py doc` 生成，**不要手改**。模块边界与状态来自各模块的 module.json。", "",
              "状态：`empty` 未开工 / `building` 在写 / `usable` 能跑 / `stable` 稳定", "",
              "| 域 | 模块 | 名称 | 状态 | 独占写 | 下一步 |", "|---|---|---|---|---|---|"]
-    for mid, name, domain, duty, inp, out, status, nxt, writes, reads in MODULES:
-        w = "<br>".join(writes) if writes else "—"
-        lines.append(f"| {domain} | `{mid}` | {name} | {status} | {w} | {nxt} |")
+    for mid, *_ in MODULES:
+        meta = _load(os.path.join(MOD, mid, "module.json"))
+        writes = "<br>".join(meta.get("writes", [])) or "—"
+        lines.append(
+            f"| {meta['domain']} | `{mid}` | {meta['name']} | "
+            f"{meta['status']} | {writes} | {meta.get('next', '')} |"
+        )
     lines += ["", "## 依赖顺序（不许跳）", "",
               "契约 → 区域/人（静态定义）→ 时间与事件（世界会动）→ 状态结算（世界会变）",
               "→ 记忆/关系（人会有过去）→ 表现（能被看见）→ 交互（能被进入）→ 生意（能被付钱）", "",
@@ -331,7 +335,9 @@ def validate():
     defs = schema["definitions"]
 
     # 2 模块元数据
-    writers = {}
+    from plan_check import overlap
+
+    writers = []
     for mid, *_ in MODULES:
         d = os.path.join(MOD, mid)
         mj = os.path.join(d, "module.json")
@@ -345,12 +351,13 @@ def validate():
                 if not (meta.get(k) or "").strip():
                     problems.append(f"{mid}: status={meta.get('status')} 但 {k} 为空")
         for w in meta.get("writes", []):
-            writers.setdefault(w, []).append(mid)
+            writers.append((mid, w))
 
     # 3 单写者
-    for path, mods in writers.items():
-        if len(mods) > 1:
-            problems.append(f"单写者冲突 {path}: {mods}")
+    for index, (owner, path) in enumerate(writers):
+        for other, other_path in writers[index + 1:]:
+            if owner != other and overlap(path, other_path):
+                problems.append(f"单写者冲突 {path} / {other_path}: {owner}, {other}")
 
     # 4 区域
     regions = []
@@ -466,8 +473,7 @@ def validate():
             if eid and eids_all and eid not in eids_all:
                 problems.append(f"{tag}: last_event {eid} 不存在")
 
-    # 8 记忆的事件锚点
-    eids_all = set(e.get("id") for e in events)
+    # 8 记忆的事件锚点（eids_all 已在 7.5 步建好，语义不变，勿在此重复赋值 · AD-005）
     for m in memories:
         eid = m.get("event_id")
         if eid and eid not in eids_all:

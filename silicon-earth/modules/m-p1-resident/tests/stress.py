@@ -104,6 +104,14 @@ def parallel_sweep(people, memories, bonds, threads):
     return out
 
 
+def _write_report(path, payload):
+    """原子写 worker 报告（供编排器聚合）。仅在给了 --report 时调用。"""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", type=int, default=5)
@@ -112,14 +120,23 @@ def main():
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--real-sweeps", type=int, default=2)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--minutes", type=float, default=None,
+                    help="时间预算：跑满分钟数即停（rounds 变成上限）。夜间长压用。")
+    ap.add_argument("--report", default=None,
+                    help="每轮结束原子写一份 JSON 报告（编排器聚合用）")
     args = ap.parse_args()
 
     s = Suite("高强度压测")
-    print("轮数 %d · 每轮 %d 人 / %d 天 · 并发 %d · 真实全量 %d 遍"
-          % (args.rounds, args.people, args.days, args.threads, args.real_sweeps))
+    print("轮数上限 %d · 时间预算 %s · 每轮 %d 人 / %d 天 · 并发 %d · 真实全量 %d 遍"
+          % (args.rounds, ("%.1f 分钟" % args.minutes) if args.minutes else "无",
+             args.people, args.days, args.threads, args.real_sweeps))
     t_all = time.time()
+    budget_end = (time.time() + args.minutes * 60) if args.minutes else None
+    stopped_by_budget = False
 
-    for r in range(1, args.rounds + 1):
+    r = 0
+    while True:
+        r += 1
         t0 = time.time()
         tmp = fresh_dir("resident-stress-")
         try:
@@ -180,6 +197,18 @@ def main():
         finally:
             cleanup(tmp)
 
+        if args.report:
+            _write_report(args.report, {
+                "seed": args.seed, "rounds_done": r, "ok": s.ok,
+                "fails": list(s.fails), "minutes_elapsed":
+                    round((time.time() - t_all) / 60.0, 2)})
+        if r >= args.rounds:
+            break
+        if budget_end and time.time() >= budget_end:
+            stopped_by_budget = True
+            print("    · 时间预算用尽，在第 %d 轮后停止" % r)
+            break
+
     # 真实数据全量推演（只读、同一份内存快照比多次）
     try:
         people, memories, bonds, _ = agent.load_all()
@@ -198,8 +227,10 @@ def main():
               % (len(people), len(runs), dt, dt * 1000 / len(runs),
                  json.dumps(dict(sorted(dist.items())), ensure_ascii=False)))
         if not dist.get("unfinished"):
-            print("    · 提示：真实数据里 unfinished 兜底 0 人（居民都有 needs 或记不住）"
-                  "——规则结构可达，但当前数据不触发；是否调整 needs 分布属设计决策")
+            print("    · 提示：真实数据里 unfinished 兜底 0 人（12661 人 needs 全部恰好 2 项）"
+                  "——规则结构可达，数据不可达；解法见 docs/T8-兜底可达方案.md"
+                  "（cli.py migrate-needs 预演可看效果，写盘须人工批准），"
+                  "进度在 docs/AUTO-DRIVE.md（AD-006）")
     except Exception as e:  # noqa: BLE001
         s.check("真实数据全量推演", False, "%s: %s" % (type(e).__name__, e))
 

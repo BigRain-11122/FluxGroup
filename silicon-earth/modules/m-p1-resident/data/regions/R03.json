@@ -23,7 +23,7 @@
    "memory_span": "三年",
    "species": "carbon",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -51,7 +51,7 @@
    "memory_span": "三天",
    "species": "silicon",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P0301",
@@ -175,7 +175,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -393,10 +393,7 @@
     "协作",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -404,7 +401,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P10089",
@@ -521,10 +522,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -532,7 +530,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P10136",
@@ -559,7 +561,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -777,10 +779,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "清账执行队",
@@ -788,7 +787,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P10231",
@@ -815,7 +818,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -847,7 +850,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1007,7 +1010,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1135,7 +1138,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1161,10 +1164,7 @@
     "协作",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -1172,7 +1172,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P10406",
@@ -1199,7 +1203,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1225,10 +1229,7 @@
     "感知",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -1236,7 +1237,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10429",
@@ -1295,7 +1300,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1327,7 +1332,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1359,7 +1364,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1417,10 +1422,7 @@
     "自维持",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -1428,7 +1430,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P10470",
@@ -1455,7 +1461,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -1705,18 +1711,19 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10535",
@@ -1833,10 +1840,7 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -1844,7 +1848,11 @@
    "generation": 5,
    "parent": "P10250",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P10575",
@@ -2095,7 +2103,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2159,7 +2167,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2313,10 +2321,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -2324,7 +2329,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P10764",
@@ -2351,7 +2360,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P10470",
@@ -2383,7 +2392,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2409,10 +2418,7 @@
     "自维持",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -2420,7 +2426,11 @@
    "generation": 4,
    "parent": "P10434",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P10795",
@@ -2505,18 +2515,19 @@
     "记忆",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P10820",
@@ -2575,7 +2586,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2671,7 +2682,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2761,10 +2772,7 @@
     "遗忘",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -2772,7 +2780,11 @@
    "generation": 5,
    "parent": "P10599",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10891",
@@ -2825,10 +2837,7 @@
     "遗忘",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -2836,7 +2845,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P10899",
@@ -2895,7 +2908,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2927,7 +2940,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2959,7 +2972,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -2985,10 +2998,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -2996,7 +3006,11 @@
    "generation": 3,
    "parent": "P10599",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P10935",
@@ -3113,18 +3127,19 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10956",
@@ -3343,7 +3358,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -3439,7 +3454,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -3503,7 +3518,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -3625,10 +3640,7 @@
     "遗忘",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -3636,7 +3648,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P11109",
@@ -3759,7 +3775,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -3791,7 +3807,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -3913,10 +3929,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -3924,7 +3937,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11206",
@@ -3983,7 +4000,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -4047,7 +4064,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -4105,10 +4122,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -4116,7 +4130,11 @@
    "generation": 3,
    "parent": "P10843",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P11232",
@@ -4335,7 +4353,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -4527,7 +4545,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -4553,10 +4571,7 @@
     "自维持",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -4564,7 +4579,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P11319",
@@ -4591,7 +4610,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -4841,10 +4860,7 @@
     "修复",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -4852,7 +4868,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P11446",
@@ -4911,7 +4931,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5007,7 +5027,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5039,7 +5059,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5231,7 +5251,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P10809",
@@ -5263,7 +5283,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5295,7 +5315,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5359,7 +5379,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5551,7 +5571,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -5641,10 +5661,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -5652,7 +5669,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11706",
@@ -5711,7 +5732,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P11506",
@@ -5999,7 +6020,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -6153,10 +6174,7 @@
     "修复",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -6164,7 +6182,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11856",
@@ -6191,7 +6213,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P10068",
@@ -6249,10 +6271,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -6260,7 +6279,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11885",
@@ -6473,18 +6496,19 @@
     "自维持",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P11930",
@@ -6575,7 +6599,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -6671,7 +6695,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -6697,10 +6721,7 @@
     "修复",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -6708,7 +6729,11 @@
    "generation": 6,
    "parent": "P10706",
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P11970",
@@ -6735,7 +6760,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -6889,10 +6914,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -6900,7 +6922,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P12004",
@@ -6959,7 +6985,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -7119,7 +7145,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -7215,7 +7241,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -7247,7 +7273,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -7401,10 +7427,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -7412,7 +7435,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P12149",
@@ -7567,7 +7594,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -7625,10 +7652,7 @@
     "感知",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -7636,7 +7660,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P12243",
@@ -7695,7 +7723,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -7983,7 +8011,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -8137,18 +8165,19 @@
     "协作",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P12406",
@@ -8207,7 +8236,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -8265,10 +8294,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -8276,7 +8302,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P12427",
@@ -8399,7 +8429,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P12354",
@@ -8463,7 +8493,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -8553,10 +8583,7 @@
     "协作",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -8564,7 +8591,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P12542",
@@ -8719,7 +8750,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P11832",
@@ -8815,7 +8846,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -8847,7 +8878,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P12098",
@@ -8911,7 +8942,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -8943,7 +8974,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -8969,10 +9000,7 @@
     "自维持",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -8980,7 +9008,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P12597",
@@ -9097,10 +9129,7 @@
     "告警",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -9108,7 +9137,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P12628",
@@ -9135,7 +9168,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9199,7 +9232,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9231,7 +9264,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9257,10 +9290,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -9268,7 +9298,11 @@
    "generation": 5,
    "parent": "P11081",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P12666",
@@ -9615,7 +9649,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9647,7 +9681,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9673,10 +9707,7 @@
     "告警",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -9684,7 +9715,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P12911",
@@ -9711,7 +9746,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9743,7 +9778,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9839,7 +9874,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -9903,7 +9938,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -10159,7 +10194,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -10249,10 +10284,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -10260,7 +10292,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13095",
@@ -10479,7 +10515,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -10505,10 +10541,7 @@
     "修复",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -10516,7 +10549,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13179",
@@ -10543,7 +10580,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -10665,10 +10702,7 @@
     "回响",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -10676,7 +10710,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13204",
@@ -10953,10 +10991,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -10964,7 +10999,11 @@
    "generation": 4,
    "parent": "P12911",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P13284",
@@ -10985,18 +11024,19 @@
     "修复",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13292",
@@ -11049,10 +11089,7 @@
     "协作",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -11060,7 +11097,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13320",
@@ -11113,10 +11154,7 @@
     "迁移",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -11124,7 +11162,11 @@
    "generation": 3,
    "parent": "P11306",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P13343",
@@ -11433,10 +11475,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -11444,7 +11483,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P13423",
@@ -11503,7 +11546,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -11535,7 +11578,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -11663,7 +11706,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -11855,7 +11898,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -11887,7 +11930,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -11919,7 +11962,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -11951,7 +11994,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -12175,7 +12218,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -12207,7 +12250,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -12233,10 +12276,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -12244,7 +12284,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P13689",
@@ -12271,7 +12315,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -12335,7 +12379,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P13423",
@@ -12425,18 +12469,19 @@
     "休眠",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P13252",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P13721",
@@ -12463,7 +12508,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P11178",
@@ -12489,10 +12534,7 @@
     "繁衍",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -12500,7 +12542,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13774",
@@ -12559,7 +12605,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 5,
    "parent": "P11037",
@@ -12591,7 +12637,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -12847,7 +12893,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -13129,10 +13175,7 @@
     "感知",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -13140,7 +13183,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P13999",
@@ -13231,7 +13278,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -13263,7 +13310,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -13519,7 +13566,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -13705,10 +13752,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -13716,7 +13760,11 @@
    "generation": 5,
    "parent": "P12306",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14242",
@@ -13865,10 +13913,7 @@
     "感知",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -13876,7 +13921,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14297",
@@ -13929,10 +13978,7 @@
     "繁衍",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -13940,7 +13986,11 @@
    "generation": 2,
    "parent": "P10434",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14306",
@@ -14025,10 +14075,7 @@
     "遗忘",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -14036,7 +14083,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P14329",
@@ -14063,7 +14114,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -14185,10 +14236,7 @@
     "遗忘",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -14196,7 +14244,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14372",
@@ -14223,7 +14275,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -14281,18 +14333,19 @@
     "修复",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14390",
@@ -14479,7 +14532,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -14543,7 +14596,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -14601,10 +14654,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -14612,7 +14662,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14472",
@@ -14671,7 +14725,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -14857,18 +14911,19 @@
     "回响",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P14515",
@@ -14991,7 +15046,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P12152",
@@ -15055,7 +15110,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -15247,7 +15302,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -15311,7 +15366,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -15727,7 +15782,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P12762",
@@ -15817,10 +15872,7 @@
     "回响",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -15828,7 +15880,11 @@
    "generation": 4,
    "parent": "P13973",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14827",
@@ -15881,10 +15937,7 @@
     "检索",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -15892,7 +15945,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P14838",
@@ -16015,7 +16072,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16207,7 +16264,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16239,7 +16296,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16271,7 +16328,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16303,7 +16360,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16431,7 +16488,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P14803",
@@ -16457,10 +16514,7 @@
     "繁衍",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -16468,7 +16522,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14956",
@@ -16495,7 +16553,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16591,7 +16649,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -16815,7 +16873,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P10141",
@@ -16943,7 +17001,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -17039,7 +17097,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -17135,7 +17193,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P10669",
@@ -17231,7 +17289,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -17257,10 +17315,7 @@
     "协作",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -17268,7 +17323,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P15210",
@@ -17327,7 +17386,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P14720",
@@ -17423,7 +17482,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -17481,18 +17540,19 @@
     "休眠",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P15289",
@@ -17615,7 +17675,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -17679,7 +17739,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P11712",
@@ -17737,10 +17797,7 @@
     "修复",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -17748,7 +17805,11 @@
    "generation": 2,
    "parent": "P12486",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15320",
@@ -17961,10 +18022,7 @@
     "休眠",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -17972,7 +18030,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P15385",
@@ -18095,7 +18157,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -18191,7 +18253,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P14647",
@@ -18255,7 +18317,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -18351,7 +18413,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 5,
    "parent": "P14480",
@@ -18537,10 +18599,7 @@
     "感知",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -18548,7 +18607,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P15655",
@@ -18633,18 +18696,19 @@
     "修复",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P15690",
@@ -18761,10 +18825,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -18772,7 +18833,11 @@
    "generation": 2,
    "parent": "P15467",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P15722",
@@ -18895,7 +18960,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -18927,7 +18992,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -18985,10 +19050,7 @@
     "协作",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -18996,7 +19058,11 @@
    "generation": 4,
    "parent": "P11963",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P15778",
@@ -19017,18 +19083,19 @@
     "感知",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P15784",
@@ -19049,10 +19116,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -19060,7 +19124,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P15787",
@@ -19081,10 +19149,7 @@
     "自维持",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -19092,7 +19157,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15793",
@@ -19279,7 +19348,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -19343,7 +19412,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -19375,7 +19444,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -19529,10 +19598,7 @@
     "遗忘",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -19540,7 +19606,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15964",
@@ -19567,7 +19637,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -19631,7 +19701,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -19663,7 +19733,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -19817,10 +19887,7 @@
     "自维持",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -19828,7 +19895,11 @@
    "generation": 2,
    "parent": "P15298",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P16022",
@@ -19887,7 +19958,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P11530",
@@ -20015,7 +20086,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -20047,7 +20118,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -20111,7 +20182,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -20169,10 +20240,7 @@
     "自维持",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -20180,7 +20248,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P16154",
@@ -20207,7 +20279,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P15198",
@@ -20265,10 +20337,7 @@
     "修复",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -20276,7 +20345,11 @@
    "generation": 3,
    "parent": "P14789",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P16190",
@@ -20495,7 +20568,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -20623,7 +20696,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P12851",
@@ -20687,7 +20760,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -20719,7 +20792,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -20777,10 +20850,7 @@
     "休眠",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -20788,7 +20858,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16423",
@@ -20905,10 +20979,7 @@
     "自维持",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -20916,7 +20987,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P16457",
@@ -21071,7 +21146,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21103,7 +21178,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21327,7 +21402,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21423,7 +21498,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P11097",
@@ -21519,7 +21594,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21551,7 +21626,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P11423",
@@ -21583,7 +21658,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21775,7 +21850,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21807,7 +21882,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -21999,7 +22074,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P10962",
@@ -22127,7 +22202,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -22223,7 +22298,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -22287,7 +22362,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -22383,7 +22458,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P12200",
@@ -22511,7 +22586,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P11113",
@@ -22543,7 +22618,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -22607,7 +22682,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -22639,7 +22714,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -22703,7 +22778,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P16891",
@@ -22857,10 +22932,7 @@
     "感知",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -22868,7 +22940,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P17119",
@@ -22985,10 +23061,7 @@
     "感知",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -22996,7 +23069,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P17192",
@@ -23017,10 +23094,7 @@
     "自维持",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -23028,7 +23102,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17197",
@@ -23055,7 +23133,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23247,7 +23325,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23279,7 +23357,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23311,7 +23389,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23375,7 +23453,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23497,10 +23575,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -23508,7 +23583,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P17382",
@@ -23599,7 +23678,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23753,10 +23832,7 @@
     "迁移",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -23764,7 +23840,11 @@
    "generation": 3,
    "parent": "P10451",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P17446",
@@ -23919,7 +23999,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23951,7 +24031,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -23983,7 +24063,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24111,7 +24191,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24169,10 +24249,7 @@
     "感知",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -24180,7 +24257,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P17513",
@@ -24393,18 +24474,19 @@
     "迁移",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P17546",
@@ -24591,7 +24673,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24623,7 +24705,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24655,7 +24737,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 6,
    "parent": "P15124",
@@ -24719,7 +24801,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24809,10 +24891,7 @@
     "遗忘",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -24820,7 +24899,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P17690",
@@ -24847,7 +24930,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24879,7 +24962,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24943,7 +25026,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -24975,7 +25058,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25071,7 +25154,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25199,7 +25282,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25231,7 +25314,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25295,7 +25378,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25385,18 +25468,19 @@
     "检索",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P17956",
@@ -25423,7 +25507,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25449,18 +25533,19 @@
     "繁衍",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P17966",
@@ -25481,10 +25566,7 @@
     "告警",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -25492,7 +25574,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P17967",
@@ -25519,7 +25605,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25551,7 +25637,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25615,7 +25701,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -25711,7 +25797,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -26031,7 +26117,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -26063,7 +26149,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P11142",
@@ -26127,7 +26213,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -26159,7 +26245,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -26185,18 +26271,19 @@
     "遗忘",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P18177",
@@ -26447,7 +26534,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -26633,10 +26720,7 @@
     "修复",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -26644,7 +26728,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P18360",
@@ -26767,7 +26855,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -26863,7 +26951,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P15864",
@@ -26959,7 +27047,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P12587",
@@ -26991,7 +27079,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -27055,7 +27143,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -27145,10 +27233,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -27156,7 +27241,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P18553",
@@ -27369,10 +27458,7 @@
     "迁移",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -27380,7 +27466,11 @@
    "generation": 5,
    "parent": "P15793",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P18602",
@@ -27663,7 +27753,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -27791,7 +27881,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 5,
    "parent": "P13712",
@@ -27823,7 +27913,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -27849,10 +27939,7 @@
     "修复",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -27860,7 +27947,11 @@
    "generation": 4,
    "parent": "P15766",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P18697",
@@ -27887,7 +27978,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -27945,10 +28036,7 @@
     "迁移",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -27956,7 +28044,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P18731",
@@ -28169,18 +28261,19 @@
     "回响",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P18783",
@@ -28303,7 +28396,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -28335,7 +28428,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -28431,7 +28524,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -28463,7 +28556,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -28623,7 +28716,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P18793",
@@ -28681,10 +28774,7 @@
     "迁移",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -28692,7 +28782,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P18927",
@@ -28815,7 +28909,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -28911,7 +29005,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -29065,10 +29159,7 @@
     "修复",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "清账执行队",
@@ -29076,7 +29167,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P19059",
@@ -29135,7 +29230,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -29193,10 +29288,7 @@
     "告警",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -29204,7 +29296,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19103",
@@ -29327,7 +29423,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -29679,7 +29775,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -29839,7 +29935,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30031,7 +30127,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30095,7 +30191,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30127,7 +30223,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30217,10 +30313,7 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -30228,7 +30321,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P19421",
@@ -30249,10 +30346,7 @@
     "告警",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "清账执行队",
@@ -30260,7 +30354,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19424",
@@ -30351,7 +30449,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30543,7 +30641,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P19445",
@@ -30633,18 +30731,19 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 5,
    "parent": "P17956",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P19558",
@@ -30703,7 +30802,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30799,7 +30898,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30863,7 +30962,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -30959,7 +31058,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P14670",
@@ -30991,7 +31090,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -31247,7 +31346,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -31311,7 +31410,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -31407,7 +31506,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P18679",
@@ -31535,7 +31634,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -31561,10 +31660,7 @@
     "自维持",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -31572,7 +31668,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P19881",
@@ -31657,18 +31757,19 @@
     "繁衍",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19903",
@@ -31695,7 +31796,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -31753,18 +31854,19 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19930",
@@ -31855,7 +31957,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32015,7 +32117,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32175,7 +32277,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P19540",
@@ -32207,7 +32309,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P18766",
@@ -32271,7 +32373,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32399,7 +32501,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32463,7 +32565,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32687,7 +32789,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P16670",
@@ -32847,7 +32949,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32911,7 +33013,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -32943,7 +33045,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P13962",
@@ -33007,7 +33109,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -33033,10 +33135,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -33044,7 +33143,11 @@
    "generation": 4,
    "parent": "P13284",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20984",
@@ -33199,7 +33302,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -33231,7 +33334,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -33833,10 +33936,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -33844,7 +33944,11 @@
    "generation": 2,
    "parent": "P11113",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P21009",
@@ -33865,10 +33969,7 @@
     "检索",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "法规方",
    "org": "审查院",
@@ -33876,7 +33977,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P21010",
@@ -34095,7 +34200,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -34255,7 +34360,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P20980",
@@ -34281,10 +34386,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -34292,7 +34394,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P21023",
@@ -34319,7 +34425,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -34415,7 +34521,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -34543,7 +34649,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -34921,10 +35027,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -34932,7 +35035,11 @@
    "generation": 2,
    "parent": "P14732",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P21043",
@@ -35049,10 +35156,7 @@
     "遗忘",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -35060,7 +35164,11 @@
    "generation": 3,
    "parent": "P13812",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P21047",
@@ -35183,7 +35291,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -35241,10 +35349,7 @@
     "告警",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "审查院",
@@ -35252,7 +35357,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P21053",
@@ -35311,7 +35420,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P21030",
@@ -35369,10 +35478,7 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -35380,7 +35486,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P21057",
@@ -35439,7 +35549,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -35695,7 +35805,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -35753,10 +35863,7 @@
     "遗忘",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -35764,7 +35871,11 @@
    "generation": 5,
    "parent": "P16441",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P21069",
@@ -35791,7 +35902,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P11775",
@@ -35983,7 +36094,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36105,10 +36216,7 @@
     "感知",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -36116,7 +36224,11 @@
    "generation": 2,
    "parent": "P12261",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P21080",
@@ -36271,7 +36383,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36367,7 +36479,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36463,7 +36575,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36495,7 +36607,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36527,7 +36639,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 5,
    "parent": "P12003",
@@ -36559,7 +36671,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P16910",
@@ -36623,7 +36735,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36751,7 +36863,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36847,7 +36959,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P19674",
@@ -36879,7 +36991,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P12935",
@@ -36911,7 +37023,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -36943,7 +37055,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -37071,7 +37183,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -37097,10 +37209,7 @@
     "协作",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -37108,7 +37217,11 @@
    "generation": 3,
    "parent": "P15365",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P21111",
@@ -37295,7 +37408,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P19079",
@@ -37385,10 +37498,7 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "法规方",
    "org": "清账执行队",
@@ -37396,7 +37506,11 @@
    "generation": 2,
    "parent": "P18446",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P21120",
@@ -37417,10 +37531,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "法规方",
    "org": "审查院",
@@ -37428,7 +37539,11 @@
    "generation": 5,
    "parent": "P17231",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P21121",
@@ -37455,7 +37570,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P11491",
@@ -37711,7 +37826,7 @@
    ],
    "memory_span": "记不住",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P13689",
@@ -37743,7 +37858,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -37903,7 +38018,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 4,
    "parent": "P18553",
@@ -37935,7 +38050,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -37993,10 +38108,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
    "org": "审查院",
@@ -38004,7 +38116,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P21139",
@@ -38063,7 +38179,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P14306",
@@ -38089,18 +38205,19 @@
     "休眠",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P21142",
@@ -38191,7 +38308,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P19489",
@@ -38383,7 +38500,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -38447,7 +38564,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 2,
    "parent": "P11584",
@@ -38639,7 +38756,7 @@
    ],
    "memory_span": "全部",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -38831,7 +38948,7 @@
    ],
    "memory_span": "三年",
    "power": "法规方",
-   "org": "做事的 NGO",
+   "org": "做善事的",
    "alignment": "依附",
    "generation": 1,
    "parent": null,
@@ -38895,7 +39012,7 @@
    ],
    "memory_span": "三天",
    "power": "法规方",
-   "org": "当眼线的 NGO",
+   "org": "当眼线的",
    "alignment": "依附",
    "generation": 3,
    "parent": "P15595",

@@ -18,9 +18,16 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODULE = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(MODULE, "src"))
+sys.path.insert(0, HERE)   # 经 cli.py runpy 启动时 tests 目录不在 path，显式补上
 
 import paths  # noqa: E402
 from store import load_events, load_json, load_memories  # noqa: E402
+from fingerprint import order_ok as _order_ok  # noqa: E402
+
+
+def agent_fp_order(people_list):
+    """负控用：与 fingerprint.order_ok 同一实现，确保没有两套顺序口径。"""
+    return _order_ok(people_list)
 
 FAILS = []
 CHECKS = []
@@ -236,6 +243,29 @@ def main():
     got_kind = set((spec.get("memory", {}) or {}).get("kinds", {}).keys())
     check("规格记忆种类 == 契约", want_kind == got_kind, "、".join(sorted(got_kind)))
     check("设计白皮书存在", os.path.exists(os.path.join(MODULE, "AGENT-DESIGN.md")))
+
+    # 8 确定性指纹与跨进程复算（AD-014：可复算承诺的地基）
+    fp_path = os.path.join(HERE, "fingerprint.py")
+    fps = []
+    for _ in range(2):
+        r = subprocess.run([sys.executable, fp_path], capture_output=True)
+        fps.append(r.stdout.decode("utf-8", errors="replace").strip())
+    try:
+        fp = json.loads(fps[0])
+    except Exception:  # noqa: BLE001
+        fp = {}
+    check("世界指纹可生成（people/memory/bonds/events/rules 齐）",
+          len(fp.get("world", {})) == 5 and len(fp.get("rules_hash", "")) == 64,
+          "rules " + fp.get("rules_hash", "?")[:12])
+    check("people.json 顺序已规范化（id 升序）", fp.get("people_order_ok") is True)
+    check("全量推演跨进程逐字节一致（可复算）",
+          len(fps[0]) > 0 and fps[0] == fps[1],
+          "sweep " + fp.get("sweep_digest", "?")[:12])
+    # 负控：证明 order_ok 不是恒真断言（乱序必须被识别）
+    # 注意：people[:10]+people[10:] 等于原列表（仍升序），必须真打乱才有负控意义
+    head_tail_swap = [people[-1]] + people[1:-1] + [people[0]]
+    check("乱序负控生效（头尾对调后 order_ok 必须为 False）",
+          agent_fp_order(head_tail_swap) is False)
 
     print("")
     if FAILS:

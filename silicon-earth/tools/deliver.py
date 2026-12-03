@@ -25,37 +25,6 @@ def say(m):
     print(m, flush=True)
 
 
-def git(*args):
-    p = subprocess.run(["git"] + list(args), cwd=ROOT, capture_output=True,
-                       text=True, encoding="utf-8", errors="replace")
-    return p.returncode, (p.stdout or "")
-
-
-def changed_relative():
-    sys.path.insert(0, HERE)
-    from agent_ops import changed_paths
-    return changed_paths(ROOT)
-
-
-def changed_since(epoch):
-    """回退方案：没有 base_sha 时按领取时刻取提交改动。"""
-    if not epoch:
-        return []
-    rc, out = git("log", "--since=@%d" % int(epoch), "--name-only", "--pretty=format:", "HEAD")
-    if rc != 0:
-        return []
-    return [x.strip().replace("\\", "/") for x in out.splitlines() if x.strip()]
-
-
-def changed_from_base(base):
-    if not base:
-        return []
-    rc, out = git("diff", "--name-only", "%s..HEAD" % base)
-    if rc != 0:
-        return []
-    return [x.strip().replace("\\", "/") for x in out.splitlines() if x.strip()]
-
-
 def main(task_id, agent):
     tp = os.environ.get("SILICON_BOARD") or os.path.join(ROOT, "TASKS.json")
     with open(tp, encoding="utf-8") as f:
@@ -70,17 +39,25 @@ def main(task_id, agent):
             say(f"✗ {task_id} 由 {holder or '无人'} 持有，{agent} 不能交付")
             return 1
 
+        if int(t.get("lease_until") or 0) <= time.time():
+            say(f"✗ {task_id} 的租约已到期，请重新领取")
+            return 1
+
         # 1 零工作量：必须真的改过本模块 writes 内的文件
         if t.get("module_at_claim") and t["module_at_claim"] != t.get("module"):
             say("✗ 任务的 module 字段在领取后被改过，拒绝交付")
             return 1
         mj = os.path.join(ROOT, "modules", t["module"], "module.json")
         meta = json.load(open(mj, encoding="utf-8"))
-        writes = [w.replace("\\", "/").rstrip("/") for w in meta.get("writes", [])]
-        touched = [p for p in (changed_relative()
-                               + changed_from_base(t.get("base_sha"))
-                               + ([] if t.get("base_sha") else changed_since(t.get("claimed_at"))))
-                   if any(p == w or p.startswith(w + "/") or p.startswith(w) for w in writes)]
+        from agent_ops import changed_paths, in_writes
+
+        writes = meta.get("writes", [])
+        try:
+            paths = changed_paths(ROOT, [t["base_sha"]] if t.get("base_sha") else [])
+        except ValueError as exc:
+            say(f"✗ {exc}")
+            return 1
+        touched = [path for path in paths if in_writes(path, writes)]
         if not touched:
             say(f"✗ 没有任何改动落在 {t['module']} 的 writes 内：无改动不算交付")
             say(f"  应写：{', '.join(writes) or '（该模块未声明 writes）'}")

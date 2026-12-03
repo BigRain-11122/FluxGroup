@@ -47,10 +47,10 @@ m-p1-resident/
 │   ├── memory.py      ← 记忆派生（可删可重建）
 │   ├── bonds.py       ← 关系派生（help/teach/breach）
 │   ├── agent.py       ← show / list / stats / next（规则版智能体）
-│   └── census/        ← 户籍生产：merge / split / import / gen / wave2 / life / powers / coverage
+│   └── census/        ← 户籍生产：merge / split / import / gen / wave2 / life / powers / coverage / grow
 ├── data/              ← 源：regions/、seed.json、origin-map.json、people.seed27.json
 │                        派生：people.json、memory.json、bonds.json（不进 git）
-└── tests/selftest.py  ← 交付前必跑
+└── tests/             ← 十层测试（selftest 34 项 + run_all 十层；交付前必跑 selftest）
 ```
 
 ## 四 三条命令
@@ -66,7 +66,7 @@ python modules/m-p1-resident/cli.py derive
 python modules/m-p1-resident/cli.py selftest
 ```
 
-### 测试九层（改代码/交活前至少跑 --quick）
+### 测试十层（改代码/交活前至少跑 --quick）
 
 | 层 | 命令 | 覆盖 |
 |---|---|---|
@@ -75,9 +75,12 @@ python modules/m-p1-resident/cli.py selftest
 | 高强度 | `... run_all.py --rounds 25 --people 600 --days 900 --seed 2` | 多轮、负控、8 线程并发、真实 12661 人全量 |
 | 只跑压测 | `python modules/m-p1-resident/tests/stress.py --rounds 20` | 随机世界对账 + 九种坏数据负控 + 真实派生等价 |
 
-九层顺序：规则 → 跨度 → 记忆 → 关系 → 行为派生 → **CLI 冒烟** → 原子写 → 数据与规格闸 → 高强度压测。
-CLI 冒烟（`tests/test_cli.py`）盯的是整条命令面：帮助/错误码、census 八模块可导入、
-coverage 门槛返回码、`behavior --out` 能落临时目录、`list` 默认 50 人不刷屏。
+十层顺序：规则 → 跨度 → 记忆 → 关系 → 行为派生 → **CLI 冒烟** → **快照契约** → 原子写 → 数据与规格闸 → 高强度压测。
+CLI 冒烟（`tests/test_cli.py`）盯整条命令面：帮助/错误码、census merge/split 改道往返、
+`derive --out` 端到端逐字节等价、`behavior --out` 落临时目录、`list` 默认 50 人不刷屏、
+`split`/`migrate-needs` 写源数据必须 `--apply --yes`。
+快照契约（`tests/test_snapshot.py`）盯 `CONTRACTS/snapshot.schema.json`：能从真实 data/ 现算合法快照、
+同输入逐字节一致，且篡改/版本不匹配/游标断裂/多出字段/缺必填五类负控必被拒。
 
 **判据**：`selftest` rc=0 且 `run_all.py` rc=0。测试全程只读真实数据，写入只发生在临时目录。
 

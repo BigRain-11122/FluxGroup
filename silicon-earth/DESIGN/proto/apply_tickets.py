@@ -11,7 +11,7 @@
 
 · 不改 `tools/act.py`、不改 `modules/**`：本脚本只调用，不实现。
 · 默认是**干跑**：只打印将要发生什么，一个字节都不写。要真写必须显式 `--write`。
-· `--write` 的连招顺序照 `tools/advance.py`：事件（act.py）→ 记忆（derive.py）→ 结算（settle.py）→ 页面（build_entry.py）。
+· `--write` 的连招顺序照 `tools/advance.py`：事件（act.py）→ 记忆（居民 CLI derive）→ 结算（settle.py）→ 页面（build_entry.py）。
   少跑后两步，票就只兑现了事件那一条：被帮的人没记住、区里数值没动。
 · 只认 `act: "help"`：问要新的 given 事件类型（契约变更）、记按 ENTRY-v1 只写你的册子（不进事件流），
   这两种票会被明确挡下并说明原因，不静默丢弃。
@@ -42,7 +42,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))  # silicon-earth
 ACT = os.path.join(ROOT, "tools", "act.py")
 # 事件不是全部：记忆与结算都是从事件流派生的（顺序照 tools/advance.py）。
 # 只追加事件就报"应用成功"，是被帮的人没记住、区里数值也没动（第 79 轮实测 act.py --verify 判两条 FAIL）。
-DERIVE = os.path.join(ROOT, "modules", "m-p1-resident", "derive.py")
+RESIDENT_CLI = os.path.join(ROOT, "modules", "m-p1-resident", "cli.py")
 SETTLE = os.path.join(ROOT, "modules", "m-w3-settle", "settle.py")
 BUILD = os.path.join(HERE, "build_entry.py")
 PEOPLE = os.path.join(ROOT, "modules", "m-p1-resident", "data", "people.json")
@@ -257,9 +257,9 @@ def main():
     if a.write and applied:
         # 派生两腿：不跑就不是"应用"，只是往事件流里塞了一行。
         # 顺序照 tools/advance.py（事件 → 记忆 → 结算 → 总览），这里把总览换成页面重建。
-        for script, label in ((DERIVE, "记忆派生"), (SETTLE, "结算")):
+        for args, label in (([RESIDENT_CLI, "derive"], "记忆派生"), ([SETTLE], "结算")):
             # run() 不收裸脚本路径：必须显式带解释器，否则 Windows 直接 CreateProcess 一个 .py
-            rc, out, err = run([sys.executable, script])
+            rc, out, err = run([sys.executable, *args])
             if rc != 0:
                 print("✗ %s失败：事件已经落盘，但派生没跟上。" % label, file=sys.stderr)
                 print((out or err)[-500:], file=sys.stderr)

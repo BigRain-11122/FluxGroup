@@ -27,8 +27,8 @@
     {
       "id": "m-a4-engine", "owner": "表现席", "machine": "传家宝",
       "state": "in_flight", "order": 1, "depends_on": [],
-      "deliverable": "团结工程基座：2022.3.62t17 建工程、正交相机固定俯视、Pixel Perfect、2D 渲染设置、Windows 构建可跑",
-      "acceptance": "能出 Windows 包并跑出空场景；工程内 Assets/Art/Tiles 目录与导入规则就位"
+      "deliverable": "首街团结项目接入 m-f2-service 区域视图 v1",
+      "acceptance": "显示真实日期、区域名和状态；拒绝损坏或未知版本输入；可重建 Windows 包"
     },
     {
       "id": "m-a1-tile", "owner": "表现席", "machine": "传家宝",
@@ -85,8 +85,8 @@
       "deliverable": "新 AI 30 分钟内能开工（本文件 + START-HERE + PLAN 对齐）",
       "acceptance": "一个没读过任何文档的 AI，照 START-HERE 能跑通 claim" },
     { "id": "m-f2-service", "owner": "平台席", "machine": "MacBook", "state": "queued", "order": 4, "depends_on": ["m-w3-settle"],
-      "deliverable": "/today 与 /region/:id 两个只读接口",
-      "acceptance": "curl 能拿到当天事件与区域状态" },
+      "deliverable": "向团结交付区域视图 v1 与可复现输入",
+      "acceptance": "真实导出可读取；隔离副本里的过期结算被拒绝；客户端接入后验收" },
 
     { "id": "m-b1-output", "owner": "生意席", "machine": "小钢炮", "state": "queued", "order": 2, "depends_on": ["m-b4-billing"],
       "deliverable": "第一条可发布的《今天发生了什么》",

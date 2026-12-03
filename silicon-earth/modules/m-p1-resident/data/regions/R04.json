@@ -457,10 +457,7 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "管道公司",
@@ -468,7 +465,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P10192",
@@ -489,10 +490,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "老电站",
@@ -500,7 +498,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P10196",
@@ -1065,10 +1067,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -1076,7 +1075,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10583",
@@ -1257,10 +1260,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "交易商",
@@ -1268,7 +1268,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10678",
@@ -1673,10 +1677,7 @@
     "协作",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "维修队",
@@ -1684,7 +1685,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P11026",
@@ -3145,10 +3150,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -3156,7 +3158,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P12040",
@@ -3561,10 +3567,7 @@
     "休眠",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "管道公司",
@@ -3572,7 +3575,11 @@
    "generation": 5,
    "parent": "P10710",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P12474",
@@ -3593,10 +3600,7 @@
     "记忆",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "新电站",
@@ -3604,7 +3608,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P12482",
@@ -3785,10 +3793,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -3796,7 +3801,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P12683",
@@ -3913,10 +3922,7 @@
     "繁衍",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "维修队",
@@ -3924,7 +3930,11 @@
    "generation": 2,
    "parent": "P10857",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P12786",
@@ -4169,10 +4179,7 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "新电站",
@@ -4180,7 +4187,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P13006",
@@ -4233,10 +4244,7 @@
     "记忆",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "管道公司",
@@ -4244,7 +4252,11 @@
    "generation": 5,
    "parent": "P11160",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P13020",
@@ -4329,10 +4341,7 @@
     "遗忘",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -4340,7 +4349,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13184",
@@ -4585,10 +4598,7 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "管道公司",
@@ -4596,7 +4606,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13425",
@@ -4841,10 +4855,7 @@
     "修复",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "老电站",
@@ -4852,7 +4863,11 @@
    "generation": 2,
    "parent": "P12370",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P13568",
@@ -4969,10 +4984,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "新电站",
@@ -4980,7 +4992,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P13610",
@@ -5481,10 +5497,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "维修队",
@@ -5492,7 +5505,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P13862",
@@ -5737,10 +5754,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "管道公司",
@@ -5748,7 +5762,11 @@
    "generation": 4,
    "parent": "P11573",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14051",
@@ -5929,10 +5947,7 @@
     "回响",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "维修队",
@@ -5940,7 +5955,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P14208",
@@ -6057,10 +6076,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "老电站",
@@ -6068,7 +6084,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P14253",
@@ -6441,10 +6461,7 @@
     "自维持",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "交易商",
@@ -6452,7 +6469,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14520",
@@ -6665,10 +6686,7 @@
     "告警",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "管道公司",
@@ -6676,7 +6694,11 @@
    "generation": 5,
    "parent": "P14354",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14618",
@@ -6921,10 +6943,7 @@
     "检索",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "新电站",
@@ -6932,7 +6951,11 @@
    "generation": 3,
    "parent": "P14543",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P14729",
@@ -7817,10 +7840,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "管道公司",
@@ -7828,7 +7848,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15232",
@@ -9353,10 +9377,7 @@
     "遗忘",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "管道公司",
@@ -9364,7 +9385,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16090",
@@ -9385,10 +9410,7 @@
     "记忆",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "维修队",
@@ -9396,7 +9418,11 @@
    "generation": 2,
    "parent": "P14575",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16113",
@@ -9481,10 +9507,7 @@
     "检索",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -9492,7 +9515,11 @@
    "generation": 5,
    "parent": "P11079",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P16220",
@@ -10217,10 +10244,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "维修队",
@@ -10228,7 +10252,11 @@
    "generation": 5,
    "parent": "P13496",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P16747",
@@ -10665,10 +10693,7 @@
     "感知",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "老电站",
@@ -10676,7 +10701,11 @@
    "generation": 4,
    "parent": "P10658",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17018",
@@ -10729,10 +10758,7 @@
     "遗忘",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -10740,7 +10766,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17083",
@@ -11209,10 +11239,7 @@
     "繁衍",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "新电站",
@@ -11220,7 +11247,11 @@
    "generation": 2,
    "parent": "P17324",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P17334",
@@ -11273,10 +11304,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -11284,7 +11312,11 @@
    "generation": 2,
    "parent": "P13425",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17370",
@@ -11337,10 +11369,7 @@
     "告警",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "能量方",
    "org": "老电站",
@@ -11348,7 +11377,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P17427",
@@ -11497,10 +11530,7 @@
     "检索",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "交易商",
@@ -11508,7 +11538,11 @@
    "generation": 3,
    "parent": "P16090",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17497",
@@ -11881,10 +11915,7 @@
     "协作",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "新电站",
@@ -11892,7 +11923,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17621",
@@ -12041,10 +12076,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "管道公司",
@@ -12052,7 +12084,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P17661",
@@ -12297,10 +12333,7 @@
     "修复",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "新电站",
@@ -12308,7 +12341,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P17868",
@@ -12521,10 +12558,7 @@
     "遗忘",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "维修队",
@@ -12532,7 +12566,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P17915",
@@ -12841,10 +12879,7 @@
     "遗忘",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "管道公司",
@@ -12852,7 +12887,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P18025",
@@ -12905,10 +12944,7 @@
     "告警",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "老电站",
@@ -12916,7 +12952,11 @@
    "generation": 2,
    "parent": "P12176",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P18073",
@@ -13001,10 +13041,7 @@
     "繁衍",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -13012,7 +13049,11 @@
    "generation": 3,
    "parent": "P13219",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18096",
@@ -13609,10 +13650,7 @@
     "检索",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "老电站",
@@ -13620,7 +13658,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P18575",
@@ -13705,10 +13747,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "管道公司",
@@ -13716,7 +13755,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18600",
@@ -14441,10 +14484,7 @@
     "修复",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "新电站",
@@ -14452,7 +14492,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19183",
@@ -14473,10 +14517,7 @@
     "遗忘",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -14484,7 +14525,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P19193",
@@ -14505,10 +14550,7 @@
     "遗忘",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -14516,7 +14558,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P19207",
@@ -14569,10 +14615,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "老电站",
@@ -14580,7 +14623,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P19215",
@@ -15209,10 +15256,7 @@
     "繁衍",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -15220,7 +15264,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19447",
@@ -15305,10 +15353,7 @@
     "协作",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "管道公司",
@@ -15316,7 +15361,11 @@
    "generation": 4,
    "parent": "P13574",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19478",
@@ -15401,10 +15450,7 @@
     "回响",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "能量方",
    "org": "新电站",
@@ -15412,7 +15458,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19560",
@@ -15721,10 +15771,7 @@
     "协作",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "管道公司",
@@ -15732,7 +15779,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P19795",
@@ -16041,10 +16092,7 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "能量方",
    "org": "新电站",
@@ -16052,7 +16100,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P19993",
@@ -16393,10 +16445,7 @@
     "繁衍",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "能量方",
    "org": "老电站",
@@ -16404,7 +16453,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20059",
@@ -16425,10 +16478,7 @@
     "回响",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "管道公司",
@@ -16436,7 +16486,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20063",
@@ -16969,10 +17023,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "老电站",
@@ -16980,7 +17031,11 @@
    "generation": 2,
    "parent": "P12176",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P21176",
@@ -17865,10 +17920,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "能量方",
    "org": "新电站",
@@ -17876,7 +17928,11 @@
    "generation": 4,
    "parent": "P14345",
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P21204",
@@ -18345,10 +18401,7 @@
     "修复",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -18356,7 +18409,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P21219",
@@ -18857,10 +18914,7 @@
     "协作",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "能量方",
    "org": "老电站",
@@ -18868,7 +18922,11 @@
    "generation": 3,
    "parent": "P13857",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P21235",
@@ -19081,10 +19139,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "能量方",
    "org": "管道公司",
@@ -19092,7 +19147,11 @@
    "generation": 6,
    "parent": "P15994",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P21242",
@@ -19209,10 +19268,7 @@
     "修复",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "新电站",
@@ -19220,7 +19276,11 @@
    "generation": 2,
    "parent": "P15574",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P21246",
@@ -19625,10 +19685,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "能量方",
    "org": "老电站",
@@ -19636,7 +19693,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P21259",
@@ -19689,10 +19750,7 @@
     "告警",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "能量方",
    "org": "管道公司",
@@ -19700,7 +19758,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P21261",

@@ -80,8 +80,10 @@ def dirty():
 
 def commit(rid, title):
     # 只提交本线目录，绝不把别人在 DESIGN/ 等处的在制件卷进来
-    sh(["git", "add", "-A", "--"] + PATHS, cwd=REPO)
-    rc, out = sh(["git", "commit", "-q", "-m", "%s: %s（自动循环）" % (rid, title)], cwd=REPO)
+    rc, out = sh(["git", "add", "-A", "--"] + PATHS, cwd=REPO)
+    if rc != 0:
+        return rc, out
+    rc, out = sh(["git", "commit", "--only", "-q", "-m", "%s: %s（自动循环）" % (rid, title), "--"] + PATHS, cwd=REPO)
     return rc, out
 
 
@@ -114,6 +116,11 @@ def one_round():
     if ok:
         set_status(step["id"], "done")
         c_rc, c_out = commit(step["id"], step["title"])
+        if c_rc != 0:
+            set_status(step["id"], "blocked")
+            say(f"✗ {step['id']} 验收通过，提交失败 rc={c_rc}")
+            log(f"## {step['id']} · BLOCKED · commit rc={c_rc}\n```\n{c_out[-600:]}\n```")
+            return False
         say(f"✓ {step['id']} 通过（{dur:.1f}s），已提交")
         log(f"## {time.strftime('%H:%M')} {step['id']} {step['title']} · PASS ({dur:.1f}s)\n"
             f"- run rc={rc1} · verify rc={rc2} · commit rc={c_rc}")
@@ -130,7 +137,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     if "--once" in sys.argv:
-        return 0 if one_round() else 0
+        return 0 if one_round() else 1
     wait = 600
     if "--watch" in sys.argv:
         i = sys.argv.index("--watch")

@@ -21,6 +21,11 @@
   python modules/m-p1-resident/cli.py powers [--apply]   编入势力
   python modules/m-p1-resident/cli.py coverage [--min 30]
   python modules/m-p1-resident/cli.py grow [--target 30] [--max-days 400]
+  python modules/m-p1-resident/cli.py migrate-needs --ratio 0.10 [--plan-out 文件]
+                                                    清空部分居民 needs 让兜底可达（T8）
+                                                    默认预演不写盘；写盘要 --apply --yes（须人工批准）
+  python modules/m-p1-resident/cli.py migrate-needs --revert
+                                                    就地回滚：needs 从 needs_orig 恢复（同样默认预演）
   python modules/m-p1-resident/cli.py selftest      本模块自检（交付前必跑）
 """
 import os
@@ -32,8 +37,9 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 import agent  # noqa: E402
 import bonds as bonds_mod  # noqa: E402
 import memory as memory_mod  # noqa: E402
+import migrate_needs  # noqa: E402
 from census import assign_powers, coverage, gen_residents, gen_silicon_life  # noqa: E402
-from census import gen_wave2, grow, import_census, parts  # noqa: E402
+from census import gen_wave2, grow, import_census, parts, rename_orgs  # noqa: E402
 
 HELP = __doc__
 
@@ -66,18 +72,23 @@ def main(argv=None):
     if cmd == "stats":
         return agent.stats()
     if cmd == "derive":
-        rc1 = memory_mod.main()
-        rc2 = bonds_mod.main()
+        # --out X.json：记忆写 X.json，关系自动写 X.bonds.json（同一 --out 双写会互相覆盖）
+        m_argv, b_argv = list(rest), list(rest)
+        if "--out" in rest:
+            base = rest[rest.index("--out") + 1]
+            b_argv[rest.index("--out") + 1] = base[:-5] + ".bonds.json"
+        rc1 = memory_mod.main(m_argv)
+        rc2 = bonds_mod.main(b_argv)
         return rc1 or rc2
     if cmd == "behavior":
         import behavior as behavior_mod
         return behavior_mod.main(rest)
     if cmd == "bonds":
-        return bonds_mod.main()
+        return bonds_mod.main(rest)
     if cmd == "merge":
-        return parts.merge()
+        return parts.merge(rest)
     if cmd == "split":
-        return parts.split()
+        return parts.split(rest)
     if cmd == "import":
         return import_census.run(rest)
     if cmd == "gen":
@@ -92,6 +103,10 @@ def main(argv=None):
         return coverage.run(rest)
     if cmd == "grow":
         return grow.run(rest)
+    if cmd == "migrate-needs":
+        return migrate_needs.run(rest)
+    if cmd == "rename-orgs":
+        return rename_orgs.run(rest)
     if cmd == "selftest":
         import runpy
         return runpy.run_path(os.path.join(HERE, "tests", "selftest.py"), run_name="__main__") or 0

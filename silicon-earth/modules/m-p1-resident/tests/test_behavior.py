@@ -3,11 +3,14 @@
 
 跑法：python modules/m-p1-resident/tests/test_behavior.py
 
-覆盖：幂等、全量覆盖、不写 events.jsonl、同输入同输出、参数校验、真实数据验收。
+覆盖：幂等、全量覆盖、不写 events.jsonl、同输入同输出、参数校验、真实数据验收、
+快照工具只读路由（print/diff 不落盘，dump 是唯一写盘入口）。
 真实事件流只读（前后 sha 必须一致）。
 """
 import json
 import os
+import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -94,6 +97,81 @@ def main():
         # 参数校验
         s.check("main 缺 --day 返回 2", behavior.main([]) == 2)
         s.check("main 非整数 day 返回 2", behavior.main(["--day", "abc"]) == 2)
+
+        # ---------- 快照工具：只读路由不落盘（AD-001） ----------
+        SNAP = os.path.join(HERE, "behavior_snapshot.py")
+        PY = sys.executable
+
+        def data_fingerprint():
+            """数据区指纹：behavior/ 逐个文件哈希 + 源数据 seed 哈希。"""
+            fp = {}
+            bdir = paths.BEHAVIOR
+            for name in sorted(os.listdir(bdir)):
+                p = os.path.join(bdir, name)
+                if os.path.isfile(p):
+                    fp[name] = sha(p)
+            fp["seed.json"] = sha(paths.SEED)
+            return fp
+
+        fp_before = data_fingerprint()
+
+        r_print = subprocess.run([PY, SNAP, "print"], stdout=subprocess.PIPE,
+                                 stderr=subprocess.PIPE)
+        snap_text = r_print.stdout.decode("utf-8")
+        snap_lines = [l for l in snap_text.splitlines() if l.strip()]
+        n_all = len(agent.load_all()[0])
+        s.check("print rc=0", r_print.returncode == 0)
+        s.check("print 输出行数 = 当前人数",
+                len(snap_lines) == n_all, "%d 行" % len(snap_lines))
+        parsed = [json.loads(l) for l in snap_lines]
+        s.check("print 每行含 id/code/text",
+                all({"id", "code", "text"} <= set(r) for r in parsed))
+        s.check("print 按 id 升序确定序",
+                [r["id"] for r in parsed] == sorted(r["id"] for r in parsed))
+
+        r_diff_stdin = subprocess.run([PY, SNAP, "diff", "--against", "-"],
+                                      input=r_print.stdout,
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out_diff = r_diff_stdin.stdout.decode("utf-8")
+        s.check("print | diff --against - rc=0", r_diff_stdin.returncode == 0)
+        s.check("自比对结果为无变化", "行为改变 0 人" in out_diff,
+                out_diff.strip().splitlines()[-1] if out_diff.strip() else "")
+
+        baseline = os.path.join(paths.BEHAVIOR, "_t6_baseline.jsonl")
+        if os.path.exists(baseline):
+            r_diff_file = subprocess.run([PY, SNAP, "diff", "--against", baseline],
+                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            s.check("diff --against 文件 rc=0", r_diff_file.returncode == 0)
+
+        s.check("print/diff 全程未写数据区（指纹不变）",
+                data_fingerprint() == fp_before)
+
+        # dump 仍是唯一写盘入口，且与 print 逐字节一致
+        dump_path = os.path.join(tmp, "snap", "_t.jsonl")
+        r_dump = subprocess.run([PY, SNAP, "dump", "--out", dump_path],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        s.check("dump --out 临时目录 rc=0", r_dump.returncode == 0)
+        s.check("dump 结果与 print 逐字节一致",
+                os.path.exists(dump_path)
+                and open(dump_path, "rb").read() == r_print.stdout)
+
+        # 缺基线：rc=2，且提示只读取法、不再引导 dump
+        missing = os.path.join(tmp, "nope.jsonl")
+        r_miss = subprocess.run([PY, SNAP, "diff", "--against", missing],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out_miss = r_miss.stdout.decode("utf-8")
+        s.check("缺基线 rc=2", r_miss.returncode == 2)
+        s.check("缺基线提示不再引导先跑 dump", "先跑 dump" not in out_miss)
+        s.check("缺基线提示给出只读取法", "print" in out_miss and "diff" in out_miss)
+
+        # 源码静态闸：写盘 API 只允许出现在 dump 内
+        src = open(SNAP, encoding="utf-8").read()
+        m = re.search(r"def dump\(.*?(?=\ndef |\Z)", src, re.S)
+        outside = src[: m.start()] + src[m.end():] if m else src
+        leaks = [api for api in ("makedirs", "os.replace", 'open(', '"w"')
+                 if api in outside.replace("open(path, encoding", "")]
+        s.check("写盘 API 仅存在于 dump 函数内", not leaks, "、".join(leaks))
+
     finally:
         cleanup(tmp)
 

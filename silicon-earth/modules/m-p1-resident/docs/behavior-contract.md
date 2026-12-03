@@ -104,3 +104,42 @@ python modules/m-p1-resident/cli.py behavior --day 685
 **不写 events.jsonl**（写前后哈希不变）、同输入同输出、缺 day 报错。
 时间基准（today 取清单自己的 day、time.json 缺失退回记忆最大日）在 `tests/test_rules.py` 的
 「时间基准」用例组覆盖。
+
+### 5.1 `tests/test_cli.py` 对消费契约的影响
+
+命令面在 T9 / AD-001 / AD-002 之后已扩到 18 个命令（show/next/list/stats/derive/behavior/bonds/
+merge/split/import/gen/wave2/life/powers/coverage/grow/migrate-needs/selftest），
+`test_cli.py` 是**整条命令面的冒烟闸**，
+与消费契约的关系有三点必须知道：
+
+1. **它不会触发 §四 的 intent→事件转换**。测试里所有可能落盘的命令都把输出改道临时目录
+   （`behavior --out <临时>`、census 的 `--parts-out/--parts-dir/--people-out` 显式改道，
+   AD-008 后不再 monkeypatch），真实 `data/` 全程只读、
+   跑完校验前后哈希不变。也就是说 CI 绿 ≠ 世界按 intent 走过。
+2. **`census` 的 merge/split 现在是真跑的**（AD-002 + AD-008）：合成数据 + 真实分区各一轮往返等价；
+   且 `split` 已改为**默认预演**，写户籍真源必须 `--apply --yes`（与 migrate-needs 同标准）。
+   含义是「`people.json` 与 `data/regions/` 的内容一致性」有了回归保护。
+   消费者若直接读 `people.json`，可以认为它与分区真源同步——但**intent 的合法输入仍是它**，
+   不要因为 census 能重跑就直接改写分区绕开本模块。
+3. **`coverage` / `list` / `show` / `next` 是真只读命令**，消费者可以用它们做人工抽查，
+   不会污染 intent 层；`next` 走的是同一条 `agent.next_action`，与 §三 表里
+   `m-v3-interact` 直接调函数得到的是同一句话。
+
+### 5.2 `migrate-needs` 对 intent 的影响（重要 · 会改输入）
+
+`cli.py migrate-needs`（T8 兜底可达方案）**改的是 intent 的输入，不是 intent 本身**：
+它按固定种子清空一部分居民的 `needs` 字段并写回 `data/regions/*.json`（户籍真源）。
+因为 `behavior = f(people, memory, bonds, day)`，`needs` 变了，**intent 的分布会跟着漂**——
+这正是它的目的：让兜底规则 `unfinished` 从 0% 命中变成可命中。
+
+对消费者的三条后果：
+
+- **迁移后必须重算 intent**：任何缓存了 `behavior/<day>.json` 的消费方，
+  在迁移写盘之后要当作全部失效重跑，不能拿迁移前的清单继续用。
+- **不要把它当成「世界变了」**：迁移改的是户籍里的一项属性，不产生任何事件。
+  记忆、关系、事件流都不动，所以 §四 的可追溯链路不受影响。
+- **人工闸门**：默认 dry-run（一个字节都不写），真正写盘要同时给 `--apply --yes`。
+  自动推进流程（AUTO-DRIVE）**禁止**执行写盘分支；`test_cli.py` 只验
+  「默认不写盘」与「缺 `--yes` 拒绝写盘」两条安全语义。
+  执行后会改变 `behavior_snapshot` 的 diff 人数——那属于**预期漂移**，
+  需要在人工批准时一并给出 diff 人数与解释，不能默默接受。

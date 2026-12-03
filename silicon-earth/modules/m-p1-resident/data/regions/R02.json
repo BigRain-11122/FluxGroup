@@ -857,7 +857,7 @@
   {
    "id": "P10086",
    "called": "织造",
-   "name": "光刻",
+   "name": "刻线",
    "region_id": "R02",
    "role": "织造 · 织造",
    "unfinished": "留着初代像素调色板却从来不用——没人知道为什么",
@@ -1129,10 +1129,7 @@
     "感知",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -1140,7 +1137,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10122",
@@ -1161,10 +1162,7 @@
     "迁移",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -1172,7 +1170,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P10124",
@@ -1289,10 +1291,7 @@
     "修复",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -1300,7 +1299,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P10147",
@@ -1417,10 +1420,7 @@
     "协作",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -1428,7 +1428,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P10159",
@@ -1641,10 +1645,7 @@
     "回响",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -1652,7 +1653,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10195",
@@ -1673,10 +1678,7 @@
     "修复",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -1684,7 +1686,11 @@
    "generation": 2,
    "parent": "P10179",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P10201",
@@ -2121,10 +2127,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -2132,7 +2135,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P10263",
@@ -2153,10 +2160,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -2164,7 +2168,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P10264",
@@ -2313,10 +2321,7 @@
     "修复",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -2324,7 +2329,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P10281",
@@ -2761,10 +2770,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -2772,7 +2778,11 @@
    "generation": 4,
    "parent": "P10109",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P10324",
@@ -2793,10 +2803,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -2804,7 +2811,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P10329",
@@ -3113,10 +3124,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -3124,7 +3132,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10364",
@@ -4873,10 +4885,7 @@
     "回响",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -4884,7 +4893,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P10571",
@@ -5033,10 +5046,7 @@
     "检索",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -5044,7 +5054,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P10593",
@@ -5161,10 +5175,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -5172,7 +5183,11 @@
    "generation": 2,
    "parent": "P10595",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P10603",
@@ -5545,10 +5560,7 @@
     "迁移",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -5556,7 +5568,11 @@
    "generation": 2,
    "parent": "P10208",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P10643",
@@ -5609,10 +5625,7 @@
     "告警",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -5620,7 +5633,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P10647",
@@ -5737,10 +5754,7 @@
     "回响",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -5748,7 +5762,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P10661",
@@ -6185,10 +6203,7 @@
     "自维持",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -6196,7 +6211,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P10707",
@@ -6921,10 +6940,7 @@
     "记忆",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -6932,7 +6948,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P10805",
@@ -7401,10 +7421,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -7412,7 +7429,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10856",
@@ -8041,10 +8062,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -8052,7 +8070,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P10933",
@@ -8265,10 +8287,7 @@
     "检索",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -8276,7 +8295,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10965",
@@ -8553,10 +8576,7 @@
     "记忆",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -8564,7 +8584,11 @@
    "generation": 5,
    "parent": "P10784",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P10994",
@@ -8793,7 +8817,7 @@
   {
    "id": "P11025",
    "called": "装配",
-   "name": "光刻·老",
+   "name": "刻线·老",
    "region_id": "R02",
    "role": "装配 · 织造",
    "unfinished": "坚持给旧织机的梭子记日记",
@@ -8873,10 +8897,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -8884,7 +8905,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P11040",
@@ -8969,10 +8994,7 @@
     "繁衍",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -8980,7 +9002,11 @@
    "generation": 3,
    "parent": "P10359",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P11046",
@@ -9449,10 +9475,7 @@
     "协作",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -9460,7 +9483,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P11104",
@@ -9673,10 +9700,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -9684,7 +9708,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P11141",
@@ -9993,10 +10021,7 @@
     "检索",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -10004,7 +10029,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11172",
@@ -10857,10 +10886,7 @@
     "协作",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -10868,7 +10894,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11289",
@@ -11017,10 +11047,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -11028,7 +11055,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P11316",
@@ -11273,10 +11304,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "工会",
@@ -11284,7 +11312,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11350",
@@ -11561,10 +11593,7 @@
     "感知",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -11572,7 +11601,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11384",
@@ -11881,10 +11914,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -11892,7 +11922,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P11414",
@@ -11913,10 +11947,7 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -11924,7 +11955,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11422",
@@ -12041,10 +12076,7 @@
     "遗忘",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -12052,7 +12084,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P11441",
@@ -12201,10 +12237,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -12212,7 +12245,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P11454",
@@ -12457,10 +12494,7 @@
     "协作",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -12468,7 +12502,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11483",
@@ -12553,10 +12591,7 @@
     "自维持",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -12564,7 +12599,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P11501",
@@ -12681,10 +12720,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "供应商联盟",
@@ -12692,7 +12728,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P11518",
@@ -13065,10 +13105,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -13076,7 +13113,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11553",
@@ -13289,10 +13330,7 @@
     "协作",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -13300,7 +13338,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11570",
@@ -13481,10 +13523,7 @@
     "协作",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -13492,7 +13531,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P11588",
@@ -13769,10 +13812,7 @@
     "迁移",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -13780,7 +13820,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P11632",
@@ -14121,10 +14165,7 @@
     "迁移",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -14132,7 +14173,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11660",
@@ -14361,7 +14406,7 @@
   {
    "id": "P11689",
    "called": "织造",
-   "name": "光刻·慢",
+   "name": "刻线·慢",
    "region_id": "R02",
    "role": "织造 · 织造",
    "unfinished": "把爷爷的工作证画进了自己的作品里——他自己也说不清为什么",
@@ -14569,10 +14614,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -14580,7 +14622,11 @@
    "generation": 3,
    "parent": "P11435",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11702",
@@ -14633,10 +14679,7 @@
     "回响",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -14644,7 +14687,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P11709",
@@ -15049,10 +15096,7 @@
     "协作",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -15060,7 +15104,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11744",
@@ -15241,10 +15289,7 @@
     "检索",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -15252,7 +15297,11 @@
    "generation": 2,
    "parent": "P11353",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P11754",
@@ -15305,10 +15354,7 @@
     "感知",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -15316,7 +15362,11 @@
    "generation": 5,
    "parent": "P10957",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11756",
@@ -15817,10 +15867,7 @@
     "协作",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "基金",
@@ -15828,7 +15875,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P11801",
@@ -16009,10 +16060,7 @@
     "检索",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -16020,7 +16068,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P11819",
@@ -16233,10 +16285,7 @@
     "修复",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -16244,7 +16293,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P11837",
@@ -16329,10 +16382,7 @@
     "协作",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -16340,7 +16390,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P11849",
@@ -16905,10 +16959,7 @@
     "迁移",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -16916,7 +16967,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P11906",
@@ -16937,10 +16992,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -16948,7 +17000,11 @@
    "generation": 2,
    "parent": "P10264",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P11908",
@@ -17033,10 +17089,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -17044,7 +17097,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11917",
@@ -17257,10 +17314,7 @@
     "繁衍",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -17268,7 +17322,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P11942",
@@ -17289,10 +17347,7 @@
     "记忆",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -17300,7 +17355,11 @@
    "generation": 3,
    "parent": "P11046",
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P11944",
@@ -17385,10 +17444,7 @@
     "感知",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -17396,7 +17452,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11962",
@@ -17417,10 +17477,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -17428,7 +17485,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P11967",
@@ -17801,10 +17862,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -17812,7 +17870,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P12017",
@@ -17993,10 +18055,7 @@
     "记忆",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -18004,7 +18063,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P12038",
@@ -19049,10 +19112,7 @@
     "自维持",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -19060,7 +19120,11 @@
    "generation": 4,
    "parent": "P11492",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P12158",
@@ -19241,10 +19305,7 @@
     "迁移",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -19252,7 +19313,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P12175",
@@ -19753,10 +19818,7 @@
     "修复",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -19764,7 +19826,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P12219",
@@ -20521,10 +20587,7 @@
     "繁衍",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -20532,7 +20595,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P12309",
@@ -23177,10 +23244,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -23188,7 +23252,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P12535",
@@ -23273,10 +23341,7 @@
     "告警",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -23284,7 +23349,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P12541",
@@ -23337,10 +23406,7 @@
     "回响",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -23348,7 +23414,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P12553",
@@ -23465,10 +23535,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -23476,7 +23543,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P12576",
@@ -23561,10 +23632,7 @@
     "回响",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -23572,7 +23640,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P12585",
@@ -23625,10 +23697,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -23636,7 +23705,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P12590",
@@ -23657,10 +23730,7 @@
     "记忆",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -23668,7 +23738,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P12593",
@@ -23913,10 +23987,7 @@
     "告警",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -23924,7 +23995,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P12645",
@@ -24393,10 +24468,7 @@
     "修复",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -24404,7 +24476,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P12681",
@@ -24745,10 +24821,7 @@
     "遗忘",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -24756,7 +24829,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P12719",
@@ -25705,10 +25782,7 @@
     "修复",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -25716,7 +25790,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P12814",
@@ -26697,10 +26775,7 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -26708,7 +26783,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P12920",
@@ -27017,10 +27096,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -27028,7 +27104,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P12942",
@@ -27337,10 +27417,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -27348,7 +27425,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P12986",
@@ -27625,10 +27706,7 @@
     "告警",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -27636,7 +27714,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P13011",
@@ -27817,10 +27899,7 @@
     "协作",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -27828,7 +27907,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P13030",
@@ -28297,10 +28380,7 @@
     "繁衍",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -28308,7 +28388,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P13075",
@@ -28489,10 +28573,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -28500,7 +28581,11 @@
    "generation": 3,
    "parent": "P12572",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P13094",
@@ -28809,10 +28894,7 @@
     "感知",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -28820,7 +28902,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P13137",
@@ -28937,10 +29023,7 @@
     "协作",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -28948,7 +29031,11 @@
    "generation": 4,
    "parent": "P10859",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P13147",
@@ -29321,10 +29408,7 @@
     "回响",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -29332,7 +29416,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P13183",
@@ -29353,10 +29441,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -29364,7 +29449,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P13185",
@@ -29897,10 +29986,7 @@
     "告警",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -29908,7 +29994,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P13275",
@@ -30217,10 +30307,7 @@
     "记忆",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -30228,7 +30315,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P13319",
@@ -30761,10 +30852,7 @@
     "自维持",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -30772,7 +30860,11 @@
    "generation": 5,
    "parent": "P12446",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P13372",
@@ -31561,10 +31653,7 @@
     "遗忘",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -31572,7 +31661,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P13466",
@@ -31785,10 +31878,7 @@
     "修复",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -31796,7 +31886,11 @@
    "generation": 5,
    "parent": "P11868",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P13498",
@@ -32585,10 +32679,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -32596,7 +32687,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13601",
@@ -33065,10 +33160,7 @@
     "迁移",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -33076,7 +33168,11 @@
    "generation": 3,
    "parent": "P12940",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P13658",
@@ -33097,10 +33193,7 @@
     "修复",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -33108,7 +33201,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P13662",
@@ -33321,10 +33418,7 @@
     "告警",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -33332,7 +33426,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13679",
@@ -33609,10 +33707,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -33620,7 +33715,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13703",
@@ -33961,10 +34060,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -33972,7 +34068,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P13740",
@@ -34217,10 +34317,7 @@
     "回响",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -34228,7 +34325,11 @@
    "generation": 5,
    "parent": "P11752",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P13765",
@@ -34793,10 +34894,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -34804,7 +34902,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13843",
@@ -34921,10 +35023,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -34932,7 +35031,11 @@
    "generation": 4,
    "parent": "P12063",
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P13859",
@@ -35081,10 +35184,7 @@
     "迁移",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -35092,7 +35192,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13873",
@@ -35241,10 +35345,7 @@
     "检索",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -35252,7 +35353,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P13891",
@@ -35433,10 +35538,7 @@
     "检索",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -35444,7 +35546,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13903",
@@ -36105,10 +36211,7 @@
     "协作",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -36116,7 +36219,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P13986",
@@ -36265,10 +36372,7 @@
     "检索",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -36276,7 +36380,11 @@
    "generation": 2,
    "parent": "P13619",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P13992",
@@ -36377,7 +36485,7 @@
   {
    "id": "P14018",
    "called": "校线",
-   "name": "光刻·新",
+   "name": "刻线·新",
    "region_id": "R02",
    "role": "校线 · 织造",
    "unfinished": "用写满字的光带教会了半条街的孩子——这事只有档案馆知道",
@@ -36585,10 +36693,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -36596,7 +36701,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14064",
@@ -36617,10 +36726,7 @@
     "记忆",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -36628,7 +36734,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14065",
@@ -36713,10 +36823,7 @@
     "回响",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -36724,7 +36831,11 @@
    "generation": 3,
    "parent": "P11995",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P14074",
@@ -37033,10 +37144,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -37044,7 +37152,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P14108",
@@ -37641,10 +37753,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -37652,7 +37761,11 @@
    "generation": 3,
    "parent": "P12113",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14168",
@@ -37929,10 +38042,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -37940,7 +38050,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P14186",
@@ -37993,10 +38107,7 @@
     "修复",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -38004,7 +38115,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P14190",
@@ -38953,10 +39068,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -38964,7 +39076,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P14300",
@@ -39177,10 +39293,7 @@
     "告警",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -39188,7 +39301,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14322",
@@ -39273,10 +39390,7 @@
     "记忆",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -39284,7 +39398,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14332",
@@ -39529,10 +39647,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -39540,7 +39655,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P14366",
@@ -39753,10 +39872,7 @@
     "告警",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -39764,7 +39880,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14386",
@@ -39849,10 +39969,7 @@
     "检索",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -39860,7 +39977,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14393",
@@ -40201,10 +40322,7 @@
     "协作",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -40212,7 +40330,11 @@
    "generation": 4,
    "parent": "P13572",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14428",
@@ -40457,10 +40579,7 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -40468,7 +40587,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P14444",
@@ -40649,10 +40772,7 @@
     "迁移",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -40660,7 +40780,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P14461",
@@ -40713,10 +40837,7 @@
     "繁衍",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -40724,7 +40845,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P14466",
@@ -41001,10 +41126,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "基金",
@@ -41012,7 +41134,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14504",
@@ -41385,10 +41511,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -41396,7 +41519,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14535",
@@ -41577,10 +41704,7 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -41588,7 +41712,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14558",
@@ -41609,10 +41737,7 @@
     "繁衍",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -41620,7 +41745,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P14568",
@@ -41641,10 +41770,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -41652,7 +41778,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14571",
@@ -41737,10 +41867,7 @@
     "检索",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -41748,7 +41875,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14578",
@@ -41961,10 +42092,7 @@
     "自维持",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -41972,7 +42100,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P14593",
@@ -42409,10 +42541,7 @@
     "自维持",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -42420,7 +42549,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14643",
@@ -42505,10 +42638,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -42516,7 +42646,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P14659",
@@ -42537,10 +42671,7 @@
     "自维持",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -42548,7 +42679,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P14661",
@@ -42953,10 +43088,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -42964,7 +43096,11 @@
    "generation": 5,
    "parent": "P10785",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P14697",
@@ -43273,10 +43409,7 @@
     "告警",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -43284,7 +43417,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P14738",
@@ -43433,10 +43570,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -43444,7 +43578,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14753",
@@ -43785,10 +43923,7 @@
     "记忆",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -43796,7 +43931,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P14773",
@@ -45001,10 +45140,7 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -45012,7 +45148,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14894",
@@ -45353,10 +45493,7 @@
     "告警",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -45364,7 +45501,11 @@
    "generation": 2,
    "parent": "P14867",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14934",
@@ -45417,10 +45558,7 @@
     "修复",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -45428,7 +45566,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14937",
@@ -45481,10 +45623,7 @@
     "协作",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -45492,7 +45631,11 @@
    "generation": 5,
    "parent": "P12702",
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P14944",
@@ -45609,10 +45752,7 @@
     "遗忘",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -45620,7 +45760,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P14965",
@@ -46985,10 +47129,7 @@
     "回响",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "工会",
@@ -46996,7 +47137,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15107",
@@ -47033,7 +47178,7 @@
   {
    "id": "P15109",
    "called": "校线",
-   "name": "光刻·快",
+   "name": "刻线·快",
    "region_id": "R02",
    "role": "校线 · 织造",
    "unfinished": "能一眼认出淘汰的电话卡的真伪——据说是老辈传下的规矩",
@@ -47113,10 +47258,7 @@
     "回响",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -47124,7 +47266,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P15119",
@@ -47401,10 +47547,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -47412,7 +47555,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P15148",
@@ -47497,10 +47644,7 @@
     "感知",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -47508,7 +47652,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15169",
@@ -47657,10 +47805,7 @@
     "记忆",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "基金",
@@ -47668,7 +47813,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P15193",
@@ -48009,10 +48158,7 @@
     "遗忘",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -48020,7 +48166,11 @@
    "generation": 4,
    "parent": "P13182",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P15226",
@@ -48681,10 +48831,7 @@
     "告警",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -48692,7 +48839,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15343",
@@ -48713,10 +48864,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "资本方",
    "org": "基金",
@@ -48724,7 +48872,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P15345",
@@ -48745,10 +48897,7 @@
     "修复",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -48756,7 +48905,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P15347",
@@ -48777,10 +48930,7 @@
     "感知",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -48788,7 +48938,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P15353",
@@ -49033,10 +49187,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -49044,7 +49195,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P15381",
@@ -49161,10 +49316,7 @@
     "迁移",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -49172,7 +49324,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15400",
@@ -49353,10 +49509,7 @@
     "修复",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -49364,7 +49517,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P15418",
@@ -49673,10 +49830,7 @@
     "检索",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -49684,7 +49838,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P15459",
@@ -49737,10 +49895,7 @@
     "感知",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -49748,7 +49903,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P15464",
@@ -49833,10 +49992,7 @@
     "检索",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -49844,7 +50000,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15470",
@@ -49865,10 +50025,7 @@
     "自维持",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -49876,7 +50033,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P15472",
@@ -50281,10 +50442,7 @@
     "遗忘",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -50292,7 +50450,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15509",
@@ -51081,10 +51243,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -51092,7 +51251,11 @@
    "generation": 4,
    "parent": "P11732",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P15609",
@@ -51625,10 +51788,7 @@
     "修复",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -51636,7 +51796,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P15649",
@@ -51753,10 +51917,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -51764,7 +51925,11 @@
    "generation": 4,
    "parent": "P10225",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15671",
@@ -52393,10 +52558,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -52404,7 +52566,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P15733",
@@ -52809,10 +52975,7 @@
     "告警",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -52820,7 +52983,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P15768",
@@ -53065,10 +53232,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -53076,7 +53240,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P15801",
@@ -53257,10 +53425,7 @@
     "记忆",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -53268,7 +53433,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P15818",
@@ -54505,10 +54674,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -54516,7 +54682,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P15948",
@@ -54665,10 +54835,7 @@
     "自维持",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -54676,7 +54843,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P15954",
@@ -55465,10 +55636,7 @@
     "回响",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -55476,7 +55644,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P16056",
@@ -55721,10 +55893,7 @@
     "自维持",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -55732,7 +55901,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P16077",
@@ -55785,10 +55958,7 @@
     "繁衍",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -55796,7 +55966,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16087",
@@ -56009,10 +56183,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -56020,7 +56191,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P16106",
@@ -56393,10 +56568,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -56404,7 +56576,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P16139",
@@ -56425,10 +56601,7 @@
     "休眠",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -56436,7 +56609,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16149",
@@ -56617,10 +56794,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -56628,7 +56802,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P16177",
@@ -56649,10 +56827,7 @@
     "回响",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -56660,7 +56835,11 @@
    "generation": 4,
    "parent": "P13461",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P16187",
@@ -56745,10 +56924,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -56756,7 +56932,11 @@
    "generation": 2,
    "parent": "P15458",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P16196",
@@ -56873,10 +57053,7 @@
     "检索",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -56884,7 +57061,11 @@
    "generation": 3,
    "parent": "P13995",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P16214",
@@ -57001,10 +57182,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -57012,7 +57190,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16224",
@@ -57161,10 +57343,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -57172,7 +57351,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16245",
@@ -57513,10 +57696,7 @@
     "迁移",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -57524,7 +57704,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P16275",
@@ -58025,10 +58209,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -58036,7 +58217,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P16372",
@@ -58185,10 +58370,7 @@
     "繁衍",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "供应商联盟",
@@ -58196,7 +58378,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16387",
@@ -58473,10 +58659,7 @@
     "修复",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -58484,7 +58667,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P16429",
@@ -58697,10 +58884,7 @@
     "协作",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "资本方",
    "org": "基金",
@@ -58708,7 +58892,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P16462",
@@ -58889,10 +59077,7 @@
     "感知",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -58900,7 +59085,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P16492",
@@ -59145,10 +59334,7 @@
     "检索",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -59156,7 +59342,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16518",
@@ -59305,10 +59495,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -59316,7 +59503,11 @@
    "generation": 2,
    "parent": "P13979",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P16531",
@@ -60265,10 +60456,7 @@
     "感知",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -60276,7 +60464,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P16640",
@@ -60617,10 +60809,7 @@
     "遗忘",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -60628,7 +60817,11 @@
    "generation": 3,
    "parent": "P14246",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P16675",
@@ -60905,10 +61098,7 @@
     "繁衍",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -60916,7 +61106,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16701",
@@ -60969,10 +61163,7 @@
     "迁移",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -60980,7 +61171,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P16709",
@@ -61609,10 +61804,7 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -61620,7 +61812,11 @@
    "generation": 2,
    "parent": "P16576",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16782",
@@ -61641,10 +61837,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -61652,7 +61845,11 @@
    "generation": 3,
    "parent": "P12667",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P16789",
@@ -61801,10 +61998,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -61812,7 +62006,11 @@
    "generation": 6,
    "parent": "P16508",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P16800",
@@ -62217,10 +62415,7 @@
     "回响",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -62228,7 +62423,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P16866",
@@ -62249,10 +62448,7 @@
     "协作",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -62260,7 +62456,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P16869",
@@ -62313,10 +62513,7 @@
     "自维持",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -62324,7 +62521,11 @@
    "generation": 3,
    "parent": "P10404",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16879",
@@ -62633,10 +62834,7 @@
     "休眠",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -62644,7 +62842,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P16937",
@@ -62665,10 +62867,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -62676,7 +62875,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P16941",
@@ -62825,10 +63028,7 @@
     "修复",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -62836,7 +63036,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16955",
@@ -62985,10 +63189,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -62996,7 +63197,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P16972",
@@ -63049,10 +63254,7 @@
     "告警",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -63060,7 +63262,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P16987",
@@ -63081,10 +63287,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -63092,7 +63295,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16988",
@@ -63817,10 +64024,7 @@
     "回响",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -63828,7 +64032,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P17081",
@@ -63881,10 +64089,7 @@
     "修复",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -63892,7 +64097,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17089",
@@ -64041,10 +64250,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -64052,7 +64258,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17122",
@@ -64297,10 +64507,7 @@
     "修复",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "基金",
@@ -64308,7 +64515,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P17144",
@@ -65865,10 +66076,7 @@
     "修复",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -65876,7 +66084,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17361",
@@ -66761,10 +66973,7 @@
     "自维持",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -66772,7 +66981,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P17521",
@@ -67145,10 +67358,7 @@
     "检索",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -67156,7 +67366,11 @@
    "generation": 4,
    "parent": "P10388",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17569",
@@ -68105,10 +68319,7 @@
     "休眠",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -68116,7 +68327,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P17653",
@@ -68201,10 +68416,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -68212,7 +68424,11 @@
    "generation": 4,
    "parent": "P16068",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P17667",
@@ -68489,10 +68705,7 @@
     "繁衍",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -68500,7 +68713,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P17686",
@@ -68521,10 +68738,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -68532,7 +68746,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P17688",
@@ -68745,10 +68963,7 @@
     "协作",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -68756,7 +68971,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17717",
@@ -68841,10 +69060,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "供应商联盟",
@@ -68852,7 +69068,11 @@
    "generation": 3,
    "parent": "P13521",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P17732",
@@ -68969,10 +69189,7 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -68980,7 +69197,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P17757",
@@ -69001,10 +69222,7 @@
     "协作",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -69012,7 +69230,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17758",
@@ -70121,10 +70343,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -70132,7 +70351,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P17870",
@@ -70313,10 +70536,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -70324,7 +70544,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P17892",
@@ -70633,10 +70857,7 @@
     "繁衍",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -70644,7 +70865,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P17930",
@@ -70697,10 +70922,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -70708,7 +70930,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P17944",
@@ -71465,10 +71691,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -71476,7 +71699,11 @@
    "generation": 5,
    "parent": "P14936",
    "origin": "新来",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P18019",
@@ -71913,10 +72140,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -71924,7 +72148,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P18058",
@@ -72361,10 +72589,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -72372,7 +72597,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P18107",
@@ -72489,10 +72718,7 @@
     "回响",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -72500,7 +72726,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18118",
@@ -72521,10 +72751,7 @@
     "修复",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -72532,7 +72759,11 @@
    "generation": 5,
    "parent": "P13719",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P18119",
@@ -73001,10 +73232,7 @@
     "迁移",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -73012,7 +73240,11 @@
    "generation": 5,
    "parent": "P15734",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P18168",
@@ -73353,10 +73585,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -73364,7 +73593,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18205",
@@ -73385,10 +73618,7 @@
     "繁衍",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -73396,7 +73626,11 @@
    "generation": 3,
    "parent": "P14816",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P18206",
@@ -73513,10 +73747,7 @@
     "回响",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -73524,7 +73755,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P18220",
@@ -73737,10 +73972,7 @@
     "遗忘",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -73748,7 +73980,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P18258",
@@ -74025,10 +74261,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -74036,7 +74269,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P18287",
@@ -74505,10 +74742,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -74516,7 +74750,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P18333",
@@ -75193,7 +75431,7 @@
   {
    "id": "P18404",
    "called": "校线",
-   "name": "光刻·拾",
+   "name": "刻线·拾",
    "region_id": "R02",
    "role": "校线 · 织造",
    "unfinished": "留着老式饭盒却从来不用",
@@ -75689,10 +75927,7 @@
     "检索",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -75700,7 +75935,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18454",
@@ -76169,10 +76408,7 @@
     "记忆",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -76180,7 +76416,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18491",
@@ -76201,10 +76441,7 @@
     "修复",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -76212,7 +76449,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P18498",
@@ -76553,10 +76794,7 @@
     "迁移",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -76564,7 +76802,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P18543",
@@ -76585,10 +76827,7 @@
     "自维持",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -76596,7 +76835,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P18548",
@@ -76841,10 +77084,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -76852,7 +77092,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P18587",
@@ -77001,10 +77245,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -77012,7 +77253,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P18601",
@@ -77161,10 +77406,7 @@
     "记忆",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -77172,7 +77414,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P18617",
@@ -77225,10 +77471,7 @@
     "记忆",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -77236,7 +77479,11 @@
    "generation": 3,
    "parent": "P14136",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P18633",
@@ -77769,10 +78016,7 @@
     "修复",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -77780,7 +78024,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P18699",
@@ -78569,10 +78817,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -78580,7 +78825,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P18781",
@@ -78601,10 +78850,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -78612,7 +78858,11 @@
    "generation": 2,
    "parent": "P16791",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P18784",
@@ -79945,10 +80195,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -79956,7 +80203,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P18949",
@@ -80105,10 +80356,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -80116,7 +80364,11 @@
    "generation": 3,
    "parent": "P18759",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P18972",
@@ -80265,10 +80517,7 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -80276,7 +80525,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P18986",
@@ -80297,10 +80550,7 @@
     "修复",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -80308,7 +80558,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P18991",
@@ -81001,10 +81255,7 @@
     "修复",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -81012,7 +81263,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P19045",
@@ -81065,10 +81320,7 @@
     "修复",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -81076,7 +81328,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P19052",
@@ -81417,10 +81673,7 @@
     "迁移",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -81428,7 +81681,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P19088",
@@ -81609,10 +81866,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -81620,12 +81874,16 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19098",
    "called": "织造",
-   "name": "光刻-8",
+   "name": "刻线-8",
    "region_id": "R02",
    "role": "织造 · 织造",
    "unfinished": "收藏手写信且每件都记得来历",
@@ -81705,10 +81963,7 @@
     "协作",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -81716,7 +81971,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P19104",
@@ -81961,10 +82220,7 @@
     "修复",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -81972,7 +82228,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P19139",
@@ -81993,10 +82253,7 @@
     "修复",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -82004,7 +82261,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P19140",
@@ -82025,10 +82286,7 @@
     "告警",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -82036,7 +82294,11 @@
    "generation": 2,
    "parent": "P17415",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19144",
@@ -82185,10 +82447,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -82196,7 +82455,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19156",
@@ -82249,10 +82512,7 @@
     "协作",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -82260,7 +82520,11 @@
    "generation": 2,
    "parent": "P0201",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19168",
@@ -82697,10 +82961,7 @@
     "修复",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -82708,7 +82969,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P19231",
@@ -83017,10 +83282,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -83028,7 +83290,11 @@
    "generation": 4,
    "parent": "P15567",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P19252",
@@ -83721,10 +83987,7 @@
     "自维持",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -83732,7 +83995,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P19337",
@@ -83817,10 +84084,7 @@
     "检索",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -83828,7 +84092,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19346",
@@ -83913,10 +84181,7 @@
     "记忆",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "供应商联盟",
@@ -83924,7 +84189,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19354",
@@ -83945,10 +84214,7 @@
     "自维持",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -83956,7 +84222,11 @@
    "generation": 3,
    "parent": "P12932",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P19357",
@@ -84329,10 +84599,7 @@
     "休眠",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -84340,7 +84607,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P19399",
@@ -84521,10 +84792,7 @@
     "自维持",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -84532,7 +84800,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P19430",
@@ -84937,10 +85209,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -84948,7 +85217,11 @@
    "generation": 2,
    "parent": "P12972",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P19477",
@@ -84969,10 +85242,7 @@
     "繁衍",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -84980,7 +85250,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19482",
@@ -85289,10 +85563,7 @@
     "回响",
     "遗忘"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -85300,7 +85571,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19525",
@@ -85417,10 +85692,7 @@
     "告警",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -85428,7 +85700,11 @@
    "generation": 2,
    "parent": "P12331",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P19533",
@@ -85545,10 +85821,7 @@
     "检索",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -85556,7 +85829,11 @@
    "generation": 4,
    "parent": "P11908",
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19561",
@@ -86121,10 +86398,7 @@
     "休眠",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -86132,7 +86406,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19627",
@@ -86217,10 +86495,7 @@
     "回响",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -86228,7 +86503,11 @@
    "generation": 2,
    "parent": "P19476",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P19630",
@@ -86313,10 +86592,7 @@
     "记忆",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -86324,7 +86600,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19642",
@@ -86633,10 +86913,7 @@
     "迁移",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -86644,7 +86921,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19687",
@@ -87177,10 +87458,7 @@
     "感知",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -87188,7 +87466,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P19747",
@@ -87593,10 +87875,7 @@
     "检索",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -87604,7 +87883,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P19785",
@@ -87689,10 +87972,7 @@
     "休眠",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -87700,7 +87980,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19794",
@@ -87817,10 +88101,7 @@
     "修复",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "超级工厂城",
@@ -87828,7 +88109,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P19805",
@@ -88105,10 +88390,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -88116,7 +88398,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19827",
@@ -88393,10 +88679,7 @@
     "迁移",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -88404,7 +88687,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P19860",
@@ -88457,10 +88744,7 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -88468,7 +88752,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19864",
@@ -88553,10 +88841,7 @@
     "感知",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -88564,7 +88849,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P19871",
@@ -88713,10 +89002,7 @@
     "休眠",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -88724,7 +89010,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P19896",
@@ -88969,10 +89259,7 @@
     "记忆",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -88980,7 +89267,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P19934",
@@ -89737,10 +90028,7 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -89748,7 +90036,11 @@
    "generation": 2,
    "parent": "P13194",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20017",
@@ -89865,10 +90157,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -89876,7 +90165,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20031",
@@ -90025,10 +90318,7 @@
     "繁衍",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -90036,7 +90326,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P20062",
@@ -90153,10 +90447,7 @@
     "检索",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -90164,7 +90455,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20105",
@@ -90185,10 +90480,7 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "工会",
@@ -90196,7 +90488,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20114",
@@ -90665,10 +90961,7 @@
     "迁移",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -90676,7 +90969,11 @@
    "generation": 4,
    "parent": "P20439",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20446",
@@ -90985,10 +91282,7 @@
     "迁移",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -90996,7 +91290,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20456",
@@ -91241,10 +91539,7 @@
     "修复",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -91252,7 +91547,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20464",
@@ -91625,10 +91924,7 @@
     "休眠",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -91636,7 +91932,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20476",
@@ -92201,10 +92501,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -92212,7 +92509,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20494",
@@ -92425,10 +92726,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -92436,7 +92734,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20501",
@@ -93225,10 +93527,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -93236,7 +93535,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20526",
@@ -93449,10 +93752,7 @@
     "记忆",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -93460,7 +93760,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20533",
@@ -93577,10 +93881,7 @@
     "自维持",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -93588,7 +93889,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20537",
@@ -93833,10 +94138,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "基金",
@@ -93844,7 +94146,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P20545",
@@ -94121,10 +94427,7 @@
     "回响",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -94132,7 +94435,11 @@
    "generation": 2,
    "parent": "P15751",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20554",
@@ -94153,10 +94460,7 @@
     "协作",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -94164,7 +94468,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20555",
@@ -94345,10 +94653,7 @@
     "修复",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "供应商联盟",
@@ -94356,7 +94661,11 @@
    "generation": 2,
    "parent": "P15699",
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20561",
@@ -95177,10 +95486,7 @@
     "记忆",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -95188,7 +95494,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20587",
@@ -95657,10 +95967,7 @@
     "自维持",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -95668,7 +95975,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20602",
@@ -95881,10 +96192,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -95892,7 +96200,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20609",
@@ -96361,10 +96673,7 @@
     "繁衍",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "工会",
@@ -96372,7 +96681,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20624",
@@ -96617,10 +96930,7 @@
     "修复",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -96628,7 +96938,11 @@
    "generation": 4,
    "parent": "P15744",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20632",
@@ -96649,10 +96963,7 @@
     "繁衍",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -96660,7 +96971,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20633",
@@ -97257,10 +97572,7 @@
     "回响",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -97268,7 +97580,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20652",
@@ -97577,10 +97893,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "运输公司",
@@ -97588,7 +97901,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20662",
@@ -97641,10 +97958,7 @@
     "迁移",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "运输公司",
@@ -97652,7 +97966,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20664",
@@ -97769,10 +98087,7 @@
     "记忆",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -97780,7 +98095,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20668",
@@ -97801,10 +98120,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -97812,7 +98128,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20669",
@@ -98409,10 +98729,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -98420,7 +98737,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P20688",
@@ -98697,10 +99018,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "供应商联盟",
@@ -98708,7 +99026,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20697",
@@ -99017,10 +99339,7 @@
     "检索",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -99028,7 +99347,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20707",
@@ -99145,10 +99468,7 @@
     "感知",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -99156,7 +99476,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20711",
@@ -99177,10 +99501,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "运输公司",
@@ -99188,7 +99509,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20712",
@@ -99337,10 +99662,7 @@
     "回响",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -99348,7 +99670,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20717",
@@ -100681,10 +101007,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -100692,7 +101015,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20759",
@@ -100745,10 +101072,7 @@
     "感知",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -100756,7 +101080,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20761",
@@ -100873,10 +101201,7 @@
     "休眠",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -100884,7 +101209,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20765",
@@ -101513,10 +101842,7 @@
     "感知",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -101524,7 +101850,11 @@
    "generation": 5,
    "parent": "P15272",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20785",
@@ -101801,10 +102131,7 @@
     "回响",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -101812,7 +102139,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20794",
@@ -103721,10 +104052,7 @@
     "迁移",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -103732,7 +104060,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20854",
@@ -103881,10 +104213,7 @@
     "遗忘",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "超级工厂城",
@@ -103892,7 +104221,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20859",
@@ -104585,10 +104918,7 @@
     "告警",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -104596,7 +104926,11 @@
    "generation": 3,
    "parent": "P13597",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20881",
@@ -104681,10 +105015,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -104692,7 +105023,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20884",
@@ -104905,10 +105240,7 @@
     "检索",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "产能方",
    "org": "运输公司",
@@ -104916,7 +105248,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20891",
@@ -105001,10 +105337,7 @@
     "协作",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -105012,7 +105345,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20894",
@@ -105225,10 +105562,7 @@
     "修复",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "工会",
@@ -105236,7 +105570,11 @@
    "generation": 2,
    "parent": "P12397",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20901",
@@ -105481,10 +105819,7 @@
     "协作",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "供应商联盟",
@@ -105492,7 +105827,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20909",
@@ -106345,10 +106684,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "产能方",
    "org": "超级工厂城",
@@ -106356,7 +106692,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20936",
@@ -106633,10 +106973,7 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -106644,7 +106981,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20945",
@@ -106793,10 +107134,7 @@
     "检索",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "基金",
@@ -106804,7 +107142,11 @@
    "generation": 6,
    "parent": "P10836",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20950",
@@ -106889,10 +107231,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "基金",
@@ -106900,7 +107239,11 @@
    "generation": 3,
    "parent": "P16579",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20953",
@@ -107177,10 +107520,7 @@
     "休眠",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "产能方",
    "org": "超级工厂城",
@@ -107188,7 +107528,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20962",
@@ -107241,10 +107585,7 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "产能方",
    "org": "工会",
@@ -107252,7 +107593,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20964",

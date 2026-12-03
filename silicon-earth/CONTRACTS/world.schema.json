@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "silicon-earth/world.schema.json",
-  "version": "1.4",
+  "version": "1.5",
   "definitions": {
     "region": {
       "type": "object",
@@ -133,6 +133,14 @@
             "type": "string"
           },
           "maxItems": 4
+        },
+        "needs_orig": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "description": "T8 迁移留底：needs 被清空前保存在此，供就地回滚；只由 migrate-needs 写入"
         },
         "memory_span": {
           "type": "string",

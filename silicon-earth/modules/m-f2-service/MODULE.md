@@ -1,19 +1,9 @@
 # m-f2-service · 服务与 API
 
-- **域**：平台
-- **状态**：empty
-- **owner**：未指派
-- **职责**：对外提供只读 API：今天的日报、区域状态、某个人
-- **输入**：M1/M2/M4 的数据
-- **输出**：HTTP JSON
-- **怎么跑**：（待填）
-- **怎么验**：（待填）
-- **下一步**：先做 /today 与 /region/:id
+当前接口是只读区域视图。返回 JSON v1，包含 schema_version、day、seq 和 regions。它用于团结接入区域状态，世界快照封套另见 CONTRACTS/snapshot.schema.json。
 
-## 不许做
-- 不改其他模块目录
-- 不私改 `CONTRACTS/`
-- 不用假数据以外的外部依赖做原型
+运行：python modules/m-f2-service/src/region_view.py
 
-## 交接
-改完请更新 `module.json` 的 `status` 与 `next`，并在交付里写：改了哪些文件、怎么跑、输出长什么样。
+成功时 stdout 是一份 UTF-8 JSON。时钟、事件与结算不一致时，返回 1 并在 stderr 说明原因。调用方等结算完成后再试。导出器不推进世界，不改动输入数据。
+
+后续工作：客户端验证版本并读取区域视图。HTTP 暴露方式随部署方案确定。

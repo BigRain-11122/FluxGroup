@@ -101,12 +101,19 @@ def derive(events_path=None, seed_path=None, out_path=None):
     return {"total": len(memories), "seed": len(seeded), "lost": lost, "bad": bad}
 
 
-def main():
+def main(argv=None):
+    """命令行入口。支持 --out <文件>：派生结果改道到别处（测试/灰度用），默认写 data/memory.json。"""
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    s = derive()
+    argv = list(sys.argv[1:] if argv is None else argv)
+    out = argv[argv.index("--out") + 1] if "--out" in argv else None
+    if out is not None and not out.lower().endswith(".json"):
+        print("✗ --out 需要 .json 文件路径")
+        return 2
+    s = derive(out_path=out)
     extra = f" · 跳过坏行 {s['bad']}" if s["bad"] else ""
-    print(f"记忆派生完成：{s['total']} 条（种子 {s['seed']} · 派生 {s['total'] - s['seed']} · lost {s['lost']}）{extra}")
+    target = out or paths.MEMORY
+    print(f"记忆派生完成：{s['total']} 条（种子 {s['seed']} · 派生 {s['total'] - s['seed']} · lost {s['lost']}）{extra} → {target}")
     return 0
 
 

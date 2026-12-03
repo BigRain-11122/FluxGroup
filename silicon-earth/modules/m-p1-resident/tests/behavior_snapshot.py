@@ -1,16 +1,25 @@
 # -*- coding: utf-8 -*-
 """全量行为快照与比对：规则改动前后，到底多少人的行为变了、为什么。
 
-跑法：
-  python modules/m-p1-resident/tests/behavior_snapshot.py dump  --out <path>
-  python modules/m-p1-resident/tests/behavior_snapshot.py diff  --against <path>
+跑法（只读，推荐 · 本脚本一个字节都不落盘）：
+  python modules/m-p1-resident/tests/behavior_snapshot.py print
+  python modules/m-p1-resident/tests/behavior_snapshot.py diff --against -
+  python modules/m-p1-resident/tests/behavior_snapshot.py diff --against <已有基线.jsonl>
+
+跑法（显式写盘 · 会写 data/behavior/，不进只读巡检）：
+  python modules/m-p1-resident/tests/behavior_snapshot.py dump --out <path>
 
 语义：
-  · dump：对全体居民跑一遍 next_action，落一份 JSONL（按 id 排序，同输入同输出）。
-  · diff：用当前代码重算，与快照逐人比对，按「旧码→新码 × 记忆跨度」分组报数，
-          并给可见/跨度外的记忆统计，用来解释「为什么变」。
+  · print：对全体居民跑一遍 next_action，把快照打到标准输出。取基线不必先 dump：
+          要留档由调用方自己 `print > 你选的路径`，落哪儿、落不落由调用方决定，
+          本脚本不参与写盘，所以能安全用在「全程只读」的巡检里。
+  · diff：用当前代码重算，与基线逐人比对，按「旧码→新码 × 记忆跨度」分组报数，
+          并给可见/跨度外的记忆统计，用来解释「为什么变」。基线可以是文件路径，
+          也可以是 `-`（从标准输入读，配 pipe 用）；两种来源都只读不写。
+  · dump：脚本里唯一的写盘入口，落一份 JSONL 到 --out（缺省 data/behavior/，派生区不进 git）。
+          属显式写操作，只在确实要长期留档时用。
 
-只读真实 data/，快照写到 data/behavior/（派生区，不进 git）。
+只读真实 data/。print 与 dump 共用同一套序列化，两条路由逐字节一致。
 """
 import argparse
 import json
@@ -63,29 +72,53 @@ def compute():
     return rows
 
 
+def serialize(rows):
+    """快照的统一序列化：按 id 排序、一行一条、同输入同输出。print 与 dump 共用。"""
+    return "".join(
+        json.dumps(rows[pid], ensure_ascii=False, sort_keys=True) + "\n"
+        for pid in sorted(rows)
+    )
+
+
 def dump(path):
-    rows = compute()
+    text = serialize(compute())
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        for pid in sorted(rows):
-            f.write(json.dumps(rows[pid], ensure_ascii=False, sort_keys=True) + "\n")
+        f.write(text)
     os.replace(tmp, path)
-    print("✓ 快照 %s · %d 人" % (path, len(rows)))
+    print("✓ 快照 %s · 已写盘" % path)
     return 0
 
 
-def diff(path):
+def print_snapshot():
+    """只读快照：结果走标准输出，不碰磁盘。写不写、写到哪由调用方决定。"""
+    sys.stdout.write(serialize(compute()))
+    return 0
+
+
+def load_baseline(path):
+    """读基线：path 为 '-' 从标准输入读，否则读文件。全程只读。"""
+    if path == "-":
+        return sys.stdin.read()
     if not os.path.exists(path):
-        print("✗ 没有快照 %s，先跑 dump" % path)
+        return None
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def diff(path):
+    text = load_baseline(path)
+    if text is None:
+        print("✗ 没有基线 %s" % path)
+        print("  只读取法（不落盘）：python %s print | python %s diff --against -" % (__file__, __file__))
         return 2
     old = {}
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                r = json.loads(line)
-                old[r["id"]] = r
+    for line in text.splitlines():
+        line = line.strip()
+        if line:
+            r = json.loads(line)
+            old[r["id"]] = r
     new = compute()
 
     only_new = sorted(set(new) - set(old))
@@ -135,10 +168,12 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["dump", "diff"])
+    ap.add_argument("mode", choices=["print", "dump", "diff"])
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--against", default=DEFAULT_OUT)
     a = ap.parse_args()
+    if a.mode == "print":
+        return print_snapshot()
     if a.mode == "dump":
         return dump(a.out)
     return diff(a.against)

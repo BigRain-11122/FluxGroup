@@ -21,6 +21,7 @@ v2 改为模块级，新增"在飞上限"与"机器必须在线"两条硬约束�
 import glob
 import json
 import os
+import posixpath
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,7 +50,7 @@ def load_modules():
 
 
 def overlap(a, b):
-    a, b = a.rstrip('/'), b.rstrip('/')
+    a, b = (posixpath.normpath(path.replace('\\', '/')).casefold() for path in (a, b))
     return a == b or a.startswith(b + '/') or b.startswith(a + '/')
 
 
@@ -73,6 +74,8 @@ def has_cycle(nodes, deps):
 
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     if not os.path.exists(PLAN):
         print('缺少 PLAN.json')
         return 2

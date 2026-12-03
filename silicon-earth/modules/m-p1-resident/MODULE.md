@@ -69,12 +69,13 @@ python modules/m-p1-resident/cli.py next P0101     # 只输出今天最该做的
 python modules/m-p1-resident/cli.py stats          # 人口/记忆/关系总账
 python modules/m-p1-resident/cli.py derive         # 重建记忆 + 关系
 python modules/m-p1-resident/cli.py merge          # 分区 → people.json
-python modules/m-p1-resident/cli.py split          # people.json → 分区
+python modules/m-p1-resident/cli.py split          # people.json → 分区（默认预演；写源数据需 --apply --yes）
 python modules/m-p1-resident/cli.py import --apply # 接 BigLife 户籍（P10001 起）
 python modules/m-p1-resident/cli.py gen --apply    # 按规模补人
 python modules/m-p1-resident/cli.py wave2 --apply  # 世代/谱系/来历
 python modules/m-p1-resident/cli.py life --apply   # 硅基七面重塑
 python modules/m-p1-resident/cli.py powers --apply # 编入势力
+python modules/m-p1-resident/cli.py migrate-needs --ratio 0.10   # T8 兜底可达：默认预演，写盘要 --apply --yes（人工批准）
 python modules/m-p1-resident/cli.py selftest       # 交付前必跑
 ```
 

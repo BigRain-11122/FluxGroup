@@ -51,7 +51,7 @@
    "memory_span": "三年",
    "species": "carbon",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -105,10 +105,7 @@
     "自维持",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -116,7 +113,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P10002",
@@ -175,7 +176,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -303,7 +304,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -335,7 +336,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -367,7 +368,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -393,10 +394,7 @@
     "记忆",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -404,7 +402,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10043",
@@ -521,10 +523,7 @@
     "感知",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -532,7 +531,11 @@
    "generation": 5,
    "parent": "P10065",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P10080",
@@ -559,7 +562,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -655,7 +658,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -681,10 +684,7 @@
     "感知",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -692,7 +692,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10164",
@@ -751,7 +755,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10050",
@@ -873,10 +877,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -884,7 +885,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P10235",
@@ -937,10 +942,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -948,7 +950,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P10244",
@@ -1135,7 +1141,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1231,7 +1237,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1263,7 +1269,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1295,7 +1301,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1359,7 +1365,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1647,7 +1653,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10256",
@@ -1737,10 +1743,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -1748,7 +1751,11 @@
    "generation": 5,
    "parent": "P10355",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P10448",
@@ -1769,10 +1776,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -1780,7 +1784,11 @@
    "generation": 4,
    "parent": "P10245",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P10449",
@@ -1871,7 +1879,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1935,7 +1943,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -1993,10 +2001,7 @@
     "迁移",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -2004,7 +2009,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P10487",
@@ -2063,7 +2072,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -2089,10 +2098,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -2100,7 +2106,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P10512",
@@ -2127,7 +2137,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -2191,7 +2201,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P10322",
@@ -2255,7 +2265,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -2319,7 +2329,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -2383,7 +2393,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -2441,10 +2451,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -2452,7 +2459,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P10560",
@@ -2761,10 +2772,7 @@
     "协作",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -2772,7 +2780,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P10630",
@@ -3023,7 +3035,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -3209,10 +3221,7 @@
     "协作",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -3220,7 +3229,11 @@
    "generation": 6,
    "parent": "P10366",
    "origin": "新来",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P10732",
@@ -3439,7 +3452,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -3503,7 +3516,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10002",
@@ -3535,7 +3548,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -3567,7 +3580,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P10656",
@@ -3791,7 +3804,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -3887,7 +3900,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10522",
@@ -3951,7 +3964,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -3977,18 +3990,19 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P10979",
@@ -4015,7 +4029,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10759",
@@ -4143,7 +4157,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P10481",
@@ -4239,7 +4253,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -4431,7 +4445,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -4457,10 +4471,7 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -4468,7 +4479,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P11139",
@@ -4495,7 +4510,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -4559,7 +4574,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10528",
@@ -4585,10 +4600,7 @@
     "休眠",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -4596,7 +4608,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P11189",
@@ -4617,10 +4633,7 @@
     "遗忘",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -4628,7 +4641,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P11192",
@@ -4815,7 +4832,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -5135,7 +5152,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P11050",
@@ -5289,10 +5306,7 @@
     "修复",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "开源基金会",
@@ -5300,7 +5314,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P11434",
@@ -5327,7 +5345,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -5385,10 +5403,7 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "结算所",
@@ -5396,7 +5411,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P11464",
@@ -5423,7 +5442,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -5615,7 +5634,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10790",
@@ -5647,7 +5666,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -5839,7 +5858,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P11291",
@@ -5865,10 +5884,7 @@
     "休眠",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -5876,7 +5892,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11610",
@@ -5967,7 +5987,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P10654",
@@ -5993,18 +6013,19 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P11558",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11680",
@@ -6287,7 +6308,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -6383,7 +6404,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -6415,7 +6436,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -6447,7 +6468,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -6607,7 +6628,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -6671,7 +6692,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P11001",
@@ -6729,10 +6750,7 @@
     "记忆",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -6740,7 +6758,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P11909",
@@ -6761,10 +6783,7 @@
     "记忆",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -6772,7 +6791,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P11915",
@@ -6793,18 +6816,19 @@
     "休眠",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P11851",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P11916",
@@ -6831,7 +6855,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -6959,7 +6983,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P10328",
@@ -6991,7 +7015,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -7215,7 +7239,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -7311,7 +7335,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -7343,7 +7367,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P10258",
@@ -7567,7 +7591,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -7689,18 +7713,19 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P12114",
@@ -7727,7 +7752,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -7983,7 +8008,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P10457",
@@ -8175,7 +8200,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -8303,7 +8328,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -8329,10 +8354,7 @@
     "告警",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -8340,7 +8362,11 @@
    "generation": 5,
    "parent": "P10946",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P12264",
@@ -8367,7 +8393,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -8463,7 +8489,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P10140",
@@ -8681,10 +8707,7 @@
     "协作",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -8692,7 +8715,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P12361",
@@ -8847,7 +8874,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P10845",
@@ -8879,7 +8906,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -8911,7 +8938,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -9039,7 +9066,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10469",
@@ -9071,7 +9098,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P10597",
@@ -9231,7 +9258,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P12396",
@@ -9359,7 +9386,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -9551,7 +9578,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -9583,7 +9610,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -9647,7 +9674,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -9871,7 +9898,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P10322",
@@ -9903,7 +9930,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -9929,10 +9956,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "资本方",
    "org": "结算所",
@@ -9940,7 +9964,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P12642",
@@ -9977,7 +10005,7 @@
   {
    "id": "P12649",
    "called": "守节点",
-   "name": "光刻-7",
+   "name": "刻线-7",
    "region_id": "R01",
    "role": "守节点 · 航道",
    "unfinished": "攒钱就为了赎回一件第一炉出炉的像素瓷——他自己也说不清为什么",
@@ -10159,7 +10187,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10185,10 +10213,7 @@
     "检索",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -10196,7 +10221,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P12742",
@@ -10223,7 +10252,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10287,7 +10316,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10351,7 +10380,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10447,7 +10476,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10511,7 +10540,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10607,7 +10636,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P12114",
@@ -10639,7 +10668,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10697,10 +10726,7 @@
     "回响",
     "遗忘"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -10708,7 +10734,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P12856",
@@ -10735,7 +10765,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 6,
    "parent": "P10711",
@@ -10761,10 +10791,7 @@
     "协作",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -10772,7 +10799,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P12862",
@@ -10863,7 +10894,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -10889,10 +10920,7 @@
     "遗忘",
     "记忆"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -10900,7 +10928,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P12896",
@@ -10927,7 +10959,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 6,
    "parent": "P12107",
@@ -11209,10 +11241,7 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -11220,7 +11249,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P12944",
@@ -11247,7 +11280,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P12087",
@@ -11599,7 +11632,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -11631,7 +11664,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -11727,7 +11760,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -11817,18 +11850,19 @@
     "协作",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P13122",
@@ -11855,7 +11889,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12015,7 +12049,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12047,7 +12081,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12079,7 +12113,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12111,7 +12145,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12233,18 +12267,19 @@
     "协作",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P13215",
@@ -12367,7 +12402,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12463,7 +12498,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12553,18 +12588,19 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P10459",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P13288",
@@ -12623,7 +12659,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -12655,7 +12691,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P10322",
@@ -12873,18 +12909,19 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P13355",
@@ -12911,7 +12948,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13103,7 +13140,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13135,7 +13172,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13231,7 +13268,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13449,10 +13486,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -13460,7 +13494,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P13455",
@@ -13577,10 +13615,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -13588,7 +13623,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P13474",
@@ -13615,7 +13654,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P13415",
@@ -13641,10 +13680,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -13652,7 +13688,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P13495",
@@ -13743,7 +13783,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13775,7 +13815,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13839,7 +13879,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -13871,7 +13911,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -14031,7 +14071,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -14185,10 +14225,7 @@
     "自维持",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "资本方",
    "org": "结算所",
@@ -14196,7 +14233,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P13663",
@@ -14447,7 +14488,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -14505,10 +14546,7 @@
     "迁移",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -14516,7 +14554,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P13744",
@@ -14703,7 +14745,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -14799,7 +14841,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -14927,7 +14969,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P12114",
@@ -14959,7 +15001,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -15119,7 +15161,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -15337,10 +15379,7 @@
     "迁移",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -15348,7 +15387,11 @@
    "generation": 2,
    "parent": "P10616",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P14013",
@@ -15439,7 +15482,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -15465,10 +15508,7 @@
     "告警",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -15476,7 +15516,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P14035",
@@ -15887,7 +15931,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -15983,7 +16027,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16009,18 +16053,19 @@
     "记忆",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14137",
@@ -16143,7 +16188,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16207,7 +16252,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16239,7 +16284,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16271,7 +16316,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16367,7 +16412,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16495,7 +16540,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -16681,10 +16726,7 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -16692,7 +16734,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P14328",
@@ -16751,7 +16797,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P14029",
@@ -16911,7 +16957,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -17135,7 +17181,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -17257,10 +17303,7 @@
     "感知",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -17268,7 +17311,11 @@
    "generation": 2,
    "parent": "P12651",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14527",
@@ -17391,7 +17438,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -17455,7 +17502,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -17481,10 +17528,7 @@
     "遗忘",
     "迁移"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -17492,7 +17536,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P14594",
@@ -17615,7 +17663,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -17641,10 +17689,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -17652,7 +17697,11 @@
    "generation": 3,
    "parent": "P11434",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P14656",
@@ -17679,7 +17728,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P12862",
@@ -17775,7 +17824,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P11993",
@@ -17871,7 +17920,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -17993,18 +18042,19 @@
     "回响",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P14775",
@@ -18159,7 +18209,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -18345,10 +18395,7 @@
     "回响",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -18356,7 +18403,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P14851",
@@ -18383,7 +18434,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -18505,10 +18556,7 @@
     "告警",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -18516,7 +18564,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P14886",
@@ -18569,10 +18621,7 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -18580,7 +18629,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P14905",
@@ -18633,10 +18686,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -18644,7 +18694,11 @@
    "generation": 3,
    "parent": "P10164",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P14917",
@@ -18671,7 +18725,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -18735,7 +18789,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -18863,7 +18917,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P14270",
@@ -18927,7 +18981,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -18991,7 +19045,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -19049,18 +19103,19 @@
     "自维持",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15020",
@@ -19247,7 +19302,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P12059",
@@ -19273,18 +19328,19 @@
     "休眠",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10259",
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P15060",
@@ -19375,7 +19431,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -19503,7 +19559,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -19561,18 +19617,19 @@
     "迁移",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 6,
    "parent": "P13238",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15132",
@@ -19631,7 +19688,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -19855,7 +19912,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10300",
@@ -20111,7 +20168,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -20175,7 +20232,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -20207,7 +20264,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P15215",
@@ -20303,7 +20360,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -20367,7 +20424,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -20425,10 +20482,7 @@
     "协作",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -20436,7 +20490,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P15420",
@@ -20681,10 +20739,7 @@
     "遗忘",
     "协作"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -20692,7 +20747,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P15523",
@@ -20777,10 +20836,7 @@
     "休眠",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -20788,7 +20844,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P15533",
@@ -20809,10 +20869,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -20820,7 +20877,11 @@
    "generation": 2,
    "parent": "P12770",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P15542",
@@ -20911,7 +20972,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -20943,7 +21004,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21103,7 +21164,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21167,7 +21228,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21199,7 +21260,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21263,7 +21324,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21295,7 +21356,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21417,18 +21478,19 @@
     "告警",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 6,
    "parent": "P13811",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P15656",
@@ -21487,7 +21549,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21519,7 +21581,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21583,7 +21645,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21609,10 +21671,7 @@
     "告警",
     "回响"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "结算所",
@@ -21620,7 +21679,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P15697",
@@ -21775,7 +21838,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21903,7 +21966,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -21929,10 +21992,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -21940,7 +22000,11 @@
    "generation": 2,
    "parent": "P12898",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P15749",
@@ -21967,7 +22031,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P13336",
@@ -22191,7 +22255,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -22255,7 +22319,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -22287,7 +22351,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P13274",
@@ -22351,7 +22415,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P15346",
@@ -22377,10 +22441,7 @@
     "感知",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -22388,7 +22449,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P15839",
@@ -22441,10 +22506,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -22452,7 +22514,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P15851",
@@ -22639,7 +22705,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -22671,7 +22737,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -22889,10 +22955,7 @@
     "繁衍",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -22900,7 +22963,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P15947",
@@ -22927,7 +22994,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P11275",
@@ -22991,7 +23058,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -23113,10 +23180,7 @@
     "迁移",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -23124,7 +23188,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P15993",
@@ -23177,10 +23245,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "结算所",
@@ -23188,7 +23253,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16025",
@@ -23215,7 +23284,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -23247,7 +23316,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P13942",
@@ -23279,7 +23348,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -23311,7 +23380,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -23401,18 +23470,19 @@
     "回响",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P16083",
@@ -23471,7 +23541,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -23561,10 +23631,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -23572,7 +23639,11 @@
    "generation": 2,
    "parent": "P15967",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P16168",
@@ -23625,18 +23696,19 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P11008",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P16178",
@@ -23695,7 +23767,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P11774",
@@ -23817,10 +23889,7 @@
     "记忆",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -23828,7 +23897,11 @@
    "generation": 2,
    "parent": "P11038",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P16212",
@@ -24015,7 +24088,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -24047,7 +24120,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -24079,7 +24152,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -24111,7 +24184,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10003",
@@ -24143,7 +24216,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -24201,10 +24274,7 @@
     "遗忘",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "开源基金会",
@@ -24212,7 +24282,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P16296",
@@ -24431,7 +24505,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -24489,10 +24563,7 @@
     "检索",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -24500,7 +24571,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16373",
@@ -24559,7 +24634,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P14532",
@@ -24687,7 +24762,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -24911,7 +24986,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -25103,7 +25178,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -25161,10 +25236,7 @@
     "检索",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -25172,7 +25244,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P16498",
@@ -25231,7 +25307,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -25519,7 +25595,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -25545,10 +25621,7 @@
     "修复",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -25556,7 +25629,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P16583",
@@ -25801,10 +25878,7 @@
     "回响",
     "告警"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -25812,7 +25886,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P16654",
@@ -25839,7 +25917,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -25865,10 +25943,7 @@
     "繁衍",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "结算所",
@@ -25876,7 +25951,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P16687",
@@ -25929,10 +26008,7 @@
     "回响",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -25940,7 +26016,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16700",
@@ -25967,7 +26047,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -26063,7 +26143,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P11125",
@@ -26121,10 +26201,7 @@
     "回响",
     "休眠"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "开源基金会",
@@ -26132,7 +26209,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P16745",
@@ -26153,18 +26234,19 @@
     "协作",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P16750",
@@ -26409,10 +26491,7 @@
     "迁移",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "卫星城",
@@ -26420,7 +26499,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P16803",
@@ -26767,7 +26850,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -26799,7 +26882,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -26927,7 +27010,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -26991,7 +27074,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -27087,7 +27170,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -27401,10 +27484,7 @@
     "记忆",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "资本方",
    "org": "结算所",
@@ -27412,7 +27492,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P17010",
@@ -27599,7 +27683,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -27631,7 +27715,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P15583",
@@ -27753,10 +27837,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "开源基金会",
@@ -27764,7 +27845,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17084",
@@ -27855,7 +27940,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28079,7 +28164,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28105,10 +28190,7 @@
     "迁移",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -28116,7 +28198,11 @@
    "generation": 4,
    "parent": "P16990",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P17147",
@@ -28175,7 +28261,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28361,10 +28447,7 @@
     "休眠",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -28372,7 +28455,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P17248",
@@ -28399,7 +28486,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28431,7 +28518,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P16719",
@@ -28463,7 +28550,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28527,7 +28614,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28585,10 +28672,7 @@
     "遗忘",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -28596,7 +28680,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P17283",
@@ -28623,7 +28711,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28655,7 +28743,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -28975,7 +29063,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -29007,7 +29095,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -29161,10 +29249,7 @@
     "感知",
     "协作"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "开源基金会",
@@ -29172,7 +29257,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P17426",
@@ -29327,7 +29416,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -29359,7 +29448,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P15492",
@@ -29487,7 +29576,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -29615,7 +29704,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -29647,7 +29736,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -29673,10 +29762,7 @@
     "回响",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "开源基金会",
@@ -29684,7 +29770,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P17566",
@@ -29711,7 +29801,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P16490",
@@ -29935,7 +30025,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P13961",
@@ -29967,7 +30057,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30057,10 +30147,7 @@
     "休眠",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -30068,7 +30155,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P17683",
@@ -30127,7 +30218,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30191,7 +30282,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30255,7 +30346,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30415,7 +30506,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30479,7 +30570,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30703,7 +30794,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -30895,7 +30986,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P14085",
@@ -30959,7 +31050,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -31113,18 +31204,19 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P10585",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P17954",
@@ -31151,7 +31243,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -31343,7 +31435,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -31599,7 +31691,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -31631,7 +31723,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -31727,7 +31819,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -31855,7 +31947,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -32047,7 +32139,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -32239,7 +32331,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P16964",
@@ -32271,7 +32363,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P17927",
@@ -32335,7 +32427,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -32393,10 +32485,7 @@
     "回响",
     "告警"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "资本方",
    "org": "结算所",
@@ -32404,7 +32493,11 @@
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P18303",
@@ -32489,10 +32582,7 @@
     "回响",
     "感知"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "卫星城",
@@ -32500,7 +32590,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P18330",
@@ -32527,7 +32621,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -32623,7 +32717,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P16934",
@@ -32751,7 +32845,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -32943,7 +33037,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P18398",
@@ -33135,7 +33229,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -33257,10 +33351,7 @@
     "迁移",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -33268,7 +33359,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P18549",
@@ -33289,10 +33384,7 @@
     "休眠",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -33300,7 +33392,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P18555",
@@ -33455,7 +33551,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -33673,18 +33769,19 @@
     "回响",
     "遗忘"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P18643",
@@ -33743,7 +33840,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -33769,10 +33866,7 @@
     "记忆",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -33780,7 +33874,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P18718",
@@ -33903,7 +34001,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -33999,7 +34097,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34095,7 +34193,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34185,10 +34283,7 @@
     "自维持",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -34196,7 +34291,11 @@
    "generation": 6,
    "parent": "P12072",
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P18819",
@@ -34255,7 +34354,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34479,7 +34578,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34575,7 +34674,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34665,10 +34764,7 @@
     "告警",
     "自维持"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "卫星城",
@@ -34676,7 +34772,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P18945",
@@ -34703,7 +34803,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34729,10 +34829,7 @@
     "迁移",
     "记忆"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -34740,7 +34837,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P18958",
@@ -34793,10 +34894,7 @@
     "迁移",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -34804,7 +34902,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P18970",
@@ -34889,18 +34991,19 @@
     "告警",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P13840",
    "origin": "新来",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P18994",
@@ -34927,7 +35030,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -34959,7 +35062,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P14783",
@@ -34985,10 +35088,7 @@
     "协作",
     "感知"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -34996,7 +35096,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19017",
@@ -35087,7 +35191,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -35183,7 +35287,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P11939",
@@ -35305,10 +35409,7 @@
     "繁衍",
     "协作"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -35316,7 +35417,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P19102",
@@ -35401,10 +35506,7 @@
     "繁衍",
     "自维持"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -35412,7 +35514,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P19118",
@@ -35497,10 +35603,7 @@
     "记忆",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -35508,7 +35611,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19157",
@@ -35535,7 +35642,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -35791,7 +35898,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P18994",
@@ -35817,10 +35924,7 @@
     "遗忘",
     "自维持"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -35828,7 +35932,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P19264",
@@ -35887,7 +35995,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P16595",
@@ -35919,7 +36027,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -35951,7 +36059,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -35977,10 +36085,7 @@
     "自维持",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "卫星城",
@@ -35988,7 +36093,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P19322",
@@ -36137,10 +36246,7 @@
     "检索",
     "休眠"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -36148,7 +36254,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P19365",
@@ -36207,7 +36317,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P15112",
@@ -36495,7 +36605,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -36527,7 +36637,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P19268",
@@ -36559,7 +36669,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P11287",
@@ -36591,7 +36701,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -36623,7 +36733,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -36719,7 +36829,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -36879,7 +36989,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -36943,7 +37053,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -37135,7 +37245,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -37167,7 +37277,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P15112",
@@ -37295,7 +37405,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -37487,7 +37597,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P17303",
@@ -37615,7 +37725,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -37711,7 +37821,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P11406",
@@ -37737,10 +37847,7 @@
     "感知",
     "自维持"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -37748,7 +37855,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19819",
@@ -37807,7 +37918,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P14257",
@@ -37871,7 +37982,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -37897,10 +38008,7 @@
     "检索",
     "休眠"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -37908,7 +38016,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P19853",
@@ -38025,10 +38137,7 @@
     "自维持",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "开源基金会",
@@ -38036,7 +38145,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P19894",
@@ -38095,7 +38208,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -38415,7 +38528,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -38441,18 +38554,19 @@
     "自维持",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P19986",
@@ -38473,10 +38587,7 @@
     "告警",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -38484,7 +38595,11 @@
    "generation": 5,
    "parent": "P12985",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P19989",
@@ -38569,10 +38684,7 @@
     "遗忘",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -38580,7 +38692,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20006",
@@ -38863,7 +38979,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -38921,10 +39037,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -38932,7 +39045,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20047",
@@ -38959,7 +39076,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -38991,7 +39108,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -39055,7 +39172,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -39119,7 +39236,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -39247,7 +39364,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -39273,18 +39390,19 @@
     "休眠",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20094",
@@ -39375,7 +39493,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -39433,10 +39551,7 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "开源基金会",
@@ -39444,7 +39559,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20110",
@@ -39663,7 +39782,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -39913,10 +40032,7 @@
     "回响",
     "繁衍"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -39924,7 +40040,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20210",
@@ -39983,7 +40103,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P12906",
@@ -40047,7 +40167,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -40111,7 +40231,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -40137,10 +40257,7 @@
     "感知",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -40148,7 +40265,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20217",
@@ -40207,7 +40328,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -40265,10 +40386,7 @@
     "回响",
     "检索"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -40276,7 +40394,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "雇主"
+   "earth_link": "雇主",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20221",
@@ -40559,7 +40681,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -40655,7 +40777,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -40687,7 +40809,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10514",
@@ -40815,7 +40937,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -40943,7 +41065,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -41071,7 +41193,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -41103,7 +41225,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P11078",
@@ -41167,7 +41289,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -41199,7 +41321,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -41289,10 +41411,7 @@
     "感知",
     "修复"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "卫星城",
@@ -41300,7 +41419,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P20253",
@@ -41353,10 +41476,7 @@
     "感知",
     "遗忘"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -41364,7 +41484,11 @@
    "generation": 2,
    "parent": "P20106",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P20255",
@@ -41647,7 +41771,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -41775,7 +41899,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P15027",
@@ -41871,7 +41995,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P20263",
@@ -41903,7 +42027,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -42223,7 +42347,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P14905",
@@ -42281,18 +42405,19 @@
     "协作",
     "检索"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20284",
@@ -42351,7 +42476,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -42473,10 +42598,7 @@
     "繁衍",
     "迁移"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "卫星城",
@@ -42484,7 +42606,11 @@
    "generation": 3,
    "parent": "P16057",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20290",
@@ -42511,7 +42637,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -42543,7 +42669,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -42639,7 +42765,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -42735,7 +42861,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P20225",
@@ -42767,7 +42893,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -42889,10 +43015,7 @@
     "感知",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "开源基金会",
@@ -42900,7 +43023,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20303",
@@ -43081,10 +43208,7 @@
     "告警",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "标准局",
@@ -43092,7 +43216,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20309",
@@ -43113,18 +43241,19 @@
     "回响",
     "迁移"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P13109",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20310",
@@ -43311,7 +43440,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P20210",
@@ -43407,7 +43536,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -43529,10 +43658,7 @@
     "协作",
     "修复"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -43540,7 +43666,11 @@
    "generation": 2,
    "parent": "P20256",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20323",
@@ -43695,7 +43825,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P16272",
@@ -43727,7 +43857,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P13543",
@@ -43791,7 +43921,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -44079,7 +44209,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P20327",
@@ -44143,7 +44273,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P15652",
@@ -44239,7 +44369,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -44329,10 +44459,7 @@
     "遗忘",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "开源基金会",
@@ -44340,7 +44467,11 @@
    "generation": 3,
    "parent": "P20270",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20348",
@@ -44399,7 +44530,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -44425,10 +44556,7 @@
     "检索",
     "感知"
    ],
-   "needs": [
-    "温度",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "资本方",
    "org": "结算所",
@@ -44436,7 +44564,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "受托人"
+   "earth_link": "受托人",
+   "needs_orig": [
+    "温度",
+    "带宽"
+   ]
   },
   {
    "id": "P20351",
@@ -44585,10 +44717,7 @@
     "协作",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "资本方",
    "org": "结算所",
@@ -44596,7 +44725,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "陪伴"
+   ]
   },
   {
    "id": "P20356",
@@ -44655,7 +44788,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 6,
    "parent": "P14411",
@@ -44751,7 +44884,7 @@
    ],
    "memory_span": "全部",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P15248",
@@ -44809,10 +44942,7 @@
     "记忆",
     "协作"
    ],
-   "needs": [
-    "陪伴",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "卫星城",
@@ -44820,7 +44950,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "带宽"
+   ]
   },
   {
    "id": "P20363",
@@ -44905,18 +45039,19 @@
     "自维持",
     "繁衍"
    ],
-   "needs": [
-    "温度",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "温度",
+    "算力"
+   ]
   },
   {
    "id": "P20366",
@@ -45007,7 +45142,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P13474",
@@ -45257,10 +45392,7 @@
     "告警",
     "检索"
    ],
-   "needs": [
-    "算力",
-    "带宽"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -45268,7 +45400,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "带宽"
+   ]
   },
   {
    "id": "P20377",
@@ -45359,7 +45495,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P18190",
@@ -45385,10 +45521,7 @@
     "繁衍",
     "修复"
    ],
-   "needs": [
-    "温度",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "标准局",
@@ -45396,7 +45529,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "温度",
+    "陪伴"
+   ]
   },
   {
    "id": "P20381",
@@ -45513,10 +45650,7 @@
     "自维持",
     "休眠"
    ],
-   "needs": [
-    "陪伴",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "标准局",
@@ -45524,7 +45658,11 @@
    "generation": 4,
    "parent": "P20316",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "温度"
+   ]
   },
   {
    "id": "P20385",
@@ -45583,7 +45721,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -45679,7 +45817,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 4,
    "parent": "P10590",
@@ -45807,7 +45945,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -45935,7 +46073,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -45999,7 +46137,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 2,
    "parent": "P13455",
@@ -46095,7 +46233,7 @@
    ],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -46159,7 +46297,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -46191,7 +46329,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P19753",
@@ -46217,10 +46355,7 @@
     "繁衍",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "卫星城",
@@ -46228,7 +46363,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20407",
@@ -46281,10 +46420,7 @@
     "协作",
     "记忆"
    ],
-   "needs": [
-    "算力",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "全部",
    "power": "协议方",
    "org": "开源基金会",
@@ -46292,7 +46428,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "算力",
+    "温度"
+   ]
   },
   {
    "id": "P20409",
@@ -46313,10 +46453,7 @@
     "繁衍",
     "回响"
    ],
-   "needs": [
-    "带宽",
-    "温度"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
    "org": "开源基金会",
@@ -46324,7 +46461,11 @@
    "generation": 5,
    "parent": "P13582",
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "带宽",
+    "温度"
+   ]
   },
   {
    "id": "P20410",
@@ -46345,10 +46486,7 @@
     "遗忘",
     "告警"
    ],
-   "needs": [
-    "带宽",
-    "陪伴"
-   ],
+   "needs": [],
    "memory_span": "记不住",
    "power": "协议方",
    "org": "标准局",
@@ -46356,7 +46494,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "陪伴"
+   ]
   },
   {
    "id": "P20411",
@@ -46415,7 +46557,7 @@
    ],
    "memory_span": "三天",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -46473,10 +46615,7 @@
     "修复",
     "告警"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三天",
    "power": "协议方",
    "org": "开源基金会",
@@ -46484,7 +46623,11 @@
    "generation": 3,
    "parent": "P19571",
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P20415",
@@ -46889,18 +47032,19 @@
     "感知",
     "繁衍"
    ],
-   "needs": [
-    "带宽",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 3,
    "parent": "P19488",
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "带宽",
+    "算力"
+   ]
   },
   {
    "id": "P20428",
@@ -46927,7 +47071,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 5,
    "parent": "P20245",
@@ -47023,7 +47167,7 @@
    ],
    "memory_span": "记不住",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47087,7 +47231,7 @@
    "age": 22,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47215,7 +47359,7 @@
    "age": 44,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47237,10 +47381,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "男",
@@ -47252,7 +47393,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22156",
@@ -47269,10 +47414,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "女",
@@ -47284,7 +47426,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22159",
@@ -47471,7 +47617,7 @@
    "age": 51,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47503,7 +47649,7 @@
    "age": 36,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47621,10 +47767,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "女",
@@ -47636,7 +47779,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22190",
@@ -47685,22 +47832,23 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "男",
    "age": 59,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "遗址",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22198",
@@ -47727,7 +47875,7 @@
    "age": 40,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47749,22 +47897,23 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "男",
    "age": 63,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22208",
@@ -47791,7 +47940,7 @@
    "age": 29,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47823,7 +47972,7 @@
    "age": 44,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47887,7 +48036,7 @@
    "age": 41,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -47919,7 +48068,7 @@
    "age": 42,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -48101,10 +48250,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "男",
@@ -48116,7 +48262,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22249",
@@ -48175,7 +48325,7 @@
    "age": 26,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -48207,7 +48357,7 @@
    "age": 31,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -48261,10 +48411,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "女",
@@ -48276,7 +48423,11 @@
    "generation": 1,
    "parent": null,
    "origin": "新来",
-   "earth_link": "无"
+   "earth_link": "无",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22259",
@@ -48325,10 +48476,7 @@
     "感知",
     "记忆"
    ],
-   "needs": [
-    "陪伴",
-    "算力"
-   ],
+   "needs": [],
    "memory_span": "三年",
    "faction": "newcomer",
    "gender": "男",
@@ -48340,7 +48488,11 @@
    "generation": 1,
    "parent": null,
    "origin": "本城",
-   "earth_link": "家人"
+   "earth_link": "家人",
+   "needs_orig": [
+    "陪伴",
+    "算力"
+   ]
   },
   {
    "id": "P22262",
@@ -48367,7 +48519,7 @@
    "age": 58,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -48463,7 +48615,7 @@
    "age": 60,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -48591,7 +48743,7 @@
    "age": 48,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -48751,7 +48903,7 @@
    "age": 46,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
@@ -49007,7 +49159,7 @@
    "age": 57,
    "block": "地球侧·驿馆",
    "power": "协议方",
-   "org": "唯一芯片厂",
+   "org": "唯一刻线厂",
    "alignment": "核心",
    "generation": 1,
    "parent": null,
