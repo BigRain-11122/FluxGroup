@@ -45,6 +45,12 @@ def snap_length(seconds, fps=24.0):
 
 BUDGET = {"KF": 300, "GATE": 120, "BURN480": 900, "BURN768": 2400, "QC": 300}
 MAX_TRIES = 3
+# Character LoRA follows the row's `char` token; anything unknown falls back to the male lead.
+LORA_BY_CHAR = {"jman": "jman_v4.safetensors", "ljher": "ljher_v1.safetensors"}
+# One pass longer than this (about 10 s at 24 fps) killed ComfyUI three times on this machine (2026-11-02/09).
+MAX_SINGLE_FRAMES = 240
+# kf_gate prints Chinese check names; force UTF-8 on the child's side regardless of who started the loop.
+GATE_ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
 
 # 失败 -> 只改一处（缺陷出生地拦截律：改在出生站，不靠后处理）
 FAIL_ACTIONS = {
@@ -249,7 +255,7 @@ def lora_wf(prompt, seed, char):
     wf["5"]["inputs"]["height"] = 768
     wf["3"]["inputs"]["steps"] = 8
     wf["3"]["inputs"]["cfg"] = 2.0
-    lora = "jman_v4.safetensors"
+    lora = LORA_BY_CHAR.get(char or "jman", LORA_BY_CHAR["jman"])
     wf["90"] = {"class_type": "LoraLoaderModelOnly",
                 "inputs": {"model": ["4", 0], "lora_name": lora, "strength_model": 0.85}}
     wf["3"]["inputs"]["model"] = ["90", 0]
@@ -269,6 +275,26 @@ def save_image(out_info, dest):
     data = urllib.request.urlopen(COMFY + "/view?" + q, timeout=120).read()
     io.open(dest, "wb").write(data)
     return len(data)
+
+
+def block_row(row, reason, detail):
+    """Terminal block: stays BLOCKED until a director ruling; the watchdog never auto-unblocks these rows."""
+    row["block_state"] = row["state"]
+    row["state"] = "BLOCKED"
+    row["block_reason"] = reason
+    row["block_detail"] = detail[:200]
+    log("BLOCKED %s [%s] %s" % (row["id"], reason, detail[:120]))
+
+
+def gate_fails(stdout):
+    """Failing check names from one kf_gate.py row (frame verdict size luma contrast hot warm fails)."""
+    for line in (stdout or "").splitlines():
+        p = line.split()
+        if len(p) >= 7 and p[1] == "PASS":
+            return "ok"
+        if len(p) >= 8 and p[1] == "FAIL":
+            return p[7]
+    return "?"
 
 
 def apply_fix(row, gate_out):
@@ -340,6 +366,8 @@ def tick():
     if st.get("prompt_id"):
         stage = st.get("stage")
         budget = BUDGET.get(stage.split(":")[0], 600)
+        if stage == "BURN480" and any(r["id"] == st.get("shot") and r.get("long_probe") for r in rows):
+            budget = 3600  # a long-take probe runs far past the normal 480 budget
         state, out = poll(st["prompt_id"], max(5, budget - (time.time() - st.get("since", time.time()))))
         if state == "timeout":
             log("STALL %s on %s -> retry" % (stage, st.get("shot")))
@@ -349,8 +377,7 @@ def tick():
                     touched.add(r["id"])
                     r["tries"] = r.get("tries", 0) + 1
                     if r["tries"] >= MAX_TRIES:
-                        r["state"] = "BLOCKED"
-                        log("BLOCKED after %d tries: %s" % (r["tries"], r["id"]))
+                        block_row(r, "STALL", "%s stalled %d times" % (stage, r["tries"]))
             save_queue_merged(rows, touched); save_state(st); return
         shot = st["shot"]
         row = next((r for r in rows if r["id"] == shot), None)
@@ -375,6 +402,8 @@ def tick():
             if not vids:
                 row["tries"] = row.get("tries", 0) + 1
                 log("BURN no video output %s (try %d)" % (shot, row["tries"]))
+                if row["tries"] >= MAX_TRIES:
+                    block_row(row, "BURN", "no video output; comfy status=%s" % stt.get("status_str"))
             else:
                 v = vids[0]
                 q = urllib.parse.urlencode({"filename": v["filename"], "subfolder": v.get("subfolder", ""),
@@ -382,6 +411,9 @@ def tick():
                 data = urllib.request.urlopen(COMFY + "/view?" + q, timeout=600).read()
                 if len(data) < 60000:
                     row["tries"] = row.get("tries", 0) + 1
+                    log("BURN tiny clip %s (try %d)" % (shot, row["tries"]))
+                    if row["tries"] >= MAX_TRIES:
+                        block_row(row, "BURN", "clip under 60KB x%d" % row["tries"])
                 else:
                     suffix = "480" if stage == "BURN480" else "768"
                     dest = os.path.join(CLIPS, "%s_%s.mp4" % (shot, suffix))
@@ -415,9 +447,11 @@ def tick():
         pa = os.path.join(KF, "%s_A.png" % shot); pb = os.path.join(KF, "%s_B.png" % shot)
         kind = row.get("gate_type") or ("face" if row["engine"] == "lora" else "light")
         r = subprocess.run([sys.executable, "-u", os.path.join(ROOT, "Tools", "selfmedia", "kf_gate.py"),
-                            "--file", pa, "--type", kind], capture_output=True, text=True, encoding="utf-8", errors="replace")
+                            "--file", pa, "--type", kind], capture_output=True, text=True, encoding="utf-8",
+                            errors="replace", env=GATE_ENV)
         r2 = subprocess.run([sys.executable, "-u", os.path.join(ROOT, "Tools", "selfmedia", "kf_gate.py"),
-                             "--file", pb, "--type", kind], capture_output=True, text=True, encoding="utf-8", errors="replace")
+                             "--file", pb, "--type", kind], capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", env=GATE_ENV)
         ok = (r.returncode == 0 and r2.returncode == 0)
         with io.open(CYCLE_LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps({"ts": time.strftime("%F %T"), "event": "KF_GATE", "shot": shot, "pass": ok,
@@ -427,13 +461,22 @@ def tick():
             row["state"] = "BURN480"; log("KF_GATE PASS %s -> BURN480" % shot)
         else:
             row["tries"] = row.get("tries", 0) + 1
-            fixed = apply_fix(row, (r.stdout or "") + (r2.stdout or ""))
-            log("KF_GATE FAIL %s (try %d) fix=%s" % (shot, row["tries"], "yes" if fixed else "none"))
+            # FAIL_ACTIONS describes the amber-on-black look; on 2026-12-03 those lines rewrote three shots
+            # (river glints, street lamps, cold-grey dawn) toward "smaller flame / amber cast". Rewriting the prompt
+            # is opt-in per row (auto_fix); a persistent gate failure goes to the director with its failing checks.
+            if row.get("auto_fix"):
+                apply_fix(row, (r.stdout or "") + (r2.stdout or ""))
+            detail = "A:%s B:%s ruler=%s" % (gate_fails(r.stdout), gate_fails(r2.stdout), kind)
+            log("KF_GATE FAIL %s (try %d) %s" % (shot, row["tries"], detail))
             if row["tries"] >= MAX_TRIES:
-                row["state"] = "BLOCKED"
+                block_row(row, "KF_GATE", detail)
             else:
                 row["state"] = "NEW"
     elif state in ("BURN480", "BURN768"):
+        frames = snap_length(row.get("dur", 3.81))
+        if frames > MAX_SINGLE_FRAMES and not (state == "BURN480" and row.get("long_probe")):
+            block_row(row, "LONG_SHOT", "%d frames > %d: split into shorter segments before burning" % (frames, MAX_SINGLE_FRAMES))
+            save_queue_merged(rows, touched); save_state(st); return
         wf = json.load(io.open(os.path.join(JAY, "local-i2v", "wf_h3_i2v_768p_int8.json"), encoding="utf-8"))
         wf["1"]["inputs"]["unet_name"] = "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
         wf["2"]["inputs"]["lora_name"] = "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
@@ -482,7 +525,13 @@ def tick():
                                capture_output=True, text=True, encoding="utf-8", errors="replace")
             ok = (r.returncode == 0)
             log("TAILFRAME %s: %s" % (shot, (r.stdout or "").strip()[-120:]))
-        row["state"] = "DONE" if ok else "BURN768"
+        if ok:
+            row["state"] = "DONE"
+        else:
+            row["qc_fails"] = row.get("qc_fails", 0) + 1
+            row["state"] = "BURN768"
+            if row["qc_fails"] >= 2:
+                block_row(row, "TAILFRAME", "last frame missed the B keyframe %d times" % row["qc_fails"])
         if ok:
             st["cycle"] = st.get("cycle", 0) + 1
             with io.open(CYCLE_LOG, "a", encoding="utf-8") as f:
@@ -532,7 +581,8 @@ def status():
         len(rows), sum(1 for r in rows if r["state"] == "DONE"),
         sum(1 for r in rows if r["state"] == "BLOCKED"), st.get("shot"), st.get("stage")))
     for r in rows:
-        print("  %-5s %-12s tries=%d  %s" % (r["id"], r["state"], r.get("tries", 0), r["lyric"][:18]))
+        note = ("  [%s] %s" % (r["block_reason"], r.get("block_detail", "")[:70])) if r.get("block_reason") else ""
+        print("  %-5s %-12s tries=%d  %s%s" % (r["id"], r["state"], r.get("tries", 0), r["lyric"][:18], note))
 
 
 def daemon(hours=12, poll=8):

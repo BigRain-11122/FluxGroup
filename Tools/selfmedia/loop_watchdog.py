@@ -10,7 +10,7 @@
   R1 心跳过期（>180s）且有活      -> 杀掉僵死 worker，重起 sweep
   R2 GPU 空转（<15%）且有待烧活   -> 无 worker 则起；有 worker 无 ComfyUI 活则重启 worker
   R3 ComfyUI 队列空 + 有待办        -> 主动 poke 一次 sweep（补队列）
-  R4 BLOCKED 行 >0 且 >30min        -> 自动解封一次（带 FAIL_ACTIONS 的修正）
+  R4 BLOCKED 行（无 block_reason 的瞬态失败）-> 原阶段纯重试，每行最多 2 次；带 block_reason 的等导演裁决
   R5 队列空且无可推进               -> refill；refill 也空 -> 记 PRODUCER-VIOLATION
   R6 显存塌到 <4GB 且有待烧活       -> 记 MODEL-EVICT（诊断用，不重启，避免打断在飞任务）
 """
@@ -128,6 +128,29 @@ def start_daemon():
                      stdout=io.open(r"K:\Fluxgroup\.codely-cli\mv-loop-daemon.out.log", "a", encoding="utf-8"),
                      stderr=io.open(r"K:\Fluxgroup\.codely-cli\mv-loop-daemon.err.log", "a", encoding="utf-8"))
 
+def r4_auto_unblock(m0):
+    """Transient failures only. Rows carrying a block_reason wait for a director ruling and are never auto-unblocked.
+
+    A plain retry keeps the stage the row was blocked at (the prompt is never rewritten) and is capped at two per row.
+    The queue write needs the loop lock; busy means the engine is inside a tick, so this round yields.
+    """
+    rows = load_q()
+    todo = [r for r in rows if r["state"] == "BLOCKED" and not r.get("block_reason") and (r.get("unblocks") or 0) < 2]
+    if not todo or not loop_lock():
+        return
+    try:
+        rows = load_q()
+        for r in rows:
+            if r["state"] == "BLOCKED" and not r.get("block_reason") and (r.get("unblocks") or 0) < 2:
+                r["unblocks"] = (r.get("unblocks") or 0) + 1
+                r["state"] = r.get("block_state") if r.get("block_state") not in (None, "BLOCKED") else "NEW"
+                r["tries"] = 0
+                rec("R4", "unblock", "plain retry %d/2 for %s at %s (no prompt rewrite)" % (r["unblocks"], r["id"], r["state"]), m0, m0)
+        save_q(rows)
+    finally:
+        loop_unlock()
+
+
 def actionable(rows):
     return [r for r in rows if r["state"] not in ("DONE",)]
 
@@ -162,22 +185,7 @@ def main():
             rec("R5b", "escalate", "PRODUCER-VIOLATION: 无新镜头设计可补", m0, m1)
         return
 
-    # R4 auto-unblock: queue writes need the loop lock (busy = the engine is inside a tick, retry next round).
-    if any(r["state"] == "BLOCKED" for r in rows):
-        if loop_lock():
-            try:
-                rows = load_q()
-                for r in rows:
-                    if r["state"] == "BLOCKED":
-                        r["state"] = "NEW"; r["tries"] = 0
-                        r["kfA"] = r.get("kfA", "") + " smaller flame, tighter light pool, most of the frame in shadow"
-                        r["kfB"] = r.get("kfB", "") + " smaller flame, tighter light pool, most of the frame in shadow"
-                        rec("R4", "unblock", "auto-unblock %s with tighter-light fix" % r["id"], m0, m0)
-                save_q(rows)
-            finally:
-                loop_unlock()
-        else:
-            rec("R4", "wait", "BLOCKED rows present but loop lock busy -> retry next round", m0, m0)
+    r4_auto_unblock(m0)
 
     # R1 心跳过期
     if (m0["hb_age"] or 0) > 180:
