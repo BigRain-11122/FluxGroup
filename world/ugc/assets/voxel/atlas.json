@@ -4,7 +4,7 @@
   "width": 2048,
   "height": 1024,
   "pixelsPerUnit": 64,
-  "note": "spritePixelsToUnits=64 ⇔ 32px/m × 2m/格",
+  "note": "spritePixelsToUnits=64（96 = 96px/m，4K 街区档 1.52× 过采样）",
   "items": [
     {
       "id": "res-01",

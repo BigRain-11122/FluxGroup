@@ -12,9 +12,9 @@
 
 /** 体素边长（米） */
 export const VOXEL_M = 0.5;
-/** 出图像素密度：32px/m ⇔ 1 格（2m）= 64px */
+/** 出图像素密度：32px/m（PPU 以 2m 格为单位：PPU=64 ⇔ 32px/m；96px/m 需 PPU=192，见 ASSET-SPEC §九） */
 export const PX_PER_M = 32;
-/** 团结 spritePixelsToUnits：1 格 = 64px */
+/** 团结 spritePixelsToUnits：64 = 每格 2m 64px（=32px/m）。改 96px/m 须 PPU=192 并同步相机与美术表 */
 export const PPU = 64;
 
 /* ── 调色板（硅基都市：低饱和 + 一处冷色自发光） ── */
@@ -199,8 +199,12 @@ export function artTable(models = MODELS) {
  * 图集排布：4 列封顶，行数随件数上涨（加模型只涨行，不改坐标公式）
  * @returns {{ cols:number, rows:number, cell:number, width:number, height:number }}
  */
-export function atlasLayout(count, cell = 512) {
-  const cols = Math.min(4, Math.max(1, count));
+export function atlasLayout(count, cell = 512, maxSize = 4096) {
+  // 列数同时受"正方形倾向"和"单边 ≤ maxSize"约束：cell=1152 时最多 3 列（3456），
+  // 否则会生成 4608 宽图集，Unity 的 maxTextureSize(4096) 会把它压回去 —— 4K 上直接变糊。
+  const maxCols = Math.max(1, Math.floor(maxSize / cell));
+  // 原规则「最多 4 列」保留；再按单边 ≤ maxSize 收口（cell=1152 时最多 3 列）
+  const cols = Math.max(1, Math.min(4, count, maxCols));
   const rows = Math.max(1, Math.ceil(count / cols));
   return { cols, rows, cell, width: cols * cell, height: rows * cell };
 }
@@ -209,7 +213,7 @@ export function atlasLayout(count, cell = 512) {
  * atlas.json 全量清单（生成器与单测的唯一来源）
  * @returns {{ schema:string, cell:number, width:number, height:number, pixelsPerUnit:number, note:string, items:Array }}
  */
-export function atlasManifest(models = MODELS, cell = 512) {
+export function atlasManifest(models = MODELS, cell = 512, pixelsPerUnit = PPU) {
   const layout = atlasLayout(models.length, cell);
   const items = models.map((m, i) => ({
     id: m.id,
@@ -228,8 +232,8 @@ export function atlasManifest(models = MODELS, cell = 512) {
     cell,
     width: layout.width,
     height: layout.height,
-    pixelsPerUnit: PPU,
-    note: 'spritePixelsToUnits=64 ⇔ 32px/m × 2m/格',
+    pixelsPerUnit,
+    note: `spritePixelsToUnits=${pixelsPerUnit}（96 = 96px/m，4K 街区档 1.52× 过采样）`,
     items,
   };
 }

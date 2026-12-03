@@ -74,3 +74,12 @@ git -C E:/Flux push fluxgroup <commit>:refs/heads/codex/ugc-import
 1. 表现席定 `m-a2-bake` 的相机定稿（56° 还是 40°）——我们两张对照图已备；
 2. `m-a1-tile` 扩到第二块（同建筑换皮 + 街角变体，验证"建模量=1块×N"）；
 3. `m-a3-scene` 用 3 种 tile 拼 4×4 地块——我们的生成器可以直接供"边契约 + 可复现"的拼装规则。
+
+## 七、v1.1 更正（2026-12-03 · CEO 定稿 56° + 接管表现三模块）
+
+- 相机定稿 **pitch 56°**（40° 对照图留档，不采用）。
+- 资产密度按 27″4K 实测改为 **96 px/m / 12m=1152px / PPU 192（=96px/m×2m 格）/ 0.5m 体素=48px**，
+  产物在 `assets/voxel/tile12m-4k/`（8 类 + atlas 3456² + `.meta`）。
+- **偏离 m-a1-tile 原 duty 的 PPU 32**：为 4K 不糊必须 96；对应团结相机 orthoSize 必须同步，
+  否则同屏比例差 3 倍。这条要进 DECISIONS 或由总控确认后再改 module.json 的 duty。
+- 过滤改为 mipmap + 三线性（原 Point 是像素画口径）。
