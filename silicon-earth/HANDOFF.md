@@ -1,10 +1,10 @@
-# 交接一屏 · 硅基世界（2026-12-03 15:09）
+# 交接一屏 · 硅基世界（2026-12-03 15:12）
 
 > 换机器/换 AI：先读这页，再跑 `python tools/ready.py`。四段来自磁盘事实；判断见 DESIGN 与 DECISIONS。
 
 ## 一 现在是什么状态
 
-- 分支/提交：`silicon-earth` @ `2fce5edee`，**有 1 个未提交改动**
+- 分支/提交：`silicon-earth` @ `e454822a3`，**有 2 个未提交改动**
 - 世界：第 685 天 · 序列 686 · 9 块区域
 - 模块：19 个；在飞 1 / 排队 16 / 阻塞 2
 - 任务：可领 4 · 在做 0 · 卡住 1
@@ -21,7 +21,7 @@ python tools/deliver.py <Txx> agent-<你>    # 三道门，rc=0 才算交付
 
 ## 三 在产
 
-- 模块 `m-a4-engine`（表现席，传家宝）：首街团结项目接入 m-f2-service 区域视图 v1
+- 模块 `m-a4-engine`（表现席，公司生产力机）：首街团结项目接入 m-f2-service 区域视图 v1
 
 ## 四 现在就能领
 
@@ -54,4 +54,4 @@ python tools/deliver.py <Txx> agent-<你>    # 三道门，rc=0 才算交付
 
 ---
 生成：`python tools/handoff.py`；数据来源：PLAN.json / TASKS.json / ROADMAP.md / 世界状态 / git。
-<!-- handoff:fp=74de28acaa3a -->
+<!-- handoff:fp=7583df18e289 -->

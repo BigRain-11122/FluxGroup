@@ -134,6 +134,12 @@ def main(task_id, agent):
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, tp)
+        # 交付即交接：刷新交接页，让下一台机器/下一个 AI 读到的是当前事实
+        try:
+            subprocess.run([PY, os.path.join(ROOT, "tools", "handoff.py")],
+                           cwd=ROOT, capture_output=True, text=True)
+        except Exception:
+            pass
         say(f"✓ {task_id} 交付通过：改动 {len(touched)} 个文件，verify rc=0，状态 done")
         return 0
 

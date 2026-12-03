@@ -25,7 +25,7 @@
   ],
   "modules": [
     {
-      "id": "m-a4-engine", "owner": "表现席", "machine": "传家宝",
+      "id": "m-a4-engine", "owner": "表现席", "machine": "公司生产力机",
       "state": "in_flight", "order": 1, "depends_on": [],
       "deliverable": "首街团结项目接入 m-f2-service 区域视图 v1",
       "acceptance": "显示真实日期、区域名和状态；拒绝损坏或未知版本输入；可重建 Windows 包"
