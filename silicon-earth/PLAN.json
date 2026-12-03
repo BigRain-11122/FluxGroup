@@ -38,19 +38,19 @@
     },
     {
       "id": "m-w2-clock", "owner": "世界席", "machine": "公司生产力机",
-      "state": "in_flight", "order": 1, "depends_on": [],
+      "state": "queued", "order": 1, "depends_on": [],
       "deliverable": "一天一推进保持绿；把「一天一条」升级为「八拍一日」的设计稿",
       "acceptance": "validate 全绿；推进不重写同一天"
     },
     {
       "id": "m-f4-qa", "owner": "平台席", "machine": "MacBook",
-      "state": "in_flight", "order": 1, "depends_on": [],
+      "state": "queued", "order": 1, "depends_on": [],
       "deliverable": "负控自测：5 个坏样本必须逐个被 validate 拒绝（T01）",
       "acceptance": "坏样本全拒 + 干净副本全过"
     },
     {
       "id": "m-b4-billing", "owner": "生意席", "machine": "小钢炮",
-      "state": "in_flight", "order": 1, "depends_on": [],
+      "state": "queued", "order": 1, "depends_on": [],
       "deliverable": "「看免费、动收费」的分界线成文，接 BigDomain 三红线",
       "acceptance": "能说清哪一类动作收钱、收多少、不收什么"
     },

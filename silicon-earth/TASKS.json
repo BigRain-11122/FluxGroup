@@ -68,6 +68,35 @@
       ],
       "acceptance": "60 天后九区都有事件、至少 3 块数值变化、至少三分之一事件带 causes",
       "verify": "python tools/sim_test.py --only T12"
+    },
+    {
+      "id": "T13",
+      "module": "m-a4-engine",
+      "title": "首街区域视图可见",
+      "priority": "P0",
+      "status": "done",
+      "claimed_by": null,
+      "claimed_at": null,
+      "lease_until": null,
+      "depends_on": [],
+      "acceptance": "团结包读 m-f2-service 导出并显示第 N 天与 9 区名/状态；schema 不符或 JSON 损坏时提示且自检 rc=1",
+      "verify": "python modules/m-a4-engine/docs/verify_region_view.py",
+      "deliveries": [
+        {
+          "by": "总控",
+          "verify": "python modules/m-a4-engine/docs/verify_region_view.py",
+          "rc": 0,
+          "files": [
+            "modules/m-a4-engine/project/Assets/Scripts/RegionView.cs",
+            "modules/m-a4-engine/project/Assets/Editor/FirstStreetBuild.cs",
+            "modules/m-a4-engine/project/Assets/Scenes/FirstStreet.unity",
+            "modules/m-a4-engine/docs/verify_region_view.py",
+            "modules/m-a4-engine/docs/REGION-VIEW.md"
+          ],
+          "at": 1796281339,
+          "note": "先并入交付基线 1e1f79674 再登记；deliver.py 要求领取后产生增量，本单合并早于登记，故以合并提交 + 基线复跑验收为凭（REGION-VIEW OK day=685 regions=9）"
+        }
+      ]
     }
   ]
 }

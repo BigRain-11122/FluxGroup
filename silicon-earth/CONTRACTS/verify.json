@@ -5,6 +5,7 @@
     "T02": "python tools/sim_test.py --only T4",
     "T03": "python tools/sim_test.py --only T5",
     "T11": "python tools/sim_test.py --only T8",
+    "T13": "python modules/m-a4-engine/docs/verify_region_view.py",
     "T12": "python tools/sim_test.py --only T12",
     "T06": "python modules/m-r2-translate/check.py",
     "T05": "python modules/m-v3-interact/check.py",
