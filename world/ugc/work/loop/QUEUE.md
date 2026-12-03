@@ -594,3 +594,14 @@
 - 测试：`test/unit/origin-unique.mjs`（新）4 组约 60 条断言（几何纯函数边界、三型判据与对称/纯函数/健壮、引擎接线 + 既有 join 好例零误报 + 32×32 全网格 1984 对邻接零误报、契约/挂载/归档）
 - 契约：`plot.schema.json` / `assets.registry.json` 零改动（origin 的 `multipleOf: 64` 与必填十项原样）；`rules/` 既有四件、`tools/judge.mjs`、`test/run-tests.mjs`、`test/run-all.mjs`、`test/contract-baseline.json` 零改动；M43 状态待 judge PASS 后由自动席翻 done
 - 待办：新增单测后需跑 `node tools/verify-pin.mjs --update` 重钉判据（本会话禁 shell，未执行，与 M18–M42 同态）
+
+## 阶段七：对齐 silicon-earth（2026-12-03 排·三席群审后）
+
+| ID | 模块 | 依赖 | 状态 | 验收标准 |
+|---|---|---|---|---|
+| M52 | 一件打通：维修店 96px/m 导出 + 三字段 + 1:1 对齐 | M37 | done | 出 384px 精灵(4m@96px/m)、meta PPU192、block.json 含 facing/edges/unit；1.0× 与 0.75× 各一张不糊 |
+| M53 | 契约：world.units.json + flux.block/1 schema + validate | M42 | todo | 单位可配置；block 校验器拒绝悬挑/缺字段；3 条坏例变红 |
+| M54 | 图集：全量回填三字段 + 按真实 bbox 打包 | M52 | todo | 1×1 道具不再占整格；打包率≥60%；atlas.json 每项含 facing/edges/unit |
+| M55 | 编辑器：画布改 12m tile + 边契约改 socket | M53 | todo | 32/8 硬编码消失；四边契约由 socket 互补判定；旧用例参数化后全绿 |
+| M56 | 生成器：tile 拼装 + socket 校验 + LOD 降采样 | M53 | todo | 生成 4×4 tile 街区零冲突；LOD 48→24→12 整数重渲染 |
+| M57 | 测试：参数化 64m/2m 断言 + 新增五类断言 | M53 | todo | 全量绿；新增 block/socket/接缝像素差/打包率/4K 密度断言 |
