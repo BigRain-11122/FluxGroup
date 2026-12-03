@@ -55,7 +55,7 @@
                         {
                             "id":  "E5-ds-d085",
                             "note":  "换底模 DreamShaper 8，重绘 0.85",
-                            "status":  "todo",
+                            "status":  "done",
                             "args":  [
                                          "--batch",
                                          "asset.prompts.json",
@@ -73,7 +73,9 @@
                                          "tmp\\sd\\gb\\ctl",
                                          "--denoise",
                                          "0.85"
-                                     ]
+                                     ],
+                            "at":  "2026-12-03 23:53",
+                            "result":  "4 张 · 背景洁净 4/4 · 单物体 4/4 · 29s"
                         },
                         {
                             "id":  "E8-all-d085",
