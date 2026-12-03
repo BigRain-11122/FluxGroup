@@ -1,28 +1,96 @@
 using System;
+using System.Diagnostics;
 using System.IO;
+using System.Text;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public static class FirstStreetBuild
 {
     private const string TilePath = "Assets/Art/Tiles/tile-12m-001.png";
     private const string ScenePath = "Assets/Scenes/FirstStreet.unity";
+    private const string OutputPath = "Build/Windows/SiliconEarth.exe";
+    private const string ExporterRelative = "../../m-f2-service/src/region_view.py";
+    private const string RegionViewFile = "region-view.json";
     private const float TileSize = 12f;
 
     [MenuItem("Silicon Earth/Build First Street for Windows")]
     public static void BuildWindows()
     {
+        string regionJson = ExportRegionView();
         CreateScene();
-        const string output = "Build/Windows/SiliconEarth.exe";
-        Directory.CreateDirectory(Path.GetDirectoryName(output));
+
+        Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
         BuildReport report = BuildPipeline.BuildPlayer(
-            new[] { ScenePath }, output, BuildTarget.StandaloneWindows64, BuildOptions.StrictMode);
+            new[] { ScenePath }, OutputPath, BuildTarget.StandaloneWindows64, BuildOptions.StrictMode);
         if (report.summary.result != BuildResult.Succeeded)
             throw new BuildFailedException($"First Street build failed: {report.summary.result}");
-        Debug.Log($"First Street Windows build: {output}");
+
+        string copy = Path.Combine(Path.GetDirectoryName(OutputPath), RegionViewFile);
+        File.WriteAllText(copy, regionJson, new UTF8Encoding(false));
+        Debug.Log($"First Street Windows build: {OutputPath} (region view: {copy})");
+    }
+
+    /// Runs the world exporter and rejects the build when the snapshot does not match the client contract.
+    private static string ExportRegionView()
+    {
+        string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        string exporter = Path.GetFullPath(Path.Combine(projectRoot, ExporterRelative));
+        if (!File.Exists(exporter))
+            throw new BuildFailedException($"Missing region exporter: {exporter}");
+
+        string json = RunExporter("python", exporter);
+        if (json == null) json = RunExporter("py", exporter);
+        if (json == null)
+            throw new BuildFailedException("Region export failed: python is not available on PATH.");
+
+        RegionViewData view = JsonUtility.FromJson<RegionViewData>(json);
+        if (view == null || view.schema_version != RegionView.ExpectedSchema)
+            throw new BuildFailedException("Region snapshot schema mismatch; the client expects schema 1.");
+        if (view.regions == null || view.regions.Length != RegionView.ExpectedRegions)
+            throw new BuildFailedException($"Region snapshot must contain {RegionView.ExpectedRegions} regions.");
+        if (view.day <= 0)
+            throw new BuildFailedException($"Region snapshot day is invalid: {view.day}.");
+
+        return json;
+    }
+
+    private static string RunExporter(string python, string exporter)
+    {
+        var start = new ProcessStartInfo
+        {
+            FileName = python,
+            Arguments = "\"" + exporter + "\"",
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            CreateNoWindow = true,
+            StandardOutputEncoding = Encoding.UTF8,
+        };
+        try
+        {
+            using (Process process = Process.Start(start))
+            {
+                string output = process.StandardOutput.ReadToEnd();
+                string errors = process.StandardError.ReadToEnd();
+                process.WaitForExit();
+                if (process.ExitCode != 0)
+                    throw new BuildFailedException("Region export failed: " + errors.Trim());
+                return output.Trim();
+            }
+        }
+        catch (BuildFailedException)
+        {
+            throw;
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     private static void CreateScene()
@@ -65,6 +133,8 @@ public static class FirstStreetBuild
         camera.orthographicSize = TileSize / 2 + 2;
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = new Color32(34, 40, 43, 255);
+
+        new GameObject("Region View").AddComponent<RegionView>();
 
         if (!EditorSceneManager.SaveScene(scene, ScenePath))
             throw new BuildFailedException($"Could not save {ScenePath}");
