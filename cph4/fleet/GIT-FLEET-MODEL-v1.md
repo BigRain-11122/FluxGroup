@@ -105,3 +105,21 @@ git config --global user.email "sjs208@qq.com"
 3. **分支回收 40 → 6**（先 bundle 再删）
 
 做完这三件，"提交落错分支""谁推的""为什么 main 落后"这三个问题会从根上消失，剩下的才是真工作量。
+
+---
+
+## 九、实施记录
+
+### 2026-12-03 分支回收（40 → 7）已执行
+
+**安全网**：全仓 `--all` bundle = `D:\FluxGroup-store\backups\fluxgroup-all-20261203.bundle`（4,933 MB / 54 refs，含全部 41 条远端分支）。删除前已确认 bundle 内含每条待删分支的 ref。
+
+**保留 7 条**：`main` · `silicon-earth` · `codex/ugc-import-v2` · `codex/ugc-a1-hd` · `codex/ugc-import` · `codex/region-view-v1` · `work/org-domains`（后 5 条当天仍有提交）。
+
+**删掉 34 条**：`bm-a/pending-*`(6) · `node/*`(3) · `rescue/*` · `mv-v731-rescue` · `machine/*` · `agent/T13-T15` · `bm-a-backup-20261107` · 一次性日期分支等。
+判据：**已合入 main 或独有提交为 0 的直接删；有独有提交的（共 27 条）在全量 bundle 里留底后删**。
+
+**顺带**：本地也清到 5 条（`codex×2` / `main` / `silicon-earth` / `work/resident-boundary-fix`），
+其中 `backup/bm-a-art-20261201`（265 独有提交）先打 `bm-a-art-branch-20261203.bundle`（607 MB）再删。
+
+**剩余待办**：身份统一（当前 6 种 email）、一机一分支绑定（本机仍停在 silicon-earth）。
