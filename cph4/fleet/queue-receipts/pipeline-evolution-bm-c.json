@@ -1,57 +1,49 @@
 {
- "ts": "2026-12-03T10:07:26",
+ "ts": "2026-12-03T16:07:26",
  "node": "bm-c",
  "kind": "pipeline-evolution",
  "cycle": "6h",
  "canon_age_days": {
-  "drama_v3": 10.5,
+  "drama_v3": 10.8,
   "heroine_factory": null,
-  "production_router": 9.5
+  "production_router": 9.7
  },
  "router_signals": {
-  "ts": "2026-12-03T10:05:38",
-  "stalls": [
-   "both-comfy-down"
-  ],
+  "ts": "2026-12-03T16:05:37",
+  "stalls": [],
   "throughput": {
    "pl_ql_last10min": 0
   },
-  "plan": "switch-comfy-guard-revive"
+  "plan": "gpu-mainline"
  },
  "recent_receipts": [
   {
    "file": "autodrive-hb-bm-c.json",
-   "ts": "2026-12-03T10:06:30.247",
+   "ts": "2026-12-03T16:06:30.864",
    "name": null
   },
   {
    "file": "_last_lane_bm-c.json",
-   "ts": "2026-12-03T10:06:30",
+   "ts": "2026-12-03T16:06:30",
    "name": null
   },
   {
    "file": "production-router-bm-c.json",
-   "ts": "2026-12-03T10:05:38",
+   "ts": "2026-12-03T16:05:37",
    "name": null
   },
   {
    "file": "review-feedback-bm-c.json",
-   "ts": "2026-12-03T10:04:58",
+   "ts": "2026-12-03T16:04:58",
    "name": null
   },
   {
    "file": "pipeline-evolution-bm-c.json",
-   "ts": "2026-12-03T04:07:26",
+   "ts": "2026-12-03T10:07:26",
    "name": null
   }
  ],
  "issues": [
-  {
-   "kind": "router-stall",
-   "detail": [
-    "both-comfy-down"
-   ]
-  },
   {
    "kind": "slow-throughput",
    "lane": "pl_ql_last10min",
@@ -59,7 +51,6 @@
   }
  ],
  "proposals": [
-  "[proposal] 产线卡点 ['both-comfy-down']——按 ProductionRouter 备道接续并复盘卡因（工艺/参数/通道）",
   "[proposal] 车道 pl_ql_last10min 出货 0/10min 偏慢——优化等待参数或换更快的生成通道"
  ],
  "note": "observation+proposal only; canon changes go through director/council channel"
