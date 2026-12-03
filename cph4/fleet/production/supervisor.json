@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-04T07:11:57",
+ "ts": "2026-12-04T07:21:57",
  "verdict": "GREEN",
  "paused": false,
- "gpu_util": 7,
- "vram_used_mb": 1882,
+ "gpu_util": 13,
+ "vram_used_mb": 1888,
  "vram_total_mb": 16384,
  "comfy": true,
  "bank": {
@@ -31,14 +31,14 @@
   {
    "seat": "自省员 Bmc-ProdIterate",
    "task": "Bmc-ProdIterate",
-   "last_run_age_s": 7494,
+   "last_run_age_s": 8094,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "引擎守卫 ComfyGuard",
    "task": "FluxGroup-ComfyGuard",
-   "last_run_age_s": 39,
+   "last_run_age_s": 98,
    "state": "OK",
    "result": 0
   },
