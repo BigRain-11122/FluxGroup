@@ -3,6 +3,10 @@
  * 自动判官：跑测试 + 比对契约 + 给判定
  *   node tools/judge.mjs [--json] [--level unit|block|milestone]
  *
+ * 测试判据（M44）：只认 `test/.results.json`（schema `ugc.results/1`），
+ * 不再正则解析 run-all 的中文汇总行。覆盖地板来自 `test/suite-baseline.json`：
+ * 单测文件 / 规则用例按名字逐条比对，少一条 = 有用例被删，判 FAIL（suite-shrunk / suite-cases）。
+ *
  * 契约检查：
  *  - 删除 key / enum 值 → BLOCK
  *  - 资产注册表的 id 被删除 → BLOCK
@@ -13,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { RESULTS_REL, BASELINE_REL, readResults, readBaseline, checkResults } from './judge-results.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -91,12 +96,45 @@ function checkContract() {
 }
 
 function runTests() {
+  const resultsFile = path.join(ROOT, RESULTS_REL);
+  // 先删旧结果：run-all 若提前崩溃，读到的必须是「没有结果」而不是上一轮的绿
+  try { fs.rmSync(resultsFile, { force: true }); } catch { }
+
   const r = spawnSync('node', ['test/run-all.mjs', '--level', levelArg, '--quiet'],
     { cwd: ROOT, encoding: 'utf8', timeout: 300000 });
   const out = ((r.stdout || '') + (r.stderr || '')).trim();
-  const m = out.match(/(\d+)\s*失败/);
-  const failed = m ? Number(m[1]) : -1;
-  return { ok: failed === 0 && /\[/.test(out), failed, out };
+  const read = readResults(resultsFile);
+
+  if (!read.ok) {
+    // readResults 已分型：results-missing / results-corrupt / results-schema / results-groups
+    return {
+      ok: false, code: read.problems[0] || 'results-missing', problems: read.problems,
+      total: 0, pass: 0, fail: -1, unitGroups: 0, cases: 0, failing: [], out,
+    };
+  }
+
+  const base = readBaseline(path.join(ROOT, BASELINE_REL));
+  const check = checkResults(read.results, {
+    level: levelArg,
+    baseline: base.ok ? base.baseline : null,
+    requireBaseline: true,
+  });
+
+  const problems = check.problems.slice();
+  if (r.status !== 0) problems.push('run-all-exit:' + (r.status === null ? 'killed' : r.status));
+
+  return {
+    ok: check.ok && r.status === 0,
+    code: problems[0] || 'ok',
+    problems,
+    total: check.total,
+    pass: check.pass,
+    fail: check.fail,
+    unitGroups: check.unitGroups,
+    cases: check.cases,
+    failing: check.failing,
+    out,
+  };
 }
 
 const contract = checkContract();
@@ -111,12 +149,15 @@ else if (!contract.ok) verdict = 'BLOCK';
 
 if (JSON_OUT) {
   console.log(JSON.stringify({
-    verdict, level: levelArg, testOk: test.ok, failed: test.failed,
+    verdict, level: levelArg, testOk: test.ok, failed: test.fail,
+    testCode: test.code, problems: test.problems,
+    total: test.total, unitGroups: test.unitGroups, cases: test.cases,
     contractOk: contract.ok, removed: contract.removed, added: contract.added, unitFiles
   }));
 } else {
   console.log(`判定 ${verdict}（${levelArg}）`);
-  console.log(`  测试：${test.ok ? '全绿' : '有失败(' + test.failed + ')'}`);
+  console.log(`  测试：${test.ok ? '全绿' : '有失败'} · ${test.total} 组 · 单测 ${test.unitGroups} · 规则用例 ${test.cases}`);
+  if (!test.ok) console.log(`  结果通道：${test.problems.join(', ')}`);
   console.log(`  契约：${contract.ok ? '兼容' : '被破坏 → ' + contract.removed.slice(0, 5).join(', ')}`);
   if (contract.added && contract.added.length) {
     console.log(`  新增契约字段 ${contract.added.length} 个（需确认后更新基线）`);

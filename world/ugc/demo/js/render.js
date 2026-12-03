@@ -3,6 +3,14 @@
   R.cv = null; R.ctx = null; R.dpr = 1;
   R.W = 0; R.H = 0;
 
+  // M23：缺资产不再静默消失——统一走占位件（同尺寸灰盒），保证地块仍可读。
+  function assetView(id) {
+    if (U.assetMap && U.assetMap[id]) return U.assetMap[id];
+    if (!U.plotResilience || typeof U.plotResilience.assetOf !== 'function') return null;
+    const r = U.plotResilience.assetOf({ id: id }, { assets: U.assets || [] });
+    return r && r.ok && r.asset ? r.asset : null;
+  }
+
   /* ───── 相机（RTS 透视：魔兽/星际参数） ───── */
   const cam = U.cam = {
     pitch: 56,          // 俯角（度）——War3 实测 56°
@@ -142,7 +150,7 @@
 
     const items = room.items.slice().sort((a, b) => a.gz - b.gz);
     for (const it of items) {
-      const a = U.assetMap[it.id];
+      const a = assetView(it.id);
       if (!a) continue;
       const x = ox + it.gx * cell, y = oy + it.gz * cell;
       const w = a.w * cell, d = a.d * cell;
@@ -162,7 +170,7 @@
     }
 
     if (s.roomSelected) {
-      const a = U.assetMap[s.roomSelected.id];
+      const a = assetView(s.roomSelected.id);
       if (a) {
         const x = ox + s.roomSelected.gx * cell, y = oy + s.roomSelected.gz * cell;
         ctx.strokeStyle = '#4fe3dc';
@@ -173,7 +181,7 @@
 
     if (s.roomHover && s.roomHover.inside) {
       const { gx, gz } = s.roomHover;
-      const a = U.assetMap[s.selected];
+      const a = assetView(s.selected);
       const ok = a && Array.isArray(a.place) && a.place.includes('indoor') && U.roomFreeAt(room, gx, gz, a);
       ctx.fillStyle = ok ? 'rgba(79,227,220,.16)' : 'rgba(239,111,118,.14)';
       ctx.fillRect(ox + gx * cell, oy + gz * cell, cell, cell);
@@ -503,9 +511,21 @@
       ctx.restore();
     }
 
+    // M33 前任旧物：从年轮推导出的旧道具，半透明垫在实体之前（派生数据，不落盘）
+    if (U.plotRemnant && Array.isArray(U.state.remnants) && U.state.remnants.length) {
+      for (const r of U.state.remnants) {
+        const a = assetView(r.asset);
+        if (!a || !(a.h > 0)) continue;
+        ctx.save();
+        ctx.globalAlpha = typeof r.fade === 'number' ? r.fade : 0.4;
+        drawBox3D(r.x, r.z, a.w, a.d, a.h * 3, a.top, a.left, a.right);
+        ctx.restore();
+      }
+    }
+
     // 物体：按"到相机的视线深度"排序，远的先画（用体心而非落地点，高楼不会穿到前景）
     const depthOf = function (o) {
-      const a = U.assetMap[o.id];
+      const a = assetView(o.id);
       const cx = (o.gx + (a ? a.w : 1) / 2) * C;
       const cz = (o.gz + (a ? a.d : 1) / 2) * C;
       const cy = a && a.h > 0 ? a.h * 1.5 : 0;
@@ -514,7 +534,7 @@
     const objs = U.state.objects.slice().sort(function (p, q) { return depthOf(q) - depthOf(p); });
 
     for (const o of objs) {
-      const a = U.assetMap[o.id];
+      const a = assetView(o.id);
       if (!a) continue;
       const f = [1, 1.12, 0.86][o.variant || 0] || 1;
       const cTop = shade(a.top, f), cL = shade(a.left, f), cR = shade(a.right, f);
@@ -561,7 +581,7 @@
       const pid = pidEl && pidEl.value ? pidEl.value.trim() : 'city-01/p-0001';
       const doorContent = [];
       for (const o of U.state.objects) {
-        const a = U.assetMap[o.id];
+        const a = assetView(o.id);
         if (!a || !o.room || !U.state.rooms[o.room]) continue;
         doorContent.push({ kind: 'building', asset: o.id, room: o.room, tiles: [a.w, a.d], pos: [o.gx * C + 1, 0, o.gz * C + 1] });
       }
@@ -589,7 +609,7 @@
     // 选中物体高亮
     if (U.state.selectedObj) {
       const so = U.state.selectedObj;
-      const sa = U.assetMap[so.id];
+      const sa = assetView(so.id);
       if (sa) {
         const C2 = U.CELL_M;
         const sx0 = so.gx * C2, sz0 = so.gz * C2;

@@ -148,3 +148,19 @@ public readonly Size MinEffectiveResolution = new Size(1024, 720);
 | 拉近作战 | 44-48° | 28-30° | 看细节（SC2 近档） |
 | 战术俯瞰 | 62-70° | 28-32° | 看路网结构 |
 | 红警式等距 | 26.57° | 正交 | 怀旧 2D 风格 |
+
+---
+
+## 八、对照图与定格（M38 · 2026-12-03）
+
+文字参数只到"建议值"，定视角要看得见。M38 用同一批 8 件体素模型（`tools/voxel-models.mjs`）、
+同一 yaw、同一单格，只改 pitch 各出一张 sheet：
+
+| 图 | pitch | 深度压缩 sin | 高度压缩 cos | 观感 |
+|---|---|---|---|---|
+| `assets/voxel/camera/sheet-56.png` | 56° | 0.829 | 0.559 | 地面铺得开、立面还立得住——RTS 主视角 |
+| `assets/voxel/camera/sheet-40.png` | 40° | 0.643 | 0.766 | 立面更高、地面被压窄，近档看细节合适，铺图会挤 |
+
+**定格结论**：主视角 56° 不变（与表 §七 一致），40° 只作近档/特写。依据与数据留在
+`work/loop/PROCESS-LEDGER.md` R46；重出图 `node tools/camera-sheet.mjs`。
+

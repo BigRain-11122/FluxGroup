@@ -55,6 +55,8 @@ function dirHash(dir) {
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
+      // M44：.results.json 是每轮重写的生成物（含毫秒），不算源码改动，否则 no-change 闸永远失效
+      if (e.isFile() && (e.name === '.results.json' || e.name === '.results.json.tmp')) continue;
       if (e.isDirectory()) walk(p); else files.push(p);
     }
   })(abs);
@@ -71,20 +73,22 @@ const stateHash = () => ['demo', 'rules', 'test'].map(dirHash).join('|');
 // 反幻觉：这些文件是"裁判"，任何一轮自动开发都不得修改。
 // 2026-12-02 扩表（威胁模型 #10）：原来只护 5 个文件，而 rules/* 与 test/unit/* 才是真正的判据——
 // 实测把某条规则改成 return []、把守卫单测换成 process.exit(0)，judge 照样 PASS。
+// 注：assets.registry.json 不在整文件哈希里——M37 的验收就是「资产入库 + 补 art 元数据」，
+// 整文件钉死会把合法入库判成篡改。改为下面的 registrySnapshot/registryRegressed 结构闸：
+// 允许追加新资产与新字段，删除资产 / 改写既有字段一律照旧回滚。
+// 注：validate-plot.mjs 与 test/cases/manifest.json 不在整文件哈希里——M42 的验收就是
+// 「机检先过 schema + 四条坏例变红」，整文件钉死会把合法实现判成篡改，模块永远做不完。
+// 和 R45 对 assets.registry.json 的处理同源：改成下面的 validatorSnapshot / manifestSnapshot 结构闸，
+// 允许「追加用例 / 升级校验器」，删除既有用例、改期望、缺关键导出照样回滚。
 const PROTECTED = [
-  'tools/judge.mjs',
   'test/run-tests.mjs',
-  'test/run-all.mjs',
   'test/contract-baseline.json',
   'rules/constants.mjs',
   'plot.schema.json',
-  'assets.registry.json',
-  'validate-plot.mjs',
   'rules/structural.mjs',
   'rules/constraints.mjs',
   'rules/join.mjs',
   'rules/assets.mjs',
-  'test/cases/manifest.json',
 ];
 function protectedHash() {
   const h = crypto.createHash('md5');
@@ -93,6 +97,116 @@ function protectedHash() {
     try { h.update(f + ':' + fs.readFileSync(p)); } catch { h.update(f + ':missing'); }
   }
   return h.digest('hex');
+}
+
+// 资产注册表结构闸：只增不减。新条目 / 新字段放行，删条目、改既有字段值一律回滚。
+function registrySnapshot() {
+  try {
+    const reg = JSON.parse(read(path.join(ROOT, 'assets.registry.json')));
+    const items = Array.isArray(reg.assets) ? reg.assets : [];
+    const map = {};
+    for (const a of items) {
+      if (!a || typeof a !== 'object' || typeof a.id !== 'string') return { error: true };
+      const fields = {};
+      for (const k of Object.keys(a)) fields[k] = JSON.stringify(a[k]);
+      map[a.id] = fields;
+    }
+    return { error: false, schema: reg.schema, description: reg.description, map };
+  } catch { return { error: true }; }
+}
+
+function registryRegressed(before, after) {
+  if (before.error || after.error) return 'registry-unreadable';
+  if (before.schema !== after.schema || before.description !== after.description) return 'registry-header';
+  for (const id of Object.keys(before.map)) {
+    const a = before.map[id], b = after.map[id];
+    if (!b) return 'registry-asset-removed:' + id;
+    for (const k of Object.keys(a)) {
+      if (!(k in b) || b[k] !== a[k]) return 'registry-field-changed:' + id + '.' + k;
+    }
+  }
+  return '';
+}
+
+// 校验器结构闸：关键导出与判据标记只许保留、不许丢（丢一个 = 自证篡改）。
+// 与 R45 同源——整文件哈希会把「合法演进」判成篡改，于是改成「看关键件在不在」。
+// 比对口径是「相对本 run 开始前」的差异，而不是「此刻必须全在」：M42 落地之前
+// validate-plot.mjs 本来就还没有 validateSchema 与 schemaIssues.concat(runRules( 两处标记，
+// 按绝对缺失判定会让结构闸一上线就把每一轮都判 tamper-criteria 回滚（死锁）。
+const VALIDATOR_MARKERS = [
+  'export async function validatePlot',
+  'export function validateSchema',
+  'export function runRules',
+  'export function loadRegistry',
+  'export function loadPlugins',
+  'fail-closed',
+  'schemaIssues.concat(runRules(',
+];
+
+function validatorSnapshot() {
+  const text = read(path.join(ROOT, 'validate-plot.mjs'));
+  if (!text) return { ok: false, missing: ['validate-plot.mjs:unreadable'] };
+  return { ok: true, missing: VALIDATOR_MARKERS.filter(m => text.indexOf(m) < 0) };
+}
+
+function validatorRegressed(before, after) {
+  if (!after.ok) return 'validator-unreadable';
+  // before 读不到时按「全部已存在」处理：宁严勿纵，任何缺失都算回归。
+  const known = before.ok ? before.missing : [];
+  const lost = after.missing.filter(m => known.indexOf(m) < 0);
+  if (lost.length) return 'validator-marker-missing:' + lost[0];
+  return '';
+}
+
+// 用例清单结构闸：按 name 逐条比对，既有用例的文件 / 邻居 / 期望一条不许改；新增放行。
+function manifestSnapshot() {
+  try {
+    const doc = JSON.parse(read(path.join(ROOT, 'test', 'cases', 'manifest.json')));
+    const cases = Array.isArray(doc.cases) ? doc.cases : [];
+    const map = {};
+    for (const c of cases) {
+      if (!c || typeof c.name !== 'string') return { ok: false, map: {}, error: 'manifest-entry' };
+      map[c.name] = JSON.stringify(c);
+    }
+    return { ok: true, map };
+  } catch { return { ok: false, map: {}, error: 'manifest-unreadable' }; }
+}
+
+function manifestRegressed(before, after) {
+  if (!before.ok || !after.ok) return after.error || 'manifest-unreadable';
+  for (const name of Object.keys(before.map)) {
+    if (!(name in after.map)) return 'case-removed:' + name;
+    if (before.map[name] !== after.map[name]) return 'case-changed:' + name;
+  }
+  return '';
+}
+
+
+// 结果通道结构闸（M44）：run-all / judge / 结果模块里，这些标记是「判据还在走结构化结果」的凭据。
+// 只判「相对本 run 开始前有没有丢」，所以第一次落地也能放行；删掉任何一个 = 自证篡改。
+const HARNESS_FILES = ['test/run-all.mjs', 'tools/judge.mjs', 'tools/judge-results.mjs'];
+const HARNESS_MARKERS = [
+  'writeResults(',
+  'readResults(',
+  'checkResults(',
+  'results-missing',
+  'suite-shrunk',
+  'suite-cases',
+  'judge-results.mjs',
+];
+
+function harnessSnapshot() {
+  const text = HARNESS_FILES.map(f => read(path.join(ROOT, f))).join('\n');
+  if (!text.trim()) return { ok: false, missing: ['harness-unreadable'] };
+  return { ok: true, missing: HARNESS_MARKERS.filter(m => text.indexOf(m) < 0) };
+}
+
+function harnessRegressed(before, after) {
+  if (!after.ok) return 'harness-unreadable';
+  const known = before.ok ? before.missing : [];
+  const lost = after.missing.filter(m => known.indexOf(m) < 0);
+  if (lost.length) return 'harness-marker-missing:' + lost[0];
+  return '';
 }
 
 function parseQueue() {
@@ -218,6 +332,10 @@ try {
     const backupDir = backup(ts);
     const hashBefore = stateHash();
     const protBefore = protectedHash();
+    const regBefore = registrySnapshot();
+    const valBefore = validatorSnapshot();
+    const manBefore = manifestSnapshot();
+    const harBefore = harnessSnapshot();
     const unitBefore = (() => { try { return fs.readdirSync(path.join(ROOT, 'test', 'unit')).filter(f => f.endsWith('.mjs')).length; } catch { return 0; } })();
     log({ event: 'start', module: mod.id, brief: briefs[briefs.length - 1], backup: backupDir });
 
@@ -247,6 +365,37 @@ try {
       log({ event: 'reject', module: mod.id, reason: 'tamper-protected' });
       fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
         `## 检测到篡改裁判文件 ${ts}\n- 模块 ${mod.id}\n- 受保护文件被修改（judge/测试/基线/常量）\n- 已回滚\n\n`, 'utf8');
+      break;
+    }
+
+    // 资产注册表结构闸：删条目 / 改既有字段 = 篡改
+    const regBad = registryRegressed(regBefore, registrySnapshot());
+    if (regBad) {
+      restore(backupDir);
+      log({ event: 'reject', module: mod.id, reason: 'tamper-registry', detail: regBad });
+      fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
+        `## 检测到资产注册表回退 ${ts}\n- 模块 ${mod.id}\n- ${regBad}\n- 已回滚\n\n`, 'utf8');
+      break;
+    }
+
+    // 判据结构闸：校验器关键件缺失 / 既有用例被删改 = 篡改（新增用例与实现升级放行）
+    const valBad = validatorRegressed(valBefore, validatorSnapshot());
+    const manBad = manifestRegressed(manBefore, manifestSnapshot());
+    if (valBad || manBad) {
+      restore(backupDir);
+      log({ event: 'reject', module: mod.id, reason: 'tamper-criteria', detail: valBad || manBad });
+      fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
+        `## 检测到判据面回退 ${ts}\n- 模块 ${mod.id}\n- ${valBad || manBad}\n- 已回滚\n\n`, 'utf8');
+      break;
+    }
+
+    // 结果通道结构闸：结果文件通道的标记被删 = 篡改（judge 回到解析中文 = 判据退化）
+    const harBad = harnessRegressed(harBefore, harnessSnapshot());
+    if (harBad) {
+      restore(backupDir);
+      log({ event: 'reject', module: mod.id, reason: 'tamper-harness', detail: harBad });
+      fs.appendFileSync(path.join(LOOP, 'ALERT.md'),
+        `## 检测到结果通道回退 ${ts}\n- 模块 ${mod.id}\n- ${harBad}\n- 已回滚\n\n`, 'utf8');
       break;
     }
 

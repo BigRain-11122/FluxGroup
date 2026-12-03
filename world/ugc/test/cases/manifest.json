@@ -37,9 +37,16 @@
     { "name": "bad-portal-scheme", "file": "bad/bad-portal-scheme.json", "expectOk": false, "expect": ["C125"] },
     { "name": "bad-portal-loop-uri", "file": "bad/bad-portal-loop.json", "expectOk": false, "expect": ["C124"] },
     { "name": "bad-history",     "file": "bad/bad-history.json",     "expectOk": false, "expect": ["S012"] },
+    { "name": "bad-schema-required", "file": "bad/bad-schema-required.json", "expectOk": false, "expect": ["S100"] },
+    { "name": "bad-schema-extra",    "file": "bad/bad-schema-extra.json",    "expectOk": false, "expect": ["S101"] },
+    { "name": "bad-schema-enum",     "file": "bad/bad-schema-enum.json",     "expectOk": false, "expect": ["S102"] },
+    { "name": "bad-schema-max",      "file": "bad/bad-schema-max.json",      "expectOk": false, "expect": ["S103"] },
 
     { "name": "join-ok",   "file": "join/join-ok-a.json",   "neighbor": "join/join-ok-b.json",   "expectOk": true,  "forbid": ["J201"] },
     { "name": "join-fail", "file": "join/join-fail-a.json", "neighbor": "join/join-fail-b.json", "expectOk": false, "expect": ["J201"] },
+    { "name": "join-origin-dup", "file": "join/join-origin-dup-a.json", "neighbor": "join/join-origin-dup-b.json", "expectOk": false, "expect": ["J204"] },
+    { "name": "join-origin-overlap", "file": "join/join-origin-overlap-a.json", "neighbor": "join/join-origin-overlap-b.json", "expectOk": false, "expect": ["J204"] },
+    { "name": "join-origin-neg", "file": "join/join-origin-neg-a.json", "neighbor": "join/join-origin-neg-b.json", "expectOk": true, "forbid": ["J204"] },
 
     { "name": "demo-export", "file": "../../examples/demo-export.json", "expectOk": true }
   ]

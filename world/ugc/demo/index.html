@@ -5,7 +5,7 @@
   界面正典：world/ugc/UGC-UI-CANON-v1.md（改布局前必读，改完过 §7 清单）
   布局契约（本文件唯一职责）：
     顶栏  = 全局一次性动作（模板/视角/撤销/缩放/流转/试玩/世界/提交）
-    左栏  = 低频但结构化：地块身份·边契约·导出 / 小屋 / 门牌 / 订单 / 年轮（tab 切换）
+    左栏  = 低频但结构化：地块身份·边契约·导出 / 小屋 / 门牌 / 订单 / 年轮 / 发现（tab 切换）
     视口  = 画面 + 模式条 + 入世三步 + 房内操作条
     右栏  = 高频反馈：检查器（选中物）· 地块状态 · 预算 · 机检
     底栏  = 素材抽屉（分类 chip + 卡片网格 + 搜索 + 生成），收起只留一条 34px 的栏
@@ -49,8 +49,11 @@
     </div>
 
     <div class="top-right">
+      <span id="netState" class="net-state net-online" title="网络状态">在线</span>
       <span id="flowState" class="flow-state flow-draft">流转：草稿</span>
       <span id="saveState" class="save-idle">已保存</span>
+      <button id="btnBackend" title="后端适配层自检（本地 mock 与真实后端同一接口）">接口</button>
+      <button id="btnMobile" title="手机竖屏只读页">手机页</button>
       <button id="btnPreview" title="隐藏编辑辅助，看成品">试玩</button>
       <button id="btnWorld" title="看整座城市">世界视图</button>
       <button id="btnSubmit" class="primary" title="过机检并入世">提交入世</button>
@@ -58,16 +61,25 @@
   </header>
 
   <aside id="left">
-    <nav id="tabs" role="tablist">
-      <button class="tab on" data-tab="plot" role="tab">地块</button>
-      <button class="tab" data-tab="room" role="tab">小屋</button>
-      <button class="tab" data-tab="door" role="tab">门牌</button>
-      <button class="tab" data-tab="orders" role="tab">订单</button>
-      <button class="tab" data-tab="rings" role="tab">年轮</button>
+    <nav id="tabs" role="tablist" aria-label="模块页">
+      <button class="tab on" id="tab-plot" data-tab="plot" role="tab"
+              aria-selected="true" aria-controls="page-plot" tabindex="0">地块</button>
+      <button class="tab" id="tab-room" data-tab="room" role="tab"
+              aria-selected="false" aria-controls="page-room" tabindex="-1">小屋</button>
+      <button class="tab" id="tab-door" data-tab="door" role="tab"
+              aria-selected="false" aria-controls="page-door" tabindex="-1">门牌</button>
+      <button class="tab" id="tab-orders" data-tab="orders" role="tab"
+              aria-selected="false" aria-controls="page-orders" tabindex="-1">订单</button>
+      <button class="tab" id="tab-rings" data-tab="rings" role="tab"
+              aria-selected="false" aria-controls="page-rings" tabindex="-1">年轮</button>
+      <button class="tab" id="tab-discover" data-tab="discover" role="tab"
+              aria-selected="false" aria-controls="page-discover" tabindex="-1">发现</button>
+      <button class="tab" id="tab-mine" data-tab="mine" role="tab"
+              aria-selected="false" aria-controls="page-mine" tabindex="-1">我的</button>
     </nav>
 
     <div class="pages">
-      <section class="page on" data-page="plot">
+      <section class="page on" data-page="plot" id="page-plot" role="tabpanel" aria-labelledby="tab-plot">
         <div class="panel-title">地块身份</div>
         <div class="meta">
           <div><label>编号</label><input id="plotId" value="city-01/p-0001"></div>
@@ -94,11 +106,22 @@
         <textarea id="json" placeholder="点「生成 JSON」，或把别人分享的地块 JSON 粘进来再点「导入 JSON」"></textarea>
         <div class="row">
           <button id="btnImport">导入 JSON</button>
+          <button id="btnShareLink" title="生成含地块数据的 flux:// 分享链接">分享链接</button>
           <button id="btnClear">清空地块</button>
+        </div>
+        <input id="shareLink" readonly placeholder="flux://plot/city-01/p-0001#p=…">
+
+        <div class="panel-title">样板街区</div>
+        <div class="districts">
+          <div id="districtSummary" class="hint">3 个官方 8×8 街区：骨架 + 地标 + 预留地块</div>
+          <div id="districtList" class="district-list">—</div>
+          <div class="row">
+            <button id="btnDistrictCheck">街区自检</button>
+          </div>
         </div>
       </section>
 
-      <section class="page" data-page="room">
+      <section class="page" data-page="room" id="page-room" role="tabpanel" aria-labelledby="tab-room">
         <div class="panel-title">小屋</div>
         <div class="room-panel">
           <div class="row">
@@ -125,7 +148,7 @@
         </div>
       </section>
 
-      <section class="page" data-page="door">
+      <section class="page" data-page="door" id="page-door" role="tabpanel" aria-labelledby="tab-door">
         <div class="panel-title">门牌 / 访客</div>
         <div class="doorplate">
           <div class="door-summary" id="doorSummary">未挂牌</div>
@@ -147,9 +170,18 @@
           </div>
           <div id="msgList" class="msg-list">还没有留言</div>
         </div>
+
+        <div class="panel-title">实验</div>
+        <div class="exp-panel">
+          <div class="row">
+            <button id="btnExpDoorplate" type="button">门牌实验：开</button>
+            <button id="btnExpRework" type="button">返修实验：开</button>
+          </div>
+          <div id="expStats" class="exp-stats">—</div>
+        </div>
       </section>
 
-      <section class="page" data-page="orders">
+      <section class="page" data-page="orders" id="page-orders" role="tabpanel" aria-labelledby="tab-orders">
         <div class="panel-title">订单板</div>
         <div class="orders">
           <div class="row">
@@ -182,7 +214,7 @@
         </div>
       </section>
 
-      <section class="page" data-page="rings">
+      <section class="page" data-page="rings" id="page-rings" role="tabpanel" aria-labelledby="tab-rings">
         <div class="panel-title">年轮</div>
         <div class="ring">
           <div id="ringSummary" class="ring-summary">还没有记录</div>
@@ -195,19 +227,109 @@
             <button id="btnTraceToggle">隐藏痕迹</button>
             <span id="traceStats" class="trace-stats">还没有前任痕迹</span>
           </div>
+          <div class="row">
+            <button id="btnRemnantToggle">隐藏旧物</button>
+            <span id="remnantStats" class="trace-stats">还没有旧物件</span>
+          </div>
           <div id="timelineAxis" class="tl-axis" aria-label="年轮时间轴">还没有记录</div>
           <div id="traceLegend" class="trace-legend"></div>
           <div id="timelineList" class="timeline-list">还没有记录</div>
+        </div>
+
+        <div class="panel-title">首块计时</div>
+        <div class="timer-panel">
+          <div id="timerSummary" class="timer-summary">还没有开始</div>
+          <div id="timerFunnel" class="timer-funnel"></div>
+          <div class="row">
+            <span id="timerFirst" class="timer-first">还没有完成的首块</span>
+            <button id="btnTimerReset" type="button">清零</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="discover" id="page-discover" role="tabpanel" aria-labelledby="tab-discover">
+        <div class="panel-title">发现</div>
+        <div class="discover">
+          <div id="discoverEntries" class="discover-entries">
+            <button class="disc-entry on" data-discover="browse" type="button">世界浏览</button>
+            <button class="disc-entry" data-discover="featured" type="button">精选</button>
+            <button class="disc-entry" data-discover="search" type="button">搜索</button>
+          </div>
+          <div class="row">
+            <select id="discoverSort" class="disc-select" title="排序">
+              <option value="recent">最近</option>
+              <option value="hot">热度</option>
+              <option value="likes">点赞</option>
+              <option value="visits">访客</option>
+              <option value="no">门牌</option>
+              <option value="id">编号</option>
+            </select>
+            <select id="discoverKind" class="disc-select" title="地块类型">
+              <option value="all">全部类型</option>
+              <option value="res">住宅</option>
+              <option value="shop">商铺</option>
+              <option value="park">公园</option>
+              <option value="farm">农田</option>
+              <option value="tower">高塔</option>
+              <option value="plaza">广场</option>
+            </select>
+          </div>
+          <input id="discoverSearch" class="disc-search" maxlength="40"
+                 placeholder="搜门牌 / 作者 / 类型…" autocomplete="off">
+          <div id="discoverSummary" class="disc-summary">—</div>
+          <div id="discoverList" class="disc-list">—</div>
+          <div class="row">
+            <button id="btnDiscoverMore">换一批</button>
+            <button id="btnDiscoverRandom" class="primary">随便看看</button>
+          </div>
+        </div>
+
+        <div class="panel-title">反馈入口</div>
+        <div class="feedback" id="feedbackPanel">
+          <div id="feedbackEntries" class="feedback-entries">
+            <button class="fb-entry" data-feedback="like" type="button">点赞</button>
+            <button class="fb-entry" data-feedback="report" type="button">举报</button>
+            <button class="fb-entry" data-feedback="text" type="button">文字反馈</button>
+          </div>
+          <div id="fbStats" class="hint">反馈 0 条</div>
+        </div>
+      </section>
+
+      <section class="page" data-page="mine" id="page-mine" role="tabpanel" aria-labelledby="tab-mine">
+        <div class="panel-title">我的地块</div>
+        <div class="mine">
+          <div id="mineSummary" class="mine-summary">—</div>
+          <div class="row">
+            <select id="mineStatus" class="mine-select" title="状态筛选">
+              <option value="all">全部状态</option>
+              <option value="draft">草稿</option>
+              <option value="checking">机检中</option>
+              <option value="reviewing">审阅中</option>
+              <option value="live">已入世</option>
+              <option value="locked">被锁定</option>
+            </select>
+            <select id="mineSort" class="mine-select" title="排序">
+              <option value="recent">最近</option>
+              <option value="name">门牌</option>
+              <option value="status">状态</option>
+              <option value="size">体积</option>
+            </select>
+          </div>
+          <div class="row">
+            <button id="btnMineSave" class="primary">存下当前地块</button>
+            <button id="btnMineRefresh">刷新</button>
+          </div>
+          <div id="mineList" class="mine-list">—</div>
         </div>
       </section>
     </div>
   </aside>
 
   <main id="stage">
-    <canvas id="cv"></canvas>
-    <canvas id="cvWorld"></canvas>
+    <canvas id="cv" role="img" aria-label="地块画布：64 米见方，点选或拖动放置素材"></canvas>
+    <canvas id="cvWorld" role="img" aria-label="世界视图：32×32 地块城市地图"></canvas>
     <div id="emptyHint">从下方素材栏选一件，在地块上点击或拖动放置</div>
-    <div id="toast"></div>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="compass"><i>▲</i><span>北</span></div>
 
     <div id="modeBar" hidden>
@@ -285,7 +407,7 @@
   </footer>
 
   <div id="visitorPage" class="visitor-page" hidden>
-    <div class="vp-card" role="dialog" aria-modal="true" aria-labelledby="vpTitle">
+    <div class="vp-card" role="dialog" aria-modal="true" aria-labelledby="vpTitle" tabindex="-1">
       <div class="vp-head">
         <b id="vpTitle">未挂牌</b>
         <span id="vpMode" class="vp-mode">访客视角</span>
@@ -307,35 +429,100 @@
         <input id="gbText" maxlength="120" placeholder="给这块地留一句话…" autocomplete="off">
         <button id="btnGbLeave" class="primary">留言</button>
       </div>
+      <div class="vp-feedback">
+        <div class="vp-h">反馈</div>
+        <div class="vp-leave">
+          <button id="btnFbLike" type="button">点赞这块地</button>
+          <select id="fbReason" class="fb-select" title="举报理由">
+            <option value="spam">垃圾广告</option>
+            <option value="abuse">攻击辱骂</option>
+            <option value="fake">虚假内容</option>
+            <option value="broken">坏图 / 穿模</option>
+            <option value="other">其他</option>
+          </select>
+          <button id="btnFbReportSend" type="button">举报</button>
+        </div>
+        <div class="vp-leave">
+          <input id="fbNote" maxlength="120" placeholder="举报补充（可选）" autocomplete="off">
+        </div>
+        <div class="vp-leave">
+          <input id="fbText" maxlength="200" placeholder="给平台一句反馈…" autocomplete="off">
+          <button id="btnFbText" class="primary" type="button">提交反馈</button>
+        </div>
+        <div id="fbSummary" class="vp-note">还没有反馈</div>
+        <div id="fbList" class="vp-list">—</div>
+      </div>
       <div class="vp-foot">
         <button id="btnVisitorLike" class="primary">点赞 0</button>
         <span id="vpLikeNote" class="vp-note">喜欢这块地就点个赞</span>
       </div>
     </div>
   </div>
+
+  <div id="mobilePage" class="mobile-page" hidden>
+    <div class="mp-card" role="dialog" aria-modal="true" aria-labelledby="mpTitle" tabindex="-1">
+      <div class="mp-head">
+        <b id="mpTitle">手机只读</b>
+        <span id="mpStats" class="mp-stats">—</span>
+        <button id="btnMobileClose" title="关闭 (Esc)">关闭</button>
+      </div>
+      <div class="mp-bar">
+        <button id="btnMobilePrev" type="button">上一页</button>
+        <span id="mpPage" class="mp-page">1 / 1</span>
+        <button id="btnMobileNext" type="button">下一页</button>
+        <select id="mobileSort" class="mp-select" title="排序">
+          <option value="recent">最近</option>
+          <option value="hot">热门</option>
+          <option value="no">门牌</option>
+        </select>
+      </div>
+      <div id="mobileList" class="mobile-list">—</div>
+      <div class="mp-foot">竖屏单栏 · 每块地三行：作者与年份 / 边契约 / 一句评语。只读页，编辑请回到桌面。</div>
+    </div>
+  </div>
 </div>
 
 <script src="js/core.js"></script>
+<script src="js/plot-a11y.js"></script>
 <script src="js/plot-history.js"></script>
 <script src="js/plot-timeline.js"></script>
 <script src="js/plot-timeline-axis.js"></script>
 <script src="js/plot-portal.js"></script>
 <script src="js/plot-version.js"></script>
+<script src="js/plot-store.js"></script>
+<script src="js/plot-offline.js"></script>
+<script src="js/plot-io.js"></script>
 <script src="js/plot-distribution.js"></script>
+<script src="js/plot-world-lock.js"></script>
+<script src="js/plot-resilience.js"></script>
+<script src="js/plot-version-fallback.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/asset-pipeline.js"></script>
 <script src="js/render.js"></script>
 <script src="js/rules.js"></script>
 <script src="js/submit-flow.js"></script>
 <script src="js/plot-check-service.js"></script>
+<script src="js/plot-backend.js"></script>
 <script src="js/plot-doorplate.js"></script>
 <script src="js/plot-visitor.js"></script>
+<script src="js/plot-mobile.js"></script>
 <script src="js/plot-guestbook.js"></script>
 <script src="js/plot-orders.js"></script>
 <script src="js/plot-order-board.js"></script>
+<script src="js/plot-discover.js"></script>
+<script src="js/plot-feedback.js"></script>
+<script src="js/plot-mine.js"></script>
+<script src="js/plot-e2e.js"></script>
 <script src="js/edit.js"></script>
 <script src="js/world-tiles.js"></script>
+<script src="js/plot-districts.js"></script>
+<script src="js/plot-bible.js"></script>
+<script src="js/plot-axiom.js"></script>
+<script src="js/plot-remnant.js"></script>
+<script src="js/plot-experiments.js"></script>
+<script src="js/plot-first-timer.js"></script>
 <script src="js/world-view.js"></script>
+<script src="js/world-perf.js"></script>
 <script src="js/world-scene.js"></script>
 <script src="js/world.js"></script>
 <script src="js/io.js"></script>

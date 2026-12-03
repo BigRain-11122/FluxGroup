@@ -6,7 +6,7 @@
     本文件的四个入口点：
       renderAssets()     素材抽屉：分类 chip / 卡片网格 / 搜索（唯一素材入口）
       renderInspector()  右栏检查器：选中物属性 + 地块状态（唯一"我现在选中了谁"）
-      setTab()           左栏模块页切换（地块/小屋/门牌/订单/年轮）
+      setTab()           左栏模块页切换（地块/小屋/门牌/订单/年轮/发现）
       updateMode()       模式条：放置中/世界视图必须有可见退路（Esc 同效）
     state 真值只有一份（U.state），本文件只做呈现与转发，不要在 DOM 里另存状态。
   */
@@ -24,7 +24,16 @@
     UI.bindButtons();
     UI.bindPortals();
     UI.bindKeys();
+    UI.bindA11y();
     UI.loadFlow();
+    UI.loadExperiments();
+    UI.loadFirstTimer();
+    UI.loadFeedback();
+    UI.timerEnter();
+    UI.loadResilience();
+    UI.syncNetState();
+    window.addEventListener('online', function () { UI.noteNet(true); UI.flushOfflineQueue(); });
+    window.addEventListener('offline', function () { UI.noteNet(false, { offline: true, error: 'offline' }); });
 
     const restored = U.io.loadLocal();
     // 首屏给空地块：入世三步的第一步必须由玩家自己完成
@@ -52,12 +61,19 @@
     UI.renderTimeline();
     UI.loadOrders();
     UI.refreshOrders({ maxOpen: 8 });
+    UI.renderDiscover();
+    UI.renderMine();
+    UI.renderDistricts();
+    UI.renderExpPanel();
+    UI.renderTimer();
+    UI.renderFeedback();
     U.state.dirty = false;
 
     // 世界状态：真实时间/天气/共建进度
     UI.tickWorld();
     setInterval(UI.tickWorld, 30000);
     setInterval(UI.roomTick, 1000);
+    setInterval(UI.timerTick, 1000);
 
     // 布局完成后兜底再算一次（headless / 首帧尺寸可能为 0）
     requestAnimationFrame(function () {
@@ -243,14 +259,123 @@
     });
   };
 
-  /* ─── 左栏模块页（地块 / 小屋 / 门牌 / 订单 / 年轮） ─── */
+  /* ─── 左栏模块页（地块 / 小屋 / 门牌 / 订单 / 年轮 / 发现） ─── */
   UI.setTab = function (name) {
     document.querySelectorAll('#tabs .tab').forEach(function (b) {
-      b.classList.toggle('on', b.dataset.tab === name);
+      const on = b.dataset.tab === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
     });
     document.querySelectorAll('.pages .page').forEach(function (p) {
       p.classList.toggle('on', p.dataset.page === name);
     });
+    if (name === 'discover') UI.renderDiscover();
+    if (name === 'mine') UI.renderMine();
+  };
+
+  /* ─── 无障碍：tab 键盘走位 / 模态焦点锁（M24） ─── */
+  UI.a11yTabItems = function () {
+    return [...document.querySelectorAll('#tabs .tab')].map(function (b, i) {
+      return {
+        id: b.dataset.tab || ('tab-' + i),
+        order: i,
+        tabindex: b.tabIndex,
+        disabled: !!b.disabled,
+        hidden: !!b.hidden
+      };
+    });
+  };
+
+  UI.focusTab = function (name) {
+    const el = document.querySelector('#tabs .tab[data-tab="' + name + '"]');
+    if (el) el.focus();
+  };
+
+  // 方向键 / Home / End 走位并同步激活（APG 的自动激活模式），Enter / Space 由按钮原生触发
+  UI.onTabKey = function (e) {
+    const A = U.plotA11y;
+    if (!A) return false;
+    const cur = document.activeElement;
+    if (!cur || !cur.dataset || !cur.dataset.tab) return false;
+    const r = A.moveFocus(UI.a11yTabItems(), cur.dataset.tab, e.key,
+      { orientation: 'horizontal' });
+    if (!r || !r.ok || r.handled === false) return false;
+    e.preventDefault();
+    UI.setTab(r.to);
+    UI.focusTab(r.to);
+    return true;
+  };
+
+  UI.focusablesIn = function (root) {
+    if (!root || !root.querySelectorAll) return [];
+    const sel = (U.plotA11y && U.plotA11y.FOCUSABLE)
+      || 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),'
+        + 'textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])';
+    return [...root.querySelectorAll(sel)].filter(function (el) {
+      return !el.disabled && !el.hidden && el.getAttribute('aria-hidden') !== 'true'
+        && (el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement);
+    });
+  };
+
+  UI.a11yModal = null;
+
+  UI.enterModal = function (root) {
+    if (!root || !root.querySelector) return null;
+    const card = root.querySelector('[role="dialog"]') || root;
+    const from = document.activeElement;
+    if (card && typeof card.focus === 'function') card.focus();
+    UI.a11yModal = { root: root, returnTo: from };
+    return UI.a11yModal;
+  };
+
+  UI.exitModal = function () {
+    const m = UI.a11yModal;
+    UI.a11yModal = null;
+    if (!m) return false;
+    const back = m.returnTo;
+    if (back && typeof back.focus === 'function' && document.contains(back)) back.focus();
+    return true;
+  };
+
+  // 焦点锁：Tab / Shift+Tab 在模态框内循环；Esc 仍由既有全局快捷键关闭
+  UI.trapModalFocus = function (e) {
+    const m = UI.a11yModal;
+    if (!m || !m.root || e.key !== 'Tab') return false;
+    const A = U.plotA11y;
+    if (!A) return false;
+    const els = UI.focusablesIn(m.root);
+    const items = els.map(function (el, i) {
+      return { id: 'f' + i, order: i, tabindex: el.tabIndex };
+    });
+    const at = els.indexOf(document.activeElement);
+    const r = A.trapFocus(items, at >= 0 ? 'f' + at : '', !!e.shiftKey);
+    if (!r || !r.ok) return false;
+    e.preventDefault();
+    const target = els[r.index];
+    if (target && typeof target.focus === 'function') target.focus();
+    return true;
+  };
+
+  UI.bindA11y = function () {
+    const tabs = document.getElementById('tabs');
+    if (tabs) {
+      tabs.addEventListener('keydown', function (e) {
+        if (UI.onTabKey(e)) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          const cur = document.activeElement;
+          if (cur && cur.dataset && cur.dataset.tab) {
+            e.preventDefault();
+            UI.setTab(cur.dataset.tab);
+          }
+        }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (UI.trapModalFocus(e)) return;
+    }, true);
+    const first = document.querySelector('#tabs .tab.on');
+    if (first) UI.setTab(first.dataset.tab);
   };
 
   /* ─── 检查器（选中物 + 地块状态） ─── */
@@ -662,6 +787,7 @@
       const built = U.io.build();
       const plotId = built.id || UI.flowId();
       const checked = UI.machineCheck(built);
+      UI.expTrack('rework', checked.ok ? (checked.manual ? 'manual' : 'pass') : 'fail');
       const gate = {
         ok: checked.ok,
         errors: checked.errors
@@ -682,7 +808,16 @@
       });
 
       if (!res.ok) {
-        if (res.code === 'E_GATE') UI.toast('机检未过（' + (res.errors || gate.errors || []).length + ' 项）· 停在' + F.label(F.statusOf(UI.flow, plotId)));
+        if (res.code === 'E_GATE') {
+          const errs = res.errors || gate.errors || [];
+          const cfg = UI.expConfig('rework');
+          if (cfg && cfg.hint === 'first' && errs.length) {
+            const first = errs[0] || {};
+            UI.toast('先修这一条 · ' + (first.code || '') + ' ' + (first.msg || ''));
+          } else {
+            UI.toast('机检未过（' + errs.length + ' 项）· 停在' + F.label(F.statusOf(UI.flow, plotId)));
+          }
+        }
         else if (res.code === 'IDEMPOTENT' || res.code === 'REPLAY') UI.toast('已处理 · ' + F.label(res.state || F.statusOf(UI.flow, plotId)));
         else UI.toast('流转被拒：' + res.code);
         UI.updateFlow(F.statusOf(UI.flow, plotId));
@@ -691,6 +826,7 @@
 
       UI.saveFlow();
       UI.updateFlow(res.state);
+      if (to === 'live') UI.timerSubmit();
       UI.recordRing(to === 'live' ? 'publish' : 'submit', '流转 → ' + F.label(res.state));
 
       if (to === 'live') {
@@ -715,7 +851,13 @@
       const txt = document.getElementById('json').value.trim();
       if (!txt) return UI.toast('请先粘贴 JSON');
       try {
-        const obj = JSON.parse(txt);
+        let obj = JSON.parse(txt);
+        // 分享包（M28）：信封里取出地块正文；纯地块 JSON 走原路
+        if (U.plotIo && obj && typeof obj === 'object' && obj.schema === U.plotIo.SCHEMA) {
+          const unpacked = U.plotIo.parse(txt);
+          if (!unpacked.ok) return UI.toast('分享包不合法：' + unpacked.code);
+          obj = unpacked.plot;
+        }
         if (U.io.apply(obj)) {
           U.rebuildOcc(); UI.bindEdges(); UI.refresh(); U.render.draw(); U.markDirty(true);
           UI.recordRing('import', '导入 JSON');
@@ -723,6 +865,10 @@
         } else UI.toast('JSON 不合法');
       } catch (e) { UI.toast('解析失败：' + e.message); }
     };
+    const btnShareLink = document.getElementById('btnShareLink');
+    if (btnShareLink) btnShareLink.onclick = function () { UI.sharePlot(); };
+    const btnBackend = document.getElementById('btnBackend');
+    if (btnBackend) btnBackend.onclick = function () { UI.backendPing(); };
     document.getElementById('btnWorld').onclick = function () {
       if (U.state.roomMode) UI.exitRoom(true);
       const on = !U.state.worldMode;
@@ -857,6 +1003,31 @@
     const btnVisitorLike = document.getElementById('btnVisitorLike');
     if (btnVisitorLike) btnVisitorLike.onclick = function () { UI.likePlot(); };
 
+    // M34：A/B 实验开关（门牌 / 校验返修）
+    const btnExpDoorplate = document.getElementById('btnExpDoorplate');
+    if (btnExpDoorplate) btnExpDoorplate.onclick = function () { UI.toggleExperiment('doorplate'); };
+    const btnExpRework = document.getElementById('btnExpRework');
+    if (btnExpRework) btnExpRework.onclick = function () { UI.toggleExperiment('rework'); };
+
+    // M35：首块计时清零
+    const btnTimerReset = document.getElementById('btnTimerReset');
+    if (btnTimerReset) btnTimerReset.onclick = function () { UI.timerReset(); };
+
+    // M36：反馈收集（点赞 / 举报 / 文字反馈）
+    const btnFbLike = document.getElementById('btnFbLike');
+    if (btnFbLike) btnFbLike.onclick = function () { UI.fbLike(); };
+    const btnFbReportSend = document.getElementById('btnFbReportSend');
+    if (btnFbReportSend) btnFbReportSend.onclick = function () { UI.fbReport(); };
+    const btnFbText = document.getElementById('btnFbText');
+    if (btnFbText) btnFbText.onclick = function () { UI.fbText(); };
+    const fbText = document.getElementById('fbText');
+    if (fbText) fbText.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); UI.fbText(); }
+    });
+    document.querySelectorAll('#feedbackEntries .fb-entry').forEach(function (b) {
+      b.onclick = function () { UI.openFeedback(b.dataset.feedback); };
+    });
+
     // M15：留言簿（留言 / 删除本人）
     const btnGbLeave = document.getElementById('btnGbLeave');
     if (btnGbLeave) btnGbLeave.onclick = function () { UI.leaveGuestbook(); };
@@ -867,6 +1038,40 @@
     const visitorPage = document.getElementById('visitorPage');
     if (visitorPage) visitorPage.addEventListener('click', function (e) {
       if (e.target === visitorPage) UI.closeVisitorPage();
+    });
+
+    // M22：移动端只读页（打开 / 关闭 / 翻页 / 排序 / 收藏 / 分享）
+    const btnMobile = document.getElementById('btnMobile');
+    if (btnMobile) btnMobile.onclick = function () { UI.openMobilePage(); };
+    const btnMobileClose = document.getElementById('btnMobileClose');
+    if (btnMobileClose) btnMobileClose.onclick = function () { UI.closeMobilePage(); };
+    const btnMobilePrev = document.getElementById('btnMobilePrev');
+    if (btnMobilePrev) btnMobilePrev.onclick = function () { UI.mobileMore(-1); };
+    const btnMobileNext = document.getElementById('btnMobileNext');
+    if (btnMobileNext) btnMobileNext.onclick = function () { UI.mobileMore(1); };
+    const mobileSort = document.getElementById('mobileSort');
+    if (mobileSort) mobileSort.addEventListener('change', function () {
+      UI.mobileState.sort = mobileSort.value;
+      UI.mobileState.page = 0;
+      UI.renderMobilePage();
+    });
+    const mobilePage = document.getElementById('mobilePage');
+    if (mobilePage) mobilePage.addEventListener('click', function (e) {
+      if (e.target === mobilePage) UI.closeMobilePage();
+    });
+    const mobileList = document.getElementById('mobileList');
+    if (mobileList) mobileList.addEventListener('click', function (e) {
+      const act = e.target && e.target.closest ? e.target.closest('[data-mact]') : null;
+      if (act && mobileList.contains(act)) {
+        const id = act.getAttribute('data-mact-id');
+        const what = act.getAttribute('data-mact');
+        if (what === 'like') UI.openVisitorPage(id);
+        else if (what === 'fav') UI.toggleMobileFav(id);
+        else if (what === 'share') UI.shareMobile(id);
+        return;
+      }
+      const card = e.target && e.target.closest ? e.target.closest('[data-mcard-id]') : null;
+      if (card && mobileList.contains(card)) UI.openVisitorPage(card.getAttribute('data-mcard-id'));
     });
 
     // M12：订单板
@@ -899,6 +1104,72 @@
     // M13：时间线 / 前任痕迹开关
     const btnTrace = document.getElementById('btnTraceToggle');
     if (btnTrace) btnTrace.onclick = function () { UI.toggleTraces(); };
+    const btnRemnant = document.getElementById('btnRemnantToggle');
+    if (btnRemnant) btnRemnant.onclick = function () { UI.toggleRemnants(); };
+
+    // M18：发现页（世界浏览 / 精选 / 搜索）
+    const discoverEntries = document.getElementById('discoverEntries');
+    if (discoverEntries) discoverEntries.addEventListener('click', function (e) {
+      const chip = e.target && e.target.closest ? e.target.closest('[data-discover]') : null;
+      if (!chip || !discoverEntries.contains(chip)) return;
+      UI.setDiscoverEntry(chip.getAttribute('data-discover'));
+    });
+    const discoverRow = document.getElementById('discoverList');
+    if (discoverRow) discoverRow.addEventListener('click', function (e) {
+      const row = e.target && e.target.closest ? e.target.closest('[data-plot-id]') : null;
+      if (!row || !discoverRow.contains(row)) return;
+      UI.openDiscover(row.getAttribute('data-plot-id'));
+    });
+    const discoverSort = document.getElementById('discoverSort');
+    if (discoverSort) discoverSort.addEventListener('change', function () {
+      UI.setDiscoverFilter('sort', discoverSort.value);
+    });
+    const discoverKind = document.getElementById('discoverKind');
+    if (discoverKind) discoverKind.addEventListener('change', function () {
+      UI.setDiscoverFilter('kind', discoverKind.value);
+    });
+    const discoverSearch = document.getElementById('discoverSearch');
+    if (discoverSearch) discoverSearch.addEventListener('input', function () {
+      UI.setDiscoverFilter('q', discoverSearch.value);
+    });
+    const btnDiscoverMore = document.getElementById('btnDiscoverMore');
+    if (btnDiscoverMore) btnDiscoverMore.onclick = function () {
+      UI.discoverState.page += 1;
+      UI.renderDiscover();
+    };
+    const btnDiscoverRandom = document.getElementById('btnDiscoverRandom');
+    if (btnDiscoverRandom) btnDiscoverRandom.onclick = function () { UI.discoverRandom(); };
+
+    // M19：我的地块（存下 / 刷新 / 筛选 / 两次确认删除）
+    const btnMineSave = document.getElementById('btnMineSave');
+    if (btnMineSave) btnMineSave.onclick = function () { UI.saveMine(); };
+    const btnMineRefresh = document.getElementById('btnMineRefresh');
+    if (btnMineRefresh) btnMineRefresh.onclick = function () { UI.renderMine(); };
+    const mineStatus = document.getElementById('mineStatus');
+    if (mineStatus) mineStatus.addEventListener('change', function () {
+      UI.mineState.status = mineStatus.value;
+      UI.renderMine();
+    });
+    const mineSort = document.getElementById('mineSort');
+    if (mineSort) mineSort.addEventListener('change', function () {
+      UI.mineState.sort = mineSort.value;
+      UI.renderMine();
+    });
+    const mineList = document.getElementById('mineList');
+    if (mineList) mineList.addEventListener('click', function (e) {
+      const del = e.target && e.target.closest ? e.target.closest('[data-mine-del]') : null;
+      if (del && mineList.contains(del)) {
+        if (del.getAttribute('data-armed') === '1') UI.removeMine(del.getAttribute('data-mine-del'));
+        else {
+          del.setAttribute('data-armed', '1');
+          del.textContent = '确认删除';
+          UI.toast('再点一次删除 ' + del.getAttribute('data-mine-del'));
+        }
+        return;
+      }
+      const row = e.target && e.target.closest ? e.target.closest('[data-mine-id]') : null;
+      if (row && mineList.contains(row)) UI.openMine(row.getAttribute('data-mine-id'));
+    });
   };
 
   /* ─── 快捷键 ─── */
@@ -910,6 +1181,12 @@
       if (visitorPage && visitorPage.hidden === false && e.key === 'Escape') {
         e.preventDefault();
         UI.closeVisitorPage();
+        return;
+      }
+      const mobilePage = document.getElementById('mobilePage');
+      if (mobilePage && mobilePage.hidden === false && e.key === 'Escape') {
+        e.preventDefault();
+        UI.closeMobilePage();
         return;
       }
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
@@ -1109,6 +1386,201 @@
     }
   };
 
+  /* ─── A/B 实验（M34）：门牌 / 校验返修两组开关 + 埋点 ─── */
+  // 实验账是旁路账：只进 ugc.exp.v1，不写地块 JSON、不进导入导出
+  UI.expKey = 'ugc.exp.v1';
+  UI.expHub = null;
+
+  UI.loadExperiments = function () {
+    const E = U.plotExperiments;
+    if (!E) { UI.expHub = null; return null; }
+    if (!UI.expHub) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(UI.expKey) || 'null'); } catch (e) { saved = null; }
+      UI.expHub = E.createHub({ saved: saved });
+    }
+    return UI.expHub;
+  };
+
+  UI.saveExperiments = function () {
+    if (!UI.expHub) return false;
+    try { localStorage.setItem(UI.expKey, JSON.stringify(UI.expHub.dump())); return true; }
+    catch (e) { return false; }
+  };
+
+  UI.expSubject = function () { return UI.ringAuthor(); };
+
+  UI.expVariant = function (expId) {
+    const h = UI.loadExperiments();
+    if (!h) return null;
+    return h.variant(UI.expSubject(), expId);
+  };
+
+  UI.expConfig = function (expId) {
+    const E = U.plotExperiments;
+    if (!E) return null;
+    return E.configOf(expId, UI.expVariant(expId));
+  };
+
+  // 变体只改展示条数，不改任何写路径
+  UI.expLimits = function (expId) {
+    const cfg = UI.expConfig(expId);
+    const out = {};
+    if (cfg && typeof cfg.ringLimit === 'number') out.ringLimit = cfg.ringLimit;
+    if (cfg && typeof cfg.bookLimit === 'number') out.bookLimit = cfg.bookLimit;
+    return out;
+  };
+
+  UI.expExpose = function (expId) {
+    const h = UI.loadExperiments();
+    if (!h) return null;
+    const r = h.expose(UI.expSubject(), expId);
+    if (r && r.ok) { UI.saveExperiments(); UI.renderExpPanel(); }
+    return r;
+  };
+
+  UI.expTrack = function (expId, metric) {
+    const h = UI.loadExperiments();
+    if (!h) return null;
+    const r = h.track(UI.expSubject(), expId, metric);
+    if (r && r.ok) { UI.saveExperiments(); UI.renderExpPanel(); }
+    return r;
+  };
+
+  UI.toggleExperiment = function (expId) {
+    const h = UI.loadExperiments();
+    if (!h) { UI.toast('实验模块未加载'); return null; }
+    const on = !h.enabled(expId);
+    h.setEnabled(expId, on);
+    UI.saveExperiments();
+    UI.renderExpPanel();
+    if (expId === 'doorplate') UI.renderVisitorPage();
+    UI.toast((on ? '已开启' : '已关闭') + '实验：' + expId);
+    return on;
+  };
+
+  UI.renderExpPanel = function () {
+    const h = UI.loadExperiments();
+    const box = document.getElementById('expStats');
+    const bd = document.getElementById('btnExpDoorplate');
+    const br = document.getElementById('btnExpRework');
+    if (!h) { if (box) box.textContent = '实验模块未加载'; return null; }
+    if (bd) bd.textContent = '门牌实验：' + (h.enabled('doorplate') ? '开' : '关');
+    if (br) br.textContent = '返修实验：' + (h.enabled('rework') ? '开' : '关');
+    if (!box) return h;
+    box.innerHTML = '';
+    for (const row of h.panel()) {
+      const el = document.createElement('div');
+      el.className = 'exp-row';
+      const name = document.createElement('b');
+      name.textContent = row.name;
+      const val = document.createElement('span');
+      val.textContent = h.text(row.id);
+      el.appendChild(name);
+      el.appendChild(val);
+      box.appendChild(el);
+    }
+    return h;
+  };
+
+  /* ─── 首块计时器（M35）：进入 → 放首件 → 机检 → 提交 ─── */
+  // 计时账是旁路账：只进 ugc.timer.v1，不写地块 JSON、不进导入导出
+  UI.timerKey = 'ugc.timer.v1';
+  UI.timerKit = null;
+
+  UI.loadFirstTimer = function () {
+    const T = U.plotFirstTimer;
+    if (!T) { UI.timerKit = null; return null; }
+    if (!UI.timerKit) {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(UI.timerKey) || 'null'); } catch (e) { saved = null; }
+      UI.timerKit = T.createTimerKit({ saved: saved });
+    }
+    return UI.timerKit;
+  };
+
+  UI.saveFirstTimer = function () {
+    if (!UI.timerKit) return false;
+    try { localStorage.setItem(UI.timerKey, JSON.stringify(UI.timerKit.dump())); return true; }
+    catch (e) { return false; }
+  };
+
+  UI.timerSubject = function () { return UI.ringAuthor(); };
+
+  // 进入：首次开跑；刷新续跑；超时后的旧跑封 abandoned（模块内判）
+  UI.timerEnter = function () {
+    const kit = UI.loadFirstTimer();
+    if (!kit) return null;
+    const r = kit.enter(UI.timerSubject(), { plotId: UI.flowId() });
+    if (r && r.ok) UI.saveFirstTimer();
+    UI.renderTimer();
+    return r;
+  };
+
+  UI.timerMark = function (step) {
+    const kit = UI.loadFirstTimer();
+    if (!kit) return null;
+    const r = kit.mark(UI.timerSubject(), step);
+    if (r && r.ok) { UI.saveFirstTimer(); UI.renderTimer(); }
+    return r;
+  };
+
+  UI.timerSubmit = function () {
+    const kit = UI.loadFirstTimer();
+    if (!kit) return null;
+    const r = kit.submit(UI.timerSubject());
+    if (r && r.ok) { UI.saveFirstTimer(); UI.renderTimer(); }
+    return r;
+  };
+
+  // 每秒只改一行文本；没有正在跑的样本就不重绘整块面板
+  UI.timerTick = function () {
+    const kit = UI.loadFirstTimer();
+    const box = document.getElementById('timerSummary');
+    if (!kit || !box) return null;
+    const run = kit.current(UI.timerSubject());
+    if (!run) return null;
+    box.textContent = kit.text(UI.timerSubject());
+    return run;
+  };
+
+  UI.timerReset = function () {
+    const kit = UI.loadFirstTimer();
+    if (!kit) { UI.toast('计时模块未加载'); return null; }
+    kit.reset();
+    UI.saveFirstTimer();
+    UI.renderTimer();
+    UI.toast('首块计时已清零');
+    return kit;
+  };
+
+  UI.renderTimer = function () {
+    const kit = UI.loadFirstTimer();
+    const sum = document.getElementById('timerSummary');
+    const fun = document.getElementById('timerFunnel');
+    const first = document.getElementById('timerFirst');
+    const btn = document.getElementById('btnTimerReset');
+    if (!kit) { if (sum) sum.textContent = '计时模块未加载'; return null; }
+    if (btn) btn.textContent = '清零';
+    if (sum) sum.textContent = kit.text(UI.timerSubject());
+    if (fun) {
+      fun.innerHTML = '';
+      for (const row of kit.funnel().rows) {
+        const el = document.createElement('div');
+        el.className = 'timer-row';
+        const name = document.createElement('b');
+        name.textContent = row.label;
+        const val = document.createElement('span');
+        val.textContent = row.count + ' 人 · ' + Math.round(row.rate * 100) + '%';
+        el.appendChild(name);
+        el.appendChild(val);
+        fun.appendChild(el);
+      }
+    }
+    if (first) first.textContent = kit.firstText();
+    return kit;
+  };
+
   /* ─── 门牌页 · 访客视角（M14） ─── */
   UI.visitorPlot = function () {
     return {
@@ -1126,7 +1598,7 @@
       viewer: UI.ringAuthor(),
       ringLimit: 8,
       bookLimit: 10
-    }, opts || {}));
+    }, UI.expLimits('doorplate'), opts || {}));
   };
 
   UI.renderVisitorPage = function () {
@@ -1213,6 +1685,7 @@
         ? '这是你自己的地块 · 也可以给自己点个赞'
         : '喜欢这块地就点个赞';
     }
+    UI.renderFeedback();
     return m;
   };
 
@@ -1230,13 +1703,17 @@
     }
     page.hidden = false;
     page.classList.add('on');
+    UI.expExpose('doorplate');
+    UI.expTrack('doorplate', 'open');
     const model = UI.renderVisitorPage();
+    UI.enterModal(page);
     return { ok: true, code: 'OPENED', model: model };
   };
 
   UI.closeVisitorPage = function () {
     const page = document.getElementById('visitorPage');
     if (!page) return false;
+    UI.exitModal();
     page.hidden = true;
     page.classList.remove('on');
     return true;
@@ -1248,6 +1725,8 @@
     const r = V.like(UI.visitorPlot());
     if (!r.ok) { UI.toast('点赞失败：' + r.code); return r; }
     U.state.doorplate = r.doorplate;
+    UI.expTrack('doorplate', 'like');
+    UI.feedbackAdd({ kind: 'like' });
     U.markDirty(true);
     UI.renderDoorplate();
     UI.renderVisitorPage();
@@ -1282,6 +1761,7 @@
       return r;
     }
     U.state.doorplate = r.doorplate;
+    UI.expTrack('doorplate', 'message');
     if (el) el.value = '';
     U.markDirty(true);
     UI.renderDoorplate();
@@ -1314,6 +1794,373 @@
     UI.toast('已删除留言');
     if (U.state.worldMode) U.world.draw();
     return r;
+  };
+
+  /* ─── 反馈收集（M36）：点赞 / 举报 / 文字反馈 ─── */
+  // 反馈账是旁路账：只落 ugc.feedback.v1，不写地块 JSON、不进导入导出
+  UI.feedbackKey = 'ugc.feedback.v1';
+  UI.feedbackInbox = null;
+
+  UI.loadFeedback = function () {
+    const F = U.plotFeedback;
+    if (!F) return null;
+    if (UI.feedbackInbox) return UI.feedbackInbox;
+    let saved = null;
+    try { saved = localStorage.getItem(UI.feedbackKey); } catch (e) { saved = null; }
+    UI.feedbackInbox = F.createInbox({ saved: saved || null });
+    if (!saved) UI.saveFeedback();
+    return UI.feedbackInbox;
+  };
+
+  UI.saveFeedback = function () {
+    const ib = UI.feedbackInbox;
+    if (!ib) return false;
+    try {
+      localStorage.setItem(UI.feedbackKey, JSON.stringify(ib.dump()));
+      return true;
+    } catch (e) { return false; }
+  };
+
+  UI.feedbackTarget = function () { return UI.flowId(); };
+  UI.feedbackBy = function () { return UI.ringAuthor(); };
+
+  UI.feedbackAdd = function (input) {
+    const ib = UI.loadFeedback();
+    if (!ib) { UI.toast('反馈模块未加载'); return null; }
+    const r = ib.add(Object.assign({
+      target: UI.feedbackTarget(),
+      by: UI.feedbackBy()
+    }, input || {}));
+    if (r.ok) {
+      UI.saveFeedback();
+      UI.renderFeedback();
+    }
+    return r;
+  };
+
+  UI.fbLike = function () {
+    return UI.likePlot();
+  };
+
+  UI.fbReport = function () {
+    const reasonEl = document.getElementById('fbReason');
+    const noteEl = document.getElementById('fbNote');
+    const r = UI.feedbackAdd({
+      kind: 'report',
+      reason: reasonEl ? reasonEl.value : '',
+      note: noteEl ? noteEl.value : ''
+    });
+    if (!r) return null;
+    if (!r.ok) {
+      const msg = {
+        E_REASON: '先选一个举报理由',
+        DUP: '这块地你已经举报过了',
+        THROTTLED: '操作太快，稍后再试',
+        E_TARGET: '地块编号无效',
+        E_BY: '先填作者名'
+      }[r.code] || ('举报失败：' + r.code);
+      UI.toast(msg);
+      return r;
+    }
+    if (noteEl) noteEl.value = '';
+    UI.toast('已举报 · ' + (r.entry.reasonLabel || '待处理'));
+    return r;
+  };
+
+  UI.fbText = function () {
+    const el = document.getElementById('fbText');
+    const r = UI.feedbackAdd({ kind: 'text', text: el ? el.value : '' });
+    if (!r) return null;
+    if (!r.ok) {
+      const msg = {
+        E_TEXT: '先写一句反馈',
+        E_LONG: '反馈最多 200 字',
+        DUP: '这句反馈已经提交过了',
+        THROTTLED: '操作太快，稍后再试',
+        E_TARGET: '地块编号无效',
+        E_BY: '先填作者名'
+      }[r.code] || ('反馈失败：' + r.code);
+      UI.toast(msg);
+      return r;
+    }
+    if (el) el.value = '';
+    UI.toast('已收到反馈，谢谢');
+    return r;
+  };
+
+  UI.renderFeedback = function () {
+    const ib = UI.loadFeedback();
+    if (!ib) return null;
+    const target = UI.feedbackTarget();
+    const by = UI.feedbackBy();
+    const model = ib.available(target, by);
+    const stats = ib.stats();
+    const statsEl = document.getElementById('fbStats');
+    if (statsEl) {
+      statsEl.textContent = stats.total
+        ? '反馈 ' + stats.total + ' 条 · 赞 ' + stats.likeAmount + ' · 待处理举报 ' + stats.openReports
+        : '反馈 0 条 · 还没有人反馈';
+    }
+
+    const sum = document.getElementById('fbSummary');
+    const list = document.getElementById('fbList');
+    if (!model.ok) {
+      if (sum) sum.textContent = '地块编号无效 · 暂不收集反馈';
+      if (list) { list.innerHTML = ''; list.textContent = '—'; }
+      return { stats: stats, model: model, mine: null };
+    }
+
+    const mine = ib.list({ target: target, limit: 5 });
+    if (sum) {
+      sum.textContent = mine.total
+        ? '本块反馈 ' + mine.total + ' 条 · 最新 ' + mine.rows[0].label
+        : '本块还没有反馈';
+    }
+    if (list) {
+      list.innerHTML = '';
+      if (!mine.rows.length) list.textContent = '还没有反馈';
+      else {
+        for (const e of mine.rows) {
+          const row = document.createElement('div');
+          row.className = 'vp-row';
+          const head = document.createElement('b');
+          head.textContent = e.kindLabel;
+          const time = document.createElement('em');
+          time.textContent = new Date(e.at).toLocaleString('zh-CN', {
+            hour12: false, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+          });
+          const body = document.createElement('span');
+          body.textContent = e.label.replace(/^[^·]+· /, '') + ' · ' + e.statusLabel;
+          row.appendChild(head);
+          row.appendChild(time);
+          row.appendChild(body);
+          list.appendChild(row);
+        }
+      }
+    }
+
+    const reportBtn = document.getElementById('btnFbReportSend');
+    const report = model.entries.find(function (e) { return e.key === 'report'; });
+    if (reportBtn) {
+      reportBtn.disabled = !!(report && !report.enabled);
+      reportBtn.title = report && report.note ? report.note : '举报这块地';
+    }
+    return { stats: stats, model: model, mine: mine };
+  };
+
+  UI.openFeedback = function (kind) {
+    const r = UI.openVisitorPage();
+    if (!r || !r.ok) return r;
+    const k = kind === 'report' || kind === 'text' ? kind : 'like';
+    let el = null;
+    if (k === 'report') el = document.getElementById('fbReason');
+    else if (k === 'text') el = document.getElementById('fbText');
+    else el = document.getElementById('btnVisitorLike');
+    if (el && typeof el.focus === 'function') el.focus();
+    UI.renderFeedback();
+    return { ok: true, code: 'FOCUSED', kind: k };
+  };
+
+  /* ─── 移动端只读页（M22） ─── */
+  // 竖屏单栏 + 三行卡；收藏只活在内存，不写 localStorage，也不写地块 JSON
+  UI.mobileState = { page: 0, sort: 'recent', favs: [] };
+
+  // 数据源与发现页同一条：1024 块世界瓦片 + 当前地块的真实门牌 / 年轮
+  // 当前地块额外补上四边接口，三行卡的第二行才是真实状态而不是「未确认」
+  UI.mobileSource = function () {
+    const src = UI.discoverSource();
+    const me = UI.flowId();
+    const e = U.state.edges || {};
+    const side = function (k) { return e[k] ? [{ kind: e[k] }] : []; };
+    return src.map(function (x) {
+      if (x.id !== me || x.edges) return x;
+      return Object.assign({}, x, {
+        edges: { n: side('n'), e: side('e'), s: side('s'), w: side('w') }
+      });
+    });
+  };
+
+  UI.mobileModel = function () {
+    const M = U.plotMobile;
+    if (!M) return null;
+    const s = UI.mobileState;
+    return M.cards(UI.mobileSource(), {
+      page: s.page,
+      sort: s.sort,
+      favorites: s.favs,
+      current: UI.flowId()
+    });
+  };
+
+  UI.renderMobilePage = function () {
+    const M = U.plotMobile;
+    const list = document.getElementById('mobileList');
+    if (!M || !list) return null;
+    const m = UI.mobileModel();
+    if (!m) { list.textContent = '移动端模块未加载'; return null; }
+
+    const sortEl = document.getElementById('mobileSort');
+    if (sortEl && sortEl.value !== UI.mobileState.sort) sortEl.value = UI.mobileState.sort;
+    const stats = document.getElementById('mpStats');
+    if (stats) {
+      stats.textContent = m.ok
+        ? '共 ' + m.total + ' 块 · 收藏 ' + m.favorites + ' · 竖屏单栏'
+        : '地块表不可用';
+    }
+    const pageEl = document.getElementById('mpPage');
+    if (pageEl) pageEl.textContent = (m.page + 1) + ' / ' + m.pages;
+    const prev = document.getElementById('btnMobilePrev');
+    if (prev) prev.disabled = m.page <= 0;
+    const next = document.getElementById('btnMobileNext');
+    if (next) next.disabled = !m.hasMore;
+
+    list.innerHTML = '';
+    if (!m.rows.length) {
+      list.textContent = m.total ? '没有匹配的地块' : '这座城市还空着';
+      return m;
+    }
+    for (const c of m.rows) {
+      const el = document.createElement('article');
+      el.className = 'mcard' + (c.current ? ' mine' : '');
+      el.setAttribute('data-mcard-id', c.id);
+      el.title = '打开 ' + c.label;
+
+      const head = document.createElement('div');
+      head.className = 'mcard-head';
+      const name = document.createElement('b');
+      name.textContent = c.label;
+      const tag = document.createElement('em');
+      tag.className = 'mcard-tag';
+      tag.textContent = c.kindLabel || (c.edge.code === 'RESERVED' ? '预留' : '地块');
+      head.appendChild(name);
+      head.appendChild(tag);
+      el.appendChild(head);
+
+      for (const line of c.lines) {
+        const row = document.createElement('div');
+        row.className = 'mcard-line mcard-' + line.key;
+        row.title = line.label + '：' + line.text;
+        row.textContent = line.text;
+        el.appendChild(row);
+      }
+
+      const acts = document.createElement('div');
+      acts.className = 'mcard-acts';
+      const like = document.createElement('button');
+      like.type = 'button';
+      like.setAttribute('data-mact', 'like');
+      like.setAttribute('data-mact-id', c.id);
+      like.title = '打开门牌页点赞';
+      like.textContent = '赞 ' + c.likes;
+      const fav = document.createElement('button');
+      fav.type = 'button';
+      fav.className = c.favorite ? 'on' : '';
+      fav.setAttribute('data-mact', 'fav');
+      fav.setAttribute('data-mact-id', c.id);
+      fav.textContent = c.favorite ? '已收藏' : '收藏';
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.setAttribute('data-mact', 'share');
+      share.setAttribute('data-mact-id', c.id);
+      share.title = c.share;
+      share.textContent = '分享';
+      acts.appendChild(like);
+      acts.appendChild(fav);
+      acts.appendChild(share);
+      el.appendChild(acts);
+
+      list.appendChild(el);
+    }
+    return m;
+  };
+
+  UI.openMobilePage = function () {
+    const M = U.plotMobile;
+    const page = document.getElementById('mobilePage');
+    if (!M || !page) { UI.toast('移动端只读页未加载'); return null; }
+    page.hidden = false;
+    page.classList.add('on');
+    UI.mobileState.page = 0;
+    const model = UI.renderMobilePage();
+    UI.enterModal(page);
+    return model;
+  };
+
+  UI.closeMobilePage = function () {
+    const page = document.getElementById('mobilePage');
+    if (!page) return false;
+    UI.exitModal();
+    page.hidden = true;
+    page.classList.remove('on');
+    return true;
+  };
+
+  UI.mobileMore = function (dir) {
+    const m = UI.mobileModel();
+    if (!m || !m.ok) return m;
+    const next = Math.max(0, Math.min(m.pages - 1, m.page + (dir < 0 ? -1 : 1)));
+    UI.mobileState.page = next;
+    return UI.renderMobilePage();
+  };
+
+  UI.toggleMobileFav = function (id) {
+    const M = U.plotMobile;
+    if (!M) { UI.toast('移动端只读页未加载'); return null; }
+    const r = M.toggleFav(UI.mobileState.favs, id);
+    if (!r.ok) { UI.toast('收藏失败：' + r.code); return r; }
+    UI.mobileState.favs = r.list;
+    UI.renderMobilePage();
+    UI.toast(r.on ? '已收藏' : '已取消收藏');
+    return r;
+  };
+
+  UI.sharePlot = function () {
+    const I = U.plotIo;
+    const plot = U.io.build();
+    const box = document.getElementById('shareLink');
+    if (!I) { UI.toast('导入导出模块未加载'); return null; }
+    const r = I.encodeLink(plot);
+    const link = r.ok ? r.link : I.shareLink(plot.id);
+    if (box) box.value = link || '';
+    if (!link) { UI.toast('分享链接生成失败：' + (r.code || 'E_ID')); return null; }
+    UI.toast(r.ok ? '分享链接（含地块）· ' + link.length + ' 字符' : '分享链接 · 只带编号（地块过大）');
+    return link;
+  };
+
+  /* ─── 后端适配层（M29）：本地 mock 与真实后端同一接口 ─── */
+  UI.backend = null;
+
+  UI.loadBackend = function () {
+    const B = U.plotBackend;
+    if (!B) { UI.backend = null; return null; }
+    if (!UI.backend) {
+      const store = U.plotStore && U.plotStore.createMemoryStore
+        ? U.plotStore.createMemoryStore()
+        : null;
+      const check = UI.loadCheckService ? UI.loadCheckService() : null;
+      UI.backend = B.createClient(B.createMockBackend({ store: store, check: check }), { timeout: 0 });
+    }
+    return UI.backend;
+  };
+
+  UI.backendPing = function () {
+    const client = UI.loadBackend();
+    if (!client) { UI.toast('后端适配层未加载'); return null; }
+    return client.ping().then(function (r) {
+      UI.toast(r.ok ? '后端接口 · ' + r.mode + ' · ' + r.code : '后端接口异常 · ' + r.code);
+      return r;
+    }, function () {
+      UI.toast('后端接口异常');
+      return null;
+    });
+  };
+
+  UI.shareMobile = function (id) {
+    const M = U.plotMobile;
+    const link = M ? M.shareLink(id) : '';
+    if (!link) { UI.toast('这块地没有分享深链'); return ''; }
+    UI.toast('分享深链 · ' + link);
+    return link;
   };
 
   UI.stampPlate = function () {
@@ -1363,6 +2210,7 @@
       return r;
     }
     U.state.doorplate = r.doorplate;
+    UI.expTrack('doorplate', 'message');
     if (el) el.value = '';
     U.markDirty(true);
     UI.renderDoorplate();
@@ -1389,12 +2237,333 @@
     UI.renderRing();
     UI.renderTimeline();
     UI.renderOrders();
+    UI.renderFeedback();
     if (!U.state.roomMode) U.render.draw();
     const page = document.getElementById('visitorPage');
     if (o.visit) UI.openVisitorPage(pid);
     else if (page && page.hidden === false) UI.renderVisitorPage();
     UI.toast('已跳转 · ' + pid);
     return { ok: true, code: 'JUMPED', i: info.i, j: info.j, id: pid };
+  };
+
+  /* ─── 发现页（M18） ─── */
+  // 三入口：世界浏览 / 精选 / 搜索；筛选状态只活在内存，不写 localStorage
+  UI.discoverState = { entry: 'browse', sort: 'recent', kind: 'all', q: '', page: 0 };
+
+  // 数据源：1024 块世界瓦片 + 当前地块的真实门牌 / 年轮；没有瓦片时退回当前地块
+  UI.discoverSource = function () {
+    const T = U.worldTiles;
+    const me = UI.visitorPlot();
+    const out = [];
+    if (T && typeof T.tileAt === 'function') {
+      for (let j = 0; j < T.GRID; j++) {
+        for (let i = 0; i < T.GRID; i++) {
+          const t = T.tileAt(i, j);
+          if (!t) continue;
+          if (t.id === me.id) {
+            out.push({
+              id: t.id, kind: t.kind, palette: t.palette, density: t.density,
+              author: me.author, doorplate: me.doorplate, history: me.history
+            });
+          } else {
+            out.push({ id: t.id, kind: t.kind, palette: t.palette, density: t.density });
+          }
+        }
+      }
+    }
+    // 当前地块可能不在 city-01 的 1024 块里（自定义编号），发现页里也要能找到自己
+    if (!out.length || !out.some(function (x) { return x.id === me.id; })) out.push(me);
+    return out;
+  };
+
+  UI.discoverModel = function () {
+    const D = U.plotDiscover;
+    if (!D) return null;
+    const s = UI.discoverState;
+    const src = UI.discoverSource();
+    if (s.entry === 'featured') return D.featured(src, { limit: 6, kind: s.kind });
+    if (s.entry === 'search') {
+      return D.search(src, s.q, {
+        sort: s.sort, kind: s.kind, limit: D.DEFAULT_LIMIT, offset: s.page * D.DEFAULT_LIMIT
+      });
+    }
+    return D.browse(src, {
+      sort: s.sort, kind: s.kind, limit: D.DEFAULT_LIMIT, offset: s.page * D.DEFAULT_LIMIT
+    });
+  };
+
+  UI.setDiscoverEntry = function (key) {
+    const D = U.plotDiscover;
+    if (!D || D.ENTRY_KEYS.indexOf(key) < 0) return false;
+    UI.discoverState.entry = key;
+    UI.discoverState.page = 0;
+    UI.renderDiscover();
+    return true;
+  };
+
+  UI.setDiscoverFilter = function (name, value) {
+    const s = UI.discoverState;
+    if (name === 'sort') s.sort = value;
+    else if (name === 'kind') s.kind = value;
+    else if (name === 'q') s.q = String(value == null ? '' : value).slice(0, 40);
+    else return false;
+    s.page = 0;
+    if (name === 'q') {
+      if (s.q) s.entry = 'search';
+      else if (s.entry === 'search') s.entry = 'browse';
+    }
+    UI.renderDiscover();
+    return true;
+  };
+
+  UI.renderDiscover = function () {
+    const D = U.plotDiscover;
+    const list = document.getElementById('discoverList');
+    const sum = document.getElementById('discoverSummary');
+    if (!D || !list) return null;
+    const s = UI.discoverState;
+
+    document.querySelectorAll('#discoverEntries .disc-entry').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.discover === s.entry);
+    });
+    const sortEl = document.getElementById('discoverSort');
+    if (sortEl && sortEl.value !== s.sort) sortEl.value = s.sort;
+    const kindEl = document.getElementById('discoverKind');
+    if (kindEl && kindEl.value !== s.kind) kindEl.value = s.kind;
+    const qEl = document.getElementById('discoverSearch');
+    if (qEl && document.activeElement !== qEl && qEl.value !== s.q) qEl.value = s.q;
+
+    const m = UI.discoverModel();
+    if (!m) { list.textContent = '发现模块未加载'; return null; }
+
+    if (sum) {
+      if (m.code === 'E_QUERY') {
+        sum.textContent = '搜索 · 输入门牌 / 作者 / 类型，多词空格分隔';
+      } else if (m.code === 'FEATURED') {
+        sum.textContent = '精选 ' + m.shown + ' 块 · 全城 ' + m.total + ' 块 · 综合点赞 / 留言 / 年轮';
+      } else {
+        sum.textContent = D.SORT_LABEL[s.sort] + ' · 命中 ' + m.total + ' 块 · 本页 ' + m.shown
+          + ' 块' + (m.hasMore ? ' · 还有更多' : '');
+      }
+    }
+
+    list.innerHTML = '';
+    if (m.code === 'E_QUERY') {
+      list.textContent = '还没有关键词 · 试试「住宅」「阿澄」或门牌号';
+    } else if (!m.rows.length) {
+      list.textContent = m.entry === 'search' ? '没有匹配的地块' : '这座城市还空着';
+    } else {
+      for (const r of m.rows) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'disc-row' + (r.id === UI.flowId() ? ' mine' : '');
+        row.setAttribute('data-plot-id', r.id);
+        row.title = '打开 ' + (r.no ? '门牌 ' + r.no : r.id);
+
+        const main = document.createElement('span');
+        main.className = 'disc-row-main';
+        main.textContent = r.text;
+        const tag = document.createElement('em');
+        tag.className = 'disc-row-tag';
+        tag.textContent = m.code === 'FEATURED'
+          ? (r.reason ? r.reason.label : '精选')
+          : (r.kindLabel || '地块');
+        row.appendChild(main);
+        row.appendChild(tag);
+        list.appendChild(row);
+      }
+    }
+
+    const more = document.getElementById('btnDiscoverMore');
+    if (more) {
+      more.hidden = !(m.hasMore && m.entry !== 'featured');
+      more.disabled = !m.hasMore;
+    }
+    return m;
+  };
+
+  UI.openDiscover = function (id) {
+    const pid = typeof id === 'string' ? id.trim() : '';
+    if (!pid) { UI.toast('这块地没有编号'); return { ok: false, code: 'E_ID' }; }
+    const r = UI.jumpToPlot(pid, { visit: true });
+    if (!r || !r.ok) { UI.toast('打不开 ' + pid); return { ok: false, code: (r && r.code) || 'E_ID' }; }
+    return r;
+  };
+
+  // 「随便看看」：按分钟片确定性取一块，不引入随机数，会话内可复现
+  UI.discoverRandom = function () {
+    const D = U.plotDiscover;
+    const src = UI.discoverSource();
+    if (!src.length) { UI.toast('世界还没加载'); return null; }
+    const pick = src[Math.floor(Date.now() / 60000) % src.length];
+    const label = D ? (D.plateNo(pick.id) || pick.id) : pick.id;
+    UI.toast('随便看看 · ' + label);
+    return UI.openDiscover(pick.id);
+  };
+
+  /* ─── 我的地块（M19） ─── */
+  // 仓库与单档 ugc.plot.v1 用不同前缀，互不覆盖
+  UI.minePrefix = 'ugc.plots:';
+  UI.mineStore = null;
+  UI.mineState = { status: 'all', sort: 'recent' };
+
+  UI.mineSvc = function () {
+    if (UI.mineStore) return UI.mineStore;
+    const S = U.plotStore;
+    if (!S || typeof S.createLocalStore !== 'function') return null;
+    try { UI.mineStore = S.createLocalStore(localStorage, UI.minePrefix); }
+    catch (e) { UI.mineStore = null; }
+    return UI.mineStore;
+  };
+
+  UI.mineModel = function () {
+    const M = U.plotMine;
+    const store = UI.mineSvc();
+    if (!M) return null;
+    const s = UI.mineState;
+    return M.list(store || [], {
+      flow: UI.flow,
+      version: U.plotVersion,
+      status: s.status,
+      sort: s.sort
+    });
+  };
+
+  UI.renderMine = function () {
+    const M = U.plotMine;
+    const list = document.getElementById('mineList');
+    const sum = document.getElementById('mineSummary');
+    if (!M || !list) return null;
+
+    const statusEl = document.getElementById('mineStatus');
+    if (statusEl && statusEl.value !== UI.mineState.status) statusEl.value = UI.mineState.status;
+    const sortEl = document.getElementById('mineSort');
+    if (sortEl && sortEl.value !== UI.mineState.sort) sortEl.value = UI.mineState.sort;
+
+    const m = UI.mineModel();
+    if (!m) { list.textContent = '我的地块模块未加载'; return null; }
+    if (!m.ok) {
+      if (sum) sum.textContent = '本地仓库不可用';
+      list.textContent = '打不开本地仓库（浏览器可能拒绝了存储）';
+      return m;
+    }
+
+    if (sum) {
+      const s = m.summary;
+      sum.textContent = '共 ' + s.total + ' 块 · 草稿 ' + s.draft
+        + ' · 在审 ' + (s.checking + s.reviewing) + ' · 已入世 ' + s.live
+        + (m.bad ? ' · 坏件 ' + m.bad : '');
+    }
+
+    list.innerHTML = '';
+    if (!m.rows.length) {
+      const tip = document.createElement('div');
+      tip.className = 'mine-empty';
+      tip.textContent = m.total ? '没有匹配的地块' : '还没有存下的地块 · 点「存下当前地块」开始';
+      list.appendChild(tip);
+      return m;
+    }
+    for (const r of m.rows) {
+      const row = document.createElement('div');
+      row.className = 'mine-row';
+      row.setAttribute('data-mine-id', r.id);
+
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'mine-open';
+      open.title = '打开 ' + r.id;
+      open.textContent = r.text;
+
+      const tag = document.createElement('em');
+      tag.className = 'mine-tag mine-tag-' + r.status;
+      tag.textContent = r.locked ? r.statusLabel + ' · 锁' : r.statusLabel;
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'mine-del';
+      del.setAttribute('data-mine-del', r.id);
+      del.textContent = '删除';
+
+      row.appendChild(open);
+      row.appendChild(tag);
+      row.appendChild(del);
+      list.appendChild(row);
+    }
+    return m;
+  };
+
+  // 存下当前编辑中的地块：走 M9-2 内容哈希，内容没变不涨修订号
+  UI.saveMine = function () {
+    const M = U.plotMine;
+    const store = UI.mineSvc();
+    const plot = U.io.build();
+
+    // 离线 / 仓库不可用时先排队，恢复后由 UI.flushOfflineQueue() 补写
+    const route = UI.degrade('save');
+    if (route && route.action === 'queue' && UI.offlineQueue) {
+      const add = UI.offlineQueue.add({ opId: 'save:' + plot.id, kind: 'save', payload: plot });
+      UI.syncNetState();
+      UI.toast(add.ok ? '离线 · 已排队 ' + UI.offlineQueue.size() + ' 条，恢复后自动补写' : '离线队列已满');
+      return add.ok ? { ok: true, code: 'QUEUED', queued: true } : add;
+    }
+
+    if (!M || !store) {
+      UI.noteNet(false, { error: 'store-unavailable' });
+      UI.toast('本地仓库不可用');
+      return null;
+    }
+
+    let r = null;
+    try {
+      r = M.save(store, plot, { version: U.plotVersion });
+    } catch (e) {
+      UI.noteNet(false, { error: String(e && e.message || e) });
+      UI.toast('保存失败 · 编辑内容仍留在页面上');
+      return { ok: false, code: 'E_STORE' };
+    }
+    if (!r || !r.ok) {
+      UI.noteNet(false, { error: (r && r.code) || 'E_STORE' });
+      UI.toast('保存失败：' + ((r && r.code) || 'E_STORE'));
+      return r;
+    }
+    UI.noteNet(true);
+    UI.renderMine();
+    UI.toast(r.code === 'UNCHANGED' ? '内容没变 · 没有重复存' : '已存下 · ' + plot.id);
+    return r;
+  };
+
+  UI.openMine = function (id) {
+    const store = UI.mineSvc();
+    if (!store) { UI.toast('本地仓库不可用'); return { ok: false, code: 'E_STORE' }; }
+    const got = store.load(id);
+    if (!got || !got.ok) { UI.toast('打开失败：' + ((got && got.code) || 'E_STORE')); return got; }
+    if (!U.io.apply(got.plot)) { UI.toast('地块内容不可用'); return { ok: false, code: 'E_PLOT', id: id }; }
+    UI.refresh();
+    UI.recordRing('import', '打开 ' + id);
+    UI.saveState(true);
+    UI.toast('已打开 ' + id);
+    return { ok: true, code: 'OPENED', id: id };
+  };
+
+  // 删除两次确认：第一次只上膛（不写盘），第二次才真删
+  UI.removeMine = function (id) {
+    const M = U.plotMine;
+    const store = UI.mineSvc();
+    if (!M || !store) { UI.toast('本地仓库不可用'); return null; }
+    const r = M.remove(store, id, { confirm: true });
+    if (!r || !r.ok) {
+      const msg = {
+        E_ID: '地块编号不合法',
+        E_LOCKED: '有人正在编辑这块地 · 先释放编辑锁',
+        E_CONFIRM: '请再点一次确认删除',
+        E_STORE: '本地仓库不可用'
+      }[r && r.code] || ('删除失败：' + ((r && r.code) || 'E_STORE'));
+      UI.toast(msg);
+      return r;
+    }
+    UI.renderMine();
+    UI.toast(r.code === 'MISSING' ? '这块地已经不在仓库里' : '已删除 ' + id);
+    return r;
   };
 
   /* ─── 订单板（M12） ─── */
@@ -1646,6 +2815,70 @@
     UI.recordRing('publish', '订单 ' + id + ' 交付 · 赏 ' + r.reward);
     UI.toast('交付成功 · 赏格 ' + r.reward + ' 已入账');
     return r;
+  };
+
+  /* ─── 官方样板街区（M30） ─── */
+  UI.loadDistricts = function () {
+    return U.plotDistricts || null;
+  };
+
+  UI.renderDistricts = function () {
+    const D = UI.loadDistricts();
+    const box = document.getElementById('districtList');
+    const sum = document.getElementById('districtSummary');
+    if (!box) return null;
+    box.innerHTML = '';
+    if (!D) {
+      if (sum) sum.textContent = '街区模块未加载';
+      box.textContent = '街区模块未加载';
+      return null;
+    }
+    if (sum) sum.textContent = '3 个官方 8×8 街区 · 每街区 64 块（骨架 57 / 地标 1 / 预留 6）';
+    const all = D.buildAll();
+    for (const d of all) {
+      const row = document.createElement('div');
+      row.className = 'district-row';
+      const name = document.createElement('b');
+      name.textContent = d.name;
+      const stat = document.createElement('span');
+      stat.textContent = d.id + ' · 骨架 ' + d.roles.skeleton + ' / 地标 ' + d.roles.landmark
+        + ' / 预留 ' + d.roles.reserved + ' · 三角 ' + d.stats.triTotal;
+      const btn = document.createElement('button');
+      btn.textContent = '载入地标';
+      btn.onclick = function () { UI.loadDistrictPlot(d.id); };
+      row.appendChild(name);
+      row.appendChild(stat);
+      row.appendChild(btn);
+      box.appendChild(row);
+    }
+    const check = document.getElementById('btnDistrictCheck');
+    if (check) check.onclick = UI.districtCheck;
+    return all;
+  };
+
+  UI.loadDistrictPlot = function (id) {
+    const D = UI.loadDistricts();
+    if (!D) { UI.toast('街区模块未加载'); return { ok: false, code: 'E_MODULE' }; }
+    const d = D.buildDistrict(id);
+    if (!d) { UI.toast('没有这个街区'); return { ok: false, code: 'E_DISTRICT' }; }
+    const plot = D.plotAt(id, D.LANDMARK_AT.x, D.LANDMARK_AT.z) || d.plots[0];
+    if (!U.io || typeof U.io.apply !== 'function') { UI.toast('导入入口未就绪'); return { ok: false, code: 'E_IO' }; }
+    if (!U.io.apply(plot)) { UI.toast('街区地块载入失败'); return { ok: false, code: 'E_APPLY' }; }
+    UI.recordRing('import', '载入街区 ' + d.name + ' · ' + plot.id);
+    U.render.draw();
+    UI.refresh();
+    U.markDirty(true);
+    UI.toast('已载入 ' + d.name + ' · ' + plot.id);
+    return { ok: true, code: 'LOADED', plot: plot, district: d };
+  };
+
+  UI.districtCheck = function () {
+    const D = UI.loadDistricts();
+    if (!D) { UI.toast('街区模块未加载'); return null; }
+    const results = D.buildAll().map(function (d) { return D.validate(d.id); });
+    const bad = results.filter(function (r) { return !r.ok; });
+    UI.toast(bad.length ? ('街区自检未过 · ' + bad[0].issues[0]) : '3 个街区自检全绿 · 192 块');
+    return { ok: bad.length === 0, results: results };
   };
 
   /* ─── 门 / 传送门（M8-2） ─── */
@@ -1988,6 +3221,42 @@
     return r;
   };
 
+  /* ─── 前任旧物件（M33） ─── */
+  UI.remnantPlot = function () {
+    const content = [];
+    for (const o of U.state.objects || []) {
+      if (o.room) continue;   // 房间家具是室内坐标，不占地块格
+      const a = U.assetMap && U.assetMap[o.id];
+      content.push({
+        kind: a && a.cat === '建筑' ? 'building' : 'prop',
+        asset: o.id,
+        tiles: [a ? a.w : 1, a ? a.d : 1],
+        pos: [o.gx * U.CELL_M, 0, o.gz * U.CELL_M]
+      });
+    }
+    return { id: UI.flowId(), history: U.state.ring || [], content: content };
+  };
+
+  // 读年轮 + 当前地块内容重算旧物件：避开已占格子，不落盘、不进撤销栈
+  UI.syncRemnants = function () {
+    const R = U.plotRemnant;
+    if (!R) { U.state.remnants = []; return null; }
+    const r = R.generate(UI.remnantPlot(), {
+      me: UI.ringAuthor(),
+      grid: U.G,
+      now: Date.now()
+    });
+    U.state.remnants = U.state.remnantsOn === false ? [] : r.items;
+    const el = document.getElementById('remnantStats');
+    if (el) {
+      const s = R.summary(r);
+      el.textContent = s.count
+        ? '旧物件 ' + s.count + ' 件 · 前任 ' + s.authors.length + ' 人' + (s.fresh ? ' · 近 24h ' + s.fresh : '')
+        : '还没有旧物件';
+    }
+    return r;
+  };
+
   /* ─── 时间轴 / 痕迹图例（M17） ─── */
   UI.timelineAxisModel = function () {
     const A = U.plotTimelineAxis;
@@ -2055,9 +3324,12 @@
     const T = U.plotTimeline;
     const box = document.getElementById('timelineList');
     UI.syncTraces();
+    UI.syncRemnants();
     UI.renderTimelineAxis();
     const btn = document.getElementById('btnTraceToggle');
     if (btn) btn.textContent = U.state.tracesOn === false ? '显示痕迹' : '隐藏痕迹';
+    const rbtn = document.getElementById('btnRemnantToggle');
+    if (rbtn) rbtn.textContent = U.state.remnantsOn === false ? '显示旧物' : '隐藏旧物';
     if (!box) return;
     box.innerHTML = '';
     if (!T) { box.textContent = '时间线模块未加载'; return; }
@@ -2101,6 +3373,15 @@
     return U.state.tracesOn;
   };
 
+  UI.toggleRemnants = function () {
+    U.state.remnantsOn = U.state.remnantsOn === false;
+    UI.renderTimeline();
+    U.render.draw();
+    if (U.state.worldMode) U.world.draw();
+    UI.toast(U.state.remnantsOn === false ? '已隐藏前任旧物' : '已显示前任旧物');
+    return U.state.remnantsOn;
+  };
+
   // 只增不删：append 失败不落笔、不弹半成品
   UI.recordRing = function (action, note) {
     const H = U.plotHistory;
@@ -2112,9 +3393,10 @@
     });
     if (!r.ok) return r;
     U.state.ring = r.list;
+    if (action === 'place') UI.timerMark('place');
     UI.renderRing();
     UI.renderTimeline();
-    if (!U.state.roomMode && U.state.traces.length) U.render.draw();
+    if (!U.state.roomMode && (U.state.traces.length || U.state.remnants.length)) U.render.draw();
     return r;
   };
 
@@ -2152,6 +3434,75 @@
     return id || 'city-01/p-0001';
   };
 
+  /* ─── 降级网关（M23）：缺资产 / 断网 / 超时 ─── */
+  UI.resilience = null;
+  UI.net = null;
+  UI.offlineQueue = null;
+
+  UI.loadResilience = function () {
+    const R = U.plotResilience;
+    if (!R) { UI.resilience = null; UI.net = null; UI.offlineQueue = null; return null; }
+    UI.resilience = R;
+    if (!UI.net) {
+      UI.net = R.createNet({ now: function () { return Date.now(); } });
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        UI.net.mark(false, { offline: true, error: 'offline' });
+      }
+    }
+    if (!UI.offlineQueue) UI.offlineQueue = R.createQueue({ max: 32 });
+    return R;
+  };
+
+  UI.netSnapshot = function () {
+    if (!UI.loadResilience() || !UI.net) return { mode: 'online', online: true };
+    return UI.net.snapshot();
+  };
+
+  UI.syncNetState = function () {
+    const el = document.getElementById('netState');
+    const snap = UI.netSnapshot();
+    if (el) {
+      const queued = UI.offlineQueue ? UI.offlineQueue.size() : 0;
+      const label = snap.mode === 'offline' ? '离线' : (snap.mode === 'degraded' ? '降级' : '在线');
+      el.textContent = label + (queued ? ' · ' + queued : '');
+      el.className = 'net-state net-' + (snap.mode || 'online');
+      el.title = UI.resilience ? UI.resilience.banner(snap) : '在线';
+    }
+    return snap;
+  };
+
+  UI.noteNet = function (ok, info) {
+    if (!UI.loadResilience()) return null;
+    const snap = UI.net.mark(ok, info || {});
+    UI.syncNetState();
+    return snap;
+  };
+
+  UI.degrade = function (kind) {
+    const R = UI.loadResilience();
+    if (!R) return null;
+    return R.plan(kind, UI.netSnapshot());
+  };
+
+  // 恢复后把离线写按顺序补回本地仓库；失败留队，下次恢复再试。
+  UI.flushOfflineQueue = function () {
+    const store = UI.mineSvc();
+    const R = UI.loadResilience();
+    if (!R || !UI.offlineQueue || !UI.offlineQueue.size() || !store) return null;
+    const result = R.flush(UI.offlineQueue, function (op) {
+      if (op.kind !== 'save') return { ok: true };
+      const M = U.plotMine;
+      if (!M) return { ok: false, retry: true, code: 'E_MODULE' };
+      let out = null;
+      try { out = M.save(store, op.payload, { version: U.plotVersion }); }
+      catch (e) { return { ok: false, retry: true, code: 'E_STORE' }; }
+      return out && out.ok ? { ok: true } : { ok: false, retry: true, code: (out && out.code) || 'E_STORE' };
+    });
+    UI.syncNetState();
+    if (result.done.length) UI.toast('恢复在线 · 已补写 ' + result.done.length + ' 条');
+    return result;
+  };
+
   /* ─── 校验服务（M9-3）：提交 → 机检 → 结果，超时转人工 ─── */
   UI.checkSvc = null;
 
@@ -2171,6 +3522,8 @@
    * 服务未加载 / 编号不合契约 / 工单表满时退回直连机检，行为与旧版一致。
    */
   UI.machineCheck = function (plot) {
+    UI.expExpose('rework');
+    UI.timerMark('check');
     const r = U.rules.check();
     const errs = r.list.filter(function (x) { return x.lvl === 'err'; });
     const fallback = {
@@ -2179,30 +3532,43 @@
       errors: errs.map(function (x) { return { code: x.code, msg: x.msg }; })
     };
 
+    const route = UI.degrade('check');
     const Svc = U.plotCheckService;
     if (!Svc || !plot || !plot.id) return fallback;
+    if (route && route.action !== 'service') return fallback;
     if (!UI.loadCheckService()) return fallback;
 
-    const svc = UI.checkSvc;
-    svc.sweep();
-    const sub = svc.submit(plot, { source: 'editor' });
-    if (!sub.ok) return fallback;
+    try {
+      const svc = UI.checkSvc;
+      svc.sweep();
+      const sub = svc.submit(plot, { source: 'editor' });
+      if (!sub.ok) return fallback;
 
-    let job = sub.job;
-    if (sub.code !== 'REUSE') job = svc.run(job.id).job || job;
-    let g = svc.gate(job.id);
-    if (g.code === 'PENDING') {
-      job = svc.run(job.id).job || job;
-      g = svc.gate(job.id);
+      let job = sub.job;
+      if (sub.code !== 'REUSE') job = svc.run(job.id).job || job;
+      let g = svc.gate(job.id);
+      if (g.code === 'PENDING') {
+        job = svc.run(job.id).job || job;
+        g = svc.gate(job.id);
+      }
+      if (g.code === 'PASS') {
+        UI.noteNet(true);
+        return { ok: true, manual: false, errors: [] };
+      }
+      if (g.code === 'MANUAL') {
+        UI.noteNet(false, { error: 'manual' });
+        return { ok: true, manual: true, errors: [] };
+      }
+      if (g.code === 'PENDING') return fallback;
+
+      const bad = (job.issues || [])
+        .filter(function (x) { return x.level === 'error'; })
+        .map(function (x) { return { code: x.code, msg: x.msg }; });
+      return { ok: false, manual: false, errors: bad.length ? bad : fallback.errors };
+    } catch (e) {
+      UI.noteNet(false, { error: String(e && e.message || e) });
+      return fallback;
     }
-    if (g.code === 'PASS') return { ok: true, manual: false, errors: [] };
-    if (g.code === 'MANUAL') return { ok: true, manual: true, errors: [] };
-    if (g.code === 'PENDING') return fallback;
-
-    const bad = (job.issues || [])
-      .filter(function (x) { return x.level === 'error'; })
-      .map(function (x) { return { code: x.code, msg: x.msg }; });
-    return { ok: false, manual: false, errors: bad.length ? bad : fallback.errors };
   };
 
   UI.loadFlow = function () {
