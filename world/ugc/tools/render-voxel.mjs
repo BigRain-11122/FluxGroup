@@ -36,6 +36,18 @@ const BUILT = buildAll();
    产出：<id>.png + <id>.png.meta + atlas.png + atlas.json
    spritePixelsToUnits=64 的来历：世界 1 格 = 2m，资产按 32px/m 出图 → 1 格 = 64px。
    这样在团结里 1 unit = 1 格，摆放坐标可以直接用 tiles 换算，不用再乘系数。 */
+// 统一口径：一个块 = tileM 米 = cell 像素 → px/m = cell/tileM；团结 PPU = px/m × 2m 格
+function withUnits(manifest, cell, tileM = 12) {
+  const pxPerMeter = Math.round(cell / tileM);
+  return Object.assign({}, manifest, {
+    unit: 'tile-meters',
+    tileMeters: tileM,
+    pixelsPerMeter: pxPerMeter,
+    pixelsPerUnit: pxPerMeter * 2,          // 本仓 PPU 以 2m 格为单位
+    unitNote: 'pixelsPerUnit = pixelsPerMeter × 2（本仓 PPU 以 2m 格为单位，不是每米）'
+  });
+}
+
 const ATLAS_DIR = arg('atlas', '');
 
 function unityMeta(id) {
@@ -96,7 +108,7 @@ if (ATLAS_DIR) {
 
   fs.writeFileSync(path.join(dir, 'atlas.png'), encodePNG(sheet, sheetW, sheetH));
   fs.writeFileSync(path.join(dir, 'atlas.json'),
-    JSON.stringify(atlasManifest(MODELS, CELLP), null, 2) + '\n', 'utf8');
+    JSON.stringify(withUnits(atlasManifest(MODELS, CELLP), CELLP), null, 2) + '\n', 'utf8');
   console.log('[atlas] ' + BUILT.length + ' 件 → ' + dir + '（.png / .png.meta / atlas.png / atlas.json）');
 }
 

@@ -3,8 +3,8 @@
   "cell": 1152,
   "width": 3456,
   "height": 3456,
-  "pixelsPerUnit": 96,
-  "note": "spritePixelsToUnits=96（96 = 96px/m，4K 街区档 1.52× 过采样）",
+  "pixelsPerUnit": 192,
+  "note": "spritePixelsToUnits=64（96 = 96px/m，4K 街区档 1.52× 过采样）",
   "items": [
     {
       "id": "res-01",
@@ -150,5 +150,9 @@
       ],
       "anchor": "bottom-center"
     }
-  ]
+  ],
+  "unit": "tile-meters",
+  "tileMeters": 12,
+  "pixelsPerMeter": 96,
+  "unitNote": "pixelsPerUnit = pixelsPerMeter × 2（本仓 PPU 以 2m 格为单位，不是每米）"
 }
