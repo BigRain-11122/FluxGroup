@@ -1,0 +1,94 @@
+/**
+ * 块契约校验器（flux.block/1）——零依赖，不用 ajv
+ *   node tools/validate-block.mjs assets/blocks/bld-repair-01/bld-repair-01.block.json [--json]
+ *
+ * 检查四类：
+ *   1) 必填与类型（对照 block.schema.json 的 required）
+ *   2) 掩码长度 = ceil(width*depth/4) 个 hex
+ *   3) footprint.cells × cellM 与 occupancy/solid 的宽深一致
+ *   4) sockets 的 edge/type 合法、且不越界（offset+width ≤ 对应边长）
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function validateBlock(b) {
+  const errors = [];
+  const push = (code, msg) => errors.push({ code, msg });
+
+  if (!b || typeof b !== 'object') return { ok: false, errors: [{ code: 'B000', msg: '不是对象' }] };
+
+  const REQ = ['schema', 'id', 'version', 'kind', 'unit', 'tileMeters', 'voxel', 'footprint',
+    'facing', 'rotations', 'sockets', 'occupancy', 'solid', 'weight', 'zones', 'palette', 'render'];
+  for (const k of REQ) if (!(k in b)) push('B001', `缺字段 ${k}`);
+
+  if (b.schema !== 'flux.block/1') push('B002', `schema 必须是 flux.block/1，实际 ${b.schema}`);
+  if (b.unit !== 'tile-meters') push('B003', `unit 必须是 tile-meters，实际 ${b.unit}`);
+  if (b.tileMeters !== 12) push('B004', `tileMeters 必须是 12，实际 ${b.tileMeters}`);
+  if (!Number.isInteger(b.facing) || b.facing < 0 || b.facing > 3) push('B005', `facing 必须 0..3，实际 ${b.facing}`);
+  if (!Array.isArray(b.rotations) || !b.rotations.length) push('B006', 'rotations 不能为空');
+  else if (b.rotations.some(r => ![0, 90, 180, 270].includes(r))) push('B007', 'rotations 只能含 0/90/180/270');
+
+  // 体素档位
+  const v = b.voxel || {};
+  if (v.structure !== 0.25 || v.detail !== 0.125 || v.mass !== 0.5)
+    push('B008', 'voxel 档位必须 0.25/0.125/0.5');
+
+  // 掩码
+  const maskOk = (m, name) => {
+    if (!m) { push('B009', `${name} 缺失`); return 0; }
+    const need = Math.ceil((m.width * m.depth) / 4);
+    if (typeof m.bits !== 'string' || !/^[0-9a-f]+$/.test(m.bits)) { push('B010', `${name}.bits 非 hex`); return 0; }
+    if (m.bits.length !== need) push('B011', `${name}.bits 长度 ${m.bits.length} ≠ ${need}（${m.width}×${m.depth}）`);
+    if (m.cellM !== 0.25 && m.cellM !== 0.5) push('B012', `${name}.cellM 必须 0.25 或 0.5`);
+    return need;
+  };
+  const cells = b.footprint && b.footprint.cells;
+  maskOk(b.occupancy, 'occupancy');
+  maskOk(b.solid, 'solid');
+
+  if (Array.isArray(cells) && b.occupancy) {
+    if (cells[0] !== b.occupancy.width || cells[1] !== b.occupancy.depth)
+      push('B013', `footprint.cells ${cells.join('×')} 与 occupancy ${b.occupancy.width}×${b.occupancy.depth} 不一致`);
+  }
+
+  // sockets
+  const EDGES = { N: 1, E: 0, S: 1, W: 0 };   // 1=沿 X（宽），0=沿 Z（深）
+  const TYPES = ['road', 'sidewalk', 'door', 'power', 'pipe', 'wall', 'open'];
+  if (!Array.isArray(b.sockets)) push('B014', 'sockets 必须是数组');
+  else b.sockets.forEach((s, i) => {
+    if (!TYPES.includes(s.type)) push('B015', `sockets[${i}].type 非法：${s.type}`);
+    if (!(s.edge in EDGES)) push('B016', `sockets[${i}].edge 非法：${s.edge}`);
+    const span = (EDGES[s.edge] && cells) ? cells[0] : (cells ? cells[1] : 0);
+    if (s.offsetCells < 0 || s.widthCells < 1) push('B017', `sockets[${i}] offset/width 非法`);
+    else if (span && s.offsetCells + s.widthCells > span)
+      push('B018', `sockets[${i}] 越界：${s.offsetCells}+${s.widthCells} > ${span}`);
+  });
+
+  // 渲染
+  const r = b.render || {};
+  if (r.pixelsPerMeter !== 96) push('B019', `render.pixelsPerMeter 必须 96，实际 ${r.pixelsPerMeter}`);
+  if (r.ppu !== 192) push('B020', `render.ppu 必须 192（=96×2m 格），实际 ${r.ppu}`);
+  if (r.pitch !== 56) push('B021', `render.pitch 必须 56，实际 ${r.pitch}`);
+  if (typeof r.spritePixels !== 'number' || r.spritePixels < 256) push('B022', 'render.spritePixels 非法');
+
+  return { ok: errors.length === 0, errors };
+}
+
+/* ── CLI ── */
+if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')) {
+  const file = process.argv[2];
+  if (!file) { console.error('用法：node tools/validate-block.mjs <block.json>'); process.exit(2); }
+  try {
+    const b = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+    const r = validateBlock(b);
+    if (process.argv.includes('--json')) console.log(JSON.stringify(r, null, 2));
+    else {
+      console.log(r.ok ? `PASS ${b.id}` : `FAIL ${b.id}`);
+      r.errors.forEach(e => console.log(`  ${e.code} ${e.msg}`));
+    }
+    process.exitCode = r.ok ? 0 : 1;
+  } catch (e) {
+    console.error('读不到/不是 JSON：' + e.message);
+    process.exit(2);
+  }
+}
