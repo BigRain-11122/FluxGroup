@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-04T05:10:37",
+ "ts": "2026-12-04T05:15:37",
  "node": "bm-c",
  "kind": "production-router",
  "gpu": {
-  "util": 10,
+  "util": 12,
   "mem_used_mb": 1882,
   "mem_total_mb": 16384
  },
