@@ -5,6 +5,23 @@
 
 ---
 
+## 〇、远程仓清理（2026-12-02，CEO 令「以前的仓库都移除了，免得引起误解」）
+
+清理后共 **8 个**远程仓：**6 个 active 全部对上正典的线** + 2 个归档只读。
+
+| 处置 | 仓 | 体积 | 理由 | 备份 |
+|---|---|---|---|---|
+| **已删** | `GimmeAll` | 0 KB | 误建空仓（正身=MiniGame 子目录） | 无需 |
+| **已删** | `FluxVerse` | 466 MB | 正典无此线；本机 `gaming/FluxVerse` 早已不存在；32 处代码引用是死路径 | `FluxGroup-store\backups\git-mirrors\FluxVerse`（322 MB 最新内容） |
+| **已删** | `BigHouse` | 136 KB | house 线已从组织砍掉 | `...\git-mirrors\BigHouse`（327 KB） |
+| **归档** | `Bigmedia` | 1.1 GB | 40 天无动作；备份克隆卡在 70 MB 未完成，**不冒险删** | 未完成 |
+| **归档** | `BigMoney-data` | 942 MB | 行情数据通道（bars 10444 / 1.09 GB），删了要重采几个月 | 无需 |
+
+**保留的 active 6 个**：`FluxGroup`(L1/L4/L8/L9/L11) · `Biglife`(L2) · `BigDomain`(L3) · `BigMoney`(L5) · `MiniGame`(L6) · `BigCompute`(L7)。
+判据：**LINES-v1.json 里没有对应线的仓，一律不留在 active**。
+
+---
+
 ## 一、自有子仓（5）——各自独立治理，必须有人对"已推送"负责
 
 | 路径 | 远程 | 分支 | 脏文件 | 未推送 | 判读 |
