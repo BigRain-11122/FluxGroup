@@ -1,0 +1,52 @@
+{
+  "module": "m-a1-tile",
+  "spec": "flux.voxel-tile/2",
+  "decidedBy": "CEO 2026-12-03（pitch 56° 定稿 + 4K/2K 高清要求）",
+  "grid": {
+    "tileMeters": 12,
+    "pixelsPerMeter": 96,
+    "spritePixels": 1152
+  },
+  "voxel": {
+    "structure": 0.5,
+    "detail": 0.25
+  },
+  "unity": {
+    "spritePixelsToUnits": 192,
+    "note": "本仓 PPU 以 2m 格为单位：32px/m⇔64，96px/m⇔192。相机 orthoSize 必须同步，否则同屏比例差 3 倍",
+    "pivot": "bottom-center",
+    "filterMode": "trilinear",
+    "mipmaps": true,
+    "maxTextureSize": 4096,
+    "compression": "none"
+  },
+  "atlas": {
+    "width": 3456,
+    "height": 3456,
+    "cell": 1152,
+    "columns": 3,
+    "note": "cell=1152 时最多 3 列，4 列会到 4608 被 maxTextureSize 压回"
+  },
+  "camera": {
+    "pitch": 56,
+    "yaw": -16,
+    "axisScale": {
+      "depth": 0.829,
+      "height": 0.559
+    }
+  },
+  "densityBasis": {
+    "27in-4K": {
+      "ppi": 163,
+      "pxPerMeterRegional": 34.7,
+      "pxPerMeterStreet": 63.2,
+      "oversampleAt96": 1.52
+    },
+    "24in-2K": {
+      "ppi": 122,
+      "pxPerMeterRegional": 22.5,
+      "pxPerMeterStreet": 41,
+      "oversampleAt96": 2.34
+    }
+  }
+}
