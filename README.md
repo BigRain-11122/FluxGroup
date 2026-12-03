@@ -56,6 +56,7 @@ node tools/judge.mjs           # 自动判官（测试 + 契约）
 | 主题 | 文件 |
 |---|---|
 | **总目标与路线图** | `world/ugc/NORTH-STAR-v1.md` |
+| **UGC 资产底层框架**（一件资产是什么、七段五关、三条闭环、已定裁决） | `world/ugc/UGC-ASSET-FRAMEWORK-v1.md` |
 | **本地产线寻优闭环**（怎么跑实验、指标、配方） | `world/ugc/UGC-LOCAL-LINE-LOOP-v1.md` |
 | **实验台账 / 当前最优配方** | `world/ugc/work/sd-lab/LEDGER.md` · `recipes.json` |
 | 活的世界：24h / 实时阴影 / 四季 / 天气 | `world/ugc/UGC-DYNAMIC-LIGHT-WEATHER-v1.md` |
