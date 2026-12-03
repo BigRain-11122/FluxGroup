@@ -37,6 +37,7 @@ for _s in (sys.stdout, sys.stderr):
 
 DEFAULT_MODEL = r'E:\Flux\tools\sd\models\v1-5-pruned-emaonly.safetensors'
 BATCH_DOC = {}  # 批量模式下缓存提示词集，供读取 model 字段
+TI_TOKENS = []  # 负面嵌入的触发词，出图时追加到负面提示词末尾
 
 ap = argparse.ArgumentParser(description='本地生图（SD1.5 系）')
 g_single = ap.add_argument_group('单张')
@@ -61,6 +62,19 @@ g_gen.add_argument('--size', type=int, default=768)
 g_gen.add_argument('--cfg', type=float, default=7.0)
 g_gen.add_argument('--model', default=None,
                    help='权重文件 / 本地 diffusers 目录 / HF 仓库名；缺省读提示词集的 model 字段，再缺省用 SD1.5 原版')
+g_ctl = ap.add_argument_group('寻优开关：ControlNet / LoRA / 负面嵌入（一次只换一个变量做对照）')
+g_ctl.add_argument('--control', help='单张模式：深度图 PNG（voxel-gbuffer 的 .depth.png）')
+g_ctl.add_argument('--control-dir', help='批量模式：深度图目录，按资产 voxel 字段找 <voxel>-p<俯角>-x<密度>.depth.png')
+g_ctl.add_argument('--control-pitch', type=float, default=60)
+g_ctl.add_argument('--control-pxm', type=float, default=48)
+g_ctl.add_argument('--control-strength', type=float, default=0.9)
+g_ctl.add_argument('--control-model', default=r'E:\Flux\tools\sd\models\control-sd15-depth')
+g_ctl.add_argument('--lora', action='append', help='LoRA 文件或目录[:权重]，可重复；例 E:/lora/a.safetensors:0.8')
+g_ctl.add_argument('--ti', help='负面文本嵌入 .pt（如 EasyNegative）')
+g_ctl.add_argument('--control-end', type=float, default=1.0, help='ControlNet 只在 0–该值 的步数区间内生效，后段放开补细节')
+g_ctl.add_argument('--init-dir', help='批量模式：草模预览图目录，在其基础上重绘（SDEdit），按 <voxel>-p<俯角>-x<密度>.preview.png 找')
+g_ctl.add_argument('--init', help='单张模式：初始图，在其基础上重绘')
+g_ctl.add_argument('--denoise', type=float, default=0.7, help='重绘强度：0 等于原图，1 等于完全重画')
 a = ap.parse_args()
 
 
@@ -87,7 +101,7 @@ def build_jobs(a):
             fail('要么 --prompt + --out（单张），要么 --batch + --outdir（批量）')
         meta = {'kind': 'single', 'subject': clamp(a.prompt, 200)}
         return [dict(name=os.path.basename(os.path.abspath(a.out)), positive=a.prompt,
-                     negative=a.negative or DEFAULT_NEG, seed=a.seed, meta=meta)]
+                     negative=a.negative or DEFAULT_NEG, seed=a.seed, control=a.control, init=a.init, meta=meta)]
 
     if not a.outdir:
         fail('--batch 需要配 --outdir')
@@ -120,6 +134,17 @@ def build_jobs(a):
             continue
         if not isinstance(asset.get('subject'), str) or len(asset['subject'].strip()) < 10:
             fail(aid + ' 的 subject 缺失或过短')
+        ctl = None
+        ini = None
+        if a.init_dir and asset.get('voxel'):
+            ini = os.path.join(a.init_dir, f"{asset['voxel']}-p{a.control_pitch:g}-x{a.control_pxm:g}.preview.png")
+            if not os.path.isfile(ini):
+                fail(f'{aid} 的草模预览图不存在：{ini}')
+        if a.control_dir:
+            if asset.get('voxel'):
+                ctl = os.path.join(a.control_dir, f"{asset['voxel']}-p{a.control_pitch:g}-x{a.control_pxm:g}.depth.png")
+                if not os.path.isfile(ctl):
+                    fail(f'{aid} 的深度图不存在：{ctl}（先跑 node tools/voxel-gbuffer.mjs --tile 12）')
         # 三套模板：地面 = 平铺纹理（不是立体资产）；建筑 = 屋顶为主的固定机位；道具/人物 = 同样俯角但不提屋顶
         layer = asset.get('layer')
         tpl = 'texture' if layer in GROUND_LAYERS else ('building' if layer in BUILDING_LAYERS else 'prop')
@@ -135,7 +160,7 @@ def build_jobs(a):
         positive = ', '.join(p for p in parts if p)
         for seed in seeds:
             jobs.append(dict(
-                name=f'{aid}-s{seed}.png', positive=positive, negative=negative, seed=seed,
+                name=f'{aid}-s{seed}.png', positive=positive, negative=negative, seed=seed, control=ctl, init=ini,
                 meta={'kind': 'asset', 'id': aid, 'layer': asset.get('layer'), 'camera': cam_key, 'negativeDrop': sorted(drop),
                       'overrides': {k: v for k, v in (('prefix', a.prefix), ('camera', a.camera), ('suffix', a.suffix), ('negative', a.negative)) if v}}))
     if only:
@@ -182,8 +207,33 @@ def load_pipe(a):
     except Exception:
         pass
     pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
+    TI_TOKENS.clear()
+    if a.ti:  # 负面文本嵌入：新加进词表的词就是触发词，出图时追加到负面提示词
+        before = set(pipe.tokenizer.get_vocab())
+        pipe.load_textual_inversion(a.ti)
+        TI_TOKENS.extend(sorted(set(pipe.tokenizer.get_vocab()) - before))
+    for spec in (a.lora or []):
+        p, _, w = spec.partition(':')
+        pipe.load_lora_weights(p)
+        pipe.fuse_lora(lora_scale=float(w) if w else 1.0)
+    if a.control or a.control_dir:  # 体素草模深度图当条件：构图、机位、大小照草模
+        from diffusers import ControlNetModel, StableDiffusionControlNetPipeline
+        controlnet = None
+        for kw2 in ({'variant': 'fp16'}, {}):  # 目录里可能只有 fp16 变体文件
+            try:
+                controlnet = ControlNetModel.from_pretrained(a.control_model, torch_dtype=torch.float16, **kw2)
+                break
+            except Exception:
+                continue
+        if controlnet is None:
+            controlnet = ControlNetModel.from_pretrained(a.control_model, torch_dtype=torch.float16)
+        pipe = StableDiffusionControlNetPipeline(**pipe.components, controlnet=controlnet)
+    elif a.init or a.init_dir:  # 重绘走图生图管线；此时 VAE 保持 fp16，否则管线自带的编码路径类型不匹配
+        from diffusers import StableDiffusionImg2ImgPipeline
+        pipe = StableDiffusionImg2ImgPipeline(**pipe.components)
     pipe = pipe.to('cuda')
-    pipe.vae = pipe.vae.to(dtype=torch.float32)
+    if not (a.init or a.init_dir):
+        pipe.vae = pipe.vae.to(dtype=torch.float32)
     pipe.unet = pipe.unet.to(memory_format=torch.channels_last)
     if a.size >= 1024:
         pipe.enable_attention_slicing()
@@ -215,7 +265,8 @@ def encode_text(pipe, torch, text, chunk=75):
 def generate(pipe, torch, job, a):
     """出一张图。VAE 是 fp32，所以潜变量先转 dtype 再自己解码（管线的解码路径不做这步转换）。"""
     pos, n_pos = encode_text(pipe, torch, job['positive'])
-    neg, n_neg = encode_text(pipe, torch, job['negative'])
+    neg_text = job['negative'] + (', ' + ', '.join(TI_TOKENS) if TI_TOKENS else '')
+    neg, n_neg = encode_text(pipe, torch, neg_text)
     # 管线要求正向/负向形状一致：短的一侧用「整段填充符」的嵌入补到同样长度
     tok = pipe.tokenizer
     filler = _embed_chunk(pipe, torch, [tok.pad_token_id or tok.eos_token_id] * 75)
@@ -223,11 +274,23 @@ def generate(pipe, torch, job, a):
     pos = torch.cat(pos + [filler] * (need - len(pos)), dim=1)
     neg = torch.cat(neg + [filler] * (need - len(neg)), dim=1)
     gen = torch.Generator(device='cuda').manual_seed(job['seed'])
+    extra = {}
+    if job.get('control') and hasattr(pipe, 'controlnet'):
+        from PIL import Image as _Image
+        extra = dict(image=_Image.open(job['control']).convert('RGB').resize((a.size, a.size), _Image.LANCZOS),
+                     controlnet_conditioning_scale=a.control_strength, control_guidance_end=a.control_end)
+    if job.get('init'):
+        from PIL import Image as _Image
+        extra = dict(image=_Image.open(job['init']).convert('RGB').resize((a.size, a.size), _Image.LANCZOS), strength=a.denoise)
     latent = pipe(prompt_embeds=pos, negative_prompt_embeds=neg, num_inference_steps=a.steps,
-                  guidance_scale=a.cfg, height=a.size, width=a.size, generator=gen, output_type='latent').images
+                  guidance_scale=a.cfg, height=a.size, width=a.size, generator=gen, output_type='latent', **extra).images
     image = pipe.vae.decode((latent / pipe.vae.config.scaling_factor).to(pipe.vae.dtype), return_dict=False)[0]
     img = pipe.image_processor.postprocess(image, output_type='pil', do_denormalize=[True])[0]
-    return img, {'tokens': n_pos, 'chunks': need, 'negative_tokens': n_neg}
+    return img, {'tokens': n_pos, 'chunks': need, 'negative_tokens': n_neg,
+                 'control': job.get('control'), 'control_strength': a.control_strength if job.get('control') else None,
+                 'control_end': a.control_end if job.get('control') else None,
+                 'init': job.get('init'), 'denoise': a.denoise if job.get('init') else None,
+                 'lora': a.lora or [], 'ti': bool(a.ti)}
 
 
 def save(img, out, meta):
@@ -278,6 +341,8 @@ def main():
         meta = dict(job['meta'], prompt=job['positive'], negative=job['negative'], seed=job['seed'],
                     model=os.path.basename(a.model), steps=a.steps, cfg=a.cfg, size=a.size,
                     tokens=info['tokens'], chunks=info['chunks'],
+                    control=info['control'], control_strength=info['control_strength'], control_end=info['control_end'],
+                    init=info['init'], denoise=info['denoise'], lora=info['lora'], ti=info['ti'],
                     seconds=round(time.time() - t, 1), at=time.strftime('%Y-%m-%d %H:%M:%S'))
         save(img, out, meta)
         record(manifest, job['name'], meta)

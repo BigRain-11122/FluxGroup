@@ -49,6 +49,23 @@ node tools/judge.mjs           # 自动判官（测试 + 契约）
 | 24h 风险模型 | `world/ugc/UGC-24H-RISK-MODEL.md` |
 | 需求台账 | `world/ugc/REQUIREMENTS-TRACKER.md` |
 
+## 机器间同步：硅基世界 UGC 产线（2026-12-03 起，其他机器从这里接）
+
+> 本机 bm-b 产出，全部已推到 `FluxGroup` 的 `codex/ugc-import` 分支（目录 `world/ugc/`）。拉取后先读下面三份。
+
+| 主题 | 文件 |
+|---|---|
+| **总目标与路线图** | `world/ugc/NORTH-STAR-v1.md` |
+| **本地产线寻优闭环**（怎么跑实验、指标、配方） | `world/ugc/UGC-LOCAL-LINE-LOOP-v1.md` |
+| **实验台账 / 当前最优配方** | `world/ugc/work/sd-lab/LEDGER.md` · `recipes.json` |
+| 活的世界：24h / 实时阴影 / 四季 / 天气 | `world/ugc/UGC-DYNAMIC-LIGHT-WEATHER-v1.md` |
+| 资产分类：平铺 / 散布 / 模块 / 定制 | `world/ugc/UGC-ASSET-TAXONOMY-v1.md` |
+| 体素 G-buffer 工具（机位与距离参数化） | `world/ugc/tools/voxel-gbuffer.mjs` |
+| 本地生图工具（批量 / ControlNet / LoRA / 重绘 / 干净底） | `world/ugc/tools/sd/README.md` |
+| 进度唯一真源 | `world/ugc/work/loop/QUEUE.md`（阶段八：M58–M73） |
+
+口径：机位 60° 正北、正交；源密度 96 px/m（tile 12m = 1152px）；资产必须机位一致、背景干净、不带时刻色。
+
 ## 红线
 
 - 不卖胜负、不卖焦虑、不做概率抽卡、不卖地
