@@ -111,8 +111,14 @@ def main():
     check("「那天我在场」出现 0 次", not witness, "有 %d 条" % len(witness))
     real_named = {m.get("person_id") for m in memories if m.get("text") != "那天我在场。"}
     rate = len(real_named) * 100.0 / max(1, len(people))
-    check("实质被记住覆盖率在 3%–5%", 3.0 <= rate <= 5.0,
-          "%d 人 · %.2f%%" % (len(real_named), rate))
+    bootstrap = not events and (load_json(paths.TIME, {}) or {}).get("day") == 0
+    if bootstrap:
+        seeded_people = {m.get("person_id") for m in seed if m.get("text") != "那天我在场。"}
+        check("第 0 天的实质记忆来自种子", real_named == seeded_people,
+              "%d 人 · %.2f%%" % (len(real_named), rate))
+    else:
+        check("实质被记住覆盖率在 3%–5%", 3.0 <= rate <= 5.0,
+              "%d 人 · %.2f%%" % (len(real_named), rate))
 
     # 3.5 记忆跨度时效（D1）：跨度必须真的在筛，且实现与独立口径一致
     import agent  # noqa: E402
@@ -141,8 +147,13 @@ def main():
             hidden += len(mine) - len(expect)
             hidden_person += 1
     check("跨度时效（实现==独立口径）", drift == 0, "不一致 %d 人" % drift)
-    check("跨度真的在筛", hidden_person > 0,
-          "%d 人有跨度外记忆 · 共 %d 条（看不见，未删除）" % (hidden_person, hidden))
+    if bootstrap:
+        sample = [{"day": 1}, {"day": 2}]
+        check("第 0 天用边界样本验证跨度", agent.visible_memories(
+            {"memory_span": "三天"}, 5, sample) == [sample[1]])
+    else:
+        check("跨度真的在筛", hidden_person > 0,
+              "%d 人有跨度外记忆 · 共 %d 条（看不见，未删除）" % (hidden_person, hidden))
     check("记忆总条数不因跨度改变", len(load_memories(paths.MEMORY)) == len(memories),
           "%d 条" % len(memories))
 

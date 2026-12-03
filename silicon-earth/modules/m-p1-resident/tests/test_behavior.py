@@ -104,9 +104,10 @@ def main():
 
         def data_fingerprint():
             """数据区指纹：behavior/ 逐个文件哈希 + 源数据 seed 哈希。"""
-            fp = {}
             bdir = paths.BEHAVIOR
-            for name in sorted(os.listdir(bdir)):
+            exists = os.path.isdir(bdir)
+            fp = {"behavior_directory_exists": exists}
+            for name in sorted(os.listdir(bdir)) if exists else ():
                 p = os.path.join(bdir, name)
                 if os.path.isfile(p):
                     fp[name] = sha(p)
