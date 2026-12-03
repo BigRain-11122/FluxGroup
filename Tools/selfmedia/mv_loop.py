@@ -33,6 +33,9 @@ SHOTLIST = os.path.join(JAY, "SHOTLIST-v3.json")
 SHOTLIST_INDEX = os.path.join(JAY, "SHOTLIST-INDEX.json")
 COMFY = "http://127.0.0.1:8188"
 HEART = os.path.join(JAY, "loop-heartbeat.json")
+LOCK = r"K:\Fluxgroup\.codely-cli\mv-loop.lock"  # one writer at a time for queue + state
+TICKLOG = r"K:\Fluxgroup\.codely-cli\mv-loop-tick.log"
+LOG_FILE = None  # set in daemon mode so the shared progress log keeps flowing
 def snap_length(seconds, fps=24.0):
     """H3 合法长度网格 = 17k+5 帧（124≈5s，90≈3.75s，107≈4.46s）。"""
     frames = int(round(float(seconds) * fps))
@@ -61,10 +64,52 @@ os.makedirs(os.path.dirname(RETRO), exist_ok=True)
 def log(m):
     line = time.strftime("[%m-%d %H:%M:%S] ") + m
     print(line, flush=True)
+    if LOG_FILE:
+        try:
+            with io.open(LOG_FILE, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except Exception:
+            pass
 
 
 def beat_ts():
     io.open(HEART, "w", encoding="utf-8").write(json.dumps({"ts": time.time(), "at": time.strftime("%F %T")}))
+
+_lock_fh = None
+
+
+def acquire_loop_lock(block=False, wait=1500):
+    """Single writer for the whole loop: the daemon and one-shot ticks borrow the lock per tick.
+
+    Non-blocking by default: returns False at once when the engine is inside a tick.
+    block=True waits up to `wait` seconds (the daemon uses it between ticks).
+    """
+    global _lock_fh
+    import msvcrt
+    t0 = time.time()
+    while True:
+        fh = io.open(LOCK, "a+")
+        try:
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            fh.close()
+            if not block or time.time() - t0 > wait:
+                return False
+            time.sleep(2)
+            continue
+        _lock_fh = fh
+        return True
+
+
+def release_loop_lock():
+    global _lock_fh
+    if _lock_fh is not None:
+        try:
+            _lock_fh.close()
+        except Exception:
+            pass
+        _lock_fh = None
 
 
 def http(url, payload=None, timeout=40):
@@ -95,6 +140,22 @@ def load_queue():
 
 def save_queue(rows):
     io.open(QUEUE, "w", encoding="utf-8").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def save_queue_merged(rows, touched):
+    """Write back only the rows this tick changed (ids in `touched`).
+
+A tick can poll for up to 40 minutes with an in-memory snapshot; other sessions add or edit
+rows meanwhile. Overwriting the whole file with the stale snapshot silently dropped 10 shots
+on 2026-12-03, so untouched rows keep their on-disk version and rows added meanwhile survive.
+"""
+    cur = {r["id"]: r for r in load_queue()}
+    out = []
+    for r in rows:
+        c = cur.pop(r["id"], None)
+        out.append(r if (r["id"] in touched or c is None) else c)
+    out += list(cur.values())
+    save_queue(out)
 
 
 def refill():
@@ -251,6 +312,7 @@ def tick():
     beat_ts()
     st = load_state()
     rows = load_queue()
+    touched = set()
     if not rows:
         refill(); rows = load_queue()
 
@@ -264,14 +326,15 @@ def tick():
                 for r in rows:
                     if r["id"] == pf["shot"] and r["state"] == "NEW":
                         r["state"] = "KF_B"
+                        touched.add(r["id"])
                 log("PREFETCH KF_A done %s (%dKB)" % (pf["shot"], n // 1024))
             except Exception as e:
                 log("PREFETCH save failed %r" % (e,))
             st["prefetch"] = None
-            save_queue(rows); save_state(st)
+            save_queue_merged(rows, touched); save_state(st)
         elif state_pf == "timeout" and time.time() - pf.get("since", 0) > 900:
             st["prefetch"] = None
-            save_queue(rows); save_state(st)
+            save_queue_merged(rows, touched); save_state(st)
 
     # 有在飞提交 -> 先收
     if st.get("prompt_id"):
@@ -283,13 +346,15 @@ def tick():
             st.update(prompt_id=None, stage=None)
             for r in rows:
                 if r["id"] == st.get("shot"):
+                    touched.add(r["id"])
                     r["tries"] = r.get("tries", 0) + 1
                     if r["tries"] >= MAX_TRIES:
                         r["state"] = "BLOCKED"
                         log("BLOCKED after %d tries: %s" % (r["tries"], r["id"]))
-            save_queue(rows); save_state(st); return
+            save_queue_merged(rows, touched); save_state(st); return
         shot = st["shot"]
         row = next((r for r in rows if r["id"] == shot), None)
+        touched.add(shot)
         if row is None:
             st.update(prompt_id=None, stage=None); save_state(st); return
 
@@ -324,7 +389,7 @@ def tick():
                     row["state"] = "BURN768" if stage == "BURN480" else "SHOT_QC"
                     log("BURN%s done %s (%.1fMB)" % (suffix, shot, len(data) / 1048576))
         st.update(prompt_id=None, stage=None)
-        save_queue(rows); save_state(st); return
+        save_queue_merged(rows, touched); save_state(st); return
 
     # 无在飞 -> 取下一条并推进一步
     row = pick_active(rows)
@@ -332,9 +397,10 @@ def tick():
         added = refill()
         rows = load_queue(); row = pick_active(rows)
         if row is None:
-            log("IDLE: nothing to do (added=%d)" % added); save_queue(rows); return
+            log("IDLE: nothing to do (added=%d)" % added); save_queue_merged(rows, touched); return
 
     shot, state = row["id"], row["state"]
+    touched.add(shot)  # this branch advances the row itself (gate / submit / QC): its changes must be written back
     st.update(shot=shot, attempts=row.get("tries", 0))
 
     if state == "NEW":
@@ -347,7 +413,7 @@ def tick():
         log("submit KF_B %s" % shot)
     elif state == "KF_GATE":
         pa = os.path.join(KF, "%s_A.png" % shot); pb = os.path.join(KF, "%s_B.png" % shot)
-        kind = "face" if row["engine"] == "lora" else "light"
+        kind = row.get("gate_type") or ("face" if row["engine"] == "lora" else "light")
         r = subprocess.run([sys.executable, "-u", os.path.join(ROOT, "Tools", "selfmedia", "kf_gate.py"),
                             "--file", pa, "--type", kind], capture_output=True, text=True, encoding="utf-8", errors="replace")
         r2 = subprocess.run([sys.executable, "-u", os.path.join(ROOT, "Tools", "selfmedia", "kf_gate.py"),
@@ -430,7 +496,7 @@ def tick():
                 with io.open(RETRO, "a", encoding="utf-8") as f:
                     f.write("\n## 三轮回审（第 %d 轮）\n- 本三轮产出的共性缺陷、闸的误杀/漏杀、下一步要改的流程\n" % st["cycle"])
                 log("COLLECTIVE REVIEW at cycle %d" % st["cycle"])
-    save_queue(rows); save_state(st)
+    save_queue_merged(rows, touched); save_state(st)
 
 
 def write_board(rows, st):
@@ -471,25 +537,45 @@ def status():
 
 def daemon(hours=12, poll=8):
     """连续流：不停 tick，间隔仅 poll 秒（消灭 2 分钟空窗）。心跳写 loop-heartbeat.json。"""
+    if not acquire_loop_lock(block=True, wait=max(1.0, hours * 3600)):
+        log("DAEMON abort: loop lock never became free")
+        return
     end = time.time() + hours * 3600
+    idle = 0
     log("DAEMON start (%.1fh, poll=%ds)" % (hours, poll))
     while time.time() < end:
+        m0 = os.path.getmtime(STATE) if os.path.exists(STATE) else 0
         try:
             tick()
         except Exception as e:
             log("tick error: %r" % (e,))
             time.sleep(30)
+        finally:
+            release_loop_lock()
         beat_ts()
-        time.sleep(poll)
+        m1 = os.path.getmtime(STATE) if os.path.exists(STATE) else 0
+        idle = 0 if m1 != m0 else idle + 1
+        # Nothing was written = queue is idle: back off (kept under the 180s heartbeat rule).
+        time.sleep(poll if m1 != m0 else min(30 * idle, 120))
+        if time.time() < end and not acquire_loop_lock(block=True, wait=max(1.0, end - time.time())):
+            break
+    release_loop_lock()
     log("DAEMON end")
 
 
 def main():
+    global LOG_FILE
     cmd = sys.argv[1] if len(sys.argv) > 1 else "tick"
     if cmd == "tick":
-        tick()
+        if not acquire_loop_lock():
+            return  # the daemon (or another tick) owns the loop right now
+        try:
+            tick()
+        finally:
+            release_loop_lock()
     elif cmd == "daemon":
         hours = float(sys.argv[2]) if len(sys.argv) > 2 else 12.0
+        LOG_FILE = TICKLOG
         daemon(hours)
     elif cmd == "status":
         status()

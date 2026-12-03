@@ -38,3 +38,13 @@
 ## 四、规则自查
 
 R1 先判联接 = yes；R3 删除默认可回（Move 到 _attic/trash）= yes；R7 未 `git add -A`、只点名路径 = yes；R8 动手前报影响面/可回性/探针 = yes。未硬删、未 force、未动 production/ 与 queue-receipts/。
+
+## 五、续办（18:43）：MV 自循环改连续流
+
+清理复核时发现自媒体循环每步做完要等下一个 2 分钟节拍才提交下一步（实测 18:15:37 收片 → 18:17:37 才提交），违背 CEO「每个完成以后马上下一个，不要等」；且同日发生过一次队列覆盖事故（17:18 并入的龙卷风 10 镜被一个长轮询实例的旧快照整表覆盖，28 行 → 18 行）。
+
+- 根因：`mv-keeper.ps1`（daemon 保活）从未注册成任务，daemon 16h 寿命到点后无人拉，白天一直退化成节拍模式；四个写者（节拍 / daemon / sweep / 看门狗 R4-R5）共写 `shotqueue.jsonl` 且无互斥。
+- 修法：①`mv_loop.py` 加全循环互斥锁（daemon 与节拍每次 tick 期间持有、步间释放；外部可在间隙写入）+ 合并写（只写回本 tick 改过的行，其余保留磁盘最新版）；②`loop_watchdog.py` R0/R1/R2 改为拉起 / 保活 daemon，daemon 在位时 R2b 不再因「队列空 + GPU 低」误杀，R4/R5 写队列须持锁；③`mv_sweep.py` 入口持锁；④节拍任务保留为兜底（锁被占即静默让位），daemon 进度同步写 `mv-loop-tick.log`。
+- 自查：补丁 2 漏记「取下一条并推进」路径的已改动行，造成 `KF_GATE FAIL ayxq-Q11` 原地循环约 2 分钟（磁盘未损坏），18:39 补上并重启后恢复（18:39:35 提交 KF_A → 18:41:26 完成 → 18:41:27 提交 KF_B）。
+- 探针：合并写 / 互斥锁 / 节拍让位三项单元验证在临时路径全过；步骤间隔 2 分钟 → 1 秒；看门狗日志只剩 start-daemon 与 observe；daemon.err 0 字节；丢失的龙卷风 10 镜持锁调用引擎 `refill()` 找回（18 → 28 行，原 18 行逐行未变）。
+- 文件：`Tools/selfmedia/{mv_loop,loop_watchdog,mv_sweep}.py`；`K:\Fluxgroup\.codely-cli\mv-loop-tick.ps1`。

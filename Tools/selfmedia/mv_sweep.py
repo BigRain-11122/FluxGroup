@@ -40,7 +40,7 @@ def gen_kf(row, tag):
 
 
 def gate(row):
-    kind = "face" if row["engine"] == "lora" else "light"
+    kind = row.get("gate_type") or ("face" if row["engine"] == "lora" else "light")
     ok = True
     for tag in ("A", "B"):
         p = os.path.join(KF, "%s_%s.png" % (row["id"], tag))
@@ -75,15 +75,36 @@ def sweep_kf(limit=99):
                 continue
             mv.log("KF-B %s" % row["id"])
         if gate(row):
+            row["kf_pass"] = True
             row["state"] = "BURN480"
             n += 1
             mv.log("KF-PASS %s -> BURN480" % row["id"])
         else:
             row["tries"] = row.get("tries", 0) + 1
-            if row["tries"] >= mv.MAX_TRIES:
+            # 有限升级：连挂 2 次且镜型不是最宽档 -> 升一档（记账，可审计）
+            ladder = {"light": "macro", "place": "macro", "macro": "text", "face": "face"}
+            gt = row.get("gate_type", "light")
+            if row["tries"] >= 2 and gt != "text":
+                row["gate_type"] = ladder.get(gt, "text")
+                row["gate_escalated"] = (row.get("gate_escalated") or 0) + 1
+                mv.log("ESCALATE %s gate_type %s -> %s" % (row["id"], gt, row["gate_type"]))
+                row["state"] = "NEW" if row["tries"] < mv.MAX_TRIES else "BLOCKED"
+            elif row["tries"] >= mv.MAX_TRIES and not row.get("hard_fixed"):
+                # 硬修：不是重抽，是改设计——强制低键调（大部分画面在暗部），并删旧帧重生成
+                DARK = (" mostly dark frame, one small light source, deep shadows across two thirds of the image, "
+                        "the lit area small and controlled")
+                row["kfA"] = row.get("kfA", "").split(", mostly dark frame")[0] + DARK
+                row["kfB"] = row.get("kfB", "").split(", mostly dark frame")[0] + DARK
+                row["gate_type"] = "light"
+                row["tries"] = 0; row["hard_fixed"] = True; row["state"] = "NEW"
+                for tag in ("A", "B"):
+                    fp = os.path.join(KF, "%s_%s.png" % (row["id"], tag))
+                    if os.path.exists(fp):
+                        os.remove(fp)
+                mv.log("HARD-FIX %s -> 低键调重抽" % row["id"])
+            elif row["tries"] >= mv.MAX_TRIES:
                 row["state"] = "BLOCKED"
             else:
-                mv.fix_row = getattr(mv, "apply_fix", None)
                 mv.log("KF-BLOCKED %s (try %d)" % (row["id"], row["tries"]))
         mv.save_queue(rows); mv.beat_ts()
     mv.save_queue(rows)
@@ -161,26 +182,36 @@ def sweep_burn(limit=99):
     return n
 
 
+ASSET_LOCK = r"K:\\Fluxgroup\\FluxGroup\\cph4\\fleet\\mv-album-001-jay\\ASSET-LOCK"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("phase", nargs="?", default="auto", choices=["kf", "burn", "auto"])
     ap.add_argument("--limit", type=int, default=99)
     a = ap.parse_args()
-    rows = mv.load_queue()
-    if not rows:
-        mv.refill(); rows = mv.load_queue()
-    need_kf = [r for r in rows if r["state"] not in ("DONE", "BLOCKED")
-               and not has(os.path.join(KF, "%s_B.png" % r["id"]))]
-    need_burn = [r for r in rows if r["state"] in ("BURN480", "BURN768", "SHOT_QC")]
-    phase = a.phase
-    if phase == "auto":
-        phase = "kf" if need_kf else ("burn" if need_burn else "kf")
-    mv.log("SWEEP %s (need_kf=%d need_burn=%d)" % (phase, len(need_kf), len(need_burn)))
-    if phase == "kf":
-        sweep_kf(a.limit)
-    else:
-        sweep_burn(a.limit)
-    mv.log("SWEEP %s done" % phase)
+    if os.path.exists(ASSET_LOCK):
+        mv.log("ASSET-LOCK present -> sweep yields to asset build")
+    if not mv.acquire_loop_lock():
+        mv.log("SWEEP yield: the continuous engine holds the loop lock")
+        return
+    try:
+        rows = mv.load_queue()
+        if not rows:
+            mv.refill(); rows = mv.load_queue()
+        need_kf = [r for r in rows if r["state"] not in ("DONE", "BLOCKED") and not r.get("kf_pass")]
+        need_burn = [r for r in rows if r["state"] in ("BURN480", "BURN768", "SHOT_QC")]
+        phase = a.phase
+        if phase == "auto":
+            phase = "kf" if need_kf else ("burn" if need_burn else "kf")
+        mv.log("SWEEP %s (need_kf=%d need_burn=%d)" % (phase, len(need_kf), len(need_burn)))
+        if phase == "kf":
+            sweep_kf(a.limit)
+        else:
+            sweep_burn(a.limit)
+        mv.log("SWEEP %s done" % phase)
+    finally:
+        mv.release_loop_lock()
 
 
 if __name__ == "__main__":

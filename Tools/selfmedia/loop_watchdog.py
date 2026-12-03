@@ -24,6 +24,7 @@ QUEUE = os.path.join(JAY, "shotqueue.jsonl")
 LEDGER = os.path.join(JAY, "selfheal.jsonl")
 PY = sys.executable
 COMFY = "http://127.0.0.1:8188"
+_MV = None  # mv_loop module handle for the shared loop lock
 
 
 def now():
@@ -83,10 +84,10 @@ def metrics():
     return m
 
 
-def workers():
+def workers(pattern="mv_sweep|mv_loop.py.+daemon"):
     r = subprocess.run(["powershell", "-NoProfile", "-Command",
                         "(Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | "
-                        "Where-Object { $_.CommandLine -match 'mv_sweep|mv_loop.py.+daemon' }).ProcessId"],
+                        "Where-Object { $_.CommandLine -match '%s' }).ProcessId" % pattern],
                        capture_output=True, text=True)
     ids = [x.strip() for x in (r.stdout or "").splitlines() if x.strip().isdigit()]
     return ids
@@ -104,6 +105,29 @@ def start_sweep():
                      stderr=subprocess.STDOUT)
 
 
+def loop_lock():
+    """Shared loop lock (non-blocking): False = the engine is inside a tick, so this round yields."""
+    global _MV
+    if _MV is None:
+        sys.path.insert(0, os.path.join(ROOT, "Tools", "selfmedia"))
+        import importlib.util as il
+        spec = il.spec_from_file_location("mvloop", os.path.join(ROOT, "Tools", "selfmedia", "mv_loop.py"))
+        _MV = il.module_from_spec(spec); spec.loader.exec_module(_MV)
+    return _MV.acquire_loop_lock()
+
+
+def loop_unlock():
+    if _MV is not None:
+        _MV.release_loop_lock()
+
+
+def start_daemon():
+    """Resident continuous engine (tick + 8s polling); it takes the loop lock per tick, so duplicates yield."""
+    subprocess.Popen([PY, "-u", os.path.join(ROOT, "Tools", "selfmedia", "mv_loop.py"), "daemon", "16"],
+                     cwd=ROOT, creationflags=0x00000008,
+                     stdout=io.open(r"K:\Fluxgroup\.codely-cli\mv-loop-daemon.out.log", "a", encoding="utf-8"),
+                     stderr=io.open(r"K:\Fluxgroup\.codely-cli\mv-loop-daemon.err.log", "a", encoding="utf-8"))
+
 def actionable(rows):
     return [r for r in rows if r["state"] not in ("DONE",)]
 
@@ -116,53 +140,68 @@ def main():
 
     # R0 没有 worker 但有活 -> 立刻拉活（GPU 再忙也没人收片，必须补人）
     if not w and act:
-        start_sweep()
+        start_daemon()
         time.sleep(6)
-        rec("R0", "start-worker", "no worker with %d actionable -> started sweep" % len(act), m0, metrics())
+        rec("R0", "start-daemon", "no worker with %d actionable -> started daemon" % len(act), m0, metrics())
         return
 
     # R5 队列空 / 无活 -> 补货
     if not act:
         sys.path.insert(0, os.path.join(ROOT, "Tools", "selfmedia"))
         import importlib.util as il
-        spec = il.spec_from_file_location("mvloop", os.path.join(ROOT, "Tools", "selfmedia", "mv_loop.py"))
-        mv = il.module_from_spec(spec); spec.loader.exec_module(mv)
-        added = mv.refill()
+        if loop_lock():
+            try:
+                added = _MV.refill()
+            finally:
+                loop_unlock()
+        else:
+            added = -1
         m1 = metrics()
-        rec("R5", "refill", "queue empty -> refill +%d" % added, m0, m1)
+        rec("R5", "refill", "queue empty -> refill +%d (-1 = loop lock busy, retry next round)" % added, m0, m1)
         if added == 0:
             rec("R5b", "escalate", "PRODUCER-VIOLATION: 无新镜头设计可补", m0, m1)
         return
 
-    # R4 BLOCKED 超时自动解封（只解一次）
-    for r in rows:
-        if r["state"] == "BLOCKED":
-            r["state"] = "NEW"; r["tries"] = 0
-            r["kfA"] = r.get("kfA", "") + " smaller flame, tighter light pool, most of the frame in shadow"
-            r["kfB"] = r.get("kfB", "") + " smaller flame, tighter light pool, most of the frame in shadow"
-            rec("R4", "unblock", "auto-unblock %s with tighter-light fix" % r["id"], m0, m0)
-    save_q(rows)
+    # R4 auto-unblock: queue writes need the loop lock (busy = the engine is inside a tick, retry next round).
+    if any(r["state"] == "BLOCKED" for r in rows):
+        if loop_lock():
+            try:
+                rows = load_q()
+                for r in rows:
+                    if r["state"] == "BLOCKED":
+                        r["state"] = "NEW"; r["tries"] = 0
+                        r["kfA"] = r.get("kfA", "") + " smaller flame, tighter light pool, most of the frame in shadow"
+                        r["kfB"] = r.get("kfB", "") + " smaller flame, tighter light pool, most of the frame in shadow"
+                        rec("R4", "unblock", "auto-unblock %s with tighter-light fix" % r["id"], m0, m0)
+                save_q(rows)
+            finally:
+                loop_unlock()
+        else:
+            rec("R4", "wait", "BLOCKED rows present but loop lock busy -> retry next round", m0, m0)
 
     # R1 心跳过期
     if (m0["hb_age"] or 0) > 180:
         for pid in w:
             kill(pid)
-        start_sweep()
+        start_daemon()
         time.sleep(8)
-        rec("R1", "restart-worker", "heartbeat stale %ss -> restart sweep" % m0["hb_age"], m0, metrics())
+        rec("R1", "restart-daemon", "heartbeat stale %ss -> killed %d worker(s), restarted daemon" % (m0["hb_age"], len(w)), m0, metrics())
         return
 
     # R2 GPU 空转但有活
     if m0["gpu"] is not None and m0["gpu"] < 15 and act:
         if not w:
-            start_sweep()
-            rec("R2a", "start-worker", "no worker while %d actionable" % len(act), m0, metrics())
+            start_daemon()
+            rec("R2a", "start-daemon", "no worker while %d actionable" % len(act), m0, metrics())
+        elif workers("mv_loop.py.+daemon"):
+            # Daemon alive: an empty queue with a low GPU is the normal gap between two steps.
+            rec("R2c", "observe", "daemon alive, queue empty (between steps / model load)", m0, m0)
         elif (m0["comfy_q"] or 0) <= 0:
             for pid in w:
                 kill(pid)
-            start_sweep()
+            start_daemon()
             time.sleep(6)
-            rec("R2b", "restart-worker", "worker alive but comfy queue empty -> restart", m0, metrics())
+            rec("R2b", "restart-daemon", "only sweeps alive but comfy queue empty -> restart as daemon", m0, metrics())
         else:
             rec("R2c", "observe", "queue busy, gpu low (model load/swap)", m0, m0)
         return
