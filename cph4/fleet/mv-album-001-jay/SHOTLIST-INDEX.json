@@ -12,6 +12,12 @@
    "name": "星晴",
    "shotlist": "SHOTLIST-xq-pilot.json",
    "status": "active"
+  },
+  {
+   "id": "lj",
+   "name": "龙卷风",
+   "shotlist": "SHOTLIST-lj-gap-20261203.json",
+   "status": "active"
   }
  ]
 }

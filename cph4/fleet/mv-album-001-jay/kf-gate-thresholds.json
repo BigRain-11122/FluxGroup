@@ -17,6 +17,7 @@
   "light": 12,
   "text": 99,
   "face": 12,
-  "place": 13
- }
+  "place": 60
+ },
+ "_calibration_note": "2026-12-03 bm-c：place 类 blobs_max 13->60。依据=三张被误杀帧实测 （ayxq-Q11_B 44 块=河面碎光、xq-X05_A 16 块=夜景街灯，均为分镜设计本身）；亮度占比 hot 线（0.040）与对比度/色温判据不动，过曝团仍由 hot 拦截。该值只放宽 place，face/light/text 不变。"
 }
