@@ -1,0 +1,25 @@
+{
+  "schema": "flux.asset-prompts/1",
+  "note": "首街 16 件资产的提示词。style_prefix/style_suffix 锁死，只有 subject 变。中立光（无时刻色偏，供 24h 循环）。",
+  "stylePrefix": "2D game asset sprite, stylized 3D voxel-art look, blocky forms with painted surface detail, isometric three-quarter front view, camera pitched 34 degrees down,",
+  "styleSuffix": "NEUTRAL FLAT LIGHTING: no time-of-day tint, no warm or cool color cast, no sun shadows, only soft contact ambient occlusion at the base and in crevices. Base albedo look, evenly lit, as if for a day-night cycle. Muted concrete grey, warm beige, dark slate, teal accents. Emissive elements shown as flat bright color, not glowing bloom. Crisp clean silhouette, no outlines, no gradients, no text. Centered, full object visible, transparent background.",
+  "negative": "blurry, low quality, jpeg artifacts, watermark, text, signature, extra limbs, cropped, out of frame, harsh shadow, sunset, dusk, night, warm orange light, blue night tint, outline, gradient background, photo, realistic photograph, people",
+  "assets": [
+    { "id": "gnd-road-01",      "layer": "road",       "subject": "a 12 meter square asphalt road tile seen from above, cracked surface with faded lane paint, manhole cover and storm drain, seamless tileable texture" },
+    { "id": "gnd-sidewalk-01",   "layer": "road",       "subject": "a 12 meter square raised concrete sidewalk tile with curb, paving joints and a small drain grate, seamless tileable" },
+    { "id": "gnd-lot-01",        "layer": "terrain",    "subject": "a 12 meter square empty gravel lot with weeds and scattered stones, seamless tileable" },
+    { "id": "gnd-grass-01",      "layer": "terrain",    "subject": "a 12 meter square grass tile with subtle patch variation, seamless tileable" },
+    { "id": "bld-repair-01",     "layer": "building",   "subject": "a small two-storey repair shop, gabled stepped roof with two chimneys, rolling shutter door, teal fabric awning, wooden side door, two small windows, teal emissive sign, crates and a potted plant by the door, footprint 8 by 8 meters" },
+    { "id": "bld-power-01",      "layer": "building",   "subject": "an old brick power station, tall transformer towers with ceramic insulators, thick cables, rusted steel panels, warning stripes, footprint 12 by 12 meters" },
+    { "id": "bld-shop-02",       "layer": "building",   "subject": "a small neighbour shop with a flat roof, fabric awning, sandwich board sign and stacked boxes outside, footprint 8 by 8 meters" },
+    { "id": "bld-house-01",      "layer": "building",   "subject": "a two-storey residential house with a gabled roof, balcony with laundry hanging, air conditioner unit and a small front garden, footprint 8 by 8 meters" },
+    { "id": "prop-lamp-01",      "layer": "prop",       "subject": "a vintage street lamp with a thin iron pole and a small lantern head, 6 meters tall" },
+    { "id": "prop-sign-01",      "layer": "prop",       "subject": "a standing shop sign board with a blank panel and a small lamp on top, 2.5 meters tall" },
+    { "id": "prop-crate-01",     "layer": "prop",       "subject": "a stack of three wooden shipping crates with metal corners, one open with tools inside" },
+    { "id": "prop-bench-01",     "layer": "prop",       "subject": "a wooden park bench with backrest and armrests, slightly weathered" },
+    { "id": "nature-tree-01",    "layer": "nature",     "subject": "a street tree with a short trunk and a layered blocky canopy, 8 meters tall" },
+    { "id": "prop-fence-01",     "layer": "prop",       "subject": "a short section of iron fence with concrete posts, 2 meters wide" },
+    { "id": "npc-resident-01",   "layer": "npc",        "subject": "a stylized resident character standing, simple work clothes, no face detail, 1.75 meters tall, blocky proportions" },
+    { "id": "npc-mechanic-01",   "layer": "npc",        "subject": "a stylized mechanic character in overalls holding a wrench, blocky proportions, 1.75 meters tall" }
+  ]
+}
