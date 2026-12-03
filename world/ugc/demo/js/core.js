@@ -1,8 +1,19 @@
 window.UGC = window.UGC || {};
 (function (U) {
-  U.G = 32;            // 32×32 格
-  U.PLOT_M = 64;       // 64m × 64m
-  U.CELL_M = 2;        // 每格 2m
+  // 单位以 world.units.json 为唯一真源（经 tools/gen-units.mjs 生成 world-units.js）。
+  // 这里只做"读不到就回退到旧常量"的兼容，避免离线/旧页面直接崩。
+  const WU = U.worldUnits || null;
+  const world = WU && WU.world ? WU.world : null;
+  const cam = WU && WU.camera ? WU.camera : null;
+
+  U.PLOT_M = world && world.plotMeters ? world.plotMeters : 64;   // 64m（M55 切 48m）
+  U.CELL_M = 2;                                                    // 每格 2m（编辑器网格）
+  U.G = Math.round(U.PLOT_M / U.CELL_M);                           // 32×32 格
+  U.CAMERA = {
+    pitch: cam && cam.pitchDeg ? cam.pitchDeg : 56,
+    fov: cam && cam.fovDeg ? cam.fovDeg : 30,
+    yaw: cam && cam.yawDeg ? cam.yawDeg : 0
+  };
   U.TW = 18;           // 半菱形宽（px）
   U.TH = 9;            // 半菱形高（px），由 view.pitch 决定
   U.MAX_TRIS = 30000;

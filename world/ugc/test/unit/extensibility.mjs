@@ -77,7 +77,9 @@ ok(missingOnDisk.length === 0, `index.html 引用了不存在的脚本：${missi
 ok(neverLoaded.length === 0, `demo/js 下有文件从未被页面加载：${neverLoaded.join(',')}（死代码或忘了接线）`);
 
 // 加载顺序：core.js 必须最先，ui.js 必须最后（ui 末尾挂 window.load）
-eq(htmlScripts[0], 'core.js', 'core.js 必须第一个加载');
+// 加载顺序：world-units.js（单位表）→ core.js（读表）→ … → ui.js（末尾挂 window.load）
+eq(htmlScripts[0], 'world-units.js', 'world-units.js 必须第一个加载（core.js 依赖它）');
+eq(htmlScripts[1], 'core.js', 'core.js 必须第二个加载');
 eq(htmlScripts[htmlScripts.length - 1], 'ui.js', 'ui.js 必须最后加载');
 
 /* ── 4. schema 版本被引擎认识 ───────────────────── */

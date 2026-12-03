@@ -3,9 +3,14 @@
   "note": "世界唯一单位表。任何模块要读尺寸/密度/机位，都从这里读，不许在代码里写死 64m/2m/32×32。",
   "world": {
     "tileMeters": 12,
-    "voxel": { "structure": 0.25, "detail": 0.125, "mass": 0.5 },
-    "plotMeters": 48,
-    "plotNote": "4×4 tile = 48m（与 12m 整除；旧 64m 与 12m 不通约，已废）"
+    "voxel": {
+      "structure": 0.25,
+      "detail": 0.125,
+      "mass": 0.5
+    },
+    "plotMeters": 64,
+    "plotNote": "编辑器当前仍是 64m/32x32；M55 切到 48m（4x4 tile）。单位表是唯一真源，代码不得写死。",
+    "plotMetersPlanned": 48
   },
   "camera": {
     "pitchDeg": 56,
@@ -28,20 +33,55 @@
   "zoom": {
     "unit": "pixelsPerMeter @1080p 基准",
     "levels": [
-      { "id": "close", "pxPerMeter": 96, "use": "对话/看细节" },
-      { "id": "street", "pxPerMeter": 64, "use": "近看店铺" },
-      { "id": "district", "pxPerMeter": 48, "use": "默认游玩", "default": true },
-      { "id": "city", "pxPerMeter": 32, "use": "看几个街区" },
-      { "id": "strategy", "pxPerMeter": 20, "use": "全城概览" }
+      {
+        "id": "close",
+        "pxPerMeter": 96,
+        "use": "对话/看细节"
+      },
+      {
+        "id": "street",
+        "pxPerMeter": 64,
+        "use": "近看店铺"
+      },
+      {
+        "id": "district",
+        "pxPerMeter": 48,
+        "use": "默认游玩",
+        "default": true
+      },
+      {
+        "id": "city",
+        "pxPerMeter": 32,
+        "use": "看几个街区"
+      },
+      {
+        "id": "strategy",
+        "pxPerMeter": 20,
+        "use": "全城概览"
+      }
     ],
     "defaultId": "district",
     "why": "1080p 默认 48px/m 时，12m tile=576px、一屏看约 2.5 个 tile、人(1.75m)≈84px 高；同比例到 4K 恰为 96px/m = 源图 1:1 不上采样"
   },
   "screen": {
-    "reference": { "name": "1080p", "width": 1920, "height": 1080 },
+    "reference": {
+      "name": "1080p",
+      "width": 1920,
+      "height": 1080
+    },
     "targets": [
-      { "name": "27in-4K", "ppi": 163, "pxPerMeterAtDistrict": 63.2, "note": "最严苛档，源图 96px/m 时 1.52× 过采样" },
-      { "name": "24in-2K", "ppi": 122, "pxPerMeterAtDistrict": 41.0, "note": "2.34× 过采样" }
+      {
+        "name": "27in-4K",
+        "ppi": 163,
+        "pxPerMeterAtDistrict": 63.2,
+        "note": "最严苛档，源图 96px/m 时 1.52× 过采样"
+      },
+      {
+        "name": "24in-2K",
+        "ppi": 122,
+        "pxPerMeterAtDistrict": 41,
+        "note": "2.34× 过采样"
+      }
     ]
   }
 }
