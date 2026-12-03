@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-03T17:16:31",
+ "ts": "2026-12-03T17:26:31",
  "node": "bm-c",
  "state": "IDLE",
  "note": "idle: GPU queue full on self-drive line",
  "gpu_util_pct": 100,
- "vram_used_mb": 12831,
+ "vram_used_mb": 15522,
  "writer": "bmc_chain_publish"
 }
