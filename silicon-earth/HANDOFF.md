@@ -1,10 +1,19 @@
-# 交接一屏 · 硅基世界（2026-12-03 15:12）
+# 交接一屏 · 硅基世界（2026-12-03 15:31）
 
 > 换机器/换 AI：先读这页，再跑 `python tools/ready.py`。四段来自磁盘事实；判断见 DESIGN 与 DECISIONS。
 
+## 〇 世界与架构（先懂这个，再看任务）
+
+- 世界：第 685 天、9 区（6 住人 + 3 烂地）；区状态由 positivity 推导（growing/repairing/waiting/dispersing/stalled），不许手填。
+- 居民 = 身份七面（族源/宿主/职能/体征/需求/记忆跨度/未了的事）+ 记忆（given/taken/kept/lost）+ 关系（bonds）+ 今天最该做的一件事；确定性规则推演，不按人上 LLM。
+- 事件是唯一事实源：8 型（build/help/teach/repair/weather/blackout/slip/breach）；actors 语义按类型固定；在场（witnesses）不写记忆。
+- 死亡 = 记忆断裂（lost + unrecognized），不是消失；这是世界第一条公理在数据里的落地方式。
+- 分层：Python 世界权威（单写者）→ 只读快照 → 团结客户端呈现；客户端不写世界，也不发明世界状态。
+- 客户端读协议正典＝`CONTRACTS/snapshot.schema.json`（版本协商 / 游标 / sha256 / rules_hash）。**缺口：生产端 `src/snapshot.py` 未落地**，现由 m-f2-service 的 region_view 简化导出顶着。
+
 ## 一 现在是什么状态
 
-- 分支/提交：`silicon-earth` @ `e454822a3`，**有 2 个未提交改动**
+- 分支/提交：`silicon-earth` @ `d8837cc9b`，**有 1 个未提交改动**
 - 世界：第 685 天 · 序列 686 · 9 块区域
 - 模块：19 个；在飞 1 / 排队 16 / 阻塞 2
 - 任务：可领 4 · 在做 0 · 卡住 1
