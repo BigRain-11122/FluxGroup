@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-04T04:51:57",
+ "ts": "2026-12-04T05:01:57",
  "verdict": "GREEN",
  "paused": false,
  "gpu_util": 13,
@@ -31,21 +31,21 @@
   {
    "seat": "自省员 Bmc-ProdIterate",
    "task": "Bmc-ProdIterate",
-   "last_run_age_s": 85494,
+   "last_run_age_s": 86094,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "引擎守卫 ComfyGuard",
    "task": "FluxGroup-ComfyGuard",
-   "last_run_age_s": 99,
+   "last_run_age_s": 158,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "总控 Orchestrator",
    "task": "Bmc-Orchestrator",
-   "last_run_age_s": 7,
+   "last_run_age_s": 8,
    "state": "OK",
    "result": 0
   },
