@@ -1,6 +1,6 @@
 {
   "schema": "ugc.pin/1",
-  "updatedAt": "2026-12-03T12:22:38.926Z",
+  "updatedAt": "2026-12-03T12:32:36.582Z",
   "files": {
     "tools/judge.mjs": "578d36e129100debd9d3945e36cc7bfd174945cb227e071e404a1de37531be66",
     "test/run-all.mjs": "1b53c6149d074bc882368b9ffc368d5c6cc5ec66f4f6595c57715f44fe1f089b",
@@ -28,6 +28,7 @@
     "test/unit/gen-region-resume.mjs": "0716e6f34af4d4461be9a28e1585ff714aa3b9a8b8dff82202b446d519d886d6",
     "test/unit/gen-region-shard.mjs": "6d9cd9226e5912630cd214e7ae7bf65fca1d59a68eaea40f4dbb3ba115fe5817",
     "test/unit/judge-results.mjs": "6b0db970ec584c4a04fdbfc545800be6fef319685c4bbc75711ec80489a11db5",
+    "test/unit/layers.mjs": "e9a248b6609ccddea73a0702f083e2bc638b33c154aaa34335e7e8e77c2d6ee0",
     "test/unit/origin-unique.mjs": "771325ed8725540fc198f467252e1321686d6e321d0a91fef2bbf8439f18e114",
     "test/unit/plot-a11y.mjs": "caeb7eca9b6e5f3c406dceb16001d297daef6481790e9b432b2196e749a34644",
     "test/unit/plot-axiom.mjs": "f62712afc3070900f8e2e8122b3bedf4e7da7588e4267298dd8032485d2acfa7",

@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export function validateBlock(b) {
   const errors = [];
@@ -27,6 +28,17 @@ export function validateBlock(b) {
   if (!Number.isInteger(b.facing) || b.facing < 0 || b.facing > 3) push('B005', `facing 必须 0..3，实际 ${b.facing}`);
   if (!Array.isArray(b.rotations) || !b.rotations.length) push('B006', 'rotations 不能为空');
   else if (b.rotations.some(r => ![0, 90, 180, 270].includes(r))) push('B007', 'rotations 只能含 0/90/180/270');
+
+  // 层：必须声明，且与 kind 的归属一致（world.layers.json）
+  const LAYERS = ['water', 'terrain', 'road', 'decal', 'foundation', 'building', 'attachment', 'prop', 'nature', 'npc', 'overhead', 'ui', 'post'];
+  const KIND2LAYER = {
+    water: 'water', terrain: 'terrain', road: 'road', ground: 'road',
+    decal: 'decal', foundation: 'foundation', building: 'building',
+    attachment: 'attachment', prop: 'prop', nature: 'nature', npc: 'npc'
+  };
+  if (!LAYERS.includes(b.layer)) push('B023', `layer 非法：${b.layer}（必须在 ${LAYERS.join('/')} 内）`);
+  else if (KIND2LAYER[b.kind] && b.layer !== KIND2LAYER[b.kind])
+    push('B024', `layer 与 kind 不匹配：kind=${b.kind} 应为 ${KIND2LAYER[b.kind]}，实际 ${b.layer}`);
 
   // 体素档位
   const v = b.voxel || {};
@@ -75,7 +87,14 @@ export function validateBlock(b) {
 }
 
 /* ── CLI ── */
-if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')) {
+const IS_CLI = (() => {
+  try {
+    const self = fileURLToPath(import.meta.url).toLowerCase();
+    const arg0 = (process.argv[1] || '').toLowerCase();
+    return arg0 === self || path.resolve(arg0) === path.resolve(self);
+  } catch { return false; }
+})();
+if (IS_CLI) {
   const file = process.argv[2];
   if (!file) { console.error('用法：node tools/validate-block.mjs <block.json>'); process.exit(2); }
   try {
