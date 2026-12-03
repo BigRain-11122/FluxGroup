@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-03T11:51:58",
- "verdict": "RED",
+ "ts": "2026-12-03T12:01:59",
+ "verdict": "AMBER",
  "paused": false,
- "gpu_util": 1,
- "vram_used_mb": 3393,
+ "gpu_util": 100,
+ "vram_used_mb": 15644,
  "vram_total_mb": 16384,
- "comfy": false,
+ "comfy": true,
  "bank": {
   "done": 1,
   "blocked": 11
@@ -17,28 +17,28 @@
   {
    "seat": "生产者 BmcIdleGuard",
    "task": "BmcIdleGuard",
-   "last_run_age_s": 58,
+   "last_run_age_s": 57,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "收口员 Bmc-ProdFinalize",
    "task": "Bmc-ProdFinalize",
-   "last_run_age_s": 10,
+   "last_run_age_s": 9,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "自省员 Bmc-ProdIterate",
    "task": "Bmc-ProdIterate",
-   "last_run_age_s": 24296,
+   "last_run_age_s": 24895,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "引擎守卫 ComfyGuard",
    "task": "FluxGroup-ComfyGuard",
-   "last_run_age_s": 100,
+   "last_run_age_s": 160,
    "state": "OK",
    "result": 0
   },
@@ -52,12 +52,12 @@
   {
    "seat": "自动巡航 AutodriveGuard",
    "task": "Bmc-AutodriveGuard",
-   "last_run_age_s": 143,
+   "last_run_age_s": 144,
    "state": "OK",
    "result": 0
   }
  ],
  "alerts": [
-  "RED ComfyUI 不服务（8188 无响应）→ 引擎守卫失职或引擎崩"
+  "AMBER GPU 忙但无己方在飞进程（可能是他窗/他任务占用）"
  ]
 }
