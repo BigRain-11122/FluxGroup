@@ -56,7 +56,7 @@
 - 推进世界：`m-w2-clock/engine.py`（单写者）+ `m-w3-settle/settle.py` + 派生；崩溃重放已被拒绝写重（D6/B18 已修）。
 - 自动线：计划任务 `SiliconEarth-Weekend`（10 分钟一轮，supervisor 自愈 + autoloop 按 ROADMAP run→verify→commit）；停止开关=`.state/STOP`；规程=`WEEKEND-RUNBOOK.md`。当前为 Disabled，参数已修好。
 - 交付门：`tools/deliver.py`（本人持有 + 改动落在 writes + guard + validate + check_state + 权威 verify → done）；交付后自动刷新 `HANDOFF.md`。
-- 并行：模块为并行单位（一模块一 owner 一写集，在飞 ≤4，同机只开一个）；合并只由总控 `--no-ff` 并在基线复跑三闸。
+- 并行：模块为并行单位（一模块一 owner 一写集，在飞 ≤4，同机只开一个）；合并由**集成职责**串行执行（谁按 PLAN 领到谁承担，`--no-ff`）并在基线复跑三闸。**「总控」= CEO 本人，没有总控电脑**；本仓文档里的「总控」一律读作职责（D14，2026-12-03 CEO 令；正身 `cph4/fleet/RULES.md` §〇）。
 
 ## 七 数字与口径（会变，引用前先查）
 
@@ -86,3 +86,4 @@
 - 换机器/换 AI：`git switch silicon-earth` → 读 `HANDOFF.md`（第〇节即本文的精简版）→ `python tools/ready.py`（12/12）。
 - 交接页由 `tools/handoff.py` 生成、带指纹、`deliver.py` 交付后自动刷新。
 - 记忆纪律：本页承载"理解"，盘上承载"事实"，git 承载"历史"；三者冲突时按 盘上 > 本页 > 记忆。
+- 2026-12-03 18:44 复核（bm-a 交互窗）：本页对照 CHARTER v2.0 / DECISIONS D1–D14 / HANDOFF 15:31 / ROADMAP / MODULES（19 模块·9 可执行）/ `cph4/canon/L1-silicon-world.md` 逐项核对一致；基线 `silicon-earth` @ 456229f79（含 D14）。同窗新增 **D14：总控=CEO 本人，没有总控电脑**，CEO 可在任意机器任意时间下令、令到即最高优先，无令时各司其职自动化运作。
