@@ -1,0 +1,159 @@
+{
+ "era": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9",
+ "negative": "3d, realistic, photorealistic, live action, cgi, modern anime, moe, glossy skin, neon, magenta, oversaturated, high contrast, text, watermark, signature, logo, extra people, bad anatomy, deformed hands, nsfw, mature content, adult, heavy makeup, modern city, school building signage",
+ "him": "1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes",
+ "her": "1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes",
+ "setting": "old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving",
+ "shots": [
+  {
+   "id": "T01",
+   "note": "前奏·巷口石板路渐亮（无人）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, no humans, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving, dawn, damp paving catching the first warm light, deep perspective down the alley, empty and quiet"
+  },
+  {
+   "id": "T02",
+   "note": "他推车入画",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes, pushing an old bicycle slowly along the alley toward camera, morning side light, relaxed shoulders, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T03",
+   "note": "她跑进巷口",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, running into the alley toward camera, hair and skirt lifted by wind, one hand on a canvas school bag, bright backlight, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T04",
+   "note": "石阶绊倒",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, tripping on a stone step, one foot caught, body tipping forward, hands reaching out, skirt and hair in motion, low angle, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T05",
+   "note": "伸手扶起（他的手先入画）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, close-up of a teenage boy's hand reaching down into frame, palm open, a little dust on the fingers, warm morning light, shallow focus, hand drawn anime style"
+  },
+  {
+   "id": "T06",
+   "note": "她抓他袖口又放开",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, sitting on a stone step, one hand lightly holding the edge of a white shirt sleeve that enters the frame from the left, her eyes lowered shyly, close-up, warm morning light"
+  },
+  {
+   "id": "T07",
+   "note": "他擦车座·她坐上后座",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes, wiping a bicycle saddle with his own sleeve, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, standing half a step behind holding the rear rack, both full body in frame, mid shot from the side, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T08",
+   "note": "河堤并肩坐·日落逆光双影",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, two teenagers, 1boy on the left and 1girl with long black hair on the right, sitting side by side on a low concrete river embankment seen from behind, both visible, a bicycle parked beside them, wide river and distant bridge, deep orange sunset, long shadows toward camera"
+  },
+  {
+   "id": "T09",
+   "note": "她的头磕在他肩上（单人·她的侧影）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, sitting on a river embankment at dusk, head tipping sideways onto a boy's shoulder that enters the frame edge, eyes half closed, seen from the side, warm dusk rim light"
+  },
+  {
+   "id": "T10",
+   "note": "真实的手先入画牵住",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, close-up of two hands, one boy's hand and one girl's hand, fingers just closing around each other, low angle against a bright dusk sky, hand drawn anime style, warm rim light"
+  },
+  {
+   "id": "T11",
+   "note": "影子先牵手（独立镜）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, no humans visible, only two long shadows on a concrete embankment surface, the shadows' hands meeting, low sun behind camera, wide empty frame, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T12",
+   "note": "牵手奔跑过整条街",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes and 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, running hand in hand away from camera down a narrow street, seen from behind, both full body, motion in hair and skirt, afternoon light, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T13",
+   "note": "午后操场·他投球",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes, winding up to pitch a baseball on a school playground, dust in the sunbeams, wire fence and low school building behind, warm afternoon light, wide shot"
+  },
+  {
+   "id": "T14",
+   "note": "挥空三次笑场（她单人·笑）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, holding a light wooden bat, mid-laugh after a missed swing, one hand near her mouth, eyes squeezed with laughter, school playground, warm afternoon light, medium shot"
+  },
+  {
+   "id": "T15",
+   "note": "暴雨突至·伞永远斜向她那边",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes, holding a black umbrella tilted to one side, his own shoulder soaked, walking beside a girl who is just outside the frame edge, heavy rain streaking, wet street reflections, dusk blue light"
+  },
+  {
+   "id": "T16",
+   "note": "伞下的分歧（她伸手接雨）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, reaching one hand out from under an umbrella edge to catch the rain, palm up, water droplets bouncing, cool blue rain light on her face, medium close shot"
+  },
+  {
+   "id": "T17",
+   "note": "屋檐躲雨笑出声",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, two teenagers under a narrow shop eaves out of the rain, 1boy on the left leaning on the wall, 1girl on the right with long black hair laughing, both visible, warm light spilling from inside the shop, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T18",
+   "note": "屋檐下教她假装弹吉他",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, sitting on a low step under shop eaves, arms held as if strumming an invisible guitar, laughing, rain falling beyond the eaves, warm interior light from behind, medium shot"
+  },
+  {
+   "id": "T19",
+   "note": "独自撑伞漫步街头（间奏）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, walking alone under a black umbrella along a wet street, seen from behind at a distance, reflections on the asphalt, cool overcast light, wide shot, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T20",
+   "note": "蹲下在积水里写「简单爱」",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, close-up of a teenage boy's hand, index finger writing on a thin film of water over concrete, ripples spreading, low angle, cool wet light, hand drawn anime style"
+  },
+  {
+   "id": "T21",
+   "note": "雨停后堤面空镜",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, no humans, empty river embankment after rain, standing water mirroring the sky, wet concrete, distant bridge, soft clearing light, wide shot"
+  },
+  {
+   "id": "T22",
+   "note": "收起的伞靠在栏杆上",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, still life, a closed black umbrella leaning against a metal railing, wet concrete, faint rain drops trembling on the fabric, cool morning light, close shot"
+  },
+  {
+   "id": "T23",
+   "note": "回外婆家=堤面再坐（中远景背影）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, two teenagers, 1boy on the left and 1girl with long black hair on the right, sitting side by side again on the same embankment, seen from behind, her head resting on his shoulder, later golden light, wide shot"
+  },
+  {
+   "id": "T24",
+   "note": "她的手放在他胸口（手部特写）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, close-up of a girl's hand resting flat on a boy's chest, the white shirt fabric creased under her fingers, soft side light, shallow focus, hand drawn anime style"
+  },
+  {
+   "id": "T25",
+   "note": "黄昏骑车载她远去",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1boy riding an old bicycle away from camera down a riverside road at dusk, 1girl with long black hair sitting on the rear rack holding his waist, both seen from behind, warm orange sky, wide shot"
+  },
+  {
+   "id": "T26",
+   "note": "巷口晚灯亮起",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, no humans, narrow Taiwanese alley at nightfall, one sodium street lamp switching on, warm orange pool on wet tiles, shop shutters half down, old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving"
+  },
+  {
+   "id": "T27",
+   "note": "她先伸手（她单人·坦荡）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, 1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes, standing at dusk, one hand held out toward camera palm up, chin up, honest steady eyes, warm dusk light behind her, medium shot"
+  },
+  {
+   "id": "T28",
+   "note": "十指相扣特写",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, extreme close-up of two hands with fingers interlaced, one thumb pressing lightly, warm evening light, soft film grain, hand drawn anime style"
+  },
+  {
+   "id": "T29",
+   "note": "多年后同一段河堤·老单车锈",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, no humans, an old rusted bicycle leaning against the same concrete embankment years later, weeds growing through the frame basket, faded evening light, nostalgic wide shot"
+  },
+  {
+   "id": "T30",
+   "note": "旁边一辆同款新车（尾镜）",
+   "prompt": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9, a brand new bicycle of the same model parked beside the old rusted one, clean paint, a faded red ribbon on the handlebar, worn rubber grips, evening light, close shot, nostalgic"
+  }
+ ]
+}
