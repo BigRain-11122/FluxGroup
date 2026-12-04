@@ -131,6 +131,45 @@ CEO 原话：「修改最高正典，没有所谓的总控电脑，都是机队�
 
 ---
 
+## D15 作品 / 落位 / 采用三分（2026-12-04 CEO 令）
+
+CEO 原话：「作品版本、落位实例、采用范围要分开建模……评审通过不等于被世界采用……作者只提参数，结果由世界算。」
+
+- **三件分开**：`Work`（作品版本，不可变、内容寻址）/ `Placement`（世界里的一次落位，锁版）/ `Adoption`（世界结算出的后果与范围）。
+- **作者只提参数**：包内**禁止** `affects` / `effects` 字段（机检拒收）。作品声明参数，世界用自己的规则算后果。
+- **评审 ≠ 采用**：`review.status=pass` 只解锁"可被采用"，不等于 `adoption.status=adopted`。
+- **采用即锁版**：`Placement.locked{version,digest}` 一旦写入，作者后续发版不自动跟随；升级由落位者显式选择。
+- **证据绑内容**：`dryrun/review/trial` 证据必须带 `contentDigest`，与包 digest 不符即失效。
+- 契约正身：`world/ugc/contracts/ugc-package.schema.json`、`placement.schema.json`、`adoption.schema.json`（bm-b 车道 `codex/ugc-import`，commit `b37ca9625`）。
+
+---
+
+## D16 首街验收 = 单机可持续世界（2026-12-04 CEO 令）
+
+CEO 原话：「首街验收改成这一单：Windows 包只开一个真人存档，关闭外部工坊入口。用随包内容连续跑三次进入与回访，分别体验安稳生活、经营和创作……交付可运行包、同一存档和关键事件回执。」
+
+- **交付物**：可运行 Windows 包 + 同一存档 + 关键事件回执（`events.jsonl` 摘录 + `receipts/accept-first-street.json`）。
+- **硬条件 A1–A10**：
+  - A1 包自检退出码 0；A2 只有一份真人存档；A3 外部工坊入口关闭；A4 随包内容 ≥2 件可用；
+  - A5 同一存档三次进入 + 三次回访；A6 三次分别体验 `live / operate / create`；
+  - A7 离线 `world.tick` 至少一批且与墙钟差对得上；A8 ≥1 名居民自主处置且 `reason.chain` 可追溯；
+  - A9 ≥1 件作品走完 需求→试用→回馈，另 ≥1 个拒绝样本（带 reason）；
+  - A10 第三次进入时 `plan.json{who,next,why}` 由世界状态派生，玩家能说出"先找谁/做什么/为什么"。
+- **首批两件作品**：私人纪念摆件、低功耗工具；之后才是共享场所、本地章程。**多人共管延后**，不进本轮关键路径。
+
+---
+
+## D17 UGC 进入大改期：冻结扩张，只保可验件（2026-12-04 CEO 判）
+
+CEO 原话：「你现在做的很垃圾，尤其把正典和方向更新一下……我准备大改。」
+
+- 自本日起，UGC 一切新功能先过 D16 口径；**不产生可验证据的扩张（编辑器花活、经济、多域铺开）暂停**。
+- **保留**：体素套件 16 件 + 8 通道渲染器（beauty/normal/ao/mask/emissive…）+ 门 G1–G5——这是素材底子。
+- `world/ugc/work/loop/QUEUE.md` 的 M0–M85 降为参考清单，**不再是排产依据**；排产看 `PLAN-v2` 与 D16。
+- 方向正身：`DESIGN/UGC-DIRECTION-v2.md`；`DESIGN/UGC-HIT-STRATEGY-v1.md` 降为赛道研究留档。
+
+---
+
 ## 早期协作审查记录
 
 - 五席已回：**全部不通过**（流程、红队、新人、运维、冲突）。
