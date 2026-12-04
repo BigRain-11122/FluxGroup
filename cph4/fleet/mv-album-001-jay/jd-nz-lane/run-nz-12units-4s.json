@@ -1,0 +1,89 @@
+{
+ "_note": "娘子 12 单元 i2v（4s/96 帧·480P 先验·固定机位）",
+ "units": [
+  {
+   "id": "nzu-NZ-11",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-11.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-11_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the steam thins and the lamp flame leans slightly; camera locked"
+  },
+  {
+   "id": "nzu-NZ-12",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-12.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-12_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the cup settles on the table and the hand withdraws from the edge; camera locked"
+  },
+  {
+   "id": "nzu-NZ-21",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-21.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-21_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the traveller takes two slow steps and wind-driven sand streaks heavier across the ground; camera locked"
+  },
+  {
+   "id": "nzu-NZ-22",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-22.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-22_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the horse lowers its head a little and the slack reins sway; camera locked"
+  },
+  {
+   "id": "nzu-NZ-31",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-31.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-31_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; a thin branch dips and a ripple spreads from the step edge; camera locked"
+  },
+  {
+   "id": "nzu-NZ-32",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-32.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-32_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the hand stills and a drop of water runs off the board edge; camera locked"
+  },
+  {
+   "id": "nzu-NZ-41",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-41.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-41_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; a single rain drop runs down the leather and the notch darkens; camera locked"
+  },
+  {
+   "id": "nzu-NZ-42",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-42.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-42_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the doorway light shifts a shade warmer and the floor puddle reflects more of it; camera locked"
+  },
+  {
+   "id": "nzu-NZ-51",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-51.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-51_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the traveller takes one step closer but still stands outside the opening; camera locked"
+  },
+  {
+   "id": "nzu-NZ-52",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-52.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-52_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the bean settles deeper into the palm crease and the sleeve shade moves; camera locked"
+  },
+  {
+   "id": "nzu-NZ-53",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-53.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-53_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the cord swings a few degrees and the coin comes to rest against the bark; camera locked"
+  },
+  {
+   "id": "nzu-NZ-54",
+   "frame": "media/mv-album-001-jay/niangzi/kf12-ds/NZ-54.png",
+   "last_frame": "media/mv-album-001-jay/niangzi/kf12-ds/b/NZ-54_B.png",
+   "src_s": 4.0,
+   "i2v_prompt": "photoreal, ancient northern China, cinematic film still look, 35mm, natural available light, desaturated earth palette, fine grain, documentary texture; the mist thins and the last warm light patch widens; camera locked"
+  }
+ ]
+}
