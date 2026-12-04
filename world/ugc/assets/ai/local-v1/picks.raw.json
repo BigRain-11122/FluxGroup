@@ -1,0 +1,82 @@
+﻿{
+    "bld-house-01":  {
+                         "file":  "bld-house-01.png",
+                         "seed":  123,
+                         "source":  "tmp/sd/v2/bld-house-01-s123.png"
+                     },
+    "bld-power-01":  {
+                         "file":  "bld-power-01.png",
+                         "seed":  123,
+                         "source":  "tmp/sd/v2/bld-power-01-s123.png"
+                     },
+    "bld-repair-01":  {
+                          "file":  "bld-repair-01.png",
+                          "seed":  42,
+                          "source":  "tmp/sd/v2/bld-repair-01-s42.png"
+                      },
+    "bld-shop-02":  {
+                        "file":  "bld-shop-02.png",
+                        "seed":  42,
+                        "source":  "tmp/sd/v2/bld-shop-02-s42.png"
+                    },
+    "nature-tree-01":  {
+                           "file":  "nature-tree-01.png",
+                           "seed":  7,
+                           "source":  "tmp/sd/v2/nature-tree-01-s7.png"
+                       },
+    "npc-mechanic-01":  {
+                            "file":  "npc-mechanic-01.png",
+                            "seed":  7,
+                            "source":  "tmp/sd/v2/npc-mechanic-01-s7.png"
+                        },
+    "npc-resident-01":  {
+                            "file":  "npc-resident-01.png",
+                            "seed":  42,
+                            "source":  "tmp/sd/v2/npc-resident-01-s42.png"
+                        },
+    "prop-bench-01":  {
+                          "file":  "prop-bench-01.png",
+                          "seed":  7,
+                          "source":  "tmp/sd/v2/prop-bench-01-s7.png"
+                      },
+    "prop-crate-01":  {
+                          "file":  "prop-crate-01.png",
+                          "seed":  123,
+                          "source":  "tmp/sd/v2/prop-crate-01-s123.png"
+                      },
+    "prop-fence-01":  {
+                          "file":  "prop-fence-01.png",
+                          "seed":  7,
+                          "source":  "tmp/sd/v2/prop-fence-01-s7.png"
+                      },
+    "prop-lamp-01":  {
+                         "file":  "prop-lamp-01.png",
+                         "seed":  123,
+                         "source":  "tmp/sd/v2/prop-lamp-01-s123.png"
+                     },
+    "prop-sign-01":  {
+                         "file":  "prop-sign-01.png",
+                         "seed":  42,
+                         "source":  "tmp/sd/v2/prop-sign-01-s42.png"
+                     },
+    "gnd-grass-01":  {
+                         "file":  "gnd-grass-01.png",
+                         "seed":  42,
+                         "source":  "tmp/sd/v2/gnd-grass-01-s42.png"
+                     },
+    "gnd-lot-01":  {
+                       "file":  "gnd-lot-01.png",
+                       "seed":  42,
+                       "source":  "tmp/sd/v2/gnd-lot-01-s42.png"
+                   },
+    "gnd-road-01":  {
+                        "file":  "gnd-road-01.png",
+                        "seed":  7,
+                        "source":  "tmp/sd/v2/gnd-road-01-s7.png"
+                    },
+    "gnd-sidewalk-01":  {
+                            "file":  "gnd-sidewalk-01.png",
+                            "seed":  42,
+                            "source":  "tmp/sd/v2/gnd-sidewalk-01-s42.png"
+                        }
+}

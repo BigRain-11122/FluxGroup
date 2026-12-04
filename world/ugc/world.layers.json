@@ -1,0 +1,61 @@
+{
+  "schema": "flux.world-layers/1",
+  "note": "世界分层契约：渲染顺序（谁盖谁）、数据归属（谁写）、碰撞（谁能挡人）。任何块必须声明 layer。",
+  "render": {
+    "order": [
+      { "id": "L00", "layer": "water",     "name": "水体",     "owner": "m-w1-regions", "collision": "slow",   "castShadow": false, "note": "河/湖/水洼；半透明，可按时间流动" },
+      { "id": "L01", "layer": "terrain",    "name": "地形",     "owner": "m-w1-regions", "collision": "walk",   "castShadow": false, "note": "草地/泥土/碎石/地基，可平铺" },
+      { "id": "L02", "layer": "road",       "name": "路面",     "owner": "ugc",          "collision": "walk",   "castShadow": false, "note": "沥青/人行道/广场；必须能无缝拼" },
+      { "id": "L03", "layer": "decal",      "name": "地面贴花", "owner": "ugc",          "collision": "none",   "castShadow": false, "note": "标线/污渍/井盖/落叶/涂鸦" },
+      { "id": "L04", "layer": "foundation", "name": "建筑基座", "owner": "ugc",          "collision": "solid",  "castShadow": true,  "note": "台阶/台基/门廊" },
+      { "id": "L05", "layer": "building",   "name": "建筑主体", "owner": "ugc",          "collision": "solid",  "castShadow": true,  "note": "墙体/屋顶/门窗" },
+      { "id": "L06", "layer": "attachment", "name": "建筑附件", "owner": "ugc",          "collision": "none",   "castShadow": true,  "note": "雨棚/招牌/空调/管线/晾衣" },
+      { "id": "L07", "layer": "prop",       "name": "大道具",   "owner": "ugc",          "collision": "solid",  "castShadow": true,  "note": "货箱/长椅/路灯杆/垃圾桶" },
+      { "id": "L08", "layer": "nature",     "name": "植被",     "owner": "ugc",          "collision": "solid",  "castShadow": true,  "note": "树/灌木/花盆（树干 solid，树冠 overhead）" },
+      { "id": "L09", "layer": "npc",        "name": "人物",     "owner": "m-p1-resident","collision": "none",   "castShadow": false, "note": "居民/玩家；按 y-sort 排序；只做接触阴影（脚下软阴影贴片），不做投影——与 assetRules.neverCastShadow / contactShadowOnly 一致" },
+      { "id": "L10", "layer": "overhead",   "name": "空中/天候","owner": "world",        "collision": "none",   "castShadow": true,  "note": "树冠/飞鸟/雨雪/光柱/雾；树冠投影由植被件整体承担（随树影摆动）；雨雪/雾/光柱等天候件本身不投影" },
+      { "id": "L11", "layer": "ui",         "name": "界面/高亮","owner": "client",       "collision": "none",   "castShadow": false, "note": "选中/悬停/路径/血条/提示" },
+      { "id": "L12", "layer": "post",       "name": "后处理",   "owner": "client",       "collision": "none",   "castShadow": false, "note": "昼夜 LUT/雾/暗角/bloom" }
+    ],
+    "rules": [
+      "同层内按 y-sort（屏幕 y 小的先画）",
+      "跨层严格按 order，不许跳层（否则人物会站到屋顶上）",
+      "ui 与 post 永远在最上，不参与 y-sort",
+      "投影以 order 里的 castShadow 为准：人物（npc）不投影、只做接触阴影；树冠画在 overhead 层，其投影由植被件（nature）整体承担；neverCastShadow 约束的是该层自有件（天候件），见 assetRules.shadowBorneBy"
+    ]
+  },
+  "kindToLayer": {
+    "water": "water",
+    "terrain": "terrain",
+    "road": "road",
+    "ground": "road",
+    "decal": "decal",
+    "foundation": "foundation",
+    "building": "building",
+    "attachment": "attachment",
+    "prop": "prop",
+    "nature": "nature",
+    "npc": "npc"
+  },
+  "collision": {
+    "solid": "完全挡人（墙/建筑/货箱）",
+    "walk": "可走（路面/人行道/广场）",
+    "slow": "可走但减速（水/草/碎石）",
+    "none": "不挡人（贴花/人物/天候/UI）",
+    "overhead": "不挡人但遮挡视线（树冠/雨棚）"
+  },
+  "assetRules": {
+    "tileable": ["terrain", "road", "water"],
+    "mustHaveSockets": ["road", "terrain", "water"],
+    "mustHaveFacing": ["building", "attachment", "prop", "npc"],
+    "canBeDecal": ["decal"],
+    "neverCastShadow": ["decal", "ui", "post", "overhead", "npc"],
+    "contactShadowOnly": ["npc"],
+    "shadowBorneBy": { "overhead": "nature" }
+  },
+  "shadowRules": {
+    "neverCastShadow": "该层自有件永不投影（decal / ui / post / 天候件 / 人物）",
+    "contactShadowOnly": "只做接触阴影（脚下软阴影贴片），不做投影；必须同时列在 neverCastShadow 且该层 castShadow=false",
+    "shadowBorneBy": "该层画的内容要投影时，由哪个层的件整体承担：overhead 的树冠 → nature（树干 solid、整树投影随树影摆动）；被指向的层必须 castShadow=true"
+  }
+}

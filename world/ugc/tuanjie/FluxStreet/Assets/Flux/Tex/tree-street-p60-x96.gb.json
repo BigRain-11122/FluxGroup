@@ -1,0 +1,54 @@
+{
+ "schema": "flux.gbuffer/2",
+ "renderer": "voxel-render2",
+ "pxPerMeter": 96,
+ "pitchDeg": 60,
+ "yawDeg": 0,
+ "projection": "orthographic",
+ "voxelMeters": 0.25,
+ "width": 1152,
+ "height": 1152,
+ "supersample": 2,
+ "originPx": [
+  468,
+  880.031
+ ],
+ "footprintM": [
+  3.25,
+  3.25
+ ],
+ "heightM": 5,
+ "depthNearM": -3.9841,
+ "depthFarM": 0.3673,
+ "materials": [
+  "wall",
+  "wallDark",
+  "trim",
+  "stone",
+  "stoneDark",
+  "roof",
+  "roofAlt",
+  "roofDark",
+  "teal",
+  "tealDark",
+  "wood",
+  "woodDark",
+  "metal",
+  "metalDark",
+  "brick",
+  "glass",
+  "glassLit",
+  "sign",
+  "lamp",
+  "leaf",
+  "leafDark",
+  "trunk"
+ ],
+ "emissive": [
+  "glassLit",
+  "sign",
+  "lamp"
+ ],
+ "voxels": 821,
+ "note": "albedo 为平色（不带光）；beauty 仅预览；法线：顶面=(0,1,0) 正面=(0,0,-1)；材质图灰度 = 材质序号×9"
+}

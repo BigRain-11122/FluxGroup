@@ -1,0 +1,571 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flux.world/schemas/flux.block/1",
+  "title": "Flux Block",
+  "description": "12m tile 的贴片块契约：单位/占位/朝向/插槽/掩码。真源是体素模型或 AI 贴片，本文件描述它的可消费视图。机位与密度口径来自 world.units.json（正交 / 俯角 60° / yaw 0 / 96px/m / PPU 192）；R58 起只增不减地补了 anchor / channels / lod / parts / seasons / damage / wind / provenance（全部可选）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "kind",
+    "unit",
+    "tileMeters",
+    "voxel",
+    "footprint",
+    "facing",
+    "rotations",
+    "sockets",
+    "occupancy",
+    "solid",
+    "weight",
+    "zones",
+    "palette",
+    "render",
+    "layer"
+  ],
+  "properties": {
+    "schema": {
+      "const": "flux.block/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z0-9]+)*-[0-9]{2}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "enum": [
+        "water",
+        "terrain",
+        "road",
+        "ground",
+        "decal",
+        "foundation",
+        "building",
+        "attachment",
+        "prop",
+        "nature",
+        "npc"
+      ]
+    },
+    "unit": {
+      "const": "tile-meters"
+    },
+    "tileMeters": {
+      "const": 12
+    },
+    "voxel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structure",
+        "detail",
+        "mass"
+      ],
+      "properties": {
+        "structure": {
+          "const": 0.25
+        },
+        "detail": {
+          "const": 0.125
+        },
+        "mass": {
+          "const": 0.5
+        }
+      }
+    },
+    "modelVoxelM": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "生成本件贴片时体素模型的 1 体素边长（米）；不是契约档位，只做溯源"
+    },
+    "footprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cells",
+        "meters"
+      ],
+      "properties": {
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 48
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "meters": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "facing": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "rotations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          0,
+          90,
+          180,
+          270
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sockets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "edge",
+          "offsetCells",
+          "widthCells"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "road",
+              "sidewalk",
+              "door",
+              "power",
+              "pipe",
+              "wall",
+              "open"
+            ]
+          },
+          "edge": {
+            "enum": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ]
+          },
+          "offsetCells": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "widthCells": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "y0": {
+            "type": "number"
+          },
+          "y1": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "occupancy": {
+      "$ref": "#/definitions/mask"
+    },
+    "solid": {
+      "$ref": "#/definitions/mask"
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0
+    },
+    "zones": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "gaming",
+          "quant",
+          "media",
+          "lab",
+          "core"
+        ]
+      }
+    },
+    "palette": {
+      "type": "string",
+      "pattern": "^[a-z]+-[0-9]{2}@"
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pixelsPerMeter",
+        "spritePixels",
+        "ppu",
+        "pitch",
+        "yaw"
+      ],
+      "description": "贴片出图口径，与 world.units.json 的 camera / density 同源：正交、俯角 60°、yaw 0（正北朝上）、96px/m、PPU 192（= px/m × 2m 格）。透视与 16–20° 偏航只是预览选项，不写进这里。",
+      "properties": {
+        "pixelsPerMeter": {
+          "const": 96
+        },
+        "spritePixels": {
+          "type": "integer",
+          "minimum": 256
+        },
+        "ppu": {
+          "const": 192
+        },
+        "projection": {
+          "const": "orthographic"
+        },
+        "pitch": {
+          "const": 60
+        },
+        "yaw": {
+          "const": 0
+        }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groundRowPx"
+      ],
+      "description": "贴片对位：地块原点落在贴片的哪一行（自贴片顶边起的源图像素行，= G-buffer 的 originPx.y）；同一机位下按 anchor 把贴片钉回地块原点",
+      "properties": {
+        "groundRowPx": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "channels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "albedo"
+      ],
+      "description": "多通道贴图清单（零依赖 PNG）：每项 path / res / format / colorSpace。albedo 必填，其余按需",
+      "properties": {
+        "albedo": {
+          "$ref": "#/definitions/channel"
+        },
+        "normal": {
+          "$ref": "#/definitions/channel"
+        },
+        "depth": {
+          "$ref": "#/definitions/channel"
+        },
+        "mask": {
+          "$ref": "#/definitions/channel"
+        },
+        "material": {
+          "$ref": "#/definitions/channel"
+        },
+        "emissive": {
+          "$ref": "#/definitions/channel"
+        }
+      }
+    },
+    "lod": {
+      "type": "array",
+      "minItems": 1,
+      "description": "远距离降采样档（按 px/m 从高到低）；0 级就是 render.spritePixels 本体",
+      "items": {
+        "$ref": "#/definitions/lodLevel"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "description": "可拆子件（树干 / 树冠、主体 / 雨棚）：各自可声明绘制层与是否投影",
+      "items": {
+        "$ref": "#/definitions/part"
+      }
+    },
+    "seasons": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "季节变体：至少一季；每季一张替换贴片，可带整体染色",
+      "properties": {
+        "spring": {
+          "$ref": "#/definitions/seasonVariant"
+        },
+        "summer": {
+          "$ref": "#/definitions/seasonVariant"
+        },
+        "autumn": {
+          "$ref": "#/definitions/seasonVariant"
+        },
+        "winter": {
+          "$ref": "#/definitions/seasonVariant"
+        }
+      }
+    },
+    "damage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "states"
+      ],
+      "description": "破损态：按 threshold（0–1）从轻到重切换替换贴片",
+      "properties": {
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/damageState"
+          }
+        }
+      }
+    },
+    "wind": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amplitudePx",
+        "frequencyHz"
+      ],
+      "description": "风摆参数（植被 / 布料）：源图像素振幅、频率、相位种子",
+      "properties": {
+        "amplitudePx": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frequencyHz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "phaseSeed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "recipeHash",
+        "seed",
+        "generatorVersion",
+        "contentHash"
+      ],
+      "description": "溯源：来自哪个源（体素模型 / AI 配方）、配方哈希、种子、生成器版本、成品内容哈希",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipeHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8,64}$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generatorVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8,64}$"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "layer": {
+      "enum": [
+        "water",
+        "terrain",
+        "road",
+        "decal",
+        "foundation",
+        "building",
+        "attachment",
+        "prop",
+        "nature",
+        "npc",
+        "overhead",
+        "ui",
+        "post"
+      ]
+    }
+  },
+  "definitions": {
+    "mask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cellM",
+        "width",
+        "depth",
+        "bits"
+      ],
+      "properties": {
+        "cellM": {
+          "enum": [
+            0.25,
+            0.5
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bits": {
+          "type": "string",
+          "pattern": "^[0-9a-f]+$"
+        }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "相对仓根的文件路径"
+        },
+        "res": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "[宽, 高] 源图像素"
+        },
+        "format": {
+          "enum": [
+            "png",
+            "exr",
+            "tga"
+          ]
+        },
+        "colorSpace": {
+          "enum": [
+            "sRGB",
+            "Linear"
+          ],
+          "description": "albedo / emissive 用 sRGB；normal / depth / mask / material 用 Linear"
+        }
+      }
+    },
+    "lodLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pxPerMeter",
+        "path"
+      ],
+      "properties": {
+        "pxPerMeter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spritePixels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "layer"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+(-[a-z0-9]+)*$"
+        },
+        "layer": {
+          "$ref": "#/properties/layer"
+        },
+        "castShadow": {
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "seasonVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "damageState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+(-[a-z0-9]+)*$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}
