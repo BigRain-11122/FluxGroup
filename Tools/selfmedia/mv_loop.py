@@ -36,6 +36,8 @@ CLIPS = os.path.join(MED, "clips-loop")
 STATE = os.path.join(JAY, "loop-state.json")
 QUEUE = os.path.join(JAY, "shotqueue.jsonl")
 CYCLE_LOG = os.path.join(JAY, "loop-cycles.jsonl")
+ALERTS = os.path.join(JAY, "ALERTS.jsonl")      # 机器告警台账：空闲/等人签/全阻塞/闸败，一 kind 半小时一条
+_ALERT_AT = {}
 RETRO = os.path.join(JAY, "loop-retros.md")
 CANON = os.path.join(JAY, "ASSET-CANON")  # signed world (characters / locations / props / scenes)
 _PV_LAST = [0.0]  # last time a PRODUCER-VIOLATION line was written (idle ticks would spam the ledger)
@@ -53,7 +55,7 @@ def snap_length(seconds, fps=24.0):
     return 17 * k + 5
 
 
-BUDGET = {"KF": 300, "GATE": 120, "BURN480": 900, "BURN768": 2400, "QC": 300}
+BUDGET = {"KF": 240, "GATE": 120, "BURN480": 900, "BURN768": 2400, "QC": 300}
 MAX_TRIES = 3
 # Character LoRA follows the row's `char` token; anything unknown falls back to the male lead.
 LORA_BY_CHAR = {"jman": "jman_v4.safetensors", "ljher": "ljher_v1.safetensors"}
@@ -214,6 +216,18 @@ def asset_gate(row):
     return True, ""
 
 
+def alert(kind, detail, every=1800):
+    """写一条机器告警（去重不刷屏，但绝不静默）。空转一整夜没人知道=2026-12-04 的病灶。"""
+    now_ = time.time()
+    if now_ - _ALERT_AT.get(kind, 0) < every:
+        return
+    _ALERT_AT[kind] = now_
+    rec = {"ts": time.strftime("%F %T"), "kind": kind, "detail": (detail or "")[:400], "state": "OPEN"}
+    with io.open(ALERTS, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    log("ALERT %s: %s" % (kind, rec["detail"][:150]))
+
+
 def refill():
     """队列空 -> 从注册表里所有影片的 shotlist 补货；补不到才报生产者违规。"""
     rows = load_queue()
@@ -253,6 +267,7 @@ def refill():
             f.write(json.dumps({"ts": time.strftime("%F %T"), "event": "PRODUCER-VIOLATION",
                                 "why": "所有影片的 shotlist 都跑完了，需要新的镜头设计"}, ensure_ascii=False) + "\n")
         log("PRODUCER-VIOLATION: nothing to produce")
+        alert("PRODUCER-VIOLATION", "所有影片的 shotlist 都跑完了，需要新的镜头设计")
     return added
 
 
@@ -381,6 +396,8 @@ def init_plate(row):
         p = os.path.join(CANON, c["plate"]) if c and c.get("plate") else None
         return p if p and os.path.exists(p) else None
     want = (row.get("init") or "").strip()
+    if want in ("text", "none", "no-plate"):
+        return None      # 纯文字出图（人脸/近景镜）：底图换成空场景板会把人物摆进布景里（S014/S047 实锚）
     p = None if want in ("", "auto") else card_plate(want)
     if p:
         return p
@@ -564,6 +581,19 @@ def tick():
     if not rows:
         refill(); rows = load_queue()
 
+    # 收账优先：已有裁决卡的试烧审/终审行先结（零 GPU，不占烧制窗），再挑要烧的活
+    closed = 0
+    for _r in list(rows):
+        if _r["state"] in ("TEST_QC", "FINAL_REVIEW"):
+            _stage = "test" if _r["state"] == "TEST_QC" else "final"
+            if mv_review.ready(_r, _stage):
+                apply_review(_r, mv_review.apply(_r, _stage), st)
+                touched.add(_r["id"]); closed += 1
+    if closed:
+        save_queue_merged(rows, touched); save_state(st)
+        log("CLOSE %d reviewed row(s)" % closed)
+        return          # 收账轮独立：下一轮再挑要烧的活（避免同一轮跨阶段推进）
+
     # 预取：烧制在飞时，先把"下一镜的首帧"塞进 ComfyUI 队列（模型不卸载就不空窗）
     pf = st.get("prefetch")
     if pf:
@@ -587,7 +617,8 @@ def tick():
     # 有在飞提交 -> 先收
     if st.get("prompt_id"):
         stage = st.get("stage")
-        budget = BUDGET.get(stage.split(":")[0], 600)
+        _bk = "KF" if stage.startswith("KF") else ("GATE" if stage.startswith("GATE") else stage.split(":")[0])
+        budget = BUDGET.get(_bk, 600)
         if stage == "BURN480" and any(r["id"] == st.get("shot") and r.get("long_probe") for r in rows):
             budget = 3600  # a long-take probe runs far past the normal 480 budget
         state, out = poll(st["prompt_id"], max(5, budget - (time.time() - st.get("since", time.time()))))
@@ -660,7 +691,19 @@ def tick():
         added = refill()
         rows = load_queue(); row = pick_active(rows)
         if row is None:
-            log("IDLE: nothing to do (added=%d)" % added); save_queue_merged(rows, touched); return
+            log("IDLE: nothing to do (added=%d)" % added)
+            live = [r for r in rows if r["state"] not in ("DONE", "BLOCKED")]
+            wait = [r["id"] for r in live if r["state"] in ("TEST_QC", "FINAL_REVIEW")]
+            blocked = [r for r in rows if r["state"] == "BLOCKED"]
+            if wait:
+                alert("NEEDS-VERDICT", "%d 行等裁决（人眼签字后才动）：%s" % (len(wait), ",".join(wait[:10])))
+            elif blocked:
+                why = {}
+                for r in blocked:
+                    k = r.get("block_reason") or "?"
+                    why[k] = why.get(k, 0) + 1
+                alert("ALL-BLOCKED", "全部行阻塞：%s（看 ALERTS/block_detail 决定补什么）" % json.dumps(why, ensure_ascii=False))
+            save_queue_merged(rows, touched); return
 
     shot, state = row["id"], row["state"]
     touched.add(shot)  # this branch advances the row itself (gate / submit / QC): its changes must be written back
@@ -669,6 +712,7 @@ def tick():
     if state in ("NEW", "KF_A"):   # KF_A 走到这里 = 首帧交出去后引擎/ComfyUI 重启过，没有在飞可收 -> 重交
         ok, why = asset_gate(row)
         if not ok:
+            alert("ASSET-LOCK", "%s 资产闸拦下：%s（板/词面未签或引用未签）" % (shot, (why or "")[:200]))
             block_row(row, "ASSET-LOCK", why)
             save_queue_merged(rows, touched); save_state(st); return
         wf = kf_wf(row, "A")
@@ -705,6 +749,8 @@ def tick():
             detail = "A:%s B:%s ruler=%s" % (gate_fails(r.stdout), gate_fails(r2.stdout), kind)
             log("KF_GATE FAIL %s (try %d) %s" % (shot, row["tries"], detail))
             if row["tries"] >= MAX_TRIES:
+                alert("KF-GATE-FAIL", "%s 连挂 %d 次：A:%s B:%s（要导演席定：改镜/改板/放宽尺）"
+                      % (shot, row["tries"], gate_fails(r.stdout), gate_fails(r2.stdout)))
                 block_row(row, "KF_GATE", detail)
             else:
                 row["state"] = "NEW"
@@ -885,6 +931,15 @@ def status():
     for r in rows:
         note = ("  [%s] %s" % (r["block_reason"], r.get("block_detail", "")[:70])) if r.get("block_reason") else ""
         print("  %-5s %-12s tries=%d  %s%s" % (r["id"], r["state"], r.get("tries", 0), r["lyric"][:18], note))
+
+
+    al = []
+    if os.path.exists(ALERTS):
+        al = [json.loads(l) for l in io.open(ALERTS, encoding="utf-8") if l.strip()][-5:]
+    if al:
+        print("-- alerts (last %d) --" % len(al))
+        for x in al:
+            print("  %s  %-20s %s" % (x.get("ts"), x.get("kind"), (x.get("detail") or "")[:90]))
 
 
 def daemon(hours=12, poll=8):

@@ -29,6 +29,7 @@ mr.JAY = jay   # cards live under the temp jay
 mr.line_thresholds = lambda film: (0.020, -0.005)
 submits = []
 mv.submit = lambda wf: submits.append(wf) or "fake-pid"
+mv.upload_fit = lambda path, w=1344, h=768: "t-fake-init.png"   # 底图上传桩：收账同轮可能直接进关键帧
 mv.poll = lambda pid, budget: ("timeout", None)
 mv.save_image = lambda out, dest: 10
 mv.qwen_wf = lambda prompt, seed, w=1344, h=768: {"p": prompt}   # the text route is stubbed; only the asset route is under test
@@ -125,9 +126,10 @@ clip = os.path.join(clips, "t-11_480.mp4")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x6a4a2a:s=832x480:r=24:d=1.2", "-vf", "noise=alls=12:allf=t", "-pix_fmt", "yuv420p", clip], check=True)
 q = row(11, "sc01", "TEST_QC", src_s=1.0)
 write_q([q, row(12, "sc02", "NEW")]); reset_state(); del submits[:]
-mv.tick()   # this tick builds the review card for t-11 and leaves it waiting
-expect(read_q()[0]["state"] == "TEST_QC" and not submits, "a pending review is not advanced by the engine itself")
-mv.tick()   # next tick: the waiting row yields, the engine takes scene 2's keyframe
+mv.tick()   # closing pass builds the review card; the waiting review yields, the engine may take scene 2's keyframe in the same tick
+expect(read_q()[0]["state"] == "TEST_QC", "a pending review is never advanced by the engine itself")
+if not submits:
+    mv.tick()
 expect(read_q()[0]["state"] == "TEST_QC" and len(submits) == 1 and submits[0]["6"]["inputs"]["text"].startswith("a narrow mud-brick chamber"), "a pending review stays put and the engine moves on to the next scene's keyframe")
 c = mr.load_card("ayxq", "t-11")
 expect(c["test"]["machine"]["ok"] and os.path.exists(os.path.join(mv.ROOT, c["test"]["strip"])), "the card holds machine PASS and a strip for eyes-on review")
