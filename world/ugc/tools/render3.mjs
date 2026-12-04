@@ -171,19 +171,19 @@ export function renderScene(model, opts = {}) {
         const q = add(add(p, mul(n, 0.06)), mul(norm(dd), 0.35));
         ao += occAt(q) ? 1 : 0;
       }
-      ao = 1 - (ao / dirs.length) * 0.75;
+      ao = 1 - (ao / dirs.length) * 0.45;
 
       const matId = occ(hit[0] - g.min[0], hit[1] - g.min[1], hit[2] - g.min[2]);
       const key = g.matKeys[matId - 1] || 'ceramic';
       const M = MATS[key] || MATS.ceramic;
       const alb = grey ? [0.62, 0.62, 0.60] : M.albedo.map(x => x / 255);
-      const lam = Math.max(0, dot(n, su));
+      const lam = Math.max(0, dot(n, su)); const fill = Math.max(0, dot(n, mul(d, -1)));
       const hvec = norm(add(su, mul(d, -1)));
       const spec = Math.pow(Math.max(0, dot(n, hvec)), 2 + 40 * (1 - M.rough)) * (1 - M.rough) * 0.9 * specGain;
       const sky = skyBase + 0.22 * Math.max(0, n[1]);
       const emis = grey ? 0 : (M.emissive ? 0.9 : 0);
       for (let k = 0; k < 3; k++) {
-        let col = alb[k] * (0.35 * sky + 0.85 * lam * ao) + spec * 0.7 + emis * alb[k] * 0.6;
+        let col = alb[k] * (0.30 * sky + 0.75 * lam * ao + 0.22 * fill) + spec * 0.7 + emis * alb[k] * 0.6;
         col = Math.pow(Math.min(1, col * exposure), 0.9) * tint[k];
         beauty[i + k] = Math.round(255 * col);
       }
