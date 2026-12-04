@@ -56,3 +56,11 @@
 
 产物：`assets/ai/voxel-native/BOARD-v2.png`（成片）、`CHANNELS-v2.png`（8 通道）、`AI-SURFACE-TEST.png`（AI 表面增强对照）。
 下一步拉质量：首街 16 件套件化 + 参数化变体；主角件用 0.125m 细体素做门窗檐口；屋顶作为 60° 机位的主画面继续加细节（天窗 / 通风口 / 檐口）；引擎内加真实光照与投影。
+
+## 引擎闭环 v1 · 2026-12-04 09:22
+
+体素原生资产（维修店 / 路灯 / 街树，96 px/m，8 通道）→ 团结工程 FluxStreet（2D 渲染管线）→ 全局 2D 光 + 两个点光 + 后处理（光晕 / 调色 / 暗角）→ 主相机截图。
+脚本 `world/ugc/tuanjie/scripts/build-street.cs`（`Get-Content -Raw | tuanjie command eval --stdin`），截图 `assets/ai/engine/STREET-v3.png`。
+人眼 2/3/4/3：机位与尺度正确、画面干净，但还没有法线受光（点光看不出光池）、地面是占位纹理、没有投影。
+坑：Light2D 点光距离属性只读（改写序列化字段 m_PointLightDistance）；脚本不能放工程 Temp 目录（编辑器会清理）；截图输出必须在工程目录内；贴片默认材质要显式指定 Sprite-Lit-Default 才受 2D 光。
+下一步（关键路径 B2/B3）：法线贴图受光材质 → 投影 → 体素原生地面 → 5 个时刻截图。
