@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-04T14:36:30",
+ "ts": "2026-12-04T14:46:30",
  "node": "bm-c",
  "state": "RUNNING",
  "note": "in-flight: i2v",
- "gpu_util_pct": 13,
- "vram_used_mb": 11664,
+ "gpu_util_pct": 24,
+ "vram_used_mb": 7154,
  "writer": "bmc_chain_publish"
 }
