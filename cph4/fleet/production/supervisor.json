@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-04T19:51:57",
+ "ts": "2026-12-04T20:01:56",
  "verdict": "GREEN",
  "paused": false,
- "gpu_util": 10,
- "vram_used_mb": 13943,
+ "gpu_util": 100,
+ "vram_used_mb": 15542,
  "vram_total_mb": 16384,
  "comfy": true,
  "bank": {
@@ -12,7 +12,7 @@
  },
  "bank_total": 12,
  "pending": 0,
- "in_flight": 1,
+ "in_flight": 2,
  "seats": [
   {
    "seat": "生产者 BmcIdleGuard",
@@ -24,21 +24,21 @@
   {
    "seat": "收口员 Bmc-ProdFinalize",
    "task": "Bmc-ProdFinalize",
-   "last_run_age_s": 9,
+   "last_run_age_s": 8,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "自省员 Bmc-ProdIterate",
    "task": "Bmc-ProdIterate",
-   "last_run_age_s": 53094,
+   "last_run_age_s": 53693,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "引擎守卫 ComfyGuard",
    "task": "FluxGroup-ComfyGuard",
-   "last_run_age_s": 99,
+   "last_run_age_s": 158,
    "state": "OK",
    "result": 0
   },
@@ -52,7 +52,7 @@
   {
    "seat": "自动巡航 AutodriveGuard",
    "task": "Bmc-AutodriveGuard",
-   "last_run_age_s": 142,
+   "last_run_age_s": 141,
    "state": "OK",
    "result": 0
   }
