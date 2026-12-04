@@ -697,6 +697,48 @@
                                      ],
                             "at":  "2026-12-04 14:48",
                             "result":  "4 张 · 背景洁净 4/4 · 单物体 1/4 · 44s"
+                        },
+                        {
+                            "id":  "auto-54925",
+                            "note":  "自动续：自由生成抽种子 54925",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "54925",
+                                         "--only",
+                                         "gnd-road-01,gnd-sidewalk-01,gnd-lot-01,gnd-grass-01"
+                                     ],
+                            "at":  "2026-12-04 14:58",
+                            "result":  "4 张 · 背景洁净 3/4 · 单物体 2/4 · 43s"
+                        },
+                        {
+                            "id":  "auto-31025",
+                            "note":  "自动续：自由生成抽种子 31025",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "31025",
+                                         "--only",
+                                         "nature-tree-01,npc-resident-01,npc-mechanic-01,bld-power-01"
+                                     ],
+                            "at":  "2026-12-04 15:08",
+                            "result":  "4 张 · 背景洁净 3/4 · 单物体 4/4 · 44s"
                         }
                     ]
 }
