@@ -324,7 +324,7 @@ export function gableHouse() {
   box(m, 19, 11, 4, 2, 1, 1, 'brick'); sphere(m, 20, 13, 4, 1, 'leaf', 'leafDark');        // 阳台盆栽
   box(m, 28, 9, 5, 3, 3, 1, 'metalDark'); for (let x = 28; x <= 30; x++) for (let y = 9; y <= 11; y++) if ((x + y) % 2) put(m, x, y, 5, 'trim');   // 空调外机（带格栅）
   gable(m, 0, 31, 5, 30, 18, 2, ['brick', 'brickDark', 'brickDark'], { x0: 1, x1: 30, y0: 18, mat: 'wall' });   // 人字顶（砖红瓦垄）
-  box(m, 13, 21, 9, 5, 4, 4, 'trim'); box(m, 14, 21, 9, 3, 3, 1, 'glass'); box(m, 12, 25, 8, 7, 1, 6, 'brickDark');   // 老虎窗（南坡）
+  box(m, 13, 21, 9, 5, 4, 4, 'trim'); box(m, 14, 21, 9, 3, 3, 1, 'glass'); box(m, 12, 25, 9, 7, 1, 5, 'brickDark');   // 老虎窗（南坡；平檐齐墙面，不遮窗）
   for (let y = 18; y <= 28; y++) for (let x = 23; x <= 26; x++) for (let z = 15; z <= 18; z++) put(m, x, y, z, y % 4 === 0 ? 'brickDark' : 'brick');   // 烟囱
   box(m, 22, 29, 14, 6, 1, 6, 'stone'); box(m, 23, 30, 16, 1, 1, 1, 'metalDark'); box(m, 25, 30, 16, 1, 1, 1, 'metalDark');
   return m;
@@ -395,7 +395,7 @@ export function mechanicFine() {
   box(m, 3, 6, 3, 5, 1, 3, 'trim'); box(m, 3, 7, 3, 5, 3, 3, 'roofAlt'); box(m, 4, 7, 3, 3, 3, 1, 'tealDark');   // 腰带 + 衬衫 + 胸前背带兜
   box(m, 2, 8, 3, 1, 2, 3, 'roofAlt'); box(m, 2, 6, 3, 1, 2, 3, 'skin');                   // 左臂
   box(m, 8, 8, 3, 1, 2, 3, 'roofAlt'); box(m, 8, 6, 3, 1, 2, 3, 'skin');                   // 右臂（握手处持扳手）
-  box(m, 4, 10, 3, 3, 3, 3, 'skin'); box(m, 4, 13, 3, 3, 1, 3, 'roofDark'); box(m, 4, 12, 2, 3, 1, 1, 'roofDark');   // 头 + 帽 + 帽檐
+  box(m, 4, 10, 3, 3, 3, 3, 'skin'); box(m, 4, 13, 3, 3, 1, 3, 'roofDark'); box(m, 4, 12, 5, 3, 1, 1, 'roofDark');   // 头 + 帽 + 帽后沿（不压脸）
   box(m, 9, 6, 4, 1, 1, 1, 'woodDark'); box(m, 10, 6, 4, 2, 1, 1, 'metal'); put(m, 12, 6, 4, 'metal'); put(m, 12, 7, 4, 'metal');   // 扳手：木柄 + 杆 + 开口
   return m;
 }
@@ -403,7 +403,7 @@ export function mechanicFine() {
 // @@MORE@@
 
 export const KITS = [
-  { id: 'shop-repair', kind: 'building', asset: 'bld-repair-01', anchor: 0.9, build: repairShop },
+  { id: 'shop-repair', kind: 'building', asset: 'bld-repair-01', anchor: 0.93, build: repairShop },   // 0.9 会切掉屋脊后沿（盆栽 z=-1 让原点下移），实测上余 ≥10px
   { id: 'lamp-street', kind: 'prop', asset: 'prop-lamp-01', build: streetLamp },
   { id: 'tree-street', kind: 'nature', asset: 'nature-tree-01', build: streetTree },
   { id: 'ground-road', kind: 'ground', asset: 'gnd-road-01', anchor: 0.985, build: roadGround },

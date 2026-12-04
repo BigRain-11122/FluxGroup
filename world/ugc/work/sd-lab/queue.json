@@ -319,6 +319,69 @@
                                      ],
                             "at":  "2026-12-04 11:48",
                             "result":  "3 张 · 背景洁净 2/3 · 单物体 3/3 · 35s"
+                        },
+                        {
+                            "id":  "auto-17957",
+                            "note":  "自动续：自由生成抽种子 17957",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "17957",
+                                         "--only",
+                                         "gnd-road-01,gnd-sidewalk-01,gnd-lot-01,gnd-grass-01"
+                                     ],
+                            "at":  "2026-12-04 11:58",
+                            "result":  "4 张 · 背景洁净 3/4 · 单物体 1/4 · 40s"
+                        },
+                        {
+                            "id":  "auto-76253",
+                            "note":  "自动续：自由生成抽种子 76253",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "76253",
+                                         "--only",
+                                         "nature-tree-01,npc-resident-01,npc-mechanic-01,bld-power-01"
+                                     ],
+                            "at":  "2026-12-04 12:08",
+                            "result":  "4 张 · 背景洁净 4/4 · 单物体 2/4 · 41s"
+                        },
+                        {
+                            "id":  "auto-78152",
+                            "note":  "自动续：自由生成抽种子 78152",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "78152",
+                                         "--only",
+                                         "gnd-road-01,gnd-sidewalk-01,gnd-lot-01,gnd-grass-01"
+                                     ],
+                            "at":  "2026-12-04 12:18",
+                            "result":  "4 张 · 背景洁净 2/4 · 单物体 0/4 · 42s"
                         }
                     ]
 }
