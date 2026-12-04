@@ -4,20 +4,20 @@
   {
    "id": "ayxq",
    "name": "爱在西元前",
-   "shotlist": "SHOTLIST-v3.json",
+   "shotlist": "SHOTLIST-ayxq-v4.json",
    "status": "active"
   },
   {
    "id": "xq",
    "name": "星晴",
    "shotlist": "SHOTLIST-xq-pilot.json",
-   "status": "active"
+   "status": "hold"
   },
   {
    "id": "lj",
    "name": "龙卷风",
    "shotlist": "SHOTLIST-lj-gap-20261203.json",
-   "status": "active"
+   "status": "hold"
   }
  ]
 }
