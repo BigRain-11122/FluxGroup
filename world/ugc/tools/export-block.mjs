@@ -4,7 +4,7 @@
  *
  * 产物（一个目录）：
  *   <id>.png        精灵（本例 384px = 4m × 96px/m）
- *   <id>.png.meta   团结贴图导入设置（PPU 192 = 96px/m × 2m 格）
+ *   <id>.png.meta   团结贴图导入设置（PPU 96 = 96px/m × 1m 单位）
  *   block.json      flux.block/1 契约：unit / footprint / facing / sockets / occupancy / solid / rotations / weight
  *   atlas.json      单件图集清单（含 facing/edges/unit 三字段，供拼装器直接消费）
  */
@@ -112,7 +112,7 @@ const meta = [
   '  spriteMode: 1',
   '  spriteExtrude: 1',
   '  spriteMeshType: 1',
-  '  spritePixelsToUnits: 192',
+  '  spritePixelsToUnits: 96',
   '  spriteBorder: {x: 0, y: 0, z: 0, w: 0}',
   '  spritePivot: {x: 0.5, y: 0}',
   '  alphaIsTransparency: 1',

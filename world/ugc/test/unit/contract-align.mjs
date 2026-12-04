@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 契约对齐测试（L1 unit）：world.units.json ↔ block.schema.json ↔ world.layers.json ↔ tools/validate-block.mjs
- *   - 机位一致：正交 / 俯角 60° / yaw 0 —— 单位表 = schema const = 校验器实际口径
+ *   - 机位一致：正交 / 俯角 55° / yaw 25° —— 单位表 = schema const = 校验器实际口径
  *   - 分层裁决：npc 不投影（只做接触阴影）、overhead 投影（树冠由植被件整体承担）
  *   - schema 只增不减：channels / anchor / provenance 等已定义且可选；根 required 与 render.required 未减少
  *   - 仓内每个 flux.block/1 实例都过校验器（样本块不许和契约打架）
@@ -26,7 +26,7 @@ const cam = U.camera, den = U.density;
 const R = S.properties.render;
 
 /* 1. 三份契约机位一致：单位表 → schema const → 校验器 */
-ok(cam.pitchDeg === 60 && cam.yawDeg === 0 && cam.projection === 'orthographic', '单位表机位必须 正交/60/0');
+ok(cam.pitchDeg === 55 && cam.yawDeg === 25 && cam.projection === 'orthographic', '单位表机位必须 正交/55/25');
 ok(R.properties.pitch.const === cam.pitchDeg, `schema render.pitch (${R.properties.pitch.const}) ≠ 单位表 pitchDeg (${cam.pitchDeg})`);
 ok(R.properties.yaw.const === cam.yawDeg, `schema render.yaw (${R.properties.yaw.const}) ≠ 单位表 yawDeg (${cam.yawDeg})`);
 ok(R.properties.projection.const === cam.projection, `schema render.projection (${R.properties.projection && R.properties.projection.const}) ≠ 单位表 projection (${cam.projection})`);
