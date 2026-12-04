@@ -1,0 +1,167 @@
+{
+ "_note": "JD-NZ 流水站规格（2026-12-03 bm-c 自决）。改这里即改产线；lane.py 只执行不判断创作。",
+ "jd": {
+  "era": "masterpiece, best quality, very aesthetic, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9",
+  "neg": "3d, realistic, photorealistic, live action, cgi, modern anime, moe, glossy skin, neon, magenta, oversaturated, high contrast, blurry, low detail, text, watermark, signature, logo, extra people, bad anatomy, deformed hands, extra fingers, fused fingers, nsfw, mature content, adult, heavy makeup",
+  "him": "1boy, teenage boy, 16 years old, short black hair, plain white short-sleeve shirt, loose dark trousers, canvas shoes",
+  "her": "1girl, teenage girl, 16 years old, long straight black hair, plain white sailor uniform with pale blue collar, knee-length pleated skirt, white socks, canvas shoes",
+  "tw": "old Taiwanese street, weathered tile walls, metal window grilles, faded shop signs, utility poles, tangled overhead cables, concrete paving",
+  "fix6": {
+   "T05": {
+    "note": "伸手扶起（主体前置·中近景·两人都占画面）",
+    "body": "two teenagers close to camera filling the frame, the boy leaning down with one hand offered toward her, the girl sitting on a low stone step directly in front of him looking up, warm morning backlight, alley walls soft behind them"
+   },
+   "T13": {
+    "note": "操场·他持球（主体占画面一半）",
+    "body": "a teenage boy standing close to camera holding a baseball at chest height, ready to throw, upper body large in frame, wire fence and school building small and soft behind him, warm afternoon sunlight, dust in the air"
+   },
+   "T21": {
+    "note": "雨停堤面（近处水洼占画面主体）",
+    "body": "a large shallow puddle close to camera holding a clean reflection of a pale clearing sky, wet concrete edge in the foreground, a low railing running diagonally behind, soft morning light, high detail ground texture"
+   },
+   "T22": {
+    "note": "伞靠栏杆（伞占画面中间·环境可读）",
+    "body": "a closed black umbrella leaning against a metal railing at the centre of the frame, seen from a few steps back, wet concrete and a puddle in the foreground, riverside path continuing behind, cool overcast morning"
+   },
+   "T25": {
+    "note": "黄昏骑车远去（人占画面约三分之一高度）",
+    "body": "a boy riding an old bicycle away down a riverside road at dusk with a girl sitting on the rear rack, both about one third of the frame height, seen from behind, deep orange sky and distant hills, empty road foreground"
+   },
+   "T30": {
+    "note": "同款新车（车占画面主体）",
+    "body": "a clean new bicycle parked beside an older rusted bicycle, both filling the frame from a low side angle, fresh dark paint and a faded red ribbon on the handlebar, worn grips, warm evening light, still life"
+   }
+  },
+  "b30_delta": {
+   "T01": "a thin band of warm light has advanced a little further down the paving stones",
+   "T02": "he has pushed the bicycle two steps closer and his head has lifted slightly",
+   "T03": "she has run closer, hair and skirt lifted higher, one foot off the ground",
+   "T04": "she is further into the stumble, one hand already reaching out",
+   "T05": "the boy has lowered his offered hand closer and she has begun to lift hers",
+   "T06": "her fingers have opened and the sleeve has slipped out of her hand",
+   "T07": "he has finished wiping the saddle and stepped back from the bicycle",
+   "T08": "both have leaned very slightly toward each other, the shadows a touch longer",
+   "T09": "her head has settled a little further onto the shoulder, her eyes fully closed",
+   "T10": "the two hands have closed around each other",
+   "T11": "the two shadows' hands have met",
+   "T12": "they are further down the street, smaller in frame, still holding hands",
+   "T13": "his arm has begun to swing forward, weight shifting onto the front foot",
+   "T14": "she has laughed harder, head tipped back, the bat lowered",
+   "T15": "the umbrella has tilted further her way and the rain is heavier on his shoulder",
+   "T16": "her palm has filled with water and the drops are spilling over the edge",
+   "T17": "both are laughing, his head tipped back against the wall",
+   "T18": "her invisible strum has moved to a second chord, her smile wider",
+   "T19": "she has walked further away under the umbrella, smaller in the wet street",
+   "T20": "the ripples have widened and begun to fade at the edges",
+   "T21": "the puddles have gone still and now hold a clean reflection of the sky",
+   "T22": "a drop has slid down the closed umbrella and fallen into the puddle",
+   "T23": "her head has settled deeper onto his shoulder, the light gone a shade warmer",
+   "T24": "her hand has pressed a little flatter, the cloth creased more",
+   "T25": "they are further down the road, smaller, the bicycle almost a silhouette",
+   "T26": "the lamp has warmed up fully and the pool of orange light has spread",
+   "T27": "her hand has come closer to camera, palm open and steady",
+   "T28": "the fingers have tightened a little further, the thumb pressed down",
+   "T29": "the evening light has dropped one more step, the weeds darker",
+   "T30": "the red ribbon has lifted slightly in the evening breeze"
+  },
+  "_fix6_rev": "v3-20261203",
+  "redesign4": {
+   "T05b": {
+    "note": "扶起→改物件：石阶上两只鞋（她的布鞋与他蹲下的膝盖）",
+    "prompt": "close low angle of two pairs of canvas shoes on worn stone steps, one pair smaller and slightly apart, a boy's knee and trouser hem entering the frame beside them, dust and morning light on the stone, no faces, no hands, hand drawn anime style, cel shading, muted earthy palette, 1990s tv anime background"
+   },
+   "T21b": {
+    "note": "雨停堤面→改物件：栏杆上的水珠与远处桥（无人物）",
+    "prompt": "close shot of rain droplets hanging on a metal railing, a wide grey river and a distant bridge softly out of focus behind, pale clearing sky reflected in the water, cool morning light, hand drawn anime style, muted colors, soft film grain"
+   },
+   "T22b": {
+    "note": "伞靠栏杆→改俯拍静物：湿石阶上收起的伞与一滩水",
+    "prompt": "high angle still life of a closed black umbrella lying on wet stone paving, a shallow puddle around it reflecting the sky, one leaf floating, cool overcast light, hand drawn anime style, muted palette, soft film grain"
+   },
+   "T25b": {
+    "note": "骑车远去→改纯剪影远景：一条路与两个很小的剪影",
+    "prompt": "far wide shot at dusk, a long empty riverside road receding into hills, two tiny silhouettes on a bicycle far down the road, deep orange sky, dark foreground grass, hand drawn anime style, 1990s tv anime background, muted colors"
+   }
+  },
+  "_redesign4_rev": "v1-20261204"
+ },
+ "nz": {
+  "base": "cinematic film still, anamorphic 35mm, natural available light, desaturated earth palette, fine grain, deep shadows with detail retained, no gloss, no cgi look, documentary texture, 16:9",
+  "fix3": {
+   "NZ-04": {
+    "note": "江湖碎片（去掉现代手·只拍刀鞘与布条）",
+    "body": "extreme close detail of a worn leather scabbard with a deep notch chipped out of its edge, a strip of coarse hemp cloth wrapped around the scabbard's upper band, rain droplets on the leather, dim grey daylight, shallow depth of field, no people, no hands"
+   },
+   "NZ-05": {
+    "note": "村口（宋代素土门·去明清门楼）",
+    "body": "wide shot of a small village entrance in ancient China at dusk, a plain rammed-earth wall with a simple rectangular opening and no tiled eaves, a lone traveller standing far from it with his back to camera, not entering, bare trees, thin mist, low sun behind the wall, muted grey brown palette"
+   },
+   "NZ-06": {
+    "note": "柳桩挂古钱（方孔铜钱）",
+    "body": "close shot of a short willow stub with one ancient Chinese bronze coin tied to it by a faded red cord, the coin flat and worn with a square hole in the centre, soft evening light, shallow focus, weathered bark texture, quiet still frame"
+   }
+  },
+  "kf12": [
+   {
+    "id": "NZ-11",
+    "act": "幕一 客栈",
+    "body": "interior of a mud-brick roadside inn at night, a rough wooden table with a chipped earthenware bowl and rising steam, a small pile of ancient bronze coins with square holes, one oil lamp, soot on the beams, plain walls"
+   },
+   {
+    "id": "NZ-12",
+    "act": "幕一 客栈",
+    "body": "close detail of a weathered hand of an old innkeeper placing a coarse ceramic cup on a rough table, hemp sleeve, oil lamp light from the left, no face visible"
+   },
+   {
+    "id": "NZ-21",
+    "act": "幕二 黄沙",
+    "body": "a lone traveller in coarse hemp cloth walking along a dune ridge in a sandstorm, seen from behind and small in the frame, wind-blown sand streaks, hard overcast light, cold desaturated ochre"
+   },
+   {
+    "id": "NZ-22",
+    "act": "幕二 黄沙",
+    "body": "close detail of a thin horse standing in sand, ribs faintly visible under the coat, reins hanging slack, dust in the air, grey ochre light, no people"
+   },
+   {
+    "id": "NZ-31",
+    "act": "幕三 江南",
+    "body": "a low stone step at the edge of a slow river under overcast light, worn round and wet, moss in the cracks, a willow trunk cut to a short stub with thin branches still hanging, pale green reflection on the water"
+   },
+   {
+    "id": "NZ-32",
+    "act": "幕三 江南",
+    "body": "close detail of a woman's hand resting on a weathered wooden washing board beside still river water, coarse blue-grey cloth, no face, soft overcast light"
+   },
+   {
+    "id": "NZ-41",
+    "act": "幕四 江湖",
+    "body": "detail of a worn leather scabbard with a deep notch, coarse cloth wrapping, rain droplets, dim grey daylight, shallow focus, no people"
+   },
+   {
+    "id": "NZ-42",
+    "act": "幕四 江湖",
+    "body": "interior of a dim wine house in the rain, empty benches, a clay wine jar, wet footprints on the floor, cold grey light from the doorway, no people"
+   },
+   {
+    "id": "NZ-51",
+    "act": "幕五 近乡",
+    "body": "wide shot of a small ancient village entrance at dusk, plain rammed-earth wall and rectangular opening, a lone traveller standing far off with his back to camera, bare trees, thin mist, low sun"
+   },
+   {
+    "id": "NZ-52",
+    "act": "幕五 近乡",
+    "body": "close detail of a dry red bean held in a weathered palm, coarse linen sleeve, low evening light, shallow focus, no face"
+   },
+   {
+    "id": "NZ-53",
+    "act": "尾镜 柳桩",
+    "body": "close shot of a short willow stub with an ancient bronze coin with a square hole tied by a faded red cord, evening light, weathered bark, shallow focus"
+   },
+   {
+    "id": "NZ-54",
+    "act": "尾镜 空镜",
+    "body": "an empty riverside path at dusk, a willow stub and a stone step, no people, thin mist over the water, cold grey blue with one warm patch of last light"
+   }
+  ]
+ }
+}

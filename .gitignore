@@ -433,3 +433,8 @@ cph4/fleet/production/*.lock
 cph4/fleet/queue-receipts/*.lock
 !cph4/fleet/mv-album-001-jay/QA-LEDGER-*.jsonl
 !cph4/fleet/mv-album-001-jay/DELIVERY-GATE-*.jsonl
+# JD-NZ 流水站运行时件（state/log/lock/临时清单）
+cph4/fleet/mv-album-001-jay/jd-nz-lane/state.json
+cph4/fleet/mv-album-001-jay/jd-nz-lane/lane.log
+cph4/fleet/mv-album-001-jay/jd-nz-lane/lane.lock
+cph4/fleet/mv-album-001-jay/jd-nz-lane/animatic.txt
