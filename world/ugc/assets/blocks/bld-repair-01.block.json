@@ -1,0 +1,76 @@
+{
+  "schema": "flux.block/1",
+  "id": "bld-repair-01",
+  "version": 1,
+  "kind": "building",
+  "unit": "tile-meters",
+  "tileMeters": 12,
+  "voxel": {
+    "structure": 0.25,
+    "detail": 0.125,
+    "mass": 0.5
+  },
+  "modelVoxelM": 0.5,
+  "footprint": {
+    "cells": [
+      8,
+      8
+    ],
+    "meters": [
+      4,
+      4
+    ]
+  },
+  "facing": 0,
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "sockets": [
+    {
+      "type": "door",
+      "edge": "S",
+      "offsetCells": 2,
+      "widthCells": 3,
+      "y0": 0,
+      "y1": 1.5
+    },
+    {
+      "type": "power",
+      "edge": "N",
+      "offsetCells": 6,
+      "widthCells": 1,
+      "y0": 0.5,
+      "y1": 1
+    }
+  ],
+  "occupancy": {
+    "cellM": 0.5,
+    "width": 8,
+    "depth": 8,
+    "bits": "ffffffffffffffff"
+  },
+  "solid": {
+    "cellM": 0.5,
+    "width": 8,
+    "depth": 8,
+    "bits": "ffffffffffffffff"
+  },
+  "weight": 1,
+  "zones": [
+    "gaming"
+  ],
+  "palette": "city-01@v1",
+  "render": {
+    "pixelsPerMeter": 96,
+    "spritePixels": 384,
+    "ppu": 192,
+    "projection": "orthographic",
+    "pitch": 60,
+    "yaw": 0
+  },
+  "notes": "PPU = px/m × 2m 格；facing 0 表示门脸朝 +z；sockets 供拼装器做互补校验",
+  "layer": "building"
+}

@@ -1,0 +1,38 @@
+﻿{
+  "success": false,
+  "message": "C# script execution failed: Script compilation failed. The script was received in full (20 lines, 1173 chars); line numbers below refer to the script as sent.\n  CS1061 at line 12: 'GameObject' does not contain a definition for 'activeInScene' and no accessible extension method 'activeInScene' accepting a first argument of type 'GameObject' could be found (are you missing a using directive or an assembly reference?)\n    > 12 |     sb.Append(root.name + \": enabled=\" + l2.enabled + \" active=\" + root.activeInScene + \" blend=\" + so.FindProperty(\"m_BlendStyleIndex\").intValue + \" outerR=\" + so.FindProperty(\"m_PointLightOuterRadius\").floatValue + \" innerR=\" + so.FindProperty(\"m_PointLightInnerRadius\").floatValue + \" falloff=\" + so.FindProperty(\"m_FalloffIntensity\").floatValue + \" layers=\" + so.FindProperty(\"m_ApplyToSortingLayers\").arraySize + \" targetCount=\" + l2.targetSortingLayers.Length);\n  CS1061 at line 12: 'Light2D' does not contain a definition for 'targetSortingLayers' and no accessible extension method 'targetSortingLayers' accepting a first argument of type 'Light2D' could be found (are you missing a using directive or an assembly reference?)\n    > 12 |     sb.Append(root.name + \": enabled=\" + l2.enabled + \" active=\" + root.activeInScene + \" blend=\" + so.FindProperty(\"m_BlendStyleIndex\").intValue + \" outerR=\" + so.FindProperty(\"m_PointLightOuterRadius\").floatValue + \" innerR=\" + so.FindProperty(\"m_PointLightInnerRadius\").floatValue + \" falloff=\" + so.FindProperty(\"m_FalloffIntensity\").floatValue + \" layers=\" + so.FindProperty(\"m_ApplyToSortingLayers\").arraySize + \" targetCount=\" + l2.targetSortingLayers.Length);\n  CS1061 at line 13: 'Light2D' does not contain a definition for 'targetSortingLayers' and no accessible extension method 'targetSortingLayers' accepting a first argument of type 'Light2D' could be found (are you missing a using directive or an assembly reference?)\n    > 13 |     foreach (var l in l2.targetSortingLayers) sb.Append(\" [\" + l + \"]\");\n\n[SCRIPT HINT] The member or name you used may not exist. Don't guess -- query the real signature with Repl.ApiHelper.Find(package, \"name\").Get() (indexed, faster and more reliable than reflection), or fall back to typeof(T).GetMembers() if the package isn't indexed, then retry with the correct name.",
+  "code": "script_compile_failed",
+  "error": "C# script execution failed: Script compilation failed. The script was received in full (20 lines, 1173 chars); line numbers below refer to the script as sent.\n  CS1061 at line 12: 'GameObject' does not contain a definition for 'activeInScene' and no accessible extension method 'activeInScene' accepting a first argument of type 'GameObject' could be found (are you missing a using directive or an assembly reference?)\n    > 12 |     sb.Append(root.name + \": enabled=\" + l2.enabled + \" active=\" + root.activeInScene + \" blend=\" + so.FindProperty(\"m_BlendStyleIndex\").intValue + \" outerR=\" + so.FindProperty(\"m_PointLightOuterRadius\").floatValue + \" innerR=\" + so.FindProperty(\"m_PointLightInnerRadius\").floatValue + \" falloff=\" + so.FindProperty(\"m_FalloffIntensity\").floatValue + \" layers=\" + so.FindProperty(\"m_ApplyToSortingLayers\").arraySize + \" targetCount=\" + l2.targetSortingLayers.Length);\n  CS1061 at line 12: 'Light2D' does not contain a definition for 'targetSortingLayers' and no accessible extension method 'targetSortingLayers' accepting a first argument of type 'Light2D' could be found (are you missing a using directive or an assembly reference?)\n    > 12 |     sb.Append(root.name + \": enabled=\" + l2.enabled + \" active=\" + root.activeInScene + \" blend=\" + so.FindProperty(\"m_BlendStyleIndex\").intValue + \" outerR=\" + so.FindProperty(\"m_PointLightOuterRadius\").floatValue + \" innerR=\" + so.FindProperty(\"m_PointLightInnerRadius\").floatValue + \" falloff=\" + so.FindProperty(\"m_FalloffIntensity\").floatValue + \" layers=\" + so.FindProperty(\"m_ApplyToSortingLayers\").arraySize + \" targetCount=\" + l2.targetSortingLayers.Length);\n  CS1061 at line 13: 'Light2D' does not contain a definition for 'targetSortingLayers' and no accessible extension method 'targetSortingLayers' accepting a first argument of type 'Light2D' could be found (are you missing a using directive or an assembly reference?)\n    > 13 |     foreach (var l in l2.targetSortingLayers) sb.Append(\" [\" + l + \"]\");\n\n[SCRIPT HINT] The member or name you used may not exist. Don't guess -- query the real signature with Repl.ApiHelper.Find(package, \"name\").Get() (indexed, faster and more reliable than reflection), or fall back to typeof(T).GetMembers() if the package isn't indexed, then retry with the correct name.",
+  "data": {
+    "stage": "compile",
+    "executed": false,
+    "diagnostics": [
+      {
+        "id": "CS1061",
+        "message": "'GameObject' does not contain a definition for 'activeInScene' and no accessible extension method 'activeInScene' accepting a first argument of type 'GameObject' could be found (are you missing a using directive or an assembly reference?)",
+        "mapped": true,
+        "line": 12,
+        "column": 73,
+        "source_line": "    sb.Append(root.name + \": enabled=\" + l2.enabled + \" active=\" + root.activeInScene + \" blend=\" + so.FindProperty(\"m_BlendStyleIndex\").intValue + \" outerR=\" + so.FindProperty(\"m_PointLightOuterRadius\").floatValue + \" innerR=\" + so.FindProperty(\"m_PointLightInnerRadius\").floatValue + \" falloff=\" + ... (truncated, total 467 chars)"
+      },
+      {
+        "id": "CS1061",
+        "message": "'Light2D' does not contain a definition for 'targetSortingLayers' and no accessible extension method 'targetSortingLayers' accepting a first argument of type 'Light2D' could be found (are you missing a using directive or an assembly reference?)",
+        "mapped": true,
+        "line": 12,
+        "column": 440,
+        "source_line": "    sb.Append(root.name + \": enabled=\" + l2.enabled + \" active=\" + root.activeInScene + \" blend=\" + so.FindProperty(\"m_BlendStyleIndex\").intValue + \" outerR=\" + so.FindProperty(\"m_PointLightOuterRadius\").floatValue + \" innerR=\" + so.FindProperty(\"m_PointLightInnerRadius\").floatValue + \" falloff=\" + ... (truncated, total 467 chars)"
+      },
+      {
+        "id": "CS1061",
+        "message": "'Light2D' does not contain a definition for 'targetSortingLayers' and no accessible extension method 'targetSortingLayers' accepting a first argument of type 'Light2D' could be found (are you missing a using directive or an assembly reference?)",
+        "mapped": true,
+        "line": 13,
+        "column": 26,
+        "source_line": "    foreach (var l in l2.targetSortingLayers) sb.Append(\" [\" + l + \"]\");"
+      }
+    ],
+    "diagnostic_count": 3,
+    "truncated": false
+  }
+}

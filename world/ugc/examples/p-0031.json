@@ -1,0 +1,27 @@
+{
+  "schema": "flux.plot/1",
+  "id": "city-01/p-0031",
+  "author": { "id": "u-sample-a", "name": "样板作者A" },
+  "version": 1,
+  "size": { "w": 64, "h": 64 },
+  "origin": { "x": 0, "z": 0 },
+  "terrain": { "type": "flat", "elevation": 0 },
+  "edges": {
+    "n": [{ "kind": "road", "offset": 32, "width": 8 }],
+    "e": [{ "kind": "road", "offset": 32, "width": 8 }],
+    "s": [{ "kind": "road", "offset": 32, "width": 8 }],
+    "w": [{ "kind": "road", "offset": 32, "width": 8 }]
+  },
+  "render": { "mode": "isometric2d", "pxPerMeter": 8 },
+  "palette": "warm",
+  "budget": { "tris": 12000, "draws": 6 },
+  "content": [
+    { "kind": "road", "points": [[0, 32], [64, 32]], "width": 8 },
+    { "kind": "road", "points": [[32, 0], [32, 64]], "width": 8 },
+    { "kind": "building", "asset": "res-01", "pos": [14, 0, 14], "rot": 90, "scale": [1, 1, 1] },
+    { "kind": "building", "asset": "res-02", "pos": [50, 0, 14], "rot": 270, "scale": [1, 1, 1.5] },
+    { "kind": "building", "asset": "shop-01", "pos": [50, 0, 50], "rot": 0, "scale": [1, 1, 1] },
+    { "kind": "prop", "asset": "tree-01", "pos": [12, 0, 48] },
+    { "kind": "prop", "asset": "tree-01", "pos": [20, 0, 52] }
+  ]
+}
