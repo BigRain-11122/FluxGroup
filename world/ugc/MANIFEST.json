@@ -1,0 +1,105 @@
+{
+ "schema": "flux.ugc-manifest/1",
+ "generatedAt": "2026-12-04T11:31:31Z",
+ "branch": "ugc/main",
+ "camera": {
+  "projection": "orthographic",
+  "pitchDeg": 55,
+  "yawDeg": 25,
+  "orthoSizeM": 13,
+  "cameraDistanceM": 44,
+  "pixelsPerMeter": 96,
+  "ppu": 96,
+  "cameraDigest": "sha256:666c09e5da3f7e5bf4b3980368b9ca59c3a4c724d178f8290e3c7e7abb1ea42d"
+ },
+ "contracts": [
+  {
+   "path": "world.units.json",
+   "digest": "sha256:e5959b73817ce31236f3bc4459673abcc2c07752200a423729093f699daea754"
+  },
+  {
+   "path": "block.schema.json",
+   "digest": "sha256:73f422effa4847718a3a43e3f89981c017bbe50fc533606794a84d47c53d09f7"
+  },
+  {
+   "path": "world.layers.json",
+   "digest": "sha256:2a997d7f844e80fe074491b5c5ece4f7d25c9e8473d67e63f907e0c60ddbfee8"
+  },
+  {
+   "path": "contracts/ugc-package.schema.json",
+   "digest": "sha256:5b677fd32753dd3ba75ae74f47566561f7f044285c38d1e18631508766eafa98"
+  },
+  {
+   "path": "contracts/placement.schema.json",
+   "digest": "sha256:9c45c49922a79fd0c5bf5ae721d82b888ef7ffa7fbe8e640a6723094135bb9f0"
+  },
+  {
+   "path": "contracts/adoption.schema.json",
+   "digest": "sha256:5ac9edf609eb41f0c705e611e3468e8459ea373a7c08f4849fb890f96c058f50"
+  },
+  {
+   "path": "asset.prompts.json",
+   "digest": "sha256:5ff1ea4b218cb4cb776dc83ae53e806d3246e06e2eac0d14c183eb28c64f36bd"
+  }
+ ],
+ "samples": [
+  "first-street",
+  "repair-shop",
+  "street-96x48"
+ ],
+ "tools": [
+  "art-world-gen.mjs",
+  "art-world-gen2.mjs",
+  "asset-check.mjs",
+  "asset-lab.mjs",
+  "baseline-add.mjs",
+  "camera-sheet.mjs",
+  "check-html-ids.mjs",
+  "checkpoint.mjs",
+  "components.mjs",
+  "emit-world-events.mjs",
+  "export-block.mjs",
+  "export-city-plots.mjs",
+  "gen-units.mjs",
+  "judge-results.mjs",
+  "judge.mjs",
+  "meta-retro.mjs",
+  "perf-report.mjs",
+  "proj-test.mjs",
+  "render-voxel.mjs",
+  "render3.mjs",
+  "resume.mjs",
+  "retro.mjs",
+  "rich-tile.mjs",
+  "rich-tile2.mjs",
+  "shop-repair.mjs",
+  "ugc-auto-worker.mjs",
+  "ugc-dev-loop.mjs",
+  "ugc-manifest.mjs",
+  "validate-block.mjs",
+  "verify-pin.mjs",
+  "voxel-gbuffer.mjs",
+  "voxel-kits.mjs",
+  "voxel-models.mjs",
+  "voxel-render.mjs",
+  "voxel-render2.mjs"
+ ],
+ "counts": {
+  "tools": 35,
+  "samples": 3
+ },
+ "howToFetch": [
+  "git fetch origin ugc/main",
+  "git checkout origin/ugc/main -- world/ugc",
+  "node world/ugc/tools/ugc-manifest.mjs  # 重新生成后应与本文件一致"
+ ],
+ "rules": {
+  "writes": "world/ugc/**",
+  "noTouch": [
+   "silicon-earth/modules/**",
+   "silicon-earth/CONTRACTS/**",
+   "docs/**"
+  ],
+  "canon": "silicon-earth (D1–D21)"
+ }
+}
