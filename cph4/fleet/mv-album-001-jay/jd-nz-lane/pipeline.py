@@ -335,13 +335,255 @@ def t7_gate():
     return ok, 'rows:%d' % len(rows)
 
 
+# ---------------- P0 追加站 ----------------
+def _i2v_units(units, outdir, w, h, timeout=7200, tag='p0'):
+    man = os.path.join(HERE, 'run-%s.json' % tag)
+    io.open(man, 'w', encoding='utf-8', newline='\n').write(
+        json.dumps({'_note': tag, 'units': units}, ensure_ascii=False, indent=1))
+    r = subprocess.run([sys.executable, '-u', os.path.join(JAY, 'local-i2v', 'h3_i2v_album.py'),
+                        '--repo', ROOT.replace('\\', '/'), '--lane', 'bmc', '--server', COMFY,
+                        '--manifest', os.path.relpath(man, ROOT).replace('\\', '/'),
+                        '--out', os.path.relpath(outdir, ROOT).replace('\\', '/'),
+                        '--wf', 'cph4/fleet/mv-album-001-jay/local-i2v/wf_h3_i2v_768p_int8.json',
+                        '--width', str(w), '--height', str(h), '--timeout', str(timeout)],
+                       capture_output=True, text=True, errors='replace')
+    log('  %s i2v rc=%d %s' % (tag, r.returncode, (r.stdout or '')[-140:].replace('\n', ' ')))
+    return len(glob.glob(os.path.join(outdir, '*.mp4')))
+
+
+def t8_nz_join():
+    """娘子母本 v4：12 单元 + 4 物证单元，按五幕顺序"""
+    base = os.path.join(MED, 'niangzi', 'i2v-12')
+    evid = os.path.join(MED, 'niangzi', 'i2v-evid')
+    order = ['nzu-NZ-11', 'nzu-NZ-12', 'nzu-NZ-55', 'nzu-NZ-56',      # 幕一 客栈（含铜钱两镜）
+             'nzu-NZ-21', 'nzu-NZ-22',                                  # 幕二 黄沙
+             'nzu-NZ-31', 'nzu-NZ-32', 'nzu-NZ-57', 'nzu-NZ-58',        # 幕三 江南（含柳枝两镜）
+             'nzu-NZ-41', 'nzu-NZ-42',                                  # 幕四 江湖
+             'nzu-NZ-51', 'nzu-NZ-52', 'nzu-NZ-53', 'nzu-NZ-54']        # 幕五/尾
+    seq = []
+    for oid in order:
+        for d in (evid, base):
+            p = os.path.join(d, oid + '.mp4')
+            if os.path.exists(p):
+                seq.append(p)
+                break
+        else:
+            # 手部三镜用静帧替换版
+            st = os.path.join(base, 'stills2', oid + '-still.mp4')
+            if os.path.exists(st):
+                seq.append(st)
+    if len(seq) < 16:
+        return False, 'units:%d' % len(seq)
+    lst = os.path.join(MED, 'niangzi', '_cut_v4.txt')
+    with io.open(lst, 'w', encoding='utf-8') as f:
+        for p in seq:
+            f.write("file '%s'\n" % p.replace('\\', '/'))
+    out = os.path.join(MED, 'niangzi', 'i2v-12', 'NZ-CUT-v4.mp4')
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
+                        '-c', 'copy', '-an', out], capture_output=True, text=True, errors='replace')
+    j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                   '-of', 'json', out], capture_output=True, text=True).stdout or '{}')
+    dur = float((j.get('format') or {}).get('duration') or 0)
+    log('  NZ v4 %.2fs rc=%d' % (dur, r.returncode))
+    return (r.returncode == 0 and dur > 50), 'dur:%.1f' % dur
+
+
+def t9_jd_subs_fix():
+    """字卡排版修正：MarginV 90、加粗、描边加深；重烧 v3b"""
+    ass = os.path.join(MED, 'jd-anime', 'JD-LYRICS-30.ass')
+    txt = io.open(ass, encoding='utf-8').read()
+    txt = txt.replace('Style: Main,Microsoft YaHei,46,', 'Style: Main,Microsoft YaHei,48,')
+    txt = txt.replace('&H00F0F0F0,&H000000FF,&H00101010,&H80000000,0,0,0,0',
+                      '&H00F5F5F5,&H000000FF,&H00080808,&H90000000,-1,0,0,0')
+    txt = txt.replace(',80,80,64,1', ',80,80,90,1')
+    io.open(ass, 'w', encoding='utf-8', newline='\n').write(txt)
+    src = os.path.join(MED, 'jd-anime', 'JD-MASTER-182s-v1.mp4')
+    dst = os.path.join(MED, 'jd-anime', 'JD-MASTER-182s-v3b-warm-subs.mp4')
+    work = os.path.dirname(dst)
+    vf = ("eq=brightness=0.045:contrast=1.04:saturation=1.06:gamma_r=1.02:gamma_b=0.985,"
+          "unsharp=3:3:0.25,ass=%s" % os.path.basename(ass))
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.basename(src), '-vf', vf,
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-an',
+                        os.path.basename(dst)], capture_output=True, text=True, errors='replace', cwd=work)
+    log('  v3b rc=%d %s' % (r.returncode, (r.stderr or '')[-120:]))
+    return (r.returncode == 0 and os.path.exists(dst)), ('ok' if r.returncode == 0 else 'fail')
+
+
+JD_768 = ['T01', 'T02', 'T11', 'T19', 'T20', 'T21b', 'T22b', 'T26', 'T29', 'T30']
+NZ_768 = ['NZ-11', 'NZ-21', 'NZ-31', 'NZ-42', 'NZ-51', 'NZ-54']
+
+
+def t10_jd_768():
+    units = []
+    for sid in JD_768:
+        a = os.path.join(MED, 'jd-anime', 'kf30', sid + '.png')
+        b = os.path.join(MED, 'jd-anime', 'kf30b', sid + '_B.png')
+        if not (os.path.exists(a) and os.path.exists(b)):
+            continue
+        units.append({'id': 'p768-' + sid,
+                      'frame': os.path.relpath(a, ROOT).replace('\\', '/'),
+                      'last_frame': os.path.relpath(b, ROOT).replace('\\', '/'),
+                      'src_s': 3.0,
+                      'i2v_prompt': ('2D cel-shaded anime, flat color, thin ink outline, 1990s TV anime, hold the '
+                                     'hand-drawn look; keep the composition locked, only light and small motion '
+                                     'change, no photoreal skin, no 3D shading')})
+    got = _i2v_units(units, os.path.join(MED, 'jd-anime', 'i2v-768a'), 1344, 768, tag='jd768a')
+    return got >= len(units), 'clips:%d/%d' % (got, len(units))
+
+
+def t11_nz_768():
+    units = []
+    for sid in NZ_768:
+        a = os.path.join(NZ_KDIR, sid + '.png')
+        b = os.path.join(NZ_KDIR, 'b', sid + '_B.png')
+        if not (os.path.exists(a) and os.path.exists(b)):
+            continue
+        units.append({'id': 'p768-' + sid,
+                      'frame': os.path.relpath(a, ROOT).replace('\\', '/'),
+                      'last_frame': os.path.relpath(b, ROOT).replace('\\', '/'),
+                      'src_s': 4.0,
+                      'i2v_prompt': ('photoreal, ancient China, 35mm, natural light, desaturated earth palette; '
+                                     'camera locked, restrained motion, only light and small elements move')})
+    got = _i2v_units(units, os.path.join(MED, 'niangzi', 'i2v-768a'), 1344, 768, tag='nz768a')
+    return got >= len(units), 'clips:%d/%d' % (got, len(units))
+
+
+def t12_gate2():
+    files = [os.path.join(MED, 'niangzi', 'i2v-12', 'NZ-CUT-v4.mp4'),
+             os.path.join(MED, 'jd-anime', 'JD-MASTER-182s-v3b-warm-subs.mp4')]
+    rows = []
+    for p in files:
+        if not os.path.exists(p):
+            continue
+        j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries',
+                                       'format=duration,size:stream=width,height', '-of', 'json', p],
+                                      capture_output=True, text=True).stdout or '{}')
+        st = (j.get('streams') or [{}])[0]
+        dur = float((j.get('format') or {}).get('duration') or 0)
+        rf = subprocess.run(['ffmpeg', '-v', 'info', '-i', p, '-an', '-vf',
+                             'blackdetect=d=0.30:pic_th=0.90:pix_th=0.10,freezedetect=n=0.001:d=0.50',
+                             '-f', 'null', '-'], capture_output=True, text=True, errors='replace')
+        txt = rf.stderr or ''
+        rows.append({'file': os.path.basename(p), 'dur': round(dur, 2),
+                     'black': len([l for l in txt.splitlines() if 'black_start' in l]),
+                     'freeze': len([l for l in txt.splitlines() if 'freeze_start' in l])})
+    io.open(os.path.join(HERE, 'GATE2.json'), 'w', encoding='utf-8', newline='\n').write(
+        json.dumps(rows, ensure_ascii=False, indent=1))
+    log('  GATE2 %s' % rows)
+    return (len(rows) >= 2 and all(r['black'] == 0 and r['freeze'] == 0 for r in rows)), 'rows:%d' % len(rows)
+
+# ---------------- P1 空镜 30 条 ----------------
+EMPTY_SPEC = os.path.join(HERE, 'JD-EMPTY30.json')
+EMP_KF = os.path.join(MED, 'jd-anime', 'empty30')
+EMP_B = os.path.join(MED, 'jd-anime', 'empty30b')
+EMP_I2V = os.path.join(MED, 'jd-anime', 'i2v-empty30')
+
+
+def _empty_spec():
+    return json.load(io.open(EMPTY_SPEC, encoding='utf-8'))
+
+
+def t13_jd_empty_kf():
+    spec = _empty_spec()
+    era, neg = spec['style']['era'], spec['style']['neg']
+    jobs = []
+    for i, sh in enumerate(spec['shots']):
+        dst = os.path.join(EMP_KF, sh['id'] + '.png')
+        if os.path.exists(dst) and os.path.getsize(dst) > 150000:
+            continue
+        jobs.append((dst, era + ', ' + sh['kf'], neg, 81810000 + i))
+    return batch_gen(jobs, 'jd_empty', ckpt='animagine-xl-4.0.safetensors', steps=20, cfg=5.0, timeout=2400)
+
+
+def t14_jd_empty_b():
+    spec = _empty_spec()
+    era, neg = spec['style']['era'], spec['style']['neg']
+    jobs = []
+    for i, sh in enumerate(spec['shots']):
+        a = os.path.join(EMP_KF, sh['id'] + '.png')
+        dst = os.path.join(EMP_B, sh['id'] + '_B.png')
+        if not os.path.exists(a) or (os.path.exists(dst) and os.path.getsize(dst) > 150000):
+            continue
+        jobs.append((dst, era + ', ' + sh['kf'] + ' One beat later: the light shifts a fraction and the '
+                     'nearest element moves very slightly.', neg, 82820000 + i))
+    return batch_gen(jobs, 'jd_emptyb', ckpt='animagine-xl-4.0.safetensors', steps=20, cfg=5.0, timeout=2400)
+
+
+def t15_jd_empty_i2v():
+    spec = _empty_spec()
+    units = []
+    for sh in spec['shots']:
+        a = os.path.join(EMP_KF, sh['id'] + '.png')
+        b = os.path.join(EMP_B, sh['id'] + '_B.png')
+        if not (os.path.exists(a) and os.path.exists(b)):
+            continue
+        units.append({'id': 'jde-' + sh['id'],
+                      'frame': os.path.relpath(a, ROOT).replace('\\', '/'),
+                      'last_frame': os.path.relpath(b, ROOT).replace('\\', '/'),
+                      'src_s': 3.0,
+                      'i2v_prompt': ('2D cel-shaded anime, flat color, thin ink outline, 1990s TV anime; '
+                                     'still environment shot, only light and small elements move, camera locked; '
+                                     + sh['note'])})
+    if len(units) < 30:
+        return False, 'units:%d' % len(units)
+    got = _i2v_units(units, EMP_I2V, 832, 480, timeout=10800, tag='jdempty30')
+    return got >= 30, 'clips:%d' % got
+
+
+def t16_jd_v4_cut():
+    """母本 v4：30 镜 ×2 + 30 空镜 = 约 270s（按 6s/镜 + 3s/空镜）"""
+    base = os.path.join(MED, 'jd-anime', 'i2v-30')
+    base2 = os.path.join(MED, 'jd-anime', 'i2v-30b')
+    seq = []
+    for i in range(1, 31):
+        for d, pre in ((base, 'jdu-T%02d'), (base2, 'jdu2-T%02d')):
+            for cand in (pre % i + 'b.mp4', pre % i + '.mp4'):
+                p = os.path.join(d, cand)
+                if os.path.exists(p):
+                    seq.append(p)
+                    break
+    empties = sorted(glob.glob(os.path.join(EMP_I2V, 'jde-*.mp4')))
+    if len(empties) < 30:
+        return False, 'empty:%d' % len(empties)
+    # 空镜均匀插在中间（每 2 条主素材插 1 条空镜）
+    merged, ei = [], 0
+    for k, p in enumerate(seq):
+        merged.append(p)
+        if k % 2 == 1 and ei < len(empties):
+            merged.append(empties[ei])
+            ei += 1
+    while ei < len(empties):
+        merged.append(empties[ei])
+        ei += 1
+    lst = os.path.join(MED, 'jd-anime', '_master_v4.txt')
+    with io.open(lst, 'w', encoding='utf-8') as f:
+        for p in merged:
+            f.write("file '%s'\n" % p.replace('\\', '/'))
+    out = os.path.join(MED, 'jd-anime', 'JD-MASTER-v4-full.mp4')
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst,
+                        '-c', 'copy', '-an', out], capture_output=True, text=True, errors='replace')
+    j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                   '-of', 'json', out], capture_output=True, text=True).stdout or '{}')
+    dur = float((j.get('format') or {}).get('duration') or 0)
+    log('  v4 %.2fs (素材 %d 条) rc=%d' % (dur, len(merged), r.returncode))
+    return (r.returncode == 0 and 240 <= dur <= 300), 'dur:%.1f' % dur
+
 TASKS = [('1', 'NZ-EVID-KF', 'gpu', t1_nz_evid_kf),
          ('2', 'NZ-EVID-B', 'gpu', t2_nz_evid_b),
          ('3', 'NZ-EVID-I2V', 'gpu', t3_nz_evid_i2v),
          ('4', 'JD-SUBS', 'cpu', t4_jd_subs),
          ('5', 'JD-V3', 'cpu', t5_jd_v3),
          ('6', 'PROBE-768', 'gpu', t6_probe_768),
-         ('7', 'GATE', 'cpu', t7_gate)]
+         ('7', 'GATE', 'cpu', t7_gate),
+         ('8', 'NZ-JOIN', 'cpu', t8_nz_join),
+         ('9', 'JD-SUBS-FIX', 'cpu', t9_jd_subs_fix),
+         ('10', 'JD-768-A', 'gpu', t10_jd_768),
+         ('11', 'NZ-768-A', 'gpu', t11_nz_768),
+         ('12', 'GATE2', 'cpu', t12_gate2),
+         ('13', 'JD-EMPTY-KF', 'gpu', t13_jd_empty_kf),
+         ('14', 'JD-EMPTY-B', 'gpu', t14_jd_empty_b),
+         ('15', 'JD-EMPTY-I2V', 'gpu', t15_jd_empty_i2v),
+         ('16', 'JD-V4-CUT', 'cpu', t16_jd_v4_cut)]
 
 
 def run_all(only=None, force=False):

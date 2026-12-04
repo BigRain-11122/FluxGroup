@@ -1,0 +1,39 @@
+{
+  "_note": "简单爱补量波·空镜/环境镜 30 条（全部无正脸或极小背影，规避 i2v 人脸 3 秒崩坏）。用途：从 182s 补到 271s 歌长。风格锚=JD-ANIME-STYLE-v1（1990s 赛璐璐·低饱和暖土·手绘背景）。",
+  "style": {
+    "era": "masterpiece, best effort, retro artstyle, 1990s (style), 1990s tv anime, cel shading, flat color, hand-drawn linework, thin ink outline, hand-painted background art, muted colors, low saturation, earthy warm palette, soft film grain, anime screencap, 16:9",
+    "neg": "3d, realistic, photorealistic, live action, cgi, modern anime, moe, glossy skin, neon, magenta, oversaturated, text, watermark, logo, extra people, bad anatomy, deformed hands, nsfw, blurry, low detail, modern city"
+  },
+  "shots": [
+    {"id": "E01", "note": "晾衣绳上的白衬衫被风扬起", "kf": "no humans, a white school shirt hanging on a laundry line in a narrow alley, lifted by the wind, morning light on the fabric, weathered tile wall behind"},
+    {"id": "E02", "note": "门槛上的一双旧布鞋", "kf": "no humans, a pair of worn canvas shoes left on a concrete doorstep, dust on the toes, shallow focus, warm morning light"},
+    {"id": "E03", "note": "单车车铃被按下的瞬间", "kf": "extreme close-up of a chrome bicycle bell on old handlebars, a fingertip just touching it, sunlight glinting, shallow focus"},
+    {"id": "E04", "note": "后座上的绳结", "kf": "close-up of a knotted cotton rope tied around a bicycle rear rack, frayed ends, worn metal, warm afternoon light"},
+    {"id": "E05", "note": "河堤栏杆上的水痕", "kf": "close-up of water streaks drying on a painted metal railing, pale river behind, cool overcast light"},
+    {"id": "E06", "note": "水面上漂着的柳叶", "kf": "close-up of willow leaves floating on slow green river water, gentle ripples, overcast light, no people"},
+    {"id": "E07", "note": "窗台的粉笔灰", "kf": "close-up of chalk dust on a worn wooden windowsill in a classroom, sunlight through dusty glass, no people"},
+    {"id": "E08", "note": "课桌上的刻痕", "kf": "close-up of a carved mark on an old wooden school desk, ink stains and scratches, warm afternoon light, no people"},
+    {"id": "E09", "note": "黑板擦与半截粉笔", "kf": "close-up of a blackboard eraser and a broken piece of chalk on a wooden ledge, dusty green board, soft daylight"},
+    {"id": "E10", "note": "操场铁丝网的投影", "kf": "shadow of a wire fence cast across a dusty schoolyard ground, warm low sun, no people"},
+    {"id": "E11", "note": "棒球落在尘土里", "kf": "a baseball resting in dusty ground, fine dust settled on the seams, low sun, shallow focus, no people"},
+    {"id": "E12", "note": "伞面上的雨（俯拍）", "kf": "top-down view of rain hitting a black umbrella canopy, droplets bursting, dark fabric texture, cool grey light, no people"},
+    {"id": "E13", "note": "屋檐雨帘", "kf": "rain falling in a curtain from a narrow shop eaves, wet concrete beneath, warm interior light behind, no people"},
+    {"id": "E14", "note": "积水里的天空倒影", "kf": "a shallow puddle on rough concrete reflecting a pale clearing sky, one leaf floating, cool morning light"},
+    {"id": "E15", "note": "电线上的鸟", "kf": "two small birds on a tangle of overhead cables, old alleys below out of focus, overcast sky, no people"},
+    {"id": "E16", "note": "二楼的绿窗框", "kf": "a green painted window frame on an old tile wall, curtain half drawn, warm afternoon light, no people"},
+    {"id": "E17", "note": "巷口的旧邮筒", "kf": "an old red postal box at an alley corner, paint faded and chipped, tangled cables above, morning light, no people"},
+    {"id": "E18", "note": "老收音机的旋钮", "kf": "close-up of a worn volume knob on an old radio, dust in the grooves, warm lamplight, no people"},
+    {"id": "E19", "note": "磁带随身听", "kf": "close-up of a cassette player with a tape half inserted, scuffed plastic, warm window light, no people"},
+    {"id": "E20", "note": "墙上褪色的海报（只色块）", "kf": "a faded poster on a wall with its ink almost gone, only soft colour blocks remain, no readable letters, warm light"},
+    {"id": "E21", "note": "院子里的竹竿与衣服", "kf": "a bamboo pole with a few clothes drying in a small courtyard, soft morning light, no people"},
+    {"id": "E22", "note": "水龙头滴水", "kf": "close-up of a single drop falling from an old outdoor tap, a wet stone basin below, cool light, no people"},
+    {"id": "E23", "note": "自行车棚的铁皮顶", "kf": "an old corrugated metal bicycle shed roof, rain dripping off the edge, grey overcast light, no people"},
+    {"id": "E24", "note": "河堤的石阶", "kf": "worn stone steps down to a river, moss in the cracks, grey water surface, overcast light, no people"},
+    {"id": "E25", "note": "落日下的电线杆剪影", "kf": "silhouette of a utility pole and cables against a deep orange sunset sky, small rooftops below, no people"},
+    {"id": "E26", "note": "夜里的路灯与飞虫", "kf": "one sodium street lamp at night with small insects circling it, warm orange pool, dark alley, no people"},
+    {"id": "E27", "note": "窗上的雨滴滑落", "kf": "close-up of rain drops sliding down a window pane, blurred grey street behind, cool light, no people"},
+    {"id": "E28", "note": "桌上一杯冒热气的茶", "kf": "a glass of hot tea on a wooden table, steam rising, warm morning light through a window, no people"},
+    {"id": "E29", "note": "门缝透出的光", "kf": "a thin bar of warm light coming through a door gap in a dark room, dust in the beam, no people"},
+    {"id": "E30", "note": "巷子尽头的两个人影（极小）", "kf": "far down a narrow alley, two tiny silhouetted figures walking away side by side, warm backlight, wide shot, no faces"}
+  ]
+}
