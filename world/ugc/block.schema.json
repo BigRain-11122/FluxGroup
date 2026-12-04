@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://flux.world/schemas/flux.block/1",
   "title": "Flux Block",
-  "description": "12m tile 的贴片块契约：单位/占位/朝向/插槽/掩码。真源是体素模型或 AI 贴片，本文件描述它的可消费视图。机位与密度口径来自 world.units.json（正交 / 俯角 60° / yaw 0 / 96px/m / PPU 192）；R58 起只增不减地补了 anchor / channels / lod / parts / seasons / damage / wind / provenance（全部可选）。",
+  "description": "12m tile 的贴片块契约：单位/占位/朝向/插槽/掩码。真源是体素模型或 AI 贴片，本文件描述它的可消费视图。机位与密度口径来自 world.units.json（正交 / 俯角 55° / yaw 25° / 96px/m / PPU 96 = 1 单位 1 米）；R58 起只增不减地补了 anchor / channels / lod / parts / seasons / damage / wind / provenance（全部可选）。",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -213,7 +213,7 @@
         "pitch",
         "yaw"
       ],
-      "description": "贴片出图口径，与 world.units.json 的 camera / density 同源：正交、俯角 60°、yaw 0（正北朝上）、96px/m、PPU 192（= px/m × 2m 格）。透视与 16–20° 偏航只是预览选项，不写进这里。",
+      "description": "贴片出图口径，与 world.units.json 的 camera / density 同源：正交、俯角 55°、yaw 25°、96px/m、PPU 96（1 单位 = 1 米）。透视只在预览里出现，不写进这里。",
       "properties": {
         "pixelsPerMeter": {
           "const": 96
@@ -223,16 +223,16 @@
           "minimum": 256
         },
         "ppu": {
-          "const": 192
+          "const": 96
         },
         "projection": {
           "const": "orthographic"
         },
         "pitch": {
-          "const": 60
+          "const": 55
         },
         "yaw": {
-          "const": 0
+          "const": 25
         }
       }
     },

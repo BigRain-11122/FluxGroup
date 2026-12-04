@@ -34,8 +34,8 @@ ok(has(validateBlock(noUnit), 'B003'), '缺 unit 没报 B003');
 const badUnit = JSON.parse(JSON.stringify(good)); badUnit.unit = 'meters';
 ok(has(validateBlock(badUnit), 'B003'), '错单位没报 B003');
 
-/* 4. 错 PPU（本仓 PPU 以 2m 格为单位，96px/m 应为 192） */
-const badPpu = JSON.parse(JSON.stringify(good)); badPpu.render.ppu = 96;
+/* 4. 错 PPU（1 单位 = 1 米、96px/m → PPU 96；写 192 必红） */
+const badPpu = JSON.parse(JSON.stringify(good)); badPpu.render.ppu = 192;
 ok(has(validateBlock(badPpu), 'B020'), 'PPU 写 96 没报 B020');
 
 /* 5. 掩码长度不符 */

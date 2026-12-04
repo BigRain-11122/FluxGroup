@@ -11,14 +11,15 @@
     return r && r.ok && r.asset ? r.asset : null;
   }
 
-  /* ───── 相机（RTS 透视：魔兽/星际参数） ───── */
+  /* ───── 相机（固定正交斜俯视：单位表为唯一真源） ───── */
+  const camU = (U.worldUnits && U.worldUnits.camera) || {};
   const cam = U.cam = {
-    pitch: 60,          // 俯角（度）——单位表口径；2026-12-03 CEO 定 60°（此前 War3 实测 56°）
-    // 偏航 0 = 正北朝向：北在上、X 轴向右、Z 轴向下，只看到建筑正面与屋顶。
-    // 暴雪 RTS（SC2/War3）就是这么看的；45° 斜角是"等距菱形"，不是暴雪口径。
-    yaw: 0,
-    fov: 30,            // 垂直视场角（度）——SC2 实测 27.8，略放宽
-    dist: 110,          // 相机距离（米）
+    pitch: camU.pitchDeg != null ? camU.pitchDeg : 55,   // 俯角（度）
+    // yaw 25°：同时看到正立面与一侧山墙（CEO 2026-12-04 最终拍板，60°/yaw0 已废弃）
+    yaw: camU.yawDeg != null ? camU.yawDeg : 25,
+    fov: 30,            // 仅预览用；正式机位是正交
+    dist: camU.cameraDistanceM != null ? camU.cameraDistanceM : 44,
+    orthoSizeM: camU.orthoSizeM != null ? camU.orthoSizeM : 13,
     target: { x: 32, z: 32 },
     eye: { x: 0, y: 0, z: 0 },
     right: { x: 1, y: 0, z: 0 },
