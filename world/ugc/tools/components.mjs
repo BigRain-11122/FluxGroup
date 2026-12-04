@@ -44,14 +44,16 @@ export function awningSpan({ x0M, lengthM, depthM = 2.5, riseM = 2.6, thickM = 0
   const model = new Map();
   const parts = [];
 
-  box(model, x0, x1, y, y + t - 1, zFar, zNear, 'ceramic');            // 檐口板（连续）
+  const T2 = Math.max(t, V(0.5));
+  box(model, x0, x1, y, y + T2 - 1, zFar, zNear, 'ceramic');            // 檐口板（连续，0.5m 厚）
   parts.push({ kind: 'cornice', spanM: [x0M, x0M + lengthM], y });
 
-  box(model, x0, x1, y - V(0.5), y - 1, zFar, zFar + t - 1, 'ceramic'); // 前檐竖板（连续）
+  box(model, x0, x1, y - V(0.75), y - 1, zFar, zFar + t - 1, 'ceramic'); // 前檐竖板（0.75m 高）
+  box(model, x0, x1, y - V(0.75), y - V(0.5) - 1, zFar, zFar, 'metal');  // 前檐下沿深色压条
   parts.push({ kind: 'fascia', spanM: [x0M, x0M + lengthM], y });
 
   for (const x of [x0, x1]) {                                           // 端盖：仅两端
-    box(model, x, x, y - V(0.75), y + t - 1, zFar, zNear, 'metal');
+    box(model, x, x, y - V(1.0), y + T2 - 1, zFar, zNear, 'metal');
     parts.push({ kind: 'endcap', atM: x * VOXEL_M, y });
   }
 
@@ -72,6 +74,8 @@ export function facadeWall({ widthM = 12, heightM = 4.2, thickM = 0.75, recess =
   const model = new Map();
   const parts = [];
   box(model, 0, W - 1, 0, H - 1, 0, T - 1, 'ceramic');
+  box(model, 0, W - 1, 0, V(0.35) - 1, 0, 0, 'metal');              // 勒脚（深色，压住地面）
+  box(model, 0, W - 1, H - V(0.3), H - 1, 0, 0, 'metal');           // 压顶（深色，收边）
   parts.push({ kind: 'wall', spanM: [0, widthM], heightM });
 
   if (recess) {
