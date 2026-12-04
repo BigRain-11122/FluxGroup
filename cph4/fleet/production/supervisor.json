@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-04T10:41:57",
- "verdict": "AMBER",
+ "ts": "2026-12-04T10:51:57",
+ "verdict": "GREEN",
  "paused": false,
- "gpu_util": 18,
- "vram_used_mb": 9396,
+ "gpu_util": 14,
+ "vram_used_mb": 7773,
  "vram_total_mb": 16384,
  "comfy": true,
  "bank": {
@@ -31,14 +31,14 @@
   {
    "seat": "自省员 Bmc-ProdIterate",
    "task": "Bmc-ProdIterate",
-   "last_run_age_s": 20094,
+   "last_run_age_s": 20694,
    "state": "OK",
    "result": 0
   },
   {
    "seat": "引擎守卫 ComfyGuard",
    "task": "FluxGroup-ComfyGuard",
-   "last_run_age_s": 38,
+   "last_run_age_s": 98,
    "state": "OK",
    "result": 0
   },
@@ -52,12 +52,10 @@
   {
    "seat": "自动巡航 AutodriveGuard",
    "task": "Bmc-AutodriveGuard",
-   "last_run_age_s": 141,
+   "last_run_age_s": 142,
    "state": "OK",
    "result": 0
   }
  ],
- "alerts": [
-  "AMBER GPU 忙但无己方在飞进程（可能是他窗/他任务占用）"
- ]
+ "alerts": []
 }
