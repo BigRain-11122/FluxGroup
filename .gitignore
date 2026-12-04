@@ -431,3 +431,4 @@ cph4/fleet/mv-album-001-jay/*.jsonl
 cph4/fleet/selfmedia/**/*.mp4
 cph4/fleet/production/*.lock
 cph4/fleet/queue-receipts/*.lock
+!cph4/fleet/mv-album-001-jay/QA-LEDGER-*.jsonl
