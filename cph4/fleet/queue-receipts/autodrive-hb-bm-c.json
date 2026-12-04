@@ -1,15 +1,13 @@
 {
- "ts": "2026-12-04T13:01:31.179",
+ "ts": "2026-12-04T13:41:31.172",
  "node": "bm-c",
  "kind": "autodrive-heartbeat",
  "gpu": {
-  "util_pct": 36,
-  "mem_used_mb": 3105,
+  "util_pct": 100,
+  "mem_used_mb": 15511,
   "mem_total_mb": 16384
  },
- "batches": [
-  "i2v"
- ],
- "state": "RUNNING",
+ "batches": [],
+ "state": "IDLE",
  "note": "bm-c chain publish heartbeat; master may consume for visibility"
 }
