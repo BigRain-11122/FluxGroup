@@ -65,6 +65,26 @@
     "spriteAnchor": "2d",
     "requiresCameraDigest": true
   },
+  "workspace": {
+    "editingUnitM": 48,
+    "sampleM": { "width": 96, "depth": 48, "plots": 2 },
+    "scales": ["district-overview", "area-edit", "local-detail"],
+    "streaming": "远处先出地貌/路网/轮廓，进入编辑范围再加载完整体素与素材",
+    "note": "48m 是编辑单元，不是世界边界；连续工作区可跨多个 48m 地块"
+  },
+  "editing": {
+    "tools": ["terrain", "road", "building", "prop"],
+    "snap": { "terrainHeightM": 0.05, "structureM": 0.25, "attachmentM": 0.125 },
+    "routeEditing": {
+      "model": "polyline + width + elevation + connections",
+      "generates": ["curb", "corner", "floor"],
+      "why": "道路用路线编辑，比逐格摆马路更合适"
+    },
+    "instances": { "crossBlock": "oneInstanceId", "referencedFromBlocks": true },
+    "strokes": { "atomic": "whole-stroke", "crossBlock": true, "supports": ["undo", "redo", "save"] },
+    "layers": { "lockable": true, "sectionView": true, "voxelViewIsHelper": true },
+    "preview": "进入游戏预览恢复定版机位（55/25、正交半高 13m），不用编辑相机"
+  },
   "derived": {
     "viewWidthM": 46.2222,
     "groundDepthM": 31.7424,

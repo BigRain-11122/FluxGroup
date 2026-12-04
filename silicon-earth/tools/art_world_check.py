@@ -212,6 +212,187 @@ def check_sample(P, root, cam_digest):
             ok(isinstance(M.get("anchor"), dict) and "x" in M["anchor"] and "y" in M["anchor"], f"贴片 {name} 缺二维锚点")
 
 
+# ───────────────────────── 96×48 连续建造样板（sample/2） ─────────────────────────
+
+def _hash_state(P, state, NX, NZ, cells, verts):
+    arr = []
+    for bx in range(NX):
+        for bz in range(NZ):
+            bid = f"b{bx}_{bz}"
+            arr.append({
+                "block": [bx, bz],
+                "heights": state["heights"][bid],
+                "walkable": state["walkable"][bid],
+                "occupiers": [{k: o[k] for k in ("id", "kind", "footprintMm", "heightMm", "rotDeg")}
+                              for o in state["occupiers"].get(bid, [])],
+                "anchors": state["anchors"].get(bid, []),
+            })
+    return sha(arr)
+
+
+def check_sample2(P, root, cam_digest):
+    S = load_json(os.path.join(root, "sample.json"))
+    B = P["workshop"]["blockM"]
+    CELL = P["terrain"]["cellM"]
+    CELLS = P["terrain"]["cellsPerBlock"]
+    VERTS = P["terrain"]["vertsPerSide"]
+    ws = S.get("workspace") or {}
+    NX, NZ = (ws.get("blocksPerSide") or [0, 0])[:2]
+
+    ok(S.get("schema") == "flux.art-sample/2", "sample schema 必须是 flux.art-sample/2")
+    ok(S.get("cameraDigest") == cam_digest, "sample.cameraDigest 与参数表不一致")
+    ok(ws.get("widthM") == 96 and ws.get("depthM") == 48, "工作区必须是 96×48 m")
+    ok(len(ws.get("plots") or []) == 2, "必须恰好 2 个 48m 编辑地块")
+    ok(NX * NZ == 32 and NX == 8 and NZ == 4, f"必须是 8×4=32 个 12m 块，实际 {NX}×{NZ}")
+    ok(ws.get("blockM") == B, "装配块边长必须是 12m")
+
+    # 读块（正序 + 逆序各读一次，验加载顺序无关）
+    def load_blocks(order):
+        st = {"heights": {}, "walkable": {}, "surfaces": {}, "occupiers": {}, "anchors": {}}
+        for bx, bz in order:
+            bid = f"b{bx}_{bz}"
+            p = os.path.join(root, "blocks", bid + ".json")
+            if not os.path.exists(p):
+                ok(False, f"缺块 {bid}")
+                continue
+            Bk = load_json(p)
+            st["heights"][bid] = Bk["heights"]
+            st["walkable"][bid] = Bk["walkable"]
+            st["surfaces"][bid] = Bk.get("surfaces") or []
+            st["occupiers"][bid] = Bk.get("occupiers") or []
+            st["anchors"][bid] = Bk.get("anchors") or []
+        return st
+
+    fwd = [(bx, bz) for bx in range(NX) for bz in range(NZ)]
+    state = load_blocks(fwd)
+    state_rev = load_blocks(list(reversed(fwd)))
+    ok(_hash_state(P, state, NX, NZ, CELLS, VERTS) == _hash_state(P, state_rev, NX, NZ, CELLS, VERTS),
+       "两种加载顺序得到的世界不一致")
+
+    # 地形：共享边界顶点 + 0.05m 对齐
+    gv = {}
+    for (bx, bz), _ in [(k, 1) for k in fwd]:
+        bid = f"b{bx}_{bz}"
+        hs = state["heights"].get(bid) or []
+        ok(len(hs) == VERTS * VERTS, f"{bid} 高度数必须 {VERTS*VERTS}")
+        ok(all(isinstance(h, int) and h % 50 == 0 for h in hs), f"{bid} 高度必须 50mm 整数倍")
+        for j in range(VERTS):
+            for i in range(VERTS):
+                x = round((bx * B + i * CELL) * 1000)
+                z = round((bz * B + j * CELL) * 1000)
+                gv.setdefault((x, z), set()).add(hs[j * VERTS + i])
+    bad = [(k, v) for k, v in gv.items() if len(v) > 1]
+    ok(not bad, f"跨块共享顶点高度不一致（断缝）{len(bad)} 处，例 {bad[:3]}")
+
+    # 道路：走廊内高度 0；两条路沿沿线高度一致（相邻块对得上）
+    road = S.get("road") or {}
+    z0 = (road.get("points") or [[0, 0]])[0][1] - road.get("widthM", 12) / 2
+    z1 = z0 + road.get("widthM", 12)
+    inside = [(x, z, h) for (x, z), hs in gv.items() if z0 * 1000 < z < z1 * 1000 for h in hs]
+    ok(inside and all(h == 0 for _, _, h in inside), "道路走廊内顶点必须全部为 0（未整平）")
+    for cz, name in ((z0, "南路沿"), (z1, "北路沿")):
+        vals = {h for (x, z), hs in gv.items() if z == round(cz * 1000) for h in hs}
+        ok(len(vals) == 1, f"{name}沿线高度不一致：{sorted(vals)}")
+
+    # 跨界建筑：单一实例，两个块引用同一几何
+    inst = (S.get("instances") or {}).get("bld-01")
+    if ok(inst is not None, "缺跨界建筑实例 bld-01"):
+        ok(len(inst["blocks"]) >= 2, "bld-01 必须被 ≥2 个块引用（跨界）")
+        seen = []
+        for bid in inst["blocks"]:
+            occ = [o for o in (state["occupiers"].get(bid) or []) if o.get("instanceRef") == "bld-01"]
+            ok(len(occ) == 1, f"{bid} 必须引用一次 bld-01（实际 {len(occ)}）")
+            for o in occ:
+                seen.append((o["footprintMm"]["w"], o["footprintMm"]["h"], o["heightMm"], o["rotDeg"]))
+        ok(len(set(seen)) == 1, f"bld-01 各块几何不一致：{set(seen)}")
+        # 其他块不得出现同 id 的不同实例
+        for bid, occ in state["occupiers"].items():
+            for o in occ:
+                if o.get("id") == "bld-01" and bid not in inst["blocks"]:
+                    ok(False, f"{bid} 也放了 bld-01（重复实例）")
+
+    # 通行：路 → 门，且经过雨棚下方
+    route = S.get("route") or {}
+    GX, GZ = NX * CELLS, NZ * CELLS
+    walk = [[False] * GX for _ in range(GZ)]
+    hcell = [[0.0] * GX for _ in range(GZ)]
+    for bx in range(NX):
+        for bz in range(NZ):
+            bid = f"b{bx}_{bz}"
+            w = state["walkable"].get(bid) or [False] * (CELLS * CELLS)
+            hs = state["heights"].get(bid) or [0] * (VERTS * VERTS)
+            for j in range(CELLS):
+                for i in range(CELLS):
+                    gi, gj = bx * CELLS + i, bz * CELLS + j
+                    walk[gj][gi] = bool(w[j * CELLS + i])
+                    four = [hs[jj * VERTS + ii] for ii, jj in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1))]
+                    hcell[gj][gi] = sum(four) / 4.0 / 1000.0
+
+    if ok("from" in route and "to" in route and "underAwning" in route, "route 缺 from/to/underAwning"):
+        def cell_of(pt):
+            return (int(pt[0] / CELL), int(pt[1] / CELL))
+        sx, sz = cell_of(route["from"])
+        tx, tz = cell_of(route["to"])
+        tol = P["fixtures"]["stepUpToleranceM"]
+        seen = {(sx, sz)}
+        stack = [(sx, sz)]
+        parent = {}
+        while stack:
+            cx, cz = stack.pop()
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, nz = cx + dx, cz + dz
+                if not (0 <= nx < GX and 0 <= nz < GZ) or (nx, nz) in seen:
+                    continue
+                if not walk[nz][nx] or abs(hcell[nz][nx] - hcell[cz][cx]) > tol:
+                    continue
+                seen.add((nx, nz))
+                parent[(nx, nz)] = (cx, cz)
+                stack.append((nx, nz))
+        ok((tx, tz) in seen, "居民从马路走不到店门口")
+        if (tx, tz) in seen:
+            path, cur = [], (tx, tz)
+            while cur != (sx, sz):
+                path.append(cur)
+                cur = parent[cur]
+            path.append((sx, sz))
+            ux, uz = route["underAwning"]
+            dmin = min(max(abs((cx + 0.5) * CELL - ux), abs((cz + 0.5) * CELL - uz)) for cx, cz in path)
+            ok(dmin <= 0.6, f"路径未经过雨棚下方（最近 {dmin:.2f}m）")
+
+    # 整笔撤销 / 重做 / 保存：按 stages 补丁回放
+    hist = S.get("history") or {}
+    stages = S.get("stages") or []
+    if ok(isinstance(stages, list) and len(stages) >= 2 and "baseHash" in hist and "finalHash" in hist, "stages/history 缺失"):
+        # 前进
+        st = {"heights": {}, "walkable": {}, "surfaces": {}, "occupiers": {}, "anchors": {}}
+        for bx in range(NX):
+            for bz in range(NZ):
+                bid = f"b{bx}_{bz}"
+                Bk = load_json(os.path.join(root, "blocks", bid + ".json"))
+                for f in st:
+                    st[f][bid] = Bk[f] if f in Bk else ([] if f in ("occupiers", "anchors", "surfaces") else None)
+        final = _hash_state(P, st, NX, NZ, CELLS, VERTS)
+        ok(final == hist["finalHash"], "落盘状态与 history.finalHash 不一致（保存不可复现）")
+
+        cur = {f: {bid: (json.loads(json.dumps(v)) if isinstance(v, (list, dict)) else v) for bid, v in st[f].items()} for f in ("heights", "walkable", "surfaces", "occupiers", "anchors")}
+        for s in reversed(stages):
+            for bid, patch in (s.get("blocks") or {}).items():
+                for f, ab in patch.items():
+                    cur[f][bid] = json.loads(json.dumps(ab["from"]))
+        ok(_hash_state(P, cur, NX, NZ, CELLS, VERTS) == hist["baseHash"], "整笔撤销后未回到 baseHash")
+
+        for s in stages:
+            for bid, patch in (s.get("blocks") or {}).items():
+                for f, ab in patch.items():
+                    cur[f][bid] = json.loads(json.dumps(ab["to"]))
+        ok(_hash_state(P, cur, NX, NZ, CELLS, VERTS) == hist["finalHash"], "重做后未回到 finalHash")
+
+        # 跨块笔画必须真的跨块
+        for s in stages:
+            if s.get("tool") in ("terrain", "road"):
+                ok(len(s.get("blocks") or {}) >= 2, f"笔画 {s.get('id')} 只影响 1 块，不能证明跨块整笔")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=None, help="导出的首街样板目录")
@@ -230,7 +411,16 @@ def main():
     cam_digest = check_params(P)
 
     if a.root:
-        check_sample(P, a.root, cam_digest)
+        sample_path = os.path.join(a.root, "sample.json")
+        schema = ""
+        try:
+            schema = (load_json(sample_path) or {}).get("schema", "")
+        except Exception:
+            schema = ""
+        if schema == "flux.art-sample/2":
+            check_sample2(P, a.root, cam_digest)
+        else:
+            check_sample(P, a.root, cam_digest)
 
     verdict = {"cameraDigest": cam_digest, "passes": PASSES, "failures": FAILS, "ok": not FAILS}
     if a.json:
