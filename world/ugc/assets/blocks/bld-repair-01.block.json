@@ -67,8 +67,9 @@
     "pixelsPerMeter": 96,
     "spritePixels": 384,
     "ppu": 192,
-    "pitch": 56,
-    "yaw": 16
+    "projection": "orthographic",
+    "pitch": 60,
+    "yaw": 0
   },
   "notes": "PPU = px/m × 2m 格；facing 0 表示门脸朝 +z；sockets 供拼装器做互补校验",
   "layer": "building"

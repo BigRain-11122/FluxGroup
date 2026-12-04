@@ -3,7 +3,7 @@
  * 单位表一致性测试（L1 unit）
  *   - world-units.js 必须由 world.units.json 生成，且内容一致（防漂移）
  *   - core.js 必须从 U.worldUnits 读机位/尺寸，不得写死
- *   - 关键口径锁死：96px/m、PPU 192（=96×2）、tile 12m、pitch 56
+ *   - 关键口径锁死：96px/m、PPU 192（=96×2）、tile 12m、正交 / 俯角 60° / yaw 0
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +32,9 @@ ok(/^[0-9a-f]{16}$/.test(U.worldUnitsHash || ''), 'worldUnitsHash 缺失或格�
 ok(json.density.pixelsPerMeter === 96, '源密度必须 96px/m');
 ok(json.density.unityPPU === 192, 'PPU 必须 192（=96×2m 格）');
 ok(json.world.tileMeters === 12, 'tile 必须 12m');
-ok(json.camera.pitchDeg === 60 && json.camera.fovDeg === 30 && json.camera.yawDeg === 0, '机位必须 60/30/0（2026-12-03 CEO 定 60°，此前 56°）');
+ok(json.camera.pitchDeg === 60 && json.camera.yawDeg === 0 && json.camera.projection === 'orthographic', '机位必须 正交/60/0（2026-12-03 CEO 定 60°，此前 56°）');
+ok(json.camera.fovDeg == null, 'camera.fovDeg 必须为空：正交口径下 fov 不是资产口径');
+ok(json.camera.preview && json.camera.preview.projection === 'perspective' && json.camera.preview.fovDeg === 30 && /预览/.test(json.camera.preview.note), '透视只作编辑器预览选项，必须放在 camera.preview 并注明');
 ok(json.zoom.levels.some(l => l.default && l.pxPerMeter === 48), '默认档必须 48px/m');
 ok(json.zoom.levels.every(l => l.pxPerMeter <= json.density.pixelsPerMeter), '有缩放档位超过源密度（会放大变糊）');
 

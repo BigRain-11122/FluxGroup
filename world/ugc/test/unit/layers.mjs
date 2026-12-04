@@ -4,6 +4,7 @@
  *   - 渲染顺序严格递增且唯一
  *   - 每种 kind 都有归属层；每个层都有 owner 与碰撞类型
  *   - tileable 的层必须能无缝拼；必须带 facing 的层已声明
+ *   - 投影裁决：npc 不投影（只做接触阴影）、overhead 投影（树冠由植被件整体承担）、neverCastShadow 不与 castShadow 互斥
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,6 +59,30 @@ const iProp = order.findIndex(o => o.layer === 'prop');
 const iOverhead = order.findIndex(o => o.layer === 'overhead');
 ok(iNpc > iProp, '人物必须画在道具之上（否则人会被货箱挡住）');
 ok(iOverhead > iNpc, '天候/树冠必须画在人物之上');
+
+/* 9. 投影裁决：人物只做接触阴影（不投影）；树冠画在 overhead 层，投影由植被件整体承担 */
+const byLayer = Object.fromEntries(order.map(o => [o.layer, o]));
+ok(byLayer.npc && byLayer.npc.castShadow === false, 'npc 层不得投影（人物只做接触阴影）');
+ok(byLayer.overhead && byLayer.overhead.castShadow === true, 'overhead 层必须投影（树冠投影由植被件整体承担）');
+ok(/接触阴影/.test((byLayer.npc || {}).note || ''), 'npc 层 note 必须写明只做接触阴影');
+ok(/植被件/.test((byLayer.overhead || {}).note || ''), 'overhead 层 note 必须写明树冠投影由植被件整体承担');
+
+const AR = L.assetRules || {};
+const never = AR.neverCastShadow || [];
+for (const layer of never) {
+  const o = byLayer[layer];
+  ok(!!o, `neverCastShadow 里的 ${layer} 不是层`);
+  if (!o) continue;
+  const bearer = AR.shadowBorneBy && AR.shadowBorneBy[layer];
+  ok(o.castShadow === false || (bearer && byLayer[bearer] && byLayer[bearer].castShadow === true),
+    `neverCastShadow 含 ${layer}，但该层 castShadow=${o.castShadow} 且 shadowBorneBy 没指向投影层（互斥）`);
+}
+for (const layer of AR.contactShadowOnly || []) {
+  ok(never.includes(layer), `contactShadowOnly 里的 ${layer} 必须同时列在 neverCastShadow`);
+  ok(!!byLayer[layer] && byLayer[layer].castShadow === false, `contactShadowOnly 里的 ${layer} 必须 castShadow=false`);
+}
+ok((AR.contactShadowOnly || []).includes('npc'), 'npc 必须列在 contactShadowOnly');
+ok(AR.shadowBorneBy && AR.shadowBorneBy.overhead === 'nature', '树冠投影必须由 nature 层承担');
 
 for (const f of failures) console.log('✗ ' + f);
 console.log(`${pass} passed · ${failures.length} failed · ${pass + failures.length} total`);

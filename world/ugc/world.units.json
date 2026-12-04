@@ -14,11 +14,16 @@
   },
   "camera": {
     "pitchDeg": 60,
-    "fovDeg": 30,
     "yawDeg": 0,
-    "basis": "2026-12-03 CEO 改定 60°。此前依据：星际 II CameraData.xml（pitch 56 / fov 27.8 / dist 34）与魔兽 III HiveWE 源码（0.977rad≈56°）；LoL/Dota 同族。56° 仍可用 node tools/voxel-gbuffer.mjs --pitch 56 随时重出对照。",
-    "projection": "perspective",
-    "note": "游戏内不旋转；资产贴片为露侧面可用 16–20°，那是预渲染视角"
+    "projection": "orthographic",
+    "fovDeg": null,
+    "basis": "2026-12-03 CEO 定：正交投影、俯角 60°、正北朝上（yaw 0），资产贴片与引擎同机位。此前依据：星际 II CameraData.xml（pitch 56 / fov 27.8 / dist 34）与魔兽 III HiveWE 源码（0.977rad≈56°）；LoL/Dota 同族。56° 仍可用 node tools/voxel-gbuffer.mjs --pitch 56 随时重出对照。透视（perspective / fovDeg）只作编辑器预览选项（见 preview），不是资产口径。",
+    "note": "游戏内不旋转；资产贴片按同一机位出图（正交 / 60° / yaw 0）。露侧面用的 16–20° 偏航与透视 fov 都只是预渲染 / 编辑器预览选项，不作为资产口径。",
+    "preview": {
+      "projection": "perspective",
+      "fovDeg": 30,
+      "note": "仅编辑器预览：core.js / render.js 读 camera.fovDeg，为空时回退到这里的 30；资产、G-buffer、Unity 导入一律按 camera.projection=orthographic / pitch 60 / yaw 0"
+    }
   },
   "density": {
     "pixelsPerMeter": 96,

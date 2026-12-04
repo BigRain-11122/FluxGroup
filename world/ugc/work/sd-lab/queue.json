@@ -193,6 +193,27 @@
                                      ],
                             "at":  "2026-12-04 09:09",
                             "result":  "24 张 · 背景洁净 24/24 · 单物体 20/24 · 110s"
+                        },
+                        {
+                            "id":  "auto-4862",
+                            "note":  "自动续：自由生成抽种子 4862",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "4862",
+                                         "--only",
+                                         "bld-repair-01,bld-shop-02,bld-house-01"
+                                     ],
+                            "at":  "2026-12-04 10:48",
+                            "result":  "3 张 · 背景洁净 1/3 · 单物体 3/3 · 34s"
                         }
                     ]
 }
