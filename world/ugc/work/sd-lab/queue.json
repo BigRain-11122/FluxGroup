@@ -155,7 +155,7 @@
                         {
                             "id":  "E10-ground-seeds",
                             "note":  "地面四件自由生成再抽 6 个种子，挑更干净的无缝纹理",
-                            "status":  "todo",
+                            "status":  "done",
                             "args":  [
                                          "--batch",
                                          "asset.prompts.json",
@@ -169,7 +169,9 @@
                                          "11,12,13,14,15,16",
                                          "--only",
                                          "gnd-road-01,gnd-sidewalk-01,gnd-lot-01,gnd-grass-01"
-                                     ]
+                                     ],
+                            "at":  "2026-12-04 08:49",
+                            "result":  "24 张 · 背景洁净 17/24 · 单物体 12/24 · 114s"
                         },
                         {
                             "id":  "E11-props-seeds",
