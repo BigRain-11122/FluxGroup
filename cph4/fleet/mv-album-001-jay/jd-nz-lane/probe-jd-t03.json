@@ -1,0 +1,12 @@
+{
+  "_note": "简单爱 i2v 可行性探针（1 镜·480P）——验动画帧丢进写实 i2v 会不会被照片化",
+  "units": [
+    {
+      "id": "jd-T03-i2vprobe",
+      "frame": "media/mv-album-001-jay/jd-anime/kf30/T03.png",
+      "last_frame": "media/mv-album-001-jay/jd-anime/kf30b/T03_B.png",
+      "src_s": 4.0,
+      "i2v_prompt": "2D cel-shaded anime animation, flat color, thin ink outline, 1990s TV anime style, keep the hand-drawn look throughout, a teenage girl in a sailor uniform running toward camera down a narrow Taiwanese alley, hair and skirt lifted by the wind, one hand on a canvas school bag, morning backlight, the camera pushes in slightly with her, restrained continuous motion, no photoreal skin, no 3D shading"
+    }
+  ]
+}
