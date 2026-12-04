@@ -8,6 +8,7 @@
  *   环境光遮蔽（经典体素 AO：每个面四角看两侧与对角的遮挡，面内双线性插值 → 柔和转角）
  *   面分级（顶面亮 / 正面略暗，是造型分级不是时刻光；颜色图本身不带）
  *   描线（轮廓与深度突变处 1 像素暗线）
+ *   逐件参数来自套件登记（KITS）：voxelM = 细体素件的体素尺寸，anchor = 世界原点落在画幅高度的比例（12m 深的地面块要 0.985）。
  * 每个模型输出：<id>-p<pitch>-x<pxm>.{beauty,albedo,normal,depth,mask,material,emissive,ao}.png + .gb.json
  *   beauty = 给人看的成片预览；albedo = 平色（引擎重打光用）；其余为隐藏底图。
  */
@@ -21,7 +22,7 @@ const AO_SHADE = [1.0, 0.78, 0.60, 0.46];
 const FACE_SHADE = { top: 1.0, front: 0.80 };
 
 /** 渲染一个体素模型。返回各通道（Uint8ClampedArray RGBA，尺寸 W×H）与 meta。 */
-export function renderVoxel(model, { pitch = 60, pxm = 96, tileM = 12, voxelM = VOXEL_M, ss = 2 } = {}) {
+export function renderVoxel(model, { pitch = 60, pxm = 96, tileM = 12, voxelM = VOXEL_M, ss = 2, anchor = 0.8 } = {}) {
   if (!model || model.size === 0) throw new Error('空模型');
   const th = pitch * Math.PI / 180, c = Math.cos(th), n = Math.sin(th), s = pxm * voxelM;
   const occ = (x, y, z) => model.has(`${x},${y},${z}`);
@@ -33,7 +34,7 @@ export function renderVoxel(model, { pitch = 60, pxm = 96, tileM = 12, voxelM = 
   }
   const W = Math.round(tileM * pxm), H = W;
   const ox = W / 2 - ((x0 + x1 + 1) / 2) * s;
-  const oy = H * 0.8 + (y0 * c + z0 * n) * s;
+  const oy = H * anchor + (y0 * c + z0 * n) * s;
   const P = (x, y, z) => ({ x: (x * s + ox) * ss, y: (-(y * c + z * n) * s + oy) * ss, d: z * c - y * n });
 
   const Ws = W * ss, Hs = H * ss, N = Ws * Hs;
@@ -189,10 +190,10 @@ if (isMain) {
   const only = new Set((arg('models', '') ).split(',').filter(Boolean));
   fs.mkdirSync(OUT, { recursive: true });
   let n = 0;
-  for (const { id, model } of buildKits()) {
+  for (const { id, model, voxelM, anchor } of buildKits()) {
     if (only.size && !only.has(id)) continue;
     const t0 = Date.now();
-    const r = renderVoxel(model, { pitch: PITCH, pxm: PXM, tileM: TILE, ss: SS });
+    const r = renderVoxel(model, { pitch: PITCH, pxm: PXM, tileM: TILE, ss: SS, voxelM, anchor });
     const stem = path.join(OUT, `${id}-p${PITCH}-x${PXM}`);
     for (const k of ['beauty', 'albedo', 'normal', 'depth', 'mask', 'material', 'emissive', 'ao']) {
       if (!PASSES.has(k)) continue;
