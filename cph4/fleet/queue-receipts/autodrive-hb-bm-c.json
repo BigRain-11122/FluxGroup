@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-04T20:36:30.892",
+ "ts": "2026-12-04T20:46:30.866",
  "node": "bm-c",
  "kind": "autodrive-heartbeat",
  "gpu": {
   "util_pct": 0,
-  "mem_used_mb": 2273,
+  "mem_used_mb": 2266,
   "mem_total_mb": 16384
  },
  "batches": [],
