@@ -80,7 +80,7 @@
                         {
                             "id":  "E8-all-d085",
                             "note":  "最优配方泛化：7 件（有草模的）× 3 种子，重绘 0.85",
-                            "status":  "todo",
+                            "status":  "done",
                             "args":  [
                                          "--batch",
                                          "asset.prompts.json",
@@ -98,12 +98,14 @@
                                          "tmp\\sd\\gb\\ctl-all",
                                          "--denoise",
                                          "0.85"
-                                     ]
+                                     ],
+                            "at":  "2026-12-03 23:59",
+                            "result":  "21 张 · 背景洁净 21/21 · 单物体 21/21 · 89s"
                         },
                         {
                             "id":  "E8-all-d090",
                             "note":  "同上，重绘 0.9",
-                            "status":  "todo",
+                            "status":  "done",
                             "args":  [
                                          "--batch",
                                          "asset.prompts.json",
@@ -121,6 +123,71 @@
                                          "tmp\\sd\\gb\\ctl-all",
                                          "--denoise",
                                          "0.9"
+                                     ],
+                            "at":  "2026-12-04 00:09",
+                            "result":  "21 张 · 背景洁净 21/21 · 单物体 21/21 · 91s"
+                        },
+                        {
+                            "id":  "E9-ds-all-d090",
+                            "note":  "换底模 DreamShaper 8 重绘 0.9，7 件 × 3 种子（对照 E8-all-d090）",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\dreamshaper_8.safetensors",
+                                         "--seeds",
+                                         "42,7,123",
+                                         "--only",
+                                         "bld-repair-01,bld-shop-02,bld-house-01,prop-lamp-01,prop-sign-01,prop-bench-01,nature-tree-01",
+                                         "--init-dir",
+                                         "tmp\\sd\\gb\\ctl-all",
+                                         "--denoise",
+                                         "0.9"
+                                     ],
+                            "at":  "2026-12-04 08:46",
+                            "result":  "21 张 · 背景洁净 21/21 · 单物体 21/21 · 102s"
+                        },
+                        {
+                            "id":  "E10-ground-seeds",
+                            "note":  "地面四件自由生成再抽 6 个种子，挑更干净的无缝纹理",
+                            "status":  "todo",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--seeds",
+                                         "11,12,13,14,15,16",
+                                         "--only",
+                                         "gnd-road-01,gnd-sidewalk-01,gnd-lot-01,gnd-grass-01"
+                                     ]
+                        },
+                        {
+                            "id":  "E11-props-seeds",
+                            "note":  "不稳的道具（路灯 / 招牌 / 围栏）自由生成再抽 8 个种子",
+                            "status":  "todo",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--size",
+                                         "576",
+                                         "--steps",
+                                         "28",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--seeds",
+                                         "21,22,23,24,25,26,27,28",
+                                         "--only",
+                                         "prop-lamp-01,prop-sign-01,prop-fence-01"
                                      ]
                         }
                     ]

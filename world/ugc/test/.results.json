@@ -63,7 +63,7 @@
       "file": "test/run-tests.mjs",
       "ok": true,
       "code": 0,
-      "ms": 67
+      "ms": 65
     },
     {
       "kind": "unit",
@@ -71,7 +71,7 @@
       "file": "test/unit/asset-atlas.mjs",
       "ok": true,
       "code": 0,
-      "ms": 57
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -79,7 +79,7 @@
       "file": "test/unit/asset-pipeline.mjs",
       "ok": true,
       "code": 0,
-      "ms": 185
+      "ms": 183
     },
     {
       "kind": "unit",
@@ -87,7 +87,7 @@
       "file": "test/unit/asset-prompts.mjs",
       "ok": true,
       "code": 0,
-      "ms": 46
+      "ms": 44
     },
     {
       "kind": "unit",
@@ -95,7 +95,7 @@
       "file": "test/unit/block-schema.mjs",
       "ok": true,
       "code": 0,
-      "ms": 47
+      "ms": 45
     },
     {
       "kind": "unit",
@@ -103,7 +103,7 @@
       "file": "test/unit/camera-sheet.mjs",
       "ok": true,
       "code": 0,
-      "ms": 301
+      "ms": 298
     },
     {
       "kind": "unit",
@@ -111,7 +111,7 @@
       "file": "test/unit/editor-contract.mjs",
       "ok": true,
       "code": 0,
-      "ms": 60
+      "ms": 54
     },
     {
       "kind": "unit",
@@ -119,7 +119,7 @@
       "file": "test/unit/extensibility.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 44
     },
     {
       "kind": "unit",
@@ -127,7 +127,7 @@
       "file": "test/unit/gen-plot.mjs",
       "ok": true,
       "code": 0,
-      "ms": 92
+      "ms": 77
     },
     {
       "kind": "unit",
@@ -135,7 +135,7 @@
       "file": "test/unit/gen-region-resume.mjs",
       "ok": true,
       "code": 0,
-      "ms": 226
+      "ms": 227
     },
     {
       "kind": "unit",
@@ -143,7 +143,7 @@
       "file": "test/unit/gen-region-shard.mjs",
       "ok": true,
       "code": 0,
-      "ms": 134
+      "ms": 135
     },
     {
       "kind": "unit",
@@ -151,7 +151,7 @@
       "file": "test/unit/judge-results.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -159,7 +159,7 @@
       "file": "test/unit/layers.mjs",
       "ok": true,
       "code": 0,
-      "ms": 44
+      "ms": 41
     },
     {
       "kind": "unit",
@@ -167,7 +167,7 @@
       "file": "test/unit/origin-unique.mjs",
       "ok": true,
       "code": 0,
-      "ms": 59
+      "ms": 56
     },
     {
       "kind": "unit",
@@ -175,7 +175,7 @@
       "file": "test/unit/plot-a11y.mjs",
       "ok": true,
       "code": 0,
-      "ms": 52
+      "ms": 50
     },
     {
       "kind": "unit",
@@ -183,7 +183,7 @@
       "file": "test/unit/plot-axiom.mjs",
       "ok": true,
       "code": 0,
-      "ms": 60
+      "ms": 64
     },
     {
       "kind": "unit",
@@ -199,7 +199,7 @@
       "file": "test/unit/plot-bible.mjs",
       "ok": true,
       "code": 0,
-      "ms": 61
+      "ms": 65
     },
     {
       "kind": "unit",
@@ -207,7 +207,7 @@
       "file": "test/unit/plot-check-service.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 58
     },
     {
       "kind": "unit",
@@ -215,7 +215,7 @@
       "file": "test/unit/plot-discover.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 51
     },
     {
       "kind": "unit",
@@ -223,7 +223,7 @@
       "file": "test/unit/plot-distribution.mjs",
       "ok": true,
       "code": 0,
-      "ms": 63
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -231,7 +231,7 @@
       "file": "test/unit/plot-districts.mjs",
       "ok": true,
       "code": 0,
-      "ms": 97
+      "ms": 88
     },
     {
       "kind": "unit",
@@ -239,7 +239,7 @@
       "file": "test/unit/plot-doorplate.mjs",
       "ok": true,
       "code": 0,
-      "ms": 59
+      "ms": 58
     },
     {
       "kind": "unit",
@@ -247,7 +247,7 @@
       "file": "test/unit/plot-e2e.mjs",
       "ok": true,
       "code": 0,
-      "ms": 61
+      "ms": 54
     },
     {
       "kind": "unit",
@@ -255,7 +255,7 @@
       "file": "test/unit/plot-experiments.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -263,7 +263,7 @@
       "file": "test/unit/plot-feedback.mjs",
       "ok": true,
       "code": 0,
-      "ms": 52
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -271,7 +271,7 @@
       "file": "test/unit/plot-first-timer.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 48
     },
     {
       "kind": "unit",
@@ -279,7 +279,7 @@
       "file": "test/unit/plot-guestbook.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 54
     },
     {
       "kind": "unit",
@@ -287,7 +287,7 @@
       "file": "test/unit/plot-history.mjs",
       "ok": true,
       "code": 0,
-      "ms": 59
+      "ms": 56
     },
     {
       "kind": "unit",
@@ -303,7 +303,7 @@
       "file": "test/unit/plot-mine.mjs",
       "ok": true,
       "code": 0,
-      "ms": 57
+      "ms": 61
     },
     {
       "kind": "unit",
@@ -319,7 +319,7 @@
       "file": "test/unit/plot-offline.mjs",
       "ok": true,
       "code": 0,
-      "ms": 63
+      "ms": 60
     },
     {
       "kind": "unit",
@@ -335,7 +335,7 @@
       "file": "test/unit/plot-orders.mjs",
       "ok": true,
       "code": 0,
-      "ms": 63
+      "ms": 60
     },
     {
       "kind": "unit",
@@ -343,7 +343,7 @@
       "file": "test/unit/plot-portal.mjs",
       "ok": true,
       "code": 0,
-      "ms": 59
+      "ms": 57
     },
     {
       "kind": "unit",
@@ -351,7 +351,7 @@
       "file": "test/unit/plot-remnant.mjs",
       "ok": true,
       "code": 0,
-      "ms": 61
+      "ms": 54
     },
     {
       "kind": "unit",
@@ -359,7 +359,7 @@
       "file": "test/unit/plot-resilience.mjs",
       "ok": true,
       "code": 0,
-      "ms": 66
+      "ms": 63
     },
     {
       "kind": "unit",
@@ -367,7 +367,7 @@
       "file": "test/unit/plot-store.mjs",
       "ok": true,
       "code": 0,
-      "ms": 63
+      "ms": 57
     },
     {
       "kind": "unit",
@@ -391,7 +391,7 @@
       "file": "test/unit/plot-version-fallback.mjs",
       "ok": true,
       "code": 0,
-      "ms": 57
+      "ms": 55
     },
     {
       "kind": "unit",
@@ -399,7 +399,7 @@
       "file": "test/unit/plot-version.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 53
     },
     {
       "kind": "unit",
@@ -407,7 +407,7 @@
       "file": "test/unit/plot-visitor.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 49
     },
     {
       "kind": "unit",
@@ -415,7 +415,7 @@
       "file": "test/unit/plot-world-lock.mjs",
       "ok": true,
       "code": 0,
-      "ms": 62
+      "ms": 58
     },
     {
       "kind": "unit",
@@ -423,7 +423,7 @@
       "file": "test/unit/portal-guard.mjs",
       "ok": true,
       "code": 0,
-      "ms": 60
+      "ms": 54
     },
     {
       "kind": "unit",
@@ -431,7 +431,7 @@
       "file": "test/unit/robustness.mjs",
       "ok": true,
       "code": 0,
-      "ms": 61
+      "ms": 60
     },
     {
       "kind": "unit",
@@ -439,7 +439,7 @@
       "file": "test/unit/schema-subset.mjs",
       "ok": true,
       "code": 0,
-      "ms": 62
+      "ms": 56
     },
     {
       "kind": "unit",
@@ -447,7 +447,7 @@
       "file": "test/unit/security.mjs",
       "ok": true,
       "code": 0,
-      "ms": 56
+      "ms": 54
     },
     {
       "kind": "unit",
@@ -455,7 +455,7 @@
       "file": "test/unit/stability.mjs",
       "ok": true,
       "code": 0,
-      "ms": 64
+      "ms": 65
     },
     {
       "kind": "unit",
@@ -463,7 +463,7 @@
       "file": "test/unit/submit-flow.mjs",
       "ok": true,
       "code": 0,
-      "ms": 47
+      "ms": 44
     },
     {
       "kind": "unit",
@@ -471,7 +471,7 @@
       "file": "test/unit/units.mjs",
       "ok": true,
       "code": 0,
-      "ms": 47
+      "ms": 45
     },
     {
       "kind": "unit",
@@ -479,7 +479,7 @@
       "file": "test/unit/voxel-gbuffer.mjs",
       "ok": true,
       "code": 0,
-      "ms": 537
+      "ms": 503
     },
     {
       "kind": "unit",
@@ -487,7 +487,7 @@
       "file": "test/unit/worker-criteria-gate.mjs",
       "ok": true,
       "code": 0,
-      "ms": 49
+      "ms": 45
     },
     {
       "kind": "unit",
@@ -495,7 +495,7 @@
       "file": "test/unit/world-integration.mjs",
       "ok": true,
       "code": 0,
-      "ms": 66
+      "ms": 60
     },
     {
       "kind": "unit",
@@ -503,7 +503,7 @@
       "file": "test/unit/world-perf.mjs",
       "ok": true,
       "code": 0,
-      "ms": 69
+      "ms": 66
     },
     {
       "kind": "unit",
@@ -511,7 +511,7 @@
       "file": "test/unit/world-scene.mjs",
       "ok": true,
       "code": 0,
-      "ms": 54
+      "ms": 50
     },
     {
       "kind": "unit",
@@ -519,7 +519,7 @@
       "file": "test/unit/world-tiles.mjs",
       "ok": true,
       "code": 0,
-      "ms": 64
+      "ms": 66
     },
     {
       "kind": "unit",
@@ -527,7 +527,7 @@
       "file": "test/unit/world-view.mjs",
       "ok": true,
       "code": 0,
-      "ms": 50
+      "ms": 60
     },
     {
       "kind": "unit",
@@ -535,7 +535,7 @@
       "file": "test/unit/worldgen.mjs",
       "ok": true,
       "code": 0,
-      "ms": 69
+      "ms": 78
     }
   ]
 }
