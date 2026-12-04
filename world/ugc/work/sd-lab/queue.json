@@ -739,6 +739,27 @@
                                      ],
                             "at":  "2026-12-04 15:08",
                             "result":  "4 张 · 背景洁净 3/4 · 单物体 4/4 · 44s"
+                        },
+                        {
+                            "id":  "auto-36746",
+                            "note":  "自动续：自由生成抽种子 36746",
+                            "status":  "done",
+                            "args":  [
+                                         "--batch",
+                                         "asset.prompts.json",
+                                         "--model",
+                                         "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+                                         "--size",
+                                         "768",
+                                         "--steps",
+                                         "28",
+                                         "--seeds",
+                                         "36746",
+                                         "--only",
+                                         "prop-lamp-01,prop-sign-01,prop-fence-01,prop-bench-01"
+                                     ],
+                            "at":  "2026-12-04 15:18",
+                            "result":  "4 张 · 背景洁净 4/4 · 单物体 2/4 · 44s"
                         }
                     ]
 }

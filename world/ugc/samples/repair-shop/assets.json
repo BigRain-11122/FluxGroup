@@ -1,0 +1,96 @@
+{
+  "schema": "flux.asset-pack/1",
+  "note": "首版五类资产 + 跨地块维修铺测试实例。坐标米；solid/walkable/install/clearance 分开记。",
+  "assets": [
+    {
+      "assetId": "ground-sidewalk",
+      "revision": 1,
+      "kind": "ground",
+      "snap": 0.5,
+      "solid": [[0, 0, -12, 12, 0.15, 0]],
+      "walkable": [[0, 0.15, -12, 12, 0.15, 0]],
+      "install": [],
+      "clearance": [],
+      "anchors": []
+    },
+    {
+      "assetId": "wall-facade",
+      "revision": 1,
+      "kind": "wall",
+      "snap": 0.25,
+      "solid": [[0, 0, 0, 12, 4.2, 0.75]],
+      "walkable": [],
+      "install": [],
+      "clearance": [],
+      "anchors": []
+    },
+    {
+      "assetId": "door-shop",
+      "revision": 1,
+      "kind": "door",
+      "snap": 0.25,
+      "aperture": [4.5, 0, 0, 7.5, 2.6, 0.75],
+      "solid": [[4.25, 0, 0, 4.5, 2.6, 0.75], [7.5, 0, 0, 7.75, 2.6, 0.75], [4.25, 2.6, 0, 7.75, 2.85, 0.75]],
+      "walkable": [[4.5, 0, 0, 7.5, 2.6, 0.75]],
+      "install": [],
+      "clearance": [[4.5, 0, -1.6, 7.5, 2.2, 0]],
+      "anchors": [{ "id": "entry", "pos": [6.0, 0.15, 0] }]
+    },
+    {
+      "assetId": "awning-span",
+      "revision": 1,
+      "kind": "attachment",
+      "snap": 0.125,
+      "span": [3.0, 9.0],
+      "solid": [[3, 2.6, -2.5, 9, 2.85, 0]],
+      "walkable": [[3, 0, -2.5, 9, 2.6, 0]],
+      "install": [[3, 2.6, 0, 9, 2.85, 0]],
+      "clearance": [[3, 0, -2.5, 9, 2.2, 0]],
+      "anchors": [{ "id": "attach", "pos": [6.0, 2.6, 0] }]
+    },
+    {
+      "assetId": "bench-repair",
+      "revision": 1,
+      "kind": "interactive",
+      "snap": 0.125,
+      "solid": [[7.7, 0.7, -0.5, 8.45, 1.2, 0]],
+      "walkable": [],
+      "install": [[7.7, 1.2, -0.5, 8.45, 1.45, 0]],
+      "clearance": [[7.0, 0, -2.0, 8.9, 1.8, -0.5]],
+      "anchors": [{ "id": "service", "pos": [8.0, 0.9, -1.2] }],
+      "capabilities": [
+        {
+          "id": "service.repair",
+          "requires": { "role": "resident", "capacity": 1, "clearanceSlot": 0 },
+          "enabledByDefault": true
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "shop-01",
+      "assetId": "wall-facade",
+      "revision": 1,
+      "pos": [0, 0, 0],
+      "rotDeg": 0,
+      "chunks": ["b3_0", "b4_0"],
+      "state": { "open": true }
+    }
+  ],
+  "catalog": [
+    { "assetId": "ground-sidewalk", "latestRevision": 1, "unlocked": true },
+    { "assetId": "wall-facade", "latestRevision": 2, "unlocked": true },
+    { "assetId": "door-shop", "latestRevision": 1, "unlocked": true },
+    { "assetId": "awning-span", "latestRevision": 1, "unlocked": true },
+    { "assetId": "bench-repair", "latestRevision": 1, "unlocked": true }
+  ],
+  "catalogRevisions": [
+    { "assetId": "wall-facade", "revision": 1, "note": "旧修订仍可解析（已摆实例锁定它）" },
+    { "assetId": "wall-facade", "revision": 2, "note": "新修订：换皮，不改入口" }
+  ],
+  "testPlacement": {
+    "instanceId": "shop-01",
+    "shelf": [7.0, 0, -1.4, 7.9, 1.6, -0.6]
+  }
+}
