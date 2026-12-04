@@ -11,7 +11,7 @@
  *      有则类型必须正确（B027–B034）；render 的机位 / 密度与 world.units.json 同源（B019–B021、B025–B026）
  *
  * 机位与密度不在本文件写死：pitch / yaw / projection / px/m / PPU 一律读 world.units.json
- * （单一真源；读不到才回退到正交 60° / 0 / 96 / 192）。
+ * （单一真源；读不到才回退到正交 55° / 25 / 96 / 96）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** world.units.json 的机位 / 密度口径（校验器与 block.schema.json 的 const 都得跟它一致） */
 export const canon = (() => {
-  const FALLBACK = { pitch: 60, yaw: 0, projection: 'orthographic', pixelsPerMeter: 96, ppu: 192 };
+  const FALLBACK = { pitch: 55, yaw: 25, projection: 'orthographic', pixelsPerMeter: 96, ppu: 96 };
   let u = null;
   try { u = JSON.parse(fs.readFileSync(path.join(ROOT, 'world.units.json'), 'utf8')); } catch { u = null; }
   const cam = (u && u.camera) || {}, den = (u && u.density) || {};
@@ -107,11 +107,11 @@ export function validateBlock(b) {
   // 渲染：机位 / 密度读单位表（world.units.json），不写死
   const r = b.render || {};
   if (r.pixelsPerMeter !== canon.pixelsPerMeter) push('B019', `render.pixelsPerMeter 必须 ${canon.pixelsPerMeter}（${canon.source} density.pixelsPerMeter），实际 ${r.pixelsPerMeter}`);
-  if (r.ppu !== canon.ppu) push('B020', `render.ppu 必须 ${canon.ppu}（= px/m × 2m 格），实际 ${r.ppu}`);
+  if (r.ppu !== canon.ppu) push('B020', `render.ppu 必须 ${canon.ppu}（= px/m，1 单位 = 1 米），实际 ${r.ppu}`);
   if (r.pitch !== canon.pitch) push('B021', `render.pitch 必须 ${canon.pitch}（${canon.source} camera.pitchDeg），实际 ${r.pitch}`);
   if (typeof r.spritePixels !== 'number' || r.spritePixels < 256) push('B022', 'render.spritePixels 非法');
   if ('projection' in r && r.projection !== canon.projection) push('B025', `render.projection 必须 ${canon.projection}（${canon.source} camera.projection），实际 ${r.projection}`);
-  if ('yaw' in r && r.yaw !== canon.yaw) push('B026', `render.yaw 必须 ${canon.yaw}（${canon.source} camera.yawDeg，正北朝上），实际 ${r.yaw}`);
+  if ('yaw' in r && r.yaw !== canon.yaw) push('B026', `render.yaw 必须 ${canon.yaw}（${canon.source} camera.yawDeg），实际 ${r.yaw}`);
 
   /* ── 可选扩展字段：有则类型必须正确（B027–B034） ── */
   const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);

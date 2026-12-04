@@ -1,0 +1,45 @@
+{
+ "schema": "flux.art-sample/1",
+ "cameraDigest": "sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a",
+ "workshop": {
+  "domainM": 48,
+  "blocksPerSide": 4,
+  "blockM": 12
+ },
+ "route": {
+  "from": [
+   30,
+   31.5
+  ],
+  "to": [
+   12,
+   15
+  ]
+ },
+ "swap": {
+  "before": "sha256:0bcc75bf891d3b66a0bdef17d8f9b85c8da009b5b7541df285426b69025828ec",
+  "after": "sha256:0bcc75bf891d3b66a0bdef17d8f9b85c8da009b5b7541df285426b69025828ec",
+  "materials": [
+   "sidewalk-slate",
+   "sidewalk-basalt"
+  ]
+ },
+ "blocks": [
+  "b0_0",
+  "b1_0",
+  "b2_0",
+  "b3_0",
+  "b0_1",
+  "b1_1",
+  "b2_1",
+  "b3_1",
+  "b0_2",
+  "b1_2",
+  "b2_2",
+  "b3_2",
+  "b0_3",
+  "b1_3",
+  "b2_3",
+  "b3_3"
+ ]
+}

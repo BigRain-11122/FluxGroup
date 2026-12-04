@@ -2,8 +2,8 @@
 /**
  * 资产提示词集单测（L1 unit）
  *   - asset.prompts.json 是本地/云端生图共用的唯一提示词来源：结构、id、图层必须自洽
- *   - 机位口径锁死：镜头措辞必须跟 world.units.json 的机位同源（正北 yaw 0 / 俯角 56），
- *     禁止回退到已被实机否决的 45° 三分之四视角措辞（2026-12-02「视角反了·暴雪不是这样」）
+ *   - 机位口径锁死：镜头措辞必须跟 world.units.json 的机位同源（yaw 25 / 俯角 55），
+ *     禁止回退到已被否决的等距/45° 视角措辞（2026-12-02「视角反了·暴雪不是这样」）
  *   - 中立光锁死：24 小时循环由引擎自己上时刻色，贴片不得带时刻色偏
  *   - tools/sd/gen.py 必须按同一套字段名取值（防改了 JSON 字段名后脚本静默拼错提示词）
  * 输出形如 “N passed · 0 failed · N total”，供 test/run-all.mjs 汇总。
@@ -45,13 +45,14 @@ const cam = doc.camera || {};
 const pitch = String(units.camera.pitchDeg);
 ok(typeof cam.object === 'string' && cam.object.length > 20, '缺 camera.object（建筑/道具/人物镜头措辞）');
 ok(typeof cam.ground === 'string' && cam.ground.length > 10, '缺 camera.ground（地面平铺镜头措辞）');
-ok(units.camera.yawDeg === 0 && /\bfront\b/i.test(cam.object || ''), 'yaw 0 = 正面：camera.object 必须写 front');
+ok(units.camera.yawDeg === 25 && /\b25\s*degrees?\b/i.test(cam.object || ''), 'yaw 25 = 三分之四：camera.object 必须写出 25 degrees');
+ok(/side wall/i.test(cam.object || ''), 'camera.object 必须说明可见一侧山墙（yaw 25 的收益）');
 ok((cam.object || '').includes(pitch), `camera.object 必须写出俯角 ${pitch}（与 world.units.json 同源）`);
-const REJECTED_VIEW = /isometric|three[- ]quarter|\b(34|45)\s*deg|corner view|rotated 45/i;
-ok(!REJECTED_VIEW.test(cam.object || ''), 'camera.object 不得回退到已被否决的 45° 三分之四视角措辞');
-ok(!REJECTED_VIEW.test(doc.stylePrefix || ''), 'stylePrefix 不得夹带等距/三分之四视角');
-ok(typeof cam.prop === 'string' && /\bfront\b/i.test(cam.prop) && cam.prop.includes(pitch) && !REJECTED_VIEW.test(cam.prop),
-  'camera.prop（道具/人物镜头）必须是正面、写出俯角 56、不带等距措辞');
+const REJECTED_VIEW = /isometric|\b(34|45)\s*deg|corner view|rotated 45/i;
+ok(!REJECTED_VIEW.test(cam.object || ''), 'camera.object 不得回退到已被否决的等距/45° 视角措辞');
+ok(!REJECTED_VIEW.test(doc.stylePrefix || ''), 'stylePrefix 不得夹带等距/45° 视角');
+ok(typeof cam.prop === 'string' && /\b25\s*degrees?\b/i.test(cam.prop) && cam.prop.includes(pitch) && !REJECTED_VIEW.test(cam.prop),
+  'camera.prop（道具/人物镜头）必须写 25 degrees 与俯角 55、不带等距措辞');
 ok(typeof doc.texturePrefix === 'string' && /seamless tileable/i.test(doc.texturePrefix),
   '缺 texturePrefix（地面要走平铺纹理模板：立体资产模板画不出可平铺的地面）');
 ok(typeof doc.textureSuffix === 'string' && /no objects/i.test(doc.textureSuffix),
