@@ -48,20 +48,24 @@ def save_state(s):
     io.open(STATE, 'w', encoding='utf-8', newline='\n').write(json.dumps(s, ensure_ascii=False, indent=1))
 
 
+def _pid_alive(pid):
+    """Windows 判活：os.kill(pid,0) 在 Windows 上不可用，用 OpenProcess 试打开。"""
+    import ctypes
+    PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+    h = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, int(pid))
+    if not h:
+        return False
+    ctypes.windll.kernel32.CloseHandle(h)
+    return True
+
+
 def lock():
     if os.path.exists(LOCK):
         try:
             pid = int(io.open(LOCK, encoding='utf-8').read().strip() or 0)
         except Exception:
             pid = 0
-        alive = False
-        if pid and pid != os.getpid():
-            try:
-                os.kill(pid, 0)
-                alive = True
-            except Exception:
-                alive = False
-        if alive:
+        if pid and pid != os.getpid() and _pid_alive(pid):
             return False
         os.remove(LOCK)
     io.open(LOCK, 'w', encoding='utf-8').write(str(os.getpid()))
@@ -265,11 +269,14 @@ def t5_jd_v3():
     dst = os.path.join(MED, 'jd-anime', 'JD-MASTER-182s-v3-warm-subs.mp4')
     if not (os.path.exists(src) and os.path.exists(ass)):
         return False, 'need-src-or-ass'
+    # 字幕滤镜按 cwd 相对路径（Windows 绝对路径的冒号转义极易炸）
+    work = os.path.dirname(dst)
     vf = ("eq=brightness=0.045:contrast=1.04:saturation=1.06:gamma_r=1.02:gamma_b=0.985,"
-          "unsharp=3:3:0.25,ass=%s" % ass.replace('\\', '/').replace(':', '\\:'))
-    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vf', vf,
-                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-an', dst],
-                       capture_output=True, text=True, errors='replace')
+          "unsharp=3:3:0.25,ass=%s" % os.path.basename(ass))
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.basename(src), '-vf', vf,
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-an',
+                        os.path.basename(dst)],
+                       capture_output=True, text=True, errors='replace', cwd=work)
     log('  v3 rc=%d %s' % (r.returncode, (r.stderr or '')[-140:]))
     return (r.returncode == 0 and os.path.exists(dst)), ('ok' if r.returncode == 0 else 'fail')
 
