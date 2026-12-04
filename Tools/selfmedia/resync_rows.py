@@ -36,8 +36,8 @@ def main():
         film = sys.argv[sys.argv.index("--film") + 1]
     sl = json.load(io.open(os.path.join(JAY, "SHOTLIST-%s-v4.json" % film), encoding="utf-8"))
     shots = dict((x["id"], x) for x in sl["shots"])
-    if not ml.acquire_loop_lock(block=True, wait=120):
-        print("loop lock busy; try again")
+    if not ml.acquire_loop_lock(block=True, wait=1800):
+        print("loop lock busy after 30min; try again")
         return 3
     try:
         rows = ml.load_queue()

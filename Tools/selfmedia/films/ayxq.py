@@ -214,9 +214,9 @@ def lint_all():
 # ---------------------------------------------------------------- 第一场 碑·王·刻痕（前奏 + 句1–4）
 T("S001", "sc01-stele-king-carving", "（前奏）", "modern", 13.4,
   "Wide shot across the dark gallery, the stele in its glass case a black shape at the centre of the frame, one narrow spotlight above it just waking, the first thin band of light on the top of the stone, its face covered in rows of carved cuneiform signs",
-  "The same wide framing, the spotlight now fully lit, a clean pool of cold white light on the carved face of the stele, rows of carved cuneiform signs running down it, and on the floor around the case, the hall beyond still black",
-  "The camera holds a locked-off tripod frame; the spotlight above the case wakes like a slow breath, its pool of cold white light spreading down the carved face, then settling, the stone's own dark tone staying the same through it",
-  ["loc-museum-hall", "prop-stele-black", "prop-glass-case"], denoise=0.42, gate="place", src_s=8.0,
+  "The same wide framing under exactly the same light, the case and the floor as bright as before, a thin drift of dust suspended across the beam above the case",
+  "The camera holds a locked-off tripod frame; nothing changes in the light or on the stone, only fine dust drifting slowly through the beam above the case",
+  ["loc-museum-hall", "prop-stele-black", "prop-glass-case"], denoise=0.42, denoise_b=0.06, gate="place", src_s=8.0,
   edl="S001 full 13.4s（8.0s 源×0.6 慢放）+ S002 punch + S111 回环锚 B（取 3.6s 段倒放×0.55：同机位复用，零额外烧制）")
 T("S003", "sc01-stele-king-carving", "（前奏）", "modern", 3.6,
   "Wide shot down the length of the dark gallery, rows of display cases dark, one strip of light waking at the far end of the hall",
@@ -229,10 +229,10 @@ T("S008", "sc01-stele-king-carving", "古巴比伦王颁布了汉摩拉比法典
   "The camera holds a locked-off tripod frame while a band of warm raking light travels slowly down the carved rows, each wedge throwing a small shadow as the light passes, the stone's own tone staying the same and only the band of light moving",
   ["prop-stele-face"], init="prop-stele-face", denoise=0.38, gate="macro", glyph=STELE_GLYPH, src_s=8.0, edl="S008 8.0s fade1.0（火光过处字明暗）")
 T("S009", "sc01-stele-king-carving", "刻在黑色的玄武岩", "ancient", 4.6,
-  "Lateral view along the carved stone, a dark column soft in the near foreground, the raised relief of a king in profile half in shadow",
-  "The same lateral view arrived at the king's eye and the band of his crown standing in relief inside the warm raking light",
+  "Lateral view along the carved stone, a dark column soft in the near foreground, the raised relief of an Assyrian king in profile, a curled square beard and a horned crown half in shadow",
+  "The same lateral view arrived at the king's eye and the band of his horned crown standing in relief inside the warm raking light",
   "The camera pans right in one slow unbroken sweep along the stone, the dark column sliding past in the foreground, easing out as the carved eye and crown come into the light",
-  ["loc-relief-interior", "prop-stele-black"], denoise=0.55, gate="place", src_s=5.17, edl="S009 横移穿场 4.6s（全片唯一大场面运动调度）", move="panr")
+  ["loc-relief-interior", "prop-stele-black"], init="loc-relief-interior", denoise=0.55, gate="place", src_s=5.17, edl="S009 横移穿场 4.6s（全片唯一大场面运动调度）", move="panr")
 T("S011", "sc01-stele-king-carving", "刻在黑色的玄武岩", "ancient", 1.0,
   "Extreme close-up of a bronze chisel tip resting on black basalt, a pale chip beginning to lift at the cut",
   "The same chisel a few millimetres deeper in the stone, stone crumbs in the air around the cut",
@@ -260,7 +260,7 @@ T("S005", "sc02-showcase-crowd-wish", "（前奏）", "modern", 2.2,
   "Close view of the glass of the display case at a slight angle, its surface carrying the reflections of the lit cases across the hall, the stele dimly visible through the glass",
   "The same glass, the reflected lights having slid a little across its surface",
   "The camera tracks slowly past the case at shoulder height, the reflected lights sliding across the glass while the stele stays fixed inside",
-  ["prop-glass-case", "prop-stele-black", "loc-museum-hall"], init="prop-glass-case", denoise=0.55, gate="place", edl="S005 2.2s（玻璃只反物）", move="track")
+  ["prop-glass-case", "prop-stele-black", "loc-museum-hall"], init="prop-glass-case", denoise=0.40, gate="place", edl="S005 2.2s（玻璃只反物）", move="track")
 T("S006", "sc02-showcase-crowd-wish", "（前奏）", "modern", 2.2,
   "Medium-wide shot from behind the young woman as she stops one step away from the lit case, standing on the stone floor outside the glass, her back and hair edged by the cold white light",
   "The same framing, her head lowered a little toward the carved face of the stone",
@@ -272,7 +272,7 @@ T("S014", "sc02-showcase-crowd-wish", "你在橱窗前", "modern", 2.6,
   "The camera holds a locked-off tripod frame while she stands reading, her head turning a few degrees toward the glass",
   ["char-her", "loc-museum-hall", "prop-glass-case"], char="ljher", denoise=0.80, edl="S014 2.6s")
 T("S015", "sc02-showcase-crowd-wish", "凝视碑文的字眼", "modern", 2.4,
-  "Close-up in profile of the young woman, a thin plain silver hoop earring at her ear catching the light, the lit glass of the display case soft and out of focus behind her shoulder",
+  "Close-up in profile of the young woman, one thin round silver hoop earring, a plain unbroken round of polished silver, at her ear catching the light, the dark hall behind her soft and out of focus, one narrow cool white edge of light at the frame edge",
   "The same close-up, her eyes having moved down one carved row",
   "The camera holds a locked-off tripod frame; her eyes travel along one carved row and stop",
   ["char-her", "prop-stele-black", "prop-silver-hoop-earring"], char="ljher", denoise=0.50, gate="face",
@@ -283,7 +283,7 @@ T("S016", "sc02-showcase-crowd-wish", "我却在旁静静欣赏", "modern", 1.0,
   "The camera holds still; he leans in a little from the right edge, his shoulder soft in the foreground, while she stays with the stone",
   ["char-him", "char-her", "loc-museum-hall"], char="jman", denoise=0.80, edl="S016 1.0s punch（「他看她」第一次落到画面）")
 T("S017", "sc02-showcase-crowd-wish", "你那张我深爱的脸", "modern", 4.44,
-  "Close-up of the young woman's face in three-quarter view, her eyes on the stone just below the lens, the cold white light from the right carving her cheek",
+  "Medium close-up of the young woman turned in three-quarter profile toward frame left, her eyes lowered toward the stone out of frame, the cold white light from off frame right on her cheek only, the dark hall behind her",
   "The same close-up, her eyes lifted toward something off frame left, her head following",
   "The camera holds a locked-off tripod frame; she blinks once, slowly, then her eyes lift toward something off frame left, her head following a beat later",
   ["char-her"], char="ljher", denoise=0.50, gate="face", src_s=4.46,
@@ -294,10 +294,10 @@ T("S019", "sc02-showcase-crowd-wish", "喜欢在人潮中你只属于我的那�
   "The camera eases in on a slow dolly as blurred visitors drift across the foreground and thin out, settling on her alone with the case",
   ["char-her", "loc-museum-hall"], char="ljher", denoise=0.80, edl="S019 2.6s（人群全部虚焦）", move="pushin", crowd=True)
 T("S020", "sc02-showcase-crowd-wish", "经过苏美女神身边 我以女神之名许愿", "modern", 2.7,
-  "The small bronze goddess in its case and the young woman standing beside it in the same frame, the cold light at full",
-  "The same framing as the light above the statue has dimmed to half",
+  "The small bronze goddess with clasped hands on her plinth inside the lit case, the young woman standing on the stone floor beside it, outside the glass, the cold light at full",
+  "The same framing as the light above the statue has dimmed to half, the bronze darkening",
   "The camera holds still while the light above the statue dims slowly and she stands with her hands at her sides",
-  ["char-her", "prop-goddess-statue", "loc-museum-hall"], char="ljher", init="prop-goddess-statue", denoise=0.80,
+  ["char-her", "prop-goddess-statue", "loc-museum-hall"], char="ljher", init="prop-goddess-statue", denoise=0.55,
   edl="S020 2.6s + S048 2.7s 复用（许愿留在画外）")
 T("S046", "sc02-showcase-crowd-wish", "祭司 神殿 征战 弓箭 是谁的从前", "ancient", 5.6,
   "A black basalt relief of a file of archers in profile marching in raised carving, warm raking light from the left on the first of them",
@@ -314,7 +314,7 @@ T("S049", "sc02-showcase-crowd-wish", "思念像底格里斯河般的漫延", "m
   "View from behind her shoulder: a relief of wavy water lines carved in dark stone in a side case at the left, her shoulder soft in the right foreground",
   "The same framing, her head lifted, her eyes on a wall further down the hall",
   "The camera holds still as she lifts her head from the carved water lines toward the far wall",
-  ["char-her", "loc-relief-interior"], char="ljher", init="loc-relief-interior", denoise=0.80, edl="S049 2.0s（T7 视线锚）")
+  ["char-her", "loc-relief-interior"], char="ljher", init="loc-relief-interior", denoise=0.60, edl="S049 2.0s（T7 视线锚）")
 
 # ---------------------------------------------------------------- 第三场 河（句15·时空桥）
 T("S021", "sc03-river", "思念像底格里斯河般的漫延", "", 1.8,
@@ -331,7 +331,7 @@ T("P05", "sc03-river", "思念像底格里斯河般的漫延", "", 1.0,
   edl="P05 水面微波（采购#5·严禁人脸倒影）：S068 1.0s / S075 punch / S071 备选")
 
 # ---------------------------------------------------------------- 第四场 文字墙（句16–17·首遍古代火光 / 复遍现代射灯）
-T("S022", "sc04-cuneiform-wall", "当古文明只剩下难解的语言", "modern", 1.8,
+T("S022", "sc04-cuneiform-wall", "当古文明只剩下难解的语言", "", 1.8,
   "Wide view of the wall pressed with neat rows of wedge-shaped marks, a narrow beam of white light on the leftmost rows, the rest of the wall black",
   "The same wall, the beam having moved to the rows at the right, the marks inside it standing out in relief",
   "The camera holds a locked-off tripod frame; a narrow beam of white light travels across the wall from left to right, the marks standing out in relief as it passes",
