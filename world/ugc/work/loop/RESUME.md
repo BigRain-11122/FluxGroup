@@ -1,11 +1,11 @@
 # 续跑卡（自动生成，勿手改）
 
-> 生成时间：2026-12-03 16:37Z ｜ 由 `node tools/resume.mjs` 写入
+> 生成时间：2026-12-04 02:45Z ｜ 由 `node tools/resume.mjs` 写入
 > **新会话/新 worker 的第一件事：读这张卡，然后跑 §开工必跑。**
 
 ## 一句话状态
 
-模块 **55/74 done** · 轮次 **57** · 当前 **M65**（生图：体素草模 × 本地产图（钉死 60° 机位与大小）） · 上次测试 通过
+模块 **55/76 done** · 轮次 **57** · 当前 **M65**（生图：体素草模 × 本地产图（钉死 60° 机位与大小）） · 上次测试 通过
 
 ## ⚠ 有告警（work/loop/ALERT.md）
 
@@ -44,11 +44,11 @@ node tools/checkpoint.mjs      # 语法 + DOM 对账 + 24 组测试（约 20 秒
 ## 最近提交
 
 ```
+413484f6d feat(engine): Tuanjie FluxStreet first street - voxel-native assets in-engine with 2D lights + post (screenshot v3)
+4246ddcfd plan(ugc): task plan v1 - critical path A1>A2>B1>B2>B5, four lanes, acceptance + kill criteria
+d2b2215db feat(ugc): art pipeline v2 = voxel-native (kits + HQ voxel renderer, 8 channels) - adopted as backbone
+31098f797 feat(sd): alignment gate measured (IoU mean 0.385, 0/15 pass) -> pivot to appearance-first geometry reconstruction; feed lab queue
 b4e779f21 docs: register UGC asset framework in cross-machine index
-18331cb78 docs(ugc): UGC 资产底层框架 v1（想深想透版）
-789e967cb chore(ugc): living-world prototype moves to Tuanjie engine (M68); ignore engine caches
-f456d4269 fix(ugc): repair M64 queue row; park M65 (effects move to Tuanjie engine)
-4394e1e84 feat(sd): 本地打样 lookdev.py——同一资产的九种时间与天气（调研 → 本机落地闭环）
 ```
 
 ## 已知坑（踩过的，别再踩）

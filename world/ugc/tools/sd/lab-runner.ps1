@@ -29,6 +29,17 @@ try {
   $gpu = [int](((nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits) -join '') -replace '\D', '')
   if ($free -lt 4 -or $gpu -gt 2500) { Log ("让路：空闲内存 {0:N1}GB / 显存已占 {1}MB" -f $free, $gpu); exit 0 }
   $queue = Get-Content $QueueFile -Raw -Encoding UTF8 | ConvertFrom-Json
+  # 防断粮：待跑不足 5 项就自动续「抽种子」实验（自由生成 + 随机种子，永远有用的挑选素材；12-04 夜间断粮 8 小时的根治）
+  $todoCount = @($queue.experiments | Where-Object { $_.status -eq 'todo' }).Count
+  if ($todoCount -lt 5) {
+    $r = Get-Random -Minimum 1000 -Maximum 99999
+    $pick = @('bld-repair-01,bld-shop-02,bld-house-01', 'prop-lamp-01,prop-sign-01,prop-fence-01,prop-bench-01',
+              'gnd-road-01,gnd-sidewalk-01,gnd-lot-01,gnd-grass-01', 'nature-tree-01,npc-resident-01,npc-mechanic-01,bld-power-01') | Get-Random
+    $queue.experiments += [pscustomobject]@{ id = "auto-$r"; note = "自动续：自由生成抽种子 $r"; status = 'todo'
+      args = @('--batch', 'asset.prompts.json', '--model', 'E:\Flux\tools\sd\models\yntec-voxel', '--size', '768', '--steps', '28', '--seeds', "$r", '--only', $pick) }
+    SaveQueue $queue
+    Log "FEED 待跑 $todoCount 项 → 已续 auto-$r"
+  }
   $next = @($queue.experiments | Where-Object { $_.status -eq 'todo' })[0]
   if (-not $next) { Log '没有待跑实验（STARVED，等会话排下一批）'; exit 0 }
 

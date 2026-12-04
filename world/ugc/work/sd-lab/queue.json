@@ -176,7 +176,7 @@
                         {
                             "id":  "E11-props-seeds",
                             "note":  "不稳的道具（路灯 / 招牌 / 围栏）自由生成再抽 8 个种子",
-                            "status":  "todo",
+                            "status":  "done",
                             "args":  [
                                          "--batch",
                                          "asset.prompts.json",
@@ -190,7 +190,9 @@
                                          "21,22,23,24,25,26,27,28",
                                          "--only",
                                          "prop-lamp-01,prop-sign-01,prop-fence-01"
-                                     ]
+                                     ],
+                            "at":  "2026-12-04 09:09",
+                            "result":  "24 张 · 背景洁净 24/24 · 单物体 20/24 · 110s"
                         }
                     ]
 }
