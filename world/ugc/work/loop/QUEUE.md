@@ -3,6 +3,8 @@
 > 唯一真相源。状态：todo / doing / done / partial / parked
 > 每轮取第一个 `todo` 且依赖满足的模块。依赖状态为 done 或 partial 即可放行。
 
+> **任务规划正身：work/plan/PLAN-v1.md（2026-12-04）**——关键路径 A1→A2→B1→B2→B5，四条并行车道，每项带验收与止损线。改队列前先看它。
+
 ## 每一轮怎么走（防"烧完就停"）
 
 1. **开工**：`node tools/resume.mjs` 看续跑卡 → `node tools/checkpoint.mjs` 确认基线全绿
