@@ -33,6 +33,14 @@ MIT License 全文见同目录 `MIT-<repo>.txt`。
 - 差异化能力（强于商业水体）：与 SiliconWeather `_SW_*` 昼夜天气联动、色阶化浪/泡沫/高光（与 SiliconToon 地表/天空同一视觉语言）、世界 UV 连续、深浅三色 ramp、浅水透明排序。
 - 依据钛金属律（算法不版权、表达版权）：本实现是"同原理的独立表达 + 自研命名/结构"，发布前由 `Tools/check_ip_originality.py` 硬闸复核。
 
+## 地形 PBR 贴图（待确认来源）
+
+- `Assets/Art/StylizedTerrain/PBR/` 有 **24 套 × 7 通道 = 168 张 1024² PNG**，**来源与授权尚未登记**。
+- 现状与必须确认的三态（自产 / 购买随包 / CC0 下载）见
+  `silicon-earth/docs/COMPLIANCE-TEXTURE-SOURCES-20261209.md`。
+- **确认前不得对外发布含这些贴图的构建，也不得勾选「未使用第三方素材」。**
+- 派生件 `<layer>_SiMask.png`（R=AO G=Roughness B=Height）由同目录三张自有通道合成，不引入新版权。
+
 ## 合规口径
 
 1. 学算法思路 + 自己实现 + 本署名 = 最安全（算法本身不受版权保护，署名规避归属争议）。
