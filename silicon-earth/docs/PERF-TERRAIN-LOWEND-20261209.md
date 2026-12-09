@@ -64,6 +64,24 @@
 **待验**（本文写作时正在跑）：严格版 `TEX-BUDGET`（核对 importer 的 maxSize/mipmap/CompressedHQ）
 与 `TIER-PICK`（4 组固定样例）——尚未拿到最终数字，未绿灯前不得当作已交付。
 
+## 七之二、美术眼见为实（2026-12-09 首张探针图）
+
+证据：`Tools/closure-reports/map-shots/verify/{wide,detail}.png`（1600×900），
+stat：wide mean=111.2 std=30.7 edge=0.103 / detail mean=103.0 std=18.0 edge=0.092。
+
+**看到的好**：草/土/路面三套材质有真实细节与层次，不是纯色板；街道网格与斑块边界比"只接 BaseColor"时期明显更有信息量。
+
+**看到的差（3 条，已记账）**：
+1. 水体是**硬边蓝色斑块**，没有岸线过渡。
+2. 土色斑块（beige sandstone）面积偏大、边缘偏硬。
+3. 整体偏灰、饱和度略低（去塑料感调过头）。
+
+**重要保留**：本图由 `cam.Render()` 手动出图。而水体 shader 实际**已经**有
+`SampleSceneDepth` + 深度色阶 + 岸线泡沫（`SiliconToon_Water.shader` L172-194）。
+手动 Render 通常拿不到 URP 的 `_CameraDepthTexture`/`_CameraOpaqueTexture`，
+所以**第 1 条很可能是探针伪影，不是游戏内真实观感**。
+判定方式：用 Play 模式或正式 URP 管线出图复验后再下结论——在此之前不得据此改水体。
+
 ## 八、未做（不打折清单里的下一批）
 
 1. 陡坡 Triplanar（`SiliconToonTriplanarUV` 仍零调用）——公式可用 bgolus `Unlicense`。
