@@ -97,6 +97,7 @@ namespace SiliconEarth.EditorTools
             CheckVertexColors(graph, fields);
             CheckDeterminism(graph);
             CheckTiled(graph, fields);
+            CheckAdvanced(graph, fields);
 
             int pass = 0, fail = 0;
             foreach (var it in Items) { if (it.Pass) pass++; else fail++; }
@@ -641,6 +642,184 @@ namespace SiliconEarth.EditorTools
         }
 
         // ---------------------------------------------------------------- 工具
+
+        /// <summary>⑪ 生产地基（2026-12-09）：噪声轮子 / 热力侵蚀 / 河网下切。十条判据。
+        /// 为什么单列：这三项是地形生产的地基，坏了只能靠肉眼发现；而肉眼看不出的恰恰是
+        /// 噪声条带、崖壁不塌、河道不进高度。</summary>
+        private static void CheckAdvanced(SiTerrainGraph g, SiField[] fields)
+        {
+            const int res = 257; const float meters = 1024f;
+            float cell = meters / (res - 1);
+
+            // ---------- A. 噪声地基（FastNoiseLite / OpenSimplex2，走真实节点路径）----------
+            var gn = new SiTerrainGraph
+            {
+                seed = 1337u,
+                nodes = new[]
+                {
+                    new SiNode { op = SiNodeOp.Simplex, p0 = 0.012f, p1 = 4f, p2 = 0f, a = -1, b = -1, c = -1, mask = -1 },
+                },
+                heightOut = 0, grassOut = -1, soilOut = -1, rockOut = -1, litterOut = -1,
+            };
+            SiParallel.Enabled = true;
+            var n1 = gn.Evaluate(res, meters);
+            SiParallel.Enabled = false;
+            var n2 = gn.Evaluate(res, meters);
+            SiParallel.Enabled = true;
+
+            float mn = 1f, mx = 0f; bool finite = true;
+            double gx = 0, gz = 0, gd = 0; int cnt = 0;
+            var nd = n1[0].Data;
+            for (int z = 1; z < res - 1; z++)
+                for (int x = 1; x < res - 1; x++)
+                {
+                    int i = z * res + x;
+                    float v = nd[i];
+                    if (float.IsNaN(v) || float.IsInfinity(v)) finite = false;
+                    if (v < mn) mn = v;
+                    if (v > mx) mx = v;
+                    gx += Mathf.Abs(nd[i + 1] - nd[i - 1]);
+                    gz += Mathf.Abs(nd[i + res] - nd[i - res]);
+                    gd += Mathf.Abs(nd[i + res + 1] - nd[i - res - 1]);
+                    cnt++;
+                }
+            gx /= cnt; gz /= cnt; gd = gd / cnt / 1.41421356;
+            float glo = Mathf.Min((float)gx, Mathf.Min((float)gz, (float)gd));
+            float ghi = Mathf.Max((float)gx, Mathf.Max((float)gz, (float)gd));
+            float iso = glo <= 1e-9f ? 99f : ghi / glo;
+            Add("NOISE-ISO", "噪声各向同性（x/z/对角）",
+                "三向平均梯度 max/min ≤ 1.30（更大 = 条带/拉丝）且无 NaN/Inf",
+                "gx=" + E(gx) + " gz=" + E(gz) + " gdiag=" + E(gd) + " ratio=" + F(iso) + " finite=" + finite,
+                finite && iso <= 1.30f);
+            Add("NOISE-RANGE", "噪声值域与对比度", "全部落在 [0,1] 且 span ≥ 0.5（否则是常数场/饱和）",
+                "min=" + F(mn) + " max=" + F(mx) + " span=" + F(mx - mn),
+                mn >= 0f && mx <= 1f && (mx - mn) >= 0.5f);
+
+            double libDiff = 0;
+            for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                    libDiff += Mathf.Abs(nd[z * res + x]
+                        - SiWorldSeed.Fbm(x * cell * 0.012f, z * cell * 0.012f, 1337u, 4));
+            libDiff /= nd.Length;
+            Add("NOISE-LIB", "噪声确由轮子产出（非旧自研 Fbm）",
+                "与 SiWorldSeed.Fbm 平均 |Δ| ≥ 0.05（证明真换了实现，不是没接线）",
+                "meanAbsDiff=" + E(libDiff), libDiff >= 0.05);
+
+            ulong nh1 = HashNodes(n1, new[] { 0 }), nh2 = HashNodes(n2, new[] { 0 });
+            Add("NOISE-DET", "噪声确定性（含线程内实例复用）", "并行/串行两次求值哈希一致",
+                "par=" + nh1.ToString("X16") + " ser=" + nh2.ToString("X16"), nh1 == nh2);
+
+            // ---------- B. 热力侵蚀（崖壁崩塌）----------
+            var cliff = new SiField(res, meters);
+            for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                    cliff.Data[z * res + x] = x < res / 2 ? 10f : 0f;
+            var gt = new SiTerrainGraph
+            {
+                nodes = new[]
+                {
+                    new SiNode { op = SiNodeOp.Input, p0 = 0f, a = -1, b = -1, c = -1, mask = -1 },
+                    new SiNode { op = SiNodeOp.Thermal, a = 0, p0 = 0.5f * cell, p1 = 64f, p2 = 0.5f, b = -1, c = -1, mask = -1 },
+                },
+                heightOut = 1, grassOut = -1, soilOut = -1, rockOut = -1, litterOut = -1,
+                Externs = new[] { cliff },
+            };
+            var thA = gt.Evaluate(res, meters)[1];
+            var thB = gt.Evaluate(res, meters)[1];
+            var th = thA.Data;
+            double s0 = 0, s1 = 0;
+            float drop0 = 0f, drop1 = 0f;
+            for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                {
+                    int i = z * res + x;
+                    s0 += cliff.Data[i]; s1 += th[i];
+                    if (x == 0 || z == 0 || x == res - 1 || z == res - 1) continue;
+                    for (int dz = -1; dz <= 1; dz++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            if (dx == 0 && dz == 0) continue;
+                            int ni = (z + dz) * res + (x + dx);
+                            float a0 = cliff.Data[i] - cliff.Data[ni];
+                            float a1 = th[i] - th[ni];
+                            if (a0 > drop0) drop0 = a0;
+                            if (a1 > drop1) drop1 = a1;
+                        }
+                }
+            double massErr = s0 <= 1e-9 ? 0 : Math.Abs(s1 - s0) / Math.Abs(s0);
+            Add("THERMAL-MASS", "热力侵蚀质量守恒", "Σh 相对误差 ≤ 1e-4（只搬运不增减）",
+                "sum0=" + E(s0) + " sum1=" + E(s1) + " relErr=" + E(massErr), massErr <= 1e-4);
+            Add("THERMAL-ANGLE", "热力侵蚀削崖（休止角）", "处理后最大落差 ≤ 原落差 60%（崖壁必须塌下去）",
+                "maxDropBefore=" + F(drop0) + " maxDropAfter=" + F(drop1) + " talus=" + F(0.5f * cell),
+                drop0 > 0f && drop1 <= drop0 * 0.6f);
+
+            var flat = new SiField(res, meters);
+            for (int i = 0; i < flat.Data.Length; i++) flat.Data[i] = 3f;
+            var gflat = new SiTerrainGraph
+            {
+                nodes = new[]
+                {
+                    new SiNode { op = SiNodeOp.Input, p0 = 0f, a = -1, b = -1, c = -1, mask = -1 },
+                    new SiNode { op = SiNodeOp.Thermal, a = 0, p0 = 0.5f * cell, p1 = 64f, p2 = 0.5f, b = -1, c = -1, mask = -1 },
+                },
+                heightOut = 1, grassOut = -1, soilOut = -1, rockOut = -1, litterOut = -1,
+                Externs = new[] { flat },
+            };
+            var fl = gflat.Evaluate(res, meters)[1].Data;
+            float flatDelta = 0f;
+            for (int i = 0; i < fl.Length; i++) flatDelta = Mathf.Max(flatDelta, Mathf.Abs(fl[i] - 3f));
+            Add("THERMAL-FLAT", "负控：平地不得被搬运", "平地（无超休止角落差）最大 |Δ| = 0",
+                "maxDelta=" + E(flatDelta), flatDelta == 0f);
+
+            ulong th1 = HashNodes(new[] { thA }, new[] { 0 });
+            ulong th2 = HashNodes(new[] { thB }, new[] { 0 });
+            Add("THERMAL-DET", "热力侵蚀确定性", "两次求值逐位相同",
+                "a=" + th1.ToString("X16") + " b=" + th2.ToString("X16"), th1 == th2);
+
+            // ---------- C. 河网节点 + 河谷下切 ----------
+            var gf = new SiTerrainGraph
+            {
+                seed = g.seed,
+                nodes = new[]
+                {
+                    new SiNode { op = SiNodeOp.Input, p0 = 0f, a = -1, b = -1, c = -1, mask = -1 },
+                    new SiNode { op = SiNodeOp.Flow, a = 0, p0 = 0f, b = -1, c = -1, mask = -1 },
+                },
+                heightOut = 1, grassOut = -1, soilOut = -1, rockOut = -1, litterOut = -1,
+                Externs = new[] { fields[g.heightOut] },
+            };
+            var ff = gf.Evaluate(FullRes, SiMapLayout.MapMeters)[1].Data;
+            int river = 0; float fmax = 0f;
+            for (int i = 0; i < ff.Length; i++) { if (ff[i] > 0.6f) river++; if (ff[i] > fmax) fmax = ff[i]; }
+            float cov = (float)river / ff.Length;
+            Add("FLOW-NODE", "河网节点（可被下游引用）", "coverage(flow>0.6) ∈ [1%,15%] 且 max ≥ 0.9",
+                "coverage=" + P(cov) + " max=" + F(fmax), cov >= 0.01f && cov <= 0.15f && fmax >= 0.9f);
+
+            var hc = new SiField(65, 256f);
+            var fc = new SiField(65, 256f);
+            for (int z = 0; z < 65; z++)
+                for (int x = 0; x < 65; x++)
+                {
+                    hc.Data[z * 65 + x] = 10f;
+                    fc.Data[z * 65 + x] = (x >= 30 && x <= 34) ? 1f : 0f;
+                }
+            var gc = new SiTerrainGraph
+            {
+                nodes = new[]
+                {
+                    new SiNode { op = SiNodeOp.Input, p0 = 0f, a = -1, b = -1, c = -1, mask = -1 },
+                    new SiNode { op = SiNodeOp.Input, p0 = 1f, a = -1, b = -1, c = -1, mask = -1 },
+                    new SiNode { op = SiNodeOp.Carve, a = 0, b = 1, p0 = 1.2f, p1 = 0.35f, p2 = 0.85f, c = -1, mask = -1 },
+                },
+                heightOut = 2, grassOut = -1, soilOut = -1, rockOut = -1, litterOut = -1,
+                Externs = new[] { hc, fc },
+            };
+            var cf = gc.Evaluate(65, 256f)[2].Data;
+            float inRiver = cf[32 * 65 + 32], outRiver = cf[32 * 65 + 5];
+            Add("CARVE-DEPTH", "河谷下切按流量", "河道内下切 = depth(1.2) ± 0.01；河道外 = 0",
+                "inRiver=" + F(inRiver) + " outRiver=" + F(outRiver) + " depth=" + F(10f - inRiver),
+                Mathf.Abs(10f - inRiver - 1.2f) <= 0.01f && Mathf.Abs(outRiver - 10f) <= 1e-4f);
+        }
 
         private static void Add(string id, string name, string criterion, string measured, bool pass)
         {

@@ -1,6 +1,6 @@
 {
   "gate": "SiTerrainAcceptance",
-  "generatedAt": "2026-12-09T23:23:41+08:00",
+  "generatedAt": "2026-12-09T23:34:37+08:00",
   "unity": "2022.3.62t19",
   "graph": {"source": "json:Assets/Art/StylizedTerrain/Graphs/map01.graph.json", "nodes": 22, "seed": 1592594953, "amplitude": 1.8, "heightOut": 3, "grassOut": -1, "soilOut": 17, "rockOut": 11, "litterOut": 14},
   "items": [
@@ -26,12 +26,22 @@
     {"id": "VC-CURV", "name": "顶点色曲率", "criterion": "p1–p99 跨度 ≥ 0.60", "measured": "p1=0.152941 p99=0.823529 span=0.670588", "pass": true},
     {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=92F4DA625A7B319E ser=92F4DA625A7B319E", "pass": true},
     {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=DD62FDA57ECC816C ser=DD62FDA57ECC816C", "pass": true},
-    {"id": "TILE-SEAM", "name": "分块接缝（2048² 生产配置）", "criterion": "相邻块重叠带 |Δ|max < 1e-4·range（halo 足够时应为 0）", "measured": "res=2048 tiles=4x4 halo=2 maxRatio=0.000E+00 maxDiff=0E+00 at=- ms=436", "pass": true},
+    {"id": "TILE-SEAM", "name": "分块接缝（2048² 生产配置）", "criterion": "相邻块重叠带 |Δ|max < 1e-4·range（halo 足够时应为 0）", "measured": "res=2048 tiles=4x4 halo=2 maxRatio=0.000E+00 maxDiff=0E+00 at=- ms=426", "pass": true},
     {"id": "SPLAT-HIRES", "name": "块 splat 取自 2048² 分块场", "criterion": "逐像素重算与 Compute 产出字节一致，且与 257² 版本存在差异（证明真换了源）", "measured": "block=(5,5) px=16384 mismatch=0 diffVsLo=9.306E+05 halo=2", "pass": true},
-    {"id": "TILE-EQ", "name": "分块 == 整场（逐位）", "criterion": "分块结果与整场同分辨率结果哈希一致（|Δ|max = 0）", "measured": "res=513 tiles=4x4 halo=18 whole=0B7F0205F68982E0 tiled=0B7F0205F68982E0 maxDiff=0E+00 at=- wholeMs=362 tiledMs=90", "pass": true},
+    {"id": "TILE-EQ", "name": "分块 == 整场（逐位）", "criterion": "分块结果与整场同分辨率结果哈希一致（|Δ|max = 0）", "measured": "res=513 tiles=4x4 halo=18 whole=0B7F0205F68982E0 tiled=0B7F0205F68982E0 maxDiff=0E+00 at=- wholeMs=354 tiledMs=116", "pass": true},
     {"id": "TILE-DET", "name": "分块确定性", "criterion": "分块并行哈希 == 分块串行哈希", "measured": "par=0B7F0205F68982E0 ser=0B7F0205F68982E0", "pass": true},
-    {"id": "TILE-SEAM-NEG", "name": "负控：halo 不足必须出现接缝", "criterion": "halo=1（远小于所需）时重叠带 |Δ|max > 1e-4·range", "measured": "res=513 halo=1 need=18 maxRatio=2.915E-01 maxDiff=2.58E-01 at=node#3@(382,102)", "pass": true}
+    {"id": "TILE-SEAM-NEG", "name": "负控：halo 不足必须出现接缝", "criterion": "halo=1（远小于所需）时重叠带 |Δ|max > 1e-4·range", "measured": "res=513 halo=1 need=18 maxRatio=2.915E-01 maxDiff=2.58E-01 at=node#3@(382,102)", "pass": true},
+    {"id": "NOISE-ISO", "name": "噪声各向同性（x/z/对角）", "criterion": "三向平均梯度 max/min ≤ 1.30（更大 = 条带/拉丝）且无 NaN/Inf", "measured": "gx=8.565E-02 gz=8.543E-02 gdiag=7.72E-02 ratio=1.109507 finite=True", "pass": true},
+    {"id": "NOISE-RANGE", "name": "噪声值域与对比度", "criterion": "全部落在 [0,1] 且 span ≥ 0.5（否则是常数场/饱和）", "measured": "min=0.046768 max=0.950517 span=0.903749", "pass": true},
+    {"id": "NOISE-LIB", "name": "噪声确由轮子产出（非旧自研 Fbm）", "criterion": "与 SiWorldSeed.Fbm 平均 |Δ| ≥ 0.05（证明真换了实现，不是没接线）", "measured": "meanAbsDiff=1.692E-01", "pass": true},
+    {"id": "NOISE-DET", "name": "噪声确定性（含线程内实例复用）", "criterion": "并行/串行两次求值哈希一致", "measured": "par=3FA3C9184B8087C0 ser=3FA3C9184B8087C0", "pass": true},
+    {"id": "THERMAL-MASS", "name": "热力侵蚀质量守恒", "criterion": "Σh 相对误差 ≤ 1e-4（只搬运不增减）", "measured": "sum0=3.29E+05 sum1=3.29E+05 relErr=0E+00", "pass": true},
+    {"id": "THERMAL-ANGLE", "name": "热力侵蚀削崖（休止角）", "criterion": "处理后最大落差 ≤ 原落差 60%（崖壁必须塌下去）", "measured": "maxDropBefore=10 maxDropAfter=2 talus=2", "pass": true},
+    {"id": "THERMAL-FLAT", "name": "负控：平地不得被搬运", "criterion": "平地（无超休止角落差）最大 |Δ| = 0", "measured": "maxDelta=0E+00", "pass": true},
+    {"id": "THERMAL-DET", "name": "热力侵蚀确定性", "criterion": "两次求值逐位相同", "measured": "a=7294C5F72A7AAFDF b=7294C5F72A7AAFDF", "pass": true},
+    {"id": "FLOW-NODE", "name": "河网节点（可被下游引用）", "criterion": "coverage(flow>0.6) ∈ [1%,15%] 且 max ≥ 0.9", "measured": "coverage=2.15% max=1", "pass": true},
+    {"id": "CARVE-DEPTH", "name": "河谷下切按流量", "criterion": "河道内下切 = depth(1.2) ± 0.01；河道外 = 0", "measured": "inRiver=8.8 outRiver=10 depth=1.2", "pass": true}
   ],
-  "passCount": 27, "failCount": 0,
+  "passCount": 37, "failCount": 0,
   "verdict": "PASS"
 }

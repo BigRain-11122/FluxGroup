@@ -14,7 +14,9 @@ namespace SiliconEarth.World
     {
         Const, Fbm, Ridged, Voronoi, Warp, Slope, Terrace, Remap,
         Add, Mul, Lerp, Clamp01, Blur, HeightMask, RadialMask,
-        Erosion, SelectHeight, SelectSlope, Curvature, Aspect, Input, RoadGrid
+        Erosion, SelectHeight, SelectSlope, Curvature, Aspect, Input, RoadGrid,
+        // 2026-12-09 新增：噪声地基（FastNoiseLite）+ 热力侵蚀 + 河网可引用节点
+        Simplex, Cellular, NoiseWarp, Thermal, Flow, Carve
     }
 
     [Serializable]
@@ -165,7 +167,9 @@ namespace SiliconEarth.World
             {
                 if (!need[i]) continue;
                 var nd = nodes[i];
-                if (nd.op == SiNodeOp.Erosion) continue;
+                // 整场算子（侵蚀/热力/河网）：分块模式下输出取自 coarse 整场结果，
+                // 上游不需要高分辨率——否则会把整条高度链按 2048² 拉满。
+                if (nd.op == SiNodeOp.Erosion || nd.op == SiNodeOp.Thermal || nd.op == SiNodeOp.Flow) continue;
                 if (nd.a >= 0) need[nd.a] = true;
                 if (nd.b >= 0) need[nd.b] = true;
                 if (nd.c >= 0) need[nd.c] = true;
@@ -197,6 +201,7 @@ namespace SiliconEarth.World
                 switch (n.op)
                 {
                     case SiNodeOp.Warp: off = Mathf.Max(off, Mathf.Max(n.p0 <= 0f ? 24f : n.p0, 31.7f)); break;
+                    case SiNodeOp.NoiseWarp: off = Mathf.Max(off, n.p1 <= 0f ? 24f : n.p1); break;
                     case SiNodeOp.Slope:
                     case SiNodeOp.Curvature:
                     case SiNodeOp.Aspect: off = Mathf.Max(off, n.p0 <= 0f ? 2f : n.p0); break;
@@ -442,10 +447,12 @@ namespace SiliconEarth.World
         {
             var n = nodes[i];
             // 整场算子（不能分块）：侵蚀。分块模式下按 coarse 整场结果双线性取样。
-            if (n.op == SiNodeOp.Erosion)
+            if (n.op == SiNodeOp.Erosion || n.op == SiNodeOp.Thermal || n.op == SiNodeOp.Flow)
             {
                 if (coarse != null) return ResampleFrom(coarse[i], res, meters, gx0, gz0, globalRes, cell);
-                return EvalErosionNode(n, res, meters, f);
+                if (n.op == SiNodeOp.Erosion) return EvalErosionNode(n, res, meters, f);
+                if (n.op == SiNodeOp.Thermal) return EvalThermalNode(n, res, meters, f);
+                return EvalFlowNode(n, res, meters, f);
             }
             if (n.op == SiNodeOp.Blur) return EvalBlurNode(n, res, meters, f, gx0, gz0, globalRes, cell);
             var outF = new SiField(res, meters, gx0, gz0, globalRes, cell);
@@ -474,6 +481,73 @@ namespace SiliconEarth.World
             SiParallel.For2D(res, res, (x, z) =>
                 o.Data[z * res + x] = src.Sample((gx0 + x) * cell, (gz0 + z) * cell));
             return o;
+        }
+
+        // ---------------------------------------------------------------- 热力侵蚀（2026-12-09）
+        /// <summary>热力侵蚀（崖壁崩塌）：坡度超过休止角的那部分物质搬到最低邻格。
+        /// 为什么必须有：水力侵蚀只搬"被水带走的"，陡崖本身会一直立着；热力侵蚀才生成崖底碎石坡。
+        /// 确定性：双缓冲（只读 cur、只写 delta）→ 与遍历顺序/线程数无关。
+        /// p0 = 休止角（米/格，0 = 取 0.5×格距）、p1 = 迭代次数（默认 12）、p2 = 搬运率（默认 0.5）。</summary>
+        private SiField EvalThermalNode(SiNode n, int res, float meters, SiField[] f)
+        {
+            var src = f[n.a >= 0 ? n.a : 0];
+            var outF = new SiField(res, meters);
+            System.Array.Copy(src.Data, outF.Data, outF.Data.Length);
+            float cell = meters / Mathf.Max(1, res - 1);
+            float talus = n.p0 <= 0f ? 0.5f * cell : n.p0;
+            int iters = Mathf.Clamp(n.p1 <= 0f ? 12 : (int)n.p1, 1, 200);
+            float rate = Mathf.Clamp01(n.p2 <= 0f ? 0.5f : n.p2);
+            ThermalErode(outF, talus, iters, rate);
+            return outF;
+        }
+
+        /// <summary>热力侵蚀核心。talusMeters = 相邻格允许的最大高差（米）。只搬运不增减 → 质量守恒。</summary>
+        public static void ThermalErode(SiField h, float talusMeters, int iterations, float rate)
+        {
+            int res = h.Res, n = res * res;
+            var cur = h.Data;
+            var delta = new float[n];
+            float cap = Mathf.Clamp(rate, 0f, 0.5f);
+            for (int it = 0; it < iterations; it++)
+            {
+                System.Array.Clear(delta, 0, n);
+                for (int z = 0; z < res; z++)
+                    for (int x = 0; x < res; x++)
+                    {
+                        int i = z * res + x;
+                        float hi = cur[i];
+                        float worst = 0f; int wi = -1;
+                        for (int dz = -1; dz <= 1; dz++)
+                            for (int dx = -1; dx <= 1; dx++)
+                            {
+                                if (dx == 0 && dz == 0) continue;
+                                int nx = x + dx, nz = z + dz;
+                                if (nx < 0 || nz < 0 || nx >= res || nz >= res) continue;
+                                int ni = nz * res + nx;
+                                // 对角方向允许落差按 √2 放大（等坡度，不是等高差）
+                                float allow = talusMeters * ((dx != 0 && dz != 0) ? 1.41421356f : 1f);
+                                float drop = hi - cur[ni] - allow;
+                                if (drop > worst) { worst = drop; wi = ni; }
+                            }
+                        if (wi < 0) continue;
+                        float move = worst * cap;
+                        delta[i] -= move; delta[wi] += move;
+                    }
+                for (int i = 0; i < n; i++) cur[i] += delta[i];
+            }
+        }
+
+        // ---------------------------------------------------------------- 河网可引用节点（2026-12-09）
+        /// <summary>河网节点：priority-flood 填洼 + D8 汇流 → 河网掩膜（0..1）。
+        /// 与 Erosion 内部同一套 FlowAccumulate，但这里的结果可被下游（Carve / 材质 / splat）引用。
+        /// p0 = 河网起始汇水面积占比（0 = DefaultChannelAreaFrac）。</summary>
+        private SiField EvalFlowNode(SiNode n, int res, float meters, SiField[] f)
+        {
+            var src = f[n.a >= 0 ? n.a : 0];
+            var flow = new SiField(res, meters);
+            FlowAccumulate(src, flow, n.p0 > 0f ? n.p0 : DefaultChannelAreaFrac);
+            LastFlow = flow;
+            return flow;
         }
 
         private float Op(SiNode n, float x, float z, int idx, SiField[] f)
@@ -553,6 +627,32 @@ namespace SiliconEarth.World
                     { float s = f[n.c >= 0 ? n.c : n.a].Sample(x, z); return SmoothFall(s, n.p0, n.p1, Mathf.Max(0.001f, n.p2 <= 0f ? 0.02f : n.p2)); }
                 case SiNodeOp.RadialMask:
                     { float cx = n.p0, cz = n.p1, r = Mathf.Max(0.001f, n.p2); float d = Mathf.Sqrt((x - cx) * (x - cx) + (z - cz) * (z - cz)); return 1f - Mathf.Clamp01(d / r); }
+                // ---- 2026-12-09：噪声地基（FastNoiseLite，MIT）----
+                case SiNodeOp.Simplex:
+                    return SiNoise.Simplex(x, z, n.p0 <= 0f ? 0.02f : n.p0,
+                                           (int)(seed ^ (uint)(idx * 2654435761u)),
+                                           (int)n.p1, (int)n.p2);
+                case SiNodeOp.Cellular:
+                    return SiNoise.Cellular(x, z, n.p0 <= 0f ? 0.05f : n.p0,
+                                            (int)(seed ^ (uint)(idx * 2654435761u)), (int)n.p1);
+                case SiNodeOp.NoiseWarp:
+                    {
+                        float amp = n.p1 <= 0f ? 24f : n.p1;
+                        SiNoise.WarpOffset(x, z, n.p0 <= 0f ? 0.02f : n.p0,
+                                           (int)(seed ^ (uint)(idx * 2654435761u)), amp,
+                                           out float wdx, out float wdz);
+                        if (n.a < 0) return Mathf.Clamp01(wdx / (2f * amp) + 0.5f);
+                        return f[n.a].Sample(x + wdx, z + wdz);
+                    }
+                case SiNodeOp.Carve:
+                    {
+                        // 河谷下切：h − depth · smoothstep(lo, hi, flow)
+                        float fl = Mathf.Clamp01(f[n.b].Sample(x, z));
+                        float lo = n.p1 <= 0f ? 0.35f : n.p1;
+                        float hi = n.p2 <= 0f ? 0.85f : n.p2;
+                        float w = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(lo, hi, fl));
+                        return f[n.a].Sample(x, z) - (n.p0 <= 0f ? 1.2f : n.p0) * w;
+                    }
                 default: return 0f;
             }
         }
