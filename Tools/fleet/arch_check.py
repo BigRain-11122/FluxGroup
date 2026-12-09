@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """arch_check · 全集团分层架构机检（2026-12-09）
 
-判据：①每个子公司至少 3 层、每层至少 1 模块；②模块路径必须真实存在；
+判据：①每个子公司至少 3 层、每层至少 1 模块；②模块路径必须真实存在
+      （子公司是独立子仓、本机没克隆时，路径无从机检 → 记警不记错，否则新机 clone 后闸必红）；
       ③同一子公司内路径不重叠；④跨子公司路径不重叠；⑤LINES-v1.json 的 org 子公司必须全部登记；
       ⑥线 1 的模块数必须与 silicon-earth/modules 实际一致。
 正身：cph4/fleet/ARCHITECTURE-v1.json
@@ -22,6 +23,15 @@ def norm(p):
 def overlap(a, b):
     a, b = norm(a), norm(b)
     return bool(a and b) and (a == b or a.startswith(b + "/") or b.startswith(a + "/"))
+
+
+def provisioned(root, sub):
+    """子公司是否在盘上就位。quant/media/gaming/life 等是独立子仓，
+    没克隆时整棵树不存在——此时路径实存无从机检，只能记警。"""
+    dirs = sub.get("dirs") or []
+    if not dirs:
+        return True
+    return any(os.path.isdir(os.path.join(root, norm(d).replace("/", os.sep))) for d in dirs)
 
 
 def load_json(p):
@@ -58,6 +68,10 @@ def check(arch, lines, root):
     for s in subs:
         name = s.get("name_cn") or "?"
         layers = s.get("layers") or []
+        ready = provisioned(root, s)
+        if not ready:
+            warns.append("%s: 子仓未就位（%s 都不在盘上）→ 跳过路径实存检查"
+                         % (name, ",".join(s.get("dirs") or [])))
         if len(layers) < MIN_LAYERS:
             errs.append("%s: 只有 %d 层（至少 %d 层）" % (name, len(layers), MIN_LAYERS))
         ids = [l.get("layer") for l in layers]
@@ -77,7 +91,7 @@ def check(arch, lines, root):
                 if not paths:
                     errs.append("%s/%s: 模块 %s 没写 paths" % (name, lay.get("layer"), mid))
                 for p in paths:
-                    if not os.path.exists(os.path.join(root, norm(p).replace("/", os.sep))):
+                    if ready and not os.path.exists(os.path.join(root, norm(p).replace("/", os.sep))):
                         errs.append("%s: 模块 %s 的路径不存在 %s" % (name, mid, p))
                     all_paths.append((name, p))
         # 子公司内重叠（只看本子公司，避免跨子公司重复报）
@@ -124,6 +138,22 @@ def selftest():
     e, _ = check(good, LINES, tmp)
     expect("空路径必红", any("没写 paths" in x for x in e))
     expect("层数不足不报（3 层）", not any("至少" in x for x in e))
+
+    # 负控：独立子仓没克隆 → 路径无从机检，只能记警；子仓在盘但路径缺 → 必须红
+    gone = {"lines": [{"id": "B", "subsidiaries": [{"name_cn": "G", "dirs": ["nogit"],
+            "layers": [{"layer": "L0", "modules": [{"id": "x", "paths": ["nogit/missing"]}]},
+                       {"layer": "L1", "modules": [{"id": "y", "paths": ["nogit/y"]}]},
+                       {"layer": "L2", "modules": [{"id": "z", "paths": ["nogit/z"]}]}]}]}]}
+    e2, w2 = check(gone, LINES, tmp)
+    expect("子仓未就位 → 不判路径不存在", not any("路径不存在" in x for x in e2))
+    expect("子仓未就位 → 必须留告警", any("未就位" in x for x in w2))
+    os.makedirs(os.path.join(tmp, "half"))
+    part = {"lines": [{"id": "B", "subsidiaries": [{"name_cn": "P", "dirs": ["half"],
+            "layers": [{"layer": "L0", "modules": [{"id": "x", "paths": ["half/nope"]}]},
+                       {"layer": "L1", "modules": [{"id": "y", "paths": ["half"]}]},
+                       {"layer": "L2", "modules": [{"id": "z", "paths": ["half/z"]}]}]}]}]}
+    e3, _ = check(part, LINES, tmp)
+    expect("子仓就位但路径缺 → 必须红", any("路径不存在" in x for x in e3))
     print("SELFTEST " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 2
 
