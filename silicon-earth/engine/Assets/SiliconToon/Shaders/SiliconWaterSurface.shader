@@ -13,6 +13,8 @@ Shader "SiliconToon/WaterSurface"
         _SiSurfDepthRange("Depth Range (m)", Float) = 6
         _SiSurfFoamWidth("Foam Width (m)", Float) = 0.6
         _SiSurfFoamBands("Foam Bands", Range(1,4)) = 2
+        _SiRefractionStrength("Refraction Strength", Range(0,1)) = 0.12
+        _SiRefractionScale("Refraction Scale", Float) = 0.35
         _SiSurfNoiseScale("Foam Noise Scale", Float) = 2
         _SiSurfFresnelPower("Fresnel Power", Float) = 3
         _SiSurfFresnelBands("Fresnel Bands", Range(1,4)) = 2
@@ -48,6 +50,7 @@ Shader "SiliconToon/WaterSurface"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             #include "Includes/SiliconToonCore.hlsl"
             #include "Includes/SiliconWaterCore.hlsl"
 
@@ -56,6 +59,7 @@ Shader "SiliconToon/WaterSurface"
                 float _SiSurfDepthRange; float _SiSurfFoamWidth; half _SiSurfFoamBands;
                 float _SiSurfNoiseScale; float _SiSurfFresnelPower; half _SiSurfFresnelBands;
                 half _SiSurfGlintBands; half _SiSurfOpacity; half _SiSurfRippleStrength;
+            half _SiRefractionStrength; float _SiRefractionScale;
                 half _SiUseVertexMask;
                 half _Cull;
             CBUFFER_END
@@ -185,6 +189,18 @@ Shader "SiliconToon/WaterSurface"
                 half foamWidth = _SiSurfFoamWidth * (1 + rain * 0.6) * maskFoam;
                 half foam = SiliconWaterFoam(depthDiff, noise, foamWidth, _SiSurfFoamBands);
                 col = lerp(col, _SiSurfFoam.rgb, foam * 0.75);
+
+                // ---- 折射（净室实现）：屏幕 UV 用波形法线 xz 偏移；浅水强、深水弱、泡沫处不折 ----
+                // 走 URP 的 _CameraOpaqueTexture（PC_Medium.asset 已 m_RequireOpaqueTexture=1），不用 GrabPass。
+                half refrW = _SiRefractionStrength * (1.0h - depth01) * (1.0h - foam);
+                if (refrW > 0.002h)
+                {
+                    float2 refrUV = uv + normalWS.xz * (refrW * _SiRefractionScale);
+                    // 前景拒绝：偏移后若采到比水面更近的深度，说明偏移穿到水上物体，退回原 UV
+                    float refrDepth = LinearEyeDepth(SampleSceneDepth(saturate(refrUV)), _ZBufferParams);
+                    if (refrDepth < surfaceLinear) refrUV = uv;
+                    col = lerp(col, SampleSceneColor(saturate(refrUV)), refrW);
+                }
 
                 half fres = SiliconWaterFresnel(normalWS, viewDir, max(0.1, _SiSurfFresnelPower), _SiSurfFresnelBands);
                 col = lerp(col, lerp(_SiSurfMid.rgb, half3(0.45,0.62,0.72), 0.5), fres * 0.35);
