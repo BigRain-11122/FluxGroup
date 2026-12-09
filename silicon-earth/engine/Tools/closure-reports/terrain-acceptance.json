@@ -1,6 +1,6 @@
 {
   "gate": "SiTerrainAcceptance",
-  "generatedAt": "2026-12-09T23:48:54+08:00",
+  "generatedAt": "2026-12-09T23:53:44+08:00",
   "unity": "2022.3.62t19",
   "graph": {"source": "json:Assets/Art/StylizedTerrain/Graphs/map01.graph.json", "nodes": 22, "seed": 1592594953, "amplitude": 1.8, "heightOut": 3, "grassOut": -1, "soilOut": 17, "rockOut": 11, "litterOut": 14},
   "items": [
@@ -26,9 +26,9 @@
     {"id": "VC-CURV", "name": "顶点色曲率", "criterion": "p1–p99 跨度 ≥ 0.60", "measured": "p1=0.152941 p99=0.823529 span=0.670588", "pass": true},
     {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=92F4DA625A7B319E ser=92F4DA625A7B319E", "pass": true},
     {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=DD62FDA57ECC816C ser=DD62FDA57ECC816C", "pass": true},
-    {"id": "TILE-SEAM", "name": "分块接缝（2048² 生产配置）", "criterion": "相邻块重叠带 |Δ|max < 1e-4·range（halo 足够时应为 0）", "measured": "res=2048 tiles=4x4 halo=2 maxRatio=0.000E+00 maxDiff=0E+00 at=- ms=537", "pass": true},
+    {"id": "TILE-SEAM", "name": "分块接缝（2048² 生产配置）", "criterion": "相邻块重叠带 |Δ|max < 1e-4·range（halo 足够时应为 0）", "measured": "res=2048 tiles=4x4 halo=2 maxRatio=0.000E+00 maxDiff=0E+00 at=- ms=473", "pass": true},
     {"id": "SPLAT-HIRES", "name": "块 splat 取自 2048² 分块场", "criterion": "逐像素重算与 Compute 产出字节一致，且与 257² 版本存在差异（证明真换了源）", "measured": "block=(5,5) px=16384 mismatch=0 diffVsLo=9.306E+05 halo=2", "pass": true},
-    {"id": "TILE-EQ", "name": "分块 == 整场（逐位）", "criterion": "分块结果与整场同分辨率结果哈希一致（|Δ|max = 0）", "measured": "res=513 tiles=4x4 halo=18 whole=0B7F0205F68982E0 tiled=0B7F0205F68982E0 maxDiff=0E+00 at=- wholeMs=412 tiledMs=149", "pass": true},
+    {"id": "TILE-EQ", "name": "分块 == 整场（逐位）", "criterion": "分块结果与整场同分辨率结果哈希一致（|Δ|max = 0）", "measured": "res=513 tiles=4x4 halo=18 whole=0B7F0205F68982E0 tiled=0B7F0205F68982E0 maxDiff=0E+00 at=- wholeMs=375 tiledMs=127", "pass": true},
     {"id": "TILE-DET", "name": "分块确定性", "criterion": "分块并行哈希 == 分块串行哈希", "measured": "par=0B7F0205F68982E0 ser=0B7F0205F68982E0", "pass": true},
     {"id": "TILE-SEAM-NEG", "name": "负控：halo 不足必须出现接缝", "criterion": "halo=1（远小于所需）时重叠带 |Δ|max > 1e-4·range", "measured": "res=513 halo=1 need=18 maxRatio=2.915E-01 maxDiff=2.58E-01 at=node#3@(382,102)", "pass": true},
     {"id": "NOISE-ISO", "name": "噪声各向同性（x/z/对角）", "criterion": "三向平均梯度 max/min ≤ 1.30（更大 = 条带/拉丝）且无 NaN/Inf", "measured": "gx=8.565E-02 gz=8.543E-02 gdiag=7.72E-02 ratio=1.109507 finite=True", "pass": true},
@@ -45,8 +45,14 @@
     {"id": "MAT-PACK", "name": "通道打包（12 采样 → 4 采样）", "criterion": "逐通道 AO/Rough/Height 采样数 = 0；打包遮罩采样数 = 4；且 _SI_Q_MED/_SI_Q_LOW 三档在", "measured": "direct=0 packed=4 tiers=True", "pass": true},
     {"id": "STEEP-UV", "name": "陡坡侧投影（主轴选择，零额外采样）", "criterion": "shader 声明 _SiSteepUV，且按 |n| 主轴在 ZY/XY 之间切换采样 UV", "measured": "prop=True sel=True", "pass": true},
     {"id": "TEX-BUDGET", "name": "地形贴图显存（importer 实测压缩 + 预算）", "criterion": "12 张 maxSize≤1024 / mipmap / CompressedHQ 全部生效，且估算 ≤64MB", "measured": "textures=12 bad=0 estMB=16.1", "pass": true},
-    {"id": "TIER-PICK", "name": "低配自动降档（纯函数分档）", "criterion": "1GB/2核→LOW(2)；4GB/6核→MED(1)；8GB/16核→HIGH(0)；移动端封顶 MED(1)", "measured": "low=2 mid=1 high=0 mob=1/1", "pass": true}
+    {"id": "TIER-PICK", "name": "低配自动降档（纯函数分档）", "criterion": "1GB/2核→LOW(2)；4GB/6核→MED(1)；8GB/16核→HIGH(0)；移动端封顶 MED(1)", "measured": "low=2 mid=1 high=0 mob=1/1", "pass": true},
+    {"id": "BRUSH-RAISE", "name": "抬升笔刷：中心抬升 / 圈外为 0 / 径向对称", "criterion": "center>0；圈外=0；左右对称 |Δ| ≤ 1e-6", "measured": "touched=793 center=4 outside=0E+00 L=1.485352 R=1.485352", "pass": true},
+    {"id": "BRUSH-CANCEL", "name": "抬升 / 压低互逆", "criterion": "同参数抬升再压低，残差 = 0", "measured": "maxResid=0E+00", "pass": true},
+    {"id": "BRUSH-SMOOTH", "name": "平滑笔刷：尖峰降、邻居升", "criterion": "center 下降且 c+1 上升", "measured": "center=0 nbBefore=0 nbAfter=2.45025", "pass": true},
+    {"id": "BRUSH-DET", "name": "笔刷确定性", "criterion": "同参数两次结果逐位相同", "measured": "same=True", "pass": true},
+    {"id": "SCULPT-IO", "name": "雕刻存档往返（JSON + base64）", "criterion": "res/meters/逐元素全部一致", "measured": "res=8 meters=64 n=8", "pass": true},
+    {"id": "UX-STRUCT", "name": "地形工作室 UX 结构", "criterion": "≥2 菜单入口 + Undo 注册 + [ ] 与 1–6 快捷键 + 笔刷按钮表 + 常驻提示", "measured": "menus=2 undo=True keys=True brushes=True hint=True", "pass": true}
   ],
-  "passCount": 42, "failCount": 0,
+  "passCount": 48, "failCount": 0,
   "verdict": "PASS"
 }

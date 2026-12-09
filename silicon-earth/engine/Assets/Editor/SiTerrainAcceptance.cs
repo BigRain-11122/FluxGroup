@@ -99,6 +99,7 @@ namespace SiliconEarth.EditorTools
             CheckTiled(graph, fields);
             CheckAdvanced(graph, fields);
             CheckMaterialPBR();
+            CheckSculptUx();
 
             int pass = 0, fail = 0;
             foreach (var it in Items) { if (it.Pass) pass++; else fail++; }
@@ -910,6 +911,79 @@ namespace SiliconEarth.EditorTools
                 "1GB/2核→LOW(2)；4GB/6核→MED(1)；8GB/16核→HIGH(0)；移动端封顶 MED(1)",
                 "low=" + t0 + " mid=" + t1 + " high=" + t2 + " mob=" + t3 + "/" + t4,
                 t0 == 2 && t1 == 1 && t2 == 0 && t3 == 1 && t4 == 1);
+        }
+
+        /// <summary>⑬ 地形工作室 UX + 笔刷内核（2026-12-09）。六条：
+        /// 笔刷数学（抬升/互逆/平滑/确定性）、存档往返、窗口结构不变量。
+        /// 为什么机检数学：笔刷手感可以调，但"对称/互逆/确定"是硬契约，坏了用户会看到地形歪。</summary>
+        private static void CheckSculptUx()
+        {
+            const int res = 129; const float meters = 512f;
+            const float cx = meters * 0.5f, cz = meters * 0.5f;
+            int c = (res / 2) * res + (res / 2);
+
+            var d = new float[res * res];
+            int touched = SiSculptBrush.Apply(d, res, meters, SiBrushType.Raise, cx, cz, 64f, 1f, null);
+            float outside = d[res * (res / 2) + 5];
+            float left = d[res * (res / 2) + (res / 2 - 10)];
+            float right = d[res * (res / 2) + (res / 2 + 10)];
+            Add("BRUSH-RAISE", "抬升笔刷：中心抬升 / 圈外为 0 / 径向对称",
+                "center>0；圈外=0；左右对称 |Δ| ≤ 1e-6",
+                "touched=" + touched + " center=" + F(d[c]) + " outside=" + E(outside)
+                + " L=" + F(left) + " R=" + F(right),
+                d[c] > 0f && outside == 0f && Mathf.Abs(left - right) <= 1e-6f);
+
+            var d2 = new float[res * res];
+            SiSculptBrush.Apply(d2, res, meters, SiBrushType.Raise, cx, cz, 64f, 1f, null);
+            SiSculptBrush.Apply(d2, res, meters, SiBrushType.Lower, cx, cz, 64f, 1f, null);
+            float resid = 0f;
+            for (int i = 0; i < d2.Length; i++) resid = Mathf.Max(resid, Mathf.Abs(d2[i]));
+            Add("BRUSH-CANCEL", "抬升 / 压低互逆", "同参数抬升再压低，残差 = 0",
+                "maxResid=" + E(resid), resid <= 1e-6f);
+
+            var d3 = new float[res * res];
+            d3[c] = 10f;
+            var scratch = new float[res * res];
+            float nbBefore = d3[c + 1];
+            SiSculptBrush.Apply(d3, res, meters, SiBrushType.Smooth, cx, cz, 40f, 1f, scratch);
+            Add("BRUSH-SMOOTH", "平滑笔刷：尖峰降、邻居升", "center 下降且 c+1 上升",
+                "center=" + F(d3[c]) + " nbBefore=" + F(nbBefore) + " nbAfter=" + F(d3[c + 1]),
+                d3[c] < 10f && d3[c + 1] > nbBefore);
+
+            var a1 = new float[res * res]; var a2 = new float[res * res];
+            SiSculptBrush.Apply(a1, res, meters, SiBrushType.Noise, meters * 0.4f, meters * 0.6f, 50f, 0.7f, null);
+            SiSculptBrush.Apply(a2, res, meters, SiBrushType.Noise, meters * 0.4f, meters * 0.6f, 50f, 0.7f, null);
+            bool same = true;
+            for (int i = 0; i < a1.Length; i++) if (a1[i] != a2[i]) { same = false; break; }
+            Add("BRUSH-DET", "笔刷确定性", "同参数两次结果逐位相同", "same=" + same, same);
+
+            // 存档往返（生成器走的就是 ParseJson 这条路）
+            var src = new float[] { 0f, 1.5f, -2.25f, 3.75f, 0.5f, -0.125f, 8f, -8f };
+            var bytes = new byte[src.Length * 4];
+            Buffer.BlockCopy(src, 0, bytes, 0, bytes.Length);
+            string json = "{\"res\":8,\"meters\":64,\"delta\":\"" + Convert.ToBase64String(bytes) + "\"}";
+            SiTerrainSculpt.ParseJson(json, out int pres, out float pmeters, out float[] pdelta);
+            bool ioOk = pres == 8 && Mathf.Abs(pmeters - 64f) < 1e-4f && pdelta != null && pdelta.Length == src.Length;
+            if (ioOk) for (int i = 0; i < src.Length; i++) if (pdelta[i] != src[i]) { ioOk = false; break; }
+            Add("SCULPT-IO", "雕刻存档往返（JSON + base64）", "res/meters/逐元素全部一致",
+                "res=" + pres + " meters=" + F(pmeters) + " n=" + (pdelta == null ? 0 : pdelta.Length), ioOk);
+
+            const string studioPath = "Assets/Editor/SiTerrainStudio.cs";
+            if (!File.Exists(studioPath))
+            {
+                Add("UX-STRUCT", "地形工作室 UX 结构", "窗口脚本存在", "missing", false);
+                return;
+            }
+            string s2 = File.ReadAllText(studioPath);
+            int menus = System.Text.RegularExpressions.Regex.Matches(s2, @"\[MenuItem\(").Count;
+            bool undo = s2.Contains("Undo.RegisterCompleteObjectUndo");
+            bool keys = s2.Contains("KeyCode.LeftBracket") && s2.Contains("KeyCode.Alpha1");
+            bool brushes = s2.Contains("SiSculptBrush.Names");
+            bool hint = s2.Contains("HelpBox");
+            Add("UX-STRUCT", "地形工作室 UX 结构",
+                "≥2 菜单入口 + Undo 注册 + [ ] 与 1–6 快捷键 + 笔刷按钮表 + 常驻提示",
+                "menus=" + menus + " undo=" + undo + " keys=" + keys + " brushes=" + brushes + " hint=" + hint,
+                menus >= 2 && undo && keys && brushes && hint);
         }
 
         private static void Add(string id, string name, string criterion, string measured, bool pass)

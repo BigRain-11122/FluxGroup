@@ -151,6 +151,35 @@ namespace SiliconEarth.EditorTools
             }
 
             var fields = graph.Evaluate(257, SiMapLayout.MapMeters);
+
+            // ---- UGC 雕刻层（基底 + 覆盖，非破坏）----
+            // 用户在地形工作室里刷出来的高度偏移存在 JSON 里，这里叠加到高度场：
+            // 几何、splat 坡度、法线、碰撞全部自动跟随，不需要各自改一遍。
+            const string sculptPath = "Assets/Art/StylizedTerrain/Generated/Sculpt/map01_sculpt.json";
+            if (System.IO.File.Exists(sculptPath))
+            {
+                SiTerrainSculpt.ParseJson(System.IO.File.ReadAllText(sculptPath),
+                                          out int sres, out float smeters, out float[] sdelta);
+                var hf = fields[graph.heightOut];
+                float cell = SiSculptBrush.Cell(sres, smeters);
+                float maxAbs = 0f;
+                for (int z = 0; z < hf.Res; z++)
+                    for (int x = 0; x < hf.Res; x++)
+                    {
+                        float wx = x * hf.Cell, wz = z * hf.Cell;
+                        float fx = Mathf.Clamp(wx / cell, 0f, sres - 1.001f);
+                        float fz = Mathf.Clamp(wz / cell, 0f, sres - 1.001f);
+                        int gx0 = (int)fx, gz0 = (int)fz;
+                        int gx1 = Mathf.Min(gx0 + 1, sres - 1), gz1 = Mathf.Min(gz0 + 1, sres - 1);
+                        float tx = fx - gx0, tz = fz - gz0;
+                        float a = sdelta[gz0 * sres + gx0], b = sdelta[gz0 * sres + gx1];
+                        float cc = sdelta[gz1 * sres + gx0], dd = sdelta[gz1 * sres + gx1];
+                        float v = Mathf.Lerp(Mathf.Lerp(a, b, tx), Mathf.Lerp(cc, dd, tx), tz);
+                        hf.Data[z * hf.Res + x] += v;
+                        float av = Mathf.Abs(v); if (av > maxAbs) maxAbs = av;
+                    }
+                Debug.Log("[SIBLOCK] sculpt applied res=" + sres + " maxAbs=" + maxAbs.ToString("0.###") + "m");
+            }
             // splat 三通道走 2048² 分块 + halo（0.5m/px = 图集分辨率）。
             // 为什么：257²（4m/样本）双线性放大到 2048² 图集，路面/路缘边界是 4m 宽的糊边，
             // 图集分辨率形同虚设。几何仍用 257²（顶点 2m 一格，高分辨率对几何无意义）。
