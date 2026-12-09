@@ -30,7 +30,7 @@
 | `silicon-earth/tools/slices.py --check` | 片间不重叠 / 不越界 / 不漏覆盖 | 0 错 0 警 |
 | `silicon-earth/tools/plan_check.py --check` | 写集互斥 / 在飞 ≤4 / 同机单飞 / 依赖无环 | 通过（19 模块 · 在飞 1/4 · 5 机器） |
 | `silicon-earth/tools/world_health.py --check` | people>0 且 events=0 必红；关系缺失/流断裂告警 | 通过（人 13977 · 事件 958） |
-| `Tools/fleet/arch_check.py --check` | 层数≥3 / 写集非空 / 路径实存 / 同跨子公司不重叠 / 线 A 模块数与磁盘一致 | 0 错 0 警 |
+| `Tools/fleet/arch_check.py --check` | 层数≥3 / 写集非空 / 路径实存（默认记警，`--strict-paths` 判错）/ 同跨子公司不重叠 / 线 A 模块数与磁盘一致 | 本地 0 错 0 警；干净快照 0 错 18 警（子仓未克隆） |
 | `Tools/fleet/doc_map.py --check` | 文档路径实存 / 类别合法 / 每模块唯一归属机器 | 0 错 0 警 |
 
 **接电**：以上六道 + 命名闸 + 体积闸 + 冲突闸 + 路径闸 + 顶层闸，全部由 `Tools/hooks/pre-commit` 执行；python 缺失时**显式 SKIP 并告警**（不静默放行）。

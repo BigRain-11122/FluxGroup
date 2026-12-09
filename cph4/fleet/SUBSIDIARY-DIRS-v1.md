@@ -45,7 +45,10 @@
 ```bash
 python Tools/fleet/subsidiary_dirs.py            # 一屏：各子公司槽位映射
 python Tools/fleet/subsidiary_dirs.py --check    # rc：0 通过 / 2 有错
-python Tools/fleet/subsidiary_dirs.py --selftest # 负控：缺 README 必红、补上转绿、声明不存在路径必红
+python Tools/fleet/subsidiary_dirs.py --check --strict-paths  # 槽位路径不在盘上也判错（配齐了的机器/发布前用）
+python Tools/fleet/subsidiary_dirs.py --selftest # 负控：缺 README 必红、补上转绿、路径缺默认记警 / --strict-paths 必红
+> 默认记警的理由：金融/游戏的槽位落在独立子仓（`quant/bigmoney`、`gaming/MiniGame`…），
+> 自媒体的 `media/` 是本地不入库目录——别的机器 clone 后本就不在，强判等于让所有新机红。
 ```
 
 判据：子公司根存在 + 有 README + 声明的槽位路径真实存在。

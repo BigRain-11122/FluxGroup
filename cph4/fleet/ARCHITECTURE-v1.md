@@ -117,6 +117,7 @@
 `bash`
 python Tools/fleet/arch_check.py            # 一屏：线 → 子公司 → 层/单元
 python Tools/fleet/arch_check.py --check    # rc 0 / 2
-python Tools/fleet/arch_check.py --selftest # 负控
+python Tools/fleet/arch_check.py --check --strict-paths  # 路径不在盘上也判错（配齐了的机器/发布前用）
+python Tools/fleet/arch_check.py --selftest # 负控：空写集必红 / 路径缺默认记警 / --strict-paths 必红
 python silicon-earth/tools/module_map.py --check  # 线 A 模块分层
 ``
