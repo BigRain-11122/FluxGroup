@@ -25,5 +25,7 @@
   ],
   "reads": [
     "modules/m-r1-intake/data/raw.jsonl"
-  ]
+  ],
+  "layer": "L3",
+  "layer_name": "内容生产"
 }

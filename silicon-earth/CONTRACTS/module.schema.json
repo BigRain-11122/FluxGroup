@@ -1,27 +1,155 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "silicon-earth/module.schema.json",
-  "version": "1.0",
+  "version": "1.1",
   "description": "每个模块的 module.json 必须符合本契约。validate 会强制检查。",
   "type": "object",
-  "required": ["id", "name", "domain", "status", "owner", "duty", "inputs", "outputs", "contracts", "run", "verify", "forbidden", "next"],
+  "required": [
+    "id",
+    "name",
+    "domain",
+    "status",
+    "owner",
+    "duty",
+    "inputs",
+    "outputs",
+    "contracts",
+    "run",
+    "verify",
+    "forbidden",
+    "next"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string", "pattern": "^m-[a-z0-9]+-[a-z0-9]+$"},
-    "name": {"type": "string", "minLength": 1},
-    "domain": {"type": "string", "enum": ["平台", "世界", "人", "镜", "表现", "生意"]},
-    "status": {"type": "string", "enum": ["empty", "building", "usable", "stable"]},
-    "owner": {"type": "string", "minLength": 1},
-    "duty": {"type": "string", "minLength": 1},
-    "inputs": {"type": "string"},
-    "outputs": {"type": "string"},
-    "contracts": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-    "run": {"type": "string"},
-    "verify": {"type": "string"},
-    "forbidden": {"type": "string", "minLength": 1},
-    "next": {"type": "string", "minLength": 1},
-    "writes": {"type": "array", "items": {"type": "string"}, "description": "本模块独占写入的文件路径，相对仓库根"},
-    "reads": {"type": "array", "items": {"type": "string"}, "description": "本模块只读的文件路径"}
+    "id": {
+      "type": "string",
+      "pattern": "^m-[a-z0-9]+-[a-z0-9]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "平台",
+        "世界",
+        "人",
+        "镜",
+        "表现",
+        "生意"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "empty",
+        "building",
+        "usable",
+        "stable"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "string"
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "run": {
+      "type": "string"
+    },
+    "verify": {
+      "type": "string"
+    },
+    "forbidden": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next": {
+      "type": "string",
+      "minLength": 1
+    },
+    "writes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "本模块独占写入的文件路径，相对仓库根"
+    },
+    "reads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "本模块只读的文件路径"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "description": "架构层（ARCHITECTURE-MODULES-v1.md）：L0 契约 / L1 世界内核 / L2 居民与交互 / L3 内容生产 / L4 世界装配 / L5 服务与验收 / L6 商业"
+    },
+    "layer_name": {
+      "type": "string",
+      "description": "层中文名，必须与 layer 对应"
+    },
+    "slices": {
+      "type": "array",
+      "description": "模块内并行切片：一片一个 owner，paths 互不相交且并集等于 writes",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "paths"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
   },
-  "rule": "status 非 empty 时，run 与 verify 都不得为空。"
+  "rule": "status 非 empty 时，run 与 verify 都不得为空。",
+  "changelog": [
+    {
+      "version": "1.1",
+      "date": "2026-12-09",
+      "change": "新增 layer / layer_name / slices：分层与模块内并行成为契约字段"
+    }
+  ]
 }

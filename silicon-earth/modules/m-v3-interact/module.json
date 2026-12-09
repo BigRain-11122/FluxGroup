@@ -1,38 +1,40 @@
 {
-    "id":  "m-v3-interact",
-    "name":  "交互与介入",
-    "domain":  "表现",
-    "status":  "usable",
-    "owner":  "未指派",
-    "duty":  "进入、点击一个人、做一件事、看后果；多真人的在场登记与回来对账",
-    "inputs":  "世界状态 / 玩家在场（presence.json）",
-    "outputs":  "用户动作 / 人物页 / 在场登记 / 代做回执 / 对账单",
-    "contracts":  [
-                      "CONTRACTS/world.schema.json",
-                      "CONTRACTS/module.schema.json"
-                  ],
-    "run":  "python modules/m-v3-interact/src/memory_chain.py --person P0101 ; python modules/m-v3-interact/src/director.py ; python modules/m-v3-interact/src/presence.py present --region R01 --day 5 ; python modules/m-v3-interact/src/receipt.py --player P0101 --from 5 --to 9",
-    "verify":  "python modules/m-v3-interact/tests/test_memory_chain.py ; python modules/m-v3-interact/tests/test_director.py ; python modules/m-v3-interact/tests/test_multi_player.py",
-    "forbidden":  "不得修改其他模块目录；不得私改契约；不得在页面里伪造世界数据；订单不写 events.jsonl",
-    "next":  "把记忆链与对账单接进人物页（people.html）：点一个人直接看这条链，回来先看到「谁替你做了什么」",
-    "writes":  [
-                   "modules/m-v3-interact/show.py",
-                   "modules/m-v3-interact/build_people.py",
-                   "modules/m-v3-interact/check.py",
-                   "modules/m-v3-interact/check_people.py",
-                   "modules/m-v3-interact/dist/",
-                   "modules/m-v3-interact/src/",
-                   "modules/m-v3-interact/data/",
-                   "modules/m-v3-interact/tests/"
-               ],
-    "reads":  [
-                  "modules/m-p1-resident/data/memory.json",
-                  "modules/m-p1-resident/data/people.json",
-                  "modules/m-p1-resident/data/bonds.json",
-                  "modules/m-p1-resident/spec/faction-profiles.json",
-                  "modules/m-w1-regions/data/regions.json",
-                  "modules/m-w2-clock/data/events.jsonl",
-                  "modules/m-w3-settle/data/state.json",
-                  "modules/m-b4-billing/data/ledger-state.json"
-              ]
+  "id": "m-v3-interact",
+  "name": "交互与介入",
+  "domain": "表现",
+  "status": "usable",
+  "owner": "未指派",
+  "duty": "进入、点击一个人、做一件事、看后果；多真人的在场登记与回来对账",
+  "inputs": "世界状态 / 玩家在场（presence.json）",
+  "outputs": "用户动作 / 人物页 / 在场登记 / 代做回执 / 对账单",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "python modules/m-v3-interact/src/memory_chain.py --person P0101 ; python modules/m-v3-interact/src/director.py ; python modules/m-v3-interact/src/presence.py present --region R01 --day 5 ; python modules/m-v3-interact/src/receipt.py --player P0101 --from 5 --to 9",
+  "verify": "python modules/m-v3-interact/tests/test_memory_chain.py ; python modules/m-v3-interact/tests/test_director.py ; python modules/m-v3-interact/tests/test_multi_player.py",
+  "forbidden": "不得修改其他模块目录；不得私改契约；不得在页面里伪造世界数据；订单不写 events.jsonl",
+  "next": "把记忆链与对账单接进人物页（people.html）：点一个人直接看这条链，回来先看到「谁替你做了什么」",
+  "writes": [
+    "modules/m-v3-interact/show.py",
+    "modules/m-v3-interact/build_people.py",
+    "modules/m-v3-interact/check.py",
+    "modules/m-v3-interact/check_people.py",
+    "modules/m-v3-interact/dist/",
+    "modules/m-v3-interact/src/",
+    "modules/m-v3-interact/data/",
+    "modules/m-v3-interact/tests/"
+  ],
+  "reads": [
+    "modules/m-p1-resident/data/memory.json",
+    "modules/m-p1-resident/data/people.json",
+    "modules/m-p1-resident/data/bonds.json",
+    "modules/m-p1-resident/spec/faction-profiles.json",
+    "modules/m-w1-regions/data/regions.json",
+    "modules/m-w2-clock/data/events.jsonl",
+    "modules/m-w3-settle/data/state.json",
+    "modules/m-b4-billing/data/ledger-state.json"
+  ],
+  "layer": "L2",
+  "layer_name": "居民与交互"
 }

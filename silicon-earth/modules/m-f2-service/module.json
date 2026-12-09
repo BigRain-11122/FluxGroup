@@ -23,5 +23,7 @@
     "modules/m-w2-clock/data/events.jsonl",
     "modules/m-w3-settle/data/state.json",
     "modules/m-w2-clock/data/time.json"
-  ]
+  ],
+  "layer": "L5",
+  "layer_name": "服务与验收"
 }

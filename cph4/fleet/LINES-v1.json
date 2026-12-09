@@ -35,7 +35,85 @@
         "name_cn": "硅基宇宙",
         "name_en": "Silicon Universe",
         "dir": "silicon-earth",
-        "repo": "FluxGroup"
+        "repo": "FluxGroup",
+        "architecture": "silicon-earth/ARCHITECTURE-MODULES-v1.md",
+        "layers": [
+          {
+            "layer": "L0",
+            "name": "契约层",
+            "modules": [
+              "m-f1-contracts"
+            ],
+            "parallel": 1,
+            "rule": "串行·冻结窗口"
+          },
+          {
+            "layer": "L1",
+            "name": "世界内核",
+            "modules": [
+              "m-w1-regions",
+              "m-w2-clock",
+              "m-w3-settle",
+              "m-w4-history"
+            ],
+            "parallel": 4,
+            "rule": "写集并行·推进串行"
+          },
+          {
+            "layer": "L2",
+            "name": "居民与交互",
+            "modules": [
+              "m-p1-resident",
+              "m-v3-interact"
+            ],
+            "parallel": 2,
+            "rule": "派生数据禁手写"
+          },
+          {
+            "layer": "L3",
+            "name": "内容生产",
+            "modules": [
+              "m-r1-intake",
+              "m-r2-translate",
+              "m-a1-tile",
+              "m-a2-bake"
+            ],
+            "parallel": 4,
+            "rule": "GPU 排队"
+          },
+          {
+            "layer": "L4",
+            "name": "世界装配",
+            "modules": [
+              "m-a3-scene",
+              "m-a4-engine"
+            ],
+            "parallel": 2,
+            "rule": "engine 单实例"
+          },
+          {
+            "layer": "L5",
+            "name": "服务与验收",
+            "modules": [
+              "m-f2-service",
+              "m-f4-qa",
+              "m-f5-onboard"
+            ],
+            "parallel": 3,
+            "rule": "门禁须自检"
+          },
+          {
+            "layer": "L6",
+            "name": "商业",
+            "modules": [
+              "m-b1-output",
+              "m-b3-archive",
+              "m-b4-billing"
+            ],
+            "parallel": 3,
+            "rule": "账本只追加"
+          }
+        ]
       },
       {
         "id": "B",

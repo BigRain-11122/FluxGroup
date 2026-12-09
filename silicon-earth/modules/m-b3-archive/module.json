@@ -20,5 +20,7 @@
   ],
   "reads": [
     "modules/m-w2-clock/data/events.jsonl"
-  ]
+  ],
+  "layer": "L6",
+  "layer_name": "商业"
 }

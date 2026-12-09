@@ -23,5 +23,7 @@
     "modules/m-a1-tile/data/",
     "modules/m-w1-regions/data/regions.json",
     "modules/m-w3-settle/data/state.json"
-  ]
+  ],
+  "layer": "L4",
+  "layer_name": "世界装配"
 }

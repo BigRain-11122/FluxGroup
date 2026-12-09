@@ -27,26 +27,37 @@
     {
       "id": "engine",
       "name": "推进内核",
-      "paths": ["modules/m-w2-clock/engine.py", "modules/m-w2-clock/intervene.py"]
+      "paths": [
+        "modules/m-w2-clock/engine.py",
+        "modules/m-w2-clock/intervene.py"
+      ]
     },
     {
       "id": "data",
       "name": "时间与事件流",
-      "paths": ["modules/m-w2-clock/data/"]
+      "paths": [
+        "modules/m-w2-clock/data/"
+      ]
     },
     {
       "id": "tests",
       "name": "测试",
-      "paths": ["modules/m-w2-clock/tests/"]
+      "paths": [
+        "modules/m-w2-clock/tests/"
+      ]
     },
     {
       "id": "docs",
       "name": "模块文档",
-      "paths": ["modules/m-w2-clock/MODULE.md"]
+      "paths": [
+        "modules/m-w2-clock/MODULE.md"
+      ]
     }
   ],
   "reads": [
     "modules/m-w1-regions/data/regions.json",
     "modules/m-p1-resident/data/people.json"
-  ]
+  ],
+  "layer": "L1",
+  "layer_name": "世界内核"
 }

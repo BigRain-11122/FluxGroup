@@ -29,6 +29,10 @@ FLUX 集团
 │   ├─ engine/          团结 URP 世界本体
 │   ├─ UGC              silicon-earth/world/（内容侧：概念/资产/规格/原型）
 │   └─ 硅基居民智能体     life/（BigLife 独立仓：genes/census/年轮/身份与记忆）
+│       内部按七层拆（19 模块，可并行单元 19）：
+│       L0 契约 → L1 世界内核(4) → L2 居民与交互(2) → L3 内容生产(4)
+│       → L4 世界装配(2) → L5 服务与验收(3) → L6 商业(3)
+│       正身 silicon-earth/ARCHITECTURE-MODULES-v1.md；机检 tools/module_map.py
 └─ 线 2  子公司条线
    ├─ 金融              quant/（BigMoney，独立 git）
    ├─ 自媒体            cph4/fleet/{STONE, social, mv-album-001-jay…} + media/ + cangku/
@@ -76,7 +80,7 @@ FLUX 集团
 
 | 线 | 正典入口 | 数据/产物 |
 |---|---|---|
-| L1 硅基世界（3D·URP） | `silicon-earth/README.md` + `silicon-earth/engine/` | `silicon-earth/world/ugc/`（概念/资产/原型）、`media/silicon-earth/`（本地渲染件） |
+| L1 硅基宇宙（3D·URP） | `silicon-earth/README.md` + `silicon-earth/engine/` | `silicon-earth/world/ugc/`（概念/资产/原型）、`media/silicon-earth/`（本地渲染件） |
 | L4 自媒体《石刻之约》 | `cph4/fleet/STONE/00-CANON.md` | `media/mv-album-001-jay/`、`media/mv0001-handover/deliverable/`、`cangku/` |
 | L5 金融 BigMoney | `cph4/fleet/QUANT/00-CANON.md` | `quant/bigmoney/`、`../data/BigMoney-data/` |
 

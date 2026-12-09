@@ -22,5 +22,7 @@
   ],
   "reads": [
     "modules/m-w1-regions/data/regions.json"
-  ]
+  ],
+  "layer": "L3",
+  "layer_name": "内容生产"
 }

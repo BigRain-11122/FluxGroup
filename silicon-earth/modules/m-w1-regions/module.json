@@ -18,5 +18,7 @@
   "writes": [
     "modules/m-w1-regions/data/regions.json"
   ],
-  "reads": []
+  "reads": [],
+  "layer": "L1",
+  "layer_name": "世界内核"
 }

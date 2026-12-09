@@ -40,7 +40,9 @@
     {
       "id": "data",
       "name": "户籍/记忆/关系/行为（派生数据）",
-      "paths": ["modules/m-p1-resident/data/"]
+      "paths": [
+        "modules/m-p1-resident/data/"
+      ]
     },
     {
       "id": "code",
@@ -68,5 +70,7 @@
     "modules/m-w2-clock/data/events.jsonl",
     "modules/m-w2-clock/data/time.json",
     "modules/m-w1-regions/data/regions.json"
-  ]
+  ],
+  "layer": "L2",
+  "layer_name": "居民与交互"
 }

@@ -23,5 +23,7 @@
     "modules/m-f5-onboard/",
     "tools/deliver.py"
   ],
-  "reads": []
+  "reads": [],
+  "layer": "L5",
+  "layer_name": "服务与验收"
 }

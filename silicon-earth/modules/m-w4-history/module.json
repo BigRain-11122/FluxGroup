@@ -21,5 +21,7 @@
   "reads": [
     "modules/m-w2-clock/data/events.jsonl",
     "modules/m-w1-regions/data/regions.json"
-  ]
+  ],
+  "layer": "L1",
+  "layer_name": "世界内核"
 }

@@ -19,5 +19,7 @@
   "reads": [
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"
-  ]
+  ],
+  "layer": "L0",
+  "layer_name": "契约层"
 }

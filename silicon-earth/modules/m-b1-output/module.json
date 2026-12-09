@@ -29,5 +29,7 @@
     "modules/m-w1-regions/data/regions.json",
     "modules/m-w3-settle/data/state.json",
     "modules/m-p1-resident/data/people.json"
-  ]
+  ],
+  "layer": "L6",
+  "layer_name": "商业"
 }
