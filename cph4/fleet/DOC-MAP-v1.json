@@ -26,6 +26,24 @@
       "status": "live"
     },
     {
+      "id": "git-governance",
+      "title": "Git 治理正典（仓拓扑/写者矩阵/推送律/撞车处置）",
+      "path": "cph4/fleet/GIT-GOVERNANCE-v1.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "git-governance-json",
+      "title": "Git 治理机读正身",
+      "path": "cph4/fleet/GIT-GOVERNANCE-v1.json",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
       "id": "brand",
       "title": "品牌命名正典",
       "path": "BRAND.md",

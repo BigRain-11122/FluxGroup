@@ -8,19 +8,19 @@
 
 | 区 | 位置 | 进 git？ | 放什么 |
 |---|---|---|---|
-| **A 工作区** | `K:\Fluxgroup\FluxGroup\<业务线>` | **进** | 代码、契约、文档、配置、小体积数据（单件 <20MB） |
-| **B 仓内本地** | `K:\Fluxgroup\FluxGroup\{media,cangku\repos,cangku\inbox,cangku\logs}` | **不进**（gitignore） | 归档、缓存、产物、媒体、仓管克隆。**不提交，只引用** |
-| **C 仓外** | `K:\Fluxgroup\.tools\` / `D:\ComfyUI\` | 不属于任何仓 | 超过 50GB 的东西、外置备份、第三方大依赖（模型/环境） |
+| **A 工作区** | `D:\FluxGroup\<业务线>` | **进** | 代码、契约、文档、配置、小体积数据（单件 <20MB） |
+| **B 仓内本地** | `D:\FluxGroup\{media,cangku\repos,cangku\inbox,cangku\logs,_attic,_data,build}` | **不进**（gitignore） | 归档、缓存、产物、媒体、仓管克隆。**不提交，只引用** |
+| **C 仓外** | `D:\FluxGroup-store\`（worktrees / mirrors）/ `D:\ComfyUI\` | 不属于任何仓 | 超过 50GB 的东西、外置备份、第三方大依赖（模型/环境） |
 
 判定一句话：**"别人 clone 之后要不要"**——要，放 A；只是本机要用，放 B；本机也嫌重，放 C。
 
 ### 顶层白名单（2026-12-09 校订，pre-commit 只告警不拦）
 
-**目录（11）**：`cph4`（中枢：治理/调度/正典）、`docs`（令台账/决策）、`AI-KB`（知识库）、`Tools`（共享脚本与门禁，含 hooks/）、`skills`（技能库）、`agents`（智能体库）、`silicon-earth`（**线1 硅基宇宙**：`engine/` 团结 URP 工程 + `world/` UGC 内容侧）、`media`（媒体产物，主体 gitignored）、`cangku`（自媒体仓管+雷达；仅 README/RADAR/INDEX/RADAR-LOG 跟踪）、`quant`（BigMoney 金融线，独立 git）、`.codely-cli`（AI 状态）
+**目录（17，2026-12-09 实测）**：`cph4`（中枢：治理/调度/正典）、`docs`（令台账/决策，知识库在 `docs/AI-KB`）、`Tools`（共享脚本与门禁，含 hooks/）、`skills`（技能库）、`agents`（智能体库）、`silicon-earth`（**线1 硅基宇宙**：`engine/` 团结 URP 工程 + `world/` UGC 内容侧）、`media`（媒体产物，主体 gitignored）、`cangku`（自媒体仓管+雷达；仅 README/RADAR/INDEX/RADAR-LOG 跟踪）、`quant`（BigMoney 金融线，独立 git）、`compute`/`domain`/`life`/`gaming`（各线子仓壳，主仓不跟踪其内容）、`_attic`/`_data`/`build`（仓内本地，不入库）、`.codely-cli`（AI 状态）
 
 > 2026-12-09 校订：上一版（12-05）写「收口为两条线、silicon-earth 已删除」——**与 CEO 2026-12-08 令相反**（切 3D 管线·URP·团结最新引擎，`silicon-earth/engine` 为现役工程）。本节按 `git ls-files` 实测恢复，并登记 `world` `skills` `agents` 三个此前无主的顶层目录。
-> 仓内但不入库（B 区）：`_attic` `_data` `build` `media` 大件 `.codely` `silicon-earth/engine/.codely-cli`（UnityInsight 索引单件曾 5.5GB）。
-> 独立 git 子仓（主仓只登记）：`compute/BigCompute` `domain/BigDomain` `life/BigLife` `quant/bigmoney` `gaming/.../GimmeAll` → `NESTED-REPOS-v1.md`。
+> 仓内但不入库（B 区）：`_attic` `_data` `build` `media` 大件 `silicon-earth/engine/.codely-cli`（UnityInsight 索引单件曾 5.5GB）。
+> 独立 git 子仓（主仓只登记）：`compute/BigCompute` `domain/BigDomain` `life/BigLife` `quant/bigmoney` `gaming/work/GimmeAll`（远端 `BigGame`）→ `NESTED-REPOS-v1.md`；**谁写哪个仓、怎么推、撞车怎么办 → `GIT-GOVERNANCE-v1.md`**。
 
 **根文件（8）**：`.gitattributes` `.gitignore` `AI.md` `CODELY.md` `NOW.md` `README.md` `REPO-MAP.md` `RULES.md`（`BRAND.md` 可选保留）
 
