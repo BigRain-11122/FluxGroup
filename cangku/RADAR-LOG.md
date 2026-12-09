@@ -1,7 +1,7 @@
 # RADAR-LOG — 仓库雷达运行台账（人读摘要）
 
 > 机读原始件在 `inbox/`（gitignored）。本文件只记**每轮摘要 + 判读结论**，随 git 分发。
-> 口径：`RADAR.md`；正典：`FluxGroup/cph4/github-radar.md`。
+> 口径：`RADAR.md`；正典：`FluxGroup/cph4/fleet/github-radar.md`。
 
 ---
 

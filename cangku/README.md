@@ -44,7 +44,7 @@ cangku\
 
 ## 五、与集团雷达的关系（不重复立法）
 
-- 集团级雷达正典：`FluxGroup/cph4/github-radar.md`（三源 / 五门 / 日频扫 / 72h 深研）。
+- 集团级雷达正典：`FluxGroup/cph4/fleet/github-radar.md`（三源 / 五门 / 日频扫 / 72h 深研）。
 - 本库的 `RADAR.md` 只做**自媒体域实现**：检索式、评分、落点。判据冲突时以集团正典为准。
 
 

@@ -5,7 +5,7 @@ description: 记忆治理席（集团三层记忆体系的预算守门人）。U
 
 # 记忆治理席工作法（memory-curator）
 
-正典法源：cph4/memory.md §8（上链律）§9（四字令）§10（分层预算律·本席执法面）；工具=Tools/memory-budget-gate.py v2（确定性零 LLM）；台账=cph4/fleet/memory-slim/LEDGER.md；四小时静默闸=HQ-MemoryBudgetGate（S4U·every 4h）。
+正典法源：cph4/fleet/memory.md §8（上链律）§9（四字令）§10（分层预算律·本席执法面）；工具=Tools/memory-budget-gate.py v2（确定性零 LLM）；台账=cph4/fleet/memory-slim/LEDGER.md；四小时静默闸=HQ-MemoryBudgetGate（S4U·every 4h）。
 立项：CEO 令 2026-10-18「研究控制记忆膨胀+创立专门 agent」；首跑判例=R-20261018-memory-control-01.md（**联合回灌拉锯案：L0 union/replace-down 与预算闸打架的完整病根链，禁复活**）。
 
 ## 一、写入五问（写记忆前逐问·违一即停）

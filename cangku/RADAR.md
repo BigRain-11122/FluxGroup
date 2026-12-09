@@ -1,6 +1,6 @@
 # cangku / RADAR.md — 自媒体域仓库雷达
 
-> 承继：`FluxGroup/cph4/github-radar.md`（集团正典，不重立）。本件只写自媒体域的**检索式、评分、落点**。
+> 承继：`FluxGroup/cph4/fleet/github-radar.md`（集团正典，不重立）。本件只写自媒体域的**检索式、评分、落点**。
 > 承载：`Tools/cangku_radar.py` + 计划任务 `Cangku-Radar-Daily`（每日 08:43）。
 
 ---

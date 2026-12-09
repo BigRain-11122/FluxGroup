@@ -290,7 +290,7 @@ for a, tag in GLASS_ANCHORS:
 # --- 改：L9 整行重写 ---
 say(" [重写·L9]")
 L9 = (u"- [2026-12-04 00:30:30] [2026-12-04 立·2026-12-09 勘正] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）："
-      u"工程根=D:\\FluxGroup\\gaming\\MiniGame\\09_吸嘟嘟_GimmeAll_CAR\\GimmeAll\\Tools\\pv\\（glob 会把该工程当外仓忽略·目录须用 shell 列）。"
+      u"工程根=D:\\FluxGroup\\gaming\\work\\GimmeAll\\Tools\\pv\\（glob 会把该工程当外仓忽略·目录须用 shell 列）。"
       u"现行正本全在 storyboard/：**PV-MASTER-PLAN-v3（死线模式·2026-12-04 覆盖 v2 §一 阶段表；v2 §〇 质量口径与 §四 铁律仍有效）**"
       u"→ SCRIPT-PV-v3（剧本·规则：肚窗认能量/天窗认方向/光两头透）→ STORYBOARD-PV-v3（v2 已被 v3 取代）"
       u"→ ERRORS-CANON-v1（错案正本·CEO 原话 23 条·十八类根因·十二门）→ PROMPT-TEMPLATE-KF-v1 / SELFCHECK-KF-v1（出图前后两道闸）"
@@ -405,7 +405,7 @@ pm.sub_in_line("- [2026-12-08 19:13:53]",
                "L217 额度口径勘正")
 pm.sub_in_line("- [2026-12-09 00:19:21]",
                u"回执=G\\Tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
-               u"回执=D:\\FluxGroup\\gaming\\MiniGame\\09_吸嘟嘟_GimmeAll_CAR\\GimmeAll\\Tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
+               u"回执=D:\\FluxGroup\\gaming\\work\\GimmeAll\\Tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
                "L228 错盘符 G\\ 修正")
 
 # --- 改：L301 委员会证据路径 ---
