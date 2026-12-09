@@ -15,6 +15,8 @@ Shader "SiliconToon/WaterSurface"
         _SiSurfFoamBands("Foam Bands", Range(1,4)) = 2
         _SiRefractionStrength("Refraction Strength", Range(0,1)) = 0.12
         _SiRefractionScale("Refraction Scale", Float) = 0.35
+        _SiSurfDetailStrength("Detail Normal Strength", Range(0,0.6)) = 0.14
+        _SiSurfSSSStrength("Subsurface Strength", Range(0,1)) = 0.35
         _SiSurfNoiseScale("Foam Noise Scale", Float) = 2
         _SiSurfFresnelPower("Fresnel Power", Float) = 3
         _SiSurfFresnelBands("Fresnel Bands", Range(1,4)) = 2
@@ -60,6 +62,19 @@ Shader "SiliconToon/WaterSurface"
                 float _SiSurfNoiseScale; float _SiSurfFresnelPower; half _SiSurfFresnelBands;
                 half _SiSurfGlintBands; half _SiSurfOpacity; half _SiSurfRippleStrength;
             half _SiRefractionStrength; float _SiRefractionScale;
+            half _SiSurfDetailStrength;
+            half _SiSurfSSSStrength;
+
+            half SurfNoise(float2 p);   // 前向声明（定义在 frag 之前，此处先引用）
+
+            // 程序化噪声梯度（无贴图）：给"双层法线滚动"提供方向，不需要外部法线资产
+            half2 SurfNoiseGrad(float2 p)
+            {
+                const float e = 0.15;
+                half c = SurfNoise(p);
+                return half2(SurfNoise(p + float2(e, 0)) - c,
+                             SurfNoise(p + float2(0, e)) - c) / e;
+            }
                 half _SiUseVertexMask;
                 half _Cull;
             CBUFFER_END
@@ -202,6 +217,13 @@ Shader "SiliconToon/WaterSurface"
                     col = lerp(col, SampleSceneColor(saturate(refrUV)), refrW);
                 }
 
+                // ---- 双层法线滚动（净室：程序化梯度，不用 SW2 的法线贴图） ----
+                // 两层不同频率/速度反向滚动，叠加到解析波法线上；远距自然衰减（梯度按世界尺度算）。
+                half2 gA = SurfNoiseGrad(i.rawWS.xz * 0.35 + float2(t * 0.030, t * 0.020));
+                half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
+                normalWS = normalize(normalWS + half3((gA.x + gB.x) * _SiSurfDetailStrength, 0,
+                                                       (gA.y + gB.y) * _SiSurfDetailStrength));
+
                 half fres = SiliconWaterFresnel(normalWS, viewDir, max(0.1, _SiSurfFresnelPower), _SiSurfFresnelBands);
                 col = lerp(col, lerp(_SiSurfMid.rgb, half3(0.45,0.62,0.72), 0.5), fres * 0.35);
 
@@ -215,6 +237,15 @@ Shader "SiliconToon/WaterSurface"
                     half3 refl = tex2D(_SiReflectionTex, reflUV).rgb;
                     col = lerp(col, lerp(col, refl, 0.6), saturate(_SiReflectionStrength) * fres * 0.5);
                 #endif
+                // ---- 次表面散射近似（净室）：逆光时浪背透出浅水色 ----
+                // pow(dot(-V,L),k) × 波面朝向（法线越斜越透）× 低太阳角增强
+                half3 sssL = main.direction;
+                half backLit = pow(saturate(dot(-viewDir, sssL)), 4.0h);
+                half slopeMask = saturate(1.0h - abs(normalWS.y) * 1.2h);
+                half lowSun = saturate(1.0h - sssL.y * 2.2h);
+                col += _SiSurfShallow.rgb * backLit * slopeMask * (0.35h + lowSun * 0.65h)
+                     * _SiSurfSSSStrength;
+
                 col = SiliconWaterDayNightTint(col);
                 // Seasons also tint water slightly (winter colder, autumn deeper).
                 col = (col);
