@@ -41,6 +41,9 @@ FLUX 集团
                         章程 cph4/LAB-CHARTER.md；六面=AI引擎与本地模型 · 服务器端与城市运行 ·
                         研究部门 · 生产管线与SOP · 角色与动作自动化 · 程序化工具赋能；
                         知识资产=雷达（cangku 雷达 / model_radar）· 技能库（skills/ 321）· 专家库（agents/ 121）
+                        每子公司按七层拆（cph4/fleet/ARCHITECTURE-v1.json）：
+                        金融 7层/8单元 · 自媒体 7/8 · 游戏 5/5 · CPH4 实验室 6/7
+                        机检 Tools/fleet/arch_check.py；人读 ARCHITECTURE-v1.md
 ```
 
 机器判据仍以 `cph4/fleet/LINES-v1.json` 的 `lanes` 为准（一路径一写者）；本图是组织归口，`org` 块与 lanes 一一对应。

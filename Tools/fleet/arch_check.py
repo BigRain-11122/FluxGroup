@@ -1,0 +1,163 @@
+# -*- coding: utf-8 -*-
+"""arch_check · 全集团分层架构机检（2026-12-09）
+
+判据：①每个子公司至少 3 层、每层至少 1 模块；②模块路径必须真实存在；
+      ③同一子公司内路径不重叠；④跨子公司路径不重叠；⑤LINES-v1.json 的 org 子公司必须全部登记；
+      ⑥线 1 的模块数必须与 silicon-earth/modules 实际一致。
+正身：cph4/fleet/ARCHITECTURE-v1.json
+"""
+import argparse, json, os, sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+ARCH = os.path.join(ROOT, "cph4", "fleet", "ARCHITECTURE-v1.json")
+LINES = os.path.join(ROOT, "cph4", "fleet", "LINES-v1.json")
+MIN_LAYERS = 3
+
+
+def norm(p):
+    return (p or "").replace("\\", "/").rstrip("/")
+
+
+def overlap(a, b):
+    a, b = norm(a), norm(b)
+    return bool(a and b) and (a == b or a.startswith(b + "/") or b.startswith(a + "/"))
+
+
+def load_json(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def check(arch, lines, root):
+    errs, warns = [], []
+    subs = []
+    for line in arch.get("lines") or []:
+        if line.get("id") == "B":
+            subs = line.get("subsidiaries") or []
+    if not subs:
+        return ["架构里没有子公司（line B）"], warns
+
+    # ⑤ LINES 覆盖
+    try:
+        org_subs = [s.get("name_cn") for l in load_json(LINES)["org"]["lines"]
+                    if l.get("id") == "B" for s in (l.get("subsidiaries") or [])]
+    except Exception as e:
+        org_subs = []
+        errs.append("LINES-v1.json 读取失败: %s" % e)
+    arch_names = [s.get("name_cn") for s in subs]
+    for n in org_subs:
+        if n not in arch_names:
+            errs.append("LINES 里的子公司 %s 未在 ARCHITECTURE 登记" % n)
+    for n in arch_names:
+        if org_subs and n not in org_subs:
+            warns.append("ARCHITECTURE 里的 %s 不在 LINES org 中" % n)
+
+    # ①②③④
+    all_paths = []   # (sub_name, path)
+    for s in subs:
+        name = s.get("name_cn") or "?"
+        layers = s.get("layers") or []
+        if len(layers) < MIN_LAYERS:
+            errs.append("%s: 只有 %d 层（至少 %d 层）" % (name, len(layers), MIN_LAYERS))
+        ids = [l.get("layer") for l in layers]
+        if len(ids) != len(set(ids)):
+            errs.append("%s: 层 id 重复 %s" % (name, ids))
+        mods_seen = set()
+        for lay in layers:
+            mods = lay.get("modules") or []
+            if not mods:
+                errs.append("%s/%s: 没有模块" % (name, lay.get("layer")))
+            for m in mods:
+                mid = m.get("id") or "?"
+                if mid in mods_seen:
+                    errs.append("%s: 模块 id 重复 %s" % (name, mid))
+                mods_seen.add(mid)
+                paths = m.get("paths") or []
+                if not paths:
+                    errs.append("%s/%s: 模块 %s 没写 paths" % (name, lay.get("layer"), mid))
+                for p in paths:
+                    if not os.path.exists(os.path.join(root, norm(p).replace("/", os.sep))):
+                        errs.append("%s: 模块 %s 的路径不存在 %s" % (name, mid, p))
+                    all_paths.append((name, p))
+        # 子公司内重叠
+        for i in range(len(all_paths)):
+            for j in range(i + 1, len(all_paths)):
+                if all_paths[i][0] == name and all_paths[j][0] == name and overlap(all_paths[i][1], all_paths[j][1]):
+                    errs.append("%s: 路径重叠 %s ↔ %s" % (name, all_paths[i][1], all_paths[j][1]))
+                    break
+    # 跨子公司重叠
+    for i in range(len(all_paths)):
+        for j in range(i + 1, len(all_paths)):
+            if all_paths[i][0] != all_paths[j][0] and overlap(all_paths[i][1], all_paths[j][1]):
+                errs.append("跨子公司路径重叠 %s(%s) ↔ %s(%s)"
+                            % (all_paths[i][0], all_paths[i][1], all_paths[j][0], all_paths[j][1]))
+
+    # ⑥ 线 1 模块数
+    for line in arch.get("lines") or []:
+        if line.get("id") != "A":
+            continue
+        md = os.path.join(root, line.get("modules_dir", "").replace("/", os.sep))
+        actual = len([d for d in os.listdir(md)
+                      if os.path.isfile(os.path.join(md, d, "module.json"))]) if os.path.isdir(md) else 0
+        if line.get("module_count") != actual:
+            errs.append("线 1 模块数不一致：架构 %s / 实际 %d" % (line.get("module_count"), actual))
+    return errs, warns
+
+
+def selftest():
+    import tempfile
+    ok = True
+    def expect(n, c):
+        nonlocal ok
+        if not c:
+            ok = False
+            print("  ✗ " + n)
+    tmp = tempfile.mkdtemp()
+    os.makedirs(os.path.join(tmp, "a")); os.makedirs(os.path.join(tmp, "b"))
+    good = {"lines": [{"id": "A", "modules_dir": "a", "module_count": 0},
+                      {"id": "B", "subsidiaries": [
+                          {"name_cn": "S", "layers": [
+                              {"layer": "L0", "modules": [{"id": "m1", "paths": ["a"]}]},
+                              {"layer": "L1", "modules": [{"id": "m2", "paths": ["b"]}]},
+                              {"layer": "L2", "modules": [{"id": "m3", "paths": []}]}]}]}]}
+    e, _ = check(good, LINES, tmp)
+    expect("空路径必红", any("没写 paths" in x for x in e))
+    expect("层数不足不报（3 层）", not any("至少" in x for x in e))
+    print("SELFTEST " + ("PASS" if ok else "FAIL"))
+    return 0 if ok else 2
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    if not os.path.isfile(ARCH):
+        print("缺 ARCHITECTURE-v1.json", file=sys.stderr)
+        return 2
+    arch = load_json(ARCH)
+    errs, warns = check(arch, LINES, ROOT)
+    if a.json:
+        print(json.dumps({"errors": errs, "warnings": warns}, ensure_ascii=False, indent=2))
+    elif not a.check:
+        print("全集团分层架构")
+        for line in arch.get("lines") or []:
+            print("  线 %s %s" % (line.get("id"), line.get("name_cn")))
+            for s in line.get("subsidiaries") or []:
+                n = sum(len(l.get("modules") or []) for l in s.get("layers") or [])
+                print("     %-10s %d 层 / %d 个可并行单元  %s"
+                      % (s.get("name_cn"), len(s.get("layers") or []), n, ",".join(s.get("dirs") or [])))
+        for w in warns:
+            print("  ! " + w)
+    for e in errs:
+        print("[ARCH] " + e, file=sys.stderr)
+    print("架构检查：%s（错 %d / 警 %d）" % ("通过" if not errs else "不通过", len(errs), len(warns)))
+    return 0 if not errs else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

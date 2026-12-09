@@ -1,0 +1,425 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09",
+  "purpose": "全集团分层架构：两条线 → 层(L0~L6) → 模块/产线。每层可并行推进，写集按前缀独占；层是本文件与各 module.json 的机器字段，不是文档口号。",
+  "rules": [
+    "R1 一个模块只属于一层；写集按路径前缀独占，跨层只能读上层产物 + 走 L0 契约",
+    "R2 每个子公司至少 3 层、每层至少 1 个模块；每层可并行单元数=该层模块数",
+    "R3 新增模块五问：属哪层/写集是否相交/依赖谁/与谁并行/第一件可验收产物",
+    "R4 物理瓶颈优先于机器数：engine 单实例、世界推进串行、GPU 单卡",
+    "R5 本文件、LINES-v1.json、各线 README 三处必须一致（arch_check 机检）"
+  ],
+  "lines": [
+    {
+      "id": "A",
+      "name_cn": "硅基宇宙",
+      "name_en": "Silicon Universe",
+      "dir": "silicon-earth",
+      "modules_dir": "silicon-earth/modules",
+      "canon": "silicon-earth/ARCHITECTURE-MODULES-v1.md",
+      "checker": "silicon-earth/tools/module_map.py",
+      "layer_count": 7,
+      "module_count": 19,
+      "note": "模块由各 module.json 的 layer 字段定义，本文件不重复列 id（以 module_map 为准）"
+    },
+    {
+      "id": "B",
+      "name_cn": "子公司条线",
+      "name_en": "Subsidiary Lines",
+      "subsidiaries": [
+        {
+          "name_cn": "金融",
+          "name_en": "FLUX Quant",
+          "dirs": [
+            "quant"
+          ],
+          "repo": "BigMoney",
+          "canon": "quant/README.md",
+          "layers": [
+            {
+              "layer": "L0",
+              "name": "数据",
+              "modules": [
+                {
+                  "id": "market-data",
+                  "name": "行情/基本面数据",
+                  "paths": [
+                    "quant/bigmoney/data"
+                  ]
+                },
+                {
+                  "id": "vendor",
+                  "name": "第三方工具栈",
+                  "paths": [
+                    "quant/toolstack"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L1",
+              "name": "因子",
+              "modules": [
+                {
+                  "id": "factor-engine",
+                  "name": "特征工程与因子引擎",
+                  "paths": [
+                    "quant/bigmoney/engine"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L2",
+              "name": "策略",
+              "modules": [
+                {
+                  "id": "strategy-config",
+                  "name": "策略配置与信号",
+                  "paths": [
+                    "quant/bigmoney/config"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L3",
+              "name": "回测",
+              "modules": [
+                {
+                  "id": "backtest",
+                  "name": "回测与统计",
+                  "paths": [
+                    "quant/bigmoney/100"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L4",
+              "name": "风控",
+              "modules": [
+                {
+                  "id": "risk",
+                  "name": "风控与熔断",
+                  "paths": [
+                    "quant/bigmoney/bm-c"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L5",
+              "name": "执行",
+              "modules": [
+                {
+                  "id": "exec",
+                  "name": "下单与对账",
+                  "paths": [
+                    "quant/bigmoney/content"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L6",
+              "name": "报告",
+              "modules": [
+                {
+                  "id": "report",
+                  "name": "归因与方法论资产",
+                  "paths": [
+                    "quant/bigmoney/docs"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name_cn": "自媒体",
+          "name_en": "FLUX Media",
+          "dirs": [
+            "media",
+            "cangku"
+          ],
+          "repo": "BigStream",
+          "canon": "media/README.md",
+          "layers": [
+            {
+              "layer": "L0",
+              "name": "选题与脚本",
+              "modules": [
+                {
+                  "id": "script",
+                  "name": "选题/剧本/分镜",
+                  "paths": [
+                    "media/releases"
+                  ]
+                },
+                {
+                  "id": "repo-ops",
+                  "name": "仓管与雷达",
+                  "paths": [
+                    "cangku"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L1",
+              "name": "关键帧",
+              "modules": [
+                {
+                  "id": "kf",
+                  "name": "出图与选帧",
+                  "paths": [
+                    "media/style-recon-20261130"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L2",
+              "name": "动态",
+              "modules": [
+                {
+                  "id": "i2v",
+                  "name": "图生视频",
+                  "paths": [
+                    "media/3d-probe-20261204"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L3",
+              "name": "剪辑与调色",
+              "modules": [
+                {
+                  "id": "edit",
+                  "name": "剪辑/调色/成片",
+                  "paths": [
+                    "media/StylizedTerrain"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L4",
+              "name": "音频",
+              "modules": [
+                {
+                  "id": "audio",
+                  "name": "配音/配乐/混音",
+                  "paths": [
+                    "media/login-masters"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L5",
+              "name": "包装",
+              "modules": [
+                {
+                  "id": "package",
+                  "name": "字幕/封面/图集",
+                  "paths": [
+                    "media/logs"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L6",
+              "name": "发布与数据",
+              "modules": [
+                {
+                  "id": "publish",
+                  "name": "分发/回执/数据",
+                  "paths": [
+                    "media/silicon-earth"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name_cn": "游戏",
+          "name_en": "FLUX Gaming",
+          "dirs": [
+            "gaming"
+          ],
+          "repo": "BigGame",
+          "canon": "gaming/README.md",
+          "layers": [
+            {
+              "layer": "L0",
+              "name": "设计",
+              "modules": [
+                {
+                  "id": "design",
+                  "name": "GDD/关卡/数值",
+                  "paths": [
+                    "gaming/pixel-bastion-live"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L1",
+              "name": "玩法",
+              "modules": [
+                {
+                  "id": "gameplay",
+                  "name": "核心循环与系统",
+                  "paths": [
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Assets"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L2",
+              "name": "表现",
+              "modules": [
+                {
+                  "id": "present",
+                  "name": "美术/动画/UI",
+                  "paths": [
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Design"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L3",
+              "name": "资产",
+              "modules": [
+                {
+                  "id": "assets",
+                  "name": "模型/贴图/音频",
+                  "paths": [
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L4",
+              "name": "工程与验收",
+              "modules": [
+                {
+                  "id": "qa",
+                  "name": "测试/性能/合规",
+                  "paths": [
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name_cn": "CPH4 实验室",
+          "name_en": "CPH4 Labs",
+          "dirs": [
+            "cph4"
+          ],
+          "repo": "FluxGroup",
+          "canon": "cph4/LAB-CHARTER.md",
+          "layers": [
+            {
+              "layer": "L0",
+              "name": "契约与标准",
+              "modules": [
+                {
+                  "id": "contracts",
+                  "name": "契约/标准/冻结窗口",
+                  "paths": [
+                    "cph4/fleet"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L1",
+              "name": "研究",
+              "modules": [
+                {
+                  "id": "research",
+                  "name": "前沿调研与 R- 件",
+                  "paths": [
+                    "cph4/research"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L2",
+              "name": "模型与算力",
+              "modules": [
+                {
+                  "id": "models",
+                  "name": "本地模型/算力调度",
+                  "paths": [
+                    "cph4/oss-harvest"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L3",
+              "name": "管线与 SOP",
+              "modules": [
+                {
+                  "id": "pipeline",
+                  "name": "2D/动作/城市程序化 SOP",
+                  "paths": [
+                    "cph4/registry"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L4",
+              "name": "工具与门禁",
+              "modules": [
+                {
+                  "id": "tools",
+                  "name": "全集团脚本与闸",
+                  "paths": [
+                    "Tools"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L5",
+              "name": "知识资产",
+              "modules": [
+                {
+                  "id": "knowledge",
+                  "name": "雷达/技能库/专家库",
+                  "paths": [
+                    "cph4/skills"
+                  ]
+                },
+                {
+                  "id": "canon",
+                  "name": "正典与议事",
+                  "paths": [
+                    "cph4/canon",
+                    "cph4/agents"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

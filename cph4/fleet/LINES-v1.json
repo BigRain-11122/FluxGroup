@@ -188,7 +188,10 @@
         "name_cn": "子公司条线",
         "name_en": "Subsidiary Lines",
         "dir": null,
-        "repo": "FluxGroup"
+        "repo": "FluxGroup",
+        "architecture": "cph4/fleet/ARCHITECTURE-v1.json",
+        "architecture_doc": "cph4/fleet/ARCHITECTURE-v1.md",
+        "layer_model": "每个子公司 L0~L6；模块=可并行单元；写集按路径前缀独占"
       },
       {
         "id": "0",
