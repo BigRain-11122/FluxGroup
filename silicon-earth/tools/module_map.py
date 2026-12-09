@@ -27,6 +27,7 @@ def load():
             out.append({"id": name, "error": str(e)})
             continue
         d.setdefault("id", name)
+        d["_dir"] = name
         out.append(d)
     return out
 
@@ -43,6 +44,8 @@ def check(mods):
             continue
         if mid in seen:
             errs.append("模块 id 重复: %s" % mid)
+        if m.get("_dir") and mid != m["_dir"]:
+            errs.append("%s: module.json 的 id 与目录名不一致（目录 %s）" % (mid, m["_dir"]))
         seen.add(mid)
         lay = (m.get("layer") or "").strip()
         if not lay:

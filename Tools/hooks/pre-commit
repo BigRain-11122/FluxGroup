@@ -133,6 +133,27 @@ if [ -n "$newtop" ]; then
 fi
 
 
+# ---- 2026-12-09 ARCH-GATES: 架构四闸 + 文档闸 + 世界契约（定版席2 P0-5 接电）----
+# 病根：四道闸只活在文档里，从没有任何提交点调用；schema 只有 world_ops validate 执行且不在 hook。
+if command -v python >/dev/null 2>&1; then
+  ROOTDIR=$(git rev-parse --show-toplevel)
+  gate_fail=''
+  for g in "silicon-earth/tools/module_map.py --check"            "silicon-earth/tools/slices.py --check"            "silicon-earth/tools/plan_check.py" "silicon-earth/tools/world_health.py --check"            "Tools/fleet/arch_check.py --check"            "Tools/fleet/doc_map.py --check"; do
+    # shellcheck disable=SC2086
+    if ! ( cd "$ROOTDIR" && python $g >/dev/null 2>&1 ); then
+      gate_fail="$gate_fail\n  ✗ $g"
+    fi
+  done
+  if [ -n "$gate_fail" ]; then
+    echo "[ARCH-GATES] BLOCK: 架构/文档闸不通过（见下，逐条复跑）:" >&2
+    printf "%b\n" "$gate_fail" >&2
+    echo "  -> 修到全绿再提交；规则见 cph4/fleet/ARCHITECTURE-v1.md 与 DOC-MAP-v1.md。Override: --no-verify + 令注一行。" >&2
+    exit 1
+  fi
+else
+  echo "[ARCH-GATES] SKIP: python 不在 PATH（本机无法执行架构闸，请安装 Python 3.10+）" >&2
+fi
+
 # ---- 2026-12-09 NAMING-GATE (cph4/fleet/NAMING-v1.md): 新增/修改文件不得使用退役名 ----
 # 只查暂存文件；历史记录面（orders-archive/decisions/archive 等）在检查器里豁免，不篡改事实。
 if command -v python >/dev/null 2>&1; then

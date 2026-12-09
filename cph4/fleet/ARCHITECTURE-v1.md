@@ -37,17 +37,15 @@
 
 ### 金融 / FLUX Quant
 
-目录：`quant` ｜ 仓库：BigMoney ｜ 正典：`quant/README.md` ｜ **可并行单元：8**
+目录：`quant` ｜ 仓库：BigMoney ｜ 正典：`quant/README.md` ｜ **可并行单元：6**
 
 | 层 | 名称 | 模块 | 写集 |
 |---|---|---|---|
-| L0 | 数据 | **market-data** 行情/基本面数据<br>**vendor** 第三方工具栈 | `quant/bigmoney/data`<br>`quant/toolstack` |
-| L1 | 因子 | **factor-engine** 特征工程与因子引擎 | `quant/bigmoney/engine` |
-| L2 | 策略 | **strategy-config** 策略配置与信号 | `quant/bigmoney/config` |
-| L3 | 回测 | **backtest** 回测与统计 | `quant/bigmoney/100` |
-| L4 | 风控 | **risk** 风控与熔断 | `quant/bigmoney/bm-c` |
-| L5 | 执行 | **exec** 下单与对账 | `quant/bigmoney/content` |
-| L6 | 报告 | **report** 归因与方法论资产 | `quant/bigmoney/docs` |
+| L0 | 数据 | **market-data** 行情/面板/债券/户籍数据<br>**vendor** 第三方工具栈 | `quant/bigmoney/data`<br>`quant/toolstack` |
+| L1 | 引擎（因子/回测/执行规则） | **engine** factors/backtester/exit_rules/futures_runner | `quant/bigmoney/engine` |
+| L2 | 策略与配置 | **config** 参数网格/车道配置 | `quant/bigmoney/config` |
+| L3 | 实盘与日报 | **ops-docs** 车道记录/日报/CEO 批准 | `quant/bigmoney/docs` |
+| L4 | 内容交付 | **content** 内容与交付产物 | `quant/bigmoney/content` |
 
 ### 自媒体 / FLUX Media
 
@@ -107,8 +105,8 @@
 | 线 | 可并行单元 |
 |---|---|
 | A 硅基宇宙 | 19 |
-| B 子公司条线 | 30（金融 8 / 自媒体 8 / 游戏 7 / CPH4 实验室 7） |
-| **合计** | **49** |
+| B 子公司条线 | 28（金融 6 / 自媒体 8 / 游戏 7 / CPH4 实验室 7） |
+| **合计** | **47** |
 
 真实瓶颈不是单元数，是：**engine 单实例（L4=1）**、**世界推进串行（L1=1）**、**GPU 单卡**。
 

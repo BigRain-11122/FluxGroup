@@ -42,7 +42,7 @@
               "modules": [
                 {
                   "id": "market-data",
-                  "name": "行情/基本面数据",
+                  "name": "行情/面板/债券/户籍数据",
                   "paths": [
                     "quant/bigmoney/data"
                   ]
@@ -58,11 +58,11 @@
             },
             {
               "layer": "L1",
-              "name": "因子",
+              "name": "引擎（因子/回测/执行规则）",
               "modules": [
                 {
-                  "id": "factor-engine",
-                  "name": "特征工程与因子引擎",
+                  "id": "engine",
+                  "name": "factors/backtester/exit_rules/futures_runner",
                   "paths": [
                     "quant/bigmoney/engine"
                   ]
@@ -71,11 +71,11 @@
             },
             {
               "layer": "L2",
-              "name": "策略",
+              "name": "策略与配置",
               "modules": [
                 {
-                  "id": "strategy-config",
-                  "name": "策略配置与信号",
+                  "id": "config",
+                  "name": "参数网格/车道配置",
                   "paths": [
                     "quant/bigmoney/config"
                   ]
@@ -84,52 +84,26 @@
             },
             {
               "layer": "L3",
-              "name": "回测",
+              "name": "实盘与日报",
               "modules": [
                 {
-                  "id": "backtest",
-                  "name": "回测与统计",
+                  "id": "ops-docs",
+                  "name": "车道记录/日报/CEO 批准",
                   "paths": [
-                    "quant/bigmoney/100"
+                    "quant/bigmoney/docs"
                   ]
                 }
               ]
             },
             {
               "layer": "L4",
-              "name": "风控",
+              "name": "内容交付",
               "modules": [
                 {
-                  "id": "risk",
-                  "name": "风控与熔断",
-                  "paths": [
-                    "quant/bigmoney/bm-c"
-                  ]
-                }
-              ]
-            },
-            {
-              "layer": "L5",
-              "name": "执行",
-              "modules": [
-                {
-                  "id": "exec",
-                  "name": "下单与对账",
+                  "id": "content",
+                  "name": "内容与交付产物",
                   "paths": [
                     "quant/bigmoney/content"
-                  ]
-                }
-              ]
-            },
-            {
-              "layer": "L6",
-              "name": "报告",
-              "modules": [
-                {
-                  "id": "report",
-                  "name": "归因与方法论资产",
-                  "paths": [
-                    "quant/bigmoney/docs"
                   ]
                 }
               ]

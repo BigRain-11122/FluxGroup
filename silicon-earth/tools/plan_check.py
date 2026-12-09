@@ -73,7 +73,30 @@ def has_cycle(nodes, deps):
     return False
 
 
+def selftest():
+    """纯逻辑负控：路径重叠 2 条 + 依赖环 2 条。"""
+    ok = True
+    def expect(n, c):
+        nonlocal ok
+        if not c:
+            ok = False
+            print("  ✗ " + n)
+    expect("父子路径应重叠", overlap("a", "a/b"))
+    expect("兄弟路径不应重叠", not overlap("a", "b"))
+    expect("依赖环必红", has_cycle(["a", "b"], {"a": ["b"], "b": ["a"]}))
+    expect("无环应通过", not has_cycle(["a", "b"], {"a": ["b"], "b": []}))
+    print("SELFTEST " + ("PASS" if ok else "FAIL"))
+    return 0 if ok else 2
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="只取退出码")
+    ap.add_argument("--selftest", action="store_true", help="纯逻辑负控")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     if not os.path.exists(PLAN):
