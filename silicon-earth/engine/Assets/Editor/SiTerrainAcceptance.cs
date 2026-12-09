@@ -98,6 +98,7 @@ namespace SiliconEarth.EditorTools
             CheckDeterminism(graph);
             CheckTiled(graph, fields);
             CheckAdvanced(graph, fields);
+            CheckMaterialPBR();
 
             int pass = 0, fail = 0;
             foreach (var it in Items) { if (it.Pass) pass++; else fail++; }
@@ -819,6 +820,89 @@ namespace SiliconEarth.EditorTools
             Add("CARVE-DEPTH", "河谷下切按流量", "河道内下切 = depth(1.2) ± 0.01；河道外 = 0",
                 "inRiver=" + F(inRiver) + " outRiver=" + F(outRiver) + " depth=" + F(10f - inRiver),
                 Mathf.Abs(10f - inRiver - 1.2f) <= 0.01f && Mathf.Abs(outRiver - 10f) <= 1e-4f);
+        }
+
+        /// <summary>⑫ 地形材质 PBR 全通道（2026-12-09）：24 套现成 PBR 的 Roughness/AO/Height
+        /// 必须真的声明在 shader 里 —— 否则素材拿在手里也用不上（此前只接了 BaseColor+Normal）。</summary>
+        private static void CheckMaterialPBR()
+        {
+            var sh = Shader.Find("SiliconToon/Terrain");
+            if (sh == null)
+            {
+                Add("MAT-PBR", "地形材质 PBR 全通道", "SiliconToon/Terrain 可加载", "shader=missing", false);
+                return;
+            }
+            var m = new Material(sh);
+            int have = 0;
+            var miss = new System.Text.StringBuilder();
+            string[] chs = { "Roughness", "AO", "Height", "Mask" };
+            for (int i = 0; i < 4; i++)
+                foreach (var ch in chs)
+                {
+                    string prop = "_Layer" + i + ch;
+                    if (m.HasProperty(prop)) have++; else miss.Append(prop).Append(' ');
+                }
+            bool hasBlend = m.HasProperty("_SiHeightBlend") && m.HasProperty("_SiAOStrength");
+            UnityEngine.Object.DestroyImmediate(m);
+            Add("MAT-PBR", "地形材质 PBR 全通道（+ 打包遮罩）",
+                "4 层 × 4 槽（Rough/AO/Height/Mask）= 16 全部声明，且 _SiHeightBlend/_SiAOStrength 存在",
+                "declared=" + have + "/16" + (hasBlend ? "" : " blendProps=missing")
+                + (have < 16 ? " missing=" + miss : ""),
+                have == 16 && hasBlend);
+
+            // ---- 低配关键：通道打包必须真的生效（12 次采样 → 4 次），不能"声明了还按老路采" ----
+            const string shPath = "Assets/SiliconToon/Shaders/SiliconToon_Terrain.shader";
+            if (!File.Exists(shPath))
+            {
+                Add("MAT-PACK", "通道打包（12 采样 → 4 采样）", "shader 文件可读", "path=missing", false);
+                return;
+            }
+            string src = File.ReadAllText(shPath);
+            int direct = System.Text.RegularExpressions.Regex.Matches(
+                src, @"SAMPLE_TEXTURE2D\(_Layer\w+(Height|Roughness|AO)").Count;
+            int packed = System.Text.RegularExpressions.Regex.Matches(
+                src, @"SAMPLE_TEXTURE2D\(_Layer\w+Mask").Count;
+            bool tiers = src.Contains("_SI_Q_MED") && src.Contains("_SI_Q_LOW");
+            Add("MAT-PACK", "通道打包（12 采样 → 4 采样）",
+                "逐通道 AO/Rough/Height 采样数 = 0；打包遮罩采样数 = 4；且 _SI_Q_MED/_SI_Q_LOW 三档在",
+                "direct=" + direct + " packed=" + packed + " tiers=" + tiers,
+                direct == 0 && packed == 4 && tiers);
+
+            // ---- 显存预算：4 层 × 主贴图，按 BC 压缩(1 byte/px + mip) 估算 ----
+            string[] L4 = { "01_grass_flower", "03_cracked_earth", "04_cobblestone", "12_beige_sandstone" };
+            string[] c3 = { "_BaseColor", "_Normal", "_SiMask" };
+            // 只看估算 = 假绿：必须核对 importer 上真的设了压缩（SiTerrainTexImport 负责落地）
+            double bytes = 0; int texN = 0, badImp = 0;
+            foreach (var L in L4)
+                foreach (var c in c3)
+                {
+                    string path = "Assets/Art/StylizedTerrain/PBR/" + L + "/" + L + c + ".png";
+                    var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+                    var t = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                    if (t == null || ti == null) { badImp++; continue; }
+                    texN++;
+                    bool okImp = ti.maxTextureSize <= 1024 && ti.mipmapEnabled
+                              && ti.textureCompression == TextureImporterCompression.CompressedHQ;
+                    if (!okImp) badImp++;
+                    bytes += t.width * (double)t.height * 1.0 * 1.34;
+                }
+            double mb = bytes / (1024.0 * 1024.0);
+            Add("TEX-BUDGET", "地形贴图显存（importer 实测压缩 + 预算）",
+                "12 张 maxSize≤1024 / mipmap / CompressedHQ 全部生效，且估算 ≤64MB",
+                "textures=" + texN + " bad=" + badImp
+                + " estMB=" + mb.ToString("0.0", CultureInfo.InvariantCulture),
+                texN == 12 && badImp == 0 && mb <= 64.0);
+
+            // ---- 低配自动降档：分档函数是纯函数，用固定样例断言（不靠"跑起来看看"）----
+            int t0 = SiTerrainQuality.PickTier(1024, 2, false);
+            int t1 = SiTerrainQuality.PickTier(4096, 6, false);
+            int t2 = SiTerrainQuality.PickTier(8192, 16, false);
+            int t3 = SiTerrainQuality.PickTier(4096, 8, true);
+            int t4 = SiTerrainQuality.PickTier(8192, 16, true);
+            Add("TIER-PICK", "低配自动降档（纯函数分档）",
+                "1GB/2核→LOW(2)；4GB/6核→MED(1)；8GB/16核→HIGH(0)；移动端封顶 MED(1)",
+                "low=" + t0 + " mid=" + t1 + " high=" + t2 + " mob=" + t3 + "/" + t4,
+                t0 == 2 && t1 == 1 && t2 == 0 && t3 == 1 && t4 == 1);
         }
 
         private static void Add(string id, string name, string criterion, string measured, bool pass)

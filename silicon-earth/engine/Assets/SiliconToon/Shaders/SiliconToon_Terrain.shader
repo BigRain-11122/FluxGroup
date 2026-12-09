@@ -24,6 +24,26 @@ Shader "SiliconToon/Terrain"
         _Layer1Normal("L1 Normal", 2D) = "bump" {}
         _Layer2Normal("L2 Normal", 2D) = "bump" {}
         _Layer3Normal("L3 Normal", 2D) = "bump" {}
+        // 24 套 PBR 自带的另外三个通道（2026-12-09 接上；此前只用了 BaseColor+Normal）
+        _Layer0Roughness("L0 Roughness", 2D) = "white" {}
+        _Layer1Roughness("L1 Roughness", 2D) = "white" {}
+        _Layer2Roughness("L2 Roughness", 2D) = "white" {}
+        _Layer3Roughness("L3 Roughness", 2D) = "white" {}
+        _Layer0AO("L0 AO", 2D) = "white" {}
+        _Layer1AO("L1 AO", 2D) = "white" {}
+        _Layer2AO("L2 AO", 2D) = "white" {}
+        _Layer3AO("L3 AO", 2D) = "white" {}
+        _Layer0Height("L0 Height", 2D) = "gray" {}
+        _Layer1Height("L1 Height", 2D) = "gray" {}
+        _Layer2Height("L2 Height", 2D) = "gray" {}
+        _Layer3Height("L3 Height", 2D) = "gray" {}
+        _SiHeightBlend("Height Blend", Range(0, 1)) = 0.55
+        _SiAOStrength("Layer AO Strength", Range(0, 1)) = 0.45
+        // 打包遮罩：R=AO G=Roughness B=Height（一次采样拿三个通道 → 低配关键优化）
+        _Layer0Mask("L0 Mask(AO/R/H)", 2D) = "white" {}
+        _Layer1Mask("L1 Mask(AO/R/H)", 2D) = "white" {}
+        _Layer2Mask("L2 Mask(AO/R/H)", 2D) = "white" {}
+        _Layer3Mask("L3 Mask(AO/R/H)", 2D) = "white" {}
         _SiControlSharpness("Splat Sharpness", Range(1, 8)) = 3
         _SiBands("Toon Bands", Range(2, 8)) = 4
         _SiBandSoftness("Band Softness", Range(0, 0.5)) = 0.08
@@ -55,6 +75,8 @@ Shader "SiliconToon/Terrain"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
+            // 质量档：不编译任何 keyword = HIGH（全通道）；MED 关双尺度；LOW 再关 height blend + 复用前两层法线
+            #pragma multi_compile _ _SI_Q_MED _SI_Q_LOW
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             // GetShadowCoord / TransformWorldToShadowCoord 在 Shadows.hlsl（Lighting.hlsl 会再引入它）。
@@ -77,6 +99,7 @@ Shader "SiliconToon/Terrain"
                 half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
                 half _SiAmbientMin;
                 half _Metallic; half _Smoothness;
+                half _SiHeightBlend; half _SiAOStrength;
             CBUFFER_END
 
             half _SW_SnowCover;
@@ -93,6 +116,38 @@ Shader "SiliconToon/Terrain"
             TEXTURE2D(_Layer1Normal); SAMPLER(sampler_Layer1Normal);
             TEXTURE2D(_Layer2Normal); SAMPLER(sampler_Layer2Normal);
             TEXTURE2D(_Layer3Normal); SAMPLER(sampler_Layer3Normal);
+            TEXTURE2D(_Layer0Roughness); SAMPLER(sampler_Layer0Roughness);
+            TEXTURE2D(_Layer1Roughness); SAMPLER(sampler_Layer1Roughness);
+            TEXTURE2D(_Layer2Roughness); SAMPLER(sampler_Layer2Roughness);
+            TEXTURE2D(_Layer3Roughness); SAMPLER(sampler_Layer3Roughness);
+            TEXTURE2D(_Layer0AO); SAMPLER(sampler_Layer0AO);
+            TEXTURE2D(_Layer1AO); SAMPLER(sampler_Layer1AO);
+            TEXTURE2D(_Layer2AO); SAMPLER(sampler_Layer2AO);
+            TEXTURE2D(_Layer3AO); SAMPLER(sampler_Layer3AO);
+            TEXTURE2D(_Layer0Height); SAMPLER(sampler_Layer0Height);
+            TEXTURE2D(_Layer1Height); SAMPLER(sampler_Layer1Height);
+            TEXTURE2D(_Layer2Height); SAMPLER(sampler_Layer2Height);
+            TEXTURE2D(_Layer3Height); SAMPLER(sampler_Layer3Height);
+            TEXTURE2D(_Layer0Mask); SAMPLER(sampler_Layer0Mask);
+            TEXTURE2D(_Layer1Mask); SAMPLER(sampler_Layer1Mask);
+            TEXTURE2D(_Layer2Mask); SAMPLER(sampler_Layer2Mask);
+            TEXTURE2D(_Layer3Mask); SAMPLER(sampler_Layer3Mask);
+
+            // 采样预算（每像素纹理取样数）：HIGH 17 / MED 13 / LOW 11。
+            // 未分档前是 25 —— 低配/WebGL 直接掉帧的主因，而不是"素材不够好"。
+            #if defined(_SI_Q_LOW)
+                #define SI_DOUBLE_ALBEDO 0
+                #define SI_NORMAL_LAYERS 2
+                #define SI_HEIGHT_BLEND_ON 0
+            #elif defined(_SI_Q_MED)
+                #define SI_DOUBLE_ALBEDO 0
+                #define SI_NORMAL_LAYERS 4
+                #define SI_HEIGHT_BLEND_ON 1
+            #else
+                #define SI_DOUBLE_ALBEDO 1
+                #define SI_NORMAL_LAYERS 4
+                #define SI_HEIGHT_BLEND_ON 1
+            #endif
 
             struct Attributes
             {
@@ -179,11 +234,31 @@ Shader "SiliconToon/Terrain"
                 // Albedo layers sample in WORLD space so tiles are seamless across 64m blocks;
                 // the splat control map stays in block-local UV (0..1).
                 half2 wuv = i.positionWS.xz / max(1.0h, _SiTileMeters);
+
+                // ---- 打包遮罩：R=AO G=Roughness B=Height（4 次采样代替 12 次）----
+                half4 m0 = SAMPLE_TEXTURE2D(_Layer0Mask, sampler_Layer0Mask, wuv * _Layer0Tiling);
+                half4 m1 = SAMPLE_TEXTURE2D(_Layer1Mask, sampler_Layer1Mask, wuv * _Layer1Tiling);
+                half4 m2 = SAMPLE_TEXTURE2D(_Layer2Mask, sampler_Layer2Mask, wuv * _Layer2Tiling);
+                half4 m3 = SAMPLE_TEXTURE2D(_Layer3Mask, sampler_Layer3Mask, wuv * _Layer3Tiling);
+
+                half rough = dot(half4(m0.g, m1.g, m2.g, m3.g), splat);
+                half layerAO = dot(half4(m0.r, m1.r, m2.r, m3.r), splat);
+
+            #if SI_HEIGHT_BLEND_ON
+                // 高度混合：层边界按 Height 咬合，去掉"贴纸边"（低配可关）
+                half4 hw = half4(m0.b, m1.b, m2.b, m3.b);
+                splat = splat * lerp(1.0h, saturate(hw * 1.5h), _SiHeightBlend);
+                splat /= max(1e-4h, splat.r + splat.g + splat.b + splat.a);
+                rough = dot(half4(m0.g, m1.g, m2.g, m3.g), splat);
+                layerAO = dot(half4(m0.r, m1.r, m2.r, m3.r), splat);
+            #endif
                 // 美术层次：双尺度抗平铺 / 坡面岩层 / 宏观色斑 / 烘AO / 低洼湿润
                 half2 wp = i.positionWS.xz;
                 half macroN = i.vcol.a;
                 half blend2 = 0.34h + macroN * 0.36h;
                 // 双尺度：第二尺度只调制亮度（不做结构叠加），避免重影与"云状污渍"
+            #if SI_DOUBLE_ALBEDO
+                // HIGH：双尺度抗平铺（4 层 × 2 次 = 8 次采样），远处不出现明显重复
                 half3 b0 = SAMPLE_TEXTURE2D(_Layer0Map, sampler_Layer0Map, wuv * _Layer0Tiling * 0.37h + 0.61h).rgb;
                 half3 c0 = SAMPLE_TEXTURE2D(_Layer0Map, sampler_Layer0Map, wuv * _Layer0Tiling).rgb
                          * lerp(0.88h, 1.12h, dot(b0, half3(0.299h, 0.587h, 0.114h))) * _Layer0Color.rgb;
@@ -194,16 +269,33 @@ Shader "SiliconToon/Terrain"
                                 SAMPLE_TEXTURE2D(_Layer2Map, sampler_Layer2Map, wuv * _Layer2Tiling * 0.37h + 0.61h).rgb, blend2) * _Layer2Color.rgb;
                 half3 c3 = lerp(SAMPLE_TEXTURE2D(_Layer3Map, sampler_Layer3Map, wuv * _Layer3Tiling).rgb,
                                 SAMPLE_TEXTURE2D(_Layer3Map, sampler_Layer3Map, wuv * _Layer3Tiling * 0.37h + 0.61h).rgb, blend2) * _Layer3Color.rgb;
+            #else
+                // MED/LOW：单次采样 + 顶点色宏噪声调制亮度（省 4 次采样，远看几乎无差）
+                half3 c0 = SAMPLE_TEXTURE2D(_Layer0Map, sampler_Layer0Map, wuv * _Layer0Tiling).rgb
+                         * lerp(0.90h, 1.10h, macroN) * _Layer0Color.rgb;
+                half3 c1 = SAMPLE_TEXTURE2D(_Layer1Map, sampler_Layer1Map, wuv * _Layer1Tiling).rgb
+                         * lerp(0.90h, 1.10h, macroN) * _Layer1Color.rgb;
+                half3 c2 = SAMPLE_TEXTURE2D(_Layer2Map, sampler_Layer2Map, wuv * _Layer2Tiling).rgb * _Layer2Color.rgb;
+                half3 c3 = SAMPLE_TEXTURE2D(_Layer3Map, sampler_Layer3Map, wuv * _Layer3Tiling).rgb * _Layer3Color.rgb;
+            #endif
 
                 half3 albedo = c0 * splat.r + c1 * splat.g + c2 * splat.b + c3 * splat.a;
+                // 贴图自带 AO：只压环境/间接的暗部，不改变明暗方向（避免"脏"）
+                albedo *= lerp(1.0h, saturate(layerAO), _SiAOStrength);
 
                 half3 n = normalize(i.normalWS);
 
                 // ---- 风格化 PBR 法线（按 splat 权重混合，地形为水平面：T≈X, B≈Z）----
                 half3 n0 = UnpackNormalScale(SAMPLE_TEXTURE2D(_Layer0Normal, sampler_Layer0Normal, wuv * _Layer0Tiling), 1.0h);
                 half3 n1 = UnpackNormalScale(SAMPLE_TEXTURE2D(_Layer1Normal, sampler_Layer1Normal, wuv * _Layer1Tiling), 1.0h);
+            #if SI_NORMAL_LAYERS >= 4
                 half3 n2 = UnpackNormalScale(SAMPLE_TEXTURE2D(_Layer2Normal, sampler_Layer2Normal, wuv * _Layer2Tiling), 1.0h);
                 half3 n3 = UnpackNormalScale(SAMPLE_TEXTURE2D(_Layer3Normal, sampler_Layer3Normal, wuv * _Layer3Tiling), 1.0h);
+            #else
+                // LOW：复用前两层法线（省 2 次采样；法线是高频细节，低档本就该让给帧率）
+                half3 n2 = n0;
+                half3 n3 = n1;
+            #endif
                 // 能量守恒的混合：先取每层相对"平面"的扰动，再按权重相加，
                 // 最后用几何法线构造 TBN（不能用世界 +Y 当 up，缓坡/陡坡姿态会全错）。
                 half3 up = half3(0, 1, 0);
@@ -250,7 +342,8 @@ Shader "SiliconToon/Terrain"
                 Light mainLight = GetMainLight(i.shadowCoord);
 
                 half3 lit = SiliconToonPBR(
-                    albedo, _Metallic, 1.0h - saturate(_Smoothness + damp * 0.28h),
+                    // 感知粗糙度 = 贴图粗糙度 × 0.8 + 全局兜底；潮湿再压低粗糙度
+                    albedo, _Metallic, saturate(lerp(1.0h - _Smoothness, rough, 0.8h) - damp * 0.15h),
                     n, v, mainLight.direction, mainLight.color,
                     mainLight.shadowAttenuation,
                     _SiBands, _SiBandSoftness, _SiSpecBands,

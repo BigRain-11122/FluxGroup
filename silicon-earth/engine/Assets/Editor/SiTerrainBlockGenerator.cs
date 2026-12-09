@@ -85,14 +85,39 @@ namespace SiliconEarth.EditorTools
             var shader = Shader.Find("SiliconToon/Terrain");
             if (shader == null) { Debug.LogError("[SIBLOCK] Terrain shader missing"); return false; }
 
+            // 24 套 PBR 每套 7 张（BaseColor/Normal/Height/AO/Roughness/MetallicRoughness/AO_rough）。
+            // 2026-12-09 起 5 个通道全接：此前只接 BaseColor+Normal，Roughness/AO/Height 一直闲置——
+            // 那是"地面平、边界像贴纸"的主因（现成素材没用满，不是缺素材）。
             var layerTex = new Texture2D[4];
             var layerNrm = new Texture2D[4];
+            var layerRgh = new Texture2D[4];
+            var layerAo = new Texture2D[4];
+            var layerHgt = new Texture2D[4];
+            var layerMsk = new Texture2D[4];
             for (int i = 0; i < 4; i++)
             {
-                layerTex[i] = FindBaseColor(PBR + "/" + LAYERS[i]);
-                layerNrm[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(
-                    PBR + "/" + LAYERS[i] + "/" + LAYERS[i] + "_Normal.png");
+                string dir = PBR + "/" + LAYERS[i];
+                string b = dir + "/" + LAYERS[i];
+                layerTex[i] = FindBaseColor(dir);
+                layerNrm[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(b + "_Normal.png");
+                layerRgh[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(b + "_Roughness.png");
+                layerAo[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(b + "_AO.png");
+                layerHgt[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(b + "_Height.png");
+                // 打包遮罩 R=AO G=Roughness B=Height（Tools 侧生成；shader 只采它 = 1 次代替 3 次）
+                layerMsk[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(b + "_SiMask.png");
             }
+            int pbrChannels = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                if (layerTex[i] != null) pbrChannels++;
+                if (layerNrm[i] != null) pbrChannels++;
+                if (layerRgh[i] != null) pbrChannels++;
+                if (layerAo[i] != null) pbrChannels++;
+                if (layerHgt[i] != null) pbrChannels++;
+                if (layerMsk[i] != null) pbrChannels++;
+            }
+            Debug.Log("[SIBLOCK] pbr channels loaded=" + pbrChannels + "/24"
+                      + " (4 layers x basecolor/normal/roughness/ao/height/packed-mask)");
 
             var field = SiHeightField.Create(SiWorldSeed.DefaultSeed, 1.8f, 0.035f);
 
@@ -187,8 +212,18 @@ namespace SiliconEarth.EditorTools
                 if (layerTex[i] != null) mat.SetTexture("_Layer" + i + "Map", layerTex[i]);
                 if (layerNrm[i] == null) Debug.LogError("[SIBLOCK] missing normal map for " + LAYERS[i]);
                 else mat.SetTexture("_Layer" + i + "Normal", layerNrm[i]);
+                if (layerRgh[i] != null) mat.SetTexture("_Layer" + i + "Roughness", layerRgh[i]);
+                else Debug.LogError("[SIBLOCK] missing roughness map for " + LAYERS[i]);
+                if (layerAo[i] != null) mat.SetTexture("_Layer" + i + "AO", layerAo[i]);
+                else Debug.LogError("[SIBLOCK] missing AO map for " + LAYERS[i]);
+                if (layerHgt[i] != null) mat.SetTexture("_Layer" + i + "Height", layerHgt[i]);
+                else Debug.LogError("[SIBLOCK] missing height map for " + LAYERS[i]);
+                if (layerMsk[i] != null) mat.SetTexture("_Layer" + i + "Mask", layerMsk[i]);
+                else Debug.LogError("[SIBLOCK] missing packed mask for " + LAYERS[i]);
             }
             mat.SetFloat("_SiNormalStrength", 1.6f);
+            mat.SetFloat("_SiHeightBlend", 0.55f);   // 层边界按 Height 图咬合，去掉"贴纸边"
+            mat.SetFloat("_SiAOStrength", 0.45f);    // 贴图 AO 只压间接光暗部
             // tiling = 64m / 单块尺寸。art 席实测：石板原来 5.3m/块 → 一块铺满视野像纯色。
             // 现在 草 0.8m、石板 0.35m、裂土 0.55m、砂岩 0.7m。
             mat.SetFloat("_Layer0Tiling", 80f); mat.SetFloat("_Layer1Tiling", 183f);
