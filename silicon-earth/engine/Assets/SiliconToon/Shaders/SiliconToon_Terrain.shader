@@ -39,6 +39,8 @@ Shader "SiliconToon/Terrain"
         _Layer3Height("L3 Height", 2D) = "gray" {}
         _SiHeightBlend("Height Blend", Range(0, 1)) = 0.55
         _SiAOStrength("Layer AO Strength", Range(0, 1)) = 0.45
+        // 陡坡侧投影权重：竖壁上 XZ 投影会把纹理拉成长条，按法线主轴改采 ZY/XY（零额外采样）
+        _SiSteepUV("Steep UV Weight", Range(0, 1)) = 0.75
         // 打包遮罩：R=AO G=Roughness B=Height（一次采样拿三个通道 → 低配关键优化）
         _Layer0Mask("L0 Mask(AO/R/H)", 2D) = "white" {}
         _Layer1Mask("L1 Mask(AO/R/H)", 2D) = "white" {}
@@ -99,7 +101,7 @@ Shader "SiliconToon/Terrain"
                 half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
                 half _SiAmbientMin;
                 half _Metallic; half _Smoothness;
-                half _SiHeightBlend; half _SiAOStrength;
+                half _SiHeightBlend; half _SiAOStrength; half _SiSteepUV;
             CBUFFER_END
 
             half _SW_SnowCover;
@@ -234,6 +236,13 @@ Shader "SiliconToon/Terrain"
                 // Albedo layers sample in WORLD space so tiles are seamless across 64m blocks;
                 // the splat control map stays in block-local UV (0..1).
                 half2 wuv = i.positionWS.xz / max(1.0h, _SiTileMeters);
+
+                // ---- 陡坡侧投影（主轴选择，1 次采样）：竖壁不再被 XZ 平面拉成长条 ----
+                // 全三平面混合要 3 次采样/贴图，低配吃不消；选主轴只改 UV，采样数不变。
+                half3 an3 = abs(normalize(i.normalWS));
+                half2 uvSide = (an3.x > an3.z) ? i.positionWS.zy : i.positionWS.xy;
+                half steepW = saturate((1.0h - i.normalWS.y) * 2.0h) * _SiSteepUV;
+                wuv = lerp(wuv, uvSide / max(1.0h, _SiTileMeters), steepW);
 
                 // ---- 打包遮罩：R=AO G=Roughness B=Height（4 次采样代替 12 次）----
                 half4 m0 = SAMPLE_TEXTURE2D(_Layer0Mask, sampler_Layer0Mask, wuv * _Layer0Tiling);

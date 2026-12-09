@@ -868,6 +868,13 @@ namespace SiliconEarth.EditorTools
                 "direct=" + direct + " packed=" + packed + " tiers=" + tiers,
                 direct == 0 && packed == 4 && tiers);
 
+            // 陡坡侧投影：竖壁不能再用 XZ 平面投影（会拉成长条）——结构不变量可机检
+            bool steepProp = src.Contains("_SiSteepUV");
+            bool steepSel = src.Contains("an3.x > an3.z") && src.Contains("lerp(wuv,");
+            Add("STEEP-UV", "陡坡侧投影（主轴选择，零额外采样）",
+                "shader 声明 _SiSteepUV，且按 |n| 主轴在 ZY/XY 之间切换采样 UV",
+                "prop=" + steepProp + " sel=" + steepSel, steepProp && steepSel);
+
             // ---- 显存预算：4 层 × 主贴图，按 BC 压缩(1 byte/px + mip) 估算 ----
             string[] L4 = { "01_grass_flower", "03_cracked_earth", "04_cobblestone", "12_beige_sandstone" };
             string[] c3 = { "_BaseColor", "_Normal", "_SiMask" };

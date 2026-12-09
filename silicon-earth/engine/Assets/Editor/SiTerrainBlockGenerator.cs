@@ -224,6 +224,7 @@ namespace SiliconEarth.EditorTools
             mat.SetFloat("_SiNormalStrength", 1.6f);
             mat.SetFloat("_SiHeightBlend", 0.55f);   // 层边界按 Height 图咬合，去掉"贴纸边"
             mat.SetFloat("_SiAOStrength", 0.45f);    // 贴图 AO 只压间接光暗部
+            mat.SetFloat("_SiSteepUV", 0.75f);       // 陡坡侧投影强度（竖壁不拉丝）
             // tiling = 64m / 单块尺寸。art 席实测：石板原来 5.3m/块 → 一块铺满视野像纯色。
             // 现在 草 0.8m、石板 0.35m、裂土 0.55m、砂岩 0.7m。
             mat.SetFloat("_Layer0Tiling", 80f); mat.SetFloat("_Layer1Tiling", 183f);
