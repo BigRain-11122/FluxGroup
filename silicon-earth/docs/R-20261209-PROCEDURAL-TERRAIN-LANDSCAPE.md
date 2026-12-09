@@ -79,3 +79,20 @@ $p.ExitCode
 - 装饰散布规则表（高度带/坡度/噪声/密度/prefab）。
 - 高度图导出/导入（Gaea/WM 互通）。
 - GPU 侵蚀（compute shader）：WebGL 不支持，车机也不作为基线 → 永久不采用。
+
+## 六、实测（2026-12-09，GATE_EXIT=0，n=37 pass=37 fail=0，error CS=0）
+
+| 判据 | 实测 | 门槛 |
+|---|---|---|
+| NOISE-ISO | gx=8.565E-02 gz=8.543E-02 gdiag=7.72E-02 ratio=1.1095 | ≤1.30 |
+| NOISE-RANGE | min=0.0468 max=0.9505 span=0.9037 | [0,1] 且 span≥0.5 |
+| NOISE-LIB | 与旧 Fbm 平均 \|Δ\|=0.1692 | ≥0.05 |
+| NOISE-DET | par=ser=`3FA3C9184B8087C0` | 哈希一致 |
+| THERMAL-MASS | Σ 3.29E+05 → 3.29E+05，relErr=0 | ≤1e-4 |
+| THERMAL-ANGLE | 最大落差 10 → 2（talus=2） | ≤ 原 60% |
+| THERMAL-FLAT（负控） | maxDelta=0 | =0 |
+| THERMAL-DET | a=b=`7294C5F72A7AAFDF` | 逐位相同 |
+| FLOW-NODE | coverage=2.15% max=1 | [1%,15%] 且 ≥0.9 |
+| CARVE-DEPTH | inRiver=8.8（下切 1.2）outRiver=10（0） | 1.2±0.01 / =0 |
+
+复跑日志：`%TEMP%\si-terrain-prod2.log`；回执：`engine/Tools/closure-reports/terrain-acceptance.json`（37 条，verdict=PASS）。
