@@ -66,8 +66,8 @@ function Read-Hb([string]$file) {
 }
 
 $machines = @(
-    @{ id = 'bm-b'; ip = '100.82.175.0'; lane = 'cpu-sound'; ram_gb = 24; hb = Join-Path $root 'gaming\MiniGame\Design\configs\GLOBAL\fleet\b.json' },
-    @{ id = 'bm-c'; ip = '100.123.74.104'; lane = 'gpu-production'; ram_gb = 24; hb = Join-Path $root 'gaming\MiniGame\Design\configs\GLOBAL\fleet\c.json' }
+    @{ id = 'bm-b'; ip = '100.82.175.0'; lane = 'cpu-sound'; ram_gb = 24; hb = Join-Path $root 'gaming\work\Design\configs\GLOBAL\fleet\b.json' },
+    @{ id = 'bm-c'; ip = '100.123.74.104'; lane = 'gpu-production'; ram_gb = 24; hb = Join-Path $root 'gaming\work\Design\configs\GLOBAL\fleet\c.json' }
 )
 
 # NATS KV is the fresh liveness source; the JSON files can be hours old and used to cause

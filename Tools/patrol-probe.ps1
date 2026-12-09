@@ -66,7 +66,7 @@ Write-Output ('PROBE ts=' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
 # ---- per-entity blocks -------------------------------------------------------
 $ents = @(
     @{ n = 'HQ';        sub = '';                     files = @('docs\orders.md', 'docs\decisions.md', 'docs\audit-charter.md', 'cph4\evolution-ledger.md'); dirs  = @('docs', 'cph4\registry') },
-    @{ n = 'MiniGame';  sub = 'gaming\MiniGame';      files = @('STATUS-c.md', 'state-c.json', '.codely-cli\engine-tick\tick-ledger.txt', 'docs\STATUS.md'); dirs  = @('docs', 'Design\configs\GLOBAL') },
+    @{ n = 'MiniGame';  sub = 'gaming\work';      files = @('STATUS-c.md', 'state-c.json', '.codely-cli\engine-tick\tick-ledger.txt', 'docs\STATUS.md'); dirs  = @('docs', 'Design\configs\GLOBAL') },
     @{ n = 'FluxVerse'; sub = 'gaming\FluxVerse';     files = @('watch\milestones.json', 'world\world-state.json'); dirs  = @('docs', 'watch') },
     @{ n = 'BigMoney';  sub = 'quant\bigmoney';      files = @(); dirs = @('fleet\orders', 'fleet\machines', 'knowledge') },
     @{ n = 'BigStream'; sub = 'media\BigStream';      files = @(); dirs = @('orders', 'output', 'research') },

@@ -102,7 +102,7 @@ python Tools/repo_layout_check.py            # 落位规范
 
 | 事实 | 状态 |
 |---|---|
-| **正本唯一**＝`D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll`（git 仓） | ✅ CEO 钦定 |
+| **正本唯一**＝`D:\FluxGroup\gaming\work\GimmeAll`（git 仓） | ✅ CEO 钦定 |
 | `D:\FluxGroup\FamilyBuild_CAR`＝`Tools/family_line.py` 出包前镜像的**派生投影树**，曾漂移 50 个坏 jpg 被 CEO 误看 | ✅ 已删 3.5GB；脚本重建时自动放 `README_投影树_勿开编辑器.txt`；**永不在此开编辑器** |
 | 远端 `origin`＝本机镜像 `D:\FluxGroup-store\mirrors\gimmeall.git`（同盘）；GitHub 远端 12-02 已删 | ⚠️ 无异地备份＝CEO 物理件，只记录不催办 |
 | 曾有**双正典**（`CANON.md` 11-26 与 `CANON-v2.md` 并存）+ MODULARIZATION v1/v2 并存 | ✅ 旧件退役到 `docs/_retired-20261203/`，WHY.md 留证 |

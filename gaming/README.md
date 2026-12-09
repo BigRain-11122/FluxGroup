@@ -8,7 +8,7 @@
 
 | 路径 | 是什么 | git |
 |---|---|---|
-| `MiniGame/` | 主项目：吸嘟嘟车机（`09_吸嘟嘟_GimmeAll_CAR/GimmeAll`） | **独立仓**（MiniGame.git），主仓只登记 |
+| `work/`（`GimmeAll/`） | 主项目：吸嘟嘟车机 | **独立仓**（主仓只登记，`work/` 整目录 gitignored） |
 | `pixel-bastion-live/` | 独立设计项目（像素堡垒·直播弹幕对战），保留设计原样 | 主仓跟踪 5 份文档 |
 
 ## 规则

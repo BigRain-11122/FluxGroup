@@ -5,7 +5,7 @@
 ## 1. 软著材料面结构速览
 
 - 权威位=`软著申请材料/`（全集团唯一权威面·CEO 令 2026-10-08）·37 位 32 款（A 机 14+B 机 10+C 机 8+封存）。
-- 生成器=`generate_copyright.py`：PROJECTS 表 32 款注册（name_cn/name_short/name_en/src_rel/out_dir/owner）·一键复跑幂等；**src_rel 九根跨机解析**（gaming\MiniGame/gaming/projects/../projects/REPO/K:\\C:\\ 等）——本机有源码=源程序全量产出（txt 60 页 50 行+pdf·不足 60 页诚实标注）·无码=跳源程序仍渲说明书/指南 pdf。
+- 生成器=`generate_copyright.py`：PROJECTS 表 32 款注册（name_cn/name_short/name_en/src_rel/out_dir/owner）·一键复跑幂等；**src_rel 九根跨机解析**（gaming\work/gaming/projects/../projects/REPO/K:\\C:\\ 等）——本机有源码=源程序全量产出（txt 60 页 50 行+pdf·不足 60 页诚实标注）·无码=跳源程序仍渲说明书/指南 pdf。
 - 三件套=`{英文名}_V1.0_源程序.txt/.pdf`+`{英文名}_V1.0_软件设计说明书.md/.pdf`+`申请表填写指南.md/.pdf`；报审提交区=`_报审提交区/班1-5/{款名}/01_源程序.pdf+02_说明书.pdf+03_指南.pdf`（部分款带签名页/委托附件）。
 
 ## 2. 关键坑：说明书手写行数漂移（本次 4 处实证）
@@ -16,8 +16,8 @@
 
 ## 3. P 系双位坑（工程位 vs 归拢位）
 
-- `gaming\MiniGame\01_提灯斩鬼~08_奈何桥`（中文数字目录）=**提交材料归拢位**（设计 md+截图+素材·无 Unity 工程）——不要当工程位找。
-- P 系/G 系 A 机款工程位=`gaming\MiniGame\projects\P01_LanternReaper…P08_GhostMarshal/G11/G15/G16/G19`（生成器 src_rel「projects/xxx/Assets/_Game」由 gaming\MiniGame 根命中）。G09 吸嘟嘟=`gaming\MiniGame\09_吸嘟嘟GimmeAll/GimmeAll/Assets`。列目录超 30 项会被截断——projects 目录易被误判 MISSING。
+- `gaming\work\01_提灯斩鬼~08_奈何桥`（中文数字目录）=**提交材料归拢位**（设计 md+截图+素材·无 Unity 工程）——不要当工程位找。
+- P 系/G 系 A 机款工程位=`gaming\work\projects\P01_LanternReaper…P08_GhostMarshal/G11/G15/G16/G19`（生成器 src_rel「projects/xxx/Assets/_Game」由 gaming\work 根命中）。G09 吸嘟嘟=`gaming\work\09_吸嘟嘟GimmeAll/GimmeAll/Assets`。列目录超 30 项会被截断——projects 目录易被误判 MISSING。
 
 ## 4. 进度联动判例（哪些款说明书要改）
 

@@ -13,7 +13,7 @@ $since = (Get-Date).AddDays(-$Days).ToString('yyyy-MM-dd')
 
 $repos = @(
     $root,
-    (Join-Path $root 'gaming\MiniGame'),
+    (Join-Path $root 'gaming\work'),
     (Join-Path $root 'quant\bigmoney'),
     (Join-Path $root 'media\BigStream'),
     (Join-Path $root 'gaming\FluxVerse'),

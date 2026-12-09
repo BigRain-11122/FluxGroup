@@ -19,7 +19,7 @@ $promptFile = Join-Path $PSScriptRoot 'patrol-prompt.txt'
 # codely exe: same resolution chain as MiniGame EngineTick (machine.json then
 # LOCALAPPDATA fallback) so any fleet machine can host this runner.
 $codely = Join-Path $env:LOCALAPPDATA 'Programs\Tuanjie Cowork\cli\bin\win32-x64\codely.exe'
-$mj = Join-Path $root 'gaming\MiniGame\tools\machine.json'
+$mj = Join-Path $root 'gaming\work\tools\machine.json'
 if (Test-Path $mj) {
     try { $j = Get-Content -Raw -Encoding UTF8 -Path $mj | ConvertFrom-Json; if ($j.codely_cli) { $codely = $j.codely_cli } } catch { }
 }

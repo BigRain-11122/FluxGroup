@@ -21,7 +21,7 @@ if ([string]::IsNullOrWhiteSpace($Out)) {
 }
 
 $units = @(
-  @{ n='Biggame';    p='gaming\MiniGame' },
+  @{ n='Biggame';    p='gaming\work' },
   @{ n='FluxVerse';  p='gaming\FluxVerse' },
   @{ n='BigMoney';   p='quant\bigmoney' },
   @{ n='BigStream';  p='media\BigStream' },

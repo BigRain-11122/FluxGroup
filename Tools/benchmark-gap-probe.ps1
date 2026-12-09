@@ -111,7 +111,7 @@ if (Test-Path $fv) {
 Add-Rule 'R-F2' 'FluxVerse' 'WEAK_SOURCE' "data_files_matched=$layoutData runtime_ui_builders=$runtimeBuilders" 'assembler-consumed layout artifact required' 'game/FluxVerse data scan (weak source)'
 
 # ---- R-G3 test-per-build ratio (Biggame) ----
-$mg = Join-Path $Root 'gaming\MiniGame'
+$mg = Join-Path $Root 'gaming\work'
 $built = 0; $testAssets = 0
 if (Test-Path $mg) {
   $built = (Get-ChildItem $mg -Recurse -File -ErrorAction SilentlyContinue -Include 'TuanjiePlayer.dll','*.apk' |

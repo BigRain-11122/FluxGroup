@@ -11,7 +11,7 @@ param([string]$Root = (Split-Path -Parent $PSScriptRoot))
 $git = "C:\Program Files\Git\cmd\git.exe"
 $bkRegex = 'chore|closeout|heartbeat|no-pullable|queue-empty|five-checks|state tick|probes green|probes flat|absorb|declaration|fold|ledger|snapshot|kanban|tick done|water-level|census-data-hygiene|maintenance|bookkeeping|jie-lu|shou-|kai-|xin-|shou-ban|kuaizhao|kanban|xintiao'
 $companies = @(
-    @{n='Biggame'; p='gaming\MiniGame'},
+    @{n='Biggame'; p='gaming\work'},
     @{n='FluxVerse'; p='gaming\FluxVerse'},
     @{n='BigMoney'; p='quant\bigmoney'},
     @{n='BigStream'; p='media\BigStream'},

@@ -26,8 +26,8 @@ $suspects = [ordered]@{
     'audio-staging'     = '.codely-cli\audio-staging'
     'root-hf-cache'     = 'HFCACHE'
     'win-temp'          = 'WINTEMP'
-    'minigame-git'      = 'gaming\MiniGame\.git'
-    'minigame-projects' = 'gaming\MiniGame\projects'
+    'minigame-git'      = 'gaming\work\.git'
+    'minigame-projects' = 'gaming\work\projects'
     'city3d'            = 'gaming\FluxVerse\City3D'
     'media'             = 'media'
 }
@@ -37,7 +37,7 @@ foreach ($f in @('docs\orders.md', 'docs\decisions.md', 'cph4\evolution-ledger.m
     if (Test-Path $p2) { Write-Output ($f + ' = ' + (Get-Item $p2).Length + 'B') }
 }
 Write-Output '--- repo pack face (size-pack·GitHub ~5GB guidance per repo)'
-foreach ($r in @('gaming\MiniGame', 'quant\bigmoney', 'media\BigStream', 'life\BigLife', 'domain\BigDomain', 'gaming\FluxVerse')) {
+foreach ($r in @('gaming\work', 'quant\bigmoney', 'media\BigStream', 'life\BigLife', 'domain\BigDomain', 'gaming\FluxVerse')) {
     try {
         $v = (& git -C (Join-Path $root ($r -replace '/', '\')) count-objects -vH 2>$null | Select-String '^size-pack:').Line -replace '^size-pack: ', ''
         if ($v) { Write-Output ($r + ' = ' + $v) }
@@ -62,7 +62,7 @@ Write-Output '--- ollama model face (matrix reconciliation = round judgement)'
 try { $om = & ollama list 2>$null; if ($om) { $om | Write-Output } } catch { }
 
 Write-Output '--- per-repo auto-saves (watermark 30d / 500 files)'
-foreach ($r in @('gaming\MiniGame', 'quant\bigmoney', 'media\BigStream', 'life\BigLife', 'domain\BigDomain', 'compute\BigCompute', 'gaming\FluxVerse')) {
+foreach ($r in @('gaming\work', 'quant\bigmoney', 'media\BigStream', 'life\BigLife', 'domain\BigDomain', 'compute\BigCompute', 'gaming\FluxVerse')) {
     $m = MB (Join-Path $root ($r + '\.codely-cli\auto-saves'))
     if ($m -gt 0) { Write-Output ('auto-saves ' + $r + ' = ' + $m + 'MB') }
 }

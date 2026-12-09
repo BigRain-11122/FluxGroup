@@ -156,7 +156,7 @@ if ($cronF -ne '') {
   } catch { }
 }
 $cloudf = -1
-$miniRoot = Join-Path $Root 'gaming\MiniGame'
+$miniRoot = Join-Path $Root 'gaming\work'
 if (-not (Test-Path $miniRoot)) { $miniRoot = Join-Path (Split-Path $Root) 'MiniGame' }
 $cfPath = Join-Path $miniRoot ('.codely-cli\engine-tick\cloudF-queue-' + $M.Substring($M.Length - 1) + '.jsonl')
 if (Test-Path $cfPath) {
@@ -189,7 +189,7 @@ $repoMap = @(
   @{ n = 'BigLife';     p = 'life\BigLife';      inHQ = $false },
   @{ n = 'BigStream';   p = 'media\BigStream';   inHQ = $false; hqspec = 'cph4/fleet/meme-daily-v1 cph4/fleet/shortvideo-dept cph4/fleet/mv-album-001-jay cph4/fleet/mv0001-handover cph4/fleet/h3-local-test' },
   @{ n = 'BigMoney';    p = 'quant\bigmoney';    inHQ = $false },
-  @{ n = 'MiniGame';    p = 'gaming\MiniGame';    inHQ = $false },
+  @{ n = 'MiniGame';    p = 'gaming\work';    inHQ = $false },
   @{ n = 'FluxVerse';   p = 'gaming\FluxVerse';   inHQ = $false }
 )
 foreach ($r in $repoMap) {

@@ -58,19 +58,19 @@
 
 ## 五、盘上成品（不依赖卡，近 7 天，>50KB）
 
-- 11-11 08:36 · 0.1 MB · gaming\MiniGame\state-c.json
+- 11-11 08:36 · 0.1 MB · gaming\work\state-c.json
 - 11-11 08:36 · 1.5 MB · media\logs\agent-pull.log
 - 11-11 08:36 · 0.1 MB · quant\bigmoney\results\saturation_engine_state.bm-c.json
-- 11-11 08:36 · 0.5 MB · gaming\MiniGame\像素小镇看板.html.tmp
+- 11-11 08:36 · 0.5 MB · gaming\work\像素小镇看板.html.tmp
 - 11-11 08:36 · 0.1 MB · quant\bigmoney\results\saturation_engine\history_bm-c.jsonl
 - 11-11 08:36 · 8.0 MB · quant\bigmoney\logs\autofill.log
 - 11-11 08:36 · 14.1 MB · quant\bigmoney\logs\watchdog.log
 - 11-11 08:36 · 0.5 MB · media\MV\mv0001\logs\idleguard.log
-- 11-11 08:35 · 2.0 MB · gaming\MiniGame\Design\configs\GLOBAL\档案\机队协作看板.md
+- 11-11 08:35 · 2.0 MB · gaming\work\Design\configs\GLOBAL\档案\机队协作看板.md
 - 11-11 08:35 · 1.7 MB · quant\bigmoney\results\dispatcher_log.jsonl
 - 11-11 08:35 · 1.3 MB · media\logs\agent-bm-c.log
-- 11-11 08:33 · 0.1 MB · gaming\MiniGame\Design\evidence\g34_s2.5-01_a16_font_c3009\PREVIEW-A16-fonts.png
-- 11-11 08:32 · 0.1 MB · gaming\MiniGame\硅基生命元宇宙-data.js
+- 11-11 08:33 · 0.1 MB · gaming\work\Design\evidence\g34_s2.5-01_a16_font_c3009\PREVIEW-A16-fonts.png
+- 11-11 08:32 · 0.1 MB · gaming\work\硅基生命元宇宙-data.js
 - 11-11 08:31 · 0.1 MB · quant\bigmoney\logs\probe-heartbeat.txt
 - 11-11 08:31 · 0.1 MB · quant\bigmoney\fleet\machines\bm-c.json
 - 11-11 08:31 · 0.8 MB · quant\bigmoney\state-bm-c.json

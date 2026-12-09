@@ -16,7 +16,7 @@
 | `K:\Fluxgroup\data\city-assets`（旧像素城市资产，Tools/cph4 零引用） | 270 | 0.19GB | `_attic/trash/20261203-games/data-city-assets` |
 | 合计 | **99,040** | **10.32GB / 18 仓** | 清单 `_attic/trash/20261203-games/MANIFEST.json` |
 
-- 联接 1 处：`FluxGroup\gaming\MiniGame` → `K:\Fluxgroup\MiniGame`（R1 先判联接；只摘链接，目标完好后再整体搬走）。
+- 联接 1 处：`FluxGroup\gaming\work` → `K:\Fluxgroup\MiniGame`（R1 先判联接；只摘链接，目标完好后再整体搬走）。
 - 计划任务：注销 16 个 MiniGame* 游戏任务（原状态全部为 Disabled；XML 已导出到 `_attic/trash/20261203-games/scheduled-tasks/`，可原样注册回来）。
 - 保活迁移：`MiniGameComfyKeepAlive` 的脚本原在 MiniGame 仓内 → 迁到 `K:\Fluxgroup\.codely-cli\comfy\ComfyKeepAlive_C.ps1`，任务名不变（`night_run.py` / `machine-state.ps1` 按名引用），实跑 `lastResult=0x0`。
 - 空壳 `K:\Fluxgroup\Design`（0 文件）已删。

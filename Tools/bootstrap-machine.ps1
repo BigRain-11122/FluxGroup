@@ -92,7 +92,7 @@ if(($authOut | Out-String) -match 'successfully authenticated'){
 Write-Host '== P2 repos =='
 $repoMap = [ordered]@{
     'bigmoney'  = @{ dir='quant\bigmoney';  url='git@github.com:BigRain-11122/BigMoney.git' }
-    'biggame'   = @{ dir='gaming\MiniGame';  url='git@github.com:BigRain-11122/MiniGame.git' }
+    'biggame'   = @{ dir='gaming\work';  url='git@github.com:BigRain-11122/MiniGame.git' }
     'media'     = @{ dir='media\BigStream';  url='git@github.com:BigRain-11122/BigStream.git' }
     'fluxverse' = @{ dir='gaming\FluxVerse'; url='git@github.com:BigRain-11122/FluxVerse.git' }
 }
@@ -149,7 +149,7 @@ if($Roles -contains 'bigmoney' -and (Test-Path (Join-Path $bm '.git'))){
         }
     }
 }
-$mg = Join-Path $Root 'gaming\MiniGame'
+$mg = Join-Path $Root 'gaming\work'
 if($Roles -contains 'biggame' -and (Test-Path (Join-Path $mg '.git'))){
     $mj = Join-Path $mg 'tools\machine.json'
     $tpl = Join-Path $mg 'tools\machine.json.template'

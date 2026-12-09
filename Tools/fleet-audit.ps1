@@ -75,7 +75,7 @@ $rows = @()
 
 # --- Source 1: MiniGame fleet heartbeats (gaming/work/Design/configs/GLOBAL/fleet/*.json) ---
 # PT-12: writers push to machine branches; freshest-wins across wt + master + machine/*.
-$mgRepo = Join-Path $root 'gaming\MiniGame'
+$mgRepo = Join-Path $root 'gaming\work'
 $mgRel = 'Design/configs/GLOBAL/fleet'
 $mgDir = Join-Path $mgRepo 'Design\configs\GLOBAL\fleet'
 Sync-Repo $mgRepo

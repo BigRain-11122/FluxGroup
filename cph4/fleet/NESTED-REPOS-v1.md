@@ -77,7 +77,7 @@
 **批了之后三条命令**（一次做完）：
 ```powershell
 gh repo create BigRain-11122/GimmeAll --private --description "吸嘟嘟车机 · BigGame 主项目"
-cd D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll
+cd D:\FluxGroup\gaming\work\GimmeAll
 git remote set-url origin git@github.com:BigRain-11122/GimmeAll.git
 git push -u origin main
 ```

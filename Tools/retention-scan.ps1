@@ -21,13 +21,13 @@ $targets = @(
   @{p='docs';    t='R1'},
   @{p='.codely'; t='R3'},
   @{p='.codely-cli'; t='R3'},
-  @{p='gaming\MiniGame'; t='MIX'},
-  @{p='gaming\MiniGame\Art Assets'; t='R2'},
-  @{p='gaming\MiniGame\Font Assets'; t='R2'},
-  @{p='gaming\MiniGame\projects'; t='MIX'},
-  @{p='gaming\MiniGame\Software'; t='R3'},
-  @{p='gaming\MiniGame\.git'; t='R1'},
-  @{p='gaming\MiniGame\.codely-cli'; t='R3'},
+  @{p='gaming\work'; t='MIX'},
+  @{p='gaming\work\Art Assets'; t='R2'},
+  @{p='gaming\work\Font Assets'; t='R2'},
+  @{p='gaming\work\projects'; t='MIX'},
+  @{p='gaming\work\Software'; t='R3'},
+  @{p='gaming\work\.git'; t='R1'},
+  @{p='gaming\work\.codely-cli'; t='R3'},
   @{p='gaming\FluxVerse'; t='MIX'},
   @{p='gaming\FluxVerse\world'; t='R1/R3'},
   @{p='gaming\FluxVerse\logs'; t='R3'},
@@ -62,7 +62,7 @@ $limit30 = $now.AddDays(-30)
 $limit14 = $now.AddDays(-14)
 
 # auto-saves: age per repo (30d watermark)
-$asDirs = @('.codely-cli\auto-saves','gaming\MiniGame\.codely-cli\auto-saves','gaming\FluxVerse\.codely-cli\auto-saves','quant\bigmoney\.codely-cli\auto-saves','media\BigStream\.codely-cli\auto-saves')
+$asDirs = @('.codely-cli\auto-saves','gaming\work\.codely-cli\auto-saves','gaming\FluxVerse\.codely-cli\auto-saves','quant\bigmoney\.codely-cli\auto-saves','media\BigStream\.codely-cli\auto-saves')
 foreach($d in $asDirs){
   $full = Join-Path $Root $d
   if(Test-Path $full){

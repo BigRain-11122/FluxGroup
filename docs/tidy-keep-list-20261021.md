@@ -8,7 +8,7 @@
 
 | 目录 | 实测 | 构成 |
 |---|---|---|
-| gaming\MiniGame | **90.4G** | projects 47.6G（其中 **Library 缓存 40.4G**）＋ Art Assets 27.3G ＋ 吸嘟嘟 5.2G ＋ .codely-cli 3.2G |
+| gaming\work | **90.4G** | projects 47.6G（其中 **Library 缓存 40.4G**）＋ Art Assets 27.3G ＋ 吸嘟嘟 5.2G ＋ .codely-cli 3.2G |
 | _offload | 54.8G | 已是 junction→D 盘（实际不在 C 占用内，gitignore+MANIFEST 齐，**勿再动**） |
 | media\BigStream | 13.7G | 大头=data\assets 9.8G 模型运行时 |
 
@@ -16,7 +16,7 @@
 
 1. `media\MUSIC\`（3.2G）=41 曲无损音源——唯一源，不可再生。
 2. `media\BigStream\data\assets\`（9.8G）=ComfyUI 模型运行时——重下要一天，正典 S0 禁删。
-3. `gaming\MiniGame\Art Assets\`（27.3G）=美术源资产——git 仅 88 文件在册，其余是 gitignore 大源件，**删=不可恢复**（除非先验备份逐字节，见 §五）。
+3. `gaming\work\Art Assets\`（27.3G）=美术源资产——git 仅 88 文件在册，其余是 gitignore 大源件，**删=不可恢复**（除非先验备份逐字节，见 §五）。
 4. `life\BigLife\census\`（3.8G 内）=10109 居民户籍源+behavior 轨迹——城的命根子。
 5. `软著申请材料\`（37 项目）——CCPC 申报口径权威面。
 6. `docs\` 全部台账+正典、`cph4\` fleet 正典与 MV 审读链——集团记忆，记录删=伪造（正典律）。

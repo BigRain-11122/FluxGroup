@@ -18,7 +18,7 @@ if ((Get-Item $src -Force).LinkType -eq 'Junction') {
 # 1) git bundle all-refs backup (root + 8 sub-repos) BEFORE anything destructive
 $bdir = 'D:\FleetBackup-20261020\bundles-live'
 New-Item -ItemType Directory -Force -Path $bdir | Out-Null
-$repos = @('root','gaming\MiniGame','gaming\FluxVerse','quant\bigmoney','media\BigStream','domain\BigDomain','life\BigLife','compute\BigCompute','house\BigHouse')
+$repos = @('root','gaming\work','gaming\FluxVerse','quant\bigmoney','media\BigStream','domain\BigDomain','life\BigLife','compute\BigCompute','house\BigHouse')
 foreach ($r in $repos) {
     if ($r -eq 'root') { $p = $src } else { $p = Join-Path $src $r }
     if (Test-Path (Join-Path $p '.git')) {

@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "cph4" / "fleet" / "game-v2"
-DEFAULT_PROJECT = ROOT / "gaming" / "MiniGame" / "09_吸嘟嘟_GimmeAll_CAR" / "GimmeAll"
+DEFAULT_PROJECT = ROOT / "gaming" / "work" / "GimmeAll"
 DEFAULT_SOFT = ROOT / "软著申请材料" / "G09_GimmeAll"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
