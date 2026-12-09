@@ -81,6 +81,7 @@ Shader "SiliconToon/Terrain"
 
             half _SW_SnowCover;
             half _SW_Wetness2;
+            half _SiUnderwaterActive;   // 由 SiUnderwater.cs 每帧写入；此前无任何 shader 消费
 
             TEXTURE2D(_ControlMap); SAMPLER(sampler_ControlMap);
             TEXTURE2D(_Layer0Map);  SAMPLER(sampler_Layer0Map);
@@ -271,6 +272,18 @@ Shader "SiliconToon/Terrain"
                 half wet = saturate(_SW_Wetness2);
                 lit = lerp(lit, lerp(lit, half3(0.82, 0.88, 0.94), 0.65) * SiliconToonStep(0.6, 3, 0.06), snow * 0.7);
                 lit *= lerp(1.0h, 0.72h, wet);
+
+                // ---- 水下：焦散 + 偏蓝（消费 SiUnderwater 写的全局） ----
+                half uw = saturate(_SiUnderwaterActive);
+                if (uw > 0.001h)
+                {
+                    float2 cp = i.positionWS.xz * 0.35h + _Time.y * float2(0.05h, 0.03h);
+                    half n1 = SiNoise2(cp);
+                    half n2 = SiNoise2(cp * 1.7h - _Time.y * 0.04h);
+                    half caustic = pow(saturate(1.0h - abs(n1 - n2) * 2.0h), 6.0h) * 2.0h;
+                    lit += albedo * caustic * uw;
+                    lit = lerp(lit, lit * half3(0.55h, 0.78h, 0.95h), uw * 0.85h);
+                }
 
                 lit = MixFog(lit, i.fogFactor);
                 return half4(lit, 1);
