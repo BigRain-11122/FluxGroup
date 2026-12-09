@@ -27,8 +27,10 @@ EXEMPT = (
     "gaming/", "media/", ".codely-cli/memory/",
     # 本章程自身要引用退役名
     "cph4/fleet/NAMING-v1.md", "cph4/fleet/CONSOLIDATION-", "cph4/fleet/REPO-REBUILD-",
-    # 检查器自身必须包含这些字面量
-    "Tools/fleet/naming_check.py",
+    # 检查器与品牌正身必须包含这些字面量（用于登记退役名）
+    "Tools/fleet/naming_check.py", "BRAND.md",
+    # 2026-09 实验室章程快照：里面的 FluxVerse 是当时的路径（gaming/FluxVerse/...），改名会断链
+    "cph4/README.md",
 )
 EXT = {".md", ".json", ".yaml", ".yml", ".txt", ".cs", ".py"}
 

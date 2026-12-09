@@ -1,4 +1,4 @@
-# gaming — 游戏（BigGame）
+# 游戏 / FLUX Gaming（gaming · BigGame）
 
 > 归属：LINES-v1 **L6-game**（子公司条线）。机检：`python Tools/fleet/subsidiary_dirs.py --check`
 

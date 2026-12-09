@@ -11,7 +11,13 @@ Do not invent new names without updating this file.
 |---|---|---|
 | Parent group | FLUX Group | 超体宇宙集团 |
 | R&D core | CPH4 Labs | CPH4 实验室 |
-| Business line | Gaming / Quant / Media | 游戏 / 量化 / 自媒体 |
+| Line 1 | Silicon Universe | 硅基宇宙 |
+| Line 2 | Subsidiary Lines | 子公司条线 |
+
+子公司（Line 2 下）：`金融 / FLUX Quant`（quant · BigMoney）· `自媒体 / FLUX Media`（media+cangku · BigStream）· `游戏 / FLUX Gaming`（gaming · BigGame）· `CPH4 实验室 / CPH4 Labs`（cph4 · 主仓）。
+
+> 2026-12-09 校正：原表把「Gaming / Quant / Media」写成并列业务线，与 CEO 同日定的**两条线**不符。
+> 命名正身见 `cph4/fleet/NAMING-v1.md`（四段式 + 退役名单 + 闸）。
 
 External presentation:
 `FLUX Group — CPH4 Labs`
@@ -73,9 +79,13 @@ Brand promise: build the origin engine (CPH4), then let it flow everywhere (FLUX
 
 | Line | English | Chinese | Position |
 |---|---|---|---|
-| Games | FLUX Gaming | 超体游戏 | The content carrier of the universe |
-| Quant | FLUX Quant | FLUX 量化 | Compute on the capital flow |
-| Media | FLUX Media | 超体自媒体 | Channel of unbounded knowledge |
+| 硅基宇宙 | Silicon Universe | 硅基宇宙 | 产品本体（世界 + UGC + 居民） |
+| 子公司 · 游戏 | FLUX Gaming | 超体游戏 | The content carrier of the universe |
+| 子公司 · 金融 | FLUX Quant | FLUX 量化 | Compute on the capital flow |
+| 子公司 · 自媒体 | FLUX Media | 超体自媒体 | Channel of unbounded knowledge |
+| 子公司 · 实验室 | CPH4 Labs | CPH4 实验室 | 技术底座与研究 |
+
+> 别名与退役名（`FluxVerse` / `City3D` / `硅基世界` / `硅基地球`）见 `cph4/fleet/NAMING-v1.md` §四。
 
 ---
 

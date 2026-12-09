@@ -1,4 +1,4 @@
-# FLUX Quant / FLUX 量化
+# 金融 / FLUX Quant（quant · BigMoney）
 
 Line of FLUX Group.
 Read `/README.md`, `/BRAND.md`, `/docs/philosophy.md`, `/RULES.md` first.

@@ -1,4 +1,4 @@
-# cangku — 自媒体公司仓库库（仓管总则）
+# 自媒体仓管（cangku · 归 FLUX Media）
 
 > 立：2026-12-05（CEO 令「建立仓库雷达，你管理好自媒体公司 cangku，在 flux 下面」）
 > 位置：`K:\Fluxgroup\cangku`（与 `FluxGroup` 平级；不进 git，索引在 `INDEX.json`）

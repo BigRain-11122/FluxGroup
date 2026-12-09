@@ -1,4 +1,4 @@
-# media/ — 媒体素材与产线（B 区，本机）
+# 自媒体 / FLUX Media（media + cangku · BigStream）
 
 > 归属：LINES-v1 **L4-content**。**主体不进 git**（`.gitignore` 里有 `media/`）：
 > 交付件按 CEO 2026-10-08 裁决走**绝对路径交接**，仓库只跟踪少量清单/回执。
