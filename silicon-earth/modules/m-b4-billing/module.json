@@ -17,6 +17,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；不得接真实收款/平台账号/创作者分账；订单不得写入世界事件流；订单不得自带价格；居民决定不得绕过 place() 直接写账",
   "next": "把定价分界接到人和前端：调用方先 pricing.classify 判 free/charged（unknown 按 free 打标），charged 再走 place() 结算；随后才谈现实收款（另立项）",
   "writes": [
+    "modules/m-b4-billing/",
     "modules/m-b4-billing/data/"
   ],
   "reads": [

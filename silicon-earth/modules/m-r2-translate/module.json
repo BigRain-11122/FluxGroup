@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "词表接到 m-r1-intake 的 raw_event 上，按事件类型自动换说法",
   "writes": [
+    "modules/m-r2-translate/",
     "modules/m-r2-translate/data/rules.json",
     "modules/m-r2-translate/data/lexicon.json",
     "modules/m-r2-translate/src/",

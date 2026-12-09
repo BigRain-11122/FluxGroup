@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "手工录入版先行，自动采集后补",
   "writes": [
+    "modules/m-r1-intake/",
     "modules/m-r1-intake/data/raw.jsonl"
   ],
   "reads": [],

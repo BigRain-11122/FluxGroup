@@ -24,6 +24,7 @@ EXEMPT = (
     "cph4/research/", "_attic/",
     # 旧线遗留与第三方副本
     "silicon-earth/world/", "silicon-earth/REVISION-", "silicon-earth/engine/docs/external/",
+    "silicon-earth/DESIGN/", "silicon-earth/REPORTS/",
     "gaming/", "media/", ".codely-cli/memory/",
     # 本章程自身要引用退役名
     "cph4/fleet/NAMING-v1.md", "cph4/fleet/CONSOLIDATION-", "cph4/fleet/REPO-REBUILD-",

@@ -1,0 +1,224 @@
+{
+  "generated_by": "silicon-earth/tools/module_map.py 的单一真源约定",
+  "source": "silicon-earth/modules/*/module.json",
+  "note": "2026-12-09 由 module.json 重新生成；旧的 engine/SiliconEarth 影子路径已废弃",
+  "features": [
+    {
+      "module": "m-a1-tile",
+      "layer": "L3",
+      "owner": "表现席",
+      "writes": [
+        "modules/m-a1-tile/data/",
+        "modules/m-a1-tile/src/",
+        "engine/Assets/Art/"
+      ]
+    },
+    {
+      "module": "m-a2-bake",
+      "layer": "L3",
+      "owner": "表现席",
+      "writes": [
+        "modules/m-a2-bake/src/",
+        "modules/m-a2-bake/pipeline/"
+      ]
+    },
+    {
+      "module": "m-a3-scene",
+      "layer": "L4",
+      "owner": "表现席",
+      "writes": [
+        "modules/m-a3-scene/src/",
+        "modules/m-a3-scene/out/"
+      ]
+    },
+    {
+      "module": "m-a4-engine",
+      "layer": "L4",
+      "owner": "引擎席（本机主责·D16/D17）",
+      "writes": [
+        "engine/Assets/_Core/",
+        "engine/Assets/Scenes/",
+        "engine/Assets/Editor/",
+        "engine/Assets/RegionView/",
+        "engine/Assets/UGC/",
+        "engine/Assets/UGC.meta",
+        "engine/Packages/",
+        "engine/ProjectSettings/",
+        "engine/OWNERS.json",
+        "engine/README.md",
+        "engine/.gitignore",
+        "engine/.gitattributes",
+        "modules/m-a4-engine/docs/"
+      ]
+    },
+    {
+      "module": "m-b1-output",
+      "layer": "L6",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-b1-output/make.py",
+        "modules/m-b1-output/check.py",
+        "modules/m-b1-output/chronicle.py",
+        "modules/m-b1-output/MODULE.md",
+        "modules/m-b1-output/module.json",
+        "modules/m-b1-output/tests/",
+        "modules/m-b1-output/out/"
+      ]
+    },
+    {
+      "module": "m-b3-archive",
+      "layer": "L6",
+      "owner": "生意席",
+      "writes": [
+        "modules/m-b3-archive/data/"
+      ]
+    },
+    {
+      "module": "m-b4-billing",
+      "layer": "L6",
+      "owner": "商业席",
+      "writes": [
+        "modules/m-b4-billing/data/"
+      ]
+    },
+    {
+      "module": "m-f1-contracts",
+      "layer": "L0",
+      "owner": "未指派",
+      "writes": []
+    },
+    {
+      "module": "m-f2-service",
+      "layer": "L5",
+      "owner": "平台席",
+      "writes": [
+        "modules/m-f2-service/src/",
+        "modules/m-f2-service/MODULE.md"
+      ]
+    },
+    {
+      "module": "m-f4-qa",
+      "layer": "L5",
+      "owner": "未指派",
+      "writes": [
+        "tools/world_ops.py"
+      ]
+    },
+    {
+      "module": "m-f5-onboard",
+      "layer": "L5",
+      "owner": "未指派",
+      "writes": [
+        "START-HERE.md",
+        "MODULES.md",
+        "TASKS.json",
+        "HANDBOOK.md",
+        "modules/m-f5-onboard/",
+        "tools/deliver.py"
+      ]
+    },
+    {
+      "module": "m-p1-resident",
+      "layer": "L2",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-p1-resident/data/people.json",
+        "modules/m-p1-resident/data/regions/",
+        "modules/m-p1-resident/data/seed.json",
+        "modules/m-p1-resident/data/memory.json",
+        "modules/m-p1-resident/data/bonds.json",
+        "modules/m-p1-resident/data/behavior/",
+        "modules/m-p1-resident/data/voices/",
+        "modules/m-p1-resident/data/origin-map.json",
+        "modules/m-p1-resident/data/people.seed27.json",
+        "modules/m-p1-resident/cli.py",
+        "modules/m-p1-resident/README.md",
+        "modules/m-p1-resident/MODULE.md",
+        "modules/m-p1-resident/AGENT-DESIGN.md",
+        "modules/m-p1-resident/docs/",
+        "modules/m-p1-resident/module.json",
+        "modules/m-p1-resident/spec/",
+        "modules/m-p1-resident/src/",
+        "modules/m-p1-resident/tests/",
+        "modules/m-p1-resident/data/census/"
+      ]
+    },
+    {
+      "module": "m-r1-intake",
+      "layer": "L3",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-r1-intake/data/raw.jsonl"
+      ]
+    },
+    {
+      "module": "m-r2-translate",
+      "layer": "L3",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-r2-translate/data/rules.json",
+        "modules/m-r2-translate/data/lexicon.json",
+        "modules/m-r2-translate/src/",
+        "modules/m-r2-translate/tests/",
+        "modules/m-r2-translate/MODULE.md",
+        "modules/m-r2-translate/module.json"
+      ]
+    },
+    {
+      "module": "m-v3-interact",
+      "layer": "L2",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-v3-interact/show.py",
+        "modules/m-v3-interact/build_people.py",
+        "modules/m-v3-interact/check.py",
+        "modules/m-v3-interact/check_people.py",
+        "modules/m-v3-interact/dist/",
+        "modules/m-v3-interact/src/",
+        "modules/m-v3-interact/data/",
+        "modules/m-v3-interact/tests/"
+      ]
+    },
+    {
+      "module": "m-w1-regions",
+      "layer": "L1",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-w1-regions/data/regions.json"
+      ]
+    },
+    {
+      "module": "m-w2-clock",
+      "layer": "L1",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-w2-clock/data/time.json",
+        "modules/m-w2-clock/data/events.jsonl",
+        "modules/m-w2-clock/engine.py",
+        "modules/m-w2-clock/intervene.py",
+        "modules/m-w2-clock/MODULE.md",
+        "modules/m-w2-clock/tests/"
+      ]
+    },
+    {
+      "module": "m-w3-settle",
+      "layer": "L1",
+      "owner": "未指派",
+      "writes": [
+        "modules/m-w3-settle/data/state.json",
+        "modules/m-w3-settle/settle.py",
+        "modules/m-w3-settle/supply.py",
+        "modules/m-w3-settle/tests/",
+        "modules/m-w3-settle/ladder.py"
+      ]
+    },
+    {
+      "module": "m-w4-history",
+      "layer": "L1",
+      "owner": "世界席",
+      "writes": [
+        "modules/m-w4-history/data/history.json"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// 硅基世界原创实现，2026-12-09。地图出图探针（Editor）。
+// 硅基宇宙原创实现，2026-12-09。地图出图探针（Editor）。
 // 离屏 cam.Render() 需要真实图形设备：调用时不能带 -nographics。
 #if UNITY_EDITOR
 using System;
@@ -68,11 +68,11 @@ namespace SiliconEarth.EditorTools
 
             Vector3 c = SiMapLayout.MapCenter;
             int ok = 0;
-            cam.transform.position = c + new Vector3(0f, 120f, -150f);
+            cam.transform.position = c + new Vector3(0f, 175f, -105f);
             cam.transform.rotation = Quaternion.LookRotation((c + new Vector3(0f, 0f, 30f)) - cam.transform.position, Vector3.up);
             if (Render(cam, Path.Combine(OutDir, "map01_wide.png"))) ok++;
 
-            cam.transform.position = c + new Vector3(-40f, 12f, -70f);
+            cam.transform.position = c + new Vector3(-40f, 42f, -68f);
             cam.transform.rotation = Quaternion.LookRotation((c + new Vector3(0f, 2f, 20f)) - cam.transform.position, Vector3.up);
             if (Render(cam, Path.Combine(OutDir, "map01_detail.png"))) ok++;
 

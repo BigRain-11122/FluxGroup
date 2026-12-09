@@ -17,6 +17,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；Library/Temp/Logs/obj/Build 不入 git；不得引入第二个渲染栈；功能文件夹归各 owner，集成席只改 shared 段",
   "next": "首街第 2 步订单可结算的客户端读取；把 RegionView 拆独立 asmdef+测试；接入第一条 feat/* 分支跑通三闸",
   "writes": [
+    "modules/m-a4-engine/",
     "engine/Assets/_Core/",
     "engine/Assets/Scenes/",
     "engine/Assets/Editor/",

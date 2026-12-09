@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "把 world_ops validate 扩展成契约测试",
   "writes": [
+    "modules/m-f4-qa/",
     "tools/world_ops.py"
   ],
   "reads": [

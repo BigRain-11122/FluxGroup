@@ -1,0 +1,339 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09",
+  "purpose": "文档总表：一个文档只有一个身份（类别 + 归属线 + 归属机器 + 状态）。新文档必须先登记再写。",
+  "categories": {
+    "law": "法条与规则（唯一入口，改需令）",
+    "org": "组织、条线、架构（谁负责什么）",
+    "line": "各线正典入口（README / CHARTER）",
+    "sop": "工艺与产线（怎么做）",
+    "status": "现状与看板（当前在哪）",
+    "archive": "历史与归档（只读，不改）"
+  },
+  "statuses": [
+    "live",
+    "frozen",
+    "archived"
+  ],
+  "entries": [
+    {
+      "id": "rules",
+      "title": "集团规则唯一入口",
+      "path": "cph4/fleet/RULES.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "brand",
+      "title": "品牌命名正典",
+      "path": "BRAND.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "root-codely",
+      "title": "L0 常设记忆",
+      "path": "CODELY.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "now",
+      "title": "当前关注面",
+      "path": "NOW.md",
+      "category": "status",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "ai",
+      "title": "AI 接入说明",
+      "path": "AI.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "repo-map",
+      "title": "仓库总图（东西在哪/谁说了算/怎么自查）",
+      "path": "REPO-MAP.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "arch",
+      "title": "全集团分层架构（两条线×七层）",
+      "path": "cph4/fleet/ARCHITECTURE-v1.json",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "arch-doc",
+      "title": "架构人读件（由 JSON 渲染）",
+      "path": "cph4/fleet/ARCHITECTURE-v1.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "lines",
+      "title": "条线与写者",
+      "path": "cph4/fleet/LINES-v1.json",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "org-v3",
+      "title": "组织架构 v3（含 12-09 修正）",
+      "path": "cph4/fleet/ORG-V3-20261202.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "lab-charter",
+      "title": "CPH4 实验室章程（六面）",
+      "path": "cph4/LAB-CHARTER.md",
+      "category": "org",
+      "line": "CPH4",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "naming",
+      "title": "命名法（四段式+退役名单）",
+      "path": "cph4/fleet/NAMING-v1.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "subdirs",
+      "title": "子公司五槽位",
+      "path": "cph4/fleet/SUBSIDIARY-DIRS-v1.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "file-mgmt",
+      "title": "文件管理政策（A/B/C 三区）",
+      "path": "cph4/fleet/FILE-MANAGEMENT-v1.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "nested",
+      "title": "嵌套子仓登记册",
+      "path": "cph4/fleet/NESTED-REPOS-v1.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "machines",
+      "title": "机器分工正典",
+      "path": "cph4/fleet/MACHINES-v1.json",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "machines-doc",
+      "title": "机器分工人读件",
+      "path": "cph4/fleet/MACHINES-v1.md",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "doc-map",
+      "title": "文档总表（本文件）",
+      "path": "cph4/fleet/DOC-MAP-v1.json",
+      "category": "org",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "se-readme",
+      "title": "硅基宇宙入口",
+      "path": "silicon-earth/README.md",
+      "category": "line",
+      "line": "L1",
+      "machine": "传家宝",
+      "status": "live"
+    },
+    {
+      "id": "se-arch",
+      "title": "线 A 七层细则",
+      "path": "silicon-earth/ARCHITECTURE-MODULES-v1.md",
+      "category": "line",
+      "line": "L1",
+      "machine": "传家宝",
+      "status": "live"
+    },
+    {
+      "id": "se-start",
+      "title": "硅基宇宙开工必读",
+      "path": "silicon-earth/START-HERE.md",
+      "category": "line",
+      "line": "L1",
+      "machine": "传家宝",
+      "status": "live"
+    },
+    {
+      "id": "se-charter",
+      "title": "硅基宇宙章程",
+      "path": "silicon-earth/CHARTER.md",
+      "category": "line",
+      "line": "L1",
+      "machine": "传家宝",
+      "status": "live"
+    },
+    {
+      "id": "quant-readme",
+      "title": "金融线入口",
+      "path": "quant/README.md",
+      "category": "line",
+      "line": "金融",
+      "machine": "小钢炮",
+      "status": "live"
+    },
+    {
+      "id": "media-readme",
+      "title": "自媒体线入口",
+      "path": "media/README.md",
+      "category": "line",
+      "line": "自媒体",
+      "machine": "公司生产力机",
+      "status": "live"
+    },
+    {
+      "id": "gaming-readme",
+      "title": "游戏线入口",
+      "path": "gaming/README.md",
+      "category": "line",
+      "line": "游戏",
+      "machine": "公司生产力机",
+      "status": "live"
+    },
+    {
+      "id": "cph4-readme",
+      "title": "实验室入口",
+      "path": "cph4/README.md",
+      "category": "line",
+      "line": "CPH4",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "cangku-readme",
+      "title": "自媒体仓管",
+      "path": "cangku/README.md",
+      "category": "line",
+      "line": "自媒体",
+      "machine": "公司生产力机",
+      "status": "live"
+    },
+    {
+      "id": "concurrency",
+      "title": "多机并行规划（切片/合并门）",
+      "path": "silicon-earth/CONCURRENCY.md",
+      "category": "sop",
+      "line": "L1",
+      "machine": "传家宝",
+      "status": "live"
+    },
+    {
+      "id": "parallel",
+      "title": "并行开发协议 v2",
+      "path": "silicon-earth/PARALLEL.md",
+      "category": "sop",
+      "line": "L1",
+      "machine": "传家宝",
+      "status": "live"
+    },
+    {
+      "id": "review",
+      "title": "架构定版审查包（三席）",
+      "path": "cph4/fleet/ARCHITECTURE-REVIEW-20261209.md",
+      "category": "status",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "consolidation",
+      "title": "UGC 并一处回执",
+      "path": "cph4/fleet/CONSOLIDATION-20261209.md",
+      "category": "status",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "frozen"
+    },
+    {
+      "id": "rebuild",
+      "title": "仓库重建回执",
+      "path": "cph4/fleet/REPO-REBUILD-20261209.md",
+      "category": "status",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "frozen"
+    },
+    {
+      "id": "orders",
+      "title": "CEO 令台账",
+      "path": "docs/orders.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    },
+    {
+      "id": "orders-arch",
+      "title": "令归档（只读）",
+      "path": "docs/orders-archive-2026-09.md",
+      "category": "archive",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "archived"
+    },
+    {
+      "id": "decisions",
+      "title": "决策台账",
+      "path": "docs/decisions.md",
+      "category": "law",
+      "line": "L0",
+      "machine": "MacBook",
+      "status": "live"
+    }
+  ],
+  "loose_allow": {
+    "silicon-earth": 17,
+    "cph4": 35
+  }
+}

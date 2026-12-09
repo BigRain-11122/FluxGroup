@@ -15,7 +15,10 @@
   "verify": "python tools/world_ops.py validate",
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "加事件与模块的校验规则",
-  "writes": [],
+  "writes": [
+    "modules/m-f1-contracts/",
+    "silicon-earth/CONTRACTS/"
+  ],
   "reads": [
     "CONTRACTS/world.schema.json",
     "CONTRACTS/module.schema.json"

@@ -1,3 +1,0 @@
-# 入籍回执是运行产物（request_id → id），不进 git：
-# 它记的是本机这份户籍的登记号，合到别的副本上会指错人。
-data/census/admit-log.jsonl

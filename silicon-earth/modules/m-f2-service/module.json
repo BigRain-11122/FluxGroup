@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "Integrate the region view into the Tuanjie client and verify version handling",
   "writes": [
+    "modules/m-f2-service/",
     "modules/m-f2-service/src/",
     "modules/m-f2-service/MODULE.md"
   ],

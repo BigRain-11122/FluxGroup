@@ -89,3 +89,44 @@ Output(Height/Splat) · Const/Seed · Fbm · Ridged · **Voronoi** · Add/Mul/Le
 - SiTerrainAtlas_Mat.mat（mtime 15:49）只有 5 个贴图槽，四个 _Layer*Normal 均未序列化 → 法线修复尚未生效，必须重烘。
 - 原因：那次生成早于着色器补 Properties；Unity 对未声明属性不写材质槽。
 - 验收：重烘后 rg "_Layer\dNormal" SiTerrainAtlas_Mat.mat 必须命中 4 条。
+---
+
+## 十三、深度调研补充（2026-12-09 · GitHub API 实测）
+
+### 许可红线（最重要的工程约束）
+- **MIT 可拷代码**：SebLague/Hydraulic-Erosion、bshishov/UnityTerrainErosionGPU、Siccity/xNode、alelievr/NodeGraphProcessor、danemadsen/nerthus、lazysquirrellabs/TTG
+- **GPL-3.0 只能读思路**：ottolink-dev/Hesiod、aidan-clyens/TerrainGenerator、ymir
+- **无 license 默认保留版权，一行都不许拷**：keijiro/KvantLattice、ACskyline/PVTUT、weigert/SimpleErosion
+
+### 值得逐项对照的项目
+| 仓库 | ★ | 许可 | push | 可抄点 |
+|---|---|---|---|---|
+| SebLague/Procedural-Landmass-Generation | 1255 | MIT | 2024-01 | chunk 归一化 + LOD 缝合 |
+| SebLague/Hydraulic-Erosion | 1047 | MIT | 2024-01 | droplet 侵蚀 12 行核心（capacity/deposit/erode/speed/evaporate） |
+| Siccity/xNode | 3752 | MIT | 2024-08 | port 类型系统 + 拓扑求值 |
+| alelievr/NodeGraphProcessor | 2704 | MIT | 2025-09 | 每节点一个 Processor 类的范式 |
+| alelievr/Procedural-Worlds-Editor | 287 | MIT | 2018-09 | World graph + Biome graph 双层分工 |
+| bshishov/UnityTerrainErosionGPU | 156 | MIT | 2020-03 | 浅水方程 pipe-model + Kc/Ks/Kd 三参数 |
+| ottolink-dev/Hesiod | 282 | GPL-3.0 | 2026-12 | mask=heightmap 律、Select* 族、tiling+overlap（只读） |
+| danemadsen/nerthus | 76 | MIT | 2026-11 | 节点求值/序列化组织 |
+| lazysquirrellabs/TTG | 73 | MIT | 2026-04 | Terrace 数学与 mesh 生成 |
+| Unity-Technologies/TerrainToolSamples | 218 | 已归档 | 2020-10 | TerrainPaintUtility API（引擎侧唯一正道） |
+
+注：Seneral/Node_Editor_Framework 2016★ MIT；simeonradivoev/UIElementNodeGraph 157★ MIT（剥壳版 ShaderGraph 编辑器，最适合抄 UI）。
+
+### 老牌软件的机制（抄机制不抄格式）
+- **World Machine**：Erosion 一个 pass 出 Heightfield/Flow/Wear/Deposits 四路；每个设备都有 mask 输入，统一 `lerp(in, op(in), mask)`；mask 带 falloff `smoothstep(lo,lo+f,h)*(1-smoothstep(hi,hi+f,h))`；Macro 折叠子图。
+- **Gaea 2**：侵蚀拆成 13 个单职责节点（先做 1 个）；Flow→河流/湿度/植被，Wear→岩土混合与粗糙度，Deposit→冲积扇/可种植层；Biome 是规则表（高度带×坡度×Flow→材质）。
+- **World Creator**：每个滤镜都有 mask + blend mode（add/max/min/sub），直接出 splat/flow/normal 三图给引擎。
+- **Houdini HF**：Mask by Feature（slope/curvature/height/direction）是一等公民；`slope=1-N.y`、`curvature=∇²h`；Remap+Distort+Terrace 三件套。
+- **Gaia（非节点图）**：Stamper 用 add/max/min/soft-light + smoothstep falloff；Spawner 规则表 `{height range, slope range, noise mask, density, prefab}`——真正值钱的是这张表。
+
+### 2 天 ROI 五步（≈840 行）
+1. 值类型 + mask 律（HeightField=R32+halo；SelectSlope/SelectHeight/SelectInterval；CombineMask min/max/diff）≈200 行
+2. 节点执行骨架（`Node{inputs, mask, params}`，`out=lerp(in, op(in), mask)`；拓扑排序 + 参数哈希脏标记）≈150 行
+3. 一个 erosion 四通道（Lague droplet，MIT）：一次 pass 写 Height/Flow/Wear/Deposit ≈250 行
+4. 外形四件套（Terrace `t=floor(h*steps+0.5)/steps`；Warp；Curve；Blur）≈120 行
+5. 分块 + halo + 缓存（1024² 切 4x4、overlap=0.25，边界多算一圈；结果按参数哈希落盘）≈120 行
+
+### 不该抄
+文件格式（.tmd/.terrain/.hda）、编辑器框架整套（xNode/NGP）、GPU-only 求值（KvantLattice 类不可 CPU 回读）、Gaea 的 13 个侵蚀节点全量、纯图层栈（World Creator 无 DAG）、GPL 与无 license 代码。

@@ -201,7 +201,7 @@ Shader "SiliconToon/WaterSurface"
                 #endif
                 col = SiliconWaterDayNightTint(col);
                 // Seasons also tint water slightly (winter colder, autumn deeper).
-                col = SiliconSeasonTint(col);
+                col = (col);
 
                 // Additional lights (lamps/neon reflecting on water), distance+shadow attenuated.
                 #ifdef _ADDITIONAL_LIGHTS

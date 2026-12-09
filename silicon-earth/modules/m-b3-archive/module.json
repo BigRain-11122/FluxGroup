@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；不得改写事件流",
   "next": "接真实用户内容（话/影像）与跨卷索引，先定一条真实内容的入库路径",
   "writes": [
+    "modules/m-b3-archive/",
     "modules/m-b3-archive/data/"
   ],
   "reads": [

@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；不得在页面里伪造世界数据；订单不写 events.jsonl",
   "next": "把记忆链与对账单接进人物页（people.html）：点一个人直接看这条链，回来先看到「谁替你做了什么」",
   "writes": [
+    "modules/m-v3-interact/",
     "modules/m-v3-interact/show.py",
     "modules/m-v3-interact/build_people.py",
     "modules/m-v3-interact/check.py",

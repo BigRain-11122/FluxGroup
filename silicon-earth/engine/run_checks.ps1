@@ -20,9 +20,9 @@ $mh=$LASTEXITCODE
 if($mh -ne 0){ $bad=$true }
 
 Write-Host '== RESIDENT AGENT (m-p1-resident run_all, advisory) =='
-$ra = Join-Path $e 'SiliconEarth\modules\m-p1-resident\tests\run_all.py'
+$ra = Join-Path $e '..\modules\m-p1-resident\tests\run_all.py'
 if(Test-Path -LiteralPath $ra){
-  Push-Location (Join-Path $e 'SiliconEarth')
+  Push-Location (Join-Path $e '..')
   python $ra 2>&1 | Select-Object -Last 16
   $rrc=$LASTEXITCODE
   Pop-Location

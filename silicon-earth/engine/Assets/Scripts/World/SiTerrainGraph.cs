@@ -14,7 +14,7 @@ namespace SiliconEarth.World
     {
         Const, Fbm, Ridged, Voronoi, Warp, Slope, Terrace, Remap,
         Add, Mul, Lerp, Clamp01, Blur, HeightMask, RadialMask,
-        Erosion, SelectHeight, SelectSlope, Curvature, Aspect, Input
+        Erosion, SelectHeight, SelectSlope, Curvature, Aspect, Input, RoadGrid
     }
 
     [Serializable]
@@ -214,6 +214,17 @@ namespace SiliconEarth.World
             switch (n.op)
             {
                 case SiNodeOp.Const: return n.p0;
+                case SiNodeOp.RoadGrid:
+                    {
+                        // 程序化路网：街距 p0(m)、路宽 p1(m)、抖动 p2(m)。返回 1=路面。
+                        float sp = Mathf.Max(8f, n.p0);
+                        float w = Mathf.Max(1f, n.p1);
+                        float off = (SiWorldSeed.Hash01(Mathf.FloorToInt(x / sp), Mathf.FloorToInt(z / sp), seed) - 0.5f) * n.p2;
+                        float dx = Mathf.Abs(Mathf.Repeat(x + off + sp * 0.5f, sp) - sp * 0.5f);
+                        float dz = Mathf.Abs(Mathf.Repeat(z + off + sp * 0.5f, sp) - sp * 0.5f);
+                        float d = Mathf.Min(dx, dz);
+                        return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(w * 0.5f, w * 0.5f + 2.5f, d));
+                    }
                 case SiNodeOp.Input:
                     return Externs != null && n.p0 >= 0 && n.p0 < Externs.Length
                         ? Externs[(int)n.p0].Sample(x, z) : 0f;
@@ -445,6 +456,15 @@ namespace SiliconEarth.World
             // 实测：1.8m 地形上曲率也恒为 0.5（平面），任何"曲率/坡度门控"都会归零。
             // 所以岩层只能用纯噪声撒点（碎片/露头），这是缓地形上唯一可行的做法。
             int rockMask = rockSeed;
+
+            // ---- 城市地表分工（用户要求：路面/包边/土/植被 分开）----
+            int roadN = N(SiNodeOp.RoadGrid, p0: 64f, p1: 7f, p2: 3f);            // 64m 街距、7m 路宽
+            int roadWide = N(SiNodeOp.RoadGrid, p0: 64f, p1: 13f, p2: 3f);        // 外侧一圈
+            int roadInv = N(SiNodeOp.Remap, roadWide, p0: 0f, p1: 1f, p2: 1f, p3: 0f);
+            int curbMask = N(SiNodeOp.Mul, roadWide, roadInv);                     // 环带 = 路缘
+            int soilNoise = N(SiNodeOp.Fbm, p0: 0.03f, p1: 3);
+            int soilRaw = N(SiNodeOp.SelectHeight, c: soilNoise, p0: 0.55f, p1: 0.78f, p2: 0.05f);
+            int soilCity = N(SiNodeOp.Mul, soilRaw, roadInv);                      // 土不能在路面
             int patch = N(SiNodeOp.Fbm, p0: 0.02f, p1: 3);
             int soilMask = N(SiNodeOp.SelectHeight, c: patch, p0: 0.55f, p1: 0.80f, p2: 0.05f);
             int litterNoise = N(SiNodeOp.Fbm, p0: 0.012f, p1: 2);
@@ -452,8 +472,9 @@ namespace SiliconEarth.World
 
             g.nodes = L.ToArray();
             g.heightOut = warped;
-            g.soilOut = soilMask;
-            g.rockOut = rockMask;
+            g.soilOut = soilCity;   // G = 土
+            g.litterOut = curbMask; // A = 路缘
+            g.rockOut = roadN;      // B = 路面（原来这里是岩层，已由路面取代）
             g.litterOut = litterMask;
             g.grassOut = -1;
             return g;

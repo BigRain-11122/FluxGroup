@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "在纪年之上做「谁记得」：按年代回放见证人与后果链",
   "writes": [
+    "modules/m-w4-history/",
     "modules/m-w4-history/data/history.json"
   ],
   "reads": [

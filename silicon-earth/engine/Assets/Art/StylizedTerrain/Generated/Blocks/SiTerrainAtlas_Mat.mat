@@ -36,19 +36,19 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Layer1Map:
-        m_Texture: {fileID: 2800000, guid: 3fec0190575a37b448990cb11f153d54, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Layer1Normal:
-        m_Texture: {fileID: 2800000, guid: 60ee4b2904445234ab372ce8e3066b56, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Layer2Map:
         m_Texture: {fileID: 2800000, guid: 679325d77f78f5542a0b8a7d788f8b4a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _Layer2Normal:
+    - _Layer1Normal:
         m_Texture: {fileID: 2800000, guid: 9faa80e65bfb5834d954ae60db99639a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer2Map:
+        m_Texture: {fileID: 2800000, guid: 3fec0190575a37b448990cb11f153d54, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer2Normal:
+        m_Texture: {fileID: 2800000, guid: 60ee4b2904445234ab372ce8e3066b56, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Layer3Map:

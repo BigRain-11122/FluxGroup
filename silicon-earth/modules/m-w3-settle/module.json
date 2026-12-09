@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "把年龄/人口变化也纳入结算",
   "writes": [
+    "modules/m-w3-settle/",
     "modules/m-w3-settle/data/state.json",
     "modules/m-w3-settle/settle.py",
     "modules/m-w3-settle/supply.py",

@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "补地理关系（谁挨着谁）",
   "writes": [
+    "modules/m-w1-regions/",
     "modules/m-w1-regions/data/regions.json"
   ],
   "reads": [],

@@ -1,1 +1,0 @@
-{"day": 807, "intents_loaded": true, "regions": {"R01": 152, "R02": 2369, "R03": 118, "R04": 623, "R05": 973, "R06": 1378, "R07": 44, "R08": 49, "R09": 35}, "kinds": {"resident_intent": 5733, "return_visit": 1, "mediate": 1, "street_need": 6}, "dead_regions": [], "total": 5741, "min_per_region": 3, "first_minute_ok": true, "creative_count": 13, "pass": true}

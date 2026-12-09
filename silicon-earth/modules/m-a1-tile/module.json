@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；不得把 3D 资产直接塞进来冒充 2D 块",
   "next": "第二块：同一建筑换皮 + 街角变体，验证建模量=1块×N",
   "writes": [
+    "modules/m-a1-tile/",
     "modules/m-a1-tile/data/",
     "modules/m-a1-tile/src/",
     "engine/Assets/Art/"

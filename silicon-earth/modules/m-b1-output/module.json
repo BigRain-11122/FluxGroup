@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约",
   "next": "把成文日报接进 BigStream 发布（配图）",
   "writes": [
+    "modules/m-b1-output/",
     "modules/m-b1-output/make.py",
     "modules/m-b1-output/check.py",
     "modules/m-b1-output/chronicle.py",

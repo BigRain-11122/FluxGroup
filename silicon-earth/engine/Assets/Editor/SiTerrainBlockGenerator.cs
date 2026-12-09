@@ -23,8 +23,10 @@ namespace SiliconEarth.EditorTools
         private const string SharedMatPath = OUT + "/SiTerrainAtlas_Mat.mat";
         // 美术总监实测结论：原四层是"荒野配方"，且 16 号草是冷绿近纯色（色相≈130°）=塑料绿根源。
         // 城市地表 = 自然底(草) + 人工硬质(铺装) + 过渡(土) + 岩(仅坡度门控)。
+        // 通道序固定为 (R,G,B,A) = (剩余/植被, 土, 路面, 路缘)。语义分工，不是"四种草"。
+        //   R = 1-其余 → 植被；G = 土/裸地；B = 路面铺装；A = 路缘包边
         private static readonly string[] LAYERS = {
-            "01_grass_flower", "04_cobblestone", "03_cracked_earth", "12_beige_sandstone"
+            "01_grass_flower", "03_cracked_earth", "04_cobblestone", "12_beige_sandstone"
         };
 
         public static void RunMap1km() => Exec(() => Build(0, 0, SiMapLayout.BlocksPerSide, SiMapLayout.BlocksPerSide));

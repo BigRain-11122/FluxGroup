@@ -1,3 +1,0 @@
-# 档案卷按字节保管：sha256 覆盖原始字节，禁止换行转换（否则 Windows 检出即 CORRUPT）
-data/archive/*.jsonl -text
-data/archive/*.manifest.json -text

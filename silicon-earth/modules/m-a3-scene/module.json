@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；不得把世界状态写回 data/",
   "next": "先用 3 种 tile 拼出 4x4 地块",
   "writes": [
+    "modules/m-a3-scene/",
     "modules/m-a3-scene/src/",
     "modules/m-a3-scene/out/"
   ],

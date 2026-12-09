@@ -227,7 +227,14 @@ Shader "SiliconToon/Terrain"
                 albedo = lerp(albedo * half3(0.90h, 0.97h, 0.86h),
                               albedo * half3(1.07h, 1.02h, 0.90h), macroN);
 
-                albedo *= lerp(0.35h, 1.0h, i.vcol.r);
+                // 去塑料感：整体降饱和 15%（草贴图本身 S≈75%，只靠 tint 压不下来）
+                half luma = dot(albedo, half3(0.299h, 0.587h, 0.114h));
+                albedo = lerp(half3(luma, luma, luma), albedo, 0.85h);
+
+                // 大尺度明暗漂移（宏噪声已在顶点色里，频率 0.0045/m ≈ 220m 一拍）
+                albedo *= lerp(0.86h, 1.12h, macroN);
+
+                albedo *= lerp(0.75h, 1.0h, i.vcol.r);   // 原来 0.35 会在层界造 12–16px 假暗边
                 half damp = 1.0h - smoothstep(-0.30h, 0.90h, i.positionWS.y);
                 albedo *= lerp(1.0h, 0.78h, damp * 0.85h);
 

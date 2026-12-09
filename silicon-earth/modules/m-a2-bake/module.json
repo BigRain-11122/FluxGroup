@@ -16,6 +16,7 @@
   "forbidden": "不得修改其他模块目录；不得私改契约；相机角度与光照一旦定稿不得逐图改动",
   "next": "先定相机角度/正交尺寸/输出格式，再烘第一张",
   "writes": [
+    "modules/m-a2-bake/",
     "modules/m-a2-bake/src/",
     "modules/m-a2-bake/pipeline/"
   ],

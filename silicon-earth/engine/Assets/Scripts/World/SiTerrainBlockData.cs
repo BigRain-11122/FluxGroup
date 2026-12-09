@@ -1,4 +1,4 @@
-// 硅基世界原创实现，2026-12-09。64m 地形块【纯数据】计算层。
+// 硅基宇宙原创实现，2026-12-09。64m 地形块【纯数据】计算层。
 // 只做数学、不碰 Unity 资产 API（Mesh/Texture2D/AssetDatabase 全在提交层做），
 // 因此：① 可以安全地在工作线程并行；② 运行时 chunk 流送与服务端可直接复用同一份结果。
 // 与 UGC 契约对齐：tileMeters=64、gridMeters=2（32×32 格）。
@@ -43,6 +43,9 @@ namespace SiliconEarth.World
 
         // 节点图高度源（可选）：设置后优先于 SiHeightField。
         public static SiField HeightSource;
+        // 节点图作为唯一地表源（第 1 条验收）：设置后 splat 权重全部由图输出，不再另算一套。
+        public static SiTerrainGraph GraphSource;
+        public static SiField[] GraphFields;
         public static float HeightAmplitude = 1.8f;
 
         /// <summary>纯函数：同一 (bx,bz,field) 永远产出相同数据，与执行顺序/线程数无关。</summary>
@@ -89,6 +92,22 @@ namespace SiliconEarth.World
             {
                 float wx = originX + (float)x / SplatRes * TileMeters;
                 float wz = originZ + (float)z / SplatRes * TileMeters;
+
+                // 图驱动分支：四层权重全部来自节点图输出（第 4 层 = 1 - 其余）
+                if (GraphSource != null && GraphFields != null)
+                {
+                    var gs = GraphSource;
+                    float ws = gs.soilOut >= 0 ? Mathf.Clamp01(GraphFields[gs.soilOut].Sample(wx, wz)) : 0f;
+                    float wr = gs.rockOut >= 0 ? Mathf.Clamp01(GraphFields[gs.rockOut].Sample(wx, wz)) : 0f;
+                    float wl = gs.litterOut >= 0 ? Mathf.Clamp01(GraphFields[gs.litterOut].Sample(wx, wz)) : 0f;
+                    float wg = Mathf.Max(0f, 1f - ws - wr - wl);
+                    float tot = wg + ws + wr + wl;
+                    if (tot < 1e-4f) { wg = 1f; tot = 1f; }
+                    px[z * SplatRes + x] = new Color32(
+                        (byte)(wg / tot * 255f), (byte)(ws / tot * 255f),
+                        (byte)(wr / tot * 255f), (byte)(wl / tot * 255f));
+                    return;
+                }
                 // 坡度也从同一个 H 求，避免"splat 按旧地形出岩、几何是新地形"
                 const float se = 0.8f;
                 float sh0 = H(wx, wz);

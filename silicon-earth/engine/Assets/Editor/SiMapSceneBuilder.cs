@@ -1,4 +1,4 @@
-// 硅基世界原创实现，2026-12-09。单图场景构建器（Editor·最小可编译版）。
+// 硅基宇宙原创实现，2026-12-09。单图场景构建器（Editor·最小可编译版）。
 // 一张图 = 一个 scene = 1km x 1km = 1 张合并网格 + 1 个材质（1 个 draw call）。
 // 天气/大气/水体组件当前不在盘上（并行会话切分支误删），先保住"地形+相机+天空+换图"主链。
 #if UNITY_EDITOR
@@ -42,10 +42,12 @@ namespace SiliconEarth.EditorTools
             cam.nearClipPlane = 0.1f; cam.farClipPlane = 1500f;
             cam.clearFlags = CameraClearFlags.Skybox;
             camGo.AddComponent<AudioListener>();
-            camGo.AddComponent<TopDownCameraRig>();
+            // 必须先给 target，否则 OnValidate->Apply() 会用默认 (0,0,0) 把相机拽回原点
+            var rig = camGo.AddComponent<TopDownCameraRig>();
+            rig.target = center;
+            rig.framing = TopDownCameraRig.Framing.Overview;
             camGo.AddComponent<SiPerfSampler>();
-            camGo.transform.position = center + new Vector3(0f, 62f, -110f);
-            camGo.transform.rotation = Quaternion.LookRotation((center + new Vector3(0f, 4f, 0f)) - camGo.transform.position, Vector3.up);
+            rig.Apply();
 
             var skyShader = Shader.Find("SiliconToon/Sky");
             if (skyShader != null)
@@ -75,7 +77,9 @@ namespace SiliconEarth.EditorTools
 
             var waterGo = GameObject.CreatePrimitive(PrimitiveType.Plane);
             waterGo.name = "Water";
-            waterGo.transform.position = new Vector3(center.x, 0.02f, center.z);
+            // 水面必须落在水位线（SiHeightField.waterLevel = -0.35），
+            // 原来 0.02 会让一半洼地被水淹（地形基线是 0）。
+            waterGo.transform.position = new Vector3(center.x, -0.35f, center.z);
             waterGo.transform.localScale = new Vector3(SiMapLayout.MapMeters / 10f, 1f, SiMapLayout.MapMeters / 10f);
             UnityEngine.Object.DestroyImmediate(waterGo.GetComponent<Collider>());
             var waterShader = Shader.Find("SiliconToon/WaterSurface");
