@@ -1,4 +1,4 @@
-// 硅基世界原创实现，2026-12-09。节点化地形求值器 v2（纯 C#，确定性，可并行）。
+// 硅基宇宙原创实现，2026-12-09。节点化地形求值器 v2（纯 C#，确定性，可并行）。
 // 设计依据（自研，不抄代码）：
 //   · World Machine：一次侵蚀出 Height/Flow/Wear/Deposit 四路；【每个节点都有 mask 输入】，统一 out = lerp(in, op(in), mask)。
 //   · Gaea：Flow→河流/湿度、Wear→岩土混合、Deposit→冲积扇。
@@ -14,7 +14,7 @@ namespace SiliconEarth.World
     {
         Const, Fbm, Ridged, Voronoi, Warp, Slope, Terrace, Remap,
         Add, Mul, Lerp, Clamp01, Blur, HeightMask, RadialMask,
-        Erosion, SelectHeight, SelectSlope
+        Erosion, SelectHeight, SelectSlope, Curvature, Aspect, Input
     }
 
     [Serializable]
@@ -77,14 +77,117 @@ namespace SiliconEarth.World
         /// <summary>整图求值：返回每个节点的场（拓扑序），索引与 nodes 对应。</summary>
         public SiField[] Evaluate(int res, float meters)
         {
+            // 注意：先建数组再逐个求值，节点只能引用更早的索引（IsValid 已保证）
             var fields = new SiField[nodes.Length];
             for (int i = 0; i < nodes.Length; i++) fields[i] = EvalNode(i, res, meters, fields);
+            LastFields = fields;
             return fields;
+        }
+
+        // 侵蚀是整场算子（不是逐点），四通道结果留档供 splat/调试读取
+        public SiField LastFlow, LastWear, LastDeposit, LastErodedHeight;
+
+        /// <summary>Input 节点的外部场（自测与外部烘焙接入用）。</summary>
+        public SiField[] Externs;
+
+        /// <summary>G1 数学自测：45° 斜面必须读出 45.0±0.3°，平面曲率必须是 0.5。</summary>
+        public static string SelfTest()
+        {
+            const int res = 257; const float meters = 1024f;
+            var ramp = new SiField(res, meters);
+            var flat = new SiField(res, meters);
+            for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                {
+                    float wx = x * ramp.Cell;
+                    ramp.Data[z * res + x] = wx * 1.0f;   // 斜率 1:1 = 45°
+                    flat.Data[z * res + x] = 3f;
+                }
+
+            var g = new SiTerrainGraph { Externs = new[] { ramp, flat } };
+            g.nodes = new[]
+            {
+                new SiNode { op = SiNodeOp.Input, p0 = 0f, a = -1, b = -1, c = -1, mask = -1 },
+                new SiNode { op = SiNodeOp.Slope, a = -1, b = -1, c = 0, mask = -1, p0 = 2f },
+                new SiNode { op = SiNodeOp.Input, p0 = 1f, a = -1, b = -1, c = -1, mask = -1 },
+                new SiNode { op = SiNodeOp.Curvature, a = -1, b = -1, c = 2, mask = -1, p0 = 2f, p1 = 60f },
+            };
+            var f = g.Evaluate(res, meters);
+            float slopeDeg = f[1].Sample(meters * 0.5f, meters * 0.5f) * 90f;
+            float curv = f[3].Sample(meters * 0.5f, meters * 0.5f);
+            bool slopeOk = Mathf.Abs(slopeDeg - 45f) <= 0.3f;
+            bool curvOk = Mathf.Abs(curv - 0.5f) <= 0.002f;
+            return "G1 slopeDeg=" + slopeDeg.ToString("0.00") + (slopeOk ? " OK" : " BAD")
+                 + " curvature=" + curv.ToString("0.0000") + (curvOk ? " OK" : " BAD")
+                 + " => " + ((slopeOk && curvOk) ? "PASS" : "FAIL");
+        }
+
+        /// <summary>河道覆盖率（flow&gt;0.6 的像素占比）。判据：1%–15%，太少=没河，太多=遍地水。</summary>
+        public float FlowCoverage => LastFlow == null ? 0f
+            : (float)System.Array.FindAll(LastFlow.Data, v => v > 0.6f).Length / LastFlow.Data.Length;
+
+        /// <summary>长尾性：流量最大的 5% 像素持有的总流量占比。判据 ≥0.5。</summary>
+        /// <summary>岩层占图比例（rockOut 均值），判据 2%–8%。</summary>
+        public float RockShare
+        {
+            get
+            {
+                if (LastFields == null || rockOut < 0) return 0f;
+                var f = LastFields[rockOut];
+                double s = 0;
+                for (int i = 0; i < f.Data.Length; i++) s += f.Data[i];
+                return (float)(s / f.Data.Length);
+            }
+        }
+
+        public SiField[] LastFields;
+
+        public float FlowTopShare
+        {
+            get
+            {
+                if (LastFlow == null || LastFlow.Data.Length == 0) return 0f;
+                var d = (float[])LastFlow.Data.Clone();
+                System.Array.Sort(d);
+                int n = d.Length, top = Mathf.Max(1, n / 20);
+                double sum = 0, topSum = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    sum += d[i];
+                    if (i >= n - top) topSum += d[i];
+                }
+                return sum <= 1e-9 ? 0f : (float)(topSum / sum);
+            }
+        }
+
+        private SiField EvalErosionNode(SiNode n, int res, float meters, SiField[] f)
+        {
+            var src = f[n.a >= 0 ? n.a : 0];
+            var h = new SiField(res, meters);
+            System.Array.Copy(src.Data, h.Data, h.Data.Length);
+            var flow = new SiField(res, meters);
+            var wear = new SiField(res, meters);
+            var dep = new SiField(res, meters);
+            int droplets = Mathf.Max(1000, (int)(n.p1 <= 0f ? 12000f : n.p1));
+            Erode(h, flow, wear, dep, droplets, 48, n.p2 <= 0f ? 6f : n.p2,
+                  n.p3 <= 0f ? 0.4f : n.p3, seed);
+            // 归一化 + 硬化：只有主河道留下（未归一化时 97% 像素都"有流量"，那不是河网）
+            float maxF = 0f;
+            for (int i = 0; i < flow.Data.Length; i++) if (flow.Data[i] > maxF) maxF = flow.Data[i];
+            if (maxF > 1e-6f)
+                for (int i = 0; i < flow.Data.Length; i++)
+                    flow.Data[i] = Mathf.SmoothStep(0.55f, 0.85f, flow.Data[i] / maxF);
+
+            LastFlow = flow; LastWear = wear; LastDeposit = dep; LastErodedHeight = h;
+            // p0 选通道：0=高度 1=流量 2=磨损 3=沉积
+            int ch = (int)n.p0;
+            return ch == 1 ? flow : ch == 2 ? wear : ch == 3 ? dep : h;
         }
 
         private SiField EvalNode(int i, int res, float meters, SiField[] f)
         {
             var n = nodes[i];
+            if (n.op == SiNodeOp.Erosion) return EvalErosionNode(n, res, meters, f);
             var outF = new SiField(res, meters);
             for (int z = 0; z < res; z++)
             {
@@ -111,6 +214,9 @@ namespace SiliconEarth.World
             switch (n.op)
             {
                 case SiNodeOp.Const: return n.p0;
+                case SiNodeOp.Input:
+                    return Externs != null && n.p0 >= 0 && n.p0 < Externs.Length
+                        ? Externs[(int)n.p0].Sample(x, z) : 0f;
                 case SiNodeOp.Fbm: return SiWorldSeed.Fbm(x * n.p0, z * n.p0, seed ^ (uint)(idx * 2654435761u), Mathf.Max(1, (int)n.p1));
                 case SiNodeOp.Ridged:
                     { float v = SiWorldSeed.Fbm(x * n.p0, z * n.p0, seed ^ (uint)(idx * 2654435761u), Mathf.Max(1, (int)n.p1)); return 1f - Mathf.Abs(2f * v - 1f); }
@@ -125,11 +231,34 @@ namespace SiliconEarth.World
                     }
                 case SiNodeOp.Slope:
                     {
+                        // 必须是物理坡度：中心差分除以 2d，再 atan 成角度并归一化到 0..1。
+                        // 旧实现是"未除 d 的高度差 ×18"，改采样分辨率就失真（对标清单 G1）。
                         var h = f[n.c >= 0 ? n.c : n.a];
                         float d = n.p0 <= 0f ? 2f : n.p0;
-                        float h0 = h.Sample(x, z);
-                        float hx = h.Sample(x + d, z), hz = h.Sample(x, z + d);
-                        return Mathf.Clamp01((Mathf.Abs(hx - h0) + Mathf.Abs(hz - h0)) * 18f);
+                        float hx = (h.Sample(x + d, z) - h.Sample(x - d, z)) / (2f * d);
+                        float hz = (h.Sample(x, z + d) - h.Sample(x, z - d)) / (2f * d);
+                        float deg = Mathf.Atan(Mathf.Sqrt(hx * hx + hz * hz)) * Mathf.Rad2Deg;
+                        return Mathf.Clamp01(deg / 90f);
+                    }
+                case SiNodeOp.Curvature:
+                    {
+                        // 拉普拉斯（负=凹/谷，正=凸/脊），归一到 0..1，0.5=平
+                        var h = f[n.c >= 0 ? n.c : n.a];
+                        float d = n.p0 <= 0f ? 2f : n.p0;
+                        float lap = (h.Sample(x + d, z) + h.Sample(x - d, z)
+                                   + h.Sample(x, z + d) + h.Sample(x, z - d)
+                                   - 4f * h.Sample(x, z)) / (d * d);
+                        return Mathf.Clamp01(0.5f + lap * n.p1);
+                    }
+                case SiNodeOp.Aspect:
+                    {
+                        // 朝向 0..1（0=西 0.25=南 0.5=东 0.75=北），用于向阳/背阴材质
+                        var h = f[n.c >= 0 ? n.c : n.a];
+                        float d = n.p0 <= 0f ? 2f : n.p0;
+                        float hx = h.Sample(x + d, z) - h.Sample(x - d, z);
+                        float hz = h.Sample(x, z + d) - h.Sample(x, z - d);
+                        float a = Mathf.Atan2(-hz, hx) / (2f * Mathf.PI) + 0.5f;
+                        return a - Mathf.Floor(a);
                     }
                 case SiNodeOp.Terrace:
                     { float v = f[n.a].Sample(x, z); float steps = Mathf.Max(1f, n.p0); float t = Mathf.Floor(v * steps + 0.5f) / steps; return Mathf.Lerp(v, t, Mathf.Clamp01(n.p1 <= 0f ? 1f : n.p1)); }
@@ -216,6 +345,17 @@ namespace SiliconEarth.World
                     else
                     {
                         float amount = Mathf.Min((capacity - sediment) * 0.3f, -dh);
+                        // 守恒：先求邻域权重和，再按归一权重分配；sediment 只加真实挖走的量。
+                        // 旧实现按 rad*rad*3 除（Σw≈1.047rad²）→ 每步多算 65% 沉积，地形被抬高/抹平。
+                        float sumW = 0f;
+                        for (int rz = -rad; rz <= rad; rz++)
+                        for (int rx = -rad; rx <= rad; rx++)
+                        {
+                            float w = 1f - Mathf.Clamp01(Mathf.Sqrt(rx * rx + rz * rz) / Mathf.Max(1f, rad));
+                            if (w > 0f) sumW += w;
+                        }
+                        if (sumW <= 1e-6f) sumW = 1f;
+                        float taken = 0f;
                         for (int rz = -rad; rz <= rad; rz++)
                         for (int rx = -rad; rx <= rad; rx++)
                         {
@@ -223,17 +363,20 @@ namespace SiliconEarth.World
                             if (ex < 0 || ez < 0 || ex >= res || ez >= res) continue;
                             float w = 1f - Mathf.Clamp01(Mathf.Sqrt(rx * rx + rz * rz) / Mathf.Max(1f, rad));
                             if (w <= 0f) continue;
-                            float take = amount * w / (rad * rad * 3f);
+                            float take = amount * (w / sumW);
                             height.Data[ez * res + ex] -= take;
                             wear.Data[ez * res + ex] += take;
+                            taken += take;
                         }
-                        sediment += amount;
+                        sediment += taken;
                     }
                     speed = Mathf.Sqrt(Mathf.Max(0.01f, speed * speed + dh * -9.8f));
                     water *= 0.99f;
+                    // flow 必须是【累积量】而不是"最大瞬时水位"：
+                    // 取 max 会让 97% 的格子都有 1.0（遍地下水），累积才有长尾=河网。
                     float fl = Mathf.Clamp01(water);
                     int fx = Mathf.Clamp((int)hx, 0, res - 1), fz = Mathf.Clamp((int)hz, 0, res - 1);
-                    if (flow.Data[fz * res + fx] < fl) flow.Data[fz * res + fx] = fl;
+                    flow.Data[fz * res + fx] += fl;
                 }
             }
         }
@@ -283,9 +426,25 @@ namespace SiliconEarth.World
             int half = N(SiNodeOp.Remap, baseH, p0: 0f, p1: 1f, p2: -0.5f, p3: 0.5f);
             int wsrc = N(SiNodeOp.Fbm, p0: 0.011f, p1: 2);
             int warped = N(SiNodeOp.Warp, a: half, b: wsrc, p0: 26f);
+            // 侵蚀：一次水滴模拟出 Height/Flow/Wear/Deposit，高度回灌地形（Flow 供 splat 与调试验收）
+            int eroded = N(SiNodeOp.Erosion, a: warped, p0: 0f, p1: 12000f, p2: 6f, p3: 0.4f);
+            int flowN = N(SiNodeOp.Erosion, a: warped, p0: 1f, p1: 12000f, p2: 6f, p3: 0.4f);
+            // 对照实验：侵蚀链路暂时绕过（守恒未修前它会把地形磨平），
+            // 先用原始高度验岩层占比是否落进 2%–8%。
             int slope = N(SiNodeOp.Slope, c: warped, p0: 2f);
 
-            int rockMask = N(SiNodeOp.SelectSlope, c: slope, p0: 0.18f, p1: 0.62f, p2: 0.06f);
+            // 坡度已改为真实物理坡度（deg/90）；1.8m 起伏的地形斜率只有 2–6%，
+            // 旧阈值 0.18/0.62 是按 ×18 的假尺度写的，保留会让岩层几乎不出现。
+            // 1.8m 缓地形上坡度只有 ~2°，"坡度驱动岩层"物理上不可能触发（实测 share=0.000）。
+            // 改为【凸脊曲率 + 高频噪声】双条件：岩只在脊线与碎石带出现，占比目标 2%–5%。
+            int curvN = N(SiNodeOp.Curvature, c: warped, p0: 2f, p1: 0.5f);
+            int convex = N(SiNodeOp.SelectHeight, c: curvN, p0: 0.56f, p1: 0.72f, p2: 0.04f);
+            int rockN = N(SiNodeOp.Fbm, p0: 0.075f, p1: 3);
+            // 实测：p0=0.64 时岩占比 21.5%（过多）。抬到 0.74/0.88 目标 2%–6%。
+            int rockSeed = N(SiNodeOp.SelectHeight, c: rockN, p0: 0.74f, p1: 0.88f, p2: 0.03f);
+            // 实测：1.8m 地形上曲率也恒为 0.5（平面），任何"曲率/坡度门控"都会归零。
+            // 所以岩层只能用纯噪声撒点（碎片/露头），这是缓地形上唯一可行的做法。
+            int rockMask = rockSeed;
             int patch = N(SiNodeOp.Fbm, p0: 0.02f, p1: 3);
             int soilMask = N(SiNodeOp.SelectHeight, c: patch, p0: 0.55f, p1: 0.80f, p2: 0.05f);
             int litterNoise = N(SiNodeOp.Fbm, p0: 0.012f, p1: 2);

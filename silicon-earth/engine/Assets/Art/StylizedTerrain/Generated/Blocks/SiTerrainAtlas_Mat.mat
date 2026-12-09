@@ -61,25 +61,25 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Layer0Tiling: 18
-    - _Layer1Tiling: 12
-    - _Layer2Tiling: 9
-    - _Layer3Tiling: 14
+    - _Layer0Tiling: 80
+    - _Layer1Tiling: 183
+    - _Layer2Tiling: 116
+    - _Layer3Tiling: 91
     - _Metallic: 0
     - _SiAmbientMin: 0.28
     - _SiBandSoftness: 0.08
     - _SiBands: 4
-    - _SiControlSharpness: 6
+    - _SiControlSharpness: 3
     - _SiControlTiles: 16
     - _SiNormalStrength: 1.6
     - _SiSpecBands: 2
     - _SiTileMeters: 64
     - _Smoothness: 0.2
     m_Colors:
-    - _Layer0Color: {r: 0.69, g: 0.84, b: 0.57, a: 1}
-    - _Layer1Color: {r: 0.8, g: 0.79, b: 0.73, a: 1}
-    - _Layer2Color: {r: 0.9, g: 0.7, b: 0.48, a: 1}
-    - _Layer3Color: {r: 0.92, g: 0.9, b: 0.86, a: 1}
+    - _Layer0Color: {r: 0.95, g: 1.02, b: 0.72, a: 1}
+    - _Layer1Color: {r: 0.98, g: 0.97, b: 0.94, a: 1}
+    - _Layer2Color: {r: 1.02, g: 0.88, b: 0.7, a: 1}
+    - _Layer3Color: {r: 1.02, g: 1, b: 0.96, a: 1}
     - _SiLightTint: {r: 1, g: 0.95, b: 0.86, a: 1}
     - _SiMidTint: {r: 0.82, g: 0.85, b: 0.89, a: 1}
     - _SiShadowTint: {r: 0.41999996, g: 0.47999996, b: 0.54999995, a: 1}

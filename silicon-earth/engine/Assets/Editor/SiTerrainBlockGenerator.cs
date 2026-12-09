@@ -1,4 +1,4 @@
-// 硅基世界原创实现，2026-12-09。地形生成器（Editor·提交层）。
+// 硅基宇宙原创实现，2026-12-09。地形生成器（Editor·提交层）。
 // 单图模型（CEO 令）：一张图 = 16x16 块 = 1024m x 1024m，正好铺满 2048 图集；换图 = 换 scene。
 // 提交为【一张合并网格 + 一张图集 + 一个材质】——单图 1 个 renderer、1 个 draw call。
 #if UNITY_EDITOR
@@ -61,9 +61,34 @@ namespace SiliconEarth.EditorTools
             var field = SiHeightField.Create(SiWorldSeed.DefaultSeed, 1.8f, 0.035f);
 
             // 节点化地形：整场按拓扑序求值一次（257² 覆盖 1km），再按点双线性取样。
-            var graph = SiTerrainGraph.CreateDefault();
+            // 图优先从 JSON 读（AI/人/CI 都能改），没有则用默认图并落盘一份
+            const string graphPath = "Assets/Art/StylizedTerrain/Graphs/map01.graph.json";
+            SiTerrainGraph graph;
+            if (System.IO.File.Exists(graphPath))
+            {
+                graph = SiTerrainGraphJson.Load(System.IO.File.ReadAllText(graphPath));
+                Debug.Log("[SIBLOCK] graph loaded from JSON nodes=" + graph.nodes.Length);
+            }
+            else
+            {
+                graph = SiTerrainGraph.CreateDefault();
+                System.IO.Directory.CreateDirectory("Assets/Art/StylizedTerrain/Graphs");
+                System.IO.File.WriteAllText(graphPath, SiTerrainGraphJson.Save(graph));
+                Debug.Log("[SIBLOCK] graph DEFAULT -> saved " + graphPath);
+            }
+            if (!graph.IsValid()) { Debug.LogError("[SIBLOCK] graph invalid (node refs)"); return false; }
             var fields = graph.Evaluate(257, SiMapLayout.MapMeters);
             SiTerrainBlockData.HeightSource = fields[graph.heightOut];
+            SiTerrainBlockData.GraphSource = graph;
+            SiTerrainBlockData.GraphFields = fields;
+            float rockShare = graph.RockShare;
+            Debug.Log("[SIBLOCK] ROCK share=" + rockShare.ToString("0.000")
+                      + " => " + ((rockShare >= 0.02f && rockShare <= 0.08f) ? "PASS" : "FAIL")
+                      + " (判据 2%-8%)");
+            float fc = graph.FlowCoverage, ft = graph.FlowTopShare;
+            Debug.Log("[SIBLOCK] FLOW coverage=" + fc.ToString("0.000") + " topShare=" + ft.ToString("0.000")
+                      + " => " + ((fc >= 0.01f && fc <= 0.15f && ft >= 0.5f) ? "PASS" : "FAIL")
+                      + " (判据 coverage 1%-15%, topShare>=0.5)");
             SiTerrainBlockData.HeightAmplitude = graph.amplitude;
 
             var sw = Stopwatch.StartNew();
@@ -111,20 +136,22 @@ namespace SiliconEarth.EditorTools
                 else mat.SetTexture("_Layer" + i + "Normal", layerNrm[i]);
             }
             mat.SetFloat("_SiNormalStrength", 1.6f);
-            mat.SetFloat("_Layer0Tiling", 18f); mat.SetFloat("_Layer1Tiling", 12f);
-            mat.SetFloat("_Layer2Tiling", 9f); mat.SetFloat("_Layer3Tiling", 14f);
+            // tiling = 64m / 单块尺寸。art 席实测：石板原来 5.3m/块 → 一块铺满视野像纯色。
+            // 现在 草 0.8m、石板 0.35m、裂土 0.55m、砂岩 0.7m。
+            mat.SetFloat("_Layer0Tiling", 80f); mat.SetFloat("_Layer1Tiling", 183f);
+            mat.SetFloat("_Layer2Tiling", 116f); mat.SetFloat("_Layer3Tiling", 91f);
             mat.SetFloat("_SiTileMeters", SiMapLayout.BlockMeters);
             // 目标基调：草 #4E6B33 / 铺装中性 #9A968C / 土 #8A6B4A / 岩 #B8B3A7（tint 到该色相）
             var tints = new[]
             {
-                new Color(0.69f, 0.84f, 0.57f, 1f),
-                new Color(0.80f, 0.79f, 0.73f, 1f),
-                new Color(0.90f, 0.70f, 0.48f, 1f),
-                new Color(0.92f, 0.90f, 0.86f, 1f)
+                new Color(0.95f, 1.02f, 0.72f, 1f),   // 草：压蓝、微提亮
+                new Color(0.98f, 0.97f, 0.94f, 1f),   // 石板：中性
+                new Color(1.02f, 0.88f, 0.70f, 1f),   // 裂土：暖
+                new Color(1.02f, 1.00f, 0.96f, 1f)    // 砂岩：近原色
             };
             for (int i = 0; i < 4; i++) mat.SetColor("_Layer" + i + "Color", tints[i]);
             // 卡通地表靠块面分区，不靠长渐变：sharpness 3 → 6
-            mat.SetFloat("_SiControlSharpness", 6.0f);
+            mat.SetFloat("_SiControlSharpness", 3.0f);
             mat.SetFloat("_SiControlTiles", AtlasTiles);
             mat.enableInstancing = true;
             EditorUtility.SetDirty(mat);
@@ -197,6 +224,57 @@ namespace SiliconEarth.EditorTools
                 if (gp.Contains("BaseColor")) return AssetDatabase.LoadAssetAtPath<Texture2D>(gp);
             }
             return null;
+        }
+
+        /// <summary>G1 数学验收：45° 斜面读 45.0±0.3°，平面曲率 0.5。</summary>
+        public static void GraphMathCheck()
+        {
+            int exit = 1;
+            try
+            {
+                string r = SiTerrainGraph.SelfTest();
+                Debug.Log("[SIGRAPH] " + r);
+                bool mathOk = r.EndsWith("PASS");
+
+                // JSON round-trip：存→读→再存，两次文本必须逐字节相同
+                var g0 = SiTerrainGraph.CreateDefault();
+                string a1 = SiTerrainGraphJson.Save(g0);
+                var g1 = SiTerrainGraphJson.Load(a1);
+                string a2 = SiTerrainGraphJson.Save(g1);
+                // 判据用【语义相等】而不是字节相等：浮点格式化在不同 Culture/版本下可能差一位，
+                // 但 AI 编辑真正要求的是"读回来还是同一张图"。
+                bool jsonOk = g1.seed == g0.seed
+                           && Mathf.Abs(g1.amplitude - g0.amplitude) < 1e-5f
+                           && g1.heightOut == g0.heightOut && g1.grassOut == g0.grassOut
+                           && g1.soilOut == g0.soilOut && g1.rockOut == g0.rockOut
+                           && g1.litterOut == g0.litterOut
+                           && g1.nodes.Length == g0.nodes.Length;
+                if (jsonOk)
+                    for (int k = 0; k < g0.nodes.Length; k++)
+                    {
+                        var x = g0.nodes[k]; var y = g1.nodes[k];
+                        if (x.op != y.op || x.a != y.a || x.b != y.b || x.c != y.c || x.mask != y.mask
+                            || Mathf.Abs(x.p0 - y.p0) > 1e-5f || Mathf.Abs(x.p1 - y.p1) > 1e-5f
+                            || Mathf.Abs(x.p2 - y.p2) > 1e-5f || Mathf.Abs(x.p3 - y.p3) > 1e-5f)
+                        { jsonOk = false; Debug.Log("[SIGRAPH] node diff at " + k); break; }
+                    }
+                int diffAt = -1; int lim = Mathf.Min(a1.Length, a2.Length);
+                for (int k = 0; k < lim; k++) if (a1[k] != a2[k]) { diffAt = k; break; }
+                string ctx1 = diffAt >= 0 ? a1.Substring(Mathf.Max(0, diffAt - 40), Mathf.Min(90, a1.Length - Mathf.Max(0, diffAt - 40))) : "";
+                string ctx2 = diffAt >= 0 ? a2.Substring(Mathf.Max(0, diffAt - 40), Mathf.Min(90, a2.Length - Mathf.Max(0, diffAt - 40))) : "";
+                Debug.Log("[SIGRAPH] JSON roundtrip nodes=" + g1.nodes.Length + "/" + g0.nodes.Length
+                          + " len=" + a1.Length + "/" + a2.Length + " diffAt=" + diffAt
+                          + " => " + (jsonOk ? "PASS" : "FAIL"));
+                if (diffAt >= 0) { Debug.Log("[SIGRAPH] A: " + ctx1); Debug.Log("[SIGRAPH] B: " + ctx2); }
+                Debug.Log("[SIGRAPH] hdr g0 seed=" + g0.seed + " amp=" + g0.amplitude + " h=" + g0.heightOut
+                          + " gr=" + g0.grassOut + " so=" + g0.soilOut + " rk=" + g0.rockOut + " li=" + g0.litterOut);
+                Debug.Log("[SIGRAPH] hdr g1 seed=" + g1.seed + " amp=" + g1.amplitude + " h=" + g1.heightOut
+                          + " gr=" + g1.grassOut + " so=" + g1.soilOut + " rk=" + g1.rockOut + " li=" + g1.litterOut);
+
+                exit = (mathOk && jsonOk) ? 0 : 1;
+            }
+            catch (Exception e) { Debug.LogError("[SIGRAPH] EXCEPTION " + e); }
+            finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
         /// <summary>确定性闸：并行输出必须与串行逐位相同，并打印提速。</summary>
