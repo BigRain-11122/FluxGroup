@@ -1,7 +1,7 @@
 {
   "generated_by": "silicon-earth/tools/module_map.py --write",
   "source": "silicon-earth/modules/*/module.json",
-  "generated_at": "2026-12-09 19:35:57",
+  "generated_at": "2026-12-09 20:01:23",
   "note": "派生件，禁止手改：改 module.json 后重跑 --write。features=模块写集；shared=只集成席改的共享段（模块 writes 优先于 shared）。",
   "shared_owner": "集成席",
   "shared": [
@@ -66,10 +66,6 @@
       "owner": "集成席"
     },
     {
-      "path": "WORLD-CLASS-BARS-v1.md",
-      "owner": "集成席"
-    },
-    {
       "path": "README.md",
       "owner": "集成席"
     },
@@ -82,27 +78,11 @@
       "owner": "集成席"
     },
     {
-      "path": "TASK-AUDIT-20261206.md",
+      "path": "docs/",
       "owner": "集成席"
     },
     {
-      "path": "ENVIRONMENT-IMPLEMENTATION-20261207.md",
-      "owner": "集成席"
-    },
-    {
-      "path": "DECOPYRIGHT-RECEIPT-20261208.md",
-      "owner": "集成席"
-    },
-    {
-      "path": "FLEET-PARALLEL-PLAN-20261209.md",
-      "owner": "集成席"
-    },
-    {
-      "path": "WEEKEND-20261206.md",
-      "owner": "集成席"
-    },
-    {
-      "path": "WEEKEND-RUNBOOK.md",
+      "path": ".gitignore",
       "owner": "集成席"
     },
     {
@@ -290,6 +270,8 @@
         "modules/m-p1-resident/AGENT-DESIGN.md",
         "modules/m-p1-resident/docs/",
         "modules/m-p1-resident/module.json",
+        "modules/m-p1-resident/.gitignore",
+        "modules/m-p1-resident/STATE-CARD.md",
         "modules/m-p1-resident/spec/",
         "modules/m-p1-resident/src/",
         "modules/m-p1-resident/tests/",
@@ -358,7 +340,11 @@
         "modules/m-w2-clock/data/events.jsonl",
         "modules/m-w2-clock/engine.py",
         "modules/m-w2-clock/intervene.py",
+        "modules/m-w2-clock/tools/",
         "modules/m-w2-clock/MODULE.md",
+        "modules/m-w2-clock/FACTION-MATRIX.md",
+        "modules/m-w2-clock/docs/",
+        "modules/m-w2-clock/module.json",
         "modules/m-w2-clock/tests/"
       ]
     },

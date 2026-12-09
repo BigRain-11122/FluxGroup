@@ -1,7 +1,7 @@
 # 硅基世界 · 工程目录正典 v2（2026-12-08 末·已验证状态）
 
 > 取代 v1。v1 里标「未来/待建」的多项已成事实，本版只写**盘上可核验**的状态，不写愿景当现状。
-> 上位：ENGINE-BASE-v1.md（世界层宪法）· OWNERS.json（Unity 模块所有权）· SiliconEarth/OWNERS-world.json（世界模块所有权）· STATUS.md（运行态总账）。
+> 上位：ENGINE-BASE-v1.md（世界层宪法）· OWNERS.json（Unity 模块所有权）· ../OWNERS-world.json（世界模块所有权，权威树在 silicon-earth/ 根）· STATUS.md（运行态总账）。
 > 权威判据：本机自检 `run_checks.ps1`；任何宣称以输出为准，不靠印象。
 
 ## 一 这套工程是什么（一句话）
@@ -17,10 +17,9 @@
         SiliconWeather/            24h 时钟/六态/_SW_* + Runtime.asmdef + Tests
         RegionView / UGC           各自 asmdef + Tests（已真拆）
         Editor / Scripts / Scenes / Art / Settings / StreamingAssets
-      SiliconEarth/                世界树（从 D:\FluxGroup\silicon-earth\modules 整体搬入，唯一源）
-        modules/m-*  ×19           一模块一目录一 writer（居民/区域/时钟/结算/历史/计费/服务/QA/…）
-        CONTRACTS / DESIGN / docs / ugc / REPORTS + 治理正典 md
-        OWNERS-world.json          世界模块所有权
+      （SiliconEarth/ 已于 2026-12-09 整体删除：世界树权威位置是 D:\FluxGroup\silicon-earth\ 根——
+        modules/ ×19 · CONTRACTS/ · tools/ · docs/ · OWNERS-world.json · PLAN.json 都在那里；
+        任何仍引用 engine/SiliconEarth/ 旧路径的工具与文档一律按根树改写）
       Docs/external/               全仓精选 145 份硅基世界文档（4.6MB，带 _INDEX.md）
       Tools/                       check_ip_originality.py / engine_module_health.py / verify_clean_build.py(干净构建闸) / gameplay_gate.py(玩法闭环闸) / trace_gate.py(三处留痕闸) / gameplay_loop.py(玩法状态机) / gameplay_autodrive.py(24h自驱适配) / 调研件
       run_checks.ps1               一键自检（IP + 干净构建 + 模块 + 居民全量闸）
@@ -31,7 +30,7 @@
 ## 三 模块化真实进度（诚实，不吹）
 - **已真拆 asmdef（6 个）**：RegionView / SiliconWeather / UGC 各含 Runtime + Tests；三者互相隔离、单向依赖。
 - **未拆**：`Assets/Scripts`（质量秒选等，仍在默认 Assembly-CSharp）、`Assets/Editor`（探针/构建脚本，仍在默认 Assembly-CSharp-Editor）。`_Core/` 目录尚未建（公共基座/契约尚未落地为独立程序集）。
-- SiliconToon 是纯 shader，不需要 asmdef（不算缺口）。
+- **SiliconToon 已不是纯 shader**：2026-12-09 实测 `Assets/SiliconToon/Runtime/` 有 8 个 `.cs`（SiliconWaveState / SiliconWaveField / SiliconWaterSample / SiVolumeDriver / SiWaveSelfCheck / SiUnderwater / SiPlanarReflection / SiFoliageInteractor），**无 asmdef** → 落默认 Assembly-CSharp，`engine_module_health.py` 判硬缺口（rc=1）。补 asmdef 必须开引擎做「加 asmdef → 编译验证 → 红则修引用」闭环。
 - 世界树 19 个模块天然按目录分，配合 `OWNERS-world.json` 一模块一 owner；跨模块只走 `CONTRACTS/` 契约，禁 import 内部实现。
 - 拆 Scripts/Editor/建 _Core 会动程序集边界，**必须开引擎做「加 asmdef → 编译验证 → 红则修引用」闭环**，不得盲改把绿包搞崩。
 
@@ -51,13 +50,13 @@
 | 闸 | 结果 |
 |---|---|
 | IP 原创闸 | PASS（0 雷同、0 缺声明头） |
-| 模块健康闸 | PASS_WITH_NOTES（硬缺口 0；3 个脚本模块缺 tests 软提示） |
+| 模块健康闸 | **FAIL（硬缺口 1）**：SiliconToon 有 8 个 Runtime `.cs` 却无 asmdef；软提示 3（m-a1-tile / m-a4-engine / m-f5-onboard 缺 tests）。2026-12-09 修好脚本后实测——此前记的「硬缺口 0」是脚本崩溃（世界树路径已失效）造成的假绿 |
 | 居民智能体 run_all | 11 层全 PASS（selftest 38/38，真值 13977 人/day885） |
 | 玩家构建 | PASS（StrictMode，Build/Windows/SiliconEarth.exe + SiliconEarth_Data + region-view.json） |
 | 干净构建闸 | `verify_clean_build.py` → PASS（G1/G2/G3 全 0 命中，负控 PASS） |
 | 玩法闭环闸 | `gameplay_gate.py` → PASS=13 FAIL=0（48 套全覆盖/规格自洽/负控 7/7） |
 | 三处留痕闸 | `trace_gate.py` → `--self-test`=PASS（正样本1+负控5，删任一处判红）；真实数据 `283/283` help 事件三处齐全（事件流+memory.json kept+state.json 区数值），PATH-MISSING 负控 rc=2 拒假绿（2026-12-09 夜间硬化实测） |
-| 一键总闸 | `run_checks.ps1` → CHECKS=PASS（IP+CLEAN+MODULE+RESIDENT） |
+| 一键总闸 | `run_checks.ps1` → **CHECKS=FAIL**（MODULE_RC=1，见上一行）；IP / CLEAN / RESIDENT 三闸本轮未复跑 |
 | 三切片渲染 | 链路 PASS（实例化35/换材质143/蒙皮80），但**取景缺陷 PNG 9-12KB 肉眼空背景→标 blocked，非验收 artifact**（见 Tools/slice-asset-manifest.md 顶部） |
 - 环境限制（非工程问题）：本机 `-runTests` 因 licensing abort 无 XML，测试代码在仓需 licensed CI runner；batchmode 必须带 `-quit`；RenderTexture 出图**禁 `-nographics`**（全灰假绿）；PowerShell `& GUI.exe` 不等待，用 `Start-Process -Wait`；清编辑器进程前必验归属（误杀过 CEO 会话）。
 
@@ -71,3 +70,12 @@
 2. 参考资产从 Assets 挪到 _Reference 并建本地包/软链（当前已 gitignore，不入库已达标；挪动需重挂 POLYGON 探针）。
 3. 3 个软提示模块补 tests（m-a1-tile / m-a4-engine / m-f5-onboard）。
 4. 世界数据 → Unity 呈现（只读快照 → 场景摆居民占位），CEO 已指示「之后处理」，未开始。
+
+## 九 目录归属（2026-12-09 收编）
+
+`engine/OWNERS.json` 三段：**features**（功能模块）/ **shared**（只集成席）/ **frozen**（谁都不许，含集成席）。
+
+- 2026-12-09 收编进 shared（此前无主）：`engine/Tools/`（177 件）、`engine/docs/`（149 件）、`engine/run_checks.ps1`、根级正典（`DIRECTORY-CANON-v1/v2`、`MULTI-MODULE-PARALLEL-DESIGN`、`ENGINE-BASE-v1`、`ART-DIRECTION`、`STATUS`、`THIRD-PARTY-NOTICES`）、`engine/Assets/UniversalRenderPipelineGlobalSettings.asset`。
+- 2026-12-09 收编进 shared（Assets 内，原无主）：`Settings/`、`StreamingAssets/`、`_TerrainAutoUpgrade/`；`Scripts/` 取代原写的 `_Core/`（盘上不存在）。
+- frozen：`_Archive` / `_Reference` / `ThirdParty` / `Probe3D`——`engine_guard.py` 优先拦截，集成席也拦。
+- 世界树归属看 `../OWNERS-world.json`（`python tools/module_map.py --write` 派生，禁手改）与 `python tools/module_map.py --coverage`（无主入库路径报告）。

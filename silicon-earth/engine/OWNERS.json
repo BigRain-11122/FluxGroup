@@ -21,7 +21,8 @@
     {"path": "engine/ENGINE-BASE-v1.md", "owner": "公司生产力机", "why": "世界层宪法（2026-12-09 收编）"},
     {"path": "engine/ART-DIRECTION.md", "owner": "公司生产力机", "why": "美术方向正典（2026-12-09 收编）"},
     {"path": "engine/STATUS.md", "owner": "公司生产力机", "why": "运行态总账（2026-12-09 收编）"},
-    {"path": "engine/THIRD-PARTY-NOTICES.md", "owner": "公司生产力机", "why": "第三方声明（2026-12-09 收编）"}
+    {"path": "engine/THIRD-PARTY-NOTICES.md", "owner": "公司生产力机", "why": "第三方声明（2026-12-09 收编）"},
+    {"path": "engine/Assets/UniversalRenderPipelineGlobalSettings.asset", "owner": "公司生产力机", "why": "URP 全局设置（2026-12-09 收编，原无主）；其 .meta 随资产走"}
   ],
   "frozen": [
     {"path": "engine/Assets/_Archive/", "why": "已退役材料：任何写者（含集成席）一律拒绝"},
