@@ -17,6 +17,7 @@ Shader "SiliconToon/WaterSurface"
         _SiRefractionScale("Refraction Scale", Float) = 0.35
         _SiSurfDetailStrength("Detail Normal Strength", Range(0,0.6)) = 0.14
         _SiSurfSSSStrength("Subsurface Strength", Range(0,1)) = 0.35
+        _SiWhitecapStrength("Whitecap Strength", Range(0,1)) = 0.8
         _SiSurfNoiseScale("Foam Noise Scale", Float) = 2
         _SiSurfFresnelPower("Fresnel Power", Float) = 3
         _SiSurfFresnelBands("Fresnel Bands", Range(1,4)) = 2
@@ -64,6 +65,7 @@ Shader "SiliconToon/WaterSurface"
             half _SiRefractionStrength; float _SiRefractionScale;
             half _SiSurfDetailStrength;
             half _SiSurfSSSStrength;
+            half _SiWhitecapStrength;
 
             half SurfNoise(float2 p);   // 前向声明（定义在 frag 之前，此处先引用）
 
@@ -223,6 +225,13 @@ Shader "SiliconToon/WaterSurface"
                 half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
                 normalWS = normalize(normalWS + half3((gA.x + gB.x) * _SiSurfDetailStrength, 0,
                                                        (gA.y + gB.y) * _SiSurfDetailStrength));
+
+                // ---- 冠泡（whitecaps）：只在波峰出现，噪声撕裂边缘 ----
+                // 判据：泡沫应集中在水位高处（disp.y 占波高比例），而不是均匀铺开。
+                half crest = saturate((disp.y / max(0.01h, max(0.05h, _SiWaveHeight)) - 0.55h) * 2.2h);
+                half capNoise = SurfNoise(i.rawWS.xz * 1.7 + _Time.y * 0.2h);
+                half whitecap = smoothstep(0.45h, 0.75h, crest * (0.6h + capNoise * 0.6h));
+                col = lerp(col, _SiSurfFoam.rgb, whitecap * _SiWhitecapStrength);
 
                 half fres = SiliconWaterFresnel(normalWS, viewDir, max(0.1, _SiSurfFresnelPower), _SiSurfFresnelBands);
                 col = lerp(col, lerp(_SiSurfMid.rgb, half3(0.45,0.62,0.72), 0.5), fres * 0.35);
