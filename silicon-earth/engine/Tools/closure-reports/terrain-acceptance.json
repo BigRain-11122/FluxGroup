@@ -1,6 +1,6 @@
 {
   "gate": "SiTerrainAcceptance",
-  "generatedAt": "2026-12-09T23:01:14+08:00",
+  "generatedAt": "2026-12-09T23:23:41+08:00",
   "unity": "2022.3.62t19",
   "graph": {"source": "json:Assets/Art/StylizedTerrain/Graphs/map01.graph.json", "nodes": 22, "seed": 1592594953, "amplitude": 1.8, "heightOut": 3, "grassOut": -1, "soilOut": 17, "rockOut": 11, "litterOut": 14},
   "items": [
@@ -25,8 +25,13 @@
     {"id": "VC-AO", "name": "顶点色 AO", "criterion": "饱和像素(0 或 1) ≤ 20% 且 p1–p99 跨度 ≥ 0.40", "measured": "p1=0.172549 p99=0.843137 span=0.670588 saturated=0.25%", "pass": true},
     {"id": "VC-CURV", "name": "顶点色曲率", "criterion": "p1–p99 跨度 ≥ 0.60", "measured": "p1=0.152941 p99=0.823529 span=0.670588", "pass": true},
     {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=92F4DA625A7B319E ser=92F4DA625A7B319E", "pass": true},
-    {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=DD62FDA57ECC816C ser=DD62FDA57ECC816C", "pass": true}
+    {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=DD62FDA57ECC816C ser=DD62FDA57ECC816C", "pass": true},
+    {"id": "TILE-SEAM", "name": "分块接缝（2048² 生产配置）", "criterion": "相邻块重叠带 |Δ|max < 1e-4·range（halo 足够时应为 0）", "measured": "res=2048 tiles=4x4 halo=2 maxRatio=0.000E+00 maxDiff=0E+00 at=- ms=436", "pass": true},
+    {"id": "SPLAT-HIRES", "name": "块 splat 取自 2048² 分块场", "criterion": "逐像素重算与 Compute 产出字节一致，且与 257² 版本存在差异（证明真换了源）", "measured": "block=(5,5) px=16384 mismatch=0 diffVsLo=9.306E+05 halo=2", "pass": true},
+    {"id": "TILE-EQ", "name": "分块 == 整场（逐位）", "criterion": "分块结果与整场同分辨率结果哈希一致（|Δ|max = 0）", "measured": "res=513 tiles=4x4 halo=18 whole=0B7F0205F68982E0 tiled=0B7F0205F68982E0 maxDiff=0E+00 at=- wholeMs=362 tiledMs=90", "pass": true},
+    {"id": "TILE-DET", "name": "分块确定性", "criterion": "分块并行哈希 == 分块串行哈希", "measured": "par=0B7F0205F68982E0 ser=0B7F0205F68982E0", "pass": true},
+    {"id": "TILE-SEAM-NEG", "name": "负控：halo 不足必须出现接缝", "criterion": "halo=1（远小于所需）时重叠带 |Δ|max > 1e-4·range", "measured": "res=513 halo=1 need=18 maxRatio=2.915E-01 maxDiff=2.58E-01 at=node#3@(382,102)", "pass": true}
   ],
-  "passCount": 22, "failCount": 0,
+  "passCount": 27, "failCount": 0,
   "verdict": "PASS"
 }

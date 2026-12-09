@@ -126,6 +126,19 @@ namespace SiliconEarth.EditorTools
             }
 
             var fields = graph.Evaluate(257, SiMapLayout.MapMeters);
+            // splat 三通道走 2048² 分块 + halo（0.5m/px = 图集分辨率）。
+            // 为什么：257²（4m/样本）双线性放大到 2048² 图集，路面/路缘边界是 4m 宽的糊边，
+            // 图集分辨率形同虚设。几何仍用 257²（顶点 2m 一格，高分辨率对几何无意义）。
+            // 整场算子（侵蚀/河网）不在 splat 上游，分块不需要 coarse —— 直接复用上面这份 257² 结果。
+            int[] splatNodes = { graph.soilOut, graph.rockOut, graph.litterOut };
+            int halo = graph.RequiredHaloCells(AtlasSize, SiMapLayout.MapMeters, splatNodes);
+            var swHi = Stopwatch.StartNew();
+            var hi = graph.EvaluateTiled(AtlasSize, SiMapLayout.MapMeters, 4, halo, fields, splatNodes);
+            long hiMs = swHi.ElapsedMilliseconds;
+            int hiCount = 0;
+            for (int i = 0; i < hi.Length; i++) if (hi[i] != null) { fields[i] = hi[i]; hiCount++; }
+            Debug.Log("[SIBLOCK] splat hi-res res=" + AtlasSize + " tiles=4x4 halo=" + halo
+                      + " nodes=" + hiCount + " ms=" + hiMs);
             SiTerrainBlockData.HeightSource = fields[graph.heightOut];
             SiTerrainBlockData.GraphSource = graph;
             SiTerrainBlockData.GraphFields = fields;

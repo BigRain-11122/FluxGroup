@@ -96,6 +96,7 @@ namespace SiliconEarth.EditorTools
             CheckChannels(graph, fields);
             CheckVertexColors(graph, fields);
             CheckDeterminism(graph);
+            CheckTiled(graph, fields);
 
             int pass = 0, fail = 0;
             foreach (var it in Items) { if (it.Pass) pass++; else fail++; }
@@ -444,6 +445,201 @@ namespace SiliconEarth.EditorTools
             }
         }
 
+        /// <summary>⑩ 分块 + halo（job 39）。四条：
+        /// ① TILE-SEAM：生产配置（2048² 切 4×4）相邻块重叠带必须一致（halo 足够时应逐位相同）；
+        /// ② TILE-EQ：513² 下分块结果与整场结果哈希一致 —— 证明分块不是"另一套算法"；
+        /// ③ TILE-DET：分块并行/串行哈希一致；
+        /// ④ TILE-SEAM-NEG：负控 —— halo 故意给不足，重叠带必须出现差异（证明 ① 真能红）。</summary>
+        private static void CheckTiled(SiTerrainGraph g, SiField[] coarse)
+        {
+            const float meters = SiMapLayout.MapMeters;
+            int[] splat = { g.soilOut, g.rockOut, g.litterOut };
+
+            // ---- ① 生产配置：2048²（= 图集分辨率）切 4×4 ----
+            int res = SiTerrainBlockData.AtlasSize;
+            int halo = g.RequiredHaloCells(res, meters, splat);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var tiles = EvalTiles(g, res, meters, 4, halo, coarse, splat);
+            long seamMs = sw.ElapsedMilliseconds;
+            float ratio = MaxOverlapRatio(tiles, 4, splat, out float absDiff, out string where);
+            Add("TILE-SEAM", "分块接缝（2048² 生产配置）",
+                "相邻块重叠带 |Δ|max < 1e-4·range（halo 足够时应为 0）",
+                "res=" + res + " tiles=4x4 halo=" + halo
+                + " maxRatio=" + ratio.ToString("0.000E+00", CultureInfo.InvariantCulture)
+                + " maxDiff=" + E(absDiff) + " at=" + where + " ms=" + seamMs,
+                ratio < 1e-4f);
+
+            // ---- ⑤ 生产接线：块 splat 必须真取自 2048² 分块场（不是 257²）----
+            // 判据独立重算图集公式逐像素比对（不复用被测代码），并要求与 257² 版本存在差异 ——
+            // 只判"重算一致"会连"忘了接线"一起绿过去。
+            var hi = g.EvaluateTiled(res, meters, 4, halo, coarse, splat);
+            var mixed = (SiField[])coarse.Clone();
+            foreach (int i in splat) if (i >= 0 && hi[i] != null) mixed[i] = hi[i];
+            int bad = 0; double diffVsLo = 0;
+            var keepH = SiTerrainBlockData.HeightSource;
+            var keepG = SiTerrainBlockData.GraphSource;
+            var keepF = SiTerrainBlockData.GraphFields;
+            float keepA = SiTerrainBlockData.HeightAmplitude;
+            int sr = SiTerrainBlockData.SplatRes;
+            try
+            {
+                SiTerrainBlockData.HeightSource = coarse[g.heightOut];
+                SiTerrainBlockData.GraphSource = g;
+                SiTerrainBlockData.GraphFields = mixed;
+                SiTerrainBlockData.HeightAmplitude = g.amplitude;
+                var hf = SiHeightField.Create(SiWorldSeed.DefaultSeed, 1.8f, 0.035f);
+                const int bx = 5, bz = 5;
+                var d = SiTerrainBlockData.Compute(bx, bz, hf);
+                for (int z = 0; z < sr; z++)
+                    for (int x = 0; x < sr; x++)
+                    {
+                        float wx = bx * SiTerrainBlockData.TileMeters + (float)x / sr * SiTerrainBlockData.TileMeters;
+                        float wz = bz * SiTerrainBlockData.TileMeters + (float)z / sr * SiTerrainBlockData.TileMeters;
+                        var exp = SplatBytes(g, mixed, wx, wz);
+                        var got = d.splat[z * sr + x];
+                        if (got.r != exp[0] || got.g != exp[1] || got.b != exp[2] || got.a != exp[3]) bad++;
+                        var lo = SplatBytes(g, coarse, wx, wz);
+                        diffVsLo += Mathf.Abs(exp[0] - lo[0]) + Mathf.Abs(exp[1] - lo[1])
+                                  + Mathf.Abs(exp[2] - lo[2]) + Mathf.Abs(exp[3] - lo[3]);
+                    }
+            }
+            finally
+            {
+                SiTerrainBlockData.HeightSource = keepH;
+                SiTerrainBlockData.GraphSource = keepG;
+                SiTerrainBlockData.GraphFields = keepF;
+                SiTerrainBlockData.HeightAmplitude = keepA;
+            }
+            Add("SPLAT-HIRES", "块 splat 取自 2048² 分块场",
+                "逐像素重算与 Compute 产出字节一致，且与 257² 版本存在差异（证明真换了源）",
+                "block=(" + 5 + "," + 5 + ") px=" + (sr * sr) + " mismatch=" + bad
+                + " diffVsLo=" + E(diffVsLo) + " halo=" + halo,
+                bad == 0 && diffVsLo > 0);
+
+            // ---- ② 分块 == 整场（逐位）：513²，含 heightOut（Warp 链，halo 需求最大） ----
+            const int resEq = 513;
+            int[] outs = { g.heightOut, g.soilOut, g.rockOut, g.litterOut };
+            int haloEq = g.RequiredHaloCells(resEq, meters, outs);
+            var sw2 = System.Diagnostics.Stopwatch.StartNew();
+            var whole = g.Evaluate(resEq, meters);
+            long wholeMs = sw2.ElapsedMilliseconds;
+            sw2.Restart();
+            var tiled = g.EvaluateTiled(resEq, meters, 4, haloEq, null, outs);
+            long tiledMs = sw2.ElapsedMilliseconds;
+            ulong hw = HashNodes(whole, outs), ht = HashNodes(tiled, outs);
+            float eqDiff = 0f; string eqWhere = "-";
+            for (int k = 0; k < outs.Length; k++)
+            {
+                int idx = outs[k];
+                if (idx < 0 || idx >= whole.Length || tiled[idx] == null) continue;
+                var a = whole[idx].Data; var b = tiled[idx].Data;
+                for (int i = 0; i < a.Length; i++)
+                {
+                    float d = Mathf.Abs(a[i] - b[i]);
+                    if (d > eqDiff) { eqDiff = d; eqWhere = "node#" + idx + "@(" + (i % resEq) + "," + (i / resEq) + ")"; }
+                }
+            }
+            Add("TILE-EQ", "分块 == 整场（逐位）", "分块结果与整场同分辨率结果哈希一致（|Δ|max = 0）",
+                "res=" + resEq + " tiles=4x4 halo=" + haloEq
+                + " whole=" + hw.ToString("X16") + " tiled=" + ht.ToString("X16")
+                + " maxDiff=" + E(eqDiff) + " at=" + eqWhere
+                + " wholeMs=" + wholeMs + " tiledMs=" + tiledMs,
+                hw == ht && eqDiff == 0f);
+
+            // ---- ③ 分块确定性：并行 == 串行 ----
+            SiParallel.Enabled = false;
+            var tiledSer = g.EvaluateTiled(resEq, meters, 4, haloEq, null, outs);
+            SiParallel.Enabled = true;
+            ulong hs = HashNodes(tiledSer, outs);
+            Add("TILE-DET", "分块确定性", "分块并行哈希 == 分块串行哈希",
+                "par=" + ht.ToString("X16") + " ser=" + hs.ToString("X16"), ht == hs);
+
+            // ---- ④ 负控：halo 不足必须出现接缝（否则 ① 永远不会红 = 假绿） ----
+            int[] hOnly = { g.heightOut };
+            int needHalo = g.RequiredHaloCells(resEq, meters, hOnly);
+            var negTiles = EvalTiles(g, resEq, meters, 4, 1, null, hOnly);
+            float negRatio = MaxOverlapRatio(negTiles, 4, hOnly, out float negAbs, out string negWhere);
+            Add("TILE-SEAM-NEG", "负控：halo 不足必须出现接缝",
+                "halo=1（远小于所需）时重叠带 |Δ|max > 1e-4·range",
+                "res=" + resEq + " halo=1 need=" + needHalo
+                + " maxRatio=" + negRatio.ToString("0.000E+00", CultureInfo.InvariantCulture)
+                + " maxDiff=" + E(negAbs) + " at=" + negWhere,
+                negRatio > 1e-4f);
+        }
+
+        private static SiTerrainGraph.SiTileResult[] EvalTiles(SiTerrainGraph g, int res, float meters, int tiles,
+                                                              int halo, SiField[] coarse, int[] wanted)
+        {
+            int w = Mathf.Max(1, (res - 1) / tiles);
+            var arr = new SiTerrainGraph.SiTileResult[tiles * tiles];
+            for (int tz = 0; tz < tiles; tz++)
+                for (int tx = 0; tx < tiles; tx++)
+                {
+                    int x0 = tx * w, z0 = tz * w;
+                    if (x0 >= res || z0 >= res) continue;
+                    // 最后一块吃到 res-1（与 EvaluateTiled 同一口径）
+                    int ww = tx == tiles - 1 ? res - x0 : w;
+                    int hh = tz == tiles - 1 ? res - z0 : w;
+                    arr[tz * tiles + tx] = g.EvaluateTile(res, meters, x0, z0, ww, hh, halo, coarse, wanted);
+                }
+            return arr;
+        }
+
+        /// <summary>相邻块重叠带的最大 |Δ|/range。range = 该节点在所有块上的极差（与尺度无关的判据）。</summary>
+        private static float MaxOverlapRatio(SiTerrainGraph.SiTileResult[] arr, int tiles, int[] wanted,
+                                             out float absDiff, out string where)
+        {
+            absDiff = 0f; where = "-";
+            var range = new float[wanted.Length];
+            for (int k = 0; k < wanted.Length; k++)
+            {
+                float mn = float.MaxValue, mx = float.MinValue;
+                for (int t = 0; t < arr.Length; t++)
+                {
+                    var f = arr[t] != null && wanted[k] >= 0 ? arr[t].Fields[wanted[k]] : null;
+                    if (f == null) continue;
+                    for (int i = 0; i < f.Data.Length; i++)
+                    { float v = f.Data[i]; if (v < mn) mn = v; if (v > mx) mx = v; }
+                }
+                range[k] = Mathf.Max(1e-6f, mx - mn);
+            }
+            float worst = 0f;
+            for (int tz = 0; tz < tiles; tz++)
+                for (int tx = 0; tx < tiles; tx++)
+                {
+                    var a = arr[tz * tiles + tx];
+                    if (a == null) continue;
+                    if (tx + 1 < tiles) Accum(a, arr[tz * tiles + tx + 1], wanted, range, ref worst, ref absDiff, ref where);
+                    if (tz + 1 < tiles) Accum(a, arr[(tz + 1) * tiles + tx], wanted, range, ref worst, ref absDiff, ref where);
+                }
+            return worst;
+        }
+
+        private static void Accum(SiTerrainGraph.SiTileResult a, SiTerrainGraph.SiTileResult b, int[] wanted,
+                                  float[] range, ref float worst, ref float absDiff, ref string where)
+        {
+            if (a == null || b == null) return;
+            int ox0 = Mathf.Max(a.SX0, b.SX0), ox1 = Mathf.Min(a.SX0 + a.S - 1, b.SX0 + b.S - 1);
+            int oz0 = Mathf.Max(a.SZ0, b.SZ0), oz1 = Mathf.Min(a.SZ0 + a.S - 1, b.SZ0 + b.S - 1);
+            for (int k = 0; k < wanted.Length; k++)
+            {
+                int idx = wanted[k];
+                if (idx < 0) continue;
+                var fa = a.Fields[idx]; var fb = b.Fields[idx];
+                if (fa == null || fb == null) continue;
+                for (int gz = oz0; gz <= oz1; gz++)
+                    for (int gx = ox0; gx <= ox1; gx++)
+                    {
+                        float va = fa.Data[(gz - a.SZ0) * a.S + (gx - a.SX0)];
+                        float vb = fb.Data[(gz - b.SZ0) * b.S + (gx - b.SX0)];
+                        float d = Mathf.Abs(va - vb);
+                        if (d > absDiff) { absDiff = d; where = "node#" + idx + "@(" + gx + "," + gz + ")"; }
+                        float r = d / range[k];
+                        if (r > worst) worst = r;
+                    }
+            }
+        }
+
         // ---------------------------------------------------------------- 工具
 
         private static void Add(string id, string name, string criterion, string measured, bool pass)
@@ -594,6 +790,37 @@ namespace SiliconEarth.EditorTools
             ulong h = 14695981039346656037UL;
             for (int k = 0; k < f.Length; k++)
             {
+                var d = f[k].Data;
+                for (int i = 0; i < d.Length; i++)
+                {
+                    h ^= new FloatBits { f = d[i] }.u;
+                    h *= 1099511628211UL;
+                }
+            }
+            return h;
+        }
+
+        /// <summary>按图集公式独立重算四通道字节（与 SiTerrainBlockData 图驱动分支同式，
+        /// 但在闸门侧重写一遍 —— 用来验证"块真的取了哪份场"，不是复用被测代码自证）。</summary>
+        private static byte[] SplatBytes(SiTerrainGraph g, SiField[] f, float wx, float wz)
+        {
+            float ws = g.soilOut >= 0 && f[g.soilOut] != null ? Mathf.Clamp01(f[g.soilOut].Sample(wx, wz)) : 0f;
+            float wr = g.rockOut >= 0 && f[g.rockOut] != null ? Mathf.Clamp01(f[g.rockOut].Sample(wx, wz)) : 0f;
+            float wl = g.litterOut >= 0 && f[g.litterOut] != null ? Mathf.Clamp01(f[g.litterOut].Sample(wx, wz)) : 0f;
+            float wg = Mathf.Max(0f, 1f - ws - wr - wl);
+            float tot = wg + ws + wr + wl;
+            if (tot < 1e-4f) { wg = 1f; tot = 1f; }
+            return new[] { (byte)(wg / tot * 255f), (byte)(ws / tot * 255f),
+                           (byte)(wr / tot * 255f), (byte)(wl / tot * 255f) };
+        }
+
+        /// <summary>只哈希指定节点（分块求值只分配 wanted 节点，其余为 null，不能整数组哈希）。</summary>
+        private static ulong HashNodes(SiField[] f, int[] idx)
+        {
+            ulong h = 14695981039346656037UL;
+            foreach (int k in idx)
+            {
+                if (k < 0 || k >= f.Length || f[k] == null) continue;
                 var d = f[k].Data;
                 for (int i = 0; i < d.Length; i++)
                 {

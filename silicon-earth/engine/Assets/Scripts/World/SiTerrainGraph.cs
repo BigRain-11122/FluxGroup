@@ -28,21 +28,40 @@ namespace SiliconEarth.World
         public float p4, p5;
     }
 
-    /// <summary>等距采样场（R32）。mask 与 height 同型，便于统一 lerp。</summary>
+    /// <summary>等距采样场（R32）。mask 与 height 同型，便于统一 lerp。
+    /// 分块求值时同一张图被切成多个局部网格：OriginIndexX/Z = 该局部网格起点在全图中的采样索引，
+    /// GlobalRes = 全图每边采样数。Sample 先按【全图】clamp（与整场走完全相同的浮点路径），
+    /// 再做整数平移到局部索引 —— 因此分块结果与整场结果逐位一致，而不只是"近似相等"。</summary>
     public sealed class SiField
     {
         public readonly int Res;
         public readonly float Meters;
         public readonly float[] Data;
-        public SiField(int res, float meters) { Res = res; Meters = meters; Data = new float[res * res]; }
-        public float Cell => Meters / Mathf.Max(1, Res - 1);
+        public readonly int OriginIndexX, OriginIndexZ;
+        public readonly int GlobalRes;
+        public readonly float Cell;
+
+        public SiField(int res, float meters)
+            : this(res, meters, 0, 0, res, meters / Mathf.Max(1, res - 1)) { }
+
+        public SiField(int res, float meters, int originIndexX, int originIndexZ, int globalRes, float cell)
+        {
+            Res = res; Meters = meters;
+            OriginIndexX = originIndexX; OriginIndexZ = originIndexZ;
+            GlobalRes = Mathf.Max(res, globalRes);
+            Cell = cell;
+            Data = new float[res * res];
+        }
 
         public float Sample(float metersX, float metersZ)
         {
             float fx = metersX / Cell, fz = metersZ / Cell;
-            int x0 = Mathf.Clamp((int)fx, 0, Res - 1), z0 = Mathf.Clamp((int)fz, 0, Res - 1);
-            int x1 = Mathf.Min(x0 + 1, Res - 1), z1 = Mathf.Min(z0 + 1, Res - 1);
-            float tx = fx - x0, tz = fz - z0;
+            int gx0 = Mathf.Clamp((int)fx, 0, GlobalRes - 1), gz0 = Mathf.Clamp((int)fz, 0, GlobalRes - 1);
+            int gx1 = Mathf.Min(gx0 + 1, GlobalRes - 1), gz1 = Mathf.Min(gz0 + 1, GlobalRes - 1);
+            float tx = fx - gx0, tz = fz - gz0;
+            // 整数平移到局部索引；局部越界再夹一次（halo 足够时不会触发）
+            int x0 = Mathf.Clamp(gx0 - OriginIndexX, 0, Res - 1), x1 = Mathf.Clamp(gx1 - OriginIndexX, 0, Res - 1);
+            int z0 = Mathf.Clamp(gz0 - OriginIndexZ, 0, Res - 1), z1 = Mathf.Clamp(gz1 - OriginIndexZ, 0, Res - 1);
             float a = Data[z0 * Res + x0], b = Data[z0 * Res + x1];
             float c = Data[z1 * Res + x0], d = Data[z1 * Res + x1];
             return Mathf.Lerp(Mathf.Lerp(a, b, tx), Mathf.Lerp(c, d, tx), tz);
@@ -117,6 +136,153 @@ namespace SiliconEarth.World
             for (int i = 0; i < nodes.Length; i++) fields[i] = EvalNode(i, res, meters, fields);
             LastFields = fields;
             return fields;
+        }
+
+        // ---------------------------------------------------------------- 分块 + halo
+        // 为什么分块：2048² 整场求值 = 22 节点 × 4.2M 点，光是常驻场就 370MB；
+        // 切成 4×4 + halo 后每块只有 (511+2·halo)² × 参与节点数，峰值内存降一个量级。
+        // 为什么 halo：逐点算子会采样邻居（Warp 最多偏 31.7m、坡度/曲率偏 2m、插值模板再吃 1 格），
+        // 边界那一圈不多算就会夹到块边 → 相邻块接缝。halo 足够时内部与整场【逐位】一致。
+
+        /// <summary>分块求值结果：内部区（全图采样索引）+ 含 halo 的实际求值网格。</summary>
+        public sealed class SiTileResult
+        {
+            public int X0, Z0, W, H;   // 内部区（全图采样索引，含两端）
+            public int SX0, SZ0, S;    // 实际求值网格起点（全图索引）与边长（含 halo，已按图边界截断）
+            public SiField[] Fields;   // 与 nodes 同索引；未参与求值的节点为 null
+        }
+
+        /// <summary>高分辨率求值需要的节点集合：wanted ∪ 其上游。
+        /// 侵蚀节点例外 —— 它的输出在分块模式下取自 coarse 整场结果，输入不需要高分辨率。</summary>
+        private bool[] CollectNeeded(int[] wanted)
+        {
+            int n = nodes.Length;
+            var need = new bool[n];
+            if (wanted == null) { for (int i = 0; i < n; i++) need[i] = true; return need; }
+            foreach (int w in wanted) if (w >= 0 && w < n) need[w] = true;
+            // 输入索引恒小于自身 → 倒序一遍即可把上游全部收齐
+            for (int i = n - 1; i >= 0; i--)
+            {
+                if (!need[i]) continue;
+                var nd = nodes[i];
+                if (nd.op == SiNodeOp.Erosion) continue;
+                if (nd.a >= 0) need[nd.a] = true;
+                if (nd.b >= 0) need[nd.b] = true;
+                if (nd.c >= 0) need[nd.c] = true;
+                if (nd.mask >= 0) need[nd.mask] = true;
+            }
+            return need;
+        }
+
+        private bool[] OutMask(int[] wanted)
+        {
+            int n = nodes.Length;
+            var m = new bool[n];
+            if (wanted == null) { for (int i = 0; i < n; i++) m[i] = true; return m; }
+            foreach (int w in wanted) if (w >= 0 && w < n) m[w] = true;
+            return m;
+        }
+
+        /// <summary>这些节点在最坏情况下会偏离采样点多远（米）。halo 必须 ≥ 该值/cell + 2
+        /// （+1 给双线性插值模板，+1 余量）。Warp 的固定偏移 31.7m 是历史写法，必须计入。</summary>
+        public float MaxSampleOffsetMeters(int res, float meters, int[] wanted)
+        {
+            float cell = meters / Mathf.Max(1, res - 1);
+            bool[] need = CollectNeeded(wanted);
+            float off = 0f;
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                if (!need[i]) continue;
+                var n = nodes[i];
+                switch (n.op)
+                {
+                    case SiNodeOp.Warp: off = Mathf.Max(off, Mathf.Max(n.p0 <= 0f ? 24f : n.p0, 31.7f)); break;
+                    case SiNodeOp.Slope:
+                    case SiNodeOp.Curvature:
+                    case SiNodeOp.Aspect: off = Mathf.Max(off, n.p0 <= 0f ? 2f : n.p0); break;
+                    case SiNodeOp.Blur:
+                        off = Mathf.Max(off, Mathf.Max(1, Mathf.RoundToInt(n.p0 <= 0f ? 3f : n.p0)) * cell); break;
+                }
+            }
+            return off;
+        }
+
+        /// <summary>所需 halo（采样格数）。0 = 这些节点不采样邻居（纯世界坐标函数）。</summary>
+        public int RequiredHaloCells(int res, float meters, int[] wanted)
+        {
+            float cell = meters / Mathf.Max(1, res - 1);
+            float off = MaxSampleOffsetMeters(res, meters, wanted);
+            return Mathf.CeilToInt(off / Mathf.Max(1e-6f, cell)) + 2;
+        }
+
+        /// <summary>单块求值（含 halo）。coarse = 整场低分辨率结果（侵蚀节点用），null 且需要时现算。
+        /// 注意：halo &lt; 0 = 自动取 RequiredHaloCells。</summary>
+        public SiTileResult EvaluateTile(int res, float meters, int x0, int z0, int w, int h,
+                                         int halo, SiField[] coarse, int[] wanted)
+        {
+            float cell = meters / Mathf.Max(1, res - 1);
+            if (halo < 0) halo = RequiredHaloCells(res, meters, wanted);
+            var need = CollectNeeded(wanted);
+            bool ero = false;
+            for (int i = 0; i < nodes.Length; i++) if (need[i] && nodes[i].op == SiNodeOp.Erosion) ero = true;
+            if (ero && coarse == null) coarse = Evaluate(Mathf.Min(res, 257), meters);
+
+            // 求值网格 = 内部区四周各扩 halo，并按图边界截断（截断后块边 = 图边，
+            // clamp 行为与整场一致；否则边界块会算出"图外"的真值，与整场对不上）。
+            // 网格是 s×s 双向共用，s 必须按 max(w,h) 算：只用 w 时，最后一行块（h > w）
+            // 的 z 向内部区会超出网格，写回 Array.Copy 源越界（2048²/4×4/halo=2 实测崩）。
+            int s = Mathf.Min(res, Mathf.Max(w, h) + 2 * halo);
+            int sx0 = Mathf.Clamp(x0 - halo, 0, res - s);
+            int sz0 = Mathf.Clamp(z0 - halo, 0, res - s);
+            // 覆盖性不变式：内部区必须完全落在网格内，否则写回会越界或静默丢行。
+            if (x0 < sx0 || x0 + w > sx0 + s || z0 < sz0 || z0 + h > sz0 + s)
+                throw new System.InvalidOperationException(
+                    "EvaluateTile 网格未覆盖内部区: x0=" + x0 + " w=" + w + " sx0=" + sx0
+                    + " z0=" + z0 + " h=" + h + " sz0=" + sz0 + " s=" + s + " res=" + res + " halo=" + halo);
+            var tf = new SiField[nodes.Length];
+            float tileMeters = (s - 1) * cell;
+            for (int i = 0; i < nodes.Length; i++)
+                if (need[i]) tf[i] = EvalNodeRegion(i, s, tileMeters, tf, sx0, sz0, res, cell, coarse);
+            return new SiTileResult { X0 = x0, Z0 = z0, W = w, H = h, SX0 = sx0, SZ0 = sz0, S = s, Fields = tf };
+        }
+
+        /// <summary>分块求值：把 res×res 切成 tiles×tiles，每块带 halo 求值后只把内部区写回整图。
+        /// 返回值与 Evaluate 同构（索引 = 节点），但只有 wanted 节点非 null（高分辨率常驻场按需分配）。
+        /// 侵蚀/河网是全局量，不分块：需要时按 coarse（整场低分辨率）取样。</summary>
+        public SiField[] EvaluateTiled(int res, float meters, int tiles, int halo, SiField[] coarse, int[] wanted)
+        {
+            if (halo < 0) halo = RequiredHaloCells(res, meters, wanted);
+            var need = CollectNeeded(wanted);
+            bool ero = false;
+            for (int i = 0; i < nodes.Length; i++) if (need[i] && nodes[i].op == SiNodeOp.Erosion) ero = true;
+            if (ero && coarse == null) coarse = Evaluate(Mathf.Min(res, 257), meters);
+
+            var outMask = OutMask(wanted);
+            var full = new SiField[nodes.Length];
+            for (int i = 0; i < nodes.Length; i++) if (outMask[i]) full[i] = new SiField(res, meters);
+
+            tiles = Mathf.Max(1, tiles);
+            int w = Mathf.Max(1, (res - 1) / tiles);
+            for (int tz = 0; tz < tiles; tz++)
+                for (int tx = 0; tx < tiles; tx++)
+                {
+                    int x0 = tx * w, z0 = tz * w;
+                    if (x0 >= res || z0 >= res) continue;
+                    // 最后一块必须吃到 res-1：写 min(w, res-x0) 会把全图最后一行/列漏掉（留着 0），
+                    // 那是接缝判据抓不到的漏写（重叠带里没有它），只有"分块 == 整场"能抓。
+                    int ww = tx == tiles - 1 ? res - x0 : w;
+                    int hh = tz == tiles - 1 ? res - z0 : w;
+                    var t = EvaluateTile(res, meters, x0, z0, ww, hh, halo, coarse, wanted);
+                    for (int i = 0; i < nodes.Length; i++)
+                    {
+                        if (!outMask[i] || t.Fields[i] == null) continue;
+                        var dst = full[i].Data; var src = t.Fields[i].Data;
+                        for (int z = 0; z < hh; z++)
+                            Array.Copy(src, (z0 + z - t.SZ0) * t.S + (x0 - t.SX0), dst, (z0 + z) * res + x0, ww);
+                    }
+                }
+            LastFields = full;
+            return full;
         }
 
         // 侵蚀是整场算子（不是逐点），四通道结果留档供 splat/调试读取
@@ -248,11 +414,13 @@ namespace SiliconEarth.World
             return masked;
         }
 
-        /// <summary>Blur 是整场算子（不能逐点并行）：复制输入 → 可分离高斯 → 按 mask 回混。</summary>
-        private SiField EvalBlurNode(SiNode n, int res, float meters, SiField[] f)
+        /// <summary>Blur 是【半径有界】算子：整场不能逐点并行，但可以分块 —— halo ≥ 半径时内部与整场逐位一致。
+        /// 复制输入 → 可分离高斯 → 按 mask 回混。</summary>
+        private SiField EvalBlurNode(SiNode n, int res, float meters, SiField[] f,
+                                     int gx0, int gz0, int globalRes, float cell)
         {
             var src = f[n.a >= 0 ? n.a : 0];
-            var blurred = new SiField(res, meters);
+            var blurred = new SiField(res, meters, gx0, gz0, globalRes, cell);
             System.Array.Copy(src.Data, blurred.Data, blurred.Data.Length);
             BlurField(blurred, Mathf.Max(1, Mathf.RoundToInt(n.p0 <= 0f ? 3f : n.p0)));
             if (n.mask < 0) return blurred;
@@ -263,17 +431,28 @@ namespace SiliconEarth.World
         }
 
         private SiField EvalNode(int i, int res, float meters, SiField[] f)
+            => EvalNodeRegion(i, res, meters, f, 0, 0, res, meters / Mathf.Max(1, res - 1), null);
+
+        /// <summary>区域求值：gx0/gz0 = 本区域起点在全图中的采样索引（整场 = 0），globalRes = 全图每边采样数。
+        /// 采样世界坐标一律按 (gx0 + x) * cell 计算 —— 与整场的 x * cell 走同一条浮点路径，
+        /// 分块结果才能与整场【逐位】相同（只做到"近似相等"的话，tile/整场哈希闸就过不了）。
+        /// coarse != null 时侵蚀节点改用 coarse 整场结果取样（汇流累积是全局量，不能分块）。</summary>
+        private SiField EvalNodeRegion(int i, int res, float meters, SiField[] f,
+                                       int gx0, int gz0, int globalRes, float cell, SiField[] coarse)
         {
             var n = nodes[i];
-            // 整场算子（不能逐点并行）：侵蚀、模糊
-            if (n.op == SiNodeOp.Erosion) return EvalErosionNode(n, res, meters, f);
-            if (n.op == SiNodeOp.Blur) return EvalBlurNode(n, res, meters, f);
-            var outF = new SiField(res, meters);
-            float cell = outF.Cell;
+            // 整场算子（不能分块）：侵蚀。分块模式下按 coarse 整场结果双线性取样。
+            if (n.op == SiNodeOp.Erosion)
+            {
+                if (coarse != null) return ResampleFrom(coarse[i], res, meters, gx0, gz0, globalRes, cell);
+                return EvalErosionNode(n, res, meters, f);
+            }
+            if (n.op == SiNodeOp.Blur) return EvalBlurNode(n, res, meters, f, gx0, gz0, globalRes, cell);
+            var outF = new SiField(res, meters, gx0, gz0, globalRes, cell);
             // 逐点算子：每个索引独立计算、只读更早的场 → 并行与串行逐位一致（确定性闸覆盖）
             SiParallel.For2D(res, res, (x, z) =>
             {
-                float wx = x * cell, wz = z * cell;
+                float wx = (gx0 + x) * cell, wz = (gz0 + z) * cell;
                 float v = Op(n, wx, wz, i, f);
                 // mask 律：所有节点统一 lerp(in, op(in), mask)
                 if (n.mask >= 0)
@@ -285,6 +464,16 @@ namespace SiliconEarth.World
                 outF.Data[z * res + x] = v;
             });
             return outF;
+        }
+
+        /// <summary>把整场场按世界坐标双线性取样到区域网格（分块模式下侵蚀节点的唯一来源）。</summary>
+        private static SiField ResampleFrom(SiField src, int res, float meters,
+                                            int gx0, int gz0, int globalRes, float cell)
+        {
+            var o = new SiField(res, meters, gx0, gz0, globalRes, cell);
+            SiParallel.For2D(res, res, (x, z) =>
+                o.Data[z * res + x] = src.Sample((gx0 + x) * cell, (gz0 + z) * cell));
+            return o;
         }
 
         private float Op(SiNode n, float x, float z, int idx, SiField[] f)
