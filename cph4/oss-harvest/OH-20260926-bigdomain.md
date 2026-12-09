@@ -15,7 +15,7 @@
 | 门 | 判定 | 证据 |
 |---|---|---|
 | 1 契合 | 过 | 替未来生产后端省自研盲水印轮子（CEO 三律②）；补隐式标识实现缺口——src/sandbox 实勘 grep `watermark\|隐式\|invisible`=零命中·ugc 显式面在册（config.json L63 ai_label_text「AI 整理」+pipeline.py L332 ai_label）·《标识办法》3-6 条隐式标识=全设计件合规必含面（BLUEPRINT §五生死线·T2 件 AC-H4 显式+隐式双轨面在册） |
-| 2 反重复 | 过 | 三面查证：cph4/README.md 能力注册表 09-26 实勘无水印工具行+Art Assets 池（gaming/MiniGame/Art Assets·美术资产类非工具·oss-harvest §一定义）+司内清单（tools/skills 仅技能件·sandbox 五件无水印）=真缺口非双建 |
+| 2 反重复 | 过 | 三面查证：cph4/README.md 能力注册表 09-26 实勘无水印工具行+Art Assets 池（gaming/work/Art Assets·美术资产类非工具·oss-harvest §一定义）+司内清单（tools/skills 仅技能件·sandbox 五件无水印）=真缺口非双建 |
 | 3 许可 | 过 | License 原文逐件直验=MIT（raw…/LICENSE·「MIT License Copyright (c) 2019…Permission is hereby granted, free of charge」）→直用类（CC0/MIT/Apache/BSD） |
 | 4 健康 | 过 | stars=14,793·pushed=2026-03-25（半年内活跃）·open_issues=52（对 1.48 万★=低占比）非死项目 |
 | 5 成本/安全 | 过 | 本地 Python 库纯本地图像运算零外发零网络调用（本地优先三问过）·非模型类 P-17 矩阵不涉零显存·依赖=常规科学计算栈·MIT 开源可审·后门面粗审无异常 |

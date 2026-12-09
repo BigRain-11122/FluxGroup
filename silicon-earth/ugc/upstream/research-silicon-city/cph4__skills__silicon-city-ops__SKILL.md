@@ -5,7 +5,7 @@ description: 硅基城市生态运营席（城市非渲染面：居民生命/人
 
 # 城市生态席工作法
 
-正典深度位：硅基生命正典=life/BigLife/docs/CODEX.md §一+docs/SILICON-LIFE.md｜城市实验室=`cph4/city-lab.md`（生命体征 12 条+三底座总装）｜安家线=house/BigHouse/BLUEPRINT.md（安家/邻里/共长三柱·词族门禁）｜商业化=domain/BigDomain/BLUEPRINT.md｜可视化三件套法=gaming/MiniGame/tools/siliconwatch/（canonical.html+strings.json+generate.ps1）。渲染面（装配/灯光/地形/散布）一律转 skill `lowpoly-city-3d` 四专家族。
+正典深度位：硅基生命正典=life/BigLife/docs/CODEX.md §一+docs/SILICON-LIFE.md｜城市实验室=`cph4/city-lab.md`（生命体征 12 条+三底座总装）｜安家线=house/BigHouse/BLUEPRINT.md（安家/邻里/共长三柱·词族门禁）｜商业化=domain/BigDomain/BLUEPRINT.md｜可视化三件套法=gaming/work/tools/siliconwatch/（canonical.html+strings.json+generate.ps1）。渲染面（装配/灯光/地形/散布）一律转 skill `lowpoly-city-3d` 四专家族。
 
 ## 硅基生命正典红线（涉居民内容必守）
 1. 全城居民皆硅基生命体同种平等；「真正的硅基智能生命体」唯一译法=12 条生命体征功能完备（机器可验）——**永不译「有意识的」**。

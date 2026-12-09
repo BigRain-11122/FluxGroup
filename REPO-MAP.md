@@ -74,7 +74,7 @@ FLUX 集团
 
 **仓内但不入 git（本地区，gitignored，删了不影响 clone）**：`_attic/` `_data/` `build/` `media/` 的大件 `.codely/` `silicon-earth/engine/.codely-cli/`（UnityInsight 索引，单件曾 5.5GB，GitHub 永远推不上去）
 
-**同名但属独立 git（主仓只登记不跟踪）**：`compute/BigCompute` `domain/BigDomain` `life/BigLife` `quant/bigmoney` `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll`
+**同名但属独立 git（主仓只登记不跟踪）**：`compute/BigCompute` `domain/BigDomain` `life/BigLife` `quant/bigmoney` `gaming/work/GimmeAll`
 → 登记册 `cph4/fleet/NESTED-REPOS-v1.md`（含 28 个 vendor 克隆政策）
 
 ---

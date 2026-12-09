@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|
 | 金融 BigMoney | `quant/` | README / CODELY / benchmark / round_reports | `bigmoney/`（独立仓） | `toolstack/`（vendor） | 仓外 `../data/BigMoney-data` |
 | 自媒体 BigStream | `media/` + `cangku/` | media/README、cangku 的 README/INDEX/RADAR | `media/releases` + 各产线目录 | `cangku`（仓管与雷达） | `media/` 本地（gitignored） |
-| 游戏 BigGame | `gaming/` | gaming/README | `MiniGame/`（独立仓）、`pixel-bastion-live/` | — | 本地 Build/ |
+| 游戏 BigGame | `gaming/` | gaming/README | `work/`（GimmeAll 独立仓）、`pixel-bastion-live/` | — | 本地 Build/ |
 | CPH4 实验室 | `cph4/` | README / LAB-CHARTER / canon / fleet | research / skills / agents / council / oss-harvest / registry | `Tools/` | media/ |
 
 ---
@@ -47,7 +47,7 @@ python Tools/fleet/subsidiary_dirs.py            # 一屏：各子公司槽位�
 python Tools/fleet/subsidiary_dirs.py --check    # rc：0 通过 / 2 有错
 python Tools/fleet/subsidiary_dirs.py --check --strict-paths  # 槽位路径不在盘上也判错（配齐了的机器/发布前用）
 python Tools/fleet/subsidiary_dirs.py --selftest # 负控：缺 README 必红、补上转绿、路径缺默认记警 / --strict-paths 必红
-> 默认记警的理由：金融/游戏的槽位落在独立子仓（`quant/bigmoney`、`gaming/MiniGame`…），
+> 默认记警的理由：金融/游戏的槽位落在独立子仓（`quant/bigmoney`、`gaming/work`…），
 > 自媒体的 `media/` 是本地不入库目录——别的机器 clone 后本就不在，强判等于让所有新机红。
 ```
 

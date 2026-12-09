@@ -5,7 +5,7 @@ description: 硅基生命城市（FluxVerse/City3D）lowpoly 3D 美术线常备�
 
 # Lowpoly City 3D（硅基生命城市 3D 美术线）
 
-正典方案=`gaming/FluxVerse/docs/lowpoly3d-transition-plan.md` v2；**施工参数单=`gaming/FluxVerse/docs/lowpoly3d-implementation-params.md`（URP 落位/城市大小/地编/程序化/摄像机/在库实查/点火三步——开工先读）**；**城市活性正典=`gaming/FluxVerse/docs/lowpoly3d-aliveness-plan.md`（CEO 令「真正的活起来」·五面活性/真数据投影律/事件演出 3D 重锚/Phase 判据——活性面开工先读）**；**城市×资产联动正典=`gaming/FluxVerse/docs/lowpoly3d-city-asset-synergy-plan.md`（CEO 令「真正适配」·器官×资产联动定谳表+适配度判据五条+七步序列——选型/分区/活性接线面开工先读）**；**城市重构总案=`gaming/FluxVerse/docs/lowpoly3d-city-rebuild-plan.md`（CEO 令 09-29 最高定谳「角色能走进建筑·真城市生活·推翻重构·不计沉没成本」——模块壳拼装建筑法/三锚点生活空间/R0-R6 重构路线·**当前主线·旧城施工让位**）**；资产唯一索引=`gaming/MiniGame/_共享与总控/俯视角3D资产_POLYGON48包全景梳理.md`；资产中台=`gaming/MiniGame/projects/P3D_Spike`（内置管线·参照工程）；**3D 工程落位=`gaming/FluxVerse/City3D`（URP 原生·CEO 定谳）**。
+正典方案=`gaming/FluxVerse/docs/lowpoly3d-transition-plan.md` v2；**施工参数单=`gaming/FluxVerse/docs/lowpoly3d-implementation-params.md`（URP 落位/城市大小/地编/程序化/摄像机/在库实查/点火三步——开工先读）**；**城市活性正典=`gaming/FluxVerse/docs/lowpoly3d-aliveness-plan.md`（CEO 令「真正的活起来」·五面活性/真数据投影律/事件演出 3D 重锚/Phase 判据——活性面开工先读）**；**城市×资产联动正典=`gaming/FluxVerse/docs/lowpoly3d-city-asset-synergy-plan.md`（CEO 令「真正适配」·器官×资产联动定谳表+适配度判据五条+七步序列——选型/分区/活性接线面开工先读）**；**城市重构总案=`gaming/FluxVerse/docs/lowpoly3d-city-rebuild-plan.md`（CEO 令 09-29 最高定谳「角色能走进建筑·真城市生活·推翻重构·不计沉没成本」——模块壳拼装建筑法/三锚点生活空间/R0-R6 重构路线·**当前主线·旧城施工让位**）**；资产唯一索引=`gaming/work/_共享与总控/俯视角3D资产_POLYGON48包全景梳理.md`；资产中台=`gaming/work/projects/P3D_Spike`（内置管线·参照工程）；**3D 工程落位=`gaming/FluxVerse/City3D`（URP 原生·CEO 定谳）**。
 
 ## 〇 专家技能分工表（四专家+本总控·每席带后台智能体派工模板）
 

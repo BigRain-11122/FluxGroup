@@ -68,12 +68,12 @@
           "gaming/README.md"
         ],
         "work": [
-          "gaming/MiniGame",
+          "gaming/work",
           "gaming/pixel-bastion-live"
         ]
       },
       "out_note": "构建产物留本地（Build/ 与 Library/ 不入库）",
-      "git": "gaming/MiniGame/.../GimmeAll = 独立 git"
+      "git": "gaming/work/GimmeAll = 独立 git"
     },
     {
       "id": "lab",

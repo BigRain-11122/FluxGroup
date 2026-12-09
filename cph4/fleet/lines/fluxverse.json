@@ -7,7 +7,7 @@
  "inputs": [
   "gaming/FluxVerse/City3D",
   "gaming/FluxVerse/world",
-  "gaming/MiniGame/Design/configs/GLOBAL"
+  "gaming/work/Design/configs/GLOBAL"
  ],
  "outputs": [
   "gaming/FluxVerse/world/**/*",

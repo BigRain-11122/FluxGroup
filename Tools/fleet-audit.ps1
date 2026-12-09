@@ -73,7 +73,7 @@ function Get-FreshJson([string]$repo, [string]$wtPath, [string]$relPath, [string
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)   # Tools\.. = FluxGroup root
 $rows = @()
 
-# --- Source 1: MiniGame fleet heartbeats (gaming/MiniGame/Design/configs/GLOBAL/fleet/*.json) ---
+# --- Source 1: MiniGame fleet heartbeats (gaming/work/Design/configs/GLOBAL/fleet/*.json) ---
 # PT-12: writers push to machine branches; freshest-wins across wt + master + machine/*.
 $mgRepo = Join-Path $root 'gaming\MiniGame'
 $mgRel = 'Design/configs/GLOBAL/fleet'

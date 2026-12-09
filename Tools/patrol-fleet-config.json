@@ -6,7 +6,7 @@
       "company": "Biggame 游戏开发",
       "charter_section": "§1",
       "sensors": [
-        { "path": "gaming/MiniGame/Design/configs/GLOBAL/fleet/c.json", "type": "mtime", "max_age_min": 150, "weak": true }
+        { "path": "gaming/work/Design/configs/GLOBAL/fleet/c.json", "type": "mtime", "max_age_min": 150, "weak": true }
       ],
       "deadline_keywords": ["MiniGame", "G 系", "P 系", "软著", "提审", "吸嘟嘟", "U360", "美术批", "G 系 doc"],
       "keyword_flags": [
@@ -91,8 +91,8 @@
       "company": "FluxVerse 元宙呈现",
       "charter_section": "§7",
       "sensors": [
-        { "path": "gaming/MiniGame/硅基生命元宇宙.html", "type": "mtime", "max_age_min": 30 },
-        { "path": "gaming/MiniGame/tools/siliconwatch/canonical.html", "type": "must_exist" }
+        { "path": "gaming/work/硅基生命元宇宙.html", "type": "mtime", "max_age_min": 30 },
+        { "path": "gaming/work/tools/siliconwatch/canonical.html", "type": "must_exist" }
       ],
       "deadline_keywords": ["FluxVerse", "可视化", "M1", "元宇宙", "城建"],
       "keyword_flags": [

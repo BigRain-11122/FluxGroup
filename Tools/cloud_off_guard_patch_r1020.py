@@ -27,7 +27,7 @@ TARGETS = [
     ("Tools/patrol-fleet-carrier.ps1", "$p = Start-Process -FilePath $codely"),
     ("Tools/proxy-event-carrier.ps1", "$p = Start-Process -FilePath $codely"),
     ("Tools/shift-supervisor.ps1", "$p = Start-Process -FilePath $codely"),
-    ("gaming/MiniGame/tools/EngineTick.ps1", "$p = Start-Process -FilePath $codely"),
+    ("gaming/work/tools/EngineTick.ps1", "$p = Start-Process -FilePath $codely"),
     ("compute/BigCompute/Tools/iteration_loop.ps1", "$p = Start-Process -FilePath $codelyPath"),
     ("quant/bigmoney/Tools/iteration_loop.ps1", "$p = Start-Process -FilePath $codelyPath"),
     ("gaming/FluxVerse/Tools/devloop/iteration_loop.ps1", "$p = Start-Process -FilePath $codelyPath"),
@@ -37,9 +37,9 @@ TARGETS = [
     ("cph4/decision-round.ps1", "& $cli -y -p $prompt"),
     ("cph4/evolution-tick.ps1", "& $cli -y -p $prompt"),
     ("cph4/night-round.ps1", "& $cli -y -p $prompt"),
-    ("gaming/MiniGame/tools/ModeTick.ps1", "$p = Start-Process -FilePath $codely"),
-    ("gaming/MiniGame/tools/BoardForge.ps1", "$p = Start-Process -FilePath $codely"),
-    ("gaming/MiniGame/tools/c2147_glyphtower_e4_firstfire_wave.ps1", "$cp = Start-Process -FilePath $cli"),
+    ("gaming/work/tools/ModeTick.ps1", "$p = Start-Process -FilePath $codely"),
+    ("gaming/work/tools/BoardForge.ps1", "$p = Start-Process -FilePath $codely"),
+    ("gaming/work/tools/c2147_glyphtower_e4_firstfire_wave.ps1", "$cp = Start-Process -FilePath $cli"),
 ]
 
 

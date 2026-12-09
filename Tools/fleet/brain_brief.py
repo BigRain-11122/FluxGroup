@@ -52,7 +52,7 @@ def jl(p):
 def evidence_state(paths):
     """(newest_ts, newest_path, state) where state is EVIDENCE / EMPTY / OFFBOX.
 
-    OFFBOX matters for honesty: gaming/MiniGame and quant/bigmoney are separate repos and
+    OFFBOX matters for honesty: gaming/work and quant/bigmoney are separate repos and
     the media trees only exist on the production boxes. A line whose evidence root is not
     on this clone has NOT been proven idle - it is unobserved. Reporting that as "无产出"
     would be the exact "没回执就倒推没干活" mistake (2026-11-01 判例).

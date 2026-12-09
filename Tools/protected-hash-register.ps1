@@ -44,13 +44,13 @@ $Protected = @(
     @{ path = 'cph4/fleet/dispatcher/PATROL-FLEET/CHARTERS.md';    mode = 'strict' },
     @{ path = 'Tools/patrol-fleet-carrier.ps1';               mode = 'strict' },
     @{ path = 'Tools/patrol-fleet-config.json';               mode = 'strict' },
-    @{ path = 'gaming/MiniGame/tools/siliconwatch/generate.ps1';      mode = 'strict' },
-    @{ path = 'gaming/MiniGame/tools/siliconwatch/canonical.html';    mode = 'strict' },
-    @{ path = 'gaming/MiniGame/tools/siliconwatch/strings.json';      mode = 'strict' },
-    @{ path = 'gaming/MiniGame/tools/siliconwatch/sync-template.ps1'; mode = 'strict' },
-    @{ path = 'gaming/MiniGame/硅基生命元宇宙.template.html';          mode = 'strict' },
-    @{ path = 'gaming/MiniGame/硅基生命元宇宙.html';                  mode = 'dynamic' },
-    @{ path = 'gaming/MiniGame/硅基生命元宇宙-data.js';               mode = 'dynamic' }
+    @{ path = 'gaming/work/tools/siliconwatch/generate.ps1';      mode = 'strict' },
+    @{ path = 'gaming/work/tools/siliconwatch/canonical.html';    mode = 'strict' },
+    @{ path = 'gaming/work/tools/siliconwatch/strings.json';      mode = 'strict' },
+    @{ path = 'gaming/work/tools/siliconwatch/sync-template.ps1'; mode = 'strict' },
+    @{ path = 'gaming/work/硅基生命元宇宙.template.html';          mode = 'strict' },
+    @{ path = 'gaming/work/硅基生命元宇宙.html';                  mode = 'dynamic' },
+    @{ path = 'gaming/work/硅基生命元宇宙-data.js';               mode = 'dynamic' }
 )
 
 function Get-Sha256([string]$abs) {

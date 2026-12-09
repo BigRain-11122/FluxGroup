@@ -6,7 +6,7 @@
   "bigstream-duanju": ["cph4/fleet/duanju-dept-v1/**/*.md"],
   "recon": ["cph4/fleet/recon-dept-v1/**/*.md", "cph4/research/**/*.md"],
   "car-gaming": ["cph4/fleet/car-gaming-v1/**/*.md", "cph4/fleet/queue-receipts/biz-car-gaming-*.md"],
-  "biggame": ["gaming/MiniGame/Design/**/*", "gaming/MiniGame/Builds/**/*"],
+  "biggame": ["gaming/work/Design/**/*", "gaming/work/Builds/**/*"],
   "fluxverse": ["gaming/FluxVerse/world/**/*", "gaming/FluxVerse/City3D/**/*"],
   "bigmoney": ["quant/bigmoney/results/**/*"],
   "biglife": ["life/BigLife/census/**/*"],

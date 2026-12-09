@@ -68,12 +68,12 @@
 | 层 | 名称 | 模块 | 写集 |
 |---|---|---|---|
 | L0 | 设计 | **design** GDD/关卡/数值 | `gaming/pixel-bastion-live` |
-| L1 | 玩法 | **gameplay** 核心循环与系统 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Assets` |
-| L2 | 表现 | **present** 美术/动画/UI | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Design` |
-| L3 | 资产 | **assets** 模型/贴图/音频依赖 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Packages` |
-| L4 | 工程 | **build** 团结工程与构建 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/ProjectSettings` |
-| L5 | 验收 | **qa** 测试/性能/合规 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs` |
-| L6 | 发布 | **ship** 产物与商店物料 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build` |
+| L1 | 玩法 | **gameplay** 核心循环与系统 | `gaming/work/GimmeAll/Assets` |
+| L2 | 表现 | **present** 美术/动画/UI | `gaming/work/GimmeAll/Design` |
+| L3 | 资产 | **assets** 模型/贴图/音频依赖 | `gaming/work/GimmeAll/Packages` |
+| L4 | 工程 | **build** 团结工程与构建 | `gaming/work/GimmeAll/ProjectSettings` |
+| L5 | 验收 | **qa** 测试/性能/合规 | `gaming/work/GimmeAll/docs` |
+| L6 | 发布 | **ship** 产物与商店物料 | `gaming/work/GimmeAll/Build` |
 
 ### CPH4 实验室 / CPH4 Labs
 

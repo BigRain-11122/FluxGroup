@@ -1,5 +1,5 @@
 
-- [2026-09-26 23:21:58] 总控仓结构律+机队资源分配律（正身=cph4/fleet-allocations.md+scheduling.md）：①.gitignore 隔离 gaming/MiniGame 与 quant/bigmoney 两个子公司仓（各自独立 remote），严禁 add 进总控；根级 CODELY.md 与 .codely-cli/settings.json 随仓提交；AI 会话冷启动第一入口=根级 AI.md；②机器按主归属（主归属 P0 保主）+空余算力可借池（verdict 绿灯进池，禁双建禁双开工，不建中央调度器）；③**云端默认=本地**（2026-10-22 CEO 解禁修订：云可用但非必要不云、全队云端并行 <8、不得改坏云端模型的本地配置）——正典=cph4/fleet/CLOUD-OFF-LOCAL-ONLY-v1.md 头部。
+- [2026-09-26 23:21:58] 总控仓结构律+机队资源分配律（正身=cph4/fleet-allocations.md+scheduling.md）：①.gitignore 隔离 gaming/work 与 quant/bigmoney 两个子公司仓（各自独立 remote），严禁 add 进总控；根级 CODELY.md 与 .codely-cli/settings.json 随仓提交；AI 会话冷启动第一入口=根级 AI.md；②机器按主归属（主归属 P0 保主）+空余算力可借池（verdict 绿灯进池，禁双建禁双开工，不建中央调度器）；③**云端默认=本地**（2026-10-22 CEO 解禁修订：云可用但非必要不云、全队云端并行 <8、不得改坏云端模型的本地配置）——正典=cph4/fleet/CLOUD-OFF-LOCAL-ONLY-v1.md 头部。
 
 - [2026-11-02 14:55:56] 组织定案 2026-11-02（正典=cph4/fleet/ORG-20261102.md·commit cd31faa9→0ca02cc7）：两级结构=中枢（定方向/派活/盯产物/裁决，不生产）+ 三产品组（内容组 MV短剧漫剧出海／策略组 19.9 算力包=引擎BigMoney+前台BigDomain／游戏组 Biggame）+ 三职能（产线/质检/资产）。**CEO 纠正：Biggame 是重要业务方向，不得挂起**，已恢复 ACTIVE 并独立成组，配方=products/game.yaml（只做 2D、单局60-90秒、儿童不作失败、30天无可玩包即换题）。挂起=车机（等OEM）、BigHouse 关闭；BigCompute 并入产线、BigLife 降为人口库、FluxVerse 降为看板。三份配方在 cph4/fleet/products/{content,strategy,game}.yaml，含 owner/lane/checker/outlet/acceptance/kill_criteria。
 

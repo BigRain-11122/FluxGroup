@@ -360,7 +360,7 @@ def main(argv):
     if a.cmd == "self-test":
         # 每题型用一段固定输入跑一遍：这是"能力还在"的最小证据，不是性能评测
         fixtures = {
-            "classify": "bm-a 上的打包卡连续 3 次 E-ARTIFACT，缺 gaming/MiniGame 目录",
+            "classify": "bm-a 上的打包卡连续 3 次 E-ARTIFACT，缺 gaming/work 目录",
             "summarize": "资产台账 651 条全部指向未挂载的移动盘，因此可达数为 0。",
             "score": "产出：隐私政策 36 款已生成；缺图标 35、截图 35。",
             "extract": "biggame 在等 MiniGame；MV 门禁在等 full_mv_v721.mp4。",

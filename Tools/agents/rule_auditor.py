@@ -29,15 +29,15 @@ SOURCES = [
     "cph4/fleet/company/biggame/TOP-DESIGN-v1.md",
     "cph4/fleet/products/game.yaml",
     "cph4/fleet/GAME-PARALLEL-START-20261018.md",
-    "gaming/MiniGame/NORTHSTAR.md",
-    "gaming/MiniGame/README.md",
-    "gaming/MiniGame/_共享与总控/13_研发毕业标准.md",
-    "gaming/MiniGame/_共享与总控/18_游戏标准体系与建立律.md",
-    "gaming/MiniGame/_共享与总控/小游戏黄金前置律V1.md",
-    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs/FAMILY-EDITION-MASTER-20261023.md",
-    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs/FAMILY-EDITION-PRODUCTION-CHARTER.md",
-    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs/FAMILY-EDITION-AI-PIPELINE.md",
-    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs/FAMILY-EDITION-TOOLING-ADR.md",
+    "gaming/work/NORTHSTAR.md",
+    "gaming/work/README.md",
+    "gaming/work/_共享与总控/13_研发毕业标准.md",
+    "gaming/work/_共享与总控/18_游戏标准体系与建立律.md",
+    "gaming/work/_共享与总控/小游戏黄金前置律V1.md",
+    "gaming/work/GimmeAll/docs/FAMILY-EDITION-MASTER-20261023.md",
+    "gaming/work/GimmeAll/docs/FAMILY-EDITION-PRODUCTION-CHARTER.md",
+    "gaming/work/GimmeAll/docs/FAMILY-EDITION-AI-PIPELINE.md",
+    "gaming/work/GimmeAll/docs/FAMILY-EDITION-TOOLING-ADR.md",
     "docs/orders.md",
 ]
 
@@ -191,7 +191,7 @@ def check_numeric(sources):
 
 
 def check_gate_bloat():
-    prod = ROOT / "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll"
+    prod = ROOT / "gaming/work/GimmeAll"
     tools = prod / "Tools"
     assets = prod / "Assets"
     if not tools.exists():

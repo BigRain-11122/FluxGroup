@@ -12,7 +12,7 @@
 | # | 事实 | 证据 |
 |---|---|---|
 | 1 | **控制面极度发达，生产面几乎为空** | `cph4/fleet/` 90+ 顶层件、`Tools/` 193 个脚本、207 份回执；全仓 `.cs` 仅 1 个、游戏 build 为 0、量化回测结果目录不存在 |
-| 2 | 13 条线里 **9 条在本机连仓都没有** | `LINE-REGISTRY.json` 的 repos（gaming/MiniGame、quant/bigmoney、domain/BigDomain…）在盘上 MISSING；登记仍写 ACTIVE |
+| 2 | 13 条线里 **9 条在本机连仓都没有** | `LINE-REGISTRY.json` 的 repos（gaming/work、quant/bigmoney、domain/BigDomain…）在盘上 MISSING；登记仍写 ACTIVE |
 | 3 | **同一事实有多份权威** | 队列 3 套（PRODUCTION-QUEUE 97 / BACKLOG 104 / JUDGMENT-QUEUE 43）、lane 登记 2 套、状态 5 套、闸工具 10+、记忆入口 3 套 |
 | 4 | **卡 schema 不闭合** | 97 张卡里 90 张没有 `line` 字段；卡里写死 `D:\FleetWorker\`、`C:\Users\sjs20\`，换机不可复跑 |
 | 5 | **回执不是终态而是日志** | 106 份可解析回执中 25 份无 `rc`；verdict/frames/job 型字段集互不相同 |

@@ -10,7 +10,7 @@
 # v1.2 (sync tiers, CEO order O-20261009-1755 "git 也要分好类型"):
 #   - nodes now pull ONLY their HOT repos (node.poke_repos, default ".") per poke;
 #     WARM repos are pulled by their own loop tasks (woken via -Tasks)
-#   - -Repos forces specific repos into this poke (e.g. -Repos 'gaming/MiniGame';
+#   - -Repos forces specific repos into this poke (e.g. -Repos 'gaming/work';
 #     allowlisted against node.repos by the worker)
 # Called by: interactive sessions after pushing orders/decisions, night rounds,
 # and the OrderSentinel hook (new P0/P1/T0/T1 ledger rows -> fleet-wide poke).

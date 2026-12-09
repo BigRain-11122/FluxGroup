@@ -60,9 +60,9 @@ $flags += $a2flags
 # --- Probe B: vanity-ratio - sub-repos with many commits but few ledger closures in 7d ---
 Write-Output '=== PROBE B: vanity-ratio (7d commits vs 7d executed, per repo) ==='
 # ledger rows reference subsidiaries by NAME, not repo path - v1.1 name-map fix
-$repos = @('gaming/MiniGame', 'quant/bigmoney', 'media/BigStream', 'life/BigLife', 'domain/BigDomain', 'compute/BigCompute', 'gaming/FluxVerse')
+$repos = @('gaming/work', 'quant/bigmoney', 'media/BigStream', 'life/BigLife', 'domain/BigDomain', 'compute/BigCompute', 'gaming/FluxVerse')
 $nameMap = @{
-  'gaming/MiniGame' = @('MiniGame', 'BigGame', 'Biggame')
+  'gaming/work' = @('MiniGame', 'BigGame', 'Biggame')
   'quant/bigmoney' = @('BigMoney', 'bigmoney')
   'media/BigStream' = @('BigStream')
   'life/BigLife' = @('BigLife')

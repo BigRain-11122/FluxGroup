@@ -27,7 +27,7 @@
 | 路径 | 远程 | 分支 | 脏文件 | 未推送 | 判读 |
 |---|---|---|---|---|---|
 | `life/BigLife` | `BigRain-11122/Biglife.git` | main | **55** | **领先 1,277 / 落后 27,955** | **P0 分叉**：本机与远端各长各的，人口数据两条历史 |
-| `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll` | **本地路径** `...\vacuum-hero-cloud-mirror.git` | main | **419** | **1,142** | **伪远程**：所谓 mirror 在同盘，等于没有备份 |
+| `gaming/work/GimmeAll` | **本地路径** `...\vacuum-hero-cloud-mirror.git` | main | **419** | **1,142** | **伪远程**：所谓 mirror 在同盘，等于没有备份 |
 | `compute/BigCompute` | `BigRain-11122/BigCompute.git` | main | 0 | 领先 1 / 落后 344 | 本机是过时镜像，别从它推 |
 | `domain/BigDomain` | `BigRain-11122/BigDomain.git` | main | 0 | 领先 1 / 落后 2,467 | 同上 |
 | `quant/bigmoney` | `BigRain-11122/BigMoney.git` | main | 0 | 落后 75 | 需要先 pull |

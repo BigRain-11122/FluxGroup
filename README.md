@@ -65,7 +65,7 @@ FluxGroup/                     （2026-12-09 实测；完整总图见 REPO-MAP.m
 
 仓内本地、不入 git：_attic/ _data/ build/ media/ 大件 .codely/ silicon-earth/engine/.codely-cli/
 独立 git 子仓（主仓只登记）：compute/BigCompute domain/BigDomain life/BigLife
-                              quant/bigmoney gaming/MiniGame/.../GimmeAll
+                              quant/bigmoney gaming/work/.../GimmeAll
 ```
 
 When an AI or human joins, read in this order:

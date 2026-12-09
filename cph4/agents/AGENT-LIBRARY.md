@@ -92,7 +92,7 @@
 | 安家线（BigHouse） | 安家/邻里/共长三柱·苏州吴中社区复刻判据（DDL 10-28） | house/BigHouse/BLUEPRINT.md |
 | 城市商业化（BigDomain） | 引流/共创/19.9 算力包/代币内循环 | domain/BigDomain/BLUEPRINT.md |
 | 城市数据面 | world-state.json 快照+world-events.jsonl 事件流（引擎只读轮询 10s） | gaming/FluxVerse/world/ |
-| 可视化（CEO 第一检查面） | 硅基生命元宇宙.html+二级页面系统（三件套法） | gaming/MiniGame/tools/siliconwatch/（canonical+strings+generate） |
+| 可视化（CEO 第一检查面） | 硅基生命元宇宙.html+二级页面系统（三件套法） | gaming/work/tools/siliconwatch/（canonical+strings+generate） |
 | 待登记席位（增长槽） | 城市运营席/城市内容席/城市数据席——canon 落地即建卡（细分律） | §七登记表 |
 
 ## §五 调用律（怎么调）

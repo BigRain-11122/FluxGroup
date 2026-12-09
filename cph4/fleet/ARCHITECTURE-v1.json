@@ -250,7 +250,7 @@
                   "id": "gameplay",
                   "name": "核心循环与系统",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Assets"
+                    "gaming/work/GimmeAll/Assets"
                   ]
                 }
               ]
@@ -263,7 +263,7 @@
                   "id": "present",
                   "name": "美术/动画/UI",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Design"
+                    "gaming/work/GimmeAll/Design"
                   ]
                 }
               ]
@@ -276,7 +276,7 @@
                   "id": "assets",
                   "name": "模型/贴图/音频依赖",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Packages"
+                    "gaming/work/GimmeAll/Packages"
                   ]
                 }
               ]
@@ -289,7 +289,7 @@
                   "id": "build",
                   "name": "团结工程与构建",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/ProjectSettings"
+                    "gaming/work/GimmeAll/ProjectSettings"
                   ]
                 }
               ]
@@ -302,7 +302,7 @@
                   "id": "qa",
                   "name": "测试/性能/合规",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs"
+                    "gaming/work/GimmeAll/docs"
                   ]
                 }
               ]
@@ -315,7 +315,7 @@
                   "id": "ship",
                   "name": "产物与商店物料",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build"
+                    "gaming/work/GimmeAll/Build"
                   ]
                 }
               ]

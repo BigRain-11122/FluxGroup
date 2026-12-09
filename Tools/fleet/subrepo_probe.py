@@ -24,7 +24,7 @@ REPOS = [
     ('domain/BigDomain', '商业化域', 'main'),
     ('compute/BigCompute', '算力', 'main'),
     ('quant/bigmoney', '量化', 'main'),
-    ('gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll', '游戏', 'main'),
+    ('gaming/work/GimmeAll', '游戏', 'main'),
 ]
 
 

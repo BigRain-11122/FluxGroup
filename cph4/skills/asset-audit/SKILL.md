@@ -32,7 +32,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools\asset-audit.ps1 -Path 
 - PASS→✓ / WARN·INFO→🟡 / FAIL→✗ / PENDING→🟡（待编辑器导入；刷新后重跑方可转 ✓，禁虚报为已导入）。
 - 报告文件为 ASCII 英文（编码律），向 CEO 呈现时译为中文并逐行附证据。
 - **呈 CEO 一律绝对路径（C:\ 起头）+当场打开+桌面 bat 一键入口**（交付路径可靠律 09-28 立法）。
-- 子仓路径（gaming/FluxVerse、gaming/MiniGame 等为 gitignored 子仓）本脚本走原生文件系统无检索跳坑问题；用 glob/search 工具核证相关文件时须记得子仓跳坑律。
+- 子仓路径（gaming/FluxVerse、gaming/work 等为 gitignored 子仓）本脚本走原生文件系统无检索跳坑问题；用 glob/search 工具核证相关文件时须记得子仓跳坑律。
 
 ## 关联正典（交叉引用）
 

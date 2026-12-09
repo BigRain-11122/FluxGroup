@@ -97,43 +97,43 @@
                       "bytes":  6740
                   },
                   {
-                      "path":  "gaming/MiniGame/tools/siliconwatch/generate.ps1",
+                      "path":  "gaming/work/tools/siliconwatch/generate.ps1",
                       "mode":  "strict",
                       "sha256":  "e381f10eae53631c55241c64498fdf1d5e50bcff0f00d9c615568062fd5f6bdc",
                       "bytes":  43792
                   },
                   {
-                      "path":  "gaming/MiniGame/tools/siliconwatch/canonical.html",
+                      "path":  "gaming/work/tools/siliconwatch/canonical.html",
                       "mode":  "strict",
                       "sha256":  "7f443c62e0de3db3873627860e73350706d54bd1fff8577985a00bd0b2586cf2",
                       "bytes":  109218
                   },
                   {
-                      "path":  "gaming/MiniGame/tools/siliconwatch/strings.json",
+                      "path":  "gaming/work/tools/siliconwatch/strings.json",
                       "mode":  "strict",
                       "sha256":  "3dedee47c6cb69a03dabd159fa1843b11a5f87393697177d295992891e78a7d6",
                       "bytes":  46664
                   },
                   {
-                      "path":  "gaming/MiniGame/tools/siliconwatch/sync-template.ps1",
+                      "path":  "gaming/work/tools/siliconwatch/sync-template.ps1",
                       "mode":  "strict",
                       "sha256":  "b3680c08b191baa844012b67211b103d51989c9bcefb793e9c715409ae68c7db",
                       "bytes":  791
                   },
                   {
-                      "path":  "gaming/MiniGame/硅基生命元宇宙.template.html",
+                      "path":  "gaming/work/硅基生命元宇宙.template.html",
                       "mode":  "strict",
                       "sha256":  "7f443c62e0de3db3873627860e73350706d54bd1fff8577985a00bd0b2586cf2",
                       "bytes":  109218
                   },
                   {
-                      "path":  "gaming/MiniGame/硅基生命元宇宙.html",
+                      "path":  "gaming/work/硅基生命元宇宙.html",
                       "mode":  "dynamic",
                       "sha256":  "7f443c62e0de3db3873627860e73350706d54bd1fff8577985a00bd0b2586cf2",
                       "bytes":  109218
                   },
                   {
-                      "path":  "gaming/MiniGame/硅基生命元宇宙-data.js",
+                      "path":  "gaming/work/硅基生命元宇宙-data.js",
                       "mode":  "dynamic",
                       "sha256":  "fba0a07a2dbc92c7037c536333661664eb08d2cb1d81265afd8795e8e84682b4",
                       "bytes":  140240

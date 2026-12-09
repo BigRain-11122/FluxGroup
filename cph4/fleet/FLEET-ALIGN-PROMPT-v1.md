@@ -28,7 +28,7 @@
   2.1 主仓：git status --porcelain 的行数；git rev-list --left-right --count origin/main...HEAD
   2.2 .git：git count-objects -vH（重点看 garbage 与 loose 数）；.git 目录实际体积
   2.3 子仓：对 life/BigLife、domain/BigDomain、compute/BigCompute、quant/bigmoney、
-      gaming/MiniGame/*/GimmeAll 各跑一次：
+      gaming/work/*/GimmeAll 各跑一次：
         git -C <子仓> status --porcelain | 计数
         git -C <子仓> rev-list --left-right --count origin/<分支>...HEAD
         git -C <子仓> config --get remote.origin.url

@@ -98,7 +98,7 @@ def probe_render(seconds: float = 10.0) -> int:
     exe = None
     for cand in (
         ROOT / "cph4/fleet/game-v2/projects/fold-001/game/Builds/FoldDemo.exe",
-        ROOT / "gaming/MiniGame/09_吸嘟嘟GimmeAll/GimmeAll/Build/GimmeAll.exe",
+        ROOT / "gaming/work/09_吸嘟嘟GimmeAll/GimmeAll/Build/GimmeAll.exe",
     ):
         if cand.exists():
             exe = cand

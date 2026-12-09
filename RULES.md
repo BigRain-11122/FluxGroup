@@ -25,7 +25,7 @@ Never skip to coding. Never invent context.
 - Do NOT name files or folders after people, agents, sessions, or task IDs.
 - Product/sub-brand names must follow `BRAND.md` section 7 and be registered there before use.
 - **Legacy exception (2026-09-23)**: established subsidiaries keep their internal naming systems
-  under their own charters — gaming/MiniGame governs its Chinese doc system by its own
+  under their own charters — gaming/work governs its Chinese doc system by its own
   09号§7 naming law (grandfathered). English-only naming governs group-layer files and any
   new line / product / file created inside this repo after this rule.
 

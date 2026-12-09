@@ -42,11 +42,11 @@
  "intake": {
   "map": {
    "bigstream-mv": "media/BigStream", "bigstream-drama": "media/BigStream",
-   "bigstream-short": "media/BigStream", "biggame": "gaming/MiniGame",
+   "bigstream-short": "media/BigStream", "biggame": "gaming/work",
    "fluxverse": "gaming/FluxVerse", "bigmoney": "quant/bigmoney",
    "biglife": "life/BigLife", "bigcompute": "compute/BigCompute",
    "bigdomain": "domain/BigDomain", "bighouse": "house/BigHouse",
-   "car-gaming": "gaming/MiniGame", "asset-lib": "media/BigStream"
+   "car-gaming": "gaming/work", "asset-lib": "media/BigStream"
   },
   "target_rel": "<line>/<YYYYMMDD>/<filename>",
   "pending": "cph4/fleet/INTAKE-PENDING.jsonl",

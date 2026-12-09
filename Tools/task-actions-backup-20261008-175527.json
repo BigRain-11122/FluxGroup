@@ -127,7 +127,7 @@
     {
         "task":  "\\FluxBoardAuto",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" \"C:\\Users\\sjs20\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe\" C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\board_gen.py"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" \"C:\\Users\\sjs20\\AppData\\Local\\Programs\\Python\\Python314\\pythonw.exe\" C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\board_gen.py"
     },
     {
         "task":  "\\FluxGroup-DecisionRound",
@@ -192,112 +192,112 @@
     {
         "task":  "\\GimmeAll-AutoSentinel",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" \"powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\09_吸嘟嘟GimmeAll\\GimmeAll\\production\\tools\\auto_round.ps1"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" \"powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\09_吸嘟嘟GimmeAll\\GimmeAll\\production\\tools\\auto_round.ps1"
     },
     {
         "task":  "\\MiniGame-SiliconWatchTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\siliconwatch\\generate.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\siliconwatch\\generate.ps1\""
     },
     {
         "task":  "\\MiniGameAuditTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\audit-prompt.txt\" -ModeTag M5 -HardKillSeconds 2100 -WaitMinutes 10"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\audit-prompt.txt\" -ModeTag M5 -HardKillSeconds 2100 -WaitMinutes 10"
     },
     {
         "task":  "\\MiniGameBoardForge",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\BoardForge.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\BoardForge.ps1\""
     },
     {
         "task":  "\\MiniGameCeoDeskServer",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\CeoDeskServer.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\CeoDeskServer.ps1\""
     },
     {
         "task":  "\\MiniGameCockpitBeat",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\CockpitHeartbeat.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\CockpitHeartbeat.ps1\""
     },
     {
         "task":  "\\MiniGameDailyDigest",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\DailyDigest.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\DailyDigest.ps1\""
     },
     {
         "task":  "\\MiniGameEditorSentry",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\EditorSentry.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\EditorSentry.ps1\""
     },
     {
         "task":  "\\MiniGameEngineTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\EngineTick.ps1"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\EngineTick.ps1"
     },
     {
         "task":  "\\MiniGameEvolutionTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\evolution-prompt.txt\" -ModeTag ME -HardKillSeconds 900 -WaitMinutes 5"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\evolution-prompt.txt\" -ModeTag ME -HardKillSeconds 900 -WaitMinutes 5"
     },
     {
         "task":  "\\MiniGameGateTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\gate-prompt.txt\" -ModeTag M6 -HardKillSeconds 2100 -WaitMinutes 5"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\gate-prompt.txt\" -ModeTag M6 -HardKillSeconds 2100 -WaitMinutes 5"
     },
     {
         "task":  "\\MiniGameHousekeeping",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\Housekeeping.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\Housekeeping.ps1\""
     },
     {
         "task":  "\\MiniGameOllamaKeepWarm",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\Ollama\\keep-warm.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\Ollama\\keep-warm.ps1\""
     },
     {
         "task":  "\\MiniGameOllamaServe",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\Ollama\\serve-warm.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\Ollama\\serve-warm.ps1\""
     },
     {
         "task":  "\\MiniGamePolicyTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\policy-prompt.txt\" -ModeTag M4 -HardKillSeconds 600 -WaitMinutes 5"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\policy-prompt.txt\" -ModeTag M4 -HardKillSeconds 600 -WaitMinutes 5"
     },
     {
         "task":  "\\MiniGamePopupWitness",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\PopupWitness.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\PopupWitness.ps1\""
     },
     {
         "task":  "\\MiniGameRadarDeepTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\deep-prompt.txt\" -ModeTag M3 -HardKillSeconds 1500 -WaitMinutes 10"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\deep-prompt.txt\" -ModeTag M3 -HardKillSeconds 1500 -WaitMinutes 10"
     },
     {
         "task":  "\\MiniGameRadarTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\radar-prompt.txt\" -ModeTag M2 -HardKillSeconds 420 -WaitMinutes 5"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\radar-prompt.txt\" -ModeTag M2 -HardKillSeconds 420 -WaitMinutes 5"
     },
     {
         "task":  "\\MiniGameRedlineAudit",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\RedlineAudit.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\RedlineAudit.ps1\""
     },
     {
         "task":  "\\MiniGameResearchTick",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\ModeTick.ps1\" -PromptFile \"tools\\research-prompt.txt\" -ModeTag MR -HardKillSeconds 900 -WaitMinutes 5"
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\ModeTick.ps1\" -PromptFile \"tools\\research-prompt.txt\" -ModeTag MR -HardKillSeconds 900 -WaitMinutes 5"
     },
     {
         "task":  "\\MiniGameTickWatchdog",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\TickWatchdog.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\TickWatchdog.ps1\""
     },
     {
         "task":  "\\MiniGameTjcloudSync",
         "execute":  "wscript.exe",
-        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\MiniGame\\tools\\TjcloudSync.ps1\""
+        "arguments":  "//B //nologo \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\InvisibleRunner.vbs\" powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"C:\\Users\\sjs20\\Desktop\\FluxGroup\\gaming\\work\\tools\\TjcloudSync.ps1\""
     },
     {
         "task":  "\\MoneyAutoGuardian",

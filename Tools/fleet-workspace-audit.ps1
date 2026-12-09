@@ -86,7 +86,7 @@ $extra = ''; if (@($conf).Count -gt 0) { $extra = ($conf -join '; ') }
 $lines += "C conflict-remnants count=$(@($conf).Count) $extra"
 
 # --- D. nested repos (from fleet-nodes.json repos of this host; fallback = standard set) ---
-$repoSet = @('gaming/MiniGame', 'gaming/FluxVerse', 'quant/bigmoney', 'media/BigStream', 'life/BigLife', 'domain/BigDomain', 'compute/BigCompute', 'house/BigHouse')
+$repoSet = @('gaming/work', 'gaming/FluxVerse', 'quant/bigmoney', 'media/BigStream', 'life/BigLife', 'domain/BigDomain', 'compute/BigCompute', 'house/BigHouse')
 $nodesF = Join-Path $Root 'Tools\fleet-nodes.json'
 if (Test-Path $nodesF) {
     try {

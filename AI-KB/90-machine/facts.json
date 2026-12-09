@@ -255,7 +255,7 @@
      "model": "cloud-smart",
      "lane": null,
      "evidence": [
-      "gaming/MiniGame/Design",
+      "gaming/work/Design",
       "cph4/fleet/ri/game/CANON-v1.md"
      ]
     },
@@ -266,7 +266,7 @@
      "model": "local-gpu",
      "lane": "bm-c",
      "evidence": [
-      "gaming/MiniGame/Art"
+      "gaming/work/Art"
      ]
     },
     {
@@ -276,12 +276,12 @@
      "model": "none",
      "lane": "bm-a",
      "evidence": [
-      "gaming/MiniGame/Builds"
+      "gaming/work/Builds"
      ]
     }
    ],
    "repos": [
-    "gaming/MiniGame"
+    "gaming/work"
    ],
    "observed": "OBSERVED",
    "age_h": 103.5,
@@ -335,7 +335,7 @@
      "model": "none",
      "lane": null,
      "evidence": [
-      "gaming/MiniGame/Design/configs/GLOBAL"
+      "gaming/work/Design/configs/GLOBAL"
      ]
     }
    ],
@@ -610,7 +610,7 @@
      "model": "none",
      "lane": "bm-a",
      "evidence": [
-      "gaming/MiniGame/09_吸嘟嘟GimmeAll/GimmeAll/Tools"
+      "gaming/work/09_吸嘟嘟GimmeAll/GimmeAll/Tools"
      ]
     }
    ],

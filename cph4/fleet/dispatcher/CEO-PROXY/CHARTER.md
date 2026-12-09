@@ -98,8 +98,8 @@ T1 代决即生效（否决窗已废）；台账写手（docs/orders.md·docs/de
 
 | 机 | lane | 心跳/状态件 | 回执通道 |
 |---|---|---|---|
-| bm-a | hq-central-night-gpu | gaming/MiniGame/Design/configs/GLOBAL/fleet/a.json+quant/bigmoney/fleet/machines/bm-a.json | git（orders 回执行/产物 commit 带 POOL 卡 ID） |
+| bm-a | hq-central-night-gpu | gaming/work/Design/configs/GLOBAL/fleet/a.json+quant/bigmoney/fleet/machines/bm-a.json | git（orders 回执行/产物 commit 带 POOL 卡 ID） |
 | bm-b | cpu-sound | quant/bigmoney/fleet/machines/bm-b.json | git+席外对账件=cph4/fleet/dispatcher/SLI-RECONCILE.md |
-| bm-c | gpu-production | quant/bigmoney/fleet/machines/bm-c.json+gaming/MiniGame/Design/configs/GLOBAL/fleet/c.json | git（BigMoney 车道内单走 quant/bigmoney/fleet/inbox+ack 既有面） |
+| bm-c | gpu-production | quant/bigmoney/fleet/machines/bm-c.json+gaming/work/Design/configs/GLOBAL/fleet/c.json | git（BigMoney 车道内单走 quant/bigmoney/fleet/inbox+ack 既有面） |
 
 - **回执行最低三元组**：`POOL-<id>+动作（claimed/done）+证据指针`。

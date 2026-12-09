@@ -235,7 +235,7 @@
    "owner": "游戏席",
    "status": "ACTIVE",
    "repos": [
-    "gaming/MiniGame"
+    "gaming/work"
    ],
    "stale_after_h": 24,
    "queue_prefix": [
@@ -248,7 +248,7 @@
      "owner": "游戏席",
      "model": "cloud-smart",
      "evidence": [
-      "gaming/MiniGame/Design",
+      "gaming/work/Design",
       "cph4/fleet/ri/game/CANON-v1.md",
       "cph4/fleet/company/biggame"
      ]
@@ -260,7 +260,7 @@
      "model": "local-gpu",
      "lane": "bm-c",
      "evidence": [
-      "gaming/MiniGame/Art"
+      "gaming/work/Art"
      ],
      "status": "not-started",
      "status_basis": "D-20261103-02（D-20261102-13 逾期未选·实读 Art/Builds 目录不存在→按事实标未启动）"
@@ -272,7 +272,7 @@
      "model": "none",
      "lane": "bm-a",
      "evidence": [
-      "gaming/MiniGame/Builds"
+      "gaming/work/Builds"
      ],
      "status": "not-started",
      "status_basis": "D-20261103-02（D-20261102-13 逾期未选·实读 Art/Builds 目录不存在→按事实标未启动）"
@@ -325,7 +325,7 @@
      "owner": "城市线",
      "model": "none",
      "evidence": [
-      "gaming/MiniGame/Design/configs/GLOBAL"
+      "gaming/work/Design/configs/GLOBAL"
      ]
     }
    ],
@@ -571,7 +571,7 @@
      "model": "none",
      "lane": "bm-a",
      "evidence": [
-      "gaming/MiniGame/09_吸嘟嘟GimmeAll/GimmeAll/Tools"
+      "gaming/work/09_吸嘟嘟GimmeAll/GimmeAll/Tools"
      ]
     }
    ],

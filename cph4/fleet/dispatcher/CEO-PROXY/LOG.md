@@ -548,7 +548,7 @@
 `00:04 0.7G → 00:51 0.9G`（24G 机余 4%），`cpu 76%`，而 `GPU 14884 MiB 空闲`（16G 卡只占 ~1.2G）。00:15 已 poke `MiniGameEngineTick` 后 RAM 无改善 → **该旗不属 poke 可解类**（真因=ollama 27b/30b/35b 驻留+keepwarm），只能本机 `gpu_lease.py --acquire` / `job_kf_batch.py`（POOL-0024 P0·6h 窗 ≤06:10 仍在）。**本班零重复 poke**（防 churn·禁制造虚假动作）。
 
 **④ 新发现（真因级·上两次班未识）bm-c gaming 心跳 c.json 是 PS5.1 ETS 污染件**
-`/status` 返回的 `heartbeats[].content`（file=`gaming/MiniGame/Design/configs/GLOBAL/fleet/c.json`）在 `ConvertFrom-Json` 后**不是字符串而是 PSCustomObject**，键=`value,PSPath,PSParentPath,PSChildName,PSDrive,PSProvider,ReadCount` —— 正是 **PS5.1 六法 ①**（`Get-Content` 逐行对象带 ETS 属性未 `[string]$_` 解包就 `ConvertTo-Json`，暴胀且失真）。
+`/status` 返回的 `heartbeats[].content`（file=`gaming/work/Design/configs/GLOBAL/fleet/c.json`）在 `ConvertFrom-Json` 后**不是字符串而是 PSCustomObject**，键=`value,PSPath,PSParentPath,PSChildName,PSDrive,PSProvider,ReadCount` —— 正是 **PS5.1 六法 ①**（`Get-Content` 逐行对象带 ETS 属性未 `[string]$_` 解包就 `ConvertTo-Json`，暴胀且失真）。
 **推论（纠 R2.37 的定性）**：bm-c「MiniGame 心跳写入停摆 / HB-STALE」不是写入者死了，而是**写入格式病了**——落盘件被 ETS 元数据包裹，读方永远解不出心跳体。修法=bm-c 本机 ①重写 c.json ②写入器 `Get-Content` 结果接 `[string]$_` 解包后再 `ConvertTo-Json` ③写 UTF-8 无 BOM。**本机无写入器源码可达**（MiniGame 仓 depth-4 未命中），故不擅改，登记候 bm-c 会话。
 
 **⑤ SUPPLY-DRY 真因=manifest 见底（非补料失效）**

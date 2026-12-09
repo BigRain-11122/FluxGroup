@@ -75,7 +75,7 @@ try {
 }
 
 # ---- probe 2: tracked-file deletion scan (straight D-lines; renames are "R" and skipped) ----
-$repos = @('gaming/MiniGame', 'quant/bigmoney', 'media/BigStream', 'life/BigLife', 'domain/BigDomain', 'compute/BigCompute', 'gaming/FluxVerse')
+$repos = @('gaming/work', 'quant/bigmoney', 'media/BigStream', 'life/BigLife', 'domain/BigDomain', 'compute/BigCompute', 'gaming/FluxVerse')
 foreach ($r in $repos) {
     try {
         $st = & git -C (Join-Path $root ($r -replace '/', '\')) status --porcelain 2>$null
