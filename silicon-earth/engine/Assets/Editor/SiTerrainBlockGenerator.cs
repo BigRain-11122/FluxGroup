@@ -68,7 +68,10 @@ namespace SiliconEarth.EditorTools
             SiTerrainGraph graph;
             if (System.IO.File.Exists(graphPath))
             {
-                graph = SiTerrainGraphJson.Load(System.IO.File.ReadAllText(graphPath));
+                // 用 TryLoad 而不是 Load：schemaVersion 不匹配 / 拓扑非法必须在进生成器之前拒收，
+                // 不能"读到半张图还照样生成"。
+                if (!SiTerrainGraphJson.TryLoad(System.IO.File.ReadAllText(graphPath), out graph, out string gerr))
+                { Debug.LogError("[SIBLOCK] graph JSON 拒收：" + gerr); return false; }
                 Debug.Log("[SIBLOCK] graph loaded from JSON nodes=" + graph.nodes.Length);
             }
             else
@@ -79,18 +82,19 @@ namespace SiliconEarth.EditorTools
                 Debug.Log("[SIBLOCK] graph DEFAULT -> saved " + graphPath);
             }
             if (!graph.IsValid()) { Debug.LogError("[SIBLOCK] graph invalid (node refs)"); return false; }
+
+            // 验收闸：与 SiTerrainAcceptance.Run 完全同一套判据，不过闸不生成。
+            // 旧版 ROCK/FLOW 只打印不拦、SubmitCombined 恒 true → 退出码永远 0 = 假绿。
+            if (!SiTerrainAcceptance.CheckAll(graph, out string acceptance, false))
+            {
+                Debug.LogError("[SIBLOCK] 地形验收闸 FAIL，终止生成\n" + acceptance);
+                return false;
+            }
+
             var fields = graph.Evaluate(257, SiMapLayout.MapMeters);
             SiTerrainBlockData.HeightSource = fields[graph.heightOut];
             SiTerrainBlockData.GraphSource = graph;
             SiTerrainBlockData.GraphFields = fields;
-            float rockShare = graph.RockShare;
-            Debug.Log("[SIBLOCK] ROCK share=" + rockShare.ToString("0.000")
-                      + " => " + ((rockShare >= 0.02f && rockShare <= 0.08f) ? "PASS" : "FAIL")
-                      + " (判据 2%-8%)");
-            float fc = graph.FlowCoverage, ft = graph.FlowTopShare;
-            Debug.Log("[SIBLOCK] FLOW coverage=" + fc.ToString("0.000") + " topShare=" + ft.ToString("0.000")
-                      + " => " + ((fc >= 0.01f && fc <= 0.15f && ft >= 0.5f) ? "PASS" : "FAIL")
-                      + " (判据 coverage 1%-15%, topShare>=0.5)");
             SiTerrainBlockData.HeightAmplitude = graph.amplitude;
 
             var sw = Stopwatch.StartNew();

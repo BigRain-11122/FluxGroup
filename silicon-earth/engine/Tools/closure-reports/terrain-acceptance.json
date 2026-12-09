@@ -1,0 +1,28 @@
+{
+  "gate": "SiTerrainAcceptance",
+  "generatedAt": "2026-12-09T22:38:01+08:00",
+  "unity": "2022.3.62t19",
+  "graph": {"source": "json:Assets/Art/StylizedTerrain/Graphs/map01.graph.json", "nodes": 22, "seed": 1592594953, "amplitude": 1.8, "heightOut": 3, "grassOut": -1, "soilOut": 17, "rockOut": 11, "litterOut": 21},
+  "items": [
+    {"id": "G1", "name": "斜面/曲率数学", "criterion": "slope 45±0.3° 且 平面曲率 0.5", "measured": "G1 slopeDeg=45.00 OK curvature=0.5000 OK => PASS", "pass": true},
+    {"id": "JSON", "name": "图 JSON 往返语义相等", "criterion": "Save→TryLoad 成功 且 逐节点相等(1e-5)", "measured": "loaded=True nodes=22/22 semDiffNode=-1 byteDiffAt=-1", "pass": true},
+    {"id": "JSON-NEG-VER", "name": "负控：错 schemaVersion 必须拒收", "criterion": "TryLoad=false", "measured": "patched=True rejected=True err=schemaVersion=999（期望 1）", "pass": true},
+    {"id": "JSON-NEG-TOPO", "name": "负控：拓扑非法必须拒收", "criterion": "TryLoad=false", "measured": "node0.a=22 rejected=True err=图非法（节点引用越界 / 输出越界 / 未知算子）", "pass": true},
+    {"id": "ERODE-CONS", "name": "侵蚀记账守恒", "criterion": "Δh = Σ沉积 − Σ侵蚀，|残差| ≤ 1e-3·搬运量", "measured": "Δh=-6.727E+02 Σdep=3.832E+03 Σwear=4.505E+03 resid=-1.367E-06 rel=1.64E-10", "pass": true},
+    {"id": "ERODE-KEEP", "name": "侵蚀不磨平", "criterion": "侵蚀前后高度标准差比 ≥ 0.9", "measured": "std0=0.455246 std1=0.390942 ratio=0.859", "pass": false},
+    {"id": "ERODE-MASS", "name": "侵蚀不净抬高", "criterion": "Δh ≤ 1e-3·搬运量（凭空造质量＝旧归一化 bug 的指纹）", "measured": "Δh=-6.727E+02 moved=8.337E+03 rel=-8.069E-02", "pass": true},
+    {"id": "WARP-CLAMP", "name": "越界采样必须 clamp", "criterion": "越界值 == 边缘值，且 Warp 输出不超出输入值域、无 NaN", "measured": "oL=-0.335624 eL=-0.335624 oR=-0.154893 eR=-0.154893 oC=0 eC=0 | warp=[-1.144607,1.147964] input=[-1.148949,1.149825] finite=True", "pass": true},
+    {"id": "BLUR", "name": "Blur 算子不变量", "criterion": "delta 场均值守恒(|Δ|≤1e-3) 且 峰值下降(<0.5) 且 均匀场不变", "measured": "sum 1→1 peak=0.073269 uniform=[3,3]", "pass": true},
+    {"id": "FLOW", "name": "河网（Flow 通道）", "criterion": "coverage 1%–15% 且 topShare ≥ 0.5", "measured": "coverage=0.5164 topShare=0.0602", "pass": false},
+    {"id": "CH-VEG", "name": "植被通道占比", "criterion": "≥ 40%（= 1 − 土 − 路面 − 路缘，与图集同公式）", "measured": "36.71%", "pass": false},
+    {"id": "CH-SOIL", "name": "土通道占比", "criterion": "3%–30%", "measured": "21.70%", "pass": true},
+    {"id": "CH-ROAD", "name": "路面通道占比", "criterion": "8%–30%（64m 街距 / 7m 路宽解析值 ≈ 20.7%）且 必须派生自 RoadGrid", "measured": "26.06% src=#11:RoadGrid fromRoadGrid=True", "pass": true},
+    {"id": "CH-CURB", "name": "路缘通道占比", "criterion": "0.5%–10%（13m/7m 双路网环带解析值 ≈ 1.2%）且 必须派生自 RoadGrid（不得用自然噪声撒点）", "measured": "15.53% src=#21:SelectHeight fromRoadGrid=False", "pass": false},
+    {"id": "CH-OVERLAP", "name": "通道互斥", "criterion": "土×路面 均值 < 0.005 且 路缘×路面 均值 < 0.005（硬质不得互相压盖）", "measured": "soilOnRoad=0.00% curbOnRoad=6.20%", "pass": false},
+    {"id": "CH-SENS", "name": "splat 由节点图驱动（灵敏度）", "criterion": "同一分辨率下阈值窗口 −0.1 → 土占比上升 > 1%", "measured": "node#16 SelectHeight p0=0.55→0.45 soil=22.39%→33.05% Δ=10.66%", "pass": true},
+    {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=D7AAD8B63B4816BA ser=D7AAD8B63B4816BA", "pass": true},
+    {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=BCEBCA23F318930E ser=BCEBCA23F318930E", "pass": true}
+  ],
+  "passCount": 13, "failCount": 5,
+  "verdict": "FAIL"
+}
