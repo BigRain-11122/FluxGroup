@@ -52,7 +52,7 @@ FluxGroup/                     （2026-12-09 实测；完整总图见 REPO-MAP.m
 ├── REPO-MAP.md                <- 给机队的操作总图（东西在哪/谁说了算/怎么自查）
 ├── cph4/                      <- CPH4 Labs 中枢：治理/调度/记忆/审计/正典（L0）
 ├── docs/                      <- 令台账 orders.md / 决策 / 文档（L0）
-├── AI-KB/                     <- 知识库（L0）
+├── docs/AI-KB/                     <- 知识库（L0）
 ├── Tools/                     <- 全集团共享脚本与 git 门禁 hooks/（L9）
 ├── skills/  agents/           <- 技能库（321）/ 智能体库（121）（L9）
 ├── silicon-earth/             <- 线1 硅基宇宙（L1）

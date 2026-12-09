@@ -30,7 +30,7 @@
 | `cph4/` | 中枢与机队（治理/调度/记忆/审计 + STONE/QUANT 正典） | L0 |
 | `Tools/` | 共享脚本与门禁 | L0 |
 | `docs/` | 令台账 / 决策 / 文档 | L0 |
-| `AI-KB/` | 知识库 | L0 |
+| `docs/AI-KB/` | 知识库 | L0 |
 | `media/` | 媒体素材与模型（不进 git） | 自媒体 |
 | `cangku/` | 自媒体仓管 + 仓库雷达（索引随 git；克隆体/inbox/logs 忽略） | 自媒体 |
 | `quant/` | BigMoney 量化仓 | 金融 |
