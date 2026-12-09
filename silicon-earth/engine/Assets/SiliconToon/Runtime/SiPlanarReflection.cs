@@ -73,6 +73,16 @@ namespace SiliconEarth.Water
             _mirrorCamera.backgroundColor = new Color(0.2f, 0.4f, 0.5f, 1f);
         }
 
+        /// <summary>把世界平面转到镜像相机空间（含 0.1m 偏移防自裁）。</summary>
+        private static Vector4 CameraSpacePlane(Camera cam, Vector3 pos, Vector3 normal, float sideSign)
+        {
+            Vector3 offsetPos = pos + normal * 0.1f;
+            Matrix4x4 m = cam.worldToCameraMatrix;
+            Vector3 cpos = m.MultiplyPoint(offsetPos);
+            Vector3 cnormal = m.MultiplyVector(normal).normalized * sideSign;
+            return new Vector4(cnormal.x, cnormal.y, cnormal.z, -Vector3.Dot(cpos, cnormal));
+        }
+
         private void LateUpdate()
         {
             // Lazy setup: toggling enabledReflection on at runtime (or enabling while off)
@@ -92,6 +102,12 @@ namespace SiliconEarth.Water
             Vector3 u = src.transform.up;
             Vector3 mirroredU = new Vector3(u.x, -u.y, u.z);
             _mirrorCamera.transform.SetPositionAndRotation(mirroredP, Quaternion.LookRotation(mirroredF, mirroredU));
+            // ---- oblique 斜裁剪近平面（净室实现，标准推导）： ----
+            // 把近平面压到水面，水面以下的几何就不会被镜像进倒影。
+            // 没有这一步时，水下物体（河床/桥墩）会以"倒影"形式出现在水面上方。
+            Vector4 camPlane = CameraSpacePlane(_mirrorCamera, new Vector3(0f, waterLevel, 0f), Vector3.up, 1f);
+            _mirrorCamera.projectionMatrix = _mirrorCamera.CalculateObliqueMatrix(camPlane);
+
             _mirrorCamera.enabled = false;
             _mirrorCamera.targetTexture = _rt;
             _mirrorCamera.Render();
