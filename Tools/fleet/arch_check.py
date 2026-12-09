@@ -80,12 +80,12 @@ def check(arch, lines, root):
                     if not os.path.exists(os.path.join(root, norm(p).replace("/", os.sep))):
                         errs.append("%s: 模块 %s 的路径不存在 %s" % (name, mid, p))
                     all_paths.append((name, p))
-        # 子公司内重叠
-        for i in range(len(all_paths)):
-            for j in range(i + 1, len(all_paths)):
-                if all_paths[i][0] == name and all_paths[j][0] == name and overlap(all_paths[i][1], all_paths[j][1]):
-                    errs.append("%s: 路径重叠 %s ↔ %s" % (name, all_paths[i][1], all_paths[j][1]))
-                    break
+        # 子公司内重叠（只看本子公司，避免跨子公司重复报）
+        local = [p for (sn, p) in all_paths if sn == name]
+        for i in range(len(local)):
+            for j in range(i + 1, len(local)):
+                if overlap(local[i], local[j]):
+                    errs.append("%s: 路径重叠 %s ↔ %s" % (name, local[i], local[j]))
     # 跨子公司重叠
     for i in range(len(all_paths)):
         for j in range(i + 1, len(all_paths)):

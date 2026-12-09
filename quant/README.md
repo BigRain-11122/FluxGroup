@@ -1,5 +1,7 @@
 # 金融 / FLUX Quant（quant · BigMoney）
 
+> 架构：`cph4/fleet/ARCHITECTURE-v1.json`（本子公司 L0~L6 层与写集；机检 `Tools/fleet/arch_check.py`；人读 `cph4/fleet/ARCHITECTURE-v1.md`）
+
 Line of FLUX Group.
 Read `/README.md`, `/BRAND.md`, `/docs/philosophy.md`, `/RULES.md` first.
 

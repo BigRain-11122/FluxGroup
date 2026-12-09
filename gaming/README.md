@@ -1,5 +1,7 @@
 # 游戏 / FLUX Gaming（gaming · BigGame）
 
+> 架构：`cph4/fleet/ARCHITECTURE-v1.json`（本子公司 L0~L6 层与写集；机检 `Tools/fleet/arch_check.py`；人读 `cph4/fleet/ARCHITECTURE-v1.md`）
+
 > 归属：LINES-v1 **L6-game**（子公司条线）。机检：`python Tools/fleet/subsidiary_dirs.py --check`
 
 ## 目录

@@ -1,5 +1,7 @@
 # 自媒体 / FLUX Media（media + cangku · BigStream）
 
+> 架构：`cph4/fleet/ARCHITECTURE-v1.json`（本子公司 L0~L6 层与写集；机检 `Tools/fleet/arch_check.py`；人读 `cph4/fleet/ARCHITECTURE-v1.md`）
+
 > 归属：LINES-v1 **L4-content**。**主体不进 git**（`.gitignore` 里有 `media/`）：
 > 交付件按 CEO 2026-10-08 裁决走**绝对路径交接**，仓库只跟踪少量清单/回执。
 

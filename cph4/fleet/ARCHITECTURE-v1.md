@@ -65,15 +65,17 @@
 
 ### 游戏 / FLUX Gaming
 
-目录：`gaming` ｜ 仓库：BigGame ｜ 正典：`gaming/README.md` ｜ **可并行单元：5**
+目录：`gaming` ｜ 仓库：BigGame ｜ 正典：`gaming/README.md` ｜ **可并行单元：7**
 
 | 层 | 名称 | 模块 | 写集 |
 |---|---|---|---|
 | L0 | 设计 | **design** GDD/关卡/数值 | `gaming/pixel-bastion-live` |
 | L1 | 玩法 | **gameplay** 核心循环与系统 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Assets` |
 | L2 | 表现 | **present** 美术/动画/UI | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Design` |
-| L3 | 资产 | **assets** 模型/贴图/音频 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build` |
-| L4 | 工程与验收 | **qa** 测试/性能/合规 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs` |
+| L3 | 资产 | **assets** 模型/贴图/音频依赖 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Packages` |
+| L4 | 工程 | **build** 团结工程与构建 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/ProjectSettings` |
+| L5 | 验收 | **qa** 测试/性能/合规 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs` |
+| L6 | 发布 | **ship** 产物与商店物料 | `gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build` |
 
 ### CPH4 实验室 / CPH4 Labs
 
@@ -105,8 +107,8 @@
 | 线 | 可并行单元 |
 |---|---|
 | A 硅基宇宙 | 19 |
-| B 子公司条线 | 28（金融 8 / 自媒体 8 / 游戏 5 / CPH4 实验室 7） |
-| **合计** | **47** |
+| B 子公司条线 | 30（金融 8 / 自媒体 8 / 游戏 7 / CPH4 实验室 7） |
+| **合计** | **49** |
 
 真实瓶颈不是单元数，是：**engine 单实例（L4=1）**、**世界推进串行（L1=1）**、**GPU 单卡**。
 

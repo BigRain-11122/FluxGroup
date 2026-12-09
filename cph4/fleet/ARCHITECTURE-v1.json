@@ -300,22 +300,48 @@
               "modules": [
                 {
                   "id": "assets",
-                  "name": "模型/贴图/音频",
+                  "name": "模型/贴图/音频依赖",
                   "paths": [
-                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build"
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Packages"
                   ]
                 }
               ]
             },
             {
               "layer": "L4",
-              "name": "工程与验收",
+              "name": "工程",
+              "modules": [
+                {
+                  "id": "build",
+                  "name": "团结工程与构建",
+                  "paths": [
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/ProjectSettings"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L5",
+              "name": "验收",
               "modules": [
                 {
                   "id": "qa",
                   "name": "测试/性能/合规",
                   "paths": [
                     "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/docs"
+                  ]
+                }
+              ]
+            },
+            {
+              "layer": "L6",
+              "name": "发布",
+              "modules": [
+                {
+                  "id": "ship",
+                  "name": "产物与商店物料",
+                  "paths": [
+                    "gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll/Build"
                   ]
                 }
               ]

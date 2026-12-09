@@ -1,5 +1,7 @@
 # 自媒体仓管（cangku · 归 FLUX Media）
 
+> 架构：`cph4/fleet/ARCHITECTURE-v1.json`（本子公司 L0~L6 层与写集；机检 `Tools/fleet/arch_check.py`；人读 `cph4/fleet/ARCHITECTURE-v1.md`）
+
 > 立：2026-12-05（CEO 令「建立仓库雷达，你管理好自媒体公司 cangku，在 flux 下面」）
 > 位置：`K:\Fluxgroup\cangku`（与 `FluxGroup` 平级；不进 git，索引在 `INDEX.json`）
 > 归属：自媒体线（视觉生产）。金融线的依赖不进来（走 `quant/bigmoney` 自己管）。

@@ -1,5 +1,7 @@
 # CPH4 实验室 / CPH4 Labs（cph4 · FluxGroup 主仓）
 
+> 架构：`cph4/fleet/ARCHITECTURE-v1.json`（本子公司 L0~L6 层与写集；机检 `Tools/fleet/arch_check.py`；人读 `cph4/fleet/ARCHITECTURE-v1.md`）
+
 > CPH4 = 原点物质：一滴滴入，引爆出整个宇宙的流。
 > 本目录 = CPH4 Labs 在集团层的**地址**（横切研发层，非业务线，零产品代码）。
 > 形态：一人 + AI 劳动力 + 机队 = 集团的生产力形态（超体能量）。
