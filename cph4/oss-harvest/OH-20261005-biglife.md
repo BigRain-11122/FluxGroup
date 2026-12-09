@@ -1,6 +1,6 @@
 # OH-20261005-biglife — OSS 借力第四窗切片件（BigLife·回执制点名件补件）
 
-- **窗**：第四窗 2026-10-05 21:40 → 2026-10-08 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/oss-harvest.md v1.0）——**补件如实注**：D-20261005-05① 点名七实体（窗 10-06 00:00）本司窗内未达=投递面欠账 12 天·2026-10-18 06:2x @BigLife-OSLoop R1587 补件轮交付（过窗补件通道=D-20261008-07「补件即销」面先例·欠账定性如实记不翻案）；窗期候选已有 OH-20261008-biglife.md 三腿实锚覆盖（piper 采用/faster-whisper advisory parked/kokoro parked）——本件零重复评估·指针引用
+- **窗**：第四窗 2026-10-05 21:40 → 2026-10-08 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/fleet/oss-harvest.md v1.0）——**补件如实注**：D-20261005-05① 点名七实体（窗 10-06 00:00）本司窗内未达=投递面欠账 12 天·2026-10-18 06:2x @BigLife-OSLoop R1587 补件轮交付（过窗补件通道=D-20261008-07「补件即销」面先例·欠账定性如实记不翻案）；窗期候选已有 OH-20261008-biglife.md 三腿实锚覆盖（piper 采用/faster-whisper advisory parked/kokoro parked）——本件零重复评估·指针引用
 - **实搜面**（3 次外部请求全录·采时 2026-10-18 06:1x-06:2x +08:00·零登录墙零翻页零密钥）：
   - ①GitHub 只读 MCP 双工具（search_repositories+get_file_contents）→ 401 Bad credentials **死面如实记**（凭据失效·R597/R837 ①同型死面判例·无认证公网面降级正路）
   - ②api.github.com/repos/networkx/networkx 元数据直采（A 级全字段）

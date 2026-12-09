@@ -1,6 +1,6 @@
 # 决策轮复盘·2026-10-26 12:00 班（第 17 批）
 
-> 归属：集团决策委员会常务轮（cph4/decision-chain.md §一 + cph4/council.md §一.5）
+> 归属：集团决策委员会常务轮（cph4/fleet/decision-chain.md §一 + cph4/fleet/council.md §一.5）
 > 台账指针：`docs/decisions.md`「台账·2026-10-26 批三」D-20261026-10 ~ D-20261026-14
 > 本班轮号：第 17 批（承 06:00 第 16 批）
 

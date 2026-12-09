@@ -1,7 +1,7 @@
 {
-  "_comment": "分层决策的机读镜像（v1·2026-11-05）。法源=cph4/decision-chain.md §0 路由总表 + §8 四层结构 + 委托决策令 v2/v3。本件只做机器执行口径，不重立规则；冲突以 decision-chain.md 为准。",
+  "_comment": "分层决策的机读镜像（v1·2026-11-05）。法源=cph4/fleet/decision-chain.md §0 路由总表 + §8 四层结构 + 委托决策令 v2/v3。本件只做机器执行口径，不重立规则；冲突以 decision-chain.md 为准。",
   "version": "v1-20261105",
-  "source": "cph4/decision-chain.md §0 §8",
+  "source": "cph4/fleet/decision-chain.md §0 §8",
   "principle": "底层优先：能在最低层解决的不上抬；低层越权必须升层，禁闷头自决。",
   "layers": {
     "L0": {

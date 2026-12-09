@@ -1,4 +1,4 @@
-# bootstrap-machine.ps1 - One-click new machine onboarding (cph4/onboarding.md).
+# bootstrap-machine.ps1 - One-click new machine onboarding (cph4/fleet/onboarding.md).
 # CEO order 2026-09-23: one-click deployment capability for any new machine.
 # GROUP-LEVEL ORCHESTRATOR: this script only checks/fixes/registers and CALLS
 # the proven per-repo bootstrap pieces (it never duplicates them):
@@ -120,7 +120,7 @@ foreach($role in $repoMap.Keys){
 
 # ---------------- P3 per-repo environment (delegate to their own tools) ----------------
 Write-Host '== P3 environment =='
-# git identity: group owner identity per cph4/versioning.md 4.1 (machine attribution
+# git identity: group owner identity per cph4/fleet/versioning.md 4.1 (machine attribution
 # lives in commit trailers [via <machine>]); repo-level overrides stay untouched.
 $curName = git config --global --get user.name
 if($curName -ne 'junsheng.sun'){

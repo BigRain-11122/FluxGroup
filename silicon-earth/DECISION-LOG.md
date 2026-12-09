@@ -1,6 +1,6 @@
 # 决策日志索引（7×24 巡查用）
 
-> 只存指针，不复制长文。裁决正身=`silicon-earth/DECISIONS.md`（冲突以它为准）；门槛正身=`silicon-earth/WORLD-CLASS-BARS-v1.md`；制度正身=`silicon-earth/GOVERNANCE-7X24-v1.md`。
+> 只存指针，不复制长文。裁决正身=`silicon-earth/DECISIONS.md`（冲突以它为准）；门槛正身=`silicon-earth/docs/WORLD-CLASS-BARS-v1.md`；制度正身=`silicon-earth/GOVERNANCE-7X24-v1.md`。
 > 路径根=`K:\Fluxgroup\FluxGroup\`。回执路径不存在 = `NOT_ASSESSED`，不等于 `PASS`。本件只加行，不改 DECISIONS.md 正文。
 
 ## 1 裁决指针
@@ -157,7 +157,7 @@
 
 | 项 | 回执 | 状态 |
 |---|---|---|
-| 24h/四季/天气实现 | `silicon-earth/ENVIRONMENT-IMPLEMENTATION-20261207.md` | Built-in RP 方案落地；新增 `SiliconEnvironmentController.cs`、`SiliconEnvironmentBuild.cs`、`EnvironmentShowcase.unity` |
+| 24h/四季/天气实现 | `silicon-earth/docs/ENVIRONMENT-IMPLEMENTATION-20261207.md` | Built-in RP 方案落地；新增 `SiliconEnvironmentController.cs`、`SiliconEnvironmentBuild.cs`、`EnvironmentShowcase.unity` |
 | 引擎编译与实机截图 | 同上 §3.1–3.2 | Tuanjie 2022.3.62t15 编译通过；1920×1080 D3D 主图 314871B，真 3D 块体+实时阴影 |
 | 64 帧矩阵 | `silicon-earth/modules/m-a4-engine/project/Build/EnvironmentMatrix/matrix-sidecar.json`（本地 gitignored） | 4 时刻 × 4 天气 × 4 季节捕获完成；`gate=G-E0-capture-not-verdict`，cameraDigest 未漂移 |
 | 门判定 | 同上 §4 | G-E1–G-E5 仍未跑/NOT_ASSESSED；B5 仍 BLOCK，不冒充 PASS |

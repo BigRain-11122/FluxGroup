@@ -13,7 +13,7 @@
 | 6 | B站运营 | bili-bot（bm-a 本地版）+RESEARCH-fan-ops | Nemo2011/bilibili-api release·站内数据面板 | 护栏四件+R1 五信号熔断+凭据零入库；玩梗影射合规红线 |
 | 7 | 软著合规 | 软著申请材料/+generate_copyright.py | 版权局流程公告 | 材料三件齐+60 页满+程序末尾全 True；改名后必重跑生成器 |
 | 8 | 硬件采购 | cph4/fleet/hardware/V100-EXPANSION-SPEC 等 | memoryindex 实时行情板（消费级价以 CEO 实见为准） | 双触发纪律+定岗分工先于采购+蹲价线 |
-| 9 | 算力基建 | cph4/resource-chain.md §9.1 车道表 | GitHub 高星新工具（常设工作律 10-14 13:2x）+模型 release（HF/ModelScope） | 12G/16G 包络按实测算·GPU 让路律·意义门四闸 |
-| 10 | 治理法务 | docs/governance+cph4/council.md+cph4/registry/law-registry.md | 判例回访窗（10-16/10-19）+mem 台账 | 法熵守恒+命令查重律+新鲜验证律；物理件=CEO 保留面 |
+| 9 | 算力基建 | cph4/fleet/resource-chain.md §9.1 车道表 | GitHub 高星新工具（常设工作律 10-14 13:2x）+模型 release（HF/ModelScope） | 12G/16G 包络按实测算·GPU 让路律·意义门四闸 |
+| 10 | 治理法务 | docs/governance+cph4/fleet/council.md+cph4/registry/law-registry.md | 判例回访窗（10-16/10-19）+mem 台账 | 法熵守恒+命令查重律+新鲜验证律；物理件=CEO 保留面 |
 
 > 更新律：新域/新权威源=承接窗当窗织入；域名对应司裁撤/合并时同步并档；每周日轮全量复对一次（承 BRIEF §五）。

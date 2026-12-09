@@ -1,10 +1,10 @@
-# audit-sentinel.ps1 - Group Audit Office value sentinel v1.0 (cph4/audit-office.md)
+# audit-sentinel.ps1 - Group Audit Office value sentinel v1.0 (cph4/fleet/audit-office.md)
 # L1 deterministic probes, zero LLM, seconds to run. Hosted by the guard round
 # (double shift). Three probes: A consumption-gap, B vanity-ratio, C research
 # application-table gap. ASCII-only body per encoding law.
 #
 # D-20260930-34 fixes: (1) Probe A/B/C window aligned to the CODE OF LAW
-# (delivery criterion = 48h per cph4/evolution.md:45, not 14 days);
+# (delivery criterion = 48h per cph4/fleet/evolution.md:45, not 14 days);
 # (2) optional Probe A2 over docs/decisions.md dispatch rows using the existing
 # number-citation criterion; (3) $root derived from script location, not hardcoded.
 $ErrorActionPreference = 'Stop'
@@ -12,10 +12,10 @@ if ($PSScriptRoot) { $root = Split-Path -Parent $PSScriptRoot } else { $root = '
 $flags = 0
 
 # --- Probe A: consumption gap - transferred ledger rows past the law's 48h still not executed ---
-# D-20260930-34: threshold aligned to cph4/evolution.md:45 (48h). Two tiers reported:
+# D-20260930-34: threshold aligned to cph4/fleet/evolution.md:45 (48h). Two tiers reported:
 #   LEGACY  = older than 14d (pre-existing backlog, for clearing)
 #   NEW     = 48h..14d (what the law actually polices from the day it is enforced)
-Write-Output '=== PROBE A: consumption-gap (transferred past 48h - cph4/evolution.md:45) ==='
+Write-Output '=== PROBE A: consumption-gap (transferred past 48h - cph4/fleet/evolution.md:45) ==='
 $cutNew    = (Get-Date).AddHours(-48)
 $cutLegacy = (Get-Date).AddDays(-14)
 $pattern = '^\| P-(\d{4})-(\d{2})-(\d{2})-(\d+) \| (\d{2})-(\d{2}) \|'

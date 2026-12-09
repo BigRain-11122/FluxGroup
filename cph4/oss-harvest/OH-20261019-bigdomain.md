@@ -1,6 +1,6 @@
 # OH-20261019-bigdomain — OSS 借力第八窗切片件（BigDomain）
 
-- **窗**：第八窗 2026-10-17 21:40 → 2026-10-20 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/oss-harvest.md）·交付 2026-10-19 ~05:3x-05:5x +08:00（窗开 ~55.9h 后·窗余 ~39.9h）·本件=72h 新鲜度点名面前置收口件（末片 OH-20261015-bigdomain.md 10-15 ~18:0x → 本片 10-19 05:3x=约 83.5h 超窗·值守夜报 72h 过期点名面前置应答·自领窗承传 R1757/R2000 先例）
+- **窗**：第八窗 2026-10-17 21:40 → 2026-10-20 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/fleet/oss-harvest.md）·交付 2026-10-19 ~05:3x-05:5x +08:00（窗开 ~55.9h 后·窗余 ~39.9h）·本件=72h 新鲜度点名面前置收口件（末片 OH-20261015-bigdomain.md 10-15 ~18:0x → 本片 10-19 05:3x=约 83.5h 超窗·值守夜报 72h 过期点名面前置应答·自领窗承传 R1757/R2000 先例）
 - **过目面**（新到三切片全录·2026-10-19 05:2x-05:3x）：①OH-20261015-bigstream（漫剧/短剧部门窗·15 候选全 TTS/lip-sync/i2v 漫剧域=index-tts/GPT-SoVITS/LivePortrait/Wan2.1/LatentSync/MoneyPrinterTurbo 等·采用落点全 BigStream 漫剧线）=零 @BigDomain 候选零认领合法；②OH-20261016-biglife（BigLife 第四窗切片 1+2·jq 成本门判负 parked+Ollama harness 族 parked 维持+自建 update_status_export.py 通用续鲜工具采用）=零 @BigDomain 候选零认领合法（自建工具=BigLife export 面自有 schema·本司 export=F3 派生+自有续鲜机制·非强契合不认领）；③OH-20261016-cph4（radar §七 日扫首跑候选落库·mattpocock/skills+agency-agents 全 CPH4 智能体库映射+Strata=BigCompute 观察位+magpie=token 经济学实现维持+Ebony-Vinyl/dsh 判负合规红线件）=零 @BigDomain 强契合零认领合法——三片全他司域映射（R1154/R1155 先例口径·收益透镜照判均非商业化/增长域）
 - **实搜面**（13 次外部请求全录·采时 2026-10-19 05:2x-05:3x +08:00·api.github.com 匿名直采通道〔search MCP 工具面 401 Bad credentials 凭据故障如实注·直采替代=R2000 先例口径同族〕）：
   - ①search_repositories MCP ×2（sensitive-word chinese filter / text moderation chinese）→ 401 Bad credentials（工具面凭据态故障·如实注·未重试硬闯）

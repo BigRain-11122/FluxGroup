@@ -1,7 +1,7 @@
 # R-20261005 卡点堵点清单+全面优化案（初版 v1.0）
 
 > 溯源：CEO 令 O-2026-0930-029「但进度还是太慢，去帮我梳理卡点、堵点之类的，然后全面优化调整。决策委员会牵头制定。」（orders 09-30 ~23:4x）——令行四次被覆写后于 10-05 00:00 常务轮轮首复原（D-20261005-01），初版过审=本班（委员会通道·D-20261005-03）。
-> 数据源：全部既有台账实测——BigCompute blockage-census v1.1（compute/BigCompute/docs/ops/·M51）、orders.md CEO 物理件面、cph4/evolution-ledger.md L284 值守面、docs/audits/group-wide-audit-improvement-list-20260930.md、bigmoney HQ-FEEDBACK F-20261001~04 族。零新采集。
+> 数据源：全部既有台账实测——BigCompute blockage-census v1.1（compute/BigCompute/docs/ops/·M51）、orders.md CEO 物理件面、cph4/fleet/evolution-ledger.md L284 值守面、docs/audits/group-wide-audit-improvement-list-20260930.md、bigmoney HQ-FEEDBACK F-20261001~04 族。零新采集。
 > 纪律：初版=证据指针制（无对标/无数据=拍脑袋违例）；假期逐日核销链已接（夜报「卡点面」一行·O-029 原文执法·连续两日零核销=RED 点名）。
 
 ## 一、普查面 a-g（每项=现状数据+堵的什么+谁在等谁）

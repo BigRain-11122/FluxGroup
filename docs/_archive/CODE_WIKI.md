@@ -65,11 +65,11 @@ CEO 只做决策、发号施令、定方向；子公司由各自 OS 循环自动
 
 | 脚本 | 职责 | 接线章程 |
 |---|---|---|
-| [bootstrap-machine.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/bootstrap-machine.ps1) | 新机器一键部署编排器（六相幂等·角色化·静默律） | `cph4/onboarding.md` |
+| [bootstrap-machine.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/bootstrap-machine.ps1) | 新机器一键部署编排器（六相幂等·角色化·静默律） | `cph4/fleet/onboarding.md` |
 | [InvisibleRunner.vbs](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/InvisibleRunner.vbs) | 静默执行包装器（零弹窗） | 编码律 |
 | [selfaudit.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/selfaudit.ps1) | 反幻觉自审：扫五仓近 24h commit 宣称词，标记证据可得性 | `docs/governance.md` §10 |
-| [retention-scan.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/retention-scan.ps1) | 资源水位周测：只读扫描，入进化轮「资源健康」节 | `cph4/retention.md` |
-| [secret-scan.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/secret-scan.ps1) | 密钥泄露机核：七仓扫描，P0/P2 分类 | `cph4/versioning.md` §4.2 |
+| [retention-scan.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/retention-scan.ps1) | 资源水位周测：只读扫描，入进化轮「资源健康」节 | `cph4/fleet/retention.md` |
+| [secret-scan.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/Tools/secret-scan.ps1) | 密钥泄露机核：七仓扫描，P0/P2 分类 | `cph4/fleet/versioning.md` §4.2 |
 
 ### 2.3 CPH4 Labs（横切研发层 · `cph4/`）
 
@@ -78,16 +78,16 @@ CEO 只做决策、发号施令、定方向；子公司由各自 OS 循环自动
 | 文件 | 职责 |
 |---|---|
 | [cph4/README.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/README.md) | 实验室定位 + **集团 AI 能力注册表**（唯一能力清单）+ 共享方法论 |
-| [cph4/evolution.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/evolution.md) | 集团自进化治理体系章程（感知→提案→裁决→立法+瘦法） |
-| [cph4/evolution-ledger.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/evolution-ledger.md) | 唯一进化台账（提案区/裁决区/报告区） |
+| [cph4/fleet/evolution.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/evolution.md) | 集团自进化治理体系章程（感知→提案→裁决→立法+瘦法） |
+| [cph4/fleet/evolution-ledger.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/evolution-ledger.md) | 唯一进化台账（提案区/裁决区/报告区） |
 | [cph4/evolution-tick.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/evolution-tick.ps1) | 周进化轮载体（周日 09:17 静默跑，纯 ASCII·单实例锁 120min） |
 | [cph4/night-round.ps1](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/night-round.ps1) | 集团夜轮（每日 03:07 轻量自我反应：感知/催办/小自愈/夜报） |
-| [cph4/onboarding.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/onboarding.md) | 新机器一键部署章程（三层模型：CEO 物理件/一键编排/各司自件） |
-| [cph4/scheduling.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/scheduling.md) | 集团调度机制（verdict 驱动·云端无限并行优先） |
-| [cph4/local-first.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/local-first.md) | 本地化算力战略（L1 确定性→L2 本地 LLM→L3 API） |
-| [cph4/token-economy.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/token-economy.md) | Token 经济机制统摄层（三面模型/五律/本地推理栈 v1） |
-| [cph4/retention.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/retention.md) | 资源保留与清理（四级保留制×五面分层+防误伤五闸） |
-| [cph4/versioning.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/versioning.md) | git 版本与分支治理（trunk-based·tag 档案律·身份律） |
+| [cph4/fleet/onboarding.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/onboarding.md) | 新机器一键部署章程（三层模型：CEO 物理件/一键编排/各司自件） |
+| [cph4/fleet/scheduling.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/scheduling.md) | 集团调度机制（verdict 驱动·云端无限并行优先） |
+| [cph4/fleet/local-first.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/local-first.md) | 本地化算力战略（L1 确定性→L2 本地 LLM→L3 API） |
+| [cph4/fleet/token-economy.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/token-economy.md) | Token 经济机制统摄层（三面模型/五律/本地推理栈 v1） |
+| [cph4/fleet/retention.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/retention.md) | 资源保留与清理（四级保留制×五面分层+防误伤五闸） |
+| [cph4/fleet/versioning.md](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/fleet/versioning.md) | git 版本与分支治理（trunk-based·tag 档案律·身份律） |
 | [cph4/research/](file:///c:/Users/sjs20/Desktop/FluxGroup/cph4/research) | R- 系列研究简报（元宙规划调研，必带验证声明） |
 
 ### 2.4 业务线工作区
@@ -205,7 +205,7 @@ Master (笔记本) 100.x.x.x ── Redis :6379 (bind Tailscale only)
 ### 4.1 集团层文档依赖链（读序）
 
 ```
-README.md → BRAND.md → docs/philosophy.md → RULES.md → docs/governance.md → AI.md → cph4/README.md → cph4/evolution.md
+README.md → BRAND.md → docs/philosophy.md → RULES.md → docs/governance.md → AI.md → cph4/README.md → cph4/fleet/evolution.md
 ```
 
 ### 4.2 模块间引用关系

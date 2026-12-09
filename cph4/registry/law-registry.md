@@ -22,12 +22,12 @@
 | AI.md | 10.1 | 活跃 | v2.0 瘦身版·CEO-PROXY 行已入 §3 |
 | docs/governance.md | 84.7 | 活跃·超 60KB 线 | §4 含 CEO 命令发布台+查重律·瘦身候池（季度瘦身日面） |
 | docs/philosophy.md / BRAND.md / README.md | ~10 | 活跃 | 文化/品牌/入口·低频 |
-| cph4/resource-chain.md | 91.5 | 活跃·超 60KB 预算线 | §9.1 三车道+§一.5 排产优先级序（10-14）·瘦身候池 |
-| cph4/decision-chain.md | 24 | 活跃 | 决策路由唯一正典 |
-| cph4/council.md | 21 | 活跃 v2.3 | 委员会章程·否决窗已废止正典化（10-14） |
-| cph4/cadence.md | 32 | 活跃 | §7.1 命令链 v4（含发布台步） |
-| cph4/versioning.md | 14.2 | 活跃 | +§4.4 多窗推送唯一正道（10-14） |
-| cph4/errors.md / evolution.md / memory.md / token-economy.md / local-first.md / venture.md / onboarding.md / server-governance.md / research-protocol.md / oss-harvest.md / github-radar.md / culture.md / global-vision.md / city-lab.md / README.md / CODELY.md / reflection-journal.md / registry/knowledge-registry.md / release-gate.md / audit-office.md / autonomy-target.md / local-llm-pipeline.md / global-benchmarks.md | ~95 | 活跃簇 | 各专域正典·局部读（末 6 件=10-16 修法包 v2 孤儿法补登记·10-19 瘦身日复审） |
+| cph4/fleet/resource-chain.md | 91.5 | 活跃·超 60KB 预算线 | §9.1 三车道+§一.5 排产优先级序（10-14）·瘦身候池 |
+| cph4/fleet/decision-chain.md | 24 | 活跃 | 决策路由唯一正典 |
+| cph4/fleet/council.md | 21 | 活跃 v2.3 | 委员会章程·否决窗已废止正典化（10-14） |
+| cph4/fleet/cadence.md | 32 | 活跃 | §7.1 命令链 v4（含发布台步） |
+| cph4/fleet/versioning.md | 14.2 | 活跃 | +§4.4 多窗推送唯一正道（10-14） |
+| cph4/fleet/errors.md / evolution.md / memory.md / token-economy.md / local-first.md / venture.md / onboarding.md / server-governance.md / research-protocol.md / oss-harvest.md / github-radar.md / culture.md / global-vision.md / city-lab.md / README.md / CODELY.md / reflection-journal.md / registry/knowledge-registry.md / release-gate.md / audit-office.md / autonomy-target.md / local-llm-pipeline.md / global-benchmarks.md | ~95 | 活跃簇 | 各专域正典·局部读（末 6 件=10-16 修法包 v2 孤儿法补登记·10-19 瘦身日复审） |
 | docs/audit-charter.md | 61 | 活跃·超 60KB 线 | Part A 外审班=日一班降频（10-14 终谳）·瘦身候池 |
 | docs/master-plan.md / self-drive.md / executive-protocol.md / research-dept-charter.md / qa-smoke-test-charter.md / architecture.md / ceo-review.md | ~90 | 活跃簇 | 商业/自驱/协议/调研/QA/架构/CEO 决策日志 |
 | cph4/fleet/dispatcher/CEO-PROXY/（5 件）+ DISPATCHER-CHARTER.md | ~25 | 活跃 | CEO 命令发布台+巡班（10-14 立） |
@@ -49,12 +49,12 @@ prompt-writing-spec-v1（MV 提示词族）·mv-album-001-jay（QC-MASTER-CHECKL
 
 | 存根 | B | 指向 | 引用面 |
 |---|---|---|---|
-| cph4/scheduling.md | 222 | resource-chain §一 | 27 |
-| cph4/fleet-allocations.md | 229 | resource-chain §二 | 15 |
-| cph4/retention.md | 227 | resource-chain §三 | 529 |
-| cph4/fleet-protocol.md | 352 | resource-chain §四 | 29 |
+| cph4/fleet/scheduling.md | 222 | resource-chain §一 | 27 |
+| cph4/fleet/fleet-allocations.md | 229 | resource-chain §二 | 15 |
+| cph4/fleet/retention.md | 227 | resource-chain §三 | 529 |
+| cph4/fleet/fleet-protocol.md | 352 | resource-chain §四 | 29 |
 | docs/fleet-liveness-charter.md | 358 | resource-chain §五 | 31 |
-| cph4/assessment.md / decision.md / review.md | ~220 | 各指向正典 | 8/801/8 |
+| cph4/fleet/assessment.md / decision.md / review.md | ~220 | 各指向正典 | 8/801/8 |
 
 **判例**：指针存根=旧引用的永久重定向面（删除=断链 ≥5 处）——保留；新文件禁再走「同名存根」路（新正典直接落位+登记本表）。
 

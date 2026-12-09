@@ -2,7 +2,7 @@
 
 > 席位：**D3 概念设计席** · 2026-12-06 · 性质：**只写设计文档**；不改代码、不改契约、不改 schema、不烘资产。
 > 对象：`station-power` / 资产 `bld-power-01`（`silicon-earth/world/ugc/tools/voxel-kits.mjs` 的 `powerStation()`，KITS `anchor=0.985`）。
-> 权威链：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `silicon-earth/WORLD-CLASS-BARS-v1.md` > `REVISION-20261205/SCALE/Q1-CELSHADED-MATERIAL-BENCH.md` > 本文。数值冲突一律以上位文件为准。
+> 权威链：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `silicon-earth/docs/WORLD-CLASS-BARS-v1.md` > `REVISION-20261205/SCALE/Q1-CELSHADED-MATERIAL-BENCH.md` > 本文。数值冲突一律以上位文件为准。
 > 标记：`[正身]` = 引自上述文件；`[读件]` = 从 `powerStation()` 源码数出；`[设计]` = 本文裁决；`[建议初值]` = 无标定样本，只作报告项，不得进判决。
 
 ---

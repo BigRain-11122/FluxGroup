@@ -1,6 +1,6 @@
 # OH-20260927-bigcompute — OSS 借力首窗切片件（BigCompute）
 
-- **窗**：首窗 2026-09-26 21:40 → 2026-09-29 21:40（P-2026-09-26-08·正典=cph4/oss-harvest.md v1.0·T2 否决窗至 10-03·台账位裁定=D-20260927-03 同律口径：本目录本司单文件=唯一许可实体→集团仓写盘面·收账 commit 归收取轮）·切片交付 2026-09-27 ~08:05 +08:00（窗内·OSLoop 哨兵触发轮）
+- **窗**：首窗 2026-09-26 21:40 → 2026-09-29 21:40（P-2026-09-26-08·正典=cph4/fleet/oss-harvest.md v1.0·T2 否决窗至 10-03·台账位裁定=D-20260927-03 同律口径：本目录本司单文件=唯一许可实体→集团仓写盘面·收账 commit 归收取轮）·切片交付 2026-09-27 ~08:05 +08:00（窗内·OSLoop 哨兵触发轮）
 - **实搜面**（2 处实录·采时 2026-09-27 08:01-08:04 +08:00·UA=BigCompute-OSLoop·礼貌节流 3 次外部请求零登录墙零翻页）：
   - ①GitHub API search `q=tiktoken&sort=stars&order=desc&per_page=5`（total_count=730）→ 5 结果全录：openai/tiktoken（19,332★·MIT·pushed 2026-08-17·fast BPE tokeniser）/jimmc414/onefilellm（2,019★·MIT·网页仓库/论文聚合入 LLM 摄入件）/dqbd/tiktokenizer（1,697★·MIT·在线 token 演练场 web 件）/pkoukk/tiktoken-go（957★·MIT·Go 移植）/niieani/gpt-tokenizer（849★·MIT·JS 移植）
   - ②GitHub API search `q=douyin&sort=stars&order=desc&per_page=5`（total_count=8,902）→ 5 结果全录：yikart/AiToEarn（26,456★·MIT·多平台自动发布〔抖音/快手/小红书/视频号〕）/Evil0ctal/Douyin_TikTok_Download_API（20,344★·Apache-2.0·抖音/TikTok 数据采集+无水印下载自托管 API）/putyy/res-downloader（20,213★·Apache-2.0·视频号/小程序/抖音等资源下载）/JoeanAmier/TikTokDownloader（16,328★·GPL-3.0·抖音作品下载/数据采集）/dreammis/social-auto-upload（15,201★·MIT·自动化上传视频到抖音/小红书/视频号等）

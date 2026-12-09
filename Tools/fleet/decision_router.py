@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """decision_router.py - 分层决策的机器执行（2026-11-05）。
 
-法源：cph4/decision-chain.md §0（路由总表）/ §8（L0-L3 四层）/ 委托决策令 v2。
+法源：cph4/fleet/decision-chain.md §0（路由总表）/ §8（L0-L3 四层）/ 委托决策令 v2。
 机读口径：cph4/fleet/DECISION-LAYERS-v1.json。
 
 它解决的问题：此前所有问题只有两条路——落到主控，或者挂成"待 CEO"。实际上

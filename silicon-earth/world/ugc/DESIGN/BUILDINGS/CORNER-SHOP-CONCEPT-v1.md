@@ -7,7 +7,7 @@
 > **权威链（数值只从这些文件抄，不从本文发明）**
 > - `silicon-earth/CONTRACTS/art-world-v1.json`：55/25/0 正交、ortho13、dist44、96px/m、12m 块、0.25m 结构 / 0.125m 挂点 / 0.05m 标高、门 1.6×2.2m、路缘 0.15m、台阶容差 0.2m、世界朝向 0/90/180/270。
 > - `silicon-earth/world/ugc/style.json`：cameraDigest `sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a`、48–64 色角色 ×3–5 笔触档、单件 16–96 色、α 羽化 ≤2px、IoU ≥0.9、p95 自带光影 ≤0.3、≤4MB/件。
-> - `silicon-earth/WORLD-CLASS-BARS-v1.md` §3–§4：Work 不可变 / Placement 锁版 / Adoption 由世界写 effects；正交 55/25；50% 缩略可读；零假绿。
+> - `silicon-earth/docs/WORLD-CLASS-BARS-v1.md` §3–§4：Work 不可变 / Placement 锁版 / Adoption 由世界写 effects；正交 55/25；50% 缩略可读；零假绿。
 > - `REVISION-20261205/SCALE/Q1-CELSHADED-MATERIAL-BENCH.md`：AI 只交 albedo，depth/normal/ao/material/mask/emissive 程序化回写；材质分区与负面词分组。
 > - `silicon-earth/world/ugc/contracts/{ugc-package,placement,adoption}.schema.json`、`REVISION-20261205/W2-ADOPTION-CHAIN.md`、`ENGINE-INTERFACE.md`：采用链字段与五类几何 / 四类占用。
 >

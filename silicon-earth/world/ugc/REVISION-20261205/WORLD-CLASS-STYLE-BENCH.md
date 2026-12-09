@@ -1,7 +1,7 @@
 # W4 世界级美术标杆 · 可机检基准（2026-12-06）
 
 > 席位：W4 美术标杆席（job 16）。授权边界：**只研究与写报告**；本轮未改任何代码、工具、契约、`style.json` 或 `DECISIONS.md`。唯一写入文件 = 本件。
-> 正身：`silicon-earth/WORLD-CLASS-BARS-v1.md` §4；裁决链 `DECISIONS.md` D18/D22/D23/D24；风格正典 `silicon-earth/world/ugc/style.json`；翻案包 `REVISION-20261205/REVERSAL-D24-CAMERA-STYLE.md`。
+> 正身：`silicon-earth/docs/WORLD-CLASS-BARS-v1.md` §4；裁决链 `DECISIONS.md` D18/D22/D23/D24；风格正典 `silicon-earth/world/ugc/style.json`；翻案包 `REVISION-20261205/REVERSAL-D24-CAMERA-STYLE.md`。
 > 证据口径：`[既有]` = 仓内已落文档/JSON 的实测；`[新测]` = 本轮对既有产物做的只读测量（写了公式）；`[外部]` = 公开报道/访谈事实，只作参照不照搬；`[提案]` = 未标定、暂不进判决的门槛。
 
 ## 〇 一句话

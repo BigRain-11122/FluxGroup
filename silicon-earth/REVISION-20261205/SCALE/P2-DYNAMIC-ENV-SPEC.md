@@ -22,7 +22,7 @@
 | E6 | `silicon-earth/world/ugc/UGC-DYNAMIC-LIGHT-WEATHER-v1.md` | 24h/阴影/四季/天气的做法与落地顺序；albedo **绝不能烘影子**；雪靠朝向图盖白；雾靠深度图；雨靠 material 通道限定湿区 |
 | E7 | `silicon-earth/CONTRACTS/art-world-v1.json`、`DECISIONS.md` D18/D23/D24 | 定版 euler(55,25,0)、orthoSize13、distance44、46.2222×26 m、1u=1m、整数毫米、96 px/m、worldRotations 0/90/180/270、`requiresCameraDigest`；digest `sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a`；60°/yaw0 机位与 PPU192 已废止；D22/D25：世界数据单写者，禁止造 day-1 |
 | E8 | `silicon-earth/world/ugc/style.json` | 48–64 色角色、全局像素色 96–256、单件 16–96；`minIoU=0.90`、`maxBakedLightContrast=0.30`(p95)、`alphaFeatherMaxPx=2`、`maxAssetBytes=4194304`；albedo 不带光 |
-| E9 | `silicon-earth/WORLD-CLASS-BARS-v1.md` §4/§5 | 60fps 预算**必须有 Profiler 实测**，不靠估算；未测写 NOT_ASSESSED；albedo 不带光、cameraDigest 一致 |
+| E9 | `silicon-earth/docs/WORLD-CLASS-BARS-v1.md` §4/§5 | 60fps 预算**必须有 Profiler 实测**，不靠估算；未测写 NOT_ASSESSED；albedo 不带光、cameraDigest 一致 |
 | E10 | `silicon-earth/world/ugc/tuanjie/FluxStreet/Assets/Scenes/FluxStreet.unity` | `TimeOfDay` 节点已挂 3 预设（scene 中 `preset: 2` = night）；只有 1 个 `Global Light`、2 个 Point Light；无天气/季节组件 |
 | E11 | Unity 官方手册（已核对） | Global Light 2D **没有 Shadows 属性**（`2DLightProperties.html`）；ShadowCaster2D 的 Casting Option 为 Self Shadow / Cast Shadow / Cast and Self Shadow / None，默认 Cast Shadow；Target Sorting Layers 默认 Everything；Trim Edge 默认 0.2、Alpha Cutoff 默认 0.1（`ShadowCaster2D.html`）；必须先在 2D 灯上开 Shadows 才生效（`2DShadows.html`）；Composite Shadow Caster 2D 可合并多个投影体 |
 

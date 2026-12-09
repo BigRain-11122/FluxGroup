@@ -1,7 +1,7 @@
 # OH-20261208-cph4 技能库扩容调研（CEO 令「去 GitHub 找相关技能和专家智能体，建立最强大最全面的库」）
 
 > 窗：2026-12-08 11:3x–11:5x（北京时间）｜实搜面：GitHub Search API（search/repositories·sort=stars）+ raw.githubusercontent README/LICENSE 原文（core 端点限流 403，改 search + raw 交叉核对）｜四组并行 explore 代理｜全程只读，未采未装。
-> 判据：`cph4/oss-harvest.md` §四 五门（契合/反重复/许可/健康/成本安全）＋ `cph4/agents/GOVERNANCE.md`。stars/license 为 API/源页原值，**导入件许可须逐件复核**（导入件保留原许可，整仓许可≠每件许可）。
+> 判据：`cph4/fleet/oss-harvest.md` §四 五门（契合/反重复/许可/健康/成本安全）＋ `cph4/agents/GOVERNANCE.md`。stars/license 为 API/源页原值，**导入件许可须逐件复核**（导入件保留原许可，整仓许可≠每件许可）。
 
 ## 结论应用表（先读这张）
 

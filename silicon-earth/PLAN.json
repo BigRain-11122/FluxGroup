@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-12-02",
+  "updated": "2026-12-09",
   "supersedes": "1.0（按分区捆绑，一个 owner 拿 4-5 个模块，违背『一个 AI 负责一个模块』，作废）",
   "principle": "并行单位是模块：一模块一 owner 一写集。仓库已强制『同一路径只有一个写者』，实测写集零冲突，因此模块天然可并行；真正需要串行的只有『推进世界』这一个动作，不是模块开发。",
   "engine": {
@@ -16,25 +16,43 @@
     "in_flight_why": "同时在飞超过 4 个，验收与合并就会排队，等于假并行",
     "one_machine_serial": "同一台机器上多个模块必须串行，不得同时开工两个"
   },
+  "machine_fields": "online=网络在线（tailscale 可见）；available=今天能不能派卡（监听在不在、CEO 有没有停用）。在飞模块必须落在 available=true 的机器上；任何模块派给 available=false 的机器一律告警。",
   "machines": [
-    { "name": "公司生产力机", "node": "bm-a", "online": true, "evidence": "tailscale 100.110.185.62 在线", "constraint": "工作日白天让路 CEO，重活走 19:00 后与周末" },
-    { "name": "小钢炮", "node": "bm-b", "online": true, "evidence": "tailscale 100.82.175.0 在线", "constraint": "8G 显存，只做文本/工具类，不跑大模型" },
-    { "name": "传家宝", "node": "bm-c", "online": true, "evidence": "tailscale 100.123.74.104 active（relay sfo）", "constraint": "24G 内存，GPU 串行一次一张，内存 <8G 不派" },
-    { "name": "MacBook", "node": "bm-m-1", "online": true, "evidence": "tailscale 100.75.133.10 idle", "constraint": "只做文本/判据/账本，禁批量生成" },
-    { "name": "算力大脑", "node": "bm-d", "online": false, "evidence": "未入网（tailscale 无名册条目）", "constraint": "未装机未入网，排在上面的活一律挂起" }
+    { "name": "公司生产力机", "node": "bm-a", "online": true, "available": true, "state": "ACTIVE",
+      "checked": "2026-12-09",
+      "evidence": "2026-12-09 17:4x 本机实测：在线；engine 宿主，团结已装（唯一能开编辑器的机器）",
+      "constraint": "工作日白天 09:00-19:00 只接轻 CPU，重活走 19:00 后与周末" },
+    { "name": "传家宝", "node": "bm-c", "online": true, "available": false, "state": "FLEETLINK-DOWN",
+      "checked": "2026-12-09",
+      "evidence": "2026-12-09 17:4x 实测：tailscale 在线但 :8790/health 超时（无监听）→ 今天投不出卡；MACHINE-ROSTER 记 OFFLINE-FLAPPING（2026-11-18）",
+      "constraint": "恢复 FleetLink 后只接 2D 物料/截图/宣传图；GPU 串行一次一张；不得打包构建" },
+    { "name": "小钢炮", "node": "bm-b", "online": true, "available": false, "state": "PAUSED-BY-CEO",
+      "checked": "2026-12-09",
+      "evidence": "CEO 2026-11-14 令「小钢炮和算力都没开机 不用管」；2026-12-09 实测 tailscale 在线但 :8790 无监听",
+      "constraint": "不派卡、不报警、不计产能；工位=声音（8G 显存）" },
+    { "name": "MacBook", "node": "bm-m-1", "online": true, "available": false, "state": "ACTIVE-READONLY",
+      "checked": "2026-12-09",
+      "evidence": "2026-12-09 17:4x 实测：:8792 不可达；FleetLink 为 Windows-only 不支持 macOS；44 个 LaunchAgent 按 2026-11-15 令停用",
+      "constraint": "只做文本/判据/账本/调度，不写仓（enabled=false by design）" },
+    { "name": "算力大脑", "node": "bm-d", "online": false, "available": false, "state": "NOT-INSTALLED",
+      "checked": "2026-12-09",
+      "evidence": "未装机未入网（tailnet 无名册条目）；OS 未定（Ubuntu/Windows 二选一）",
+      "constraint": "未装机未入网，排在上面的活一律挂起" }
   ],
+  "dispatch_note": "2026-12-09 按 FLEET-PARALLEL-PLAN-20261209.md §5.2 与 §六.3 改派：19 个模块今天全部落在公司生产力机（小钢炮 CEO 停用、算力大脑未装机、传家宝 FleetLink 无监听、MacBook 不写仓）。G7（m-a1-tile）在传家宝 FleetLink 恢复后回传家宝；G5 四模块的判据可由 MacBook 只读出结论，写仓动作回本机。",
   "modules": [
     {
-      "id": "m-a4-engine", "lane": "D", "owner": "引擎席（本机主责·D16）", "machine": "公司生产力机",
+      "id": "m-a4-engine", "lane": "D", "owner": "引擎席（本机主责·D16/D17）", "machine": "公司生产力机",
       "state": "in_flight", "order": 1, "depends_on": [],
       "deliverable": "首街团结项目接入 m-f2-service 区域视图 v1",
       "acceptance": "显示真实日期、区域名和状态；拒绝损坏或未知版本输入；可重建 Windows 包"
     },
     {
-      "id": "m-a1-tile", "lane": "B", "owner": "表现席", "machine": "传家宝",
+      "id": "m-a1-tile", "lane": "B", "owner": "表现席", "machine": "公司生产力机",
       "state": "queued", "order": 2, "depends_on": ["m-a4-engine"],
       "deliverable": "第一块 12m tile 进工程：精灵图集 + .meta 导入设置（PPU 32、Point、无压缩、Pivot 左下）+ 规格",
-      "acceptance": "tile 在引擎里按 1:1 拼上不错位；两块相邻无接缝；SPEC 能指导第二个人复现"
+      "acceptance": "tile 在引擎里按 1:1 拼上不错位；两块相邻无接缝；SPEC 能指导第二个人复现",
+      "machine_note": "G7 资产块：传家宝 FleetLink 恢复后回传家宝（只做 2D 物料）"
     },
     {
       "id": "m-w2-clock", "lane": "A", "owner": "世界席", "machine": "公司生产力机",
@@ -43,27 +61,32 @@
       "acceptance": "validate 全绿；推进不重写同一天"
     },
     {
-      "id": "m-f4-qa", "lane": "E", "owner": "平台席", "machine": "MacBook",
+      "id": "m-f4-qa", "lane": "E", "owner": "平台席", "machine": "公司生产力机",
       "state": "queued", "order": 1, "depends_on": [],
       "deliverable": "负控自测：5 个坏样本必须逐个被 validate 拒绝（T01）",
-      "acceptance": "坏样本全拒 + 干净副本全过"
+      "acceptance": "坏样本全拒 + 干净副本全过",
+      "machine_note": "G5：判据可由 MacBook 只读出结论，写仓动作回本机"
     },
     {
-      "id": "m-b4-billing", "lane": "C", "owner": "生意席", "machine": "小钢炮",
+      "id": "m-b4-billing", "lane": "C", "owner": "生意席", "machine": "公司生产力机",
       "state": "queued", "order": 1, "depends_on": [],
       "deliverable": "「看免费、动收费」的分界线成文，接 BigDomain 三红线",
-      "acceptance": "能说清哪一类动作收钱、收多少、不收什么"
+      "acceptance": "能说清哪一类动作收钱、收多少、不收什么",
+      "machine_note": "G6：原派小钢炮（CEO 停用），临时改派本机"
     },
 
-    { "id": "m-a2-bake", "lane": "D", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 3, "depends_on": ["m-a4-engine", "m-a1-tile"],
+    { "id": "m-a2-bake", "lane": "D", "owner": "表现席", "machine": "公司生产力机", "state": "queued", "order": 3, "depends_on": ["m-a4-engine", "m-a1-tile"],
       "deliverable": "引擎内固定俯视相机烘焙：3D 单体 → 384×384 透明底精灵，写进工程 Assets/Art/Tiles",
-      "acceptance": "同一单体两次烘焙一致；引擎内导入后不糊边、不缩放失真" },
-    { "id": "m-a3-scene", "lane": "D", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 4, "depends_on": ["m-a1-tile", "m-a2-bake"],
+      "acceptance": "同一单体两次烘焙一致；引擎内导入后不糊边、不缩放失真",
+      "machine_note": "G1 引擎实操：engine 单实例，只能本机" },
+    { "id": "m-a3-scene", "lane": "D", "owner": "表现席", "machine": "公司生产力机", "state": "queued", "order": 4, "depends_on": ["m-a1-tile", "m-a2-bake"],
       "deliverable": "用 Tilemap 按 regions.json 拼出一块 4×4 地块，存为可运行场景",
-      "acceptance": "场景在引擎里能跑；换数据能重拼；拼装规则可复现" },
-    { "id": "m-v3-interact", "lane": "A", "owner": "表现席", "machine": "传家宝", "state": "queued", "order": 5, "depends_on": ["m-a3-scene"],
+      "acceptance": "场景在引擎里能跑；换数据能重拼；拼装规则可复现",
+      "machine_note": "G1 引擎实操：engine 单实例，只能本机" },
+    { "id": "m-v3-interact", "lane": "A", "owner": "表现席", "machine": "公司生产力机", "state": "queued", "order": 5, "depends_on": ["m-a3-scene"],
       "deliverable": "引擎内点开一个人，看到他的记忆链",
-      "acceptance": "点选命中正确个体，面板显示记忆条目与缺口" },
+      "acceptance": "点选命中正确个体，面板显示记忆条目与缺口",
+      "machine_note": "G3：原派传家宝（FleetLink 无监听），改派本机" },
 
     { "id": "m-p1-resident", "lane": "A", "owner": "人席", "machine": "公司生产力机", "state": "queued", "order": 2, "depends_on": ["m-w2-clock"],
       "deliverable": "接上 BigLife 的 census 户籍，让世界的居民与人口工厂造的人是同一批",
@@ -78,35 +101,41 @@
       "deliverable": "纪年：用一件大事给年代命名",
       "acceptance": "能给现有 686 条事件分出至少两个年代" },
 
-    { "id": "m-f1-contracts", "lane": "E", "owner": "集成席", "machine": "MacBook", "state": "queued", "order": 2, "depends_on": [],
+    { "id": "m-f1-contracts", "lane": "E", "owner": "集成席", "machine": "公司生产力机", "state": "queued", "order": 2, "depends_on": [],
       "deliverable": "契约版本管理与变更广播机制",
-      "acceptance": "改一次能说清谁受影响、要重跑什么" },
-    { "id": "m-f5-onboard", "lane": "E", "owner": "平台席", "machine": "MacBook", "state": "queued", "order": 3, "depends_on": [],
+      "acceptance": "改一次能说清谁受影响、要重跑什么",
+      "machine_note": "G5：判据可由 MacBook 只读出结论，写仓动作回本机" },
+    { "id": "m-f5-onboard", "lane": "E", "owner": "平台席", "machine": "公司生产力机", "state": "queued", "order": 3, "depends_on": [],
       "deliverable": "新 AI 30 分钟内能开工（本文件 + START-HERE + PLAN 对齐）",
-      "acceptance": "一个没读过任何文档的 AI，照 START-HERE 能跑通 claim" },
-    { "id": "m-f2-service", "lane": "E", "owner": "平台席", "machine": "MacBook", "state": "queued", "order": 4, "depends_on": ["m-w3-settle"],
+      "acceptance": "一个没读过任何文档的 AI，照 START-HERE 能跑通 claim",
+      "machine_note": "G5：判据可由 MacBook 只读出结论，写仓动作回本机" },
+    { "id": "m-f2-service", "lane": "E", "owner": "平台席", "machine": "公司生产力机", "state": "queued", "order": 4, "depends_on": ["m-w3-settle"],
       "deliverable": "向团结交付区域视图 v1 与可复现输入",
-      "acceptance": "真实导出可读取；隔离副本里的过期结算被拒绝；客户端接入后验收" },
+      "acceptance": "真实导出可读取；隔离副本里的过期结算被拒绝；客户端接入后验收",
+      "machine_note": "G5：判据可由 MacBook 只读出结论，写仓动作回本机" },
 
-    { "id": "m-b1-output", "lane": "A", "owner": "生意席", "machine": "小钢炮", "state": "queued", "order": 2, "depends_on": ["m-b4-billing"],
+    { "id": "m-b1-output", "lane": "A", "owner": "生意席", "machine": "公司生产力机", "state": "queued", "order": 2, "depends_on": ["m-b4-billing"],
       "deliverable": "第一条可发布的《今天发生了什么》",
-      "acceptance": "一条成文内容，能直接发" },
-    { "id": "m-b3-archive", "lane": "C", "owner": "生意席", "machine": "小钢炮", "state": "queued", "order": 3, "depends_on": [],
+      "acceptance": "一条成文内容，能直接发",
+      "machine_note": "G3：原派小钢炮（CEO 停用），临时改派本机" },
+    { "id": "m-b3-archive", "lane": "C", "owner": "生意席", "machine": "公司生产力机", "state": "queued", "order": 3, "depends_on": [],
       "deliverable": "存什么、怎么找得到的规则",
-      "acceptance": "存一条能按名字找回来" },
+      "acceptance": "存一条能按名字找回来",
+      "machine_note": "G6：原派小钢炮（CEO 停用），临时改派本机" },
 
-    { "id": "m-r1-intake", "lane": "B", "owner": "长线席", "machine": "算力大脑", "state": "blocked", "order": 1, "depends_on": [],
+    { "id": "m-r1-intake", "lane": "B", "owner": "长线席", "machine": "公司生产力机", "state": "queued", "order": 1, "depends_on": [],
       "deliverable": "现实素材入库格式", "acceptance": "手工录入一条走通",
-      "blocked_reason": "算力大脑未入网" },
-    { "id": "m-r2-translate", "lane": "A", "owner": "长线席", "machine": "算力大脑", "state": "blocked", "order": 2, "depends_on": [],
+      "machine_note": "G4：原派算力大脑（未装机）→ blocked；临时改派本机后解除 blocked" },
+    { "id": "m-r2-translate", "lane": "A", "owner": "长线席", "machine": "公司生产力机", "state": "queued", "order": 2, "depends_on": [],
       "deliverable": "20 条翻译对照规则", "acceptance": "20 条规则可批量跑",
-      "blocked_reason": "算力大脑未入网" }
+      "machine_note": "G4：原派算力大脑（未装机）→ blocked；临时改派本机后解除 blocked" }
   ],
   "critical_path": ["m-a4-engine", "m-a1-tile", "m-a2-bake", "m-a3-scene"],
   "rules": [
     "一个模块只有一个 owner，一个 owner 可以有多模块但必须串行（同机同人不并行）",
     "同时在飞（state=in_flight）不超过 4 个",
-    "在飞模块所在机器必须在线；离线/未入网的模块只能 queued 或 blocked",
+    "在飞模块所在机器必须 available（可派单）；派给 available=false 机器的模块一律告警",
+    "离线/未入网/CEO 停用的机器不派活：模块只能 queued 或改派到 available 的机器",
     "depends_on 未完成时不得进 in_flight",
     "写集冲突由 world_ops validate 与 plan_check 双查，冲突即停",
     "推进世界（engine/settle/derive）仍是单机单会话，与模块开发分开算"

@@ -12,7 +12,7 @@
   3 服务：Ollama 11434（可选）、网关 8792 令牌（可选）
   4 回执面：queue-receipts 可写
   5 资源：磁盘可用、内存可用（尽力）
-  6 规则：正典文件在（AI.md / docs/governance.md / cph4/cadence.md）
+  6 规则：正典文件在（AI.md / docs/governance.md / cph4/fleet/cadence.md）
 
 退出：0 全 PASS；1 有 WARN；2 有 FAIL。
 """

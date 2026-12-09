@@ -16,7 +16,7 @@ ROW = (
     "③**优先本地律不变**=同一件事本地能做且质量够 → 一律本地，禁为省事走云；"
     "④**单件 >500 积分确认闸仍在**（不属额度限制，是花费闸）——但不代签，需 CEO 亲批；"
     "⑤**每日任务数上限仍是平台硬限**（今日实测 100/100 已满，24:00 后恢复）；"
-    "⑥落件=docs/orders.md 本行 + cph4/token-economy.md §10.7 + fleet inbox 知会 | "
+    "⑥落件=docs/orders.md 本行 + cph4/fleet/token-economy.md §10.7 + fleet inbox 知会 | "
     "executed [via bm-a 交互窗] |\n"
 )
 

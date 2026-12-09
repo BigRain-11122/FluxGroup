@@ -3,7 +3,7 @@
   "name": "状态结算",
   "domain": "世界",
   "status": "usable",
-  "owner": "未指派",
+  "owner": "世界席",
   "duty": "从事件流回放，算出每块区域的 positivity 与状态；可随时重建",
   "inputs": "events.jsonl",
   "outputs": "state.json",

@@ -88,7 +88,7 @@ CEO 2026-11-05 原话：「优先本地算力互相赋能，其次云端算力�
 
 ## 八、分层决策与兜底（2026-11-05）
 
-法源=`cph4/decision-chain.md` §0 路由总表 + §8 四层结构 + 委托决策令 v2/v3；机读镜像=`cph4/fleet/DECISION-LAYERS-v1.json`；执行器=`Tools/fleet/decision_router.py`（主控脉阶段 `decision_router`）。
+法源=`cph4/fleet/decision-chain.md` §0 路由总表 + §8 四层结构 + 委托决策令 v2/v3；机读镜像=`cph4/fleet/DECISION-LAYERS-v1.json`；执行器=`Tools/fleet/decision_router.py`（主控脉阶段 `decision_router`）。
 
 | 层 | 决定什么 | 时限 | 到期兜底 |
 |---|---|---|---|

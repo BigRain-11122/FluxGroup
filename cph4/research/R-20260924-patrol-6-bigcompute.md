@@ -1,7 +1,7 @@
 # R-20260924-patrol-6-bigcompute — BigCompute（硅基算力）技术底层巡检报告
 
 - 巡检日期：2026-09-24（实测时点 13:48·开线首日=基线记录日）·巡检员：CPH4 Labs（授权=governance 铁律 6 例外②·只读巡检·只报告不修复）
-- 对象：compute/BigCompute（gitignored 子仓·rg --no-ignore/read_file 直读）·基准=cph4/venture.md SOP 九件+cph4/cadence.md 总账
+- 对象：compute/BigCompute（gitignored 子仓·rg --no-ignore/read_file 直读）·基准=cph4/fleet/venture.md SOP 九件+cph4/fleet/cadence.md 总账
 - 标记：[OK]=在位达标 / [WARN]=在位有偏差 / [MISS]=缺失 / ⬜=存疑待核 · 证据=实测（命令+文件+行号）
 
 ## §0 巡检卡
@@ -20,7 +20,7 @@
 2. risk-register R-03「波2 细目在飞」注记已被波②收官超越（台账 12:44 落盘先于蓝图波②批注）——今晚风险步 upkeep 应更新（行级追加纪律内动作）。
 3. OSLoop 首轮 err 面实录（logs/os-loop/round_20260924_123452.err）：project hook「cockpit-heartbeat」blocked until trusted+一次 API 503 重试。轮本身 exit=0（tokens: local=1 api=0 如实记·503 后本地兜底成立）·心跳由 iteration_loop.ps1 直写不受阻·观察今晚 22:43 排程轮复现性。
 4. 945e7ad「波⑦风控法务全景件补入库（漏加修正）」=定向 add（禁 add -A）已知失效模式·同窗自纠良性——建议轮收尾步加产出文件清单自检一句。
-5. cph4/fleet-allocations.md 无 BigCompute 行（计划态司·无独立机器·口径待 Phase 1 点火入账·暂不计缺）。
+5. cph4/fleet/fleet-allocations.md 无 BigCompute 行（计划态司·无独立机器·口径待 Phase 1 点火入账·暂不计缺）。
 6. 公测脱敏预留（详见 §8）：docs/plans/ 两件含全量定价架构与策略差异点——建议「私库转公开前置门」立法。
 
 **直优化候选**（今晚 22:43 首个排程轮轮内零成本顺手件）：T-01 回写 done+R-03 注记更新——两件均属 mandate 既有步（任务板消化步/风险步）·零新增件·轮预算内。
@@ -34,7 +34,7 @@
 ## §1 OS 循环健康
 
 - [OK] **任务实况**（Get-ScheduledTask/-Info 实测）：BigCompute-OSLoop State=Ready·触发器 StartBoundary=2026-09-24T22:43:00+08:00·DaysInterval=1·Enabled=True·LastRunTime=12:34:51·LastTaskResult=0·NextRunTime=今晚 22:43·NumberOfMissedRuns=0。注册实弹轮（首火）已毕 exit=0；**首个排程轮=今晚 22:43**（T-05 首 24h 回执窗今夜闭——BLUEPRINT 判据 1 已如实注记「24h 回执窗今夜闭」）。
-- [OK] **cadence 总账占位验证**（cph4/cadence.md）：§0 日轮族行「**BigCompute-OSLoop 22:43**（硅基算力计划态日轮：日清上报赶 23:00 截止+决策审核+调研消化+风险台账 upkeep）」在册+changelog 入账行在册；22:43 于日轮族（00:00/03:07/09:52/12:52/14:52/17:52）无同分钟冲突；计划态日频=10min 禁空转律口径在 changelog 自注。
+- [OK] **cadence 总账占位验证**（cph4/fleet/cadence.md）：§0 日轮族行「**BigCompute-OSLoop 22:43**（硅基算力计划态日轮：日清上报赶 23:00 截止+决策审核+调研消化+风险台账 upkeep）」在册+changelog 入账行在册；22:43 于日轮族（00:00/03:07/09:52/12:52/14:52/17:52）无同分钟冲突；计划态日频=10min 禁空转律口径在 changelog 自注。
 - [OK] **轮账本新鲜度**：state/rounds.log 唯一行=「2026-09-24 12:34 tokens: local=1 api=0 api_reason=- done: OSLoop 首火注册实弹轮——…」（12:41:07 落盘·与 mandate 收尾步格式逐字段一致）。
 - [OK] **tokens 标准行在位**：`tokens: local=1 api=0 api_reason=-` 标准三列在位（族律格式·与集团轮账本行兼容=BLUEPRINT §四注记）。
 - [OK] **心跳**：state/heartbeat.txt「2026-09-24 12:41:30 os-loop: round done exit=0」（51B）。
@@ -56,7 +56,7 @@
 - [OK] **身份面**：git 身份 junsheng.sun <junsheng.sun@unity.cn>（全局口径）·author date=committer date（945e7ad/b00b481/86c233a 实测一致·无 rebase 痕迹）。
 - 观察（E3-4）：945e7ad 漏加修正件=定向 add 纪律已知失效模式·同窗自纠。
 
-## §4 台账与决策轮（venture 司内九件逐件对账·基准=cph4/venture.md §1）
+## §4 台账与决策轮（venture 司内九件逐件对账·基准=cph4/fleet/venture.md §1）
 
 **三件在位性**：[OK] 令牌台账=orders/O-20260924-1243-bm-a.md（3,413B·五令指针+执行回执·公司令牌台账首件）；[OK] 任务板=tasks/TASKS.md（2,187B·T-01~08）；[OK] HQ-FEEDBACK.md（1,982B·日清首件 12:34 落：无 P0/P1+D-01/D-02 审核回执+P2 并发窗报备+T-05 留今晚）。
 

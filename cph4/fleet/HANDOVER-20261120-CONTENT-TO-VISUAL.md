@@ -141,7 +141,7 @@
 
 | 口径 | 正典（已有，勿重立） | 本令下的落点 |
 |---|---|---|
-| 各司其职 | `cph4/decision-chain.md` §6 月度使命复盘；`cph4/fleet/AUTONOMY-V3.md`；`STATIONS.json` 各席 allowed/forbidden | 本机停止一切内容生产（任务已 Disabled、PRODUCTS 支援位已摘）；内容线只有传家宝一个生产位 |
+| 各司其职 | `cph4/fleet/decision-chain.md` §6 月度使命复盘；`cph4/fleet/AUTONOMY-V3.md`；`STATIONS.json` 各席 allowed/forbidden | 本机停止一切内容生产（任务已 Disabled、PRODUCTS 支援位已摘）；内容线只有传家宝一个生产位 |
 | 本地闭环 | `cph4/fleet/LOCAL-CLOSURE-v1.md`（CEO 2026-11-11「每个机器都要本地闭环」）；`AUTONOMY-V3.md` §二 本地模型优先 | 谁的活谁跑完：产物 + 回执 + 台账都落在本机自己的分片；不代跑别家、不把活推回主控等命令 |
 | 主控与机队知情 | `MASTER-DUTIES-v3.json`（主控只做六件事）；`lanes/<node>.json` + heartbeat + `docs/orders.md` 令簿 | 本令已落 `orders.md` 并推到 origin；主控与四台机下一次 pull 即知情；机队只读，不需要挨个通知 |
 | 互相赋能 | `AUTONOMY-CONFIG.json`「优先本地算力互相赋能」；`decision-chain §6` 赋能对账（给谁什么/得谁什么） | 交接一律走 `HO-` 单与产物引用：传家宝缺资产要 bm-a 的字节，bm-a 缺画面要传家宝的产物，都不许替对方干活 |

@@ -1,6 +1,6 @@
 # OH-20261011-bigdomain — OSS 借力第六窗切片件（BigDomain）
 
-- **窗**：第六窗 2026-10-11 21:40 → 2026-10-14 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/oss-harvest.md）·交付 2026-10-10 ~23:2x +08:00（窗开前 ~22.3h 提前交付·R837 ~24.8h/R1131 ~26.8h 先例链带内侧偏近侧如实注·安全侧=72h 巡检线 10-11 08:36 与 10-11 03:07/15:07 双班值守扫之前全达·OH-20261008 件 mtime 10-08 08:36 起算 72h 线前置兑现）
+- **窗**：第六窗 2026-10-11 21:40 → 2026-10-14 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/fleet/oss-harvest.md）·交付 2026-10-10 ~23:2x +08:00（窗开前 ~22.3h 提前交付·R837 ~24.8h/R1131 ~26.8h 先例链带内侧偏近侧如实注·安全侧=72h 巡检线 10-11 08:36 与 10-11 03:07/15:07 双班值守扫之前全达·OH-20261008 件 mtime 10-08 08:36 起算 72h 线前置兑现）
 - **实搜面**（5 次外部请求全录·采时 2026-10-10 ~23:1x-23:2x +08:00·宿主只读通道零登录墙零翻页零密钥）：
   - ①search「y-py ypy-websocket python yjs CRDT collaborative server」→ 得 6 结果（PyPI ypy-websocket+GitHub Pages 文档+**y-crdt/pycrdt-websocket〔现役正身〕**+y-crdt/ypy-websocket〔前代〕+PyPI pycrdt-websocket+三方 Yjs/CRDT 实操文）——**关键发现=改名谱系**：本司在册指针记「y-py/ypy-websocket 族」（OH-20261008 §五 评估闭注记）→ 搜索面直证该族已改名 **y-py→pycrdt、ypy-websocket→pycrdt-websocket**（同 org y-crdt·同作者 David Brochart）=候选按正身采
   - ②api.github.com/repos/y-crdt/pycrdt 元数据直采（A 级全字段：description=CRDTs based on Yrs·license spdx_id=MIT·stars=208·forks=39·open_issues=27·pushed_at=2026-10-05T21:50:28Z〔采时 5 日内〕·updated_at=2026-10-05·created_at=2023-09-20·archived=false·disabled=false·default_branch=main·topics=crdt/python/yjs）

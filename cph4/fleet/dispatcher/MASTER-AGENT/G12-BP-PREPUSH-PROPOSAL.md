@@ -13,7 +13,7 @@
 ## 二、为什么（危害序）
 
 - 三次丢行案（10-09 吞暂存/10-11 clobber-1365/10-14 陈旧树回退）全部发生在 push 侧——pre-push 钩子=把反转闸从「窗口自觉跑」升「不跑就推不出去」。
-- 禁 force-push 已在 cph4/versioning.md 成法——branch protection 把这条法从文档面升到 GitHub 平台机核面。
+- 禁 force-push 已在 cph4/fleet/versioning.md 成法——branch protection 把这条法从文档面升到 GitHub 平台机核面。
 - 受保护件哈希锚基线已就位（Tools/protected-hash-registry.json·18 件·2026-10-14 22:38 基线）——pre-push=执法层第三道闸（蓝图 §九 哈希锚的机核出口）。
 
 ## 三、命令级实施稿（同意后执行）
@@ -69,7 +69,7 @@ bm-b/bm-c：git pull（.githooks 随 git 到位）→ `git config core.hooksPath
 1. 首版只护集团总控+九产品仓；嵌套产品内仓（BM 车道等）按需后续扩。
 2. pre-push 每次多 ~1-3 秒（python 启动×2）——多窗热推期可接受（这两道闸本就该每次跑）。
 3. dynamic 两件（硅基生命元宇宙.html/-data.js 每 5min 再生）哈希报告不拦——真闸待 generate.ps1 织入「每次生成留哈希档」（MiniGame 车道后续件·已在注册表 meta 注记）。
-4. 三机均有 python；未来新机 onboarding 加一行 hooksPath 检查（cph4/onboarding.md 后续并档）。
+4. 三机均有 python；未来新机 onboarding 加一行 hooksPath 检查（cph4/fleet/onboarding.md 后续并档）。
 5. 钩子只拦「历史增行消失」与「无令受保护件漂移」两类已知事故面·其余推流照常——不为拦截而拦截。
 
 ## 五、同意面

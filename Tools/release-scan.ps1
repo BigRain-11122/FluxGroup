@@ -1,4 +1,4 @@
-# release-scan.ps1 - Release-Gate scanner (cph4/release-gate.md gate 2).
+# release-scan.ps1 - Release-Gate scanner (cph4/fleet/release-gate.md gate 2).
 # Scans a packaged tree (or exported image layer dir) for the SEVEN BANNED
 # faces + secret patterns + local path leaks. Whitelist packaging is gate 1;
 # this is the independent machine check (gate 2) - FAIL blocks release.

@@ -13,7 +13,7 @@
     【一、先读正典，不许凭记忆】
     1. AI.md（组织与机队分工）
     2. docs/governance.md（治理：单写手、诚实律、E 级错误）
-    3. cph4/cadence.md（周期总账：什么任务多久跑一次）
+    3. cph4/fleet/cadence.md（周期总账：什么任务多久跑一次）
     4. cph4/fleet/WORK-RULES.jsonl（本机可接的活）
     5. 本机角色：bm-a 中枢+装配/开发（白天让路 CEO 办公）/ bm-b 声音与回测 /
        bm-c 出图与渲染 / bm-d 大脑（35B）/ bm-m 主控调度（macOS）

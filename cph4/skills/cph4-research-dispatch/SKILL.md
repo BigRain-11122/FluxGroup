@@ -5,7 +5,7 @@ description: CPH4 Labs 调研派工纪律 (P-65 research law execution). Use whe
 
 # CPH4 Research Dispatch（调研派工纪律）
 
-集团正典=`cph4/research-protocol.md`（P-65·行程标准+结论应用律）——本技能=其执行纪律。R- 件骨架模板见 [references/r-file-template.md](references/r-file-template.md)。
+集团正典=`cph4/fleet/research-protocol.md`（P-65·行程标准+结论应用律）——本技能=其执行纪律。R- 件骨架模板见 [references/r-file-template.md](references/r-file-template.md)。
 
 ## 一、派工前（立项三问·无消费方不出发）
 

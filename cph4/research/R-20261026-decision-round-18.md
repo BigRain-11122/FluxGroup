@@ -15,7 +15,7 @@
 | gaming/MiniGame | 仓根 HQ-FEEDBACK.md 仍不存在（第 3 次） | 已 escalated（D-20261026-14①，A/B 待 CEO）；不重复派单 |
 | gaming/FluxVerse | 反馈面末笔 10-20；STATUS.md 缺失 | 停用态 D-20261020-07 维持；10-27 00:00 落一行现状 |
 | docs/orders.md | 末行=2026-10-26 09:30 巡检批 PT-20261026-01/02/03（dispatched） | 本班处置 PT-01/PT-03 |
-| cph4/evolution-ledger.md | 10-25 R5 提案批：P-2026-10-25-02/06/07/08 等已由 D-20261025-09/10/11/13、D-20261024-13 路由；无 10-26 新增 open 提案 | 无新 T1 自决件 |
+| cph4/fleet/evolution-ledger.md | 10-25 R5 提案批：P-2026-10-25-02/06/07/08 等已由 D-20261025-09/10/11/13、D-20261024-13 路由；无 10-26 新增 open 提案 | 无新 T1 自决件 |
 | decisions overruled/escalated 复扫 | overruled=0；escalated=1（MiniGame D-14，待 CEO） | 无昨日驳回再报请件 |
 
 ## 二、四项拍板依据

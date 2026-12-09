@@ -1,6 +1,6 @@
 # R-20260926-decision-round-5 · 决策轮 2026-09-26 午班（12:00·P-77 双班第二班）收取与拍板底稿
 
-- **法源**：cph4/decision.md 章程（CEO 令 09-24 ~11:00）+委托决策令 v2（T0/T1 默认科学自决·例外两类呈 CEO）。
+- **法源**：cph4/fleet/decision.md 章程（CEO 令 09-24 ~11:00）+委托决策令 v2（T0/T1 默认科学自决·例外两类呈 CEO）。
 - **收取面**：七反馈面（BigMoney F-20260926-01~04/BigLife F-BL01~04/FluxVerse F-20260926-01~05/BigStream F-20260925-01 闭/BigCompute 日清 09-25 22:44/BigDomain R157-158 已收/MiniGame 临时面 AI反馈队列 open 件=司域有主）+集团问题面（orders 未 executed 行/ledger open 提案/夜轮 09-26 03:07 点名）+昨日 overruled 再报请件=**0**（09-25/09-26 批零驳回·台账复核）。
 - **夜轮移交 5 件**：FluxVerse F-01~04（F-04=P-39 三选一请裁）+BigLife BL04（alive-city 待复核）——全过闸；另收夜班呈请裁量件（影子读提速）。
 

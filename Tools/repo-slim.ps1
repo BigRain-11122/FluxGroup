@@ -1,5 +1,5 @@
 ﻿# repo-slim.ps1 - FluxGroup git repo bloat sentinel + the ONLY sanctioned packer (daily 09:03)
-# CEO order 2026-10-19 "file library bloat" - law = cph4/resource-chain.md SS11.10
+# CEO order 2026-10-19 "file library bloat" - law = cph4/fleet/resource-chain.md SS11.10
 # gc.auto=0 BY DESIGN (multi-window conflict avoidance) - this task is the single packer.
 # Chain: schtasks(S4U+VBS) -> Tools/InvisibleRunner.vbs -> this script.
 # Modes: default = pack + report; -ReportOnly = report only.

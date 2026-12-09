@@ -467,6 +467,6 @@ D26 的几十万 CCU 与 95% 好评是**新北极星，不是当前承诺**；D2
 5. `silicon-earth/DESIGN/SILICON-WORLD-ENTRY-v1.md` — §二–§五 第一屏/一个人/三动作/回访；§六–§七 宏大三来源与五门槛；§八 验收；§九–§十 明确不做与 v0.2 关系；§十一 原型已实装三样。
 6. `silicon-earth/world/ugc/REVISION-20261205/W1-WORLD-CORE.md` — §1 三动作与四条腿；§2 day573 原字节与重放闸；§3 新增测试；§4 真命令与红灯；§5 边界。
 7. `silicon-earth/world/ugc/REVISION-20261205/W2-ADOPTION-CHAIN.md` — §0 结论速览；§1 写集与产物；§2 关键设计（digest / 真数据边界 / 评审≠采用）；§3 实跑输出；§4 未验收边界；§5 写集合规。
-8. `silicon-earth/WORLD-CLASS-BARS-v1.md` — §0 总门槛；§1 世界内核；§2 玩家参与与回访；§3 UGC 三分；§9 节奏与停线条件。
+8. `silicon-earth/docs/WORLD-CLASS-BARS-v1.md` — §0 总门槛；§1 世界内核；§2 玩家参与与回访；§3 UGC 三分；§9 节奏与停线条件。
 
 > 本件所有 `[INFERRED]` 与 `[NEEDS CEO]` 条目均不进入正典；要升格须逐条带上上述引用并获得明确裁决。

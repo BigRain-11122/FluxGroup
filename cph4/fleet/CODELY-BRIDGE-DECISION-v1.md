@@ -10,7 +10,7 @@
 3. 参数面：`--approval-mode`、`--agent`、`--skills`、`--allowed-mcp-server-names`、`--path-policy`、`--no-auto-edit-memory`、`--experimental-acp`、`codely serve web-ui`（ACP over WebSocket）。
 4. 已配 4 MCP、4 builtin agents、`~/.codely-cli/skills/` 集团技能副本。
 5. Windows 机队早有同型玩法：`Tools/patrol-runner.ps1`、`proxy-event-carrier.ps1` 用 `codely.exe -p "<prompt>" --approval-mode yolo` + 单飞锁 + 40min kill + `PATROL_DONE` 断言。
-6. 本机已有 1 个 GUI 侧 `codely-binary` 活体；`cph4/token-economy.md` §223 帽值=每机云端会话 ≤2。
+6. 本机已有 1 个 GUI 侧 `codely-binary` 活体；`cph4/fleet/token-economy.md` §223 帽值=每机云端会话 ≤2。
 
 ## 二、决策（三条路径取 A+B 混合）
 
@@ -66,7 +66,7 @@
 ### 7.1 纠错：上一轮把「闸门文件改名」误当成「法条失效」
 
 1. v1 依据 `CLOUD-OFF-LOCAL-ONLY-v1.md.disabled-20261023-2358` 判定云道令已停用，进而认为按需点火不冲突。此判断不成立。
-2. 正典 `cph4/token-economy.md` 抬头 **T0 仍在生效**：§十.1 六类例外面白名单全部冻结，唯一合法例外=CEO 亲批+留痕；其中第 2 类正是「**交互会话本体 = codely 云端会话（§3.5 豁免位承继·含 CEO 直令执行窗内的会话与子代理）**」。§10.6 另记「有人投诉我的用量了」。
+2. 正典 `cph4/fleet/token-economy.md` 抬头 **T0 仍在生效**：§十.1 六类例外面白名单全部冻结，唯一合法例外=CEO 亲批+留痕；其中第 2 类正是「**交互会话本体 = codely 云端会话（§3.5 豁免位承继·含 CEO 直令执行窗内的会话与子代理）**」。§10.6 另记「有人投诉我的用量了」。
 3. 权威口径文件被改名，但法条抬头未改，全仓检索不到 2026-10-23 解禁令的书面证据 → **制度冲突，只能呈 CEO 裁决，不由 AI 自选有利解释**。
 4. 因此上一轮 3 次 `codely -p` 云端调用（约 108k prompt token）**不能据 v1 判为合规**，本节如实改判为「已发生、待裁」。
 
@@ -123,7 +123,7 @@
 
 ### 8.2 不另立正典（反重复）
 
-1. 既有 `cph4/local-first.md` 的 L1/L2/L3 阶梯继续有效；本令只在其上补 L0，并把 L3 收敛为「公司 Codely + 最后手段」。
+1. 既有 `cph4/fleet/local-first.md` 的 L1/L2/L3 阶梯继续有效；本令只在其上补 L0，并把 L3 收敛为「公司 Codely + 最后手段」。
 2. 机器面唯一正身 = `cph4/fleet/LOCAL-MODEL-POLICY.json` 的 **`routing` 段**（append，未改 `duties` / 阈值 / 评测集，`model_radar.py` 不受影响）。
 3. 桥接器只读该段，**不自行立阈值**（沿用 model_radar 的教训：同一事实只在一处立判据）。
 

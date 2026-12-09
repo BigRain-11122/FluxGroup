@@ -1,13 +1,139 @@
 {
-  "generated_by": "silicon-earth/tools/module_map.py 的单一真源约定",
+  "generated_by": "silicon-earth/tools/module_map.py --write",
   "source": "silicon-earth/modules/*/module.json",
-  "note": "2026-12-09 由 module.json 重新生成；旧的 engine/SiliconEarth 影子路径已废弃",
+  "generated_at": "2026-12-09 19:35:57",
+  "note": "派生件，禁止手改：改 module.json 后重跑 --write。features=模块写集；shared=只集成席改的共享段（模块 writes 优先于 shared）。",
+  "shared_owner": "集成席",
+  "shared": [
+    {
+      "path": "CONTRACTS/",
+      "owner": "集成席"
+    },
+    {
+      "path": "tools/",
+      "owner": "集成席"
+    },
+    {
+      "path": "PLAN.json",
+      "owner": "集成席"
+    },
+    {
+      "path": "PLAN-QUEUE.json",
+      "owner": "集成席"
+    },
+    {
+      "path": "OWNERS-world.json",
+      "owner": "集成席"
+    },
+    {
+      "path": "ARCHITECTURE-MODULES-v1.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "PARALLEL.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "CONCURRENCY.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "CHARTER.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "DECISIONS.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "DECISION-LOG.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "ROADMAP.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "BACKLOG.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "DOMAINS.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "GOVERNANCE-7X24-v1.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "WORLD-CLASS-BARS-v1.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "README.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "STATUS.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "HANDOFF.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "TASK-AUDIT-20261206.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "ENVIRONMENT-IMPLEMENTATION-20261207.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "DECOPYRIGHT-RECEIPT-20261208.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "FLEET-PARALLEL-PLAN-20261209.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "WEEKEND-20261206.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "WEEKEND-RUNBOOK.md",
+      "owner": "集成席"
+    },
+    {
+      "path": "weekend.cmd",
+      "owner": "集成席"
+    },
+    {
+      "path": "weekend-hidden.vbs",
+      "owner": "集成席"
+    },
+    {
+      "path": "run.cmd",
+      "owner": "集成席"
+    },
+    {
+      "path": "loopguard.cmd",
+      "owner": "集成席"
+    },
+    {
+      "path": "loopguard-hidden.vbs",
+      "owner": "集成席"
+    }
+  ],
   "features": [
     {
       "module": "m-a1-tile",
       "layer": "L3",
+      "layer_name": "内容生产",
       "owner": "表现席",
       "writes": [
+        "modules/m-a1-tile/",
         "modules/m-a1-tile/data/",
         "modules/m-a1-tile/src/",
         "engine/Assets/Art/"
@@ -16,8 +142,10 @@
     {
       "module": "m-a2-bake",
       "layer": "L3",
+      "layer_name": "内容生产",
       "owner": "表现席",
       "writes": [
+        "modules/m-a2-bake/",
         "modules/m-a2-bake/src/",
         "modules/m-a2-bake/pipeline/"
       ]
@@ -25,8 +153,10 @@
     {
       "module": "m-a3-scene",
       "layer": "L4",
+      "layer_name": "世界装配",
       "owner": "表现席",
       "writes": [
+        "modules/m-a3-scene/",
         "modules/m-a3-scene/src/",
         "modules/m-a3-scene/out/"
       ]
@@ -34,14 +164,21 @@
     {
       "module": "m-a4-engine",
       "layer": "L4",
+      "layer_name": "世界装配",
       "owner": "引擎席（本机主责·D16/D17）",
       "writes": [
-        "engine/Assets/_Core/",
+        "modules/m-a4-engine/",
+        "engine/Assets/Scripts/",
         "engine/Assets/Scenes/",
         "engine/Assets/Editor/",
         "engine/Assets/RegionView/",
+        "engine/Assets/Settings/",
+        "engine/Assets/SiliconToon/",
+        "engine/Assets/SiliconWeather/",
+        "engine/Assets/StreamingAssets/",
         "engine/Assets/UGC/",
         "engine/Assets/UGC.meta",
+        "engine/Assets/_TerrainAutoUpgrade/",
         "engine/Packages/",
         "engine/ProjectSettings/",
         "engine/OWNERS.json",
@@ -54,8 +191,10 @@
     {
       "module": "m-b1-output",
       "layer": "L6",
-      "owner": "未指派",
+      "layer_name": "商业",
+      "owner": "生意席",
       "writes": [
+        "modules/m-b1-output/",
         "modules/m-b1-output/make.py",
         "modules/m-b1-output/check.py",
         "modules/m-b1-output/chronicle.py",
@@ -68,30 +207,40 @@
     {
       "module": "m-b3-archive",
       "layer": "L6",
+      "layer_name": "商业",
       "owner": "生意席",
       "writes": [
+        "modules/m-b3-archive/",
         "modules/m-b3-archive/data/"
       ]
     },
     {
       "module": "m-b4-billing",
       "layer": "L6",
-      "owner": "商业席",
+      "layer_name": "商业",
+      "owner": "生意席",
       "writes": [
+        "modules/m-b4-billing/",
         "modules/m-b4-billing/data/"
       ]
     },
     {
       "module": "m-f1-contracts",
       "layer": "L0",
-      "owner": "未指派",
-      "writes": []
+      "layer_name": "契约层",
+      "owner": "集成席",
+      "writes": [
+        "modules/m-f1-contracts/",
+        "silicon-earth/CONTRACTS/"
+      ]
     },
     {
       "module": "m-f2-service",
       "layer": "L5",
+      "layer_name": "服务与验收",
       "owner": "平台席",
       "writes": [
+        "modules/m-f2-service/",
         "modules/m-f2-service/src/",
         "modules/m-f2-service/MODULE.md"
       ]
@@ -99,15 +248,18 @@
     {
       "module": "m-f4-qa",
       "layer": "L5",
-      "owner": "未指派",
+      "layer_name": "服务与验收",
+      "owner": "平台席",
       "writes": [
+        "modules/m-f4-qa/",
         "tools/world_ops.py"
       ]
     },
     {
       "module": "m-f5-onboard",
       "layer": "L5",
-      "owner": "未指派",
+      "layer_name": "服务与验收",
+      "owner": "平台席",
       "writes": [
         "START-HERE.md",
         "MODULES.md",
@@ -120,7 +272,8 @@
     {
       "module": "m-p1-resident",
       "layer": "L2",
-      "owner": "未指派",
+      "layer_name": "居民与交互",
+      "owner": "人席",
       "writes": [
         "modules/m-p1-resident/data/people.json",
         "modules/m-p1-resident/data/regions/",
@@ -146,16 +299,20 @@
     {
       "module": "m-r1-intake",
       "layer": "L3",
-      "owner": "未指派",
+      "layer_name": "内容生产",
+      "owner": "长线席",
       "writes": [
+        "modules/m-r1-intake/",
         "modules/m-r1-intake/data/raw.jsonl"
       ]
     },
     {
       "module": "m-r2-translate",
       "layer": "L3",
-      "owner": "未指派",
+      "layer_name": "内容生产",
+      "owner": "长线席",
       "writes": [
+        "modules/m-r2-translate/",
         "modules/m-r2-translate/data/rules.json",
         "modules/m-r2-translate/data/lexicon.json",
         "modules/m-r2-translate/src/",
@@ -167,8 +324,10 @@
     {
       "module": "m-v3-interact",
       "layer": "L2",
-      "owner": "未指派",
+      "layer_name": "居民与交互",
+      "owner": "表现席",
       "writes": [
+        "modules/m-v3-interact/",
         "modules/m-v3-interact/show.py",
         "modules/m-v3-interact/build_people.py",
         "modules/m-v3-interact/check.py",
@@ -182,15 +341,18 @@
     {
       "module": "m-w1-regions",
       "layer": "L1",
-      "owner": "未指派",
+      "layer_name": "世界内核",
+      "owner": "世界席",
       "writes": [
+        "modules/m-w1-regions/",
         "modules/m-w1-regions/data/regions.json"
       ]
     },
     {
       "module": "m-w2-clock",
       "layer": "L1",
-      "owner": "未指派",
+      "layer_name": "世界内核",
+      "owner": "世界席",
       "writes": [
         "modules/m-w2-clock/data/time.json",
         "modules/m-w2-clock/data/events.jsonl",
@@ -203,8 +365,10 @@
     {
       "module": "m-w3-settle",
       "layer": "L1",
-      "owner": "未指派",
+      "layer_name": "世界内核",
+      "owner": "世界席",
       "writes": [
+        "modules/m-w3-settle/",
         "modules/m-w3-settle/data/state.json",
         "modules/m-w3-settle/settle.py",
         "modules/m-w3-settle/supply.py",
@@ -215,8 +379,10 @@
     {
       "module": "m-w4-history",
       "layer": "L1",
+      "layer_name": "世界内核",
       "owner": "世界席",
       "writes": [
+        "modules/m-w4-history/",
         "modules/m-w4-history/data/history.json"
       ]
     }

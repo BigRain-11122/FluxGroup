@@ -48,7 +48,7 @@
 
 | # | 级 | 断点 | 修复与证据 |
 |---|---|---|---|
-| 1 | P1 | **D-34 外审节奏持久化未落地**（专家会话沙箱不能注册计划任务·进程未留存已被诚实撤回；不落地=量化外审长假断线） | 任务 **FluxGroup-QuantAuditProbe** 注册毕（10min :x1 车道·InvisibleRunner.vbs 静默包装·单轮实测 12s 三探针绿·点火 LastResult=0·台账 3→4 行）+规格偏离两处如实记（:x4 车道被占改 :x1〔防冲突律〕；pwsh→powershell.exe+裸 Hidden 违静默律升格 VBS〔09-29 判例〕）+产物脏树面同治（两追踪件 untrack+deliverable-metrics 补 ignore——10min 重写追踪件=永久脏树）·详=cph4/cadence.md changelog 09-30 |
+| 1 | P1 | **D-34 外审节奏持久化未落地**（专家会话沙箱不能注册计划任务·进程未留存已被诚实撤回；不落地=量化外审长假断线） | 任务 **FluxGroup-QuantAuditProbe** 注册毕（10min :x1 车道·InvisibleRunner.vbs 静默包装·单轮实测 12s 三探针绿·点火 LastResult=0·台账 3→4 行）+规格偏离两处如实记（:x4 车道被占改 :x1〔防冲突律〕；pwsh→powershell.exe+裸 Hidden 违静默律升格 VBS〔09-29 判例〕）+产物脏树面同治（两追踪件 untrack+deliverable-metrics 补 ignore——10min 重写追踪件=永久脏树）·详=cph4/fleet/cadence.md changelog 09-30 |
 | 2 | P1 | **BigLife-OSLoop 夜轮误启违冻**（15:07 班已误启 5min 回滚一次；根因=夜轮 prompt 关键任务清单仍列 BigLife-OSLoop「Disabled=重建/启用」+task-health KnownDisabled 未登记→夜班必复发） | **根修**：night-round-prompt.txt 抽验清单加 BigLife-OSLoop 例外条款（CEO 09-30 13:38 强冻令 48h·复启归决策轮·夜轮禁代启）+task-health.ps1 KnownDisabled 登记+新任务入抽验清单——双闸防复发 |
 | 3 | P0-呈报 | **Windows 更新自动重启=长假自转最大单点**（全任务 Interactive+无自动登录：更新在活动时段外 01:00–10:00 可自动重启→无人登录→循环全停最长 8 天；本机 09-29 15:33 刚重启过=风险实证非理论） | 集团侧无管理员权不可静默修（UAC 弹窗=违反静默律）→**入 orders 物理件区⑧**：出发前 30 秒「设置→Windows 更新→暂停 ≥1 周」或管理员 reg add NoAutoRebootWithLoggedOnUsers（机器保持登录态=双保险）；bm-b/bm-c 同类风险归 P-2026-09-29-10 窗并报 |
 | 4 | 文档 | 审计章程宣传面>实际面（「外部审查轮换轮」定时任务从未存在·22:17/06:17/14:17 三班实际靠会话手跑，今日 06:17/14:17 已缺席） | 未擅建 AI 语义审查自动化；量化面已由 #1 机器探针补位；AI 语义审查班次长假无 CEO 派驻=自然停摆（值守轮按 O-032 监管针点名）——**呈委员会长假后裁**：章程勘正 or CPH4 建机器探针版轮换（诚实律：本条如实记为「未修复·已呈报」） |

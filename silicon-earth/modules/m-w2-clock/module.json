@@ -3,7 +3,7 @@
   "name": "时间与推进",
   "domain": "世界",
   "status": "usable",
-  "owner": "未指派",
+  "owner": "世界席",
   "duty": "一天一拍、逐日推进、落盘状态；世界不为访客暂停",
   "inputs": "M1 数据",
   "outputs": "state.json / events.jsonl",
@@ -20,7 +20,11 @@
     "modules/m-w2-clock/data/events.jsonl",
     "modules/m-w2-clock/engine.py",
     "modules/m-w2-clock/intervene.py",
+    "modules/m-w2-clock/tools/",
     "modules/m-w2-clock/MODULE.md",
+    "modules/m-w2-clock/FACTION-MATRIX.md",
+    "modules/m-w2-clock/docs/",
+    "modules/m-w2-clock/module.json",
     "modules/m-w2-clock/tests/"
   ],
   "slices": [
@@ -29,7 +33,8 @@
       "name": "推进内核",
       "paths": [
         "modules/m-w2-clock/engine.py",
-        "modules/m-w2-clock/intervene.py"
+        "modules/m-w2-clock/intervene.py",
+        "modules/m-w2-clock/tools/"
       ]
     },
     {
@@ -48,9 +53,12 @@
     },
     {
       "id": "docs",
-      "name": "模块文档",
+      "name": "模块文档与声明",
       "paths": [
-        "modules/m-w2-clock/MODULE.md"
+        "modules/m-w2-clock/MODULE.md",
+        "modules/m-w2-clock/FACTION-MATRIX.md",
+        "modules/m-w2-clock/docs/",
+        "modules/m-w2-clock/module.json"
       ]
     }
   ],

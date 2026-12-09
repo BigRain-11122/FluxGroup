@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """cangku_radar.py — 自媒体域仓库雷达（匿名 GitHub Search API）。
 
-口径：cangku/RADAR.md（承继 FluxGroup/cph4/github-radar.md）。
+口径：cangku/RADAR.md（承继 FluxGroup/cph4/fleet/github-radar.md）。
 产出：cangku/inbox/radar-YYYYMMDD-HHMM.json + cangku/logs/radar-YYYYMMDD.log
 
 用法：

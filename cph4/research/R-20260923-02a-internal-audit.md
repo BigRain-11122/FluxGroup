@@ -8,14 +8,14 @@
 | chars | est tok | 文件 | chars | est tok | 文件 |
 |---|---|---|---|---|---|
 | 35,765 | 25,036 | CODELY.md（根记忆·49 条·**自动注入**） | 3,889 | 2,722 | cph4/README.md |
-| 13,949 | 9,764 | docs/orders.md | 3,874 | 2,712 | cph4/retention.md |
-| 13,243 | 9,270 | cph4/evolution-ledger.md | 3,667 | 2,567 | AI.md |
+| 13,949 | 9,764 | docs/orders.md | 3,874 | 2,712 | cph4/fleet/retention.md |
+| 13,243 | 9,270 | cph4/fleet/evolution-ledger.md | 3,667 | 2,567 | AI.md |
 | 12,210 | 8,547 | docs/governance.md | 3,491 | 2,444 | RULES.md |
-| 3,055 | 2,139 | BRAND.md | 2,884→* | 2,016 | cph4/evolution.md |
+| 3,055 | 2,139 | BRAND.md | 2,884→* | 2,016 | cph4/fleet/evolution.md |
 | 2,862 | 2,003 | docs/architecture.md | 2,508 | 1,756 | gaming/README.md |
-| 2,446 | 1,712 | cph4/onboarding.md | 2,208 | 1,546 | README.md |
-| 1,779 | 1,245 | cph4/fleet-allocations.md | 1,690 | 1,183 | cph4/scheduling.md |
-| 1,464 | 1,025 | cph4/local-first.md | 其余 4 件 | ≈3,866 | quant/media/domain 线 README |
+| 2,446 | 1,712 | cph4/fleet/onboarding.md | 2,208 | 1,546 | README.md |
+| 1,779 | 1,245 | cph4/fleet/fleet-allocations.md | 1,690 | 1,183 | cph4/fleet/scheduling.md |
+| 1,464 | 1,025 | cph4/fleet/local-first.md | 其余 4 件 | ≈3,866 | quant/media/domain 线 README |
 
 ## §2 记忆面 10 文件实测（178,887 chars ≈ **12.5 万 token**——比治理面更重）
 

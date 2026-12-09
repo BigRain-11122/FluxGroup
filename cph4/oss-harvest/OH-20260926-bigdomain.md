@@ -1,6 +1,6 @@
 # OH-20260926-bigdomain — OSS 借力首窗切片件（BigDomain）
 
-- **窗**：首窗 2026-09-26 21:40 → 2026-09-29 21:40（P-2026-09-26-08·正典=cph4/oss-harvest.md v1.0·T2 否决窗至 10-03）·交付 2026-09-26 ~22:10 +08:00（窗内提前 ~71h）
+- **窗**：首窗 2026-09-26 21:40 → 2026-09-29 21:40（P-2026-09-26-08·正典=cph4/fleet/oss-harvest.md v1.0·T2 否决窗至 10-03）·交付 2026-09-26 ~22:10 +08:00（窗内提前 ~71h）
 - **实搜面**（2 处实录·采时 2026-09-26 ~22:06 +08:00·UA=BigDomain-OSLoop·礼貌节流 3 次外部请求零登录墙）：
   - ①GitHub API search `q=invisible-watermark&sort=stars&per_page=5` → 5 结果全录：guofei9987/blind_watermark（14793★）/wiltodelta/remove-ai-watermarks（5681★）/ShieldMnt/invisible-watermark（1982★·2023-09 停更）/guofei9987/text_blind_watermark（1959★）/fire-keeper/BlindWatermark（1679★·GPL-3.0）
   - ②GitHub API search `q=wechat+pay+python&sort=stars&per_page=5` → **死面如实记录**：top5 全为无关污染结果（政治敏感件×3+组织主页+fork）·支付 SDK 线不硬闯留下窗直查

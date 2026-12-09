@@ -6,7 +6,7 @@
 #   window were delivered only by the 10-min pull cadence (or manual pokes).
 # Changes:
 #   1. dual row format: bullet `- **P-2026-...` AND legacy table `| P-2026-...`.
-#   2. dual ledger scan: cph4/evolution-ledger.md P- rows PLUS docs/orders.md
+#   2. dual ledger scan: cph4/fleet/evolution-ledger.md P- rows PLUS docs/orders.md
 #      registry CEO rows (rows without a P- twin never woke before).
 #   3. SET cursor (the v1.2.2-noted "v1.3 candidate"): state = set of seen row keys;
 #      every tick rescans the WHOLE files and wakes only keys absent from the set.

@@ -1,6 +1,6 @@
 # R-20260927-decision-round-6 — 决策轮抽验录+收取面底账（2026-09-27 00:00 批）
 
-> 溯源：cph4/decision.md 章程（CEO 令 2026-09-24 ~11:00）·本件=decisions.md D-20260927-01~05 依据面。调研纪律=P-65：本批问题全数仓内实证可决（无外部不确定项）·零 web 检索面=如实记。
+> 溯源：cph4/fleet/decision.md 章程（CEO 令 2026-09-24 ~11:00）·本件=decisions.md D-20260927-01~05 依据面。调研纪律=P-65：本批问题全数仓内实证可决（无外部不确定项）·零 web 检索面=如实记。
 
 ## 一、收取面（09-26 晚批 23:00 截止线）
 
@@ -25,7 +25,7 @@
 - 09:52 令牌→12:06 起跑（2h14m）+22:49 令→23:39 起跑（≈50min）=两连超 30min ack 窗；根因=日轮司（22:43 单班）无 10min 轮族感知面+集团哨兵唤醒目标=OS 循环任务面。加轮（12:43）+自建 hash 扫描哨兵=结构性解；CEO 直令 P-2026-09-26-02「16h 空档」感知面同向。
 
 ### §2.4 BigDomain OSS 落位（F-R318 三选一）
-- 正典 cph4/oss-harvest.md v1.0 台账位=cph4/oss-harvest/OH-<YYYYMMDD>-<实体slug>.md（集团仓路径·值守轮 72h 新鲜度扫描执法面）——①镜像路径=扫描面失焦+台账面分裂·②HQ 代建=每窗人工中转带宽·③=正典既定设计（三司实践在案）。采③+精确口径（限目录+append+收账归收取轮）。
+- 正典 cph4/fleet/oss-harvest.md v1.0 台账位=cph4/oss-harvest/OH-<YYYYMMDD>-<实体slug>.md（集团仓路径·值守轮 72h 新鲜度扫描执法面）——①镜像路径=扫描面失焦+台账面分裂·②HQ 代建=每窗人工中转带宽·③=正典既定设计（三司实践在案）。采③+精确口径（限目录+append+收账归收取轮）。
 
 ### §2.5 BigMoney F-06 复审锚
 - post_review git_log_file 锚热票面：bm-a R256 depth-5 一犯+bm-b r264 depth-30 二犯（progress 每轮追加的 CEO 票 ~11 轮挤出 depth 窗）→复审假红 ✗✗；BigMoney 已自纠改锚稳定产物件。集团法条化候选=「复审/核对类检查禁锚热追加票面任何 depth」→09-17 周轮立法流程（非决策轮权限·decision.md §5 分工）。
@@ -43,7 +43,7 @@
 
 ## 四、本轮产出清单（定向 add）
 
-docs/decisions.md（D-20260927-01~05 五行+D-20260926-09 行注记）｜cph4/evolution-ledger.md（P-2026-09-26-05 勘正）｜cph4/cadence.md（日轮族双行+changelog）｜cph4/local-llm-pipeline.md（bigstream 勘正两处）｜cph4/oss-harvest/OH-20260926-{biglife,bigstream,fluxverse}.md（收账）｜本件。
+docs/decisions.md（D-20260927-01~05 五行+D-20260926-09 行注记）｜cph4/fleet/evolution-ledger.md（P-2026-09-26-05 勘正）｜cph4/fleet/cadence.md（日轮族双行+changelog）｜cph4/fleet/local-llm-pipeline.md（bigstream 勘正两处）｜cph4/oss-harvest/OH-20260926-{biglife,bigstream,fluxverse}.md（收账）｜本件。
 
 ## 五、结论应用表（P-65 强制）
 

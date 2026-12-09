@@ -17,7 +17,7 @@
 | **指挥链族**（2026-10-14 主AGENT+巡视舰队批入账·O-20261014-1210/1745/2250） | **CEO-PROXY 8 班 durable cron**（`43 2,5,8,12,15,18,21,23`·codely 会话 cron 7 天物理到期→班内步8 自检重建·08:43 晨检全雷达/21:43 死线/23:43 夜移交）｜**记忆周审 21:47 durable cron**（C-20261014-01·阈值触发自动瘦身）｜**HQ-CEOProxyEventCarrier PT15M**（L0 旗+NJ 扫描→无头事件班·夜窗红旗响应 ≤15min·10-14 23:41 实证 7min）｜**HQ-MA-ProxyProbe PT1H**（席静死三探·监控者有监控）｜**bm-a-CoderServe PT10M**（35B :8090 看门狗·PID 锁+路径闸）｜**HQ-Patrol-<域>×10 PT30M**（十域巡视席=Biggame/BigMoney/BigStream/BigLife/BigDomain/BigCompute/FluxVerse/BigHouse/CPH4/Group·零 token 传感+域章程旗班+日 digest 本地 35B） | 10min-3h | CEO 命令发布+科学巡视+域级专业巡检+L1 常驻保障 | 静默律 VBS+班前锁+防抖+同签+日帽+snooze 负反馈+传感复用律+外置 config（patrol-fleet-config.json·含 digest_only 假旗豁免型） |
 | **日轮族** | **决策轮 00:00+12:00 双班**（23:00 上报截止）｜**值守轮 03:07+15:07 双班**（原夜轮·四器审计+熔断自愈+SLA 扫描）｜MiniGameRadarTick 09:52｜PolicyTick 12:52｜GateTick 14:52｜AuditTick 17:52｜**BigCompute-OSLoop 22:43**（硅基算力计划态日轮：日清上报赶 23:00 截止+决策审核+调研消化+风险台账 upkeep·**CEO 令面由哨兵即时唤醒**）｜**BigCompute-OSLoop-PM 12:43**（09-27 决策轮 D-20260927-02 入账·日双轮=R-25 ack 超窗结构性解·首跑 09-27 12:43）｜**BigCompute-OrderSentinel 15min tick**（同批入账·hash 扫集团 orders/decisions 空窗即唤·静默=日轮司 30min ack 达标路径自建·只唤本司任务） | 每日 | 拍板/自反应/巡检/门禁/审计/商业化迭代 | 单轮预算 15-25min+超时优雅收尾 |
 | **周轮族** | MiniGameHousekeeping 日 07:17｜RadarDeepTick 日 08:52｜**集团进化轮 日 09:17**｜**FluxGroup-PatrolRound 周一 09:23**（CEO 令 09-25 巡检机制·9 实体周巡+整改派单闭环·正典=docs/audit-charter.md Part B·host=C 机〔认领面戳记 .codely-cli/patrol/patrol-stamp.json<20h 即跳·他机可接管〕·手动加开=Start-ScheduledTask 随时） | 周日 | 清理批/深扫/立法四步+考核面/**集团巡检** | 轮首脏退避+法熵审视（季）+巡检戳记认领（F-09） |
-| **三日轮族**（2026-09-26 CEO 开源借力令新增） | **开源收获轮（每 72h·滚动窗）**：九实体每窗 ≥1 收获切片（开源能力/系统/插件/模型·三律=契合/不重复造轮/科学使用·五门评估·落点强制）——无中央计划任务·各实体 OS 循环自领执行·**值守轮 72h 新鲜度扫描执法**（cph4\oss-harvest\OH-*.md 最新件超窗=夜报点名·首窗 09-29 21:40 前免点名）；正典=`cph4/oss-harvest.md`·台账=cph4/oss-harvest/·CEO 令源=P-2026-09-26-08；与 P-2026-09-26-01 技能令/P-17 模型矩阵/P-19 本地管线咬合禁双轨 | 每 72h | **开源借力·工作流迭代** | 诚实律零发现合法（实搜面实录）+许可门+禁登录墙翻越 |
+| **三日轮族**（2026-09-26 CEO 开源借力令新增） | **开源收获轮（每 72h·滚动窗）**：九实体每窗 ≥1 收获切片（开源能力/系统/插件/模型·三律=契合/不重复造轮/科学使用·五门评估·落点强制）——无中央计划任务·各实体 OS 循环自领执行·**值守轮 72h 新鲜度扫描执法**（cph4\oss-harvest\OH-*.md 最新件超窗=夜报点名·首窗 09-29 21:40 前免点名）；正典=`cph4/fleet/oss-harvest.md`·台账=cph4/oss-harvest/·CEO 令源=P-2026-09-26-08；与 P-2026-09-26-01 技能令/P-17 模型矩阵/P-19 本地管线咬合禁双轨 | 每 72h | **开源借力·工作流迭代** | 诚实律零发现合法（实搜面实录）+许可门+禁登录墙翻越 |
 | **登录/常驻族** | MiniGameOllamaServe（登录）｜MiniGamePopupWitness（登录常驻·弹窗见证） | 登录 | 本地模型服务/弹窗证据 | GPU/RAM 纪律 fleet §10 |
 | **停用族（设计内态）** | MiniGameDailyDigest（U166 暂停·禁自愈 Enable）｜MoneyAutoGuardian（转办停用）｜GimmeAll-AutoSentinel｜CarGZH ×9（**CEO 个人域任务·非集团面·2026-09-20 起停用·未经令不动**）｜**2026-09-28 10:0x 批量停用实录（as-found·在册无令→D-20260928-01 代决复启）**：HQ 四轮族（EvolutionTick/NightRound/DecisionRound/OrderSentinel）+MiniGame 主族 15 件+FluxVerse 双件+BigDomain/BigLife/BigStream OSLoop+FluxBoardAuto≈30 件同窗 Disabled（LastRun 聚 10:03-10:12）·Bigmoney 双循环/BigCompute 三件/BigLife-PoolGenLoop 照常在役·FleetLivenessWatch 本机任务已不存在·**19:3x 处置**：25 件复启（Enable 25/25 零失败）+留停 4 件（FluxVerse 双件=停更换向令〔其司新 mandate 归位自启〕+GimmeAll=停用族在册+IntradayMarks=交易休市态） | — | — | E3 噪音豁免律：预期内态禁反复修 |
 
@@ -105,7 +105,7 @@
 ```
 CEO 一句话令（任意会话/任意机器）
  ⓪ 发布台  CEO 总调度代理席（承接窗当窗转可执行单：@机名+lane+回执窗+验收物——CEO 不必自拟单；无令时段 8 班/日自主巡班保运转）
- ①登记   docs/orders.md O-行（唯一审计面）+ cph4/evolution-ledger.md P-行（唤醒面·必带 @司 标签+P0/P1/T0/T1 级）
+ ①登记   docs/orders.md O-行（唯一审计面）+ cph4/fleet/evolution-ledger.md P-行（唤醒面·必带 @司 标签+P0/P1/T0/T1 级）
  ②上链   commit+push 总控仓（HOT 指令面·交互窗小步快提交律）
  ③分发   OrderSentinel v1.3（2min·bm-a·双台账集游标）扫新行——
           ├ 本机：唤醒 @司 对应 OS 循环（立即起跑·Disabled=CEO 强冻面跳过）
@@ -117,7 +117,7 @@ CEO 一句话令（任意会话/任意机器）
 【上行反馈】HQ-FEEDBACK 常设面+E0 三通道（台账红线行/邮件直投/S0 红灯带）+上行借道律（E0/E1 直书 ledger P0/P1 行→哨兵 ≤2-4min 进决策链）
 ```
 
-- **分工路由（「根据分工」的机制落位）**：@司 标签=路由键→`Tools/order-sentinel-map.json` v2（@司→{机→任务}双层表）+`cph4/resource-chain.md` §八 机×司分工矩阵——落 @司 即落机落任务，禁模糊派发；**全线令正法=落账行带 @八线（或 @六司/@全体）广播键**=哨兵唤醒全部司循环；会话类承接面（@CPH4/@HQ）=无任务可唤醒=人工即时律面。
+- **分工路由（「根据分工」的机制落位）**：@司 标签=路由键→`Tools/order-sentinel-map.json` v2（@司→{机→任务}双层表）+`cph4/fleet/resource-chain.md` §八 机×司分工矩阵——落 @司 即落机落任务，禁模糊派发；**全线令正法=落账行带 @八线（或 @六司/@全体）广播键**=哨兵唤醒全部司循环；会话类承接面（@CPH4/@HQ）=无任务可唤醒=人工即时律面。
 - **速度分层锚（governance §0 八原则4）**：秒（poke）/2min（哨兵）/10min（轮）/双班（值守·常务）——各归其道，秒级通道=本链主径、10min 轮=兜底非主径。
 - **v1.3 盲区根治档**（10-09 取证：哨兵 09-29 18:56 后失明 10 天——ledger 行改条目式致正则恒零匹配+纯 O- 行从不扫描+广播键空值+跨机任务通道未接线；修法五件详见 C-20261009-04-bill.md）。
 
@@ -129,7 +129,7 @@ CEO 一句话令（任意会话/任意机器）
 - 2026-09-24: **BigDomain-OSLoop 入账**（10min 车道 :x4·全面开工令 front①·宿主引导批）：待机司 BigDomain 首个执行宿主——骨架六件=domain/BigDomain/src/os/（结构承 BigStream OSLoop 引用·其业务零复制·commit bdd8dde）；mandate=P-47 业务 API 五件规格先行+P-32 两步+P-35/36 层位声明首轮落；单实例锁 15min+静默 VBS（集团 Tools/InvisibleRunner.vbs 引用不复制）+轮账本 tokens 行全承族律；注册器=src/os/register_loop_task.ps1（异机部署=bootstrap 按其自件层引用）。
 - 2026-09-24: **§7 命令流转频率律 v2+分钟哨兵族+日轮双班**（CEO 流转提速令 ~21:35「重新设定命令流转的速度和频率…我感觉现在流转的太慢了」·ledger P-77·T1 否决窗至 10-02）：流转时限表 v2（令流感知 ≤10min→≤2-4min·跨司 ack 48h→≤30min·Git 轮首 pull/轮末 push 双向 ≤10min）+**FluxGroup-OrderSentinel 2min 哨兵**（P0/P1/T0/T1 转办行→唤醒目标司 OS 循环·wake-once+单实例锁+静默+ASCII 匹配·T2/P2 不唤醒·只读台账不越机）+值守轮 03:07/15:07 双班+决策轮 00:00/12:00 双班（同任务双触发器·报告标签改「值守轮」）+哨兵边界四条（分机不越机/T2 不唤醒/会话类人工面/入 task-health 必存集）；governance §6.9 同步收紧。
 - 2026-09-25: **FluxGroup-FleetLivenessWatch 入账**（CEO 令 U205 机队信息通畅律·小时族 5min 车道）：心跳分级+无静默掉线注记（patrol-ledger PT OPEN 行联动·光板离线清零）+本机信息链自愈（F-08 边界·仅 EngineTick/CockpitBeat/CeoDeskServer）+alerts 120min 限流触发巡检；正典=docs/fleet-liveness-charter.md；复用 fleet-audit/task-health/patrol-ledger 零新采集（防重复律 #1）；看门器自身入 task-health 五信号面；A/B 机采纳窗=下一巡检轮前（charter §6 机器对称律）。
-- 2026-09-26: **四环周期律入账**（CEO 令 ~22:5x「设置周期性的反思，自我进化，自我批评，自我迭代」·evolution.md §8·梳理报告=docs/audits/top-rules-review-2026-09-26.md·**零新增 OS 任务全挂既有车道**）：反思环=值守轮双班反思步（cph4/reflection-journal.md·night-round-prompt 已接线）｜批评环=周进化轮日 09:17 五议程升格（承诺对账/规则缺陷批评点名到法条/法熵周检/迭代提案/方向对账·evolution-tick-prompt 已接线）｜进化环=月首个周日使命复盘（assessment §6 承继）+M5 治理日（复盘安灯节+机制健康四问+记忆热冷）｜迭代环=季末宪法审（T0-T3 全量+U188 季度重跑+废止清单）；首环=今夜 03:07 首反思步+明日 09:17 首批评轮。
+- 2026-09-26: **四环周期律入账**（CEO 令 ~22:5x「设置周期性的反思，自我进化，自我批评，自我迭代」·evolution.md §8·梳理报告=docs/audits/top-rules-review-2026-09-26.md·**零新增 OS 任务全挂既有车道**）：反思环=值守轮双班反思步（cph4/fleet/reflection-journal.md·night-round-prompt 已接线）｜批评环=周进化轮日 09:17 五议程升格（承诺对账/规则缺陷批评点名到法条/法熵周检/迭代提案/方向对账·evolution-tick-prompt 已接线）｜进化环=月首个周日使命复盘（assessment §6 承继）+M5 治理日（复盘安灯节+机制健康四问+记忆热冷）｜迭代环=季末宪法审（T0-T3 全量+U188 季度重跑+废止清单）；首环=今夜 03:07 首反思步+明日 09:17 首批评轮。
 
 - 2026-09-27: **BigCompute-OSLoop-PM 12:43 + BigCompute-OrderSentinel 15min 入账**（决策轮 D-20260927-02·BC-F-20260926-01 P2 提案+O-20260926-2253 ④节奏面·T2 否决窗 7 天）：日双轮（22:43+12:43）禁 16h+ 空档合规化+自建哨兵 hash 扫描（集团 OrderSentinel 唤 10min 轮族·日轮司感知慢道=R-25 两连超窗根因·本件=结构性解）；schtasks 双任务 Ready 实测（决策轮独立抽验 R-20260927-decision-round-6 §2.3）。
 
@@ -158,7 +158,7 @@ CEO 一句话令（任意会话/任意机器）
 
 > 令源：CEO 2026-11-09「管理体系沿用之前的设定」。本段把主控机新增/变更的自动化登记进这本总账
 > （不改治理架构、不新立台账）；owner 均为 bm-m，产物路径可核。
-> 失败分级按 cph4/errors.md：脉/同步类 E1，自愈类 E2，假绿类 E1，升级件走 NEED-JUDGMENT。
+> 失败分级按 cph4/fleet/errors.md：脉/同步类 E1，自愈类 E2，假绿类 E1，升级件走 NEED-JUDGMENT。
 > 变更等级 T2（AI 可决 + 7 天否决窗）；CEO 一句话可退回。
 
 | 任务 | 周期 | 治理角色 | 产物 | 失败处置 |

@@ -4,7 +4,7 @@
 只读不写。退出码：0 全绿；1 有告警；2 有错误（必须修）。
 
 与 v1 的区别：v1 把多个模块捆成"分区"共用一个 owner，违背"一模块一 owner"；
-v2 改为模块级，新增"在飞上限"与"机器必须在线"两条硬约束。
+v2 改为模块级，新增"在飞上限"与"机器必须可派单"两条硬约束。
 
 校验项：
   1. PLAN 覆盖且只覆盖 modules/m-*/ 实际存在的模块
@@ -12,9 +12,10 @@ v2 改为模块级，新增"在飞上限"与"机器必须在线"两条硬约束�
   3. 退役模块 owner 必须空、不得声明 writes；在役模块必须有 owner 与 machine
   4. 任意两个在役模块的写集不得相交（一个路径只能有一个写者）
   5. 在飞（in_flight）数量不得超过 limits.in_flight_max
-  6. 在飞模块所在机器必须 online
+  6. 在飞模块所在机器必须 available（可派单；老数据无 available 时回退 online）
   7. 同一台机器不得同时有两个在飞模块
   8. depends_on 必须存在、无环；在飞的模块其依赖必须已 usable/stable 或已退役
+  9. 任何在役模块派给 available=false 的机器 → 告警（今天投不出卡）
 
 用法：python tools/plan_check.py
 """
@@ -73,8 +74,45 @@ def has_cycle(nodes, deps):
     return False
 
 
+def machine_available(m):
+    """available 优先；老数据没有 available 字段时回退 online。"""
+    if m is None:
+        return False
+    if 'available' in m:
+        return bool(m.get('available'))
+    return bool(m.get('online'))
+
+
+def flying_machine_errors(flying, machines):
+    """在飞模块的机器约束：机器必须可派单 + 同机不得两个在飞。"""
+    errs = []
+    by_machine = {}
+    for mid, r in flying:
+        mname = r.get('machine')
+        by_machine.setdefault(mname, []).append(mid)
+        m = machines.get(mname)
+        if m is not None and not machine_available(m):
+            errs.append('在飞模块 %s 所在机器不可派单（available=false）：%s' % (mid, mname))
+    for mname, mids in by_machine.items():
+        if len(mids) > 1:
+            errs.append('同一台机器同时有多个在飞模块：%s -> %s' % (mname, mids))
+    return errs
+
+
+def unavailable_warns(rows, machines):
+    """在役模块派给不可派单机器 → 告警（不拦，但必须有人看见）。"""
+    out = []
+    for mid, r in rows.items():
+        if r.get('retired') or r.get('state') == 'retired':
+            continue
+        m = machines.get(r.get('machine'))
+        if m is not None and not machine_available(m):
+            out.append('%s 派给不可派单的机器 %s（今天投不出卡）' % (mid, r.get('machine')))
+    return out
+
+
 def selftest():
-    """纯逻辑负控：路径重叠 2 条 + 依赖环 2 条。"""
+    """纯逻辑负控：路径重叠 2 条 + 依赖环 2 条 + 机器可派单 8 条。"""
     ok = True
     def expect(n, c):
         nonlocal ok
@@ -84,7 +122,20 @@ def selftest():
     expect("父子路径应重叠", overlap("a", "a/b"))
     expect("兄弟路径不应重叠", not overlap("a", "b"))
     expect("依赖环必红", has_cycle(["a", "b"], {"a": ["b"], "b": ["a"]}))
-    expect("无环应通过", not has_cycle(["a", "b"], {"a": ["b"], "b": []}))
+    expect("无环应通过", not has_cycle(["a", "b"], {"a": [], "b": []}))
+    expect("available=false 判不可派单", not machine_available({"online": True, "available": False}))
+    expect("缺 available 回退 online", machine_available({"online": True}))
+    expect("online=false 判不可派单", not machine_available({"online": False}))
+    expect("在飞落在不可派单机器必红",
+           bool(flying_machine_errors([("m1", {"machine": "X"})], {"X": {"online": True, "available": False}})))
+    expect("在飞落在可派单机器应过",
+           not flying_machine_errors([("m1", {"machine": "X"})], {"X": {"online": True, "available": True}}))
+    expect("同机两个在飞必红",
+           bool(flying_machine_errors([("m1", {"machine": "X"}), ("m2", {"machine": "X"})], {"X": {"available": True}})))
+    expect("派给不可派单机器必告警",
+           bool(unavailable_warns({"m1": {"machine": "X", "state": "queued"}}, {"X": {"available": False}})))
+    expect("退役模块不告警",
+           not unavailable_warns({"m1": {"machine": "X", "state": "retired"}}, {"X": {"available": False}}))
     print("SELFTEST " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 2
 
@@ -155,16 +206,10 @@ def main():
     flying = [(mid, r) for mid, r in live if r.get('state') == 'in_flight']
     if len(flying) > limit:
         errors.append('在飞模块 %d 个，超过上限 %d' % (len(flying), limit))
-    by_machine = {}
-    for mid, r in flying:
-        mname = r.get('machine')
-        by_machine.setdefault(mname, []).append(mid)
-        m = machines.get(mname)
-        if m and not m.get('online'):
-            errors.append('在飞模块 %s 所在机器离线：%s' % (mid, mname))
-    for mname, mids in by_machine.items():
-        if len(mids) > 1:
-            errors.append('同一台机器同时有多个在飞模块：%s -> %s' % (mname, mids))
+    errors.extend(flying_machine_errors(flying, machines))
+
+    # 9 派给不可派单机器 → 告警
+    warns.extend(unavailable_warns(seen, machines))
 
     # 8 依赖
     deps = {mid: list(r.get('depends_on') or []) for mid, r in seen.items()}

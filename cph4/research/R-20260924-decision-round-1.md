@@ -1,4 +1,4 @@
-# R-20260924-decision-round-1 — 集团决策轮首轮底稿（2026-09-24·cph4/decision.md 章程）
+# R-20260924-decision-round-1 — 集团决策轮首轮底稿（2026-09-24·cph4/fleet/decision.md 章程）
 
 > 决策轮首轮调研底稿：批次清单/关键外部调研/机制包映射/回执抽验/未拍板留痕。拍板结果唯一落点=docs/decisions.md D-20260924-01~07。
 

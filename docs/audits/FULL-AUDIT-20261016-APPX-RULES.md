@@ -44,8 +44,8 @@
 
 | 规则名 | 载体文件 | 来源 | 执法机制 | 状态 |
 |---|---|---|---|---|
-| 决策链路由总表+回执 SLA+7 天回访 | cph4/decision-chain.md §一 | CEO 令 09-24「统一梳理决策链条」 | 决策轮双班（cph4/decision-round-prompt.txt·00:00/12:00） | 现行 |
-| 委员会章程（七席/触发八判据/4-7、5-7 记名投票） | cph4/council.md v2.3 | CEO 令 09-27 成立+09-29 常设化（C-20260929-03） | Tools/council_vote.py（记票·--major/--round·8 场景自测）+决策轮 mandate | 现行·有机制 |
+| 决策链路由总表+回执 SLA+7 天回访 | cph4/fleet/decision-chain.md §一 | CEO 令 09-24「统一梳理决策链条」 | 决策轮双班（cph4/decision-round-prompt.txt·00:00/12:00） | 现行 |
+| 委员会章程（七席/触发八判据/4-7、5-7 记名投票） | cph4/fleet/council.md v2.3 | CEO 令 09-27 成立+09-29 常设化（C-20260929-03） | Tools/council_vote.py（记票·--major/--round·8 场景自测）+决策轮 mandate | 现行·有机制 |
 | 否决窗制度 | 曾遍布 council/governance/token-economy 等 | 2026-10-11 CEO 直令「我不会后悔，不要立这个」（D-20261012-02） | 已废止正典化（council §一.5/§三⑧/§七.1 等 6 处勘注）；token-economy §八 v2.2 段已就地修订——但 memory.md 头注「T2+否决窗 7 天」（L4）、versioning §4.2 等散件头部仍有未勘注残留 | **废止（头部残留待清）** |
 | 常设运转（复盘四问+自迭代闭环） | council §一.5.3/4 | CEO 令 09-29 | decision-round-prompt ⑤复盘步+reflection-journal.md 委员会班次行（单写者=当班常务轮） | 现行·有机制 |
 | 顶级专家强度五律+挂席专家+利益申报回避 | council §二.5/§二.6/§四.6 | CEO 令 10-08（C-20261008-02/03） | 秘书处打回（人执）+席7 审视+月度 KPI 面板（入 M5） | 现行·人执为主 |
@@ -78,8 +78,8 @@
 | 本地算力主供+云端必要闸+产线探针律 | resource-chain §九 | CEO 令 10-07（C-20261007-02） | attribution 台账（C-20261001-01 硬律）+30 天本地可达性验证单——台账纪律 | 现行 |
 | 机队同构三层律+heartbeat 维度清单 v1 | resource-chain §二.10 | CEO 令 10-07（C-20261007-04 D2） | fleet-audit 消费方按清单读+巡检同构合规判据——纸面判据+probe | 现行·半机制 |
 | 云道并发帽 v1.0 | token-economy §10.6 | CEO 令 10-15（C-20261015-03） | 三司 spawn 闸 preflight（bm-c=quant/bigmoney 仓 Tools/spawn_gate.ps1 回执 PASS·bm-b 逾期 5h39m 记档）+codely_live_count 观察哨 | 现行·落位中（回访 10-17） |
-| 新机接入三层模型 | cph4/onboarding.md | CEO 令 09-23 | Tools/bootstrap-machine.ps1（六相幂等）+Tools/InvisibleRunner.vbs | 现行·有机制 |
-| 服务器律 v2（必要性闸/入册制） | cph4/server-governance.md | CEO 令 09-24（废零服务器死命令） | 服务器入册表（§〇.2）——登记纪律·无核 | 现行·纸面 |
+| 新机接入三层模型 | cph4/fleet/onboarding.md | CEO 令 09-23 | Tools/bootstrap-machine.ps1（六相幂等）+Tools/InvisibleRunner.vbs | 现行·有机制 |
+| 服务器律 v2（必要性闸/入册制） | cph4/fleet/server-governance.md | CEO 令 09-24（废零服务器死命令） | 服务器入册表（§〇.2）——登记纪律·无核 | 现行·纸面 |
 
 ### 块 4｜token 经济与记忆
 
@@ -117,14 +117,14 @@
 | 自审工具面 | audit-charter Part C | governance §10 | Tools/selfaudit.ps1（docs/audits/selfaudit-report.md 底稿） | 现行·有机制 |
 | 外审前置与验收六律（附录 A） | audit-charter 附录 A | D-20260930-26 | 三面自检项（外审/patrol/自审提示词内嵌）——纸面纪律 | 现行·纸面 |
 | 量化外审问责面+引用禁令（附录 B） | audit-charter 附录 B | CEO 令 09-30「当好外部专家」 | Tools/quant-audit-probe.ps1（+v2/quant-audit-cadence.ps1/quant-nav-recompute.ps1/quant-oversight-digest.ps1 族）——周轮重跑·月轮独立重算 | 现行·有机制 |
-| 集团审计部（八面内容矩阵） | cph4/audit-office.md v1.0 | CEO 令 09-24 ~21:55 | Tools/audit-sentinel.ps1（L1 三探针·值守轮代跑·D-20260930-34 修窗对齐） | 现行·有机制（**law-registry 未登记=孤儿 D-2**） |
+| 集团审计部（八面内容矩阵） | cph4/fleet/audit-office.md v1.0 | CEO 令 09-24 ~21:55 | Tools/audit-sentinel.ps1（L1 三探针·值守轮代跑·D-20260930-34 修窗对齐） | 现行·有机制（**law-registry 未登记=孤儿 D-2**） |
 | 值守轮（四器审计+催办+自愈+回执核销） | AI.md §3+cph4/night-round-prompt.txt | CEO 令 09-23 | 夜轮 03:07/15:07 双班（四器=retention-scan/selfaudit/task-health/fleet-audit） | 现行·有机制 |
 | 任务健康五信号 | cadence §6+Tools/task-health.ps1 | CEO 令 09-24 | Tools/task-health.ps1（STALE/NEVER-RAN/结果码·夜轮全量扫）+task-health.Tests.ps1 | 现行·有机制 |
-| 自动化周期总账（防重复/错峰/单实例锁） | cph4/cadence.md | CEO 令 09-24 | cadence 表登记+task-health 消费——登记纪律 | 现行·半机制 |
-| 进化轮（分级立法 T0-T3+法熵审视+四环周期） | cph4/evolution.md | CEO 令 09-23 | FluxGroup-EvolutionTick 周日 09:17（cph4/evolution-tick-prompt.txt） | 现行·有机制 |
-| 错误定级 E0-E3+熔断 | cph4/errors.md | CEO 令 09-24 | 夜轮自愈步+熔断（同错误两轮未愈升 E1）——prompt 承载 | 现行·半机制 |
-| 调研纪律（行程标准+应用表强制+闭环率 KPI） | cph4/research-protocol.md+skill cph4-research-dispatch | CEO 令 09-24 | patrol「调研断档」判据+audit-sentinel Probe C（research_health_baseline.py） | 现行·有机制 |
-| 发布安全门（默认不可见/打包律） | cph4/release-gate.md v1.0 | CEO 令 09-24 晚（设计授权） | 「CEO 明示批准后才对外」——审批人工；**law-registry 未登记=孤儿 D-1** | 现行·纸面（孤儿） |
+| 自动化周期总账（防重复/错峰/单实例锁） | cph4/fleet/cadence.md | CEO 令 09-24 | cadence 表登记+task-health 消费——登记纪律 | 现行·半机制 |
+| 进化轮（分级立法 T0-T3+法熵审视+四环周期） | cph4/fleet/evolution.md | CEO 令 09-23 | FluxGroup-EvolutionTick 周日 09:17（cph4/evolution-tick-prompt.txt） | 现行·有机制 |
+| 错误定级 E0-E3+熔断 | cph4/fleet/errors.md | CEO 令 09-24 | 夜轮自愈步+熔断（同错误两轮未愈升 E1）——prompt 承载 | 现行·半机制 |
+| 调研纪律（行程标准+应用表强制+闭环率 KPI） | cph4/fleet/research-protocol.md+skill cph4-research-dispatch | CEO 令 09-24 | patrol「调研断档」判据+audit-sentinel Probe C（research_health_baseline.py） | 现行·有机制 |
+| 发布安全门（默认不可见/打包律） | cph4/fleet/release-gate.md v1.0 | CEO 令 09-24 晚（设计授权） | 「CEO 明示批准后才对外」——审批人工；**law-registry 未登记=孤儿 D-1** | 现行·纸面（孤儿） |
 
 ### 块 7｜域内产线硬门件（MV / drama / CEO-PROXY 席）
 
@@ -198,11 +198,11 @@
 
 | # | 孤儿件 | 性质 | 证据 |
 |---|---|---|---|
-| D-1 | **cph4/release-gate.md**（对外发布安全门 v1.0·T2 法） | 硬门法·law-registry L0 簇无此行 | 文件头「T2 生效+7 天否决窗」·law-registry §一 L0 表无 release-gate |
-| D-2 | **cph4/audit-office.md**（集团审计部正典 v1.0·直属 CEO） | 组织法·有执法件（audit-sentinel.ps1 头注自证正身）·登记簿无行 | audit-sentinel.ps1 L1「(cph4/audit-office.md)」 |
-| D-3 | **cph4/autonomy-target.md**（完美闭环自治 v1.0·T2·六指标预注册） | 目标法·无登记行 | 文件头「T2 生效+7 天否决窗」 |
-| D-4 | **cph4/local-llm-pipeline.md**（本地大模型生产管线纲领 v1.0） | 建设法·无登记行（与 token-economy §3/local-first 职责分界未注） | 文件头「溯源 CEO 令 09-25」 |
-| D-5 | cph4/global-benchmarks.md（全球基准面索引） | 台账/索引形态·弱候选（audit-charter Part A mod 6 消费面） | 文件头「机制=global-vision §四·本件=实验室线基准面」 |
+| D-1 | **cph4/fleet/release-gate.md**（对外发布安全门 v1.0·T2 法） | 硬门法·law-registry L0 簇无此行 | 文件头「T2 生效+7 天否决窗」·law-registry §一 L0 表无 release-gate |
+| D-2 | **cph4/fleet/audit-office.md**（集团审计部正典 v1.0·直属 CEO） | 组织法·有执法件（audit-sentinel.ps1 头注自证正身）·登记簿无行 | audit-sentinel.ps1 L1「(cph4/fleet/audit-office.md)」 |
+| D-3 | **cph4/fleet/autonomy-target.md**（完美闭环自治 v1.0·T2·六指标预注册） | 目标法·无登记行 | 文件头「T2 生效+7 天否决窗」 |
+| D-4 | **cph4/fleet/local-llm-pipeline.md**（本地大模型生产管线纲领 v1.0） | 建设法·无登记行（与 token-economy §3/local-first 职责分界未注） | 文件头「溯源 CEO 令 09-25」 |
+| D-5 | cph4/fleet/global-benchmarks.md（全球基准面索引） | 台账/索引形态·弱候选（audit-charter Part A mod 6 消费面） | 文件头「机制=global-vision §四·本件=实验室线基准面」 |
 | D-6 | **cph4/registry/knowledge-registry.md**（十域权威源地图·CEO-PROXY ROUND 步10 正身） | 执法正身·无登记行 | CEO-PROXY/CHARTER §一.6 指针+文件头 |
 | D-7 | cph4/fleet/memory/CODELY-fleet-global.md（机队记忆正本·memory.md §9.1③ 承载） | 边界候选：经 memory.md 间接在册·登记簿无行 | memory.md §9.1③ |
 | D-8 | 根 handover.md | 未读·形态待证 | 待证 |

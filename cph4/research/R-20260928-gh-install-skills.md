@@ -16,7 +16,7 @@
 | 视频线=capcut-cli 之 capcut-edit 技能（MIT，剪映/CapCut 草稿 JSON 直改、CJK 字幕规则、双语触发） | AI 媒体内容生产视频 | BigStream 视频机 | `npx skills add renezander030/capcut-cli` 或拷技能件；运行时 npm i -g capcut-cli@latest（**≥0.18.0 安全修复版**，旧版有注入漏洞在案） |
 | 动效/数据动画=motion-skills 16 包 53 件（MIT，deliver-and-verify 自检环） | AI 媒体内容生产动效/商业化素材 | BigStream | 按需挑包：ad-video（引流素材）、data-animation（数据图表动画）、explainer、motion-design；运行时需 Remotion/Manim/ffmpeg |
 | 调研纪律三件套=superpowers:verification-before-completion + ai-research-skills 反幻觉 schema + scientific-agent-skills 研究方法论组 | 调研纪律/CPH4 研究线 | HQ/CPH4（集团级=三层研究边界律之集团层面） | superpowers 单件即装（MIT 已 API 验明）；WenyuChiou/K-Dense 两库 raw 已验 MIT、**API 元数据待限流窗补验后**先小规模试点（数据分析/统计/科学写作/市场研究报告子集） |
-| 工程方法论=superpowers 四件（TDD、systematic-debugging、dispatching-parallel-agents、writing-plans/executing-plans） | 全集团开发流程/机队派工 | HQ 全机队 | MIT 拷贝分发；dispatching-parallel-agents 与机队协议（cph4/fleet-protocol.md）方法论互补 |
+| 工程方法论=superpowers 四件（TDD、systematic-debugging、dispatching-parallel-agents、writing-plans/executing-plans） | 全集团开发流程/机队派工 | HQ 全机队 | MIT 拷贝分发；dispatching-parallel-agents 与机队协议（cph4/fleet/fleet-protocol.md）方法论互补 |
 | QA 冒烟=anthropics/skills:webapp-testing（Playwright 驱动 web 测试+截图取证） | QA 冒烟测试（webgl demo 真跑+截图既有流程） | QA 机 | 拷贝 skills/webapp-testing/ 单件；部署时装 Playwright（本调研不装） |
 | MCP 自建=mcp-builder（教 AI 生成自定义 MCP server） | CEO 令「找 mcp 等」之集团自建 MCP 面 | BigCompute/工具线 | 拷贝单件（README 声明 Apache-2.0 组）；生成的 server 代码走集团 code review |
 | 文档生成=anthropics/skills:docx/pptx/xlsx/pdf 四件 | HQ 呈报/规格件/商业化价目表 | HQ | 拷贝单件；**source-available 非 OSI 条款**→入 L1 参考层注记（内用 OK、禁再分发） |

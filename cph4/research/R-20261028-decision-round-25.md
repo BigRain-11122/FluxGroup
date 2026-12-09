@@ -1,6 +1,6 @@
 # R-20261028-decision-round-25 — 集团决策委员会第 25 轮（2026-10-28 00:00 班）
 
-> 轮次预算 20 分钟；落账指针=docs/decisions.md D-20261028-01~04；复盘行=cph4/reflection-journal.md 第 25 轮行。
+> 轮次预算 20 分钟；落账指针=docs/decisions.md D-20261028-01~04；复盘行=cph4/fleet/reflection-journal.md 第 25 轮行。
 
 ## 一、收取面（五司＋集团面）
 

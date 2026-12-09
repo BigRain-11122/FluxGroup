@@ -1,6 +1,6 @@
 # 决策轮第 20 批（2026-10-26 23:5x）· 委员会常务轮工作底稿
 
-> 台账行：docs/decisions.md D-20261026-26~28｜复盘行：cph4/reflection-journal.md 本班行｜执行体：bm-a 交互会话（席1 秘书处）
+> 台账行：docs/decisions.md D-20261026-26~28｜复盘行：cph4/fleet/reflection-journal.md 本班行｜执行体：bm-a 交互会话（席1 秘书处）
 
 ## 一、收取面（本轮读到的当日增量）
 

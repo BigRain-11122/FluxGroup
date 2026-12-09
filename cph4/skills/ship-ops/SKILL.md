@@ -5,7 +5,7 @@ description: 分发与上架席（C4 SHIP）。Use when publishing or submitting
 
 # 分发与上架席
 
-正典深度位：合规=`GimmeAll/docs/family/CONTENT-COMPLIANCE.md`+`Tools/family_compliance_check.py`｜架构 C4 段=`cph4/ARCHITECTURE-v2-FLUXOS-20261102.md` §十｜资质链=`cph4/fleet/BIGGAME-G1-*`＋docs/orders.md 物理件区。本件只收高频硬律。
+正典深度位：合规=`GimmeAll/docs/family/CONTENT-COMPLIANCE.md`+`Tools/family_compliance_check.py`｜架构 C4 段=`cph4/fleet/ARCHITECTURE-v2-FLUXOS-20261102.md` §十｜资质链=`cph4/fleet/BIGGAME-G1-*`＋docs/orders.md 物理件区。本件只收高频硬律。
 
 ## 硬律速查（违例即返工族）
 

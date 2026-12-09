@@ -15,7 +15,7 @@ CEO 令 2026-10-16 23:2x「首先都要去 GitHub 和一些开源社区去找对
 
 - 数据源：`GET https://api.github.com/repos/{owner}/{repo}`，字段 `stargazers_count` / `pushed_at` / `archived` / `license.spdx_id`；少量候选来自 `GET /search/repositories`。本轮全部经 shell `Invoke-RestMethod` 实读，**非记忆、非二手转述**。
 - 活跃标签（描述性口径，非质量门）：`pushed_at` ≤30 天=活跃；31–180 天=慢；>180 天或 `archived=true`=停滞/归档。
-- 许可口径（承 `cph4/oss-harvest.md` §28、`github-radar.md` §三.4、`cangku/README.md` §32）：`MIT`/`Apache-2.0`/`BSD`/`MPL`=候选；`GPL`/`AGPL`=**禁入产品交付链**（工具环境例外需注记）；`NOASSERTION`/`null`=**查 LICENSE 原文前不用**；「源码可见」≠「可自由商用」。
+- 许可口径（承 `cph4/fleet/oss-harvest.md` §28、`github-radar.md` §三.4、`cangku/README.md` §32）：`MIT`/`Apache-2.0`/`BSD`/`MPL`=候选；`GPL`/`AGPL`=**禁入产品交付链**（工具环境例外需注记）；`NOASSERTION`/`null`=**查 LICENSE 原文前不用**；「源码可见」≠「可自由商用」。
 - 分三类：**可直接用 / 需适配 / 禁用**。本轮不安装任何轮子，只出结论。
 
 ### 0.2 数字与状态标签（强制）

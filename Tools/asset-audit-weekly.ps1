@@ -1,6 +1,6 @@
 ﻿# asset-audit-weekly.ps1 - weekly Unity asset bloat/convention sentinel
 # CEO order 2026-10-19 "form an optimization mechanism, no uncontrolled growth over time".
-# Law: cph4/resource-chain.md S3.12 (bloat governance charter).
+# Law: cph4/fleet/resource-chain.md S3.12 (bloat governance charter).
 # Weekly target = gaming\FluxVerse (active dev surface, ~8k images, minutes-level sweep).
 # Art Assets (250k+ upstream images, frozen/license-exempt) = monthly night deep sweep
 # + intake-time gate (asset-audit skill) - NEVER weekly daytime full sweep (yield law).

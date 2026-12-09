@@ -1,4 +1,4 @@
-﻿# radar daily sweep - first run demo (per cph4/github-radar.md daily section, CEO order 2026-10-16)
+﻿# radar daily sweep - first run demo (per cph4/fleet/github-radar.md daily section, CEO order 2026-10-16)
 # Method: anonymous GitHub search REST API (10 req/min quota, zero credentials) - fallback on machines without gh auth.
 $ErrorActionPreference = 'Continue'
 

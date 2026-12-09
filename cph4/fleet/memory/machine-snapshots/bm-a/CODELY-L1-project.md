@@ -58,7 +58,7 @@
 - [2026-09-24 20:2x] 坑律两条（bm-a R90·P0 级·机队通用）： → 全文档案: .codely-cli/memory/mem-20260930-o-007.md
 - [2026-09-26 23:21:58] FluxGroup 总控仓结构律（09-23 建仓定谳·2026-09-26 精简归并）：.gitignore 隔离 gaming/MiniGame 与 quant/bigmoney 两个子公司仓（各自独立 remote），严禁把这两个目录 add 进总控；根级 CODELY.md 与 .codely-cli/settings.json 随仓提交；AI 会话冷启动第一入口=根级 AI.md（5 分钟全局认知·组织表/机制表/文件地图/AI 行为速记九律）。
 - [2026-09-26 23:21:58] 子公司开线事实与待裁（09-23/24 建制·2026-09-26 精简归并）： → 全文档案: .codely-cli/memory/mem-20260930-o-008.md
-- [2026-09-26 23:21:58] 机队资源分配律（09-23 立法·cph4/fleet-allocations.md+scheduling.md·2026-09-26 精简归并）：机器按配置分主归属（主归属 P0 保主）+空余算力可借池（verdict 绿灯进池·按被借方协议认领·禁双建禁双开工·不建中央调度器）；**原「云算力默认态=并行全量调用」已废止（2026-10-20 T0 云道停用令）**——业务生产一律本地，例外仅 CEO 亲批（正典=cph4/fleet/CLOUD-OFF-LOCAL-ONLY-v1.md）；缺资源通道=P0-Resource→周报清单→CEO。
+- [2026-09-26 23:21:58] 机队资源分配律（09-23 立法·cph4/fleet/fleet-allocations.md+scheduling.md·2026-09-26 精简归并）：机器按配置分主归属（主归属 P0 保主）+空余算力可借池（verdict 绿灯进池·按被借方协议认领·禁双建禁双开工·不建中央调度器）；**原「云算力默认态=并行全量调用」已废止（2026-10-20 T0 云道停用令）**——业务生产一律本地，例外仅 CEO 亲批（正典=cph4/fleet/CLOUD-OFF-LOCAL-ONLY-v1.md）；缺资源通道=P0-Resource→周报清单→CEO。
 - [2026-10-17 12:2x] bm-c 生成窗接管 MV 产线收口（CEO 双令 09:5x：bm-c=生成视觉专用道+本地 LLM 面 RETIRED〔正典=resource-chain §9.1/§9.2 changelog+orders 09:5x 行·模型留盘可逆〕·O-20261017-1020 接产）：V5 追加单 4 镜重烧当窗闭环（重烧禁盲烧=4/4 480P trial 先 PASS→INT8 768P 官方同名覆盖；KF winners=D01/C04/E01c s9931+INT5 复用审定 s9910；帧级验收 4/4 PASS〔D01 零拉丁+半成行可读/E01c 一凿落定+石屑/INT5 背线不塌/C04 楔形判实〕·判读档=bmc/QC-v5add4-20261017.json+4x3 QC 板=V5-ADDENDUM4-QC-BOARD-20261017.jpg·commit e37aaa2f2·12:17 poke bm-a 已达）——bm-a V5.1 终版链唯一待件已清。工艺=V5 runner 模式复用（3-phase runner+旧件备份零丢失+git 原子推交付）。
 - [2026-10-17 12:4x-13:0x] 本地 main 落后自愈外科判例（V5.1 终版解锁实弹·两层 ff 挡板分诊律）：纯落后（rev-list main...origin/main=0 ahead/N behind）时 git merge --ff-only origin/main 即循环轮同款自愈正动作（零 reset·他窗在制件零碰）；挡板两层=脏 tracked∩进来集+未跟踪同名件（原子推上链后留的本机副本）→正法=逐件 git hash-object --no-filters vs git rev-parse origin/main:<path> 分诊（--no-filters 防 check-in 过滤假阳性·承 bm-c 12:32 判例）：逐字节同→checkout 弃置（merge 原样重建零丢失）；异→备份后取 origin 验证版；worker autostash 舞步连败 .:fail 时用此法替代。Why：12:43-12:49 五件脏交集真差异仅 1、9 件未跟踪 8 同 1 异——一次通过·4 镜到盘解锁终版装配。
 - [2026-10-17 12:4x] fleet-dispatch「SYNCED」空真判例：-ExpectSha 缺省=本地 main HEAD——落后节点拉取 .:fail 也会报 SYNCED（节点头==陈旧 ExpectSha 即判过）→验真同步必看 worker 戳记 pulls 值（.:fail=没拉成）或显式传 origin tip sha；「全节点 SYNCED」不等于工作树到件。实锚：12:44 poke 报 bm-a SYNCED 3s·git log 实测 main 仍落后 9 笔、v5redo 仍旧批（摘要层被空真误导近半小时）。
@@ -125,7 +125,7 @@
 - [2026-10-23 20:01:15] [2026-10-23] 车机数据简报：docs/CAR-DATA-BRIEF-20261023.md（8295硬数据/车型屏幕/游戏渠道/团结HMI Android License/吸嘟嘟性能方案）。前缀 C:\Users\sjs20\Desktop\FluxGroup\gaming\MiniGame\09_吸嘟嘟GimmeAll\GimmeAll\。
 - [2026-10-23 21:04:28] [2026-10-23] 家庭版资源档：docs/FAMILY-EDITION-ASSET-LIST-v1.md（复用/升4K/新生成/规格/验收）、docs/FAMILY-EDITION-ASSET-PRODUCTION-PLAN.md（B1-B8批次/AI执行体/云端规则/风格锁句/G-A1-A5门）。前缀 C:\Users\sjs20\Desktop\FluxGroup\gaming\MiniGame\09_吸嘟嘟GimmeAll\GimmeAll\。
 
-## L1 项目层卡（2026-10-15 建·O-20261015-1235·三层制正身=cph4/memory.md §10.2）
+## L1 项目层卡（2026-10-15 建·O-20261015-1235·三层制正身=cph4/fleet/memory.md §10.2）
 > 层级：L0=全局硬法+索引（各机 <home>\.codely-cli\CODELY.md·平台每次注入·现 ~20KB）｜**本件=L1 项目层**（git 分发·跨机共享·项目专属记忆正身）｜L2=主题层（各机 <home>\.codely-cli\memory\topics\·按需读）。正典权威=git 永久件——本件只放指针与项目级记忆·禁复述正典（复述禁令 §1.2）。
 
 ### 项目状态指针（最新态一律查 docs/orders.md 尾行）
@@ -139,7 +139,7 @@
 - 自媒体 GC+经验双账（2026-10-16 立·CEO 令 21:3x 双机制令）：清理正身=cph4/fleet/CONTENT-GC-POLICY-v1.md+Tools/content-gc.ps1（WhatIf 先行；S0 禁删两易误判项：media/BigStream/data/assets 9.8GB=模型运行时非废料·media/MUSIC=无损音源库）｜坑账=四线 LEDGER（MV=prompt-writing-spec-v1/EXPERIENCE-LEDGER·短视频=meme-daily-v1·漫剧=drama-dept-v1·切片=video-remix-dept）｜惊喜账=cph4/fleet/CONTENT-WINS-LEDGER-v1.md（每条带可复用配方）｜执法钩=DIRECTOR-STEP-GATE-v1 §五站尾环（每片收口三连）
 - 司域层：MiniGame/CODELY.md（gaming 线）｜metis=Unity\.codely-cli\memory\metis-architecture-deep-dive.md
 
-### 新记忆三级路由（正身=cph4/memory.md §10.2）
+### 新记忆三级路由（正身=cph4/fleet/memory.md §10.2）
 跨机价值→本件/git 正典；每次必读硬法→L0 全局（≤300 字）；本机域细节/长文→L2 主题文件。本机 append/update 记忆工具 project-scope 均 EEXIST 故障在册、replace 工具对 CODELY.md 硬锁（2026-10-17 三连实证）→L1 写入唯一正法=外置 UTF-8 py 字节补丁+git 原子推（等效上链 §8.4）。
 
 ### L2 主题索引

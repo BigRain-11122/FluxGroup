@@ -1,6 +1,6 @@
 # R-20260929-pivot-bigcompute — BigCompute 算力与商业内容面专项（CEO 令 O-2026-0929-006·3D polygon 转向波）
 > 溯源：O-2026-0929-006（CEO 原话见令链）·消费方=BigCompute 商业内容面+集团算力调度（self-drive §7）+CEO 决策面·判据预注册=三问
-> 验证声明：实读 5 件（compute/BigCompute/BLUEPRINT.md·docs/plans/ 两份 CEO 原文档·docs/self-drive.md §7·cph4/local-llm-pipeline.md）+shell 探查 plans 目录 1 次；GPU 三机实况（bm-a 5%/bm-b 24%/bm-c 0% vs 目标 >70%）与 City3D v4/v9 判据帧在飞=令链正典摘要直引（未自测·标注）；失败面=①City3D 渲染产物实体未探查②存量城市视频 provenance 未证③Unity 渲染显存占用未实测；外部内容零依赖。
+> 验证声明：实读 5 件（compute/BigCompute/BLUEPRINT.md·docs/plans/ 两份 CEO 原文档·docs/self-drive.md §7·cph4/fleet/local-llm-pipeline.md）+shell 探查 plans 目录 1 次；GPU 三机实况（bm-a 5%/bm-b 24%/bm-c 0% vs 目标 >70%）与 City3D v4/v9 判据帧在飞=令链正典摘要直引（未自测·标注）；失败面=①City3D 渲染产物实体未探查②存量城市视频 provenance 未证③Unity 渲染显存占用未实测；外部内容零依赖。
 
 ## 一、正典与实况面
 - 令链直引：09-28 3D 解禁→polygon+Synty 48 包+SiliconToon 定谳→City3D 八线开工→09-29 库内选件（1 格=5m）+库唯一源令（3D 禁云端生成）→09-29 ~17:2x 本令定谳；四红线（禁云端生成/L1 禁商用/敏感面禁行情视觉/AIGC 标识）全部落在本司商业执行面。

@@ -1,6 +1,6 @@
 # OH-20261015-bigdomain — OSS 借力第七窗切片件（BigDomain）
 
-- **窗**：第七窗 2026-10-14 21:40 → 2026-10-17 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/oss-harvest.md）·交付 2026-10-15 ~18:0x +08:00（窗开 ~20.4h 后·窗余 ~51.6h·R837 ~24.8h/R1131 ~26.8h 提前交付谱系外侧如实注：本件=72h 新鲜度催办应答件〔值守 10-15 夜班/午班两连点名 BigDomain 10-12 05:43 81h 超窗催办〕·自领窗承传 R1550/R1757 先例）
+- **窗**：第七窗 2026-10-14 21:40 → 2026-10-17 21:40（P-2026-09-26-08+P-2026-09-28-01 承传·正典=cph4/fleet/oss-harvest.md）·交付 2026-10-15 ~18:0x +08:00（窗开 ~20.4h 后·窗余 ~51.6h·R837 ~24.8h/R1131 ~26.8h 提前交付谱系外侧如实注：本件=72h 新鲜度催办应答件〔值守 10-15 夜班/午班两连点名 BigDomain 10-12 05:43 81h 超窗催办〕·自领窗承传 R1550/R1757 先例）
 - **实搜面**（4 次外部请求全录·采时 2026-10-15 ~17:5x-18:0x +08:00·宿主只读通道零登录墙零翻页零密钥〔search MCP 工具面响应解析故障如实注·api.github.com 直采通道替代=既有先例口径同族〕）：
   - ①api.github.com/search/repositories?q=coupon+promotion+engine+language:python → total_count=5（Magraa/ProperCoupons 1★〔MIT·pushed 2026-08-22〕/Ecommerce-systems-1 0★〔license null〕/ShopperStop 0★〔license null〕/DealForge 0★〔MIT〕/ventuno-21 DRF 0★〔license null〕）——**coupon/promotion 引擎面=零质量候选判负**（全 0-1★ 玩具级·星/许可/活跃三查全不过·诚实判负留痕=R1154/R1155 零认领合法先例口径）
   - ②api.github.com/search/repositories?q=wechat+miniprogram+sdk+language:python → 0 结果（查询词过窄如实注·降词重搜）

@@ -3,7 +3,7 @@
   "name": "居民智能体",
   "domain": "人",
   "status": "usable",
-  "owner": "未指派",
+  "owner": "人席",
   "duty": "居民的全部：户籍、身份、记忆、关系、行为推演、被查看；一人一条生命史",
   "inputs": "契约 / events.jsonl / regions.json",
   "outputs": "people.json / memory.json / bonds.json / 推演与查看",
@@ -31,6 +31,8 @@
     "modules/m-p1-resident/AGENT-DESIGN.md",
     "modules/m-p1-resident/docs/",
     "modules/m-p1-resident/module.json",
+    "modules/m-p1-resident/.gitignore",
+    "modules/m-p1-resident/STATE-CARD.md",
     "modules/m-p1-resident/spec/",
     "modules/m-p1-resident/src/",
     "modules/m-p1-resident/tests/",
@@ -62,7 +64,9 @@
         "modules/m-p1-resident/MODULE.md",
         "modules/m-p1-resident/AGENT-DESIGN.md",
         "modules/m-p1-resident/docs/",
-        "modules/m-p1-resident/module.json"
+        "modules/m-p1-resident/module.json",
+        "modules/m-p1-resident/.gitignore",
+        "modules/m-p1-resident/STATE-CARD.md"
       ]
     }
   ],

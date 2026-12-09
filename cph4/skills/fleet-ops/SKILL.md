@@ -5,7 +5,7 @@ description: 机队运维专家席。Use when any fleet or machine problem or op
 
 # 机队运维席速查
 
-正典深度位：车道表=`cph4/resource-chain.md` §9.1｜调度协议=`cph4/fleet/dispatcher/CEO-PROXY/`（ROUND.md）｜机队协议=`cph4/fleet-protocol.md`｜新机=`cph4/onboarding.md`+`Tools/bootstrap-machine.ps1`｜推送纪律=`cph4/versioning.md` §4.4。本件只收高频硬律。
+正典深度位：车道表=`cph4/fleet/resource-chain.md` §9.1｜调度协议=`cph4/fleet/dispatcher/CEO-PROXY/`（ROUND.md）｜机队协议=`cph4/fleet/fleet-protocol.md`｜新机=`cph4/fleet/onboarding.md`+`Tools/bootstrap-machine.ps1`｜推送纪律=`cph4/fleet/versioning.md` §4.4。本件只收高频硬律。
 
 ## 硬律速查（违例即返工族）
 

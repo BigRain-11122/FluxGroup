@@ -3,7 +3,7 @@
   "name": "内容与分发",
   "domain": "生意",
   "status": "usable",
-  "owner": "未指派",
+  "owner": "生意席",
   "duty": "每日一条《今天发生了什么》，交给 BigStream",
   "inputs": "事件 + 区域状态",
   "outputs": "成文日报 + 旧版一行 + 机读 JSON",

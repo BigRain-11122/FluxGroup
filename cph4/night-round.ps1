@@ -3,7 +3,7 @@
 # build mechanisms tonight + keep iterating self-reaction overnight. The night
 # round senses, nudges stalled transfers, fixes T2/T3 drift in its own lane and
 # files a short night report. Full four-step legislation stays with the weekly
-# round (charter: cph4/evolution.md sec 1/5).
+# round (charter: cph4/fleet/evolution.md sec 1/5).
 # ENCODING RULE: pure ASCII (PS 5.1 GBK trap, group law). Chinese mandate lives
 # in night-round-prompt.txt (UTF-8, read with explicit encoding).
 # Lock 60 min (a slow round must not collide with the next). Scheduled daily

@@ -4,7 +4,7 @@
 # v1.2 (2026-09-24)：citysync 硬化（release-gate 部署律——服务器 sparse-checkout 仅城市公开数据路径·禁见源码与内部数据）。
 # v1.1 (2026-09-24)：城市运行适配扩展（CEO 令「适配硅基生命体城市运行」·架构件=cph4/research/R-20260924-server-city.md §6）
 #   ——城市公开数据 :ro 挂载（结构性禁写=三律①）+ citysync 只读拉取通道（三律②）。
-# 治理：cph4/server-governance.md（最小攻击面/密钥律/备份/监控）
+# 治理：cph4/fleet/server-governance.md（最小攻击面/密钥律/备份/监控）
 # 用法：在全新 Ubuntu 22.04/24.04 LTS（腾讯云轻量）以 root 运行：
 #   bash bootstrap-server.sh            # 全量：基线+docker+栈+探针客户端
 #   bash bootstrap-server.sh --baseline-only   # 仅安全基线（备案期最小态）

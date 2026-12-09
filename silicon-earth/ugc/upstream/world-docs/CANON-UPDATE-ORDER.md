@@ -37,7 +37,7 @@
 1. `docs/master-plan.md`：标题与 §〇 总纲改为世界口径；新增「城市=首域」一句。
 2. `cph4/fleet/CITY-TOP-DESIGN-v1.md`：标题改「世界首域（城市）顶层设计」；§二 三层结构保留，加「域」概念一行。
 3. `cph4/city-lab.md`：定位句改为「世界生命体实验室（首域：城市）」。
-4. `cph4/server-governance.md`：不动（基础设施律与世界无关）。
+4. `cph4/fleet/server-governance.md`：不动（基础设施律与世界无关）。
 
 ### FluxVerse
 1. `README.md` / `BLUEPRINT`（如非归档）：标题与首段改世界口径；城市=Domain-01。
