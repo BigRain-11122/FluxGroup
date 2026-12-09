@@ -84,6 +84,21 @@ namespace SiliconEarth.World
             return g;
         }
 
+        /// <summary>带前置校验的读取：schemaVersion 必须匹配，且读出来的图必须过 IsValid。
+        /// 判据：AI/工具改图后写回，版本或拓扑不合法必须在这里拒收，不能静默进生成器。</summary>
+        public static bool TryLoad(string text, out SiTerrainGraph g, out string err)
+        {
+            g = null; err = null;
+            if (string.IsNullOrEmpty(text)) { err = "空文本"; return false; }
+            int probe = 0;
+            int sv = ReadInt(text, "schemaVersion", ref probe, -1);
+            if (sv != SchemaVersion) { err = "schemaVersion=" + sv + "（期望 " + SchemaVersion + "）"; return false; }
+            g = Load(text);
+            if (g.nodes == null || g.nodes.Length == 0) { err = "nodes 为空"; return false; }
+            if (!g.IsValid()) { err = "图非法（节点引用越界 / 输出越界 / 未知算子）"; return false; }
+            return true;
+        }
+
         private static SiNodeOp ParseOp(string blk)
         {
             int s = blk.IndexOf("\"op\": \"");

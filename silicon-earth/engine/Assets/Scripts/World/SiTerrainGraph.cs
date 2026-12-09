@@ -59,24 +59,49 @@ namespace SiliconEarth.World
         public bool IsValid()
         {
             if (nodes == null || nodes.Length == 0 || heightOut < 0 || heightOut >= nodes.Length) return false;
+            // 输出端口必须落在节点范围内（-1 = 未接，允许）
+            if (grassOut >= nodes.Length || soilOut >= nodes.Length
+                || rockOut >= nodes.Length || litterOut >= nodes.Length) return false;
             for (int i = 0; i < nodes.Length; i++)
             {
                 var n = nodes[i];
                 if (n.a >= i || n.b >= i || n.c >= i || n.mask >= i) return false;
+                // 未知算子必须拒收：JSON 里写错算子名不能静默变成 Const
+                if (!System.Enum.IsDefined(typeof(SiNodeOp), n.op)) return false;
             }
             return true;
         }
 
-        /// <summary>逐点求值（兼容接口；内部走 tile 求值结果缓存则在调用方负责）。</summary>
+        // HeightAt 的整图缓存：旧实现每次调用都整图求值（257² × 全部节点），
+        // 贴地/碰撞这类逐点查询用它等于每点一次全图重算。改图后必须调 Invalidate()。
+        private SiField[] _heightCache;
+        private int _heightCacheRes = -1;
+        private float _heightCacheMeters = -1f;
+
+        /// <summary>清掉所有缓存（改 nodes/seed/amplitude/输出端口之后必须调用）。</summary>
+        public void Invalidate()
+        {
+            _heightCache = null; _heightCacheRes = -1; _heightCacheMeters = -1f;
+            _eroH = _eroFlow = _eroWear = _eroDep = null; _eroA = int.MinValue;
+        }
+
+        /// <summary>逐点高度（米）。整图只求值一次并缓存；改图后调用 Invalidate()。</summary>
         public float HeightAt(float x, float z)
         {
-            var f = Evaluate(Mathf.Max(64, Mathf.RoundToInt(1024f / 4f)), 1024f);
-            return f[heightOut].Sample(x, z) * amplitude;
+            const int res = 256; const float meters = 1024f;
+            if (_heightCache == null || _heightCacheRes != res || !Mathf.Approximately(_heightCacheMeters, meters))
+            {
+                _heightCache = Evaluate(res, meters);
+                _heightCacheRes = res; _heightCacheMeters = meters;
+            }
+            return _heightCache[heightOut].Sample(x, z) * amplitude;
         }
 
         /// <summary>整图求值：返回每个节点的场（拓扑序），索引与 nodes 对应。</summary>
         public SiField[] Evaluate(int res, float meters)
         {
+            // 同参侵蚀只算一次：默认图里两个 Erosion 节点（同源同参）原本各跑一遍 12000 水滴。
+            _eroH = _eroFlow = _eroWear = _eroDep = null; _eroA = int.MinValue;
             // 注意：先建数组再逐个求值，节点只能引用更早的索引（IsValid 已保证）
             var fields = new SiField[nodes.Length];
             for (int i = 0; i < nodes.Length; i++) fields[i] = EvalNode(i, res, meters, fields);
@@ -127,18 +152,20 @@ namespace SiliconEarth.World
             : (float)System.Array.FindAll(LastFlow.Data, v => v > 0.6f).Length / LastFlow.Data.Length;
 
         /// <summary>长尾性：流量最大的 5% 像素持有的总流量占比。判据 ≥0.5。</summary>
-        /// <summary>岩层占图比例（rockOut 均值），判据 2%–8%。</summary>
-        public float RockShare
+        /// <summary>任意输出通道的占图比例（场均值）。通道语义由调用方给定：
+        /// 城市地表四通道 = 植被(1-其余) / 土(soilOut) / 路面(rockOut) / 路缘(litterOut)。</summary>
+        public float ChannelShare(int outIdx)
         {
-            get
-            {
-                if (LastFields == null || rockOut < 0) return 0f;
-                var f = LastFields[rockOut];
-                double s = 0;
-                for (int i = 0; i < f.Data.Length; i++) s += f.Data[i];
-                return (float)(s / f.Data.Length);
-            }
+            if (LastFields == null || outIdx < 0 || outIdx >= LastFields.Length) return 0f;
+            var f = LastFields[outIdx];
+            double s = 0;
+            for (int i = 0; i < f.Data.Length; i++) s += f.Data[i];
+            return (float)(s / f.Data.Length);
         }
+
+        /// <summary>兼容旧名。注意：现在量的是 rockOut 通道（城市图里 = 路面），不再是"岩层"，
+        /// 旧的「岩层 2%–8%」判据已随四通道语义作废。</summary>
+        public float RockShare => ChannelShare(rockOut);
 
         public SiField[] LastFields;
 
@@ -160,52 +187,95 @@ namespace SiliconEarth.World
             }
         }
 
+        // 侵蚀结果缓存（只在一次 Evaluate 内有效）：同源同参的第二个 Erosion 节点直接复用，
+        // 不再重跑一遍水滴模拟。默认图里正好有两个这样的节点。
+        private SiField _eroH, _eroFlow, _eroWear, _eroDep;
+        private int _eroA = int.MinValue;
+        private int _eroRes; private float _eroMeters; private uint _eroSeed;
+        private float _eroP1, _eroP2, _eroP3;
+
         private SiField EvalErosionNode(SiNode n, int res, float meters, SiField[] f)
         {
-            var src = f[n.a >= 0 ? n.a : 0];
-            var h = new SiField(res, meters);
-            System.Array.Copy(src.Data, h.Data, h.Data.Length);
-            var flow = new SiField(res, meters);
-            var wear = new SiField(res, meters);
-            var dep = new SiField(res, meters);
-            int droplets = Mathf.Max(1000, (int)(n.p1 <= 0f ? 12000f : n.p1));
-            Erode(h, flow, wear, dep, droplets, 48, n.p2 <= 0f ? 6f : n.p2,
-                  n.p3 <= 0f ? 0.4f : n.p3, seed);
-            // 归一化 + 硬化：只有主河道留下（未归一化时 97% 像素都"有流量"，那不是河网）
-            float maxF = 0f;
-            for (int i = 0; i < flow.Data.Length; i++) if (flow.Data[i] > maxF) maxF = flow.Data[i];
-            if (maxF > 1e-6f)
-                for (int i = 0; i < flow.Data.Length; i++)
-                    flow.Data[i] = Mathf.SmoothStep(0.55f, 0.85f, flow.Data[i] / maxF);
-
-            LastFlow = flow; LastWear = wear; LastDeposit = dep; LastErodedHeight = h;
+            int srcIdx = n.a >= 0 ? n.a : 0;
+            var src = f[srcIdx];
+            float p1 = n.p1 <= 0f ? 12000f : n.p1;
+            float p2 = n.p2 <= 0f ? 6f : n.p2;
+            float p3 = n.p3 <= 0f ? 0.4f : n.p3;
+            bool hit = _eroH != null && _eroA == srcIdx && _eroRes == res
+                       && Mathf.Approximately(_eroMeters, meters) && _eroSeed == seed
+                       && Mathf.Approximately(_eroP1, p1) && Mathf.Approximately(_eroP2, p2)
+                       && Mathf.Approximately(_eroP3, p3);
+            if (!hit)
+            {
+                var h = new SiField(res, meters);
+                System.Array.Copy(src.Data, h.Data, h.Data.Length);
+                var flow = new SiField(res, meters);
+                var wear = new SiField(res, meters);
+                var dep = new SiField(res, meters);
+                Erode(h, flow, wear, dep, Mathf.Max(1000, (int)p1), 48, p2, p3, seed);
+                // 归一化 + 硬化：只有主河道留下（未归一化时 97% 像素都"有流量"，那不是河网）
+                float maxF = 0f;
+                for (int i = 0; i < flow.Data.Length; i++) if (flow.Data[i] > maxF) maxF = flow.Data[i];
+                if (maxF > 1e-6f)
+                    for (int i = 0; i < flow.Data.Length; i++)
+                        flow.Data[i] = Mathf.SmoothStep(0.55f, 0.85f, flow.Data[i] / maxF);
+                _eroH = h; _eroFlow = flow; _eroWear = wear; _eroDep = dep;
+                _eroA = srcIdx; _eroRes = res; _eroMeters = meters; _eroSeed = seed;
+                _eroP1 = p1; _eroP2 = p2; _eroP3 = p3;
+            }
+            LastFlow = _eroFlow; LastWear = _eroWear; LastDeposit = _eroDep; LastErodedHeight = _eroH;
             // p0 选通道：0=高度 1=流量 2=磨损 3=沉积
             int ch = (int)n.p0;
-            return ch == 1 ? flow : ch == 2 ? wear : ch == 3 ? dep : h;
+            var picked = ch == 1 ? _eroFlow : ch == 2 ? _eroWear : ch == 3 ? _eroDep : _eroH;
+            if (n.mask < 0) return picked;
+            // mask 律：out = lerp(in, op(in), mask)。高度通道的 in = 侵蚀前高度；
+            // 流量/磨损/沉积是"从 0 累积"的量，in = 0 → 等价于乘 mask。
+            var masked = new SiField(res, meters);
+            var mk = f[n.mask];
+            for (int i = 0; i < masked.Data.Length; i++)
+            {
+                float baseV = ch == 0 ? src.Data[i] : 0f;
+                masked.Data[i] = Mathf.Lerp(baseV, picked.Data[i], Mathf.Clamp01(mk.Data[i]));
+            }
+            return masked;
+        }
+
+        /// <summary>Blur 是整场算子（不能逐点并行）：复制输入 → 可分离高斯 → 按 mask 回混。</summary>
+        private SiField EvalBlurNode(SiNode n, int res, float meters, SiField[] f)
+        {
+            var src = f[n.a >= 0 ? n.a : 0];
+            var blurred = new SiField(res, meters);
+            System.Array.Copy(src.Data, blurred.Data, blurred.Data.Length);
+            BlurField(blurred, Mathf.Max(1, Mathf.RoundToInt(n.p0 <= 0f ? 3f : n.p0)));
+            if (n.mask < 0) return blurred;
+            var mk = f[n.mask];
+            for (int i = 0; i < blurred.Data.Length; i++)
+                blurred.Data[i] = Mathf.Lerp(src.Data[i], blurred.Data[i], Mathf.Clamp01(mk.Data[i]));
+            return blurred;
         }
 
         private SiField EvalNode(int i, int res, float meters, SiField[] f)
         {
             var n = nodes[i];
+            // 整场算子（不能逐点并行）：侵蚀、模糊
             if (n.op == SiNodeOp.Erosion) return EvalErosionNode(n, res, meters, f);
+            if (n.op == SiNodeOp.Blur) return EvalBlurNode(n, res, meters, f);
             var outF = new SiField(res, meters);
-            for (int z = 0; z < res; z++)
+            float cell = outF.Cell;
+            // 逐点算子：每个索引独立计算、只读更早的场 → 并行与串行逐位一致（确定性闸覆盖）
+            SiParallel.For2D(res, res, (x, z) =>
             {
-                float wz = z * outF.Cell;
-                for (int x = 0; x < res; x++)
+                float wx = x * cell, wz = z * cell;
+                float v = Op(n, wx, wz, i, f);
+                // mask 律：所有节点统一 lerp(in, op(in), mask)
+                if (n.mask >= 0)
                 {
-                    float wx = x * outF.Cell;
-                    float v = Op(n, wx, wz, i, f);
-                    // mask 律：所有节点统一 lerp(in, op(in), mask)
-                    if (n.mask >= 0)
-                    {
-                        float m = Mathf.Clamp01(f[n.mask].Sample(wx, wz));
-                        float baseV = n.a >= 0 ? f[n.a].Sample(wx, wz) : v;
-                        v = Mathf.Lerp(baseV, v, m);
-                    }
-                    outF.Data[z * res + x] = v;
+                    float m = Mathf.Clamp01(f[n.mask].Sample(wx, wz));
+                    float baseV = n.a >= 0 ? f[n.a].Sample(wx, wz) : v;
+                    v = Mathf.Lerp(baseV, v, m);
                 }
-            }
+                outF.Data[z * res + x] = v;
+            });
             return outF;
         }
 
