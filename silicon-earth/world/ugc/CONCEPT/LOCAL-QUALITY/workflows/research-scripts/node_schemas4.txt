@@ -1,0 +1,45 @@
+### VAEEncodeTiled
+  req pixels : [["IMAGE"], {}]
+  req vae : [["VAE"], {}]
+  req tile_size : [["INT", {"default": 512, "min": 64, "max": 4096, "step": 64, "advanced": true}], {}]
+  req overlap : [["INT", {"default": 64, "min": 0, "max": 4096, "step": 32, "advanced": true}], {}]
+  req temporal_size : [["INT", {"default": 64, "min": 8, "max": 4096, "step": 4, "tooltip": "Only used for video VAEs: Amount of frames to encode at a time.", "advanced": true}], {}]
+  req temporal_overlap : [["INT", {"default": 8, "min": 4, "max": 4096, "step": 4, "tooltip": "Only used for video VAEs: Amount of frames to overlap.", "advanced": true}], {}]
+  OUT [('LATENT', 'LATENT')]
+
+### VAEDecodeTiled
+  req samples : [["LATENT"], {}]
+  req vae : [["VAE"], {}]
+  req tile_size : [["INT", {"default": 512, "min": 64, "max": 4096, "step": 32, "advanced": true}], {}]
+  req overlap : [["INT", {"default": 64, "min": 0, "max": 4096, "step": 32, "advanced": true}], {}]
+  req temporal_size : [["INT", {"default": 64, "min": 8, "max": 4096, "step": 4, "tooltip": "Only used for video VAEs: Amount of frames to decode at a time.", "advanced": true}], {}]
+  req temporal_overlap : [["INT", {"default": 8, "min": 4, "max": 4096, "step": 4, "tooltip": "Only used for video VAEs: Amount of frames to overlap.", "advanced": true}], {}]
+  OUT [('IMAGE', 'IMAGE')]
+
+### VAEDecodeLoopKJ
+  req samples : [["LATENT", {"tooltip": "The latent to be decoded."}], {}]
+  req vae : [["VAE", {"tooltip": "The VAE model used for decoding the latent."}], {}]
+  req overlap_latent_frames : [["INT", {"default": 2, "min": 2, "max": 8, "step": 1, "tooltip": "Number of frames to blend for seamless loop, for Wan 2 works and HunyuanVideo 1.5 should use 4"}], {}]
+  OUT [('IMAGE', 'IMAGE')]
+
+### SamplerSelect NOT FOUND
+### ModelSamplingAuraFlow
+  req model : [["MODEL"], {}]
+  req shift : [["FLOAT", {"default": 1.73, "min": 0.0, "max": 100.0, "step": 0.01}], {}]
+  opt sampling : [[["flow", "img_to_img_velocity"], {"default": "flow", "advanced": true}], {}]
+  OUT [('MODEL', 'MODEL')]
+
+### UpscaleModelLoader
+  req model_name : [["COMBO", {"multiselect": false, "options": ["4x-UltraSharp.pth", "RealESRGAN_x4plus.pth"]}], {}]
+  OUT [('UPSCALE_MODEL', 'UPSCALE_MODEL')]
+
+### ImageUpscaleWithModel
+  req upscale_model : [["UPSCALE_MODEL", {}], {}]
+  req image : [["IMAGE", {}], {}]
+  OUT [('IMAGE', 'IMAGE')]
+
+### Krea2ImageNode
+  req prompt : [["STRING", {"tooltip": "Text prompt for the image.", "default": "", "multiline": true}], {}]
+  req model : [["COMFY_DYNAMICCOMBO_V3", {"tooltip": "Krea 2 Medium is best for expressive illustrations; Krea 2 Large is best for expressive photorealism.", "options": [{"key": "Krea 2 Medium", "inputs": {"required": {"aspect_ratio": ["COMBO", {"tooltip": "Output aspect ratio.", "multiselect": false, "options": ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"]}], "resolution": ["COMBO", {"tooltip": "Resolution scale.", "multiselect": false, "options": ["1K"]}], "creativity": ["COMBO", {"tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.", "default": "medium", "multiselect": false, "options": ["raw", "low", "medium", "high"]}]}, "optional": {"moodboard_id": ["STRING", {"tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.", "default": "", "multiline": false}], "moodboard_strength": ["FLOAT", {"tooltip": "Moodboard influence; ignored when moodboard_id is empty.", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.05}], "style_reference": ["KREA_STYLE_REF", {"tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."}]}}}, {"key": "Krea 2 Medium Turbo", "inputs": {"required": {"aspect_ratio": ["COMBO", {"tooltip": "Output aspect ratio.", "multiselect": false, "options": ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"]}], "resolution": ["COMBO", {"tooltip": "Resolution scale.", "multiselect": false, "options": ["1K"]}], "creativity": ["COMBO", {"tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.", "default": "medium", "multiselect": false, "options": ["raw", "low", "medium", "high"]}]}, "optional": {"moodboard_id": ["STRING", {"tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.", "default": "", "multiline": false}], "moodboard_strength": ["FLOAT", {"tooltip": "Moodboard influence; ignored when moodboard_id is empty.", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.05}], "style_reference": ["KREA_STYLE_REF", {"tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."}]}}}, {"key": "Krea 2 Large", "inputs": {"required": {"aspect_ratio": ["COMBO", {"tooltip": "Output aspect ratio.", "multiselect": false, "options": ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"]}], "resolution": ["COMBO", {"tooltip": "Resolution scale.", "multiselect": false, "options": ["1K"]}], "creativity": ["COMBO", {"tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.", "default": "medium", "multiselect": false, "options": ["raw", "low", "medium", "high"]}]}, "optional": {"moodboard_id": ["STRING", {"tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.", "default": "", "multiline": false}], "moodboard_strength": ["FLOAT", {"tooltip": "Moodboard influence; ignored when moodboard_id is empty.", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.05}], "style_reference": ["KREA_STYLE_REF", {"tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."}]}}}]}], {}]
+  req seed : [["INT", {"tooltip": "Random seed for reproducibility.", "default": 0, "min": 0, "max": 2147483647, "control_after_generate": true}], {}]
+  OUT [('IMAGE', 'IMAGE')]

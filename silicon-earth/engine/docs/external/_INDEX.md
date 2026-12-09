@@ -1,0 +1,147 @@
+﻿## 工程外部·硅基世界文档索引（外部收集）
+
+- AI.md  --  AI.md 鈥?FluxGroup 闆嗗洟鎬昏锛堟鍏稿叆鍙ｏ級
+- AI-KB\00-identity\01-who-we-are.md  --  杩欐槸浠€涔堢粍缁?
+- AI-KB\00-identity\02-redlines.md  --  閾佸緥锛堣繚鍙嶅嵆杩斿伐锛?
+- AI-KB\10-business\_portfolio.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\asset-lib.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigcompute.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigdomain.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\biggame.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bighouse.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\biglife.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigmoney.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigstream-drama.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigstream-duanju.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigstream-mv.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\bigstream-shortvideo.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\car-gaming.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\fleet-ops.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\fluxverse.md  --  涓€鍙ヨ瘽
+- AI-KB\10-business\recon.md  --  涓€鍙ヨ瘽
+- AI-KB\20-engineering\01-architecture.md  --  涓€鍙ヨ瘽
+- AI-KB\20-engineering\02-tool-catalog.md  --  涓€鍙ヨ瘽
+- AI-KB\20-engineering\03-output-inventory.md  --  涓€鍙ヨ瘽
+- AI-KB\30-operations\01-fleet.md  --  涓€鍙ヨ瘽
+- AI-KB\30-operations\02-automation-loop.md  --  涓€鍙ヨ瘽
+- AI-KB\30-operations\03-queue-and-cards.md  --  涓€鍙ヨ瘽
+- AI-KB\40-progress\01-snapshot.md  --  涓€鍙ヨ瘽
+- AI-KB\40-progress\02-in-flight.md  --  涓€鍙ヨ瘽
+- AI-KB\40-progress\03-gaps.md  --  涓€鍙ヨ瘽
+- AI-KB\50-skills\01-skills.md  --  涓€鍙ヨ瘽
+- AI-KB\50-skills\02-seats.md  --  涓€鍙ヨ瘽
+- AI-KB\README.md  --  AI-KB锝滈泦鍥㈣祫鏂欏簱锛堢粰 AI 璇荤殑锛?
+- BRAND.md  --  BRAND.md 鈥?瓒呬綋瀹囧畽闆嗗洟 / FLUX Group
+- cph4\ARCHITECTURE-v2-FLUXOS-20261102.md  --  FLUX OS v2 鈥?闆嗗洟椤跺眰鏋舵瀯璁捐锛?026-11-02锛?
+- cph4\cadence.md  --  Cadence 鈥?闆嗗洟鑷姩鍖栧懆鏈熸€昏处锛圕PH4 Labs锛?
+- cph4\canon\L10-local.md  --  鍒嗘鍏?路 L10 浠撳唴鏈湴瀛樺偍
+- cph4\canon\L11-root.md  --  鍒嗘鍏?路 L11 闆嗗洟鏍逛笌浠撹鍒?
+- cph4\canon\L1-silicon-world.md  --  鍒嗘鍏?路 L1 纭呭熀鏈潵涓栫晫锛堜富钀ワ級
+- cph4\canon\L2-resident.md  --  鍒嗘鍏?路 L2 灞呮皯鍩燂紙浜哄彛鐢熶骇锛?
+- cph4\canon\L3-commerce.md  --  鍒嗘鍏?路 L3 鍟嗕笟鍖栧煙
+- cph4\canon\L4-content.md  --  鍒嗘鍏?路 L4 BigStream 鍐呭
+- cph4\canon\L5-quant.md  --  鍒嗘鍏?路 L5 BigMoney 閲忓寲
+- cph4\canon\L6-game.md  --  鍒嗘鍏?路 L6 BigGame 娓告垙锛堜富椤圭洰 GimmeAll锛?
+- cph4\canon\L7-compute.md  --  鍒嗘鍏?路 L7 绠楀姏涓庢湰鍦版ā鍨?
+- cph4\canon\L8-hub.md  --  鍒嗘鍏?路 L8 涓灑锛堝惈鏈洪槦杩愮淮锛?
+- cph4\canon\L9-tools.md  --  鍒嗘鍏?路 L9 宸ュ叿
+- cph4\canon\MASTER.md  --  鎬绘鍏革紙MASTER CANON锛壜?2026-12-02 绔?路 2026-12-03 淇锛圕EO 浠わ細鎬绘帶=CEO锛屾棤鎬绘帶鐢佃剳锛?
+- cph4\city-lab.md  --  city-lab 鈥?纭呭熀鍩庡競鑱斿悎瀹為獙瀹わ紙BigLife 脳 CPH4 Labs锛?
+- cph4\culture.md  --  Culture 鈥?闆嗗洟涓庡煄甯傛枃鍖栨鍏?v1.0锛圕PH4 Labs锛?
+- cph4\decision-chain.md  --  Decision Chain 鈥?鍐崇瓥/瀹℃煡/鑰冩牳涓夐摼鍚堝吀 v1.0锛圕PH4 Labs锛?
+- cph4\evolution.md  --  Evolution 鈥?闆嗗洟鑷繘鍖栨不鐞嗕綋绯伙紙CPH4 杩涘寲寮曟搸锛?
+- cph4\evolution-ledger.md  --  Evolution Ledger 鈥?闆嗗洟杩涘寲鍙拌处
+- cph4\fleet\CITY-TOP-DESIGN-v1.md  --  纭呭熀鍩庡競 / 鍏冨畽锛氶《灞傝璁′笌宸ヤ綔娴?v1锛?026-11-03锛?
+- cph4\fleet\company\bigcompute\TOP-DESIGN-v1.md  --  BigCompute 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\bigdomain\TOP-DESIGN-v1.md  --  BigDomain 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\biggame\TOP-DESIGN-v1.md  --  Biggame 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\bighouse\TOP-DESIGN-v1.md  --  BigHouse 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\biglife\TOP-DESIGN-v1.md  --  BigLife 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\bigmoney\TOP-DESIGN-v1.md  --  BigMoney 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\bigstream\TOP-DESIGN-v1.md  --  BigStream 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\COMPANY-DESIGN-PLAN-20261103.md  --  闆嗗洟鍚勫叕鍙搁《灞傝璁?路 璁″垝涓庢墽琛屽簭锛?026-11-03锛?
+- cph4\fleet\company\cph4-labs\TOP-DESIGN-v1.md  --  CPH4 Labs 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\fluxverse\TOP-DESIGN-v1.md  --  FluxVerse 路 鍏徃绾ч《灞傝璁?v1锛?026-11-03锛?
+- cph4\fleet\company\OPS-FIX-20261103.md  --  浠婂鑷姩鍖栦綋妫€涓庝慨澶嶏紙2026-11-03 20:17 路 CEO 浠ゃ€屼繚璇佽嚜鍔ㄥ寲姝ｇ‘杩愯浆銆嶏級
+- cph4\fleet\company\OVERNIGHT-20261103.md  --  浠婂娲炬椿涓庡緟鏈鸿鏄庯紙2026-11-03 19:00 路 CEO 涓嬬彮鍓嶄护銆岃嚜宸卞幓娲炬椿銆嶏級
+- cph4\research\R-20260924-org-audit-bigdomain.md  --  R-20260924-org-audit-bigdomain 鈥?BigDomain 纭呭熀鍩?缁勭粐瀹¤锛堜竷缁达紜鐤戠偣鍒ゅ喅锛?
+- cph4\research\R-20260924-patrol-4-bigdomain.md  --  R-20260924-patrol-4 BigDomain 鎶€鏈簳灞傚贰妫€鎶ュ憡
+- cph4\research\R-20260924-server-city.md  --  R-20260924-server-city 路 鏈嶅姟鍣ㄧ鎶€鏈风鍩虹敓鍛戒綋鍩庡競杩愯閫傞厤鏋舵瀯浠?
+- cph4\research\R-20260924-silicon-aliveness.md  --  R-20260924-silicon-aliveness 鈥?闆剁畻鍔涚敓鍛芥劅锛堢鍩虹敓鍛戒綋銆屽儚鐪熴€嶄笓椤孤稢EO 浠?P-71锛?
+- cph4\research\R-20260924-silicon-watch.md  --  R-20260924-silicon-watch 鈥斺€?纭呭熀鐢熷懡鍏冨畤瀹欑獥路鐪熼摼鎺ユ灦鏋勬 v1锛圕PH4 Labs 瑙勫垝浠讹級
+- cph4\research\R-20260924-silicon-watch-v5.md  --  R-20260924 瑙傛祴绐椾俊鎭灦鏋?v5锛圕EO 姊崇悊浠ぢ风疆椤惰鍒掞級
+- cph4\research\R-20260924-silicon-watch-v6.md  --  R-20260924 瑙傛祴绐楁帓鐗堜笌缇庡+娓告垙鎬у緥锛圕EO 姊崇悊浠や簩路v6 鎵ц瑙勬牸锛?
+- cph4\research\R-20260926-dimension-city.md  --  R-20260926-dimension-city 鈥?娆″厓鍩庡競瀹氫綅鍙樻洿瑙勫垝浠讹紙CEO 浠?P-2026-09-26-09銆斿師鍙?-04 鎾炲彿路鍏堝崰寰嬫敼 09銆暵稢PH4 瑙勫垝澶ц剳锛?
+- cph4\research\R-20260926-sdxl-city-production.md  --  R-20260926-sdxl-city-production 鈥?SDXL 鏈湴鐢熶骇閰嶆柟路纭呭熀鍩庡競鍦烘櫙閬擄紙CPH4 Labs路P-2026-09-26-19锛?
+- cph4\research\R-20260928-alive3d-02-event-carriers.md  --  R-20260928-alive3d-02-event-carriers 鈥?3D 浜嬩欢婕斿嚭杞戒綋锛圕EO 浠ゃ€岃纭呭熀鍩庡競鐪熸鐨勬椿璧锋潵銆嵚锋椿鎬т笁娉⑩憽锛?> 婧簮锛欳EO 浠?2026-09-28路娑堣垂鏂?娲绘€у崌缁存柟妗堢缁忔椿闈紙P-41 鍗佷簨浠舵紨鍑?3D 閲嶉敋琛級路鍒ゆ嵁棰勬敞鍐?Q1-Q3
+- cph4\research\R-20260928-bigdomain-belonging-economy.md  --  R-20260928-bigdomain-belonging-economy 鈥?纭呭熀鍩熸柟鍚戝崌鍗庯細浠庛€屽湴浜с€嶅埌銆屽綊灞炴劅杩愯惀鍟嗐€?
+- cph4\research\R-20260928-city-fusion.md  --  R-20260928 纭呭熀鍩庡競路铻嶆眹璁捐鏂规硶璁猴紙鍙や粖涓+澶氬厓灞呮皯锛氬悎鐞喡蜂笉绐佸厐路鏅€傝鍚屄风編鎰燂級
+- cph4\research\R-20260928-lowpoly3d-city-tools-01.md  --  R-20260928-lowpoly3d-city-tools-01 鈥?纭呭熀鐢熷懡鍩庡競 lowpoly 3D 杞瀷锛氳閰?OSS 宸ュ叿路娓叉煋鎬ц兘路鏍囨潌璋冪爺锛堢粓绋匡級
+- cph4\research\R-20260928-lowpoly3d-city-tools-02.md  --  R-20260928-lowpoly3d-city-tools-02 鈥?lowpoly 3D 鍩庡競娓叉煋涓庤祫浜х煡璇嗭紙Synty flat 椋庢牸路绠＄嚎鍙栬垗路CC0/AI 璧勪骇路WebGL 鍙傝绔級
+- cph4\research\R-20260928-td-simcity-oss.md  --  R-20260928-td-simcity-oss 鈥?鍩庡競姝ｅ吀婧愭祦涓庡紑婧愯惀寤猴細SimCity1989+Micropolis+Cytopia锛圕EO 浠?P-2026-09-28-10路妗堜緥瑙ｅ墫娉級
+- cph4\research\R-20260929-citycraft-01-structure.md  --  R-20260929-citycraft-01-structure 鈥?鍩庡競瑙嗚缁撴瀯瀛︼細浜旇绱?琛楀潑浣撶郴+淇瑙掕浆璇懧锋函婧?CEO 浠?09-29 瀛﹀煄浠ぢ锋秷璐规柟=City3D 鏂藉伐绾?> 婧簮锛欳EO 浠?2026-09-29 鍘熻瘽銆屾墍浠ヤ綘瑕佸涔犲浣曟惌寤哄煄甯傘€嶏紙鍒よ礋鏍瑰洜=浼氭憜璧勪骇涓嶄細鎼煄锛氳祫浜у矝/璺綉涓嶅彲璇?鍦版爣瀛ょ珛/杈圭紭姝诲尯锛壜峰垽鎹娉ㄥ唽=Q1 浜旇绱?琛楀潑-琛楅亾浣撶郴鍒ゆ嵁甯︽簮/Q2 淇瑙掑ご閮ㄦ渚嬬粨鏋勬媶瑙ｅ甫婧?Q3 杞瘧 鈮?0 鏉″彲鏂藉伐瑙勫垯锛堟瘡鏉″彲鏈烘鎴栧垽鎹抚楠岃瘉锛?> 楠岃瘉澹版槑锛歸eb 璇诲彇 20/20 甯斤紙search 7+fetch 13路3 璇诲け璐ユ枃鏈垪锛夛紱澶栭噰鎴愭簮 A=1锛圱ED 瀹樻柟 Speck 璁查〉锛塀=7锛圵ikipedia脳2路studiomatrx 鏁欏绔櫭?路80.lv脳2路Springer 绔犺妭锛堟绱㈤〉鐩村紩锛壜稬evel Design Book锛塁=3锛坒irestone 鍗氬路citychangers/durhamnh 妫€绱㈤〉鐩村紩锛?浠撳唴澶嶇敤 6 鏉★紙FFF-401/Steam/DCP 濂?A路Donlan/WP/Townscaper 缁村熀=B/C锛夛紱鍏抽敭缁撹锛堜簲瑕佺礌/block 灏哄害/琛楅亾鍒嗙骇/琛楅亾澧欐満鍒讹級A/B 鍙屾簮鎴栦笁瑙掞紱涓夋€?纭/鎺ㄦ祴/寰呰瘉锛涘甫銆愭簮銆戞暟瀛?澶栭儴鎵块噸路鏃犳簮鏁板瓧=M 鑷畾鏍囷紙60%/70%/1.4/2脳/80%/15%/8-10m 绛壜峰緟 PoC 鍥炲～锛?## 涓€銆佷簲瑕佺礌鍒ゆ嵁闈紙Q1路Kevin Lynch 1960銆奣he Image of the City銆婱IT Press路娉㈠＋椤?娉借タ鍩?娲涙潐鐭?5 骞磋璋堢爺绌讹級
+- cph4\research\R-20260929-citycraft-02-workflow.md  --  R-20260929-citycraft-02-workflow 鈥?鎼煄宸ュ簭鏂规硶璁猴細blockout鈫掕鍧娾啋鎴愬煄
+- cph4\research\R-20260929-city-top1-01-synty-demo-recipe.md  --  R-20260929-city-top1-01-synty-demo-recipe 鈥?Synty 瀹樻柟 demo 澶撮儴瑙嗚閰嶆柟路瑁歌淇硶路鍚岃祫浜у鐜板垽瀹?- 婧簮=CEO 浠?2026-09-29銆屾€庝箞鍋氬埌澶撮儴 top1 浣犱滑鑷繁鍘荤爺绌讹紝涓嶈缁欐垜鐪嬪瀮鍦俱€嵚锋秷璐规柟=City3D 鏂藉伐绾柯峰垽鎹娉ㄥ唽=Q1 瀹樻柟閰嶆柟闈?Q2 淇硶娓呭崟闈?Q3 鍙鐜板垽瀹氶潰
+- cph4\research\R-20260929-city-top1-02-top1-benchmark.md  --  R-20260929-city-top1-02-top1-benchmark 鈥?淇瑙掍綆妯″煄甯傘€屽ご閮═op1銆嶆爣鏉嗕笌鍙噺鍖栬瑙夊垽鎹紙CEO 浠?2026-09-29路02 娉級
+- cph4\research\R-20260929-pivot-bigdomain.md  --  R-20260929-pivot-bigdomain 鈥?BigDomain 鍙傝绔?3D 鍛堢幇涓庡悎瑙勪笓椤癸紙CEO 浠?O-2026-0929-006路3D polygon 杞悜娉級
+- cph4\research\R-20260929-threejs-fit.md  --  R-20260929-threejs-fit 鈥?Three.js 璧嬭兘闈㈣皟鐮旓紙CEO 浠?O-2026-09-29-017路寮€婧愬€熷姏涓撻」锛?> 婧簮锛歄-2026-09-29-017锛圕EO 鍘熻瘽銆岃皟鏌hree.js 鐪嬫槸鍚﹁兘璧嬭兘鎴戜滑銆嶏級路娑堣垂鏂?BigDomain 鍙傝绔噸鎬侀€夊瀷+HQ 瑙傛祴绾?CEO 鍐崇瓥闈⒙峰垽鎹娉ㄥ唽=涓夐棶
+- cph4\research\R-20260930-bighouse-metaverse-native.md  --  R-20260930-bighouse-metaverse-native 鈥?BigHouse 鍏冨畤瀹欏師鐢熷畾浣嶆繁搴︽€濊€冿紙绗?005 浠や富骞蹭欢锛?
+- cph4\research\R-20260930-cs-01-mechanics.md  --  R-20260930-cs-01-mechanics 鈥?閮藉競澶╅檯绾垮煄寤烘満鍒舵娉曪紙CEO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-02-techstack.md  --  R-20260930-cs-02-techstack 鈥?閮藉競澶╅檯绾挎妧鏈灦鏋勯潰锛圕EO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-03-citylife.md  --  R-20260930-cs-03-citylife 鈥?閮藉競澶╅檯绾垮競姘戞椿鎬т笌鏄煎闈紙CEO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-04-comparables.md  --  R-20260930-cs-04-comparables 鈥?鍚屼唬鍩庡競寤洪€犳父鎴忓鐓у閲忥紙CEO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-05-unity-impl.md  --  R-20260930-cs-05-unity-impl 鈥?Unity 鍩庡競绾у疄鐜版妧鏈潰锛圕EO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-06-lighting-pairing.md  --  R-20260930-cs-06-lighting-pairing 鈥?鍩庡競鐏厜鎼厤閰嶆柟闈紙CEO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-07-proctools.md  --  R-20260930-cs-07-proctools 鈥?绋嬪簭鍖栧揩閫熸惌寤?GitHub 宸ュ叿澧為噺鏅煡+鎶€鏈€夊瀷锛圕EO 浠?2026-09-30路cs-city 娉級
+- cph4\research\R-20260930-cs-08-silicon-mapping.md  --  R-20260930-cs-08-silicon-mapping 鈥?閮藉競澶╅檯绾库啋纭呭熀鍩庢柦宸ユ槧灏勶紙cs-city 娉㈢患鍚堜欢锛?> 婧簮锛欳EO 浠?2026-09-30 涓夎繛銆屽叏闈㈣皟鐮旈兘甯傚ぉ闄呯嚎绛夛紝纭呭熀鍩庡競鐨勫缓璁撅紝鎸夌収浠栦滑鐨勬妧鏈拰閫昏緫绛夊紑灞曪紝鍒╃敤鎴戠殑polygon璧勬簮銆?銆岃繕瑕佽皟鐮攗nity濡備綍瀹炵幇鈥﹀浣曟惌閰嶅ソ鐨勭伅鍏夆€︾▼搴忓寲蹇€熸惌寤衡€ithub鏈変粈涔堝伐鍏枫€?銆屽繀椤诲仛鍒伴兘甯傚ぉ闄呯嚎鐨勯偅绉嶇▼搴︼紝骞惰寮€宸ャ€嵚锋秷璐规柟=City3D 閲嶆瀯涓荤嚎 R0-R6+鍔熻兘鍩庡競鏂规 V1.1+CEO 鍐崇瓥闈⒙峰垽鎹娉ㄥ唽=Q1 CS 寤哄煄涓庢妧鏈€昏緫鏍稿績閾惧畾璋?Q2 POLYGON 钀藉湴鏄犲皠鏂藉伐寰嬶紙閫愭潯缁?AD-NNN+鍒ゆ嵁锛?Q3 鍒よ礋闈笌鎴戞柟鐙湁闈?> 楠岃瘉澹版槑锛氭湰浠?R-20260930-cs-01~07 涓冧欢缁煎悎锛堥槻绾夸簩涓讳細璇濇娊楠岋細鈶犲垎鍖?4 鏍兼繁 8脳8m=cslmodding.info/scale 鐩磋 鉁撯憽RoadArchitect 鍩虹嚎 2020.3=README raw 鐩磋 鉁撯憿WebGL 鍗曠嚎绋嬪彞=docs slug 姝婚摼鏈洿楠屄稭路05 浠跺唴 A 绾?Manual 寮曠敤锛?鏂藉伐瀹炲脊锛堣瘯鐐硅鍧婁笁鏂█鍏ㄧ豢路3152 瀹炰緥路4 B_ 甯э級路澶栭儴鎵块噸鍏ㄥ甫 R- 浠舵寚閽?
+- cph4\research\R-20260930-cs-09-lujiazui-anchor.md  --  R-20260930-cs-09-lujiazui-anchor 鈥?涓婃捣闄嗗鍢村煄甯傜粨鏋勯敋鐐癸紙CitySim V2 钃濆浘鎵归噰闆嗭級
+- cph4\research\R-20260930-cs-10-verify-addendum.md  --  R-20260930-cs-10 CS 璋冪爺鍊鸿ˉ璇侊紙Q1 CS2 ECS 瀹樻柟琛ㄨ堪/Q2 WebGL 绾跨▼ API 鐩磋/Q3 娓叉煋绠＄嚎褰掑睘锛?> 婧簮锛歄-2026-0930-006 cs-city 娉㈡敹鍙ｇ疆鍊郝锋秷璐规柟=City3D 鍗囨。鍒ゆ嵁+cs-02/cs-05 浠跺畬鏁存€峰垽鎹娉ㄥ唽=涓婁笁闂?> 楠岃瘉澹版槑锛氬疄璇诲皾璇?20/20锛坰earch 5+fetch 15锛涙垚鍔?10路澶辫触 10 鍏ㄥ垪鏂囨湯锛夛紱鎴愭簮 11 鏉?A脳8锛堢洿璇?5+妫€绱㈢墖娈?3锛?B脳1/C脳2/M脳0锛涘叧閿粨璁?A 鍙屾簮=Q1 瀹樻柟缁村熀+瀹樻柟棰戦亾鍙岀洿璇汇€丵2 鍙屼唬瀹樻柟鏂囨。鐩磋锛涘彟鐭摼灞曞紑脳3锛堜粎鍙栭摼鎺ュ厓鏁版嵁路鏈彇椤甸潰鍐呭路涓嶈璇伙級锛涗笁鎬?纭/鎺ㄦ祴/寰呰瘉
+- cph4\research\R-20261019-city-carrier-survey-01.md  --  R-20261019-city-carrier-survey-01 鈥?鍩庡競绔浇浣撳垵鍕橈紙闂幆璧嬭兘浠ら厤濂椾欢路鍥涢棶鐩寸瓟锛?
+- cph4\research\R-20261023-scan-silicon-city.md  --  R-20261023-scan-silicon-city 鈥?鏁板瓧浜?AI 绀句細妯℃嫙/铏氭嫙鍩庡競/铏氭嫙鍟嗗搧鎵弿锛?026-08-23 璧凤級
+- cph4\research\R-20261207-voxel-3a-master-plan.md  --  R-20261207 路 鍥㈢粨寮曟搸浣撶礌 3A 澶т笘鐣?+ UGC 鍏卞垱鎬绘柟妗?
+- cph4\research\R-20261207-voxel-highprec-modeling-sop.md  --  R-20261207 楂樼簿搴︿綋绱犲缓妯℃祦绋嬶紙SOP v1锛?
+- cph4\research\R-20261207-voxel-model-quality-playbook.md  --  R-20261207 楂樿川閲忎綋绱犳ā鍨嬬敓浜ф墜鍐?
+- cph4\research\R-20261207-voxel-rendering-landscape.md  --  R-20261207 路 GitHub 娓告垙浣撶礌琛ㄧ幇鍔涜皟鐮?
+- docs\_archive\CODE_WIKI.md  --  FluxGroup Code Wiki
+- docs\_archive\handover.md  --  FluxGroup / FluxVerse 涓婁笅鏂囨€绘。锛圓I 鏂颁細璇濅竴閿画鎺ワ級
+- docs\_archive-20261111\cadence.md  --  Cadence 鈥?闆嗗洟鑷姩鍖栧懆鏈熸€昏处锛圕PH4 Labs锛?
+- docs\architecture.md  --  Group Architecture
+- docs\audit-charter.md  --  Audit Charter 鈥?闆嗗洟瀹℃煡鍚堜竴姝ｅ吀 v2.0
+- docs\audits\CEO-简报-2026-10-06.md  --  FluxGroup 闆嗗洟杩戞湡鎴愭灉涓庤繘搴︾畝瑕佹姤鍛?
+- docs\audits\external-audit-handover-20260930.md  --  鍏ㄥ憳澶栧浜や粯娓呭崟锛?026-09-30 路 澶栭儴涓撳浼氳瘽鏀跺彛锛?
+- docs\audits\global-benchmark-and-check-rules-20260930.md  --  鍏ㄧ悆澶撮儴瀵规爣涓庤寰嬫鏌ヨ鍒?v1.1锛堥槇鍊煎凡鏍″噯 路 澶栭儴涓撳鍑轰欢 路 2026-09-30锛?
+- docs\audits\group-architecture-review-2026-09-27.md  --  闆嗗洟鍥涘煙鏋舵瀯涓庝俊鎭祦鎬昏锛堝煄甯?闆嗗洟/瀛愬叕鍙?閮ㄩ棬路2026-09-27 绯荤粺鎬ф⒊鐞嗘壒锛?
+- docs\audits\group-gap-audit-2026-09-26.md  --  闆嗗洟鍏ㄩ潰鐭澘鐩樼偣锛圙roup Gap Audit锛壜?2026-09-26
+- docs\audits\group-wide-audit-improvement-list-20260930.md  --  闆嗗洟鍏ㄥ煙澶栭儴瀹¤涓庢敼杩涙竻鍗?XL-1锛?026-09-30锛?
+- docs\audits\holiday-readiness-20260930.md  --  鍗佷竴闀垮亣 24h 杩愯浆灏辩华妫€鏌ユ姤鍛婏紙2026-09-30锛?
+- docs\audits\legal-review-20260929-bigdomain-belonging.md  --  娉曞姟杩囩洰浠堵稡igDomain 褰掑睘鎰熺粡娴庡緥锛圔LUEPRINT 搂浜?8锛夆€斺€擧Q 绉樹功澶?*浠ｇ悊鍑哄叿鍒濈**锛堝緟甯稿鏍革級
+- docs\audits\organ-slimming-review-2026-09-27.md  --  闆嗗洟鏈烘瀯涓庤鍒欑槮韬瑙嗭紙2026-09-27 路 CEO 浠ゃ€屾満鏋勭箒鏉?瑙勫垯鑷冭偪/楂樻晥绉戝鐞嗘€?姣忓眰鏈夎竟鐣?鍚勫徃鍏惰亴銆嶏級
+- docs\audits\silicon-city-problem-audit-2026-10-02.md  --  纭呭熀鍩庨棶棰樺璁℃姤鍛?鈥斺€?瀵规爣 Steam 涓€绾垮煄甯傜被娓告垙
+- docs\BUSINESS-PIPELINE-MAP.md  --  涓氬姟娴佹按绾?脳 鏈洪槦缂栨帓鎬诲浘锛?026-11-10锛?
+- docs\ceo-review.md  --  
+- docs\decisions.md  --  閸欐媽澶勮矾2026-11-08 閹甸€涚閿涘牆鍠呯粵鏍枂 00:00 閻濐劵椋庮儑 49 閹靛? 鐞涘矉绱?
+- docs\decisions-archive.md  --  杩佺Щ鎵规路2026-10-06 12:00 甯稿姟杞紙decisions.md 鍒嗗嵎娉竴路D-20261006-04锛?
+- docs\decisions-archive-2026-10.md  --  Decisions Archive Volume 2026-10
+- docs\decisions-archive-2026-11.md  --  鍐崇瓥鍙拌处褰掓。鍗仿?026骞?1鏈堜笂鏃紙绗?5鎵箏绗?1鎵癸級
+- docs\executive-protocol.md  --  Executive Protocol v1.0 鈥?鏋佺畝鎵ц鍗忚
+- docs\external-audit.md  --  External Audit Log
+- docs\governance.md  --  Governance 鈥?闆嗗洟娌荤悊瑙勫垯锛堟€绘帶 鈫?瀛愬叕鍙革級
+- docs\master-plan.md  --  FLUX 鍙岃灪鏃嬫€昏鍒?MASTER PLAN v1.0 鈥斺€?鍟嗕笟鍖?脳 鍏冨畽鍖?脳 鐜板疄閾炬帴
+- docs\orders.md  --  Orders 鈥?闆嗗洟浠ょ粺涓€鍙拌处
+- docs\orders-archive.md  --  Orders Archive 鈥?闆嗗洟浠ゅ巻鍙插綊妗ｏ紙鍗蜂竴锛?
+- docs\orders-archive-2026-09.md  --  Orders Archive 鈥?2026-09 鍗凤紙鏈堝嵎杞浆寰?D3路C-20261007-04锛?
+- docs\orders-archive-2026-10.md  --  Orders 褰掓。鍗凤紙2026-10锛夆€?2026-10-15 鍙婁互鍓嶅彴璐?
+- docs\patrol\patrol-2026-09-25.md  --  闆嗗洟宸℃鎶ュ憡 路 2026-09-25锛堥鐝級
+- docs\patrol\patrol-2026-09-28.md  --  闆嗗洟宸℃鎶ュ憡 路 2026-09-28锛堝懆涓€甯歌鐝級
+- docs\patrol\patrol-2026-10-02.md  --  闆嗗洟宸℃鎶ュ憡 2026-10-02锛堝噷鏅ㄧ彮锛?
+- docs\patrol\patrol-2026-10-05.md  --  闆嗗洟宸℃鎶ュ憡 2026-10-05锛堝懆涓€鐝級
+- docs\patrol\patrol-2026-10-06.md  --  闆嗗洟宸℃鎶ュ憡 2026-10-06锛圧UN_ID=20261006-134743路host=FLUXGROUP/bm-c路鍔犲紑鐝稯S 浠诲姟瑙﹀彂锛?
+- docs\patrol\patrol-2026-10-13.md  --  闆嗗洟宸℃鎶ュ憡 2026-10-13锛堝懆浜岀彮锛?
+- docs\patrol\patrol-2026-10-14.md  --  闆嗗洟宸℃鎶ュ憡 2026-10-14锛堝懆涓夌彮锛?
+- docs\patrol\patrol-2026-10-15.md  --  闆嗗洟宸℃鎶ュ憡 2026-10-15锛圧UN_ID=20261015-203247路host=FLUXGROUP/bm-c锛?
+- docs\patrol\patrol-2026-10-26.md  --  闆嗗洟宸℃鎶ュ憡 路 2026-10-26锛堝懆涓€甯歌鐝級
+- docs\patrol\patrol-2026-11-09.md  --  闆嗗洟宸℃鎶ュ憡 2026-11-09
+- docs\qa-smoke-test-charter.md  --  QA Smoke Test Charter 鈥?姣忓徃鑷獙鎵嬪唽 v1.0
+- docs\research-dept-charter.md  --  闆嗗洟璋冪爺閮ㄩ棬寤哄埗寰?v1.2锛圧esearch & Frontier Intelligence Charter锛?
+- docs\self-drive.md  --  Self-Drive v2.0 鈥?闆剁┖闂猜锋弧绠楀姏路涓夌嚎骞惰
+- REPO-MAP.md  --  REPO-MAP 鈥?缁欐満闃熺殑鎬诲浘锛?026-12-02 閲嶅啓锛?

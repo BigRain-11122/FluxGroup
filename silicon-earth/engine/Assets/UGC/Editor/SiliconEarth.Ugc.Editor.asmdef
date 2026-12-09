@@ -1,0 +1,14 @@
+{
+    "name": "SiliconEarth.Ugc.Editor",
+    "rootNamespace": "SiliconEarth.Ugc.Editor",
+    "references": ["SiliconEarth.Ugc"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

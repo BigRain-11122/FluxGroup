@@ -1,0 +1,34 @@
+{
+  "schema": "flux.asset-prompts/1",
+  "note": "首街 16 件资产的提示词。model/各段模板/camera 锁死，只有 subject 变。中立光（无时刻色偏，供 24h 循环）。机位与 world.units.json 同源：yaw 0 正面 / 俯角 60（2026-12-03 CEO 定；2026-12-02 实机否决 45° 三分之四视角）。2026-12-03 实测四条规律：①风格词放最前、提示词要短（基础版 SD1.5 在 236 token 的长提示词下丢风格、出整片场景）；②subject 只写画面上看得到的东西，米制尺寸会让模型去画一块地或街景——尺寸记在 size 字段；③不得写「no warm or cool color cast」——Voxel 模型会理解成黑白灰，48 张里一半变灰；④地面必须走 texture 模板（平铺纹理），道具/人物走 prop 镜头（不提屋顶）。靠措辞压俯角最陡只到约 50° 且不稳，严格 56° 要走「体素草模深度图 + ControlNet」（M59）。",
+  "model": "E:\\Flux\\tools\\sd\\models\\yntec-voxel",
+  "stylePrefix": "voxel art, stylized 3D game asset sprite,",
+  "styleSuffix": "single isolated object on a plain flat white studio background, centered, NEUTRAL FLAT LIGHTING: no time-of-day tint, no sun shadows, only soft contact ambient occlusion, no glowing lights, natural muted colors, crisp clean silhouette, no text, full object visible.",
+  "negative": "scene, landscape, trees, sky, street, lawn, grass, ground, multiple buildings, multiple copies, duplicated object, people, photo, realistic, text, watermark, blurry, isometric, three-quarter view, close-up, macro, cropped object, low angle, eye level view, sunset, dusk, night, warm orange light",
+  "texturePrefix": "seamless tileable texture map, flat 2D albedo,",
+  "textureSuffix": "fills the whole frame edge to edge, evenly lit with no shadows, no objects, no vignette, no border, stylized game texture",
+  "textureNegative": "3D render, objects, shadows, perspective, vignette, frame, border, text, watermark, blurry, people",
+  "camera": {
+    "object": "front view, high angle shot from above looking down steeply at a steep 60 degree angle, roof top dominant, short front wall, no side walls, like a city building game sprite,",
+    "prop": "front view, seen from above at a steep 60 degree angle looking down,",
+    "ground": "perfectly top-down orthographic view, flat and evenly framed, no perspective, no horizon,"
+  },
+  "assets": [
+    { "id": "gnd-road-01",      "layer": "road",     "size": "12x12m", "subject": "asphalt road surface seen from directly above, cracked asphalt with faded lane paint, a manhole cover and a storm drain" },
+    { "id": "gnd-sidewalk-01",   "layer": "road",     "size": "12x12m", "subject": "raised concrete sidewalk surface seen from directly above, paving joints, a curb line running across, a small drain grate" },
+    { "id": "gnd-lot-01",        "layer": "terrain",  "size": "12x12m", "subject": "empty gravel lot surface seen from directly above, gravel with weeds and scattered stones" },
+    { "id": "gnd-grass-01",      "layer": "terrain",  "size": "12x12m", "subject": "grass surface seen from directly above, short grass with subtle patch variation" },
+    { "id": "bld-repair-01", "voxel": "shop-01",     "layer": "building", "size": "8x8m",   "subject": "a small two-storey repair shop, gabled stepped roof with two chimneys, rolling shutter door, teal fabric awning, wooden side door, two small windows, teal emissive sign, crates and a potted plant by the door" },
+    { "id": "bld-power-01",      "layer": "building", "size": "12x12m", "subject": "an old brick power station, tall transformer towers with ceramic insulators, thick cables, rusted steel panels, warning stripes" },
+    { "id": "bld-shop-02", "voxel": "shop-01",       "layer": "building", "size": "8x8m",   "subject": "a small neighbourhood shop with a flat roof, fabric awning, sandwich board sign and stacked boxes outside" },
+    { "id": "bld-house-01", "voxel": "res-01",      "layer": "building", "size": "8x8m",   "subject": "a two-storey residential house with a gabled roof, balcony with laundry hanging, air conditioner unit and a small front garden" },
+    { "id": "prop-lamp-01", "voxel": "lamp-01",      "layer": "prop",     "size": "h6m",    "subject": "one vintage street lamp with a thin iron pole and a small lantern head" },
+    { "id": "prop-sign-01", "voxel": "sign-01",      "layer": "prop",     "size": "h2.5m",  "subject": "a standing shop sign board with a blank panel and a small lamp on top" },
+    { "id": "prop-crate-01",     "layer": "prop",     "size": "1x1m",   "subject": "a stack of three wooden shipping crates with metal corners, one open with tools inside" },
+    { "id": "prop-bench-01", "voxel": "bench-01",     "layer": "prop",     "size": "2x0.6m", "subject": "a wooden park bench with backrest and armrests, slightly weathered" },
+    { "id": "nature-tree-01", "voxel": "tree-01",    "layer": "nature",   "size": "h8m",    "subject": "a street tree with a short trunk and a layered blocky canopy" },
+    { "id": "prop-fence-01",     "layer": "prop",     "size": "2m",     "subject": "a short iron railing fence section, vertical metal bars between two concrete posts" },
+    { "id": "npc-resident-01",   "layer": "npc",      "size": "h1.75m", "negativeDrop": ["people"], "subject": "a stylized resident character standing, simple work clothes, no face detail, blocky proportions" },
+    { "id": "npc-mechanic-01",   "layer": "npc",      "size": "h1.75m", "negativeDrop": ["people"], "subject": "a stylized mechanic character in overalls holding a wrench, blocky proportions" }
+  ]
+}

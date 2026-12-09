@@ -1,0 +1,219 @@
+=== 预检 ===
+APPLY=False  NOW=2026-12-09 11:19
+  exists True   D:\FluxGroup\.codely-cli\memory.md
+  exists True   D:\FluxGroup\CODELY.md
+  exists True   D:\FluxGroup\.codely-cli\memory\topics
+
+=== 锚点预检 ===
+  memory.md
+    OK  x1  - [2026-12-08 11:54:59] [2026-12-02] 【已作废·仅存档
+    OK  x1  - [2026-12-08 11:55:06] [2026-12-07] 【2026-12-07 已停止·仅存档
+    OK  x1  - [2026-12-08 11:55:20] [2026-12-07] 【体素线已停·仅存档
+    OK  x1  - [2026-12-03 19:00:01] 记忆治理·手动瘦身+清退
+    OK  x1  - [2026-12-04 00:30:30] [2026-12-04] 吸嘟嘟 PV 线接管指针
+    OK  x1  - [2026-12-03 17:55:02] [2026-12-03] 吸嘟嘟项目「唯一行为准则」
+    OK  x1  - [2026-12-03 20:23:31] [2026-12-03] 硅基世界·居民本地模型生成
+    OK  x1  - [2026-12-03 22:46:09] [2026-12-03 22:45 勘正
+    OK  x1  - [2026-12-03 23:10:10] [2026-12-03 CEO 令「单独科学推进居民智能
+    OK  x1  - [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够
+    OK  x1  - [2026-12-03 23:53:51] [2026-12-03 全授权·闭环推进]
+    OK  x1  - [2026-12-04 00:14:05] [2026-12-03 CEO 令「哪怕只有玩家一个真人
+    OK  x1  - [2026-12-04 00:31:29] [2026-12-04 CEO 令「经常检查仓库更新
+    OK  x1  - [2026-12-04 13:09:05] [2026-12-04] UGC 三分支拓扑
+    OK  x1  - [2026-12-04 13:18:25] [2026-12-04] 商业化域现状与 B26
+    OK  x1  - [2026-12-05 00:19:59] [2026-12-05] 居民生产已落到
+    OK  x1  - [2026-12-08 16:09:05] [2026-12-08] 【SiliconToon 第二轮
+    OK  x1  - [2026-12-08 17:08:39] [2026-12-08] 【硅基世界工程重组·已落地】
+    OK  x1  - [2026-12-08 23:05:17] 【策略更正·2026-12-08】
+    OK  x1  - [2026-12-08 19:13:53] [2026-12-08 晚 吸嘟嘟 PV v10 重构]
+    OK  x1  - [2026-12-09 00:19:21] [2026-12-09 00:3x 吸嘟嘟 PV v10a 已交付]
+    OK  x1  - [2026-12-04 00:31:02] [2026-12-04] CEO 令「这些你需要建立游戏委员会
+    OK  x1  ### Feedback
+    OK  x1  - [2026-12-03 23:51:57] [2026-12-03] 吸嘟嘟液态玻璃 GUI v2 已对齐
+    OK  x1  - [2026-12-04 01:26:00] [2026-12-04 更新，取代 12-03
+    OK  x1  - [2026-12-04 09:41:07] [2026-12-04 10:xx] 吸嘟嘟卡通液态玻璃
+    OK  x1  - [2026-12-04 11:51:28] [2026-12-04] 首页 GUI 验收取证工具链
+    OK  x1  - [2026-12-04 02:14:06] [2026-12-04 03:xx] 吸嘟嘟液态玻璃委员会闭环
+    OK  x1  - [2026-12-04 08:57:46] [2026-12-04 09:xx] 吸嘟嘟「高级卡通液态」v3 批次
+    OK  x1  - [2026-12-04 11:18:44] [2026-12-04 上午] 并行车道「卡通液态批次」状态
+    OK  x1  - [2026-12-05 00:26:39] 2026-12-04 登录页
+  CODELY.md
+    OK  x1  - [2026-11-11 立 · 2026-11-19 校订] 本机自启白名单
+    OK  x1  - [2026-12-08] 【卡通渲染 shader 定案】
+    OK  x1  - [2026-11-07 00:26:02] [2026-11-07 00:3x] CEO 需求总账 v1
+    OK  x1  - [memory-gate] 记忆分层主题索引
+    OK  x1  - xidudu-cognition-20261203.md（0 条）=
+
+=== 归档：吸嘟嘟玻璃 GUI 八条 ===
+  ARCHIVE -> xidudu-gui-glass-lessons.md (8 条)
+       + [L26 v2 对齐设计稿] - [2026-12-03 23:51:57] [2026-12-03] 吸嘟嘟液态玻璃 GUI v2 已对齐 CEO 定版设计稿（桌面\吸嘟嘟\liquid-glass-gui\
+       + [L30 v2 取代 v1 + 委员会五席判 FAIL] - [2026-12-04 01:26:00] [2026-12-04 更新，取代 12-03「吸嘟嘟液态玻璃 GUI 已落地并提交（9336fce2）」一条] 现行设计＝v2（8
+       + [L31 卡通液态玻璃提交 98d9b789] - [2026-12-04 09:41:07] [2026-12-04 10:xx] 吸嘟嘟卡通液态玻璃已提交 98d9b789（CEO「苹果的最新液态玻璃效果做出来卡通风」）：基
+       + [L34 首页 GUI 验收取证工具链] - [2026-12-04 11:51:28] [2026-12-04] 首页 GUI 验收取证工具链（build/qa/glass 下，QA 件不进仓）：`accept_capt
+       + [L106 委员会闭环 3684dd82 + RECHECK] - [2026-12-04 02:14:06] [2026-12-04 03:xx] 吸嘟嘟液态玻璃委员会闭环：决议执行已提交 3684dd82（P0 背光错源/SetReady 
+       + [L108 高级卡通液态 v3 批次 + TOON_V3_SPEC] - [2026-12-04 08:57:46] [2026-12-04 09:xx] 吸嘟嘟「高级卡通液态」v3 批次（CEO 令「好好打磨一批界面，尤其是高级的卡通液态风格」）：
+       + [L111 并行车道卡通液态批次状态] - [2026-12-04 11:18:44] [2026-12-04 上午] 并行车道「卡通液态批次」状态：另一会话派了 5 个批次给家长门/图鉴屏/商店屏/旅程屏上玻璃（新预设
+       + [L116 登录页四层版规格 + 机器自检] - [2026-12-05 00:26:39] 2026-12-04 登录页（图2 四层版·最新）：正身 `Assets/_Project/UIKit/LoginScreen.cs
+
+=== 归档：Mac 自启白名单（proj-CODELY L52）===
+  ARCHIVE -> mac-startup-whitelist-retired-20261111.md (1 条)
+       + [L52 本机自启白名单（LaunchAgent 4 项恒定白名单）] - [2026-11-11 立 · 2026-11-19 校订] 本机自启白名单：CEO 令「都记录在案然后全部暂停，等我梳理工作流」→ 44 个用户级 LaunchAgent 与
+
+=== 归档：体素线禁 LOD（proj-memory L358）===
+  ARCHIVE -> silicon-voxel-3a-direction-20261207.md (1 条)
+       + [L358 体素线禁止 LOD（CEO 原话「不要做LOD，我俯视角你做什么lod」）] - [2026-12-08 11:55:20] [2026-12-07] 【体素线已停·仅存档：禁 LOD 是俯视角固定距离下的工艺结论，转 3D 管线后按新场景与新引擎重判，勿直
+
+=== proj-memory 补丁 ===
+ [删除·仅存档与错误机制]
+  DEL  - [2026-12-08 11:54:59] [2026-12-0 引擎 t17 已作废（全文已在 topics/fleet-repo-governance-20261130-1203.md）
+       | - [2026-12-08 11:54:59] [2026-12-02] 【已作废·仅存档：引擎版本被 2026-12-08「团结最新引擎」令覆盖，现行=2022.3.62t19 + URP，见本文件 2026-12-0 ...[510]
+  DEL  - [2026-12-08 11:55:06] [2026-12-0 体素 3A 方向已停（全文已在 topics/silicon-voxel-3a-direction-20261207.md）
+       | - [2026-12-08 11:55:06] [2026-12-07] 【2026-12-07 已停止·仅存档：CEO 2026-12-08 明令「停止体素这一块，准备转向」「全部整理归库」「切 3D 管线，URP + ...[464]
+  DEL  - [2026-12-08 11:55:20] [2026-12-0 体素禁 LOD 已停（已归档到体素 topic）
+       | - [2026-12-08 11:55:20] [2026-12-07] 【体素线已停·仅存档：禁 LOD 是俯视角固定距离下的工艺结论，转 3D 管线后按新场景与新引擎重判，勿直接当现役约束】硅基世界体素线禁止做 LO ...[266]
+  DEL  - [2026-12-03 19:00:01] 记忆治理·手动瘦身+ 含错误注入机制说法（memory.md 实测不进注入）+ 执行态叙事
+       | - [2026-12-03 19:00:01] 记忆治理·手动瘦身+清退（bm-a 交互窗 2026-12-03）：项目记忆 318 条/281.2KB → 面 49 条/35KB；278 条原文归档为 4 个主题文件后 ...[617]
+ [删除·玻璃八条已归档]
+  DEL  - [2026-12-03 23:51:57] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L26 v2 对齐设计稿）
+       | - [2026-12-03 23:51:57] [2026-12-03] 吸嘟嘟液态玻璃 GUI v2 已对齐 CEO 定版设计稿（桌面\吸嘟嘟\liquid-glass-gui\index.html+shot-menu ...[643]
+  DEL  - [2026-12-04 01:26:00] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L30 v2 取代 v1 + 委员会五席判 FAIL）
+       | - [2026-12-04 01:26:00] [2026-12-04 更新，取代 12-03「吸嘟嘟液态玻璃 GUI 已落地并提交（9336fce2）」一条] 现行设计＝v2（89331db5，另一会话按 CEO 桌面 ...[874]
+  DEL  - [2026-12-04 09:41:07] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L31 卡通液态玻璃提交 98d9b789）
+       | - [2026-12-04 09:41:07] [2026-12-04 10:xx] 吸嘟嘟卡通液态玻璃已提交 98d9b789（CEO「苹果的最新液态玻璃效果做出来卡通风」）：基座＝并行车道 v3 的 Toon/Can ...[530]
+  DEL  - [2026-12-04 11:51:28] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L34 首页 GUI 验收取证工具链）
+       | - [2026-12-04 11:51:28] [2026-12-04] 首页 GUI 验收取证工具链（build/qa/glass 下，QA 件不进仓）：`accept_capture.ps1 -Tag <before ...[778]
+  DEL  - [2026-12-04 02:14:06] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L106 委员会闭环 3684dd82 + RECHECK）
+       | - [2026-12-04 02:14:06] [2026-12-04 03:xx] 吸嘟嘟液态玻璃委员会闭环：决议执行已提交 3684dd82（P0 背光错源/SetReady 清 z/热区 180/合规屏字重与死标签 ...[486]
+  DEL  - [2026-12-04 08:57:46] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L108 高级卡通液态 v3 批次 + TOON_V3_SPEC）
+       | - [2026-12-04 08:57:46] [2026-12-04 09:xx] 吸嘟嘟「高级卡通液态」v3 批次（CEO 令「好好打磨一批界面，尤其是高级的卡通液态风格」）：材质新增预设 Toon（卡片：顶部釉光  ...[703]
+  DEL  - [2026-12-04 11:18:44] [2026-12-0 已归档 -> xidudu-gui-glass-lessons.md（L111 并行车道卡通液态批次状态）
+       | - [2026-12-04 11:18:44] [2026-12-04 上午] 并行车道「卡通液态批次」状态：另一会话派了 5 个批次给家长门/图鉴屏/商店屏/旅程屏上玻璃（新预设 Toon/Candy；结算屏批次预算耗 ...[522]
+  DEL  - [2026-12-05 00:26:39] 2026-12-04 已归档 -> xidudu-gui-glass-lessons.md（L116 登录页四层版规格 + 机器自检）
+       | - [2026-12-05 00:26:39] 2026-12-04 登录页（图2 四层版·最新）：正身 `Assets/_Project/UIKit/LoginScreen.cs`，L0_Illustration /  ...[900]
+ [重写·L9]
+  REPL - [2026-12-04 00:30:30] [2026-12-0 PV 正本 v2→v3 + 额度口径勘正 + 夜班死机制
+       - - [2026-12-04 00:30:30] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）：工程根=D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_
+       + - [2026-12-04 00:30:30] [2026-12-04 立·2026-12-09 勘正] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）：工程根=D:\FluxGroup\gaming\
+ [改·L12]
+  SUB  - [2026-12-03 17:55:02]            失效 topic 指针标注
+       - 项目全景底稿=同目录 mem-20261130-xidudu-car.md（三版本拓扑/玩法/车机铁律/首屏坑/归档事故处置法）
+       + 项目全景底稿=同目录 mem-20261130-xidudu-car.md（三版本拓扑/玩法/车机铁律/首屏坑/归档事故处置法）**——2026-12-09 实测该文件已不在 topics（97 份清
+ [改·modules 现址 engine/SiliconEarth/modules]
+  SUB  - [2026-12-03 20:23:31]            L90 modules 前缀
+       - silicon-earth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md
+       + silicon-earth/engine/SiliconEarth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md
+  SUB  - [2026-12-03 22:46:09]            L92 engine_base_check 前缀
+       - python modules/m-a4-engine/docs/engine_base_check.py
+       + python engine/SiliconEarth/modules/m-a4-engine/docs/engine_base_check.py
+  SUB  - [2026-12-03 22:46:09]            L92 verify_region_view 前缀
+       - `modules/m-a4-engine/docs/verify_region_view.py`
+       + `engine/SiliconEarth/modules/m-a4-engine/docs/verify_region_view.py`
+  SUB  - [2026-12-03 23:10:10]            L95 AGENT-ARCHITECTURE 前缀
+       - silicon-earth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md
+       + silicon-earth/engine/SiliconEarth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md
+  SUB  - [2026-12-03 23:19:55]            L96 AGENT-ARCHITECTURE 前缀
+       - `modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`
+       + `engine/SiliconEarth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`
+  SUB  - [2026-12-03 23:53:51]            L99 behavior 前缀
+       - `modules/m-p1-resident/data/behavior/agent-<day>.json`
+       + `engine/SiliconEarth/modules/m-p1-resident/data/behavior/agent-<day>.json`
+  SUB  - [2026-12-03 23:53:51]            L99 m-w2-clock engine 前缀
+       - `m-w2-clock/engine.py`
+       + `engine/SiliconEarth/modules/m-w2-clock/engine.py`
+  SUB  - [2026-12-03 23:53:51]            L99 m-w2-clock data 前缀
+       - `m-w2-clock/data/intent-conversions.jsonl`
+       + `engine/SiliconEarth/modules/m-w2-clock/data/intent-conversions.jsonl`
+  SUB  - [2026-12-04 00:14:05]            L101 opportunities 前缀
+       - `modules/m-p1-resident/src/cognition/opportunities.py`
+       + `engine/SiliconEarth/modules/m-p1-resident/src/cognition/opportunities.py`
+  SUB  - [2026-12-04 00:31:29]            L105 tile12m 前缀
+       - `modules/m-a1-tile/data/voxel/tile12m/`
+       + `engine/SiliconEarth/modules/m-a1-tile/data/voxel/tile12m/`
+  SUB  - [2026-12-04 13:09:05]            L120 tile12m-hd 前缀
+       - `modules/m-a1-tile/data/voxel/tile12m-hd/`
+       + `engine/SiliconEarth/modules/m-a1-tile/data/voxel/tile12m-hd/`
+  SUB  - [2026-12-04 13:18:25]            L121 m-b4-billing 前缀
+       - modules/m-b4-billing/MODULE.md
+       + engine/SiliconEarth/modules/m-b4-billing/MODULE.md
+  SUB  - [2026-12-05 00:19:59]            L132 gen_wave3 前缀
+       - modules/m-p1-resident/src/census/gen_wave3.py
+       + engine/SiliconEarth/modules/m-p1-resident/src/census/gen_wave3.py
+ [改·资产位置与证据路径]
+  SUB  - [2026-12-08 16:09:05]            L205 Showcase Polygon 失效
+       - 截图 Showcase\Polygon\）
+       + 截图（**2026-12-09 实测 Assets\Showcase\Polygon 已不在盘，截图件需从 git 历史取回**）
+  SUB  - [2026-12-08 16:09:05]            L205 Showcase Water 失效
+       - 截图 Showcase\Water\；
+       + 截图（**2026-12-09 实测 Assets\Showcase\Water 已不在盘，截图件需从 git 历史取回**）；
+  SUB  - [2026-12-08 17:08:39] [2026-12-0 L212 资产分布过时
+       - 搬到 Assets/_Reference/{POLYGON,COZY,StylizedWater2,MK-Toon} + Assets/_Archive/VoxelForge（5 MOVE-OK，GU
+       + 搬到 Assets/_Reference/{POLYGON,COZY,StylizedWater2,MK-Toon} + Assets/_Archive/VoxelForge（5 MOVE-OK，GU
+  SUB  - [2026-12-08 23:05:17]            L219 商业资产位置过时
+       - 本地 Assets/_Reference/ 已有完整商业资产：Stylized Water 2 v1.7.1（491 文件、5 demo、完整 Runtime/Editor，ShaderConfigu
+       + 本地商业资产（**2026-12-09 实测现行位置**）：Stylized Water 2 v1.7.1→Assets/ThirdParty/Water/StylizedWater2（491 文件、
+ [改·错盘符 G: 与额度口径]
+  SUB  - [2026-12-08 19:13:53]            L217 错盘符 G: 修正
+       - 在 G:\Tools\pv\build\02_clip\v10
+       + 在 Tools\pv\build\02_clip\v10（工程根下）
+  SUB  - [2026-12-08 19:13:53]            L217 额度口径勘正
+       - **平台每日积分硬限 80,000 晚间撞满（TaskLimitExceeded，零点重置）**
+       + **平台额度=账户级 80,000 积分/滚动 24h（晚间撞满 TaskLimitExceeded，次日 00:05 实测仍未恢复，非零点重置）**
+  SUB  - [2026-12-09 00:19:21]            L228 错盘符 G\ 修正
+       - 回执=G\Tools\pv\storyboard\V10-RECEIPT-20261209.md
+       + 回执=D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\V10-RECEIPT-2026120
+ [改·委员会证据路径]
+  SUB  - [2026-12-04 00:31:02]            L301 证据路径失效
+       - 报告与决议在 D:\FluxGroup\build\qa\glass\committee\。
+       + 报告与决议原在 D:\FluxGroup\build\qa\glass\committee\（**2026-12-09 实测整个 build\qa\glass 已删除**），首届委员会全文已归档到 .
+ [增·记忆面现状与治理口径]
+  INS  before ### Feedback               记忆面现状条目（Project 区末尾）
+       + - [2026-12-09 11:19] 【记忆面现状与治理口径·2026-12-09 实测】四层：注入面=全局 CODELY.md（9.3KB/42 行）+ 项目 CODELY.md（39.5KB/128 行，git 
+ [增·玻璃 GUI 指针条目]
+  INS  before ### Feedback               玻璃 GUI 指针条目（Project 区末尾）
+       + - [2026-12-09 11:19] 吸嘟嘟液态玻璃 GUI 工艺已归 L2：全文（v1→v2→卡通液态→v3 批次、委员会五席决议/RECHECK/TOON_V3_SPEC/HANDOFF、QaShot 取证工具链
+
+=== proj-CODELY 补丁 ===
+ [删除·Mac 自启白名单已归档]
+  DEL  - [2026-11-11 立 · 2026-11-19 校订] 本 本机为 Windows 不适用 + 留档件已不在盘（已归档）
+       | - [2026-11-11 立 · 2026-11-19 校订] 本机自启白名单：CEO 令「都记录在案然后全部暂停，等我梳理工作流」→ 44 个用户级 LaunchAgent 与 9 个登录项曾整体停用（plist 移 ...[492]
+ [改·MK Toon 现址]
+  SUB  - [2026-12-08] 【卡通渲染 shader 定案】    L40 MK Toon URP 现址
+       - Assets\MK\MKToon\Shader\URP\
+       + engine\Assets\_Reference\MK-Toon\MKToon\Shader\URP\
+  SUB  - [2026-12-08] 【卡通渲染 shader 定案】    L40 MK Toon Lib 现址（37 个 HLSL 实测在 MKToon\Shader\Lib）
+       - Shader\Lib\
+       + engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\
+ [改·失效 fleet 指针]
+  SUB  - [2026-11-07 00:26:02]            L48 人读件指针
+       - cph4/fleet/AUTOMATION-MAX-v1.md
+       + cph4/fleet/AUTONOMY-SYSTEM-v1.md（**AUTOMATION-MAX-v1.md 2026-12-09 实测已不在盘**）
+  SUB  - [2026-11-07 00:26:02]            L48 一屏看板指针
+       - CEO-DEMAND-BOARD.md
+       + cph4/fleet/INDEX.md（**CEO-DEMAND-BOARD.md 2026-12-09 实测已不在盘**）
+ [改·主题索引块 70 行 → 2 行指针]
+  索引块行数=70（L59..L128）
+  REPL 索引块 70 行 -> 2 行
+       + - [memory-gate] 记忆分层主题索引（按需读·2026-12-09 重生成）：项目 97 份 + 全局 35 份，全清单（文件名/字节/mtime）见 `.codely-cli/memory/topics/_
+       + - [memory-gate] 索引生成器=`.codely-cli/memory/curator/gen-topic-index.py`：新增/删除 topic 后必须重跑，否则导航与磁盘不一致。
+
+=== 后检 ===
+  dry-run 模式：文件未改动，后检跳过（--apply 时执行）
+  残留裸 `modules/`（未带 engine/SiliconEarth 前缀）:
+    ... 23:31] [2026-12-03] 硅基世界·居民本地模型生成已交本机模型接手：准则=`silicon-earth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md`（结构与数字 ...
+    ... engine/`**（独立单元，团结 2022.3.62t19 / 1.11.2；D16 接替 D12 的 t17，旧 modules/m-a4-engine/project 已退役）。机制（D17）：`engine/OWNERS.json ...
+    ... /engine/`**（团结 2022.3.62t19 / 1.11.2；D16 立基、**D17** 独立为单元——`modules/m-a4-engine/project-t19` 与旧 t17 均已退役，另一会话 22:35 完成）。 ...
+    ... NGINE-BASE-v1.md`（六公理→做法/禁区、九势力画面读法、三次跃迁要留的口子）；地基体检 `python modules/m-a4-engine/docs/engine_base_check.py`（10 项全过）；构建 `F ...
+    ... d.BuildWindows`→`engine/Build/Windows/SiliconEarth.exe`，验收 `modules/m-a4-engine/docs/verify_region_view.py`。排查判例：工程"消失"先 ...
+    ... 定性认知核心覆盖全员（可复算/可解释/不许全知），模型只在居民"上台"时做表达。架构正身=`silicon-earth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`（八面：身份驱力 ...
+    ... 任互惠/群体影响）、B32（表达语料库/对话意图/上台预算）、B33（反思/习惯）、B34（第三波生成器）；架构正身 `modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`。注意：agen ...
+    ... T21 消费者，提交 fa0115095）：`tools/advance.py` 先用认知核心出全体居民当日意图清单 `modules/m-p1-resident/data/behavior/agent-<day>.json`（幂等、不写世 ...
+    ... 没事可做"**）；多人可扩=一个权威多个玩家（身份契约→权威即服务动作排队→按玩家分配机会/反破坏，B37）。已落地 `modules/m-p1-resident/src/cognition/opportunities.py`：四层来源（居 ...
+    ... -ALIGNMENT-v1`（已对齐 12m/384px/PPU32/Pivot 左下）把 19 件 tile 落到 `modules/m-a1-tile/data/voxel/tile12m/`，m-a1-tile 五项机检通过；③`to ...
+    ... /ugc-a1-hd`（12132c84f，tile 1152px/atlas 3456×3456/PPU192）→ `modules/m-a1-tile/data/voxel/tile12m-hd/`（19 件，与 384px 装配基线  ...
+    ... 12-04] 商业化域现状与 B26 v0.1 脊柱（正身=silicon-earth/DOMAINS.md §四 + modules/m-b4-billing/MODULE.md）：商业化正典在 DOMAINS §4（Steam 买断/扩 ...
+    ... 12-05 00:19:59] [2026-12-05] 居民生产已落到「规则补人 + 本地 4B 填台词」两半（正身：modules/m-p1-resident/src/census/gen_wave3.py、llm_fill.py -- ...
+    ... DBOOK，写自己模块会被 claim→deliver 判"零工作量"；新模块登记时先自检 `writes` 是否含 `modules/<id>/`，否则交付必假红。另：新工作树默认没有 gitignored 的运行时数据（people/e ...
+    共 14 处
+  残留 G 盘符:
+    ... 旧版＋片名；文件在 C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10\；回执=G\Tools\pv\storyboard\V10-RECEIPT-20261209.md。**平台额度是账户级 80, ...
+    共 1 处

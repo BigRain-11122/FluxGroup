@@ -1,0 +1,26 @@
+=== patch-global 锚点预检（每条必须恰好命中 1 次） ===
+  [OK] CODELY.md hits=1 :: ???? `D:\FluxGroup-store\backups\memory-retired-20261203\`????????????
+  [OK] CODELY.md hits=1 :: - [2026-12-03] ?????? L0 ????MV ????/????/???????=
+  [OK] memory.md hits=1 :: ????=C:\Users\sjs20\Desktop\FluxGroup\.codely-cli\memory\topics\mem-20
+
+=== 改后预览 ===
+  CODELY.md :: # CODELY 全局结构记忆 — 分层制 v3 · 2026-12-03 清退重建
+  CODELY.md :: > 2026-12-03 CEO 令「作废的，老旧的，错误的，都给我干掉不要再影响我了」：原 41KB（10-08~10-19 MV 时代法条、已废止线、过期频率常数）已整体清退（备份目录未留存），本页只保留仍有效的跨域法；预算闸（memory-budget-gate）当前随 11-30 自动化暂停令未运行。
+  CODELY.md :: - [2026-12-03] 本机项目记忆面=`D:\FluxGroup\.codely-cli\memory.md`；主题文件在 `.codely-cli/memory/topics/`（12-03 清退后仅留现行线知识与工艺判例）。
+  memory.md :: - [2026-11-20 19:01:07] [2026-11-20] CEO 斥「你为什么捞出这样的问题，浪费时间和算力」——纪律裁决（跨项目适用）：同一天连出 4 起产线故障全部由 CEO 肉眼先发现，根因不是运气而是我的改法：①**一天动了三条并行路径**（并发3→6、异步分片、tmp改名）＝同时引入三个竞态；②**用「跑通一次」当验证**，从不做故障注入；③汇报不区分常规修复与并行改动。三条收手纪律：一次只动一条并行路径并跑稳24h；改前先跑故意破坏（坏JSON/僵尸锁/断ollama/BOM/空池/并发
+
+=== 落盘 ===
+  快照 -> D:\FluxGroup-store\backups\memory-snapshot-20261209\preglobal-CODELY.md
+  SAVED CODELY.md lines 43->42 bytes 9494->9280
+  快照 -> D:\FluxGroup-store\backups\memory-snapshot-20261209\preglobal-memory.md
+  SAVED memory.md lines 33->33 bytes 19650->19614
+
+=== 后检 ===
+  CODELY.md
+    失效指针残留: 无
+    应保留却丢失: 无
+  memory.md
+    失效指针残留: 无
+    应保留却丢失: 无
+
+APPLY=True EXIT=0

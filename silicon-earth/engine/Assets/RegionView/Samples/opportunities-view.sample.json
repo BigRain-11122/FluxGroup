@@ -1,0 +1,111 @@
+{
+  "day": 818,
+  "generated_at": "2026-12-04 09:00:00",
+  "regions": {
+    "R01": {
+      "opportunities": [
+        {
+          "id": "opp-1a2b3c4d5e",
+          "kind": "return_visit",
+          "person_id": "P10005",
+          "called": "守节点",
+          "what": "守节点 还记得你这个外来的人帮过他，回去看看他现在怎么样。",
+          "why": ["memory:kept(player)"],
+          "effort": "5 分钟",
+          "consequence": "他还记得你上次帮的忙；回访会看到后果。"
+        },
+        {
+          "id": "opp-2b3c4d5e6f",
+          "kind": "resident_intent",
+          "person_id": "P10007",
+          "called": "补窗",
+          "what": "补窗 要去帮一把上次帮过的人。",
+          "why": ["need:陪伴=0.60"],
+          "effort": "10–20 分钟",
+          "consequence": "他会记得你来过；做了什么会进他的记忆。"
+        },
+        {
+          "id": "opp-3c4d5e6f70",
+          "kind": "street_need",
+          "person_id": null,
+          "called": null,
+          "what": "R01 正在 repairing：需要人手把日常维持下去。",
+          "why": ["street:R01=42/repairing"],
+          "effort": "5–10 分钟",
+          "consequence": "街区状态会因为你做的事变化（在修→在长）。"
+        }
+      ]
+    },
+    "R02": {
+      "opportunities": [
+        {
+          "id": "opp-4d5e6f7081",
+          "kind": "partner",
+          "person_id": "P10011",
+          "called": "记账的人",
+          "what": "记账的人 在推进那件未了的事，缺一个搭档。",
+          "why": ["goal:progress=3"],
+          "effort": "20–40 分钟",
+          "consequence": "他推进的进度会涨；以后他可能主动找你。"
+        },
+        {
+          "id": "opp-5e6f708192",
+          "kind": "mediate",
+          "person_id": null,
+          "called": null,
+          "what": "R02 近 7 天有一桩背约：双方都需要一个中间人。",
+          "why": ["event:breach≤7d"],
+          "effort": "10–20 分钟",
+          "consequence": "两个人的关系账会改写；你能查到来龙去脉。"
+        }
+      ]
+    },
+    "R04": {
+      "opportunities": [
+        {
+          "id": "opp-6f708192a3",
+          "kind": "blackout_help",
+          "person_id": null,
+          "called": null,
+          "what": "R04 近 7 天断过电：有人需要帮忙把记忆备份。",
+          "why": ["event:blackout≤7d"],
+          "effort": "5–10 分钟",
+          "consequence": "被帮的人多一段 kept 记忆，不会忘掉这次。"
+        },
+        {
+          "id": "opp-708192a3b4",
+          "kind": "resident_intent",
+          "person_id": "P10023",
+          "called": "守机房",
+          "what": "守机房 今天要去换一点算力/温度/带宽，顺路可以一起。",
+          "why": ["need:算力=0.60", "scarcity:R04=18/repairing"],
+          "effort": "5 分钟",
+          "consequence": "他会记得你来过；做了什么会进他的记忆。"
+        }
+      ]
+    }
+  },
+  "receipts": [
+    {
+      "request_id": "req-0001",
+      "opportunity_id": "opp-1a2b3c4d5e",
+      "status": "accepted",
+      "person_id": "P10005",
+      "event_id": "E9001"
+    },
+    {
+      "request_id": "req-0002",
+      "opportunity_id": "opp-2b3c4d5e6f",
+      "status": "dry-run",
+      "person_id": "P10007",
+      "event_id": null
+    },
+    {
+      "request_id": "req-0003",
+      "opportunity_id": "opp-zzzzzzzzzz",
+      "status": "rejected",
+      "person_id": null,
+      "event_id": null
+    }
+  ]
+}

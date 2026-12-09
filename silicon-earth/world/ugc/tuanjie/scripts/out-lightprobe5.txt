@@ -1,0 +1,12 @@
+﻿{
+  "success": true,
+  "message": "C# script executed successfully. Result is in data.result.",
+  "data": {
+    "result": "Lamp Light mesh=null bs=UnityEngine.BoundingSphere nmq=Disabled nmd=3 vol=1 shadows=False\r\nGlobal Light mesh=null bs=UnityEngine.BoundingSphere nmq=Disabled nmd=3 vol=1 shadows=False\r\nSign Light mesh=null bs=UnityEngine.BoundingSphere nmq=Disabled nmd=3 vol=1 shadows=False\r\nprobe mesh v=9 bs=UnityEngine.BoundingSphere\r\n",
+    "elapsed_ms": 1235,
+    "logs": [],
+    "log_count": 0,
+    "play_mode": "stopped",
+    "mode_switched": false
+  }
+}

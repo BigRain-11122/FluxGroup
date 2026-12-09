@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "note": "节日表（B41）：世界纪年日与街区纪念日。只收真实事件；命不中事件流的条目已换成真实事件并注明依据。",
+  "festivals": [
+    {
+      "id": "second-protocol-day",
+      "day": 685,
+      "name": "第二协议发布日",
+      "note": "协议分裂的世界史分期点",
+      "scope": "world",
+      "basis": "DESIGN/SILICON-WORLD-GEOPOLITICS-v1.md：一代对峙 = day 685；第二协议发布日 = 世界史分期点（B2「积累越阈 + 公布仪式」）"
+    },
+    {
+      "id": "founding-day",
+      "day": 1,
+      "name": "开城日",
+      "note": "现存最早的记忆都记在这一天",
+      "scope": "world",
+      "basis": "modules/m-p1-resident/data/seed.json：27 条种子记忆的 day 全部为 1，是现存最早的一批记忆"
+    },
+    {
+      "id": "border-old-machine-rooms-day",
+      "day": 812,
+      "name": "旧机房腾出之日",
+      "note": "边境新区腾出两排旧机房，接走一批无籍者",
+      "scope": "R09",
+      "basis": "真实事件流：REPORTS/CHRONICLE-WEEKLY.md 第812天·边境，「新区腾出两排旧机房，接走一批无籍者」。原拟「边境第一盏灯重新亮起」（day 471）在事件流里查无此事件，按任务约定改用它并在此注明。"
+    }
+  ]
+}

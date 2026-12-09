@@ -1,0 +1,634 @@
+{
+  "schema": "flux.accept-first-street-draft/1",
+  "status": "candidate",
+  "accepted": false,
+  "notAuthoritative": true,
+  "note": "Draft field set for receipts/accept-first-street.json. A1-A4 NOT_ASSESSED; no Windows build, no engine load, no real-player test.",
+  "source": {
+    "kind": "real-snapshot",
+    "day": 573,
+    "seq": 573,
+    "day685": "ABSENT: not reconstructed, not asserted",
+    "time": "silicon-earth/modules/m-w2-clock/data/time.json",
+    "events": "silicon-earth/modules/m-w2-clock/data/events.jsonl",
+    "state": "silicon-earth/modules/m-w3-settle/data/state.json",
+    "timeSha256": "sha256:bec5ae07e478ea7f57020e196cec9548bf39edb8b42e5f7565f9c34f5b040a90",
+    "eventsSha256": "sha256:8a96137479ab747675f330cd22e73f2f3145adf4966f00ba81f08a22b9b5f2ae",
+    "stateSha256": "sha256:182a62ba9aef68e26c2cde6a98035e00526c20c7260bd78d9bcc9cf9d9cb8c3a"
+  },
+  "saveId": "save-w2-day573",
+  "player": "player-w2-01",
+  "timeSource": "deterministic replay script (not wall clock)",
+  "checks": {
+    "A1": {
+      "status": "NOT_ASSESSED",
+      "note": "Windows exe 不在 W2 写集"
+    },
+    "A2": {
+      "status": "NOT_ASSESSED",
+      "note": "存档目录由 P4 打包席负责"
+    },
+    "A3": {
+      "status": "NOT_ASSESSED",
+      "note": "workshop.enabled 由 P4 打包席负责"
+    },
+    "A4": {
+      "status": "NOT_ASSESSED",
+      "note": "实机装载由 P2 引擎席负责"
+    },
+    "A5": {
+      "pass": true,
+      "enters": 3,
+      "leaves": 3,
+      "saveId": "save-w2-day573",
+      "saveIdStable": true
+    },
+    "A6": {
+      "pass": true,
+      "intents": [
+        "live",
+        "operate",
+        "create"
+      ],
+      "triggered": {
+        "live": [
+          "resident.decide",
+          "effect.applied",
+          "work.demanded"
+        ],
+        "operate": [
+          "work.trialed",
+          "work.refused"
+        ],
+        "create": [
+          "work.feedback",
+          "plan.generated"
+        ]
+      }
+    },
+    "A7": {
+      "pass": true,
+      "offlineBatches": 2,
+      "batches": [
+        {
+          "from": "2026-12-06T01:00:00Z",
+          "to": "2026-12-06T07:00:00Z",
+          "ticks": 6,
+          "wallDeltaHours": 6,
+          "deviationPct": 0,
+          "digest": "sha256:1a4a07488121fe231a1a772f600f549062ded7606b5e45bc574a20d94038a0a3"
+        },
+        {
+          "from": "2026-12-06T08:00:00Z",
+          "to": "2026-12-06T20:00:00Z",
+          "ticks": 12,
+          "wallDeltaHours": 12,
+          "deviationPct": 0,
+          "digest": "sha256:262c630281cfd17daaa5750b5934e71e99a28a8674f7457d9c4edc8524a080ce"
+        }
+      ],
+      "tickSource": "offline"
+    },
+    "A8": {
+      "pass": true,
+      "residentDecide": true,
+      "effectApplied": true,
+      "actor": "P0702",
+      "by": "world",
+      "reasonChain": [
+        {
+          "worldId": "R07",
+          "needId": "need.memorial.dispersing",
+          "evidence": "E0004"
+        },
+        {
+          "worldId": "R07",
+          "needId": "need.memorial.dispersing",
+          "evidence": "state.day=573"
+        }
+      ]
+    },
+    "A9": {
+      "pass": true,
+      "chain": [
+        {
+          "id": "S0005",
+          "type": "work.demanded",
+          "workId": "memorial-ornament",
+          "at": "2026-12-06T00:00:00Z"
+        },
+        {
+          "id": "S0010",
+          "type": "work.trialed",
+          "workId": "memorial-ornament",
+          "at": "2026-12-06T07:00:00Z"
+        },
+        {
+          "id": "S0016",
+          "type": "work.feedback",
+          "workId": "memorial-ornament",
+          "at": "2026-12-06T20:00:00Z"
+        }
+      ],
+      "refused": {
+        "id": "S0011",
+        "workId": "low-power-tool",
+        "reason": "real-window need.tool=44; harmful trials exceed helpful; refused by world rules"
+      }
+    },
+    "A10": {
+      "pass": true,
+      "plan": {
+        "who": "P0702",
+        "next": "repair",
+        "why": "裂谷(R07) positivity=31 state=dispersing realEvents=62; P0702 appears 15x in that region; derivedNeeds memorial=31 tool=44"
+      },
+      "derived": true,
+      "source": "derived from real day573 state + events"
+    }
+  },
+  "adoptionGate": {
+    "rule": {
+      "id": "rules/adopt",
+      "version": "0.1.0"
+    },
+    "reviewPassUnlocksCandidateOnly": true,
+    "worldAdopted": true,
+    "worldRefused": true,
+    "cases": [
+      {
+        "case": "review-pass-no-trials",
+        "review": "pass",
+        "status": "pending"
+      },
+      {
+        "case": "review-pass-plus-world-trials",
+        "review": "pass",
+        "status": "adopted"
+      },
+      {
+        "case": "harmful-trials",
+        "review": "pass",
+        "status": "refused",
+        "refusedReason": "world trials harmful(1) > helpful(0); need=44"
+      }
+    ],
+    "evidenceBinding": [
+      {
+        "adoptionId": "ad-654762940b85",
+        "status": "adopted",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "adoptionId": "ad-6e94e18775ec",
+        "status": "refused",
+        "ok": true,
+        "mismatches": []
+      },
+      {
+        "adoptionId": "ad-4ebf63e185a6",
+        "status": "pending",
+        "ok": true,
+        "mismatches": []
+      }
+    ],
+    "records": {
+      "memorialAdoption": {
+        "schema": "flux.adoption/1",
+        "adoptionId": "ad-654762940b85",
+        "instanceId": "pl-memorial-001",
+        "workDigest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+        "scope": {
+          "residents": 723,
+          "radiusM": 12,
+          "durationDays": 30
+        },
+        "rules": {
+          "id": "rules/adopt",
+          "version": "0.1.0"
+        },
+        "effects": [
+          {
+            "metric": "needs.memorial.comfort",
+            "value": 9.17,
+            "unit": "score",
+            "at": "2026-12-06T20:00:00Z"
+          },
+          {
+            "metric": "needs.memorial.served",
+            "value": 31,
+            "unit": "residents",
+            "at": "2026-12-06T20:00:00Z"
+          }
+        ],
+        "evidence": {
+          "dryrun": {
+            "path": "media/w2-adoption/candidates/dryrun/memorial-ornament.json",
+            "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a"
+          },
+          "review": {
+            "status": "pass",
+            "contentDigest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+            "by": "w2-review-candidate",
+            "at": "2026-12-05T00:00:00Z"
+          },
+          "trials": [
+            {
+              "by": "P0702",
+              "day": 573,
+              "outcome": "helpful",
+              "note": "real-region trial"
+            },
+            {
+              "by": "P0703",
+              "day": 573,
+              "outcome": "helpful",
+              "note": "witness trial"
+            }
+          ]
+        },
+        "status": "adopted",
+        "at": "2026-12-06T20:00:00Z",
+        "by": "world"
+      },
+      "toolAdoption": {
+        "schema": "flux.adoption/1",
+        "adoptionId": "ad-6e94e18775ec",
+        "instanceId": "pl-tool-001",
+        "workDigest": "sha256:a8e5bf23b07f3c3f0c714436637918cd646eac3107f7221ced95c1b39143b5a0",
+        "scope": {
+          "residents": 723,
+          "radiusM": 12,
+          "durationDays": 30
+        },
+        "rules": {
+          "id": "rules/adopt",
+          "version": "0.1.0"
+        },
+        "effects": [
+          {
+            "metric": "power.saving",
+            "value": 4,
+            "unit": "kw-day",
+            "at": "2026-12-06T07:00:00Z"
+          },
+          {
+            "metric": "labor.efficiency",
+            "value": 3,
+            "unit": "pct",
+            "at": "2026-12-06T07:00:00Z"
+          }
+        ],
+        "evidence": {
+          "dryrun": {
+            "path": "media/w2-adoption/candidates/dryrun/low-power-tool.json",
+            "digest": "sha256:a8e5bf23b07f3c3f0c714436637918cd646eac3107f7221ced95c1b39143b5a0"
+          },
+          "review": {
+            "status": "pass",
+            "contentDigest": "sha256:a8e5bf23b07f3c3f0c714436637918cd646eac3107f7221ced95c1b39143b5a0",
+            "by": "w2-review-candidate",
+            "at": "2026-12-05T00:00:00Z"
+          },
+          "trials": [
+            {
+              "by": "P0702",
+              "day": 573,
+              "outcome": "harmful",
+              "note": "world trial rejected"
+            },
+            {
+              "by": "P0703",
+              "day": 573,
+              "outcome": "neutral",
+              "note": "no gain"
+            }
+          ]
+        },
+        "status": "refused",
+        "at": "2026-12-06T07:00:00Z",
+        "by": "world",
+        "refusedReason": "world trials harmful(1) > helpful(0); need=44"
+      },
+      "reviewOnlyAdoption": {
+        "schema": "flux.adoption/1",
+        "adoptionId": "ad-4ebf63e185a6",
+        "instanceId": "pl-memorial-gate",
+        "workDigest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+        "scope": {
+          "residents": 723,
+          "radiusM": 12,
+          "durationDays": 30
+        },
+        "rules": {
+          "id": "rules/adopt",
+          "version": "0.1.0"
+        },
+        "effects": [
+          {
+            "metric": "needs.memorial.comfort",
+            "value": 9.17,
+            "unit": "score",
+            "at": "2026-12-06T00:00:00Z"
+          },
+          {
+            "metric": "needs.memorial.served",
+            "value": 31,
+            "unit": "residents",
+            "at": "2026-12-06T00:00:00Z"
+          }
+        ],
+        "evidence": {
+          "dryrun": {
+            "path": "media/w2-adoption/candidates/dryrun/review-only.json",
+            "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a"
+          },
+          "review": {
+            "status": "pass",
+            "contentDigest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+            "by": "w2-review-candidate",
+            "at": "2026-12-05T00:00:00Z"
+          }
+        },
+        "status": "pending",
+        "at": "2026-12-06T00:00:00Z",
+        "by": "world"
+      }
+    }
+  },
+  "artifacts": {
+    "eventsExcerpt": "silicon-earth/world/ugc/media/w2-adoption/candidates/events-excerpt.jsonl",
+    "planDraft": "silicon-earth/world/ugc/media/w2-adoption/candidates/plan.draft.json",
+    "scriptUsed": "silicon-earth/world/ugc/media/w2-adoption/candidates/three-visits.used.json",
+    "receiptDraft": "silicon-earth/world/ugc/receipts/candidates/accept-first-street.draft.json"
+  },
+  "events": [
+    {
+      "id": "S0001",
+      "type": "player.enter",
+      "at": "2026-12-06T00:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 1,
+      "intent": "live"
+    },
+    {
+      "id": "S0002",
+      "type": "session.intent",
+      "at": "2026-12-06T00:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 1,
+      "intent": "live",
+      "source": "script"
+    },
+    {
+      "id": "S0003",
+      "type": "resident.decide",
+      "at": "2026-12-06T00:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 1,
+      "actor": "P0702",
+      "by": "world",
+      "reason": {
+        "chain": [
+          {
+            "worldId": "R07",
+            "needId": "need.memorial.dispersing",
+            "evidence": "E0004"
+          },
+          {
+            "worldId": "R07",
+            "needId": "need.memorial.dispersing",
+            "evidence": "state.day=573"
+          }
+        ]
+      },
+      "needId": "need.memorial.dispersing",
+      "worldId": "R07"
+    },
+    {
+      "id": "S0004",
+      "type": "effect.applied",
+      "at": "2026-12-06T00:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 1,
+      "by": "world",
+      "worldId": "R07",
+      "needId": "need.memorial.dispersing",
+      "effect": "needs.memorial.comfort",
+      "reasonRef": "S0002"
+    },
+    {
+      "id": "S0005",
+      "type": "work.demanded",
+      "at": "2026-12-06T00:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 1,
+      "workId": "memorial-ornament",
+      "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+      "worldId": "R07",
+      "needId": "need.memorial.dispersing"
+    },
+    {
+      "id": "S0006",
+      "type": "player.leave",
+      "at": "2026-12-06T01:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 1
+    },
+    {
+      "id": "S0007",
+      "type": "world.tick",
+      "at": "2026-12-06T01:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "source": "offline",
+      "from": "2026-12-06T01:00:00Z",
+      "to": "2026-12-06T07:00:00Z",
+      "ticks": 6,
+      "tickHours": 1,
+      "wallDeltaHours": 6,
+      "deviationPct": 0,
+      "derivedFrom": "real day573 event window",
+      "digest": "sha256:1a4a07488121fe231a1a772f600f549062ded7606b5e45bc574a20d94038a0a3"
+    },
+    {
+      "id": "S0008",
+      "type": "player.enter",
+      "at": "2026-12-06T07:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 2,
+      "intent": "operate"
+    },
+    {
+      "id": "S0009",
+      "type": "session.intent",
+      "at": "2026-12-06T07:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 2,
+      "intent": "operate",
+      "source": "script"
+    },
+    {
+      "id": "S0010",
+      "type": "work.trialed",
+      "at": "2026-12-06T07:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 2,
+      "workId": "memorial-ornament",
+      "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+      "by": "P0702",
+      "outcome": "helpful"
+    },
+    {
+      "id": "S0011",
+      "type": "work.refused",
+      "at": "2026-12-06T07:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 2,
+      "workId": "low-power-tool",
+      "digest": "sha256:a8e5bf23b07f3c3f0c714436637918cd646eac3107f7221ced95c1b39143b5a0",
+      "by": "world",
+      "reason": "real-window need.tool=44; harmful trials exceed helpful; refused by world rules"
+    },
+    {
+      "id": "S0012",
+      "type": "player.leave",
+      "at": "2026-12-06T08:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 2
+    },
+    {
+      "id": "S0013",
+      "type": "world.tick",
+      "at": "2026-12-06T08:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "source": "offline",
+      "from": "2026-12-06T08:00:00Z",
+      "to": "2026-12-06T20:00:00Z",
+      "ticks": 12,
+      "tickHours": 1,
+      "wallDeltaHours": 12,
+      "deviationPct": 0,
+      "derivedFrom": "real day573 event window",
+      "digest": "sha256:262c630281cfd17daaa5750b5934e71e99a28a8674f7457d9c4edc8524a080ce"
+    },
+    {
+      "id": "S0014",
+      "type": "player.enter",
+      "at": "2026-12-06T20:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 3,
+      "intent": "create"
+    },
+    {
+      "id": "S0015",
+      "type": "session.intent",
+      "at": "2026-12-06T20:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 3,
+      "intent": "create",
+      "source": "script"
+    },
+    {
+      "id": "S0016",
+      "type": "work.feedback",
+      "at": "2026-12-06T20:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 3,
+      "workId": "memorial-ornament",
+      "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a",
+      "by": "P0702",
+      "outcome": "helpful"
+    },
+    {
+      "id": "S0017",
+      "type": "plan.generated",
+      "at": "2026-12-06T20:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 3,
+      "who": "P0702",
+      "next": "repair",
+      "why": "裂谷(R07) positivity=31 state=dispersing realEvents=62; P0702 appears 15x in that region; derivedNeeds memorial=31 tool=44",
+      "derived": true
+    },
+    {
+      "id": "S0018",
+      "type": "player.leave",
+      "at": "2026-12-06T21:00:00Z",
+      "saveId": "save-w2-day573",
+      "player": "player-w2-01",
+      "worldDay": 573,
+      "worldSeq": 573,
+      "timeSource": "deterministic-replay-script",
+      "visit": 3
+    }
+  ]
+}

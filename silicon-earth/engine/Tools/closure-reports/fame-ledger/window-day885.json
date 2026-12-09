@@ -1,0 +1,130 @@
+{
+  "day": 885,
+  "window": [
+    879,
+    885
+  ],
+  "board": [
+    {
+      "region": "R02",
+      "name": "产能洲",
+      "fame": 8,
+      "pos": 4,
+      "help": 0,
+      "build": 4,
+      "repair": 0,
+      "teach": 0,
+      "kept": 4,
+      "actors": 10
+    },
+    {
+      "region": "R06",
+      "name": "新洲",
+      "fame": 6,
+      "pos": 3,
+      "help": 1,
+      "build": 2,
+      "repair": 0,
+      "teach": 0,
+      "kept": 3,
+      "actors": 6
+    },
+    {
+      "region": "R05",
+      "name": "资本洲",
+      "fame": 3,
+      "pos": 2,
+      "help": 0,
+      "build": 1,
+      "repair": 0,
+      "teach": 1,
+      "kept": 1,
+      "actors": 4
+    },
+    {
+      "region": "R03",
+      "name": "法规洲",
+      "fame": 2,
+      "pos": 1,
+      "help": 0,
+      "build": 1,
+      "repair": 0,
+      "teach": 0,
+      "kept": 1,
+      "actors": 2
+    },
+    {
+      "region": "R04",
+      "name": "能量洲",
+      "fame": 2,
+      "pos": 1,
+      "help": 0,
+      "build": 0,
+      "repair": 1,
+      "teach": 0,
+      "kept": 1,
+      "actors": 2
+    },
+    {
+      "region": "R07",
+      "name": "裂谷",
+      "fame": 2,
+      "pos": 1,
+      "help": 0,
+      "build": 1,
+      "repair": 0,
+      "teach": 0,
+      "kept": 1,
+      "actors": 2
+    },
+    {
+      "region": "R01",
+      "name": "协议洲",
+      "fame": 0,
+      "pos": 0,
+      "help": 0,
+      "build": 0,
+      "repair": 0,
+      "teach": 0,
+      "kept": 0,
+      "actors": 0
+    },
+    {
+      "region": "R08",
+      "name": "封锁区",
+      "fame": 0,
+      "pos": 0,
+      "help": 0,
+      "build": 0,
+      "repair": 0,
+      "teach": 0,
+      "kept": 0,
+      "actors": 2
+    },
+    {
+      "region": "R09",
+      "name": "边境",
+      "fame": 0,
+      "pos": 0,
+      "help": 0,
+      "build": 0,
+      "repair": 0,
+      "teach": 0,
+      "kept": 0,
+      "actors": 0
+    }
+  ],
+  "debt": [
+    {
+      "pair": [
+        "P10132",
+        "P18239"
+      ],
+      "net": -1,
+      "debtor": "P10132",
+      "creditor": "P18239",
+      "abs": 1
+    }
+  ],
+  "raw_edges": 1
+}

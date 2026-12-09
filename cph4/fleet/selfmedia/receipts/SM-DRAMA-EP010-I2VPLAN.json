@@ -1,0 +1,11 @@
+{
+ "id": "SM-DRAMA-EP010-I2VPLAN",
+ "rc": 0,
+ "seconds": 0.1,
+ "ok": true,
+ "deliverable": "cph4/fleet/out/drama/EP010/i2v_manifest.json",
+ "deliverable_found": true,
+ "finished_at": "2026-11-24T22:40:56",
+ "log": "cph4\\fleet\\selfmedia\\logs\\SM-DRAMA-EP010-I2VPLAN.log",
+ "tail": "I2V-PLAN EP010 units=20 win=69.0s missing_frames=0 -> cph4\\fleet\\out\\drama\\EP010\\i2v_manifest.json"
+}

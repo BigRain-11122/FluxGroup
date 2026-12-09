@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SI_WaterSurface
+  m_Shader: {fileID: 4800000, guid: 1bf215d5039ef054894427d30712a2d3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Cull: 2
+    - _SiSurfDepthRange: 6
+    - _SiSurfFoamBands: 2
+    - _SiSurfFoamWidth: 0.6
+    - _SiSurfFresnelBands: 2
+    - _SiSurfFresnelPower: 3
+    - _SiSurfGlintBands: 2
+    - _SiSurfNoiseScale: 2
+    - _SiSurfOpacity: 0.82
+    - _SiSurfRippleStrength: 1
+    - _SiUseVertexMask: 0
+    m_Colors:
+    - _SiSurfDeep: {r: 0.05, g: 0.22, b: 0.38, a: 1}
+    - _SiSurfFoam: {r: 0.92, g: 0.97, b: 1, a: 1}
+    - _SiSurfMid: {r: 0.18, g: 0.52, b: 0.62, a: 1}
+    - _SiSurfShallow: {r: 0.42, g: 0.78, b: 0.78, a: 1}
+  m_BuildTextureStacks: []

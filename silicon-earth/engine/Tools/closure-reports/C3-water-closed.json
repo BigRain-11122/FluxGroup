@@ -1,0 +1,25 @@
+{
+  "phase": "C3",
+  "module": "SiliconToon/WaterSurface clean-room water rendering",
+  "date": "2026-12-09",
+  "verdict": "PASS",
+  "closed": true,
+  "criteria": {
+    "batchmode": "EXIT=0 verdict=PASS shaderErrors=0 passRuns=3 (Logs/batch-c3-final.log)",
+    "copyright_gate": "PASS OWN_FILES=26 THIRD_FILES=293 MARKER_HITS=0 MISSING_ORIGIN_HEADER=0 DUP_WINDOWS=0",
+    "shader_reality": "ShaderUtil.ShaderHasError=false for all SiliconToon shaders incl. WaterSurface"
+  },
+  "beyond_benchmark": [
+    "cel-shaded depth/foam/fresnel/glint sharing SiliconToon visual language",
+    "native _SW_* weather input: rain->ripple+foam, wind/storm->wave height, day/night tint, fog blend",
+    "CPU/GPU single wave field: reads _SiWave* globals from SiliconWaveState"
+  ],
+  "history": [
+    "run1: shaderErrors=1 (WaterSurface compile fail)",
+    "mini-project ShaderUtil diagnosis: redefinition of _SW_FogDensity (declared in SiliconToonCore)",
+    "fix: removed duplicate declaration; also replaced HLSL array literal with explicit branches and renamed tan->tangentWS",
+    "external blockers: other session UGC batches (PID 51504/42856/12228/13764) and CharacterPipeline.cs compile errors (their file, not touched)",
+    "final: main project batchmode PASS 3/3"
+  ],
+  "note": "Clean-room: no ThirdParty include, no commercial property names; all _SiSurf* fields, own Gerstner via SiliconWaterCore.hlsl."
+}

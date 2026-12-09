@@ -1,0 +1,32 @@
+[
+  {
+    "id": "LQ-DS-REPAIR", "checkpoint": "DreamShaperXL_Lightning-SFW.safetensors", "reference": "silicon_ref_repair.png", "seed": 42, "steps": 28, "cfg": 6.5, "scale_by": 1.5,
+    "positive": "clean future-tech wasteland concept art, one isolated modular alloy repair workshop exterior, sealed cream composite panels, one deep charcoal-teal garage bay, one articulated arm gripping a hub, three empty module slots, ordered tool rail, one unlettered gear badge, one patched panel and one missing module, thin cyan status strip, bright sunny high-key, hard-edged brush strokes, dust only in joints, no text, no logos, no cyberpunk, no medieval props, no near-black",
+    "negative": "text, letters, glyphs, logo, watermark, medieval, wooden cart, pottery, bread, thatch, cobblestone, grime, heavy rust, oily machinery, cluttered scrap, cyberpunk neon, near-black, gloomy, low-key, plastic, airbrushed, photo, multiple objects, interior, prop sheet"
+  },
+  {
+    "id": "LQ-DS-KIOSK", "checkpoint": "DreamShaperXL_Lightning-SFW.safetensors", "reference": "silicon_ref_kiosk.png", "seed": 42, "steps": 28, "cfg": 6.5, "scale_by": 1.5,
+    "positive": "clean future-tech wasteland concept art, one isolated corner service kiosk exterior, modular alloy frame, sealed cream composite panels, one folded solar-film canopy, one blank guild badge board, empty hanging slots, modular counter, one patched panel and one missing module, thin cyan status strip, bright sunny high-key, hard-edged brush strokes, dust only in joints, no text, no logos, no cyberpunk, no medieval props, no near-black",
+    "negative": "text, letters, glyphs, logo, watermark, medieval, wooden cart, pottery, bread, thatch, cobblestone, grime, heavy rust, oily machinery, cluttered scrap, cyberpunk neon, near-black, gloomy, low-key, plastic, airbrushed, photo, multiple objects, interior, prop sheet"
+  },
+  {
+    "id": "LQ-DS-ENERGY", "checkpoint": "DreamShaperXL_Lightning-SFW.safetensors", "reference": "silicon_ref_energy.png", "seed": 42, "steps": 28, "cfg": 6.5, "scale_by": 1.5,
+    "positive": "clean future-tech wasteland concept art, one isolated compact transformer station exterior, two pale ceramic insulators, one oil-free cooling module, ordered pipes, one empty duty stool, one warm lamp core, matte ochre warning band, one patched panel and one missing module, thin cyan status strip, bright sunny high-key, hard-edged brush strokes, dust only in joints, no text, no logos, no cyberpunk, no near-black",
+    "negative": "text, letters, glyphs, logo, watermark, medieval, wooden cart, pottery, bread, thatch, cobblestone, grime, heavy rust, oily machinery, cluttered scrap, cyberpunk neon, near-black, gloomy, low-key, plastic, airbrushed, photo, multiple objects, interior, prop sheet"
+  },
+  {
+    "id": "LQ-SDXL-REPAIR", "checkpoint": "sd_xl_base_1.0.safetensors", "reference": "silicon_ref_repair.png", "seed": 42, "steps": 30, "cfg": 7.0, "scale_by": 1.5,
+    "positive": "clean future-tech wasteland concept art, one isolated modular alloy repair workshop exterior, sealed cream composite panels, one deep charcoal-teal garage bay, one articulated arm gripping a hub, three empty module slots, ordered tool rail, one unlettered gear badge, one patched panel and one missing module, thin cyan status strip, bright sunny high-key, hard-edged brush strokes, dust only in joints, no text, no logos, no cyberpunk, no medieval props, no near-black",
+    "negative": "text, letters, glyphs, logo, watermark, medieval, wooden cart, pottery, bread, thatch, cobblestone, grime, heavy rust, oily machinery, cluttered scrap, cyberpunk neon, near-black, gloomy, low-key, plastic, airbrushed, photo, multiple objects, interior, prop sheet"
+  },
+  {
+    "id": "LQ-SDXL-KIOSK", "checkpoint": "sd_xl_base_1.0.safetensors", "reference": "silicon_ref_kiosk.png", "seed": 42, "steps": 30, "cfg": 7.0, "scale_by": 1.5,
+    "positive": "clean future-tech wasteland concept art, one isolated corner service kiosk exterior, modular alloy frame, sealed cream composite panels, one folded solar-film canopy, one blank guild badge board, empty hanging slots, modular counter, one patched panel and one missing module, thin cyan status strip, bright sunny high-key, hard-edged brush strokes, dust only in joints, no text, no logos, no cyberpunk, no medieval props, no near-black",
+    "negative": "text, letters, glyphs, logo, watermark, medieval, wooden cart, pottery, bread, thatch, cobblestone, grime, heavy rust, oily machinery, cluttered scrap, cyberpunk neon, near-black, gloomy, low-key, plastic, airbrushed, photo, multiple objects, interior, prop sheet"
+  },
+  {
+    "id": "LQ-SDXL-ENERGY", "checkpoint": "sd_xl_base_1.0.safetensors", "reference": "silicon_ref_energy.png", "seed": 42, "steps": 30, "cfg": 7.0, "scale_by": 1.5,
+    "positive": "clean future-tech wasteland concept art, one isolated compact transformer station exterior, two pale ceramic insulators, one oil-free cooling module, ordered pipes, one empty duty stool, one warm lamp core, matte ochre warning band, one patched panel and one missing module, thin cyan status strip, bright sunny high-key, hard-edged brush strokes, dust only in joints, no text, no logos, no cyberpunk, no near-black",
+    "negative": "text, letters, glyphs, logo, watermark, medieval, wooden cart, pottery, bread, thatch, cobblestone, grime, heavy rust, oily machinery, cluttered scrap, cyberpunk neon, near-black, gloomy, low-key, plastic, airbrushed, photo, multiple objects, interior, prop sheet"
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-12-07 09:54:43",
+  "head": "2c14f4aeb",
+  "branch": "silicon-earth",
+  "main": "silicon-earth",
+  "stale_minutes_threshold": 120,
+  "lanes": [
+    {
+      "lane": "A",
+      "name": "世界构建",
+      "modules": [
+        "m-b1-output",
+        "m-p1-resident",
+        "m-r2-translate",
+        "m-v3-interact",
+        "m-w1-regions",
+        "m-w2-clock",
+        "m-w3-settle",
+        "m-w4-history"
+      ],
+      "in_flight": [],
+      "owners": [
+        "世界席",
+        "人席",
+        "生意席",
+        "表现席",
+        "长线席"
+      ]
+    },
+    {
+      "lane": "B",
+      "name": "UGC",
+      "modules": [
+        "m-a1-tile",
+        "m-r1-intake"
+      ],
+      "in_flight": [],
+      "owners": [
+        "表现席",
+        "长线席"
+      ]
+    },
+    {
+      "lane": "C",
+      "name": "商业化",
+      "modules": [
+        "m-b3-archive",
+        "m-b4-billing"
+      ],
+      "in_flight": [],
+      "owners": [
+        "生意席"
+      ]
+    },
+    {
+      "lane": "D",
+      "name": "表现引擎",
+      "modules": [
+        "m-a2-bake",
+        "m-a3-scene",
+        "m-a4-engine"
+      ],
+      "in_flight": [
+        "m-a4-engine"
+      ],
+      "owners": [
+        "引擎席（本机主责·D16）",
+        "表现席"
+      ]
+    },
+    {
+      "lane": "E",
+      "name": "平台",
+      "modules": [
+        "m-f1-contracts",
+        "m-f2-service",
+        "m-f4-qa",
+        "m-f5-onboard"
+      ],
+      "in_flight": [],
+      "owners": [
+        "平台席",
+        "集成席"
+      ]
+    }
+  ],
+  "in_flight_branches": [],
+  "mirror_branches": [
+    {
+      "branch": "codex/ugc-a1-hd",
+      "sha": "12132c84f"
+    },
+    {
+      "branch": "codex/ugc-import-v2",
+      "sha": "6c8aa424e"
+    }
+  ],
+  "unrelated_branches": [
+    {
+      "branch": "codex/ugc-import",
+      "sha": "6265dc18a"
+    }
+  ],
+  "dirty": {
+    "by_lane": {},
+    "unknown": [
+      ".codely-cli/memory/topics/gate-integrity.md",
+      ".codely-cli/memory/topics/silicon-world-canon-20261203.md",
+      ".codely-cli/memory/topics/xidudu-cognition-20261203.md",
+      "silicon-earth/REPORTS/COGNITION-DRIFT.json",
+      "silicon-earth/REPORTS/INTAKE.json",
+      "silicon-earth/REPORTS/LANES.json",
+      "silicon-earth/REPORTS/LANES.md",
+      "silicon-earth/REPORTS/NEXT-FOR-SESSION.md",
+      "silicon-earth/modules/m-p1-resident/docs/AUTO-DRIVE.md",
+      ".codely-cli/memory/topics/mem-20261204-pv-v3-pipeline-lessons.md",
+      ".codely-cli/memory/topics/pv-index-accounting-20261206.md",
+      ".codely-cli/memory/topics/pv-mix-beat-align-20261206.md"
+    ],
+    "count": 34
+  },
+  "conflicts": [],
+  "warnings": [
+    "主树有 34 处未提交改动（不属任何模块 writes，需人工确认归属）"
+  ],
+  "plan_check": {
+    "rc": 0,
+    "tail": "结论：通过"
+  },
+  "rc": 1
+}

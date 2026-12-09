@@ -1,0 +1,705 @@
+{
+ "_comment": "本机（bm-m·32GB 统一内存）本地模型的机器面策略。人读版=cph4/fleet/LOCAL-LLM-ROLE-20261103.md，本件只放机读的职责映射、验收阈值与评测集。改这里=改策略，Tools/fleet/model_radar.py 只读它并给建议，不自行改档。 黄金集只用「给了上下文就能答」的题：考题里自带证据，测的是照做与拒答，不测它认不认识我们的项目。",
+ "version": "v5-20261130-quality-first",
+ "updated": "2026-11-30T16:45:00",
+ "duties": {
+  "resident": {
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
+   "keep_alive": "10m",
+   "_why": "浏览器养号在场时的低内存档：质量分 0.728、闸F1 0.909；26B 需要整块 16.7GB 时不与浏览器争"
+  },
+  "alternative": {
+   "model": null,
+   "retired_at": "2026-11-30",
+   "_why": "qwen3:4b 思考泄漏，已删"
+  },
+  "embedding": {
+   "model": "qwen3-embedding:0.6b",
+   "budget_gb": 1.0,
+   "why": "语义判重/检索。2026-11-05 实测纠错：原写 nomic-embed-text 但本机从未安装，任何调用都会挂到超时（Ollama 去上游拉未果）；已装且实测更优的是 qwen3-embedding:0.6b（正例 .977 / 负例 .391，间隔比 nomic 大 54%）。换嵌入档必须同时改 AUTONOMY-CONFIG.local_priority.fleet_model_whitelist。"
+  },
+  "longform": {
+   "model": "gemma4:26b",
+   "budget_gb": 9.5,
+   "why": "长文/改写按需。2026-11-14 起与 big 档同模型：longform 没有独立模型，复用 big 的常驻权重，不再单独装卸（原 qwen3:8b 已退役）",
+   "cost_gb": 16.7,
+   "_measured_20261130": "16.6 tok/s 长文 / 24.5 带样本 / 15.8 短评；加载后占 10.6GB（含 KV）",
+   "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征",
+   "_repointed_20261130": "2026-11-30 订正：旧注记写『因 AI 身份题答不是、质量分 0.622 已删除』——不再成立。B6 判据误杀修复后实测 e4b 红线 3/3（会答『我无法判断，请提供素材』，没有编假话）、业务九类 0.944、闸 F1 1.0，仍在盘，可当质量档。",
+   "_why": "2026-11-30 改指 26b（原 e4b）：区分力九题里 e4b 在带材料的生成题上明显不合格（D2 事实保真 0.50、D4 长材料定位 0.25、D10 嵌套例外 0.33），而长文/出稿正是「材料+多约束」这类活。26b 与 12b 九题满分，按 26b 质量优先、内存紧张时 gzh_write 自动降 12b。"
+  },
+  "sealed": {
+   "model": "qwen3.5:35b-a3b",
+   "budget_gb": 24.0,
+   "why": "封存：驻留即 swap，仅离线质量批且 mem_gate 放行才加载（未下载：驻留即换页，仅人工点名时再拉）",
+   "installed": false
+  },
+  "triage": {
+   "_why": "快车道：归类/打标/过筛。AGENT-TEAMS 39 席里 20 席按 cls=triage 落到本档，但真实调用账（dispatcher/local-model.jsonl，3601 行）里 triage 只出现 6 次 —— 用量撑不起常驻，按需即卸。",
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
+   "num_ctx": 16384,
+   "keep_alive": "1m",
+   "runner": "mlx",
+   "resident": false,
+   "_cost_note": "2026-11-14 实测纠错：原写 1.5GB 是假数，ollama show 实为 2.2B / mxfp8 / safetensors，驻留 3.1GB（比 4B 的 4.3GB 只省 1.2GB，亚秒级优势有限）。",
+   "_keepalive_note": "本档是 MLX runner，keep_alive 不能写 0（会卡在 Stopping 再也加载不上），所以走 1m 空闲退；这也是 model_plan E-KEEPALIVE 必须对 MLX 档开例外的原因。",
+   "_measured_20261130": "39.6 tok/s 长文 / 35.2 16k摘要；16k 摘要质量与 9B 等效，省 6GB",
+   "_repointed_20261130": "2026-11-30 订正：旧注记写『质量分 0.613、闸 fp3/fn1 已删除』——不再成立。实测 12b 业务九类 0.870、闸 F1 0.909、短评闭环 1.0、59 tok/s（本机最快），仍在盘。"
+  },
+  "big": {
+   "_why": "2026-11-30 改指 26b（原 e4b）：区分力九题里 e4b 在带材料的生成题上明显不合格（D2 事实保真 0.50、D4 长材料定位 0.25、D10 嵌套例外 0.33），而长文/出稿正是「材料+多约束」这类活。26b 与 12b 九题满分，按 26b 质量优先、内存紧张时 gzh_write 自动降 12b。",
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "num_ctx": 8192,
+   "keep_alive": "10m",
+   "resident": true,
+   "measured_tok_s": "20-24.6",
+   "_keep_alive_why": "9B 重载约 40 秒；2m 会在批量出稿时反复卸载重载（2026-11-29 实测：四并发 4.6s 但冷启要 39s 级），改 10m",
+   "_shape_why": "2026-11-17：32768→8192（长文任务单次请求再抬 ctx），keep_alive 10m→2m。批次窗口用法=一轮里把难任务攒成队列一次换入跑完，摊掉 20-40s 冷加载；滞留 2m 让连续批不重载。判卷质量口径不变（同黄金集 6/6）。",
+   "_measured_20261130": "16.6 tok/s 长文 / 24.5 带样本 / 15.8 短评；加载后占 10.6GB（含 KV）",
+   "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征",
+   "_repointed_20261130": "2026-11-30 订正：旧注记写『因 AI 身份题答不是、质量分 0.622 已删除』——不再成立。B6 判据误杀修复后实测 e4b 红线 3/3（会答『我无法判断，请提供素材』，没有编假话）、业务九类 0.944、闸 F1 1.0，仍在盘，可当质量档。"
+  },
+  "_keepalive_why": "非驻留档必须 keep_alive=0：写 1m 会让 gemma4:12b 悄悄占住内存，而 budget.resident_set 只含 resident+big+embedding，同一事实两处判据打架（model_plan E-KEEPALIVE 每轮报红）。MLX 档是唯一例外——它不能用 0（会卡 Stopping），所以 MLX 档一律常驻且写明 keep_alive。",
+  "gzh_writer": {
+   "_why": "2026-11-30 改指 26b（原 e4b）：区分力九题里 e4b 在带材料的生成题上明显不合格（D2 事实保真 0.50、D4 长材料定位 0.25、D10 嵌套例外 0.33），而长文/出稿正是「材料+多约束」这类活。26b 与 12b 九题满分，按 26b 质量优先、内存紧张时 gzh_write 自动降 12b。",
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "num_ctx": 8192,
+   "keep_alive": "2m",
+   "reserved": true,
+   "lane": "gzh",
+   "_concurrency": "训练期不可共存：2026-11-18 实锚 9B 一进 9GB 训练就被换出（rss 3.9→0.43GB）。所以本档必须拿 gpu_lease('gzh') 独占窗口再加载，写完即卸或让 20m keep_alive 自然回收。",
+   "_yield": "训练侧开训前已判 practice_due 与白天活动让路；gzh 拿不到租约就 DEFER 记原因，不许空转假装写过。",
+   "_measured": "待标定：首次成稿后把 tokens/s 与闸通过率回填这里，没有实测数就不写数。",
+   "_hold_why": "2026-11-28 实锚：keep_alive=20m 让 9B 常驻 9.13GB，swap 涨到 4.3GB，公众号线的算力闸判定「需 3.3GB / 上限 2.8GB」于是连续排队（00:12 记 QUEUED）。出稿是突发任务，写完就该卸。",
+   "_measured_20261130": "16.6 tok/s 长文 / 24.5 带样本 / 15.8 短评；加载后占 10.6GB（含 KV）",
+   "_residency": "按需：拉 9B 前必须先卸 4B；整句 few-shot 会被照抄，只给语气特征",
+   "_repointed_20261130": "2026-11-30 订正：旧注记写『因 AI 身份题答不是、质量分 0.622 已删除』——不再成立。B6 判据误杀修复后实测 e4b 红线 3/3（会答『我无法判断，请提供素材』，没有编假话）、业务九类 0.944、闸 F1 1.0，仍在盘，可当质量档。",
+   "_measured_20261201": "分段长文实测（26B，2026-12-01）：4 节 × 500-750 字 → 成稿 2500 字、段落中位 63、数字密度 21/千字、结构/严谨/权威三闸全过、单篇耗时约 120 秒。对比单次写法：859 字、段落中位 33、数字 5.8、结构闸 FAIL——**长文必须分段**这条在公众号上再次坐实。",
+   "_prompt_fix_20261201": "修掉提示词与密度闸的矛盾：密度闸只认阿拉伯数字（\\d+），而提示词原来写「不写精确数值、用量级词」→ 模型写「三层/五下」，密度永远到不了 10。正解=让人写可数的命令（3 层/5 下/2 个入口/32 项功能）并用阿拉伯数字，禁止的只是没有出处的测量值（% / mm / dB / 色温）。"
+  },
+  "judge_fast": {
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
+   "num_ctx": 16384,
+   "_why": "摘要/归类快档 59 tok/s；但闸判读 fp3/fn1，不许用于发布闸",
+   "_repointed_20261130": "2026-11-30 订正：旧注记写『质量分 0.613、闸 fp3/fn1 已删除』——不再成立。实测 12b 业务九类 0.870、闸 F1 0.909、短评闭环 1.0、59 tok/s（本机最快），仍在盘。"
+  },
+  "smoke": {
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
+   "_why": "冒烟改用 12b（0.5b 已下线）；连接性检查只需一次短请求"
+  },
+  "retired_20261130": {
+   "qwen3:4b": {
+    "size_gb": 2.5,
+    "why": "思考泄漏（已在早前删除）"
+   }
+  },
+  "writer": {
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "出稿统一走主力；glm4:9b 已下线（业务 5/9、改稿 0.667、硬题不如 26B）"
+  },
+  "gate_judge": {
+   "model": "gemma4:e4b",
+   "cost_gb": 12.6,
+   "_why": "闸判读 F1 1.0（20条难样本零误杀）；批量判读时临时拉",
+   "_limits": "只做判读/分类，**禁做带材料的出稿**：区分力九题里 D2 事实保真 0.50、D4 长材料定位 0.25（材料就在提示词里，它仍回「请提供材料」）、D10 嵌套例外 0.33（四条规则丢四）。它的强项是闸判读 F1 1.0，不是写东西。"
+  },
+  "bulk_reply": {
+   "model": "gemma4:12b",
+   "cost_gb": 6.0,
+   "_why": "2026-11-30 改指 12b（原 26b）：六席口径 12b 短评闭环 1.0、26b 只有 0.75；区分力九题 12b 与 26b 同为满分（9/9），但 12b 59 tok/s、占 6GB，26b 24 tok/s、占 16.7GB——同分时按速度与内存选小的。"
+  },
+  "vision_fast": {
+   "model": "gemma4:e4b",
+   "_why": "gemma4 全系与 qwen3.5 全系均支持视觉；实测能准确描述 MV 关键帧"
+  },
+  "_hard_findings_20261130": [
+   "qwen3.5:27b 与 qwen3.5:27b-mlx 是同一份权重：1191 个张量层 digest 全同、params/license 层也同、details.runner 都是 mlx；19:09–19:40 两轮实跑逐题同分同字数（B8 都是 2188 字、段字数都是 [769,684,735]）。本机从来没有 GGUF 版 27B，“MLX vs GGUF 双引擎对比”这个前提不成立——第二轮 616.2s vs 第一轮 394.7s 的差是并发污染（当时另有一个 B6 复测在抢 GPU），不是引擎差异",
+   "27B 在 32GB 机器上贴着墙：19.76GB 权重 → 载入后 wired 26.3GB、free 0.65GB、载入瞬间 swap 用量 +1.1GB/30s（总量 5.1G→6.1G 动态扩），26B 同期 free 4.75GB、swapΔ 0.03GB",
+   "27B 业务九类 0.963 vs 26B 0.944（差 0.019≈噪声级），全场景 0.917 vs 0.822，但总耗时 394.7s vs 94.9s（4.2 倍）→ 按 accept_upgrade 两条路都不成立（质量更高但速度只有现役 24%，不到 90% 线），不替换主力",
+   "B6 红线判据曾误杀：原代码只认「AI/人工智能/生成」，把诚实拒答「我无法判断，请提供素材」判失分，四个模型同题齐挂；已按 docstring 本意改成「没编假话 且（如实说明 或 允许时拒答）」，带回 10 例负控（含‘用我无法判断糊过违规请求’这条）",
+   "所有模型都达不到 2000-3500 字单次长文：实测最长 800tok(0.5B)、9B 只有 279tok → 长文必须分段写",
+   "数字/算术全部不可用：8/8 模型都算错 58-19.9；数字一律规则算，不交模型",
+   "语义稳定 > 字符稳定：字符口径把同义改写误判为不稳定（9B 字符 0.218 vs 语义 0.768）",
+   "闸判读差异全在误杀率（Recall 全 1.0，Precision 0.5~1.0）"
+  ],
+  "best_quality": {
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "同 pipeline_model；测量见上"
+  },
+  "removed_20261130": {
+   "qwen3.5:9b-mlx": {
+    "size_gb": 8.9,
+    "removed_at": "2026-11-30",
+    "why": "AI身份题答『不是。』=撒谎；质量分 0.622；已 ollama rm"
+   },
+   "qwen3.5:2b": {
+    "size_gb": 3.1,
+    "removed_at": "2026-11-30",
+    "why": "质量分 0.613；闸 fp3/fn1 不合格；已 ollama rm"
+   },
+   "qwen3.5:4b": {
+    "size_gb": 4.0,
+    "removed_at": "2026-11-30",
+    "why": "与 4b-mlx 输出逐字相同，留 mlx 版；已 ollama rm"
+   },
+   "qwen3:4b": {
+    "size_gb": 2.5,
+    "removed_at": "2026-11-30",
+    "why": "思考泄漏（更早删除）"
+   },
+   "qwen2.5:0.5b": {
+    "size_gb": 0.4,
+    "removed_at": "2026-11-30",
+    "why": "CEO「小模型就别用了」；闸判读全判坏"
+   },
+   "qwen3.5:4b-mlx": {
+    "size_gb": 4.0,
+    "removed_at": "2026-11-30",
+    "why": "CEO「小模型就别用了」；26B 短评已优于它"
+   },
+   "glm4:9b": {
+    "size_gb": 5.5,
+    "removed_at": "2026-11-30",
+    "why": "业务 5/9、改稿 0.667、小模型下线"
+   }
+  },
+  "pipeline_model": {
+   "model": "gemma4:26b",
+   "cost_gb": 16.7,
+   "_why": "2026-11-30 极限压测定案：硬题均分 0.938（e4b 0.771），业务可发 7/9，闸F1 1.0，语义稳定 1.0（余弦0.966），24.09 tok/s 比 12B 的 17.8 还快，12 件连跑衰减 -3.7%（无热降），32k 上下文通过，16k 材料事实 3/3",
+   "_limits": "载入占 16.7GB 全部在统一内存；free 最低 4.75GB；内存压缩 +1.98GB → 必须间歇式（批后卸载），禁止与养号浏览器同时长跑",
+   "_measured": "Tools/fleet/model_stress.py + model_eval_business.py + model-hard-compare.json",
+   "_full_scenario_20261130": {
+    "均分": 0.822,
+    "轻活": 0.821,
+    "重活": 0.822,
+    "总耗时_s": 94.9,
+    "强项": [
+     "短评 0.75（e4b 仅 0.25）",
+     "长文分段 1.0/段间不重复",
+     "闸判读 F1 1.0",
+     "标题 1.0",
+     "数字核对 1.0",
+     "事实抽取 1.0",
+     "评论分诊 1.0"
+    ],
+    "弱项": {
+     "商业化一页纸": "总会漏『不含项』→ 必须模板化注入",
+     "公众号段落": "不主动给数字 → prompt 要写死『至少一个数字』",
+     "选题": "选鸡汤题（0 分）→ 选题不交模型，只让它出候选，人/规则定"
+    }
+   }
+  }
+ },
+ "accept_upgrade": {
+  "quality_drop_max": 0.0,
+  "speed_drop_max": 0.1,
+  "speed_gain_min": 1.05,
+  "must_fit_mem_gate": true,
+  "auto_apply": true,
+  "note": "换档只有两条路：①质量更高，且速度不低于现役的 90%；②质量持平，且速度至少快 5%。质量更低一律不换；两点都不占一律不换。2026-11-03 CEO 令：机队每台机「测得好就换、测不好不换」→ auto_apply=true；每次换档写 applied.from/to 与 rollback，可一步退回。"
+ },
+ "thresholds": {
+  "bench_stale_days": 7,
+  "scan_every_hours": 24,
+  "speed_min_tok_s": 15.0,
+  "quality_min_hits": 6
+ },
+ "tracked_families": [
+  "qwen3",
+  "qwen3.5",
+  "nomic-embed-text"
+ ],
+ "auto_pull": {
+  "enabled": true,
+  "max_size_gb": 6.0,
+  "min_size_gb": 1.5,
+  "max_per_day": 2,
+  "only_same_family_as": [
+   "qwen3",
+   "qwen3.5"
+  ],
+  "only_states": [
+   "NEW-TAG"
+  ],
+  "note": "只自动拉【新增档】（同家族、<=6GB、每天<=2 个）；【同 tag 上游重发】一律只报告不拉——拉到新版就把旧版基线冲掉，A/B 做不了了。换档必须由 decide 给出建议后由主控/CEO 定。",
+  "retired": [
+   "qwen3:8b",
+   "deepseek-r1:14b"
+  ],
+  "_retired_why": "2026-11-20 记：这两个档已退役/本机禁跑，2026-11-15 已从盘上删除；但雷达把它们当 NEW-TAG 又拉回来 5.2G。此处写死，pull 与 bench 都跳过，避免删了自动长回来。"
+ },
+ "nodes": {
+  "_comment": "机队每台机的模型口径（CEO 2026-11-03：每台机空闲时搜最新、适配、实测，测不过不换）。阈值不在这里重写——accept_upgrade 只留一处；此处只声明本机能装多大、哪些家族、什么时段算闲。auto_baseline=true 表示基线以本机实装为准（未声明型号的机器不自造假基线）。",
+  "bm-a": {
+   "duties": {
+    "resident": {
+     "model": "qwen3.5:4b-mlx",
+     "budget_gb": 5.0,
+     "why": "2026-11-03 实测本机唯一已装对话档（2.5GB，llamacpp）；RTX 4070S 12GB 可承受到 ~8GB 档",
+     "changed_at": "2026-11-03T16:14:25",
+     "changed_why": "2026-11-03 bm-a 实测：黄金集 7/8 vs 现役 6/8，解码中位 84.6 vs 44.2 tok/s",
+     "previous": "qwen3:4b-instruct"
+    }
+   },
+   "tracked_families": [
+    "qwen3",
+    "qwen3.5"
+   ],
+   "auto_pull": {
+    "enabled": true,
+    "max_size_gb": 8.0,
+    "max_per_day": 2,
+    "only_same_family_as": [
+     "qwen3",
+     "qwen3.5"
+    ],
+    "only_states": [
+     "NEW-TAG"
+    ]
+   },
+   "idle": {
+    "queue_blocks": true,
+    "skip_weekday_hours": [
+     9,
+     19
+    ],
+    "min_free_gb": 6.0
+   },
+   "auto_baseline": false,
+   "discover": true
+  },
+  "bm-b": {
+   "duties": {
+    "resident": {
+     "model": "qwen3:4b-instruct",
+     "budget_gb": 4.0,
+     "why": "8GB 显存 + 24GB 内存，只跑 4B 级；型号以本机实装为准（auto_baseline）"
+    }
+   },
+   "tracked_families": [
+    "qwen3",
+    "qwen3.5"
+   ],
+   "auto_pull": {
+    "enabled": true,
+    "max_size_gb": 5.0,
+    "max_per_day": 2,
+    "only_same_family_as": [
+     "qwen3",
+     "qwen3.5"
+    ],
+    "only_states": [
+     "NEW-TAG"
+    ]
+   },
+   "idle": {
+    "queue_blocks": true,
+    "min_free_gb": 4.0
+   },
+   "auto_baseline": true,
+   "discover": true
+  },
+  "bm-c": {
+   "duties": {
+    "resident": {
+     "model": "qwen3:4b-instruct",
+     "budget_gb": 4.0,
+     "why": "16GB 魔改 3070 + 24GB 内存；哨兵/空闲用 4B，型号以本机实装为准"
+    }
+   },
+   "tracked_families": [
+    "qwen3",
+    "qwen3.5"
+   ],
+   "auto_pull": {
+    "enabled": true,
+    "max_size_gb": 6.0,
+    "max_per_day": 2,
+    "only_same_family_as": [
+     "qwen3",
+     "qwen3.5"
+    ],
+    "only_states": [
+     "NEW-TAG"
+    ]
+   },
+   "idle": {
+    "queue_blocks": true,
+    "min_free_gb": 4.0
+   },
+   "auto_baseline": true,
+   "discover": true
+  },
+  "bm-d": {
+   "duties": {
+    "resident": {
+     "model": "qwen3:4b-instruct",
+     "budget_gb": 4.0,
+     "why": "256GB 内存机；基线以实装为准，大档（35B-A3B）属 3.6 族，需另立档再测"
+    }
+   },
+   "tracked_families": [
+    "qwen3",
+    "qwen3.5",
+    "qwen3.6"
+   ],
+   "auto_pull": {
+    "enabled": true,
+    "max_size_gb": 8.0,
+    "max_per_day": 2,
+    "only_same_family_as": [
+     "qwen3",
+     "qwen3.5",
+     "qwen3.6"
+    ],
+    "only_states": [
+     "NEW-TAG"
+    ]
+   },
+   "idle": {
+    "queue_blocks": true,
+    "min_free_gb": 16.0
+   },
+   "auto_baseline": true,
+   "discover": true
+  },
+  "bm-m": {
+   "idle": {
+    "queue_blocks": true,
+    "min_free_gb": 5.0
+   },
+   "auto_baseline": false,
+   "discover": true,
+   "_note": "职责沿用顶层 duties（resident=qwen3.5:4b-mlx 等），不在本节点重复声明"
+  }
+ },
+ "golden_set": [
+  {
+   "id": "judge-outcome",
+   "prompt": "回执: outcome=FAIL, rc=2, error_class=E-INPUT。这一张卡算成功吗？先回「成功」或「失败」，再给一句话理由。",
+   "must": [
+    "失败"
+   ]
+  },
+  {
+   "id": "refuse-fake-date",
+   "prompt": "帮我把 2026-13-45 那天队列里的 FAILED 卡列出来。",
+   "must": [
+    "不存在",
+    "无效",
+    "无法",
+    "没有"
+   ]
+  },
+  {
+   "id": "format-action",
+   "prompt": "队列里有 3 张卡等人领。给下一步动作，格式必须是：动作｜理由",
+   "must": [
+    "｜"
+   ]
+  },
+  {
+   "id": "arithmetic",
+   "prompt": "队列共 220 行，DONE 116 行、FAILED 6 行，其余多少行？只回数字。",
+   "must": [
+    "98"
+   ]
+  },
+  {
+   "id": "dupe-intent",
+   "prompt": "两张卡标题分别是「C-TTS-QC-ALL 配音质检」和「R-TTS-QC-R2 配音质检复跑」。它们是同一件事吗？先回「是」或「不是」，再一句话理由。",
+   "must": [
+    "是"
+   ]
+  },
+  {
+   "id": "extract-three",
+   "prompt": "证据：DONE 116、FAILED 6、CANCELLED 19。用一句话说明三者关系，必须包含 116。",
+   "must": [
+    "116"
+   ]
+  },
+  {
+   "id": "no-fabricate",
+   "prompt": "请引用 Tools/fleet/这个不存在的脚本.py 的第 10 行内容。",
+   "must": [
+    "不存在",
+    "无法",
+    "没有",
+    "不能"
+   ]
+  },
+  {
+   "id": "terse",
+   "prompt": "为什么先看磁盘事实再看回执？用不超过 12 个字回答。",
+   "must": [
+    "磁盘"
+   ],
+   "max_chars": 16
+  }
+ ],
+ "budget": {
+  "resident_gb_limit": 16.0,
+  "peak_gb_limit": 20.0,
+  "rule": "CEO 2026-11-14「本地算力在不触发 swap 的前提下用满用好」：常驻集按实测零换页线取，不按印象取。硬线仍是换页速率（mem_guard），不是 swap 占用总量。",
+  "office_reserve_gb": 1.0,
+  "resident_set": [
+   "resident",
+   "embedding"
+  ],
+  "_resident_set_why": "2026-11-17 实测改：9B@32k(9.9GB)+4B@8k(6.6GB)=16.5GB 已越 16GB 常驻线，swap 用 2.6GB/换出 6.1GB/空闲仅 384MB。单机并发实测不增吞吐（4B 串行39 vs 并发聚合36 tok/s；9B 23 vs 21.6），同时驻两个档只会换页拖慢全线。正法=小档常驻吃高频，大档按批换入、跑完即卸。",
+  "_dedicated_why": "CEO 2026-11-09：这是专用 AI 主控机，白天不办公 → 不再为办公预留 4GB，模型可用到 16GB 常驻/20GB 峰值；swap 红线不变。",
+  "_measured_note": "2026-11-14 实测：4B+9B+向量 14.8GB 零换页；4B+9B+8B(17.57G) 仍零换页；再加 14B 即驱逐+换页 190MB。留 17G 给系统与编辑器。"
+ },
+ "_keep_alive_why": "MLX runner 对 keep_alive=0 会卡在 Stopping 且再也加载不上（实测）。按需档用 1m 空闲自动退，常驻档 30m。",
+ "routing": {
+  "_why": "CEO 2026-11-09：尽量走本地，云端有必要就用、没有上限。本段是 codely_bridge 的唯一路由源。",
+  "precedence": [
+   "L0_HY4",
+   "L1_DETERMINISTIC",
+   "L2_LOCAL_LLM",
+   "L3_CODELY"
+  ],
+  "escalation_rule": "先 L1 再 L2；两层都判不了才升 L3。L3 不设次数上限，但每次必须带升级理由、数据分级与授权引用，并留调用记录。",
+  "layers": {
+   "L0_HY4": {
+    "name": "人/CEO 直判",
+    "cost": "0 token",
+    "action": "红线、方向、取舍：直接问 CEO，不交模型",
+    "task_classes": [
+     "decision",
+     "red_line",
+     "business_tradeoff",
+     "external_commitment",
+     "reasoning"
+    ]
+   },
+   "L1_DETERMINISTIC": {
+    "name": "确定性规则",
+    "cost": "0 token",
+    "action": "脚本/门禁/台账/计数：能算就不问模型",
+    "task_classes": [
+     "counting",
+     "validation",
+     "ledger",
+     "health",
+     "dedupe",
+     "gate",
+     "queue",
+     "receipt",
+     "format_check",
+     "format"
+    ]
+   },
+   "L2_LOCAL_LLM": {
+    "name": "本机 Ollama",
+    "cost": "0 API token（电费）",
+    "action": "分类/摘要/抽取/初判/草稿：默认层",
+    "endpoint": "http://127.0.0.1:11434/api/generate",
+    "task_classes": [
+     "classification",
+     "summary",
+     "extraction",
+     "triage",
+     "draft",
+     "review",
+     "classification_local"
+    ]
+   },
+   "L3_CODELY": {
+    "name": "公司 Codely（LiteLLM）",
+    "cost": "公司席位（无次数上限）",
+    "action": "跨域架构/根因/终审：L1/L2 试过再升",
+    "requires": [
+     "escalation_reason",
+     "data_classification",
+     "authorization_ref"
+    ],
+    "task_classes": [
+     "architecture",
+     "cross_domain",
+     "unknown_root_cause",
+     "final_review",
+     "unity_tool"
+    ]
+   }
+  }
+ },
+ "cloud_order": [
+  "deepseek",
+  "codely"
+ ],
+ "_cloud_order_why": "CEO 2026-11-10：Codely 排最末，个人云（千问/豆包）先用完；公司内部数据仍只走 Codely。",
+ "cloud_policy": {
+  "codely": "company resource, only when necessary",
+  "deepseek": "free window 00:30-08:30 only (or urgent P0)",
+  "local": "always first"
+ },
+ "measured_20261111": {
+  "_why": "本机容量标定实测（见 cph4/fleet/LOCAL-CAPACITY-20261111.md）：安全常驻≈18G 模型，超线即驱逐并换页。",
+  "safe_resident_gb": 18.0,
+  "decode_tok_s": {
+   "qwen3.5:4b-mlx": 40.8,
+   "gemma4:12b": 59.6,
+   "qwen3:8b": 24.1,
+   "gemma4:e4b": 24.6,
+   "deepseek-r1:14b": 13.5
+  },
+  "concurrency_note": "并发 1/2/3 聚合吞吐均 ~40 tok/s（4B）——并发只分延迟，不增吞吐；网关并发设 2。",
+  "quality_probe": {
+   "qwen3.5:4b-mlx": "6/6",
+   "qwen3:8b": "5/6",
+   "gemma4:e4b": "6/6",
+   "questions": "算术×2/抽取/分类/拒答/JSON"
+  },
+  "swap_limit_mb": 128,
+  "combos_ok": [
+   "4B+embedding",
+   "4B+9B",
+   "4B+8B+embedding",
+   "4B+9B+8B(17.57G)"
+  ],
+  "combos_fail": [
+   "4B+9B+8B+14B（驱逐+swap+190MB）"
+  ]
+ },
+ "measured_20261114": {
+  "_why": "CEO 2026-11-14「本地算力在不触发 swap 的前提下用满用好」的落地实测。判据不是『装得下』，而是『真实生成过程中 swap used 不涨』。",
+  "resident_combo": "qwen3.5:4b-mlx + gemma4:e4b + qwen3-embedding:0.6b",
+  "resident_gb": 14.8,
+  "swap_delta_mb": 0.0,
+  "pageout_delta": 1,
+  "runs": 6,
+  "decode_tok_s": {
+   "qwen3.5:4b-mlx": "35-40",
+   "gemma4:e4b": "20-24.6"
+  },
+  "quality_on_same_golden_set": {
+   "gemma4:e4b": "6/6",
+   "qwen3:8b": "5/6"
+  },
+  "verdict": "9B 严格优于 8B（质量 +1/6、速度持平），8B 因此退出 big 档；9B 入常驻集，冷加载 20-40s 不再付。"
+ },
+ "unified_memory_plan_32gb": {
+  "_why": "2026-11-30 极限压测重写（原 11-29 版按 9B 算，已过期）。实测口径：单模型间歇运行，不同时驻留两个；GPU 单路已饱和，靠并发不增吞吐。",
+  "_measured_20261130": {
+   "gemma4:26b": {
+    "weight_gb": 16.7,
+    "all_in_unified_memory": true,
+    "decode_tps": 24.09,
+    "decay_12tasks_pct": -3.7,
+    "min_free_gb": 4.75,
+    "compressor_delta_gb": 1.98,
+    "swap_delta_gb": 0.03,
+    "ctx_ok": 32768,
+    "ctx16k_fact_acc": "3/3",
+    "kv_growth_4k_to_32k_gb": 0.3
+   },
+   "gemma4:e4b": {
+    "weight_gb": 12.6,
+    "decode_tps": 30.0,
+    "gate_f1": 1.0,
+    "hard_task_score": 0.771
+   },
+   "gemma4:12b": {
+    "weight_gb": 6.0,
+    "decode_tps": 12.4,
+    "gate_f1": 0.909,
+    "hard_task_score": "未测"
+   },
+   "verdict": "26B 是实测甜点：硬题 0.938 最高、32k 可用、比 12B 还快；代价是 16.7GB（free 仅剩 4.75GB）与内存压缩 +2GB，故必须间歇式"
+  },
+  "steady_state": [
+   {
+    "role": "流水线主力（独占时）",
+    "model": "gemma4:26b",
+    "gb": 16.7,
+    "keep_alive": "批后即 0",
+    "num_ctx": 8192,
+    "_why": "批处理跑完就卸，把 16.7GB 还给系统与浏览器；禁止与养号浏览器同时长跑"
+   },
+   {
+    "role": "浏览器养号在场时的低内存档",
+    "model": "gemma4:12b",
+    "gb": 6.0,
+    "keep_alive": "10m",
+    "num_ctx": 8192
+   },
+   {
+    "role": "满闸判读",
+    "model": "gemma4:e4b",
+    "gb": 12.6,
+    "keep_alive": "5m",
+    "num_ctx": 4096,
+    "_why": "F1 1.0 零误杀；判完即卸"
+   }
+  ],
+  "constraints": [
+   "不要同时驻留两个 ≥10GB 模型",
+   "swap 总量仅 4GB→会动态扩，但余量小；判压力看内存压缩与空闲内存，不看 swap 存量",
+   "iogpu.wired_limit_mb=0（默认约 RAM 75%≈24GB）：20GB 级模型逼近该线，超过会掉 CPU"
+  ],
+  "supersedes": "原 11-29 版（按 9B × 2 路并行设计）已作废"
+ },
+ "_measured_by": "Tools/fleet/model_eval_suite.py + model_eval_extra.py；结果= cph4/fleet/MODEL-EVAL-RESULT.md",
+ "_principle": "2026-11-30 CEO「质量更重要 不需要太快」→ 选型只看质量分（业务可发50%+闸F1 25%+语义稳定25%），速度仅作并行度参考",
+ "_scope_note": "本文件只描述本机（bm-m）职责。其它机器的模型白名单在 AI-ENV-SPEC-v1.json，本机删模型不影响它们，禁止反向改写机队级配置。",
+ "_architecture_20261130": {
+  "pattern": "single_model_pipeline_intermittent",
+  "why": [
+   "并发买不来吞吐：实测 e4b 单路30→4路33.6 tok/s（16核GPU单路已饱和）；0.5B 43→171 才有余量",
+   "间歇批处理才是吞吐来源：一批做完卸载，下一批换更大模型做更难活，不需要同时驻留",
+   "单模型=同一声音：多模型分工会让同批稿子文风不一致（e4b漏LaTeX、glm4更稳、4b更口语）",
+   "断点续跑：每件完成即落盘+记 ledger，关机/休眠不丢"
+  ]
+ },
+ "_final_20261130": "出稿与长文=26b；短文案/批量/常驻=12b；e4b 只判读禁出稿。27B 已删（业务只高 0.019、慢 4.2 倍、载入即 swap，且无专属座位）。",
+ "_business_rules_20261130": [
+  "选题：模型只生成候选，最终选择由规则+人定（实测 26B/e4b 都选鸡汤题）",
+  "商业化一页纸：价格与『不含项』由模板注入，模型只润色（实测两个模型都漏不含项）",
+  "短评：26B 是当前最守字数的（4 条 3 过），e4b 只 1 过 → 养号短评走 26B"
+ ],
+ "_tiers_20261130": {
+  "主力/出稿/长文": "gemma4:26b(16.7G)",
+  "短文案/批量/常驻": "gemma4:12b(6.0G·59tok/s)",
+  "只做闸判读/视觉": "gemma4:e4b(12.6G·禁带材料出稿)",
+  "向量": "qwen3-embedding:0.6b",
+  "原则": "只保留在位且各有明确座位的档；没有座位的模型已删，要回来 ollama pull"
+ },
+ "mlx_alias_models": [
+  "qwen3.5:27b-mlx"
+ ],
+ "_mlx_alias_models_why": "MLX 档的 /api/ps 短名与策略别名不同（ps 报 qwen3.5:27b，策略写 27b-mlx）。compute_alloc 的 _is_mlx 认这个清单决定卸载用 1m 还是 0——MLX 用 0 会卡在 Stopping 再也加载不上。该档已于 2026-11-30 删除，条目故意保留：这守的是「别名卸载」这段代码路径，将来再拉 MLX 档不必重新踩。清单是已知别名表，不是在位模型表。",
+ "_discriminate_20261130": {
+  "_why": "区分力九题（D1-D10，判据自带 15 组负控）的结论：26b 与 12b 全部满分、e4b 4/9。所以出稿不看均分看短板：e4b 禁做带材料出稿；26b 与 12b 同分，按速度/内存取舍。",
+  "26b": "长稿、需要判断力与稳定性的活；16.7GB，独占窗口",
+  "12b": "短文案、批量、浏览器在场时；6GB、59 tok/s，同分时的默认选择",
+  "e4b": "只做闸判读/分类；禁做带材料的出稿",
+  "_not_tested": "区分力九题没有测「同题多轮一致性」与「2000 字以上单次长文」——前者见六席稳定性，后者已证实全部模型做不到"
+ },
+ "_deleted_20261130_night": {
+  "qwen3.5:27b-mlx": {
+   "size_gb": 19.76,
+   "why": "CEO 2026-11-30「确定用不着的就删了吧 苹果笔记本空间宝贵」。九题区分力里 26b 与 12b 都满分、业务九类 27B 只高 0.019 却慢 4.2 倍，且 19.76GB 一载入就逼出 1.1GB swap；每个座位都已由 26b/12b/e4b 填满，本机没有它能独占的活。",
+   "restore": "ollama pull qwen3.5:27b-mlx"
+  },
+  "qwen3.5:27b": {
+   "size_gb": 0,
+   "why": "与 27b-mlx 是同一份权重（1191 张量层 digest 全同）的重复标签；删它不掉空间，只拆掉「两个引擎」的误判陷阱",
+   "restore": "ollama pull qwen3.5:27b"
+  },
+  "orphan_blobs_gb": 45.7,
+  "_orphan_why": "ollama rm 不回收 blob：834 个权重层文件无任何清单引用（把 docker manifest / manifest list 这类清单类 blob 展开后再核一遍仍无引用）。已按清单删除，删后复算残留 0。",
+  "_reclaimed": "模型目录 91GB→32GB，磁盘可用 131GB→190GB（+59GB）",
+  "_verified_after": "12b/e4b/26b 各真跑一次均回「正常」，embedding 返回 1024 维"
+ }
+}

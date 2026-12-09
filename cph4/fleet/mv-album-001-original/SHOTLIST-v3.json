@@ -1,0 +1,150 @@
+{
+ "policy": "mv_loop v1 — 每轮=一个镜头从关键帧到成片质量；本地算力；不等、不留空",
+ "shots": [
+  {
+   "id": "Q01",
+   "beat": 1,
+   "lyric": "古巴比伦王颁布了",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "A tall black basalt stele crown with a carved winged sun disc in a narrow mud-brick chamber, one clay oil lamp on the floor at left throwing warm light up the stone, the rest of the chamber in darkness, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, warm amber against deep black",
+   "kfB": "The same stele crown and chamber seen closer, the lamp flame leaning away so the warm light slides down the carved rows and the wedge marks catch it, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, warm amber against deep black",
+   "motion": "very slow push in, the flame breathes once"
+  },
+  {
+   "id": "Q02",
+   "beat": 2,
+   "lyric": "汉摩拉比法典",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "pan_l",
+   "kfA": "A tall rectangular black basalt slab covered in rows of carved wedge-shaped cuneiform standing in a brick chamber, one torch at its base, the lower rows lit and the upper rows falling into shadow, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, warm amber against deep black",
+   "kfB": "The same slab, the torch flame now flaring higher so the light climbs to the top rows while the base falls dark, bands of lit and unlit carving, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, warm amber against deep black",
+   "motion": "very slow lateral drift left to right, torch flares once"
+  },
+  {
+   "id": "Q03",
+   "beat": 3,
+   "lyric": "刻在黑色的玄武岩",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "Extreme close view of a bronze chisel tip resting on black basalt, a pale grey chip beginning to lift at the cut, one warm lamp raking from frame left, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "kfB": "The same chisel lifted a few centimetres above a fresh pale incision, stone crumbs suspended in the air, the raking lamp catching the new cut edge, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "motion": "locked camera, chisel presses then lifts, crumbs fall"
+  },
+  {
+   "id": "Q04",
+   "beat": 4,
+   "lyric": "距今已经三千七百多年",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "A black basalt stele standing alone on a vast dark plain at dusk, thin dust drifting low across the ground, one distant warm glow on the horizon, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "kfB": "The same stele on the same plain a moment later, the dust now thicker and crossing in front of the stone, the distant glow slightly brighter, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "motion": "very slow push, dust crosses the frame"
+  },
+  {
+   "id": "Q05",
+   "beat": 5,
+   "lyric": "你在橱窗前",
+   "engine": "lora",
+   "char": "ljher",
+   "dur": 3.81,
+   "move": "drift",
+   "kfA": "ljher a young woman with long dark hair in a cream knit sweater standing at a lit museum case at night, face in three-quarter view turned toward the glass, eyes lifted to the inscription on a black basalt stele inside, one warm case light on her cheek, cinematic film still, 16:9, 2000s Taiwanese music video look, 35mm film grain",
+   "kfB": "The same woman at the same case, her head lowered a little and her eyes now tracing the middle rows of the inscription, her reflection shifting in the glass, warm case light steady on her temple, cinematic film still, 16:9, 2000s Taiwanese music video look, 35mm film grain",
+   "motion": "locked camera, her eyes travel down the stone, one slow blink"
+  },
+  {
+   "id": "Q06",
+   "beat": 6,
+   "lyric": "凝视碑文的字眼",
+   "engine": "lora",
+   "char": "ljher",
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "ljher the same young woman, closer now, seen from the side of her face with the lit stele behind glass filling the left of the frame, her lips relaxed, eyes on the carving, cinematic film still, 16:9, 2000s Taiwanese music video look, 35mm film grain",
+   "kfB": "The same framing a beat later, her chin lifted a fraction as she reads a higher row, the glass reflection of the carved stone sliding across her cheek, cinematic film still, 16:9, 2000s Taiwanese music video look, 35mm film grain",
+   "motion": "very slow push in, her chin lifts a fraction"
+  },
+  {
+   "id": "Q07",
+   "beat": 7,
+   "lyric": "我却在旁静静欣赏",
+   "engine": "lora",
+   "char": "jman",
+   "dur": 3.81,
+   "move": "drift",
+   "kfA": "jman a young East Asian man in a denim jacket over a white tee standing a few steps away on the other side of the case, head slightly down, eyes lifting toward the woman, warm case light on one side of his face, cinematic film still, 16:9, 2000s Taiwanese music video look, 35mm film grain",
+   "kfB": "The same man a beat later, his eyes now settled on her with a small unspoken recognition, jaw relaxed, the case light flickering faintly, cinematic film still, 16:9, 2000s Taiwanese music video look, 35mm film grain",
+   "motion": "locked camera, his eyes lift and settle, one slow blink"
+  },
+  {
+   "id": "Q08",
+   "beat": 8,
+   "lyric": "你那张我深爱的脸",
+   "engine": "lora",
+   "char": "both",
+   "dur": 3.81,
+   "move": "pull",
+   "kfA": "jman a young East Asian man in a denim jacket stands on the left of the frame and ljher a young woman with long dark hair in a cream knit sweater stands on the right, exactly two people in the frame and nobody else, a clear empty gap between them, the two of them facing each other across a lit museum glass case holding a black basalt stele, both upright and still, no touching, warm case light grazing their faces, cool gallery behind them, cinematic film still, 16:9, 35mm film grain",
+   "kfB": "The same two-shot of exactly two people a beat later, nobody else in frame, neither has moved much, her eyes have lowered and his mouth has relaxed, a clear empty gap still between them, the case light breathing over the glass, cool gallery behind, cinematic film still, 16:9, 35mm film grain",
+   "motion": "very slow pull back, both hold still, one blink each",
+   "design_note": "2026-12-03 bm-c：原提示词生成出三人同框（人物复制），改为显式 exactly two people/nobody else/no touching"
+  },
+  {
+   "id": "Q09",
+   "beat": 9,
+   "lyric": "祭司神殿征战",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "pan_r",
+   "kfA": "A carved Assyrian relief of warriors with spears and bows marching in profile, side-lit by a single torch from the left so the carved bodies emerge from shadow, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "kfB": "The same relief with the torch light moved further left so the leading warriors fall dark and the rearmost ranks light up, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "motion": "slow lateral drift right to left, light sweeps the carving"
+  },
+  {
+   "id": "Q10",
+   "beat": 10,
+   "lyric": "经过苏美女神身边",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "drift",
+   "kfA": "A weathered stone goddess statue standing in dim smoke inside a museum hall, one warm light from a low angle at her feet, her carved face half in shadow, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "kfB": "The same goddess with the smoke now thicker across her chest and the low light dimmer, her face sinking deeper into shadow, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "motion": "locked camera, smoke drifts across, light dims"
+  },
+  {
+   "id": "Q11",
+   "beat": 11,
+   "lyric": "思念像底格里斯河般的漫延",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "Night surface of a wide dark river, angular ripple crests catching one narrow amber glint far out, the near water almost black, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "kfB": "The same river surface a moment later, the crests have travelled closer and the amber glint now breaks into several small reflections across the ripples, cinematic film still, 16:9, 35mm film grain, warm amber against deep black",
+   "motion": "locked low camera, ripples travel toward the lens"
+  },
+  {
+   "id": "Q12",
+   "beat": 12,
+   "lyric": "当古文明只剩下难解的语言",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "A wall of carved wedge-shaped cuneiform marks in near darkness, warm gold light seeping out of the grooves only, the stone around them almost black, dust in the air, cinematic film still, 16:9, 35mm film grain",
+   "kfB": "The same wall a beat later, the glow in the grooves has spread along one row while another row has gone dark, dust turning in the light, cinematic film still, 16:9, 35mm film grain",
+   "motion": "very slow push along the wall, glow travels one row"
+  }
+ ]
+}

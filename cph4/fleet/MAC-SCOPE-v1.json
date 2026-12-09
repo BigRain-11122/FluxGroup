@@ -1,0 +1,52 @@
+{
+ "version": "MAC-SCOPE-v1",
+ "decided_at": "2026-11-30",
+ "machine": "MacBook（bm-m）· 主控",
+ "order_source": [
+  "CEO 2026-11-30：本机主要做内容和账号运营，商业化等！",
+  "CEO 2026-11-30：这个 mac 是主控，对集团各种进度和信息要有及时的全面的了解，但生产面这一块只做账号运营商业化等，不碰元宇宙，硅基未来相关"
+ ],
+ "tiers": {
+  "control_plane": {
+   "role": "全集团进度与信息的及时全面掌握（只读只判不产）",
+   "duties": ["判（验收/定谳/根因）", "验（闸与自检）", "记（台账/回执）", "调（派单路由）"],
+   "coverage_requirement": "每条线必须能报：最新真实产物路径 + 龄期 + 卡点 + 归属机器"
+  },
+  "production": {
+   "allowed": ["账号运营", "商业化（含为账号服务的内容出稿）"],
+   "lines": ["social-accounts", "biz-monetize"],
+   "local_lanes": ["gzh", "bili", "collect", "measure", "ops"]
+  },
+  "forbidden_production": {
+   "lines": ["fluxverse", "biglife", "bighouse"],
+   "scope": "observe_only",
+   "note": "看得到进度与产物，但不产一件；城市/硅基 3D 一律不在本机生产"
+  }
+ },
+ "lanes": {
+  "gzh": {"class": "业务", "every_s": 1800, "parked": false, "note": "发布被 PUBLISH-FREEZE 拦：只存稿"},
+  "bili": {"class": "业务", "every_s": 300, "parked": false, "note": "双号；限额 20/18 评论、50/30 弹幕、120/70 赞"},
+  "collect": {"class": "辅助", "every_s": 1800, "parked": false},
+  "measure": {"class": "辅助", "every_s": 1800, "parked": false},
+  "ops": {"class": "辅助", "every_s": 3600, "parked": false, "note": "原 600s，371 拍 173 失败，降频"},
+  "zhihu": {"class": "暂停", "parked": true, "why": "有登录态但只列只读，无发布能力"},
+  "dongchedi": {"class": "暂停", "parked": true, "why": "无账号（需手机+实名+汽车资质），与 gzh 共用 profile 有指纹耦合"},
+  "train": {"class": "下线", "parked": true, "why": "等算力大脑；145 次配对评测 54% 胜率不构成开训理由"}
+ },
+ "not_production_ever": ["出图", "出片", "渲染", "训练", "游戏打包", "35B 级推理", "城市/硅基 3D"],
+ "blockers_before_start": [
+  "gzh 论点卡查找口径（只找今天目录 → 卡在 11-29 时每天归零）",
+  "rc=3 四态拆分（缺卡/模型装不下/租约失败/模型报错不能都叫 DEFER-COMPUTE）",
+  "交付判据查盘（done_at 无写入者；400 条 DONE 中 394 条空；107 件回执 94.4% 自证）",
+  "账号风险四条（B站 412 前兆 / 双号同 IP / 抖音写路径 / 图文无 AIGC 声明位）"
+ ],
+ "evidence": {
+  "stages_on_bm_m": 0,
+  "cpu_share": "10/74 核",
+  "vram_share": "0 独立显存",
+  "ram_share": "32G/430G",
+  "accounts_total": 8,
+  "accounts_publishable": ["gzh-1 xiaoanwen365", "bili-1", "bili-2"],
+  "accounts_readonly": ["toutiao-1", "chejiahao-1", "zhihu-1", "xhs-1", "douyin-1"]
+ }
+}

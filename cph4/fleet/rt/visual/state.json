@@ -1,0 +1,13 @@
+{
+ "ts": "2026-12-04T22:50:09",
+ "station": "visual",
+ "charter_sha": "2d76a18c1f8a",
+ "findings": 66,
+ "by_severity": {
+  "high": 50,
+  "warn": 16
+ },
+ "model": "unavailable",
+ "advice": null,
+ "sec": 24.8
+}

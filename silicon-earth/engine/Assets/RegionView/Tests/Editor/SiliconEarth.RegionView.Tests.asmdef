@@ -1,0 +1,5 @@
+{
+    "name": "SiliconEarth.RegionView.Tests",
+    "references": ["SiliconEarth.RegionView", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": ["Editor"]
+}

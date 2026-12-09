@@ -1,0 +1,28 @@
+{
+  "schema": "flux.single-building-variants/1",
+  "date": "2026-12-06",
+  "status": "CONCEPT_CANDIDATES_FOR_USER_JUDGEMENT",
+  "hard_direction": ["DESIGN-DIRECTION-v5-CLEAN-FUTURE-WASTELAND.md","BRUSHWORK-REFERENCE-v1.md"],
+  "spec": "SINGLE-BUILDING-VARIANTS-v1.md",
+  "contact_sheet": "images/BUILDING-VARIANTS-CONTACT-SHEET.jpg",
+  "note": "15 candidates: 9 local ComfyUI across three checkpoints, 6 cloud across six providers. All are concept candidates, not approved assets. No suitable local style LoRA exists; differences come from checkpoint/sampler/prompt and cloud model.",
+  "local": [
+    {"file":"images/BV-LOCAL-A-REPAIR.png","model":"DreamShaperXL_Lightning","subject":"repair","verdict":"CONCERNS","reason":"interior, not isolated building"},
+    {"file":"images/BV-LOCAL-A-KIOSK.png","model":"DreamShaperXL_Lightning","subject":"kiosk","verdict":"CANDIDATE","reason":"exterior, clean future kiosk"},
+    {"file":"images/BV-LOCAL-A-ENERGY.png","model":"DreamShaperXL_Lightning","subject":"energy","verdict":"CANDIDATE","reason":"exterior sci-fi tower, strong silhouette"},
+    {"file":"images/BV-LOCAL-B-REPAIR.png","model":"animagine-xl-4.0","subject":"repair","verdict":"REJECT","reason":"prop sheet drift"},
+    {"file":"images/BV-LOCAL-B-KIOSK.png","model":"animagine-xl-4.0","subject":"kiosk","verdict":"REJECT","reason":"prop sheet drift"},
+    {"file":"images/BV-LOCAL-B-ENERGY.png","model":"animagine-xl-4.0","subject":"energy","verdict":"REJECT","reason":"prop sheet drift"},
+    {"file":"images/BV-LOCAL-C-REPAIR.png","model":"sd_xl_base_1.0","subject":"repair","verdict":"CONCERNS","reason":"interior, not isolated building"},
+    {"file":"images/BV-LOCAL-C-KIOSK.png","model":"sd_xl_base_1.0","subject":"kiosk","verdict":"CONCERNS","reason":"concept sheet with multiple views"},
+    {"file":"images/BV-LOCAL-C-ENERGY.png","model":"sd_xl_base_1.0","subject":"energy","verdict":"CONCERNS","reason":"interior, not isolated building"}
+  ],
+  "cloud": [
+    {"file":"images/BV-SEEDPRO-REPAIR.png","model":"seedream_pro","subject":"repair","mcp_task_id":"6b1540b7c7c4b1fa8808a3f7","verdict":"CANDIDATE","reason":"clean modular repair shop, brushwork present"},
+    {"file":"images/BV-SEEDREAM-KIOSK.png","model":"seedream","subject":"kiosk","mcp_task_id":"6b1540cec7c4b1fa8808a554","verdict":"STRONG_CANDIDATE","reason":"clean kiosk, readable silhouette"},
+    {"file":"images/BV-SUNBURST-ENERGY.png","model":"frontier_sunburst","subject":"energy","mcp_task_id":"6b1540e5c7c4b1fa8808a702","verdict":"CANDIDATE","reason":"strong silhouette but slightly steampunk"},
+    {"file":"images/BV-FLARE-PROTOCOL.png","model":"frontier_flare","subject":"protocol","mcp_task_id":"6b1540f9ce3dfcf98e272e6c","verdict":"CANDIDATE","reason":"engineering clarity, clean future feel"},
+    {"file":"images/BV-HY-RESIDENT.png","model":"hy_image_v35","subject":"resident unit","mcp_task_id":"6b154112c7c4b1fa8808ab13","verdict":"STRONG_CANDIDATE","reason":"clean modular resident unit, readable"},
+    {"file":"images/BV-QWEN-BORDER.png","model":"qwen_image","subject":"border gate","mcp_task_id":"6b154131ce3dfcf98e273574","verdict":"CANDIDATE","reason":"clean gate logic, strong diagonal"}
+  ]
+}

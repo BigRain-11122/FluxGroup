@@ -1,0 +1,34 @@
+scanned py files: 2363
+
+### ICLightConditioning
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-IC-Light\nodes.py
+
+### LoadAndApplyICLightUnet
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-IC-Light\nodes.py
+
+### QwenImageDiffsynthControlnet
+   D:\ComfyUI\ComfyUI\comfy_extras\nodes_model_patch.py
+
+### Krea2StyleReferenceNode
+   D:\ComfyUI\ComfyUI\comfy_api_nodes\nodes_krea.py
+
+### Krea2PromptWeight
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-KJNodes\__init__.py
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-KJNodes\nodes\model_optimization_nodes.py
+
+### ComfyUI-Krea2T-Enhancer
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-Krea2T-Enhancer\__init__.py
+
+### Krea2T-Enhancer-Advanced
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-Krea2T-Enhancer\advanced.py
+
+### Krea2AttentionWeightedPhraseEncoder
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-Krea2T-Enhancer\attention_weighted_phrase.py
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-Krea2T-Enhancer\__init__.py
+
+### Krea2TurboReferenceSigmaSchedulerFromLatent
+   D:\ComfyUI\ComfyUI\custom_nodes\ComfyUI-Krea2T-Enhancer\turbo_sigma_scheduler.py
+
+### ModelPatchLoader
+   D:\ComfyUI\ComfyUI\comfy_extras\nodes_lt.py
+   D:\ComfyUI\ComfyUI\comfy_extras\nodes_model_patch.py

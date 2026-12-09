@@ -1,0 +1,42 @@
+{
+  "BEFORE v1-master": {
+    "width": "1344",
+    "height": "768",
+    "duration": "234.291667",
+    "size_bytes": 109796675,
+    "yavg": 67.45,
+    "dark_pct": 2.24,
+    "frames": 5623,
+    "duplicate_frames": 0,
+    "freeze_segments": [
+      {
+        "start": 233.333333,
+        "end": null,
+        "tail": true
+      }
+    ],
+    "interior_freeze": 0,
+    "tail_freeze_ok": true,
+    "verdict": "PASS"
+  },
+  "NOW v10": {
+    "width": "1344",
+    "height": "768",
+    "duration": "234.291667",
+    "size_bytes": 106769410,
+    "yavg": 66.17,
+    "dark_pct": 2.28,
+    "frames": 5623,
+    "duplicate_frames": 0,
+    "freeze_segments": [
+      {
+        "start": 233.333333,
+        "end": null,
+        "tail": true
+      }
+    ],
+    "interior_freeze": 0,
+    "tail_freeze_ok": true,
+    "verdict": "PASS"
+  }
+}

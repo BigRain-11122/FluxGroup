@@ -1,0 +1,24 @@
+{
+ "video": "media/mv0001-handover/deliverable/石刻之约-完整MV-最新.mp4",
+ "verdict": "PASS",
+ "reasons": [],
+ "meta": {
+  "duration": 234.291667,
+  "width": 1344,
+  "height": 768,
+  "fps": 24.0,
+  "audio": true
+ },
+ "frames": 5623,
+ "repeat_pairs": 0,
+ "freeze_segments": 0,
+ "tail_freeze_ignored": [
+  233.333
+ ],
+ "gates": {
+  "duration": 234.25,
+  "tol": 0.2,
+  "fps": 24.0,
+  "allow_tail_freeze": 2.0
+ }
+}

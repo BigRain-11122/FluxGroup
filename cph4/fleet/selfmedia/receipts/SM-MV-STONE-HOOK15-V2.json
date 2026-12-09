@@ -1,0 +1,11 @@
+{
+ "id": "SM-MV-STONE-HOOK15-V2",
+ "rc": 0,
+ "seconds": 6.2,
+ "ok": true,
+ "deliverable": "media/mv-album-001-jay/social/STONE-HOOK-15s-v2.mp4",
+ "deliverable_found": true,
+ "finished_at": "2026-12-04T23:32:46",
+ "log": "cph4\\fleet\\selfmedia\\logs\\SM-MV-STONE-HOOK15-V2.log",
+ "tail": "{\"out\": \"media/mv-album-001-jay/social/STONE-HOOK-15s-v2.mp4\", \"segments\": [3.0, 10.0, 20.0], \"dur_each\": 5.0, \"spec\": {\"width\": 1080, \"height\": 1920, \"r_frame_rate\": \"24/1\"}, \"format\": {\"duration\": \"15.021333\", \"size\": \"16096812\"}}"
+}

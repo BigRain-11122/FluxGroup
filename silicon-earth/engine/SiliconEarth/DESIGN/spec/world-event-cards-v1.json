@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "note": "世界事件卡池 v1（2026-12-09）。silicon world 内、只用现有事件型；无失败态/无扣血/无付费解卡。tier: normal|strong|catchup。catchup_boost 仅当目标区为落后方且 cards 为 catchup 时加权。",
+  "catchup_factor": 3,
+  "strong_cap_per_match": 3,
+  "cards": [
+    {
+      "id": "subsidy",
+      "name": "民生补贴",
+      "tier": "catchup",
+      "weight": 1,
+      "target": "trailing",
+      "effect": "positivity_up",
+      "tags": [
+        "weather"
+      ],
+      "safe": true
+    },
+    {
+      "id": "reinforce",
+      "name": "支援到账",
+      "tier": "catchup",
+      "weight": 0.8,
+      "target": "trailing",
+      "effect": "momentum_up",
+      "tags": [
+        "build"
+      ],
+      "safe": true
+    },
+    {
+      "id": "quake",
+      "name": "像素地震",
+      "tier": "strong",
+      "weight": 0.6,
+      "target": "random",
+      "effect": "positivity_down",
+      "tags": [
+        "blackout"
+      ],
+      "safe": true
+    },
+    {
+      "id": "supply_shock",
+      "name": "断供日",
+      "tier": "strong",
+      "weight": 0.6,
+      "target": "random",
+      "effect": "quota_down",
+      "tags": [
+        "blackout"
+      ],
+      "safe": true
+    },
+    {
+      "id": "blackout",
+      "name": "大停电",
+      "tier": "strong",
+      "weight": 0.6,
+      "target": "random",
+      "effect": "positivity_down",
+      "tags": [
+        "blackout"
+      ],
+      "safe": true
+    },
+    {
+      "id": "rumor_cross",
+      "name": "传闻串场",
+      "tier": "normal",
+      "weight": 1,
+      "target": "random",
+      "effect": "rumor",
+      "tags": [
+        "slip"
+      ],
+      "safe": true
+    },
+    {
+      "id": "drifters",
+      "name": "流浪者潮",
+      "tier": "normal",
+      "weight": 1,
+      "target": "random",
+      "effect": "more_help",
+      "tags": [
+        "help"
+      ],
+      "safe": true
+    },
+    {
+      "id": "festival",
+      "name": "节日",
+      "tier": "normal",
+      "weight": 1.2,
+      "target": "random",
+      "effect": "positivity_up",
+      "tags": [
+        "weather"
+      ],
+      "safe": true
+    },
+    {
+      "id": "black_market",
+      "name": "黑市开张",
+      "tier": "normal",
+      "weight": 0.9,
+      "target": "random",
+      "effect": "price_up",
+      "tags": [
+        "slip"
+      ],
+      "safe": true
+    },
+    {
+      "id": "old_debt",
+      "name": "旧账翻出",
+      "tier": "normal",
+      "weight": 1,
+      "target": "random",
+      "effect": "recall",
+      "tags": [
+        "breach"
+      ],
+      "safe": true
+    }
+  ]
+}

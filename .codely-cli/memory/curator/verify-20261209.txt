@@ -1,0 +1,246 @@
+########## PATH VERIFY
+OK       PV根                    D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv
+OK       PV v10clip             D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build\02_clip\v10
+OK       PV 09_pv               D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build\09_pv
+OK       PV V10RECEIPT          D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\V10-RECEIPT-20261209.md
+OK       PV build_v10           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build_v10.py
+OK       PV up60_v10            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\up60_v10.py
+OK       PV cuts_json           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build\09_pv\PV_v10_cuts.json
+OK       PV pv_lint             D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\pv_lint.py
+OK       PV STATE               D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\PV-STATE.json
+OK       PV MASTER v2           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PV-MASTER-PLAN-v2.md
+OK       PV MASTER v3           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PV-MASTER-PLAN-v3.md
+OK       PV night_produce       D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\night_produce.md
+MISSING  OLD modules            D:\FluxGroup\silicon-earth\modules
+OK       NEW modules            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules
+OK       m-p1-resident          D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident
+OK       m-a1-tile              D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a1-tile
+OK       m-b4-billing           D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing
+OK       m-w2-clock             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-w2-clock
+OK       m-a4-engine            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine
+OK       m-a3-scene             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a3-scene
+OK       m-f1-contracts         D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-f1-contracts
+OK       SE tools               D:\FluxGroup\silicon-earth\tools
+OK       SE ugc                 D:\FluxGroup\silicon-earth\ugc
+OK       SE DOMAINS             D:\FluxGroup\silicon-earth\DOMAINS.md
+OK       ASSETS _Reference      D:\FluxGroup\silicon-earth\engine\Assets\_Reference
+OK       MK-Toon URP            D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\URP
+MISSING  MK-Toon Lib            D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\Shader\Lib
+MISSING  OLD Assets\MK          D:\FluxGroup\silicon-earth\engine\Assets\MK
+OK       _Ref POLYGON           D:\FluxGroup\silicon-earth\engine\Assets\_Reference\POLYGON
+MISSING  _Ref COZY              D:\FluxGroup\silicon-earth\engine\Assets\_Reference\COZY
+MISSING  _Ref SW2               D:\FluxGroup\silicon-earth\engine\Assets\_Reference\StylizedWater2
+OK       TP Water SW2           D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\Water\StylizedWater2
+OK       TP VFX COZY            D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\VFX\COZY
+OK       COZY prefab A          D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\VFX\COZY\Packages\com.distantlands.cozy.core\Content\Prefabs\Cozy Weather Sphere.prefab
+OK       COZY prefab B          D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\VFX\COZY\Packages\com.distantlands.cozy.core\Content\Resources\Cozy Prefabs\Cozy Weather Sphere.prefab
+OK       SiliconToon            D:\FluxGroup\silicon-earth\engine\Assets\SiliconToon
+OK       SiliconWeather         D:\FluxGroup\silicon-earth\engine\Assets\SiliconWeather
+OK       _Archive VoxelForge    D:\FluxGroup\silicon-earth\engine\Assets\_Archive\VoxelForge
+OK       engine Tools           D:\FluxGroup\silicon-earth\engine\Tools
+OK       ProjectVersion         D:\FluxGroup\silicon-earth\engine\ProjectSettings\ProjectVersion.txt
+OK       fleet dir              D:\FluxGroup\cph4\fleet
+MISSING  AUTOMATION-MAX-v1      D:\FluxGroup\cph4\fleet\AUTOMATION-MAX-v1.md
+OK       AUTONOMY-SYSTEM-v1     D:\FluxGroup\cph4\fleet\AUTONOMY-SYSTEM-v1.md
+OK       AUTONOMY-V3            D:\FluxGroup\cph4\fleet\AUTONOMY-V3.md
+MISSING  CEO-DEMAND-BOARD       D:\FluxGroup\cph4\fleet\CEO-DEMAND-BOARD.md
+OK       CEO-DEMAND-LEDGER      D:\FluxGroup\cph4\fleet\CEO-DEMAND-LEDGER-v1.json
+OK       BLOCKER-LOOP           D:\FluxGroup\cph4\fleet\BLOCKER-LOOP.md
+OK       BLOCKER-TAXONOMY       D:\FluxGroup\cph4\fleet\BLOCKER-TAXONOMY-v1.json
+OK       TAXONOMY-v1            D:\FluxGroup\cph4\fleet\TAXONOMY-v1.json
+OK       MODEL-COMPUTE          D:\FluxGroup\cph4\fleet\MODEL-COMPUTE.json
+OK       OS-MATRIX              D:\FluxGroup\cph4\fleet\OS-MATRIX-v1.json
+OK       LINES-v1               D:\FluxGroup\cph4\fleet\LINES-v1.json
+OK       DELETED-20261202       D:\FluxGroup\cph4\fleet\DELETED-20261202.md
+OK       demand_audit           D:\FluxGroup\Tools\fleet\demand_audit.py
+OK       blocker_loop           D:\FluxGroup\Tools\fleet\blocker_loop.py
+OK       work_matrix            D:\FluxGroup\Tools\fleet\work_matrix.py
+OK       station_drive          D:\FluxGroup\Tools\fleet\station_drive.py
+OK       os_matrix              D:\FluxGroup\Tools\fleet\os_matrix.py
+OK       vault                  D:\FluxGroup\Tools\fleet\vault.py
+OK       budget-gate            D:\FluxGroup\Tools\memory-budget-gate.py
+OK       restore-startup        D:\FluxGroup\Tools\restore-startup.sh
+OK       machine-state          D:\FluxGroup\.codely-cli\machine-state.ps1
+OK       T voxel3a              D:\FluxGroup\.codely-cli\memory\topics\silicon-voxel-3a-direction-20261207.md
+OK       T fleet-repo-gov       D:\FluxGroup\.codely-cli\memory\topics\fleet-repo-governance-20261130-1203.md
+OK       T xidudu-cog           D:\FluxGroup\.codely-cli\memory\topics\xidudu-cognition-20261203.md
+OK       T pv-v3-lessons        D:\FluxGroup\.codely-cli\memory\topics\mem-20261204-pv-v3-pipeline-lessons.md
+OK       T pv-master-drift      D:\FluxGroup\.codely-cli\memory\topics\pv-master-ref-drift-20261207.md
+OK       T sitoon-weather       D:\FluxGroup\.codely-cli\memory\topics\silicon-toon-weather-selfdeveloped-20261208.md
+OK       T cozy-uprp            D:\FluxGroup\.codely-cli\memory\topics\cozy-weather-uprp-landing-20261208.md
+OK       T cartoon-sel          D:\FluxGroup\.codely-cli\memory\topics\cartoon-shader-selection-20261208.md
+OK       T se-dir-canon         D:\FluxGroup\.codely-cli\memory\topics\silicon-earth-directory-canon-20261208.md
+OK       T se-reorg             D:\FluxGroup\.codely-cli\memory\topics\silicon-earth-reorg-exec-20261208.md
+OK       T se-world-canon       D:\FluxGroup\.codely-cli\memory\topics\silicon-world-canon-20261203.md
+MISSING  G T pipeline-disc      C:\Users\sjs20\.codely-cli\memory\topics\mem-20261120-pipeline-change-discipline.md
+OK       G topics dir           C:\Users\sjs20\.codely-cli\memory\topics
+MISSING  BK retired-1203        D:\FluxGroup-store\backups\memory-retired-20261203
+OK       BK snapshot-1209       D:\FluxGroup-store\backups\memory-snapshot-20261209
+MISSING  BK git-mirrors         D:\FluxGroup-store\backups\git-mirrors
+MISSING  build qa glass         D:\FluxGroup\build\qa\glass
+MISSING  Desktop FluxGroup      C:\Users\sjs20\Desktop\FluxGroup
+OK       Desktop 吸嘟嘟            C:\Users\sjs20\Desktop\吸嘟嘟
+# ok=69 missing=12 wrongtype=0 total=81
+
+########## EXTRA LINES (proj-memory)
+=== L228 ===
+- [2026-12-09 00:19:21] [2026-12-09 00:3x 吸嘟嘟 PV v10a 已交付] 38 秒主版 720p24+1080p60（1920×1080/60/2231 帧/37.44s，AAC 48k；loudnorm −14）：A1 定稿＋第二幕长镜头＋第三幕 6 镜全新（C1p/D1/C4p/D2/C9a/C9b，旗舰 2.5、带原生音轨）＋C6/C10/C14a/C14 暂用 v9f 旧版＋片名；文件在 C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10\；回执=G\Tools\pv\storyboard\V10-RECEIPT-20261209.md。**平台额度是账户级 80,000/滚动 24h（00:05 实测仍未恢复，图像与视频两路同限）**；已排 08:05 与 13:05 两次自主续跑（先探额度、未恢复只回一行；恢复则换新 4 镜重剪 v10b）。**换新前必须先解决嘟嘟一致性**：老嘟嘟（第二幕与 v9f 版 C6/C10/C14）头顶有粉色小蝴蝶结，2026-12-08 新 KF（DUDU-BOY-LOCKED 参考）没有——推荐带蝴蝶结重出屏幕侧三条 KF，否则串脸。
+
+=== L229 ===
+- [2026-12-09 00:25:00] 【连续推进·2026-12-09】用户令「完成一个马上开始下一个，闭环测试才算通过」。已闭环（batchmode 3/3 + 版权闸）：C1 SiliconChronos+10单测、显示设置页P0修复、相机P0修复（tween/超宽clamp/停写全局阴影）、Sky吃雾+删重复SampleSH。已写待闭环：描边统一（补 SiliconToonCore.hlsl include，首跑抓到shaderErrors=2）、C2 SiliconAtmosphere+7单测（xorshift forecast/通道过渡/气候链）。进度=engine/Tools/PROGRESS-20261209.md，阻塞=closure-reports/external-blocker-20261209.md。
+
+=== L230 ===
+- [2026-12-09 00:25:34] [2026-12-09 00:3x 吸嘟嘟 PV 勘误·嘟嘟两版] 全片正版嘟嘟＝`DUDU-GIRL-LOCKED`（厚齐刘海＋呆毛根部粉色小蝴蝶结＋椭圆玻璃肚窗）；2026-12-08 的屏幕侧关键帧 C10/C14a/C14 误用 `DUDU-BOY-LOCKED`（没刘海没蝴蝶结），直接换新会与第二幕串脸。已备 `PROMPTS-KF-REBURN-20261208-v39.md`（正版版三条提示词）＋新参考 `DUDU-GIRL-head-ref.jpg`（act2 长镜头 4.0s 抽帧裁头，URL …/6952967b…/DUDU-GIRL-head-ref.jpg），08:05 与 13:05 两次续跑已改指向 v39。平台额度仍是账户级 80,000/滚动 24h，00:2x 实测图像与视频都仍被挡。判例：同一角色有 BOY/GIRL 两版定版文件时，先确认本片一直用哪一只再写 REF。
+
+=== L10 ===
+
+
+=== L11 ===
+
+
+=== L12 ===
+- [2026-12-03 17:55:02] [2026-12-03] 吸嘟嘟项目「唯一行为准则」正本=D:\FluxGroup\.codely-cli\memory\topics\xidudu-cognition-20261203.md（CEO 令 12-03 立·与此冲突的旧记忆旧文档一律让位；含我/CEO 分工边界、七条反复犯的错与硬规则、禁止清单、开工四道闸）；项目全景底稿=同目录 mem-20261130-xidudu-car.md（三版本拓扑/玩法/车机铁律/首屏坑/归档事故处置法）。注意：这两个主题档未被 memory.md 的 Reference 索引收录，接手吸嘟嘟必须手动读。CEO 本人定版的首页图在 C:\Users\sjs20\Desktop\吸嘟嘟\首页\、官方 logo 在 ...\吸嘟嘟\logo\（bilingual/en/cn × light/dark 六张）。
+
+=== L13 ===
+
+
+=== L15 ===
+
+
+########## PROJ-TOPICS :: D:\FluxGroup\.codely-cli\memory\topics
+# count=97
+agent-ownership-mechanism.md
+art-craft-pixar-dudu-20261130-1203.md
+bigloom-agents-20261125.md
+bili-benchmarks.md
+bili-run-20261128.md
+cartoon-shader-selection-20261208.md
+cartoon-terrain-pbr-20261208.md
+compute-scheduling-time-slicing.md
+cozy-weather-uprp-landing-20261208.md
+fact-supply-20261129.md
+fleet-dispatcher.md
+fleet-narrative-log.md
+fleet-repo-governance-20261130-1203.md
+fleet-revive-runbook-20261115.md
+game-dev.md
+gate-integrity.md
+git-surgery.md
+github-lfs-api-pitfalls-20261207.md
+governance-council.md
+gpu-squeeze-ceiling-20261118.md
+gzh-compute-20261127.md
+gzh-content-system-20261124.md
+gzh-craft-recipe-20261202.md
+gzh-images-20261201.md
+gzh-persona-20261124.md
+gzh-polish-layer-20261202.md
+gzh-prose-psych-20261202.md
+gzh-refactor-20261201.md
+gzh-stock-panel-20261128.md
+gzh-thesis-and-gates-20261129.md
+gzh-topic-judgment-20261124.md
+gzh-wechat-20261123.md
+hardware-procurement.md
+housing-scrape.md
+local-inference.md
+local-lanes-20261127.md
+lora-nan-window-starvation-20261120.md
+lora-train-quality-20261118.md
+macbook-social-seat.md
+machine-tuning-20261119.md
+mem-20261113-drawing-set.md
+mem-20261115-lora-training-fixes.md
+mem-20261117-local-model-vram.md
+mem-20261117-resident-content-quality.md
+mem-20261118-resident-persona-integrity.md
+mem-20261119-lora-product-gate.md
+mem-20261121-persona-gates.md
+mem-20261123-android-device-login.md
+mem-20261123-fleet-tailnet-orders.md
+mem-20261127-fleet-net-naming.md
+mem-20261127-github-tree-incident.md
+mem-20261204-pv-v3-pipeline-lessons.md
+mem-20261207-neon-station-attack.md
+multi-account-fengxia-20261120.md
+platform-login-state.md
+pv-index-accounting-20261206.md
+pv-master-ref-drift-20261207.md
+pv-mix-beat-align-20261206.md
+pv-mix-gate-lessons-20261206.md
+pv-mux-align-guards-20261206.md
+pv-selfdrive-gate-20261206.md
+quant-backtest.md
+remote-exec-channel-20261119.md
+repo-audit-sync-20261125.md
+res-arbitration-20261123.md
+resident-agent-and-repo-tidy-20261208.md
+sd-node-rules-20261208.md
+session-archaeology.md
+shortvideo-bili.md
+silicon-earth-directory-canon-20261208.md
+silicon-earth-git-topology-20261207.md
+silicon-earth-reorg-exec-20261208.md
+silicon-toon-weather-selfdeveloped-20261208.md
+silicon-visual-closure-traps-20261209.md
+silicon-voxel-3a-direction-20261207.md
+silicon-world-adr-trace-gate-20261209.md
+silicon-world-canon-20261203.md
+siliconverse-launch-modularization-20261208.md
+siliconverse-remote-resident-20261208.md
+social-bili-20261122.md
+social-loop-20261126.md
+social-loop-20261127.md
+social-loop-conductor-20261120.md
+social-practice-20261118.md
+social-publish-verify-chain.md
+social-reply-20261124.md
+stylized-terrain-pbr-20261208.md
+substance-designer-pbr-20261208.md
+substance-official-docs-20261208.md
+tool-pitfalls-bma-20261127-1203.md
+tool-pitfalls.md
+train-concurrency-segment-acceptance.md
+training-verdict-noise-and-power.md
+unitypackage-bulk-import-20261208.md
+urp-highquality-setup-20261208.md
+wechat-gzh-20261124.md
+xidudu-cognition-20261203.md
+
+########## GLOB-TOPICS :: C:\Users\sjs20\.codely-cli\memory\topics
+# count=35
+archive-misc.md
+fleet-dispatcher.md
+game-dev.md
+git-surgery.md
+governance-council.md
+hardware-procurement.md
+mem-20261017-mv-fullcover-review.md
+mem-20261017-mv-v54-rectify.md
+mem-20261017-v53r-cloud-surgery.md
+mem-20261017-videoseal-wm.md
+mem-20261018-01-adversarial-review-pilot1.md
+mem-20261018-softc-maintain.md
+mem-20261018-wt-atomic-ship.md
+mem-20261020-bma-executor-role.md
+mem-20261020-mv-seat-learning.md
+mem-20261021-machine-role-cleanup.md
+mem-20261021-mv0001-768p-kf-smoke.md
+mem-20261021-mv0001-frame-gate.md
+mem-20261021-mv0001-gate-and-edit-laws.md
+mem-20261021-mv0001-s9-retake.md
+mem-20261021-mv0001-sop-industrial.md
+mem-20261021-mv0001-v511-review.md
+mem-20261021-mv0001-v515-rebuild.md
+mem-20261023-mv0001-shot-audit-repair.md
+mem-20261026-car-layout-and-memory-slim.md
+mem-20261026-l1-feedback-archive.md
+mem-20261026-l1-project-archive.md
+mem-20261102-l1-slim-sink.md
+mem-20261128-design-mobile-firstscreen.md
+metis-popart-restore.md
+mv-production.md
+quant-backtest.md
+shortvideo-bili.md
+tool-pitfalls.md
+tuanjie-editor-install-hmi3d.md

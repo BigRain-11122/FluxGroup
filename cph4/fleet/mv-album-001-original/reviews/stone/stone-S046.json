@@ -1,0 +1,55 @@
+{
+ "shot": "stone-S046",
+ "film": "stone",
+ "test": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-S046_480.mp4",
+  "clip_mtime": 1796361835.4261992,
+  "strip": "media/mv-album-001-jay/review/stone/stone-S046-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-S046_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 2604190,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.165,
+     "contrast": 0.163,
+     "warmth": 0.069
+    },
+    {
+     "luma": 0.346,
+     "contrast": 0.254,
+     "warmth": 0.237
+    },
+    {
+     "luma": 0.166,
+     "contrast": 0.159,
+     "warmth": 0.077
+    }
+   ],
+   "warmth_mid": 0.237,
+   "ok": true
+  },
+  "round": 2,
+  "built_at": "2026-12-04 13:24:05",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director",
+   "at": "2026-12-04 13:57:14",
+   "round": 2,
+   "fails": [],
+   "note": "伪影清零；浮雕征战内容对；甲胄偏罗马=考据待办（下一版词面改亚述甲）"
+  }
+ },
+ "scene": "sc02-showcase-crowd-wish",
+ "lyric": "祭司 神殿 征战 弓箭 是谁的从前"
+}

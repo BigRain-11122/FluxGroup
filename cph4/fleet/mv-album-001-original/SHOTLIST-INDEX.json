@@ -1,0 +1,23 @@
+{
+ "note": "影片注册表：mv_loop 从所有影片的 shotlist 补货，实现一套机制产出多支 MV",
+ "films": [
+  {
+   "id": "stone",
+   "name": "石刻之约",
+   "shotlist": "SHOTLIST-stone-v4.json",
+   "status": "active"
+  },
+  {
+   "id": "xq",
+   "name": "星夜晴朗",
+   "shotlist": "SHOTLIST-xq-pilot.json",
+   "status": "hold"
+  },
+  {
+   "id": "lj",
+   "name": "风之回旋",
+   "shotlist": "SHOTLIST-lj-gap-20261203.json",
+   "status": "hold"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# Unity/Tuanjie 生成物（12-02 D12：一个工程几十 GB 不许进仓）
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+Build/
+Builds/
+MemoryCaptures/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.user
+*.pidb.meta
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+crashlytics-build.properties
+
+# 参考/商业资产（版权干净工程不入库；席3 2026-12-08：自研对 MK+SW2 337 GUID 零引用，搬家安全）
+# 注意：Assets/SiliconToon 与 Assets/SiliconWeather 是自研，不得忽略、须入库保护。
+Assets/MK/
+Assets/StylizedWater2/
+Assets/ThirdParty/
+Assets/_Reference/
+Assets/_Archive/

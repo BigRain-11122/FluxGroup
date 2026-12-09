@@ -1,0 +1,48 @@
+{
+ "shot": "stone-S022",
+ "film": "stone",
+ "test": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-S022_480.mp4",
+  "clip_mtime": 1796364191.5489087,
+  "strip": "media/mv-album-001-jay/review/stone/stone-S022-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-S022_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 1746047,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.253,
+     "contrast": 0.182,
+     "warmth": 0.223
+    },
+    {
+     "luma": 0.358,
+     "contrast": 0.264,
+     "warmth": 0.268
+    },
+    {
+     "luma": 0.237,
+     "contrast": 0.167,
+     "warmth": 0.214
+    }
+   ],
+   "warmth_mid": 0.268,
+   "ok": true
+  },
+  "round": 2,
+  "built_at": "2026-12-04 14:03:21",
+  "verdict": null
+ },
+ "scene": "sc04-cuneiform-wall",
+ "lyric": "当古文明只剩下难解的语言"
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>硅基地球 · 维修街角分层样板</title>
+<style>
+:root{color-scheme:dark;background:#111918;color:#eff4e9;font:15px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(1160px,calc(100% - 48px));margin:32px auto}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:.03em}p{margin:0;color:#aabdb5}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;margin-top:20px}
+.stage{display:block;width:100%;max-height:760px;background:#1c2625;border:1px solid #455c55;border-radius:12px}
+.panel{border:1px solid #344a43;background:#172320;border-radius:12px;padding:18px;align-self:start}
+h2{font-size:17px;margin:0 0 12px}.rows{display:grid;gap:7px;margin-bottom:14px}
+.rows label{display:flex;align-items:center;gap:10px;padding:6px 8px;background:#22332d;border-radius:6px}
+input{accent-color:#efb86f}input[type=file]{display:block;max-width:100%;margin-top:4px}button{border:1px solid #527069;background:#263d36;color:inherit;border-radius:6px;padding:7px 10px;cursor:pointer}
+button:hover{background:#365147}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+#status{display:block;margin-top:12px;color:#efc588}.note{margin-top:12px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main{width:calc(100% - 28px);margin:16px auto}}
+</style>
+<main>
+<h1>维修店门前</h1>
+<p>12 米街角 · 俯视母版分层预览</p>
+<div class="layout">
+<div>
+<svg class="stage" id="stage" viewBox="0 0 1254 1254" role="img" aria-label="维修街角，各层可单独查看">
+<defs>
+  <image id="master" href="repair-shop-tile-lookdev-v1.png" width="1254" height="1254"/>
+  <path id="awningShape" d="M173 506 L948 501 L956 594 Q960 650 914 644 Q887 665 866 643 Q823 667 784 649 Q753 671 710 650 Q679 672 644 654 Q607 674 581 654 Q546 675 511 654 Q469 676 442 653 Q403 672 366 651 Q332 670 300 651 Q263 666 228 646 Q182 659 175 620 Z"/>
+  <path id="signShape" d="M467 438 Q493 419 527 418 L832 419 Q880 418 892 463 Q891 500 847 510 L505 510 Q469 505 460 477 Q456 457 467 438Z"/>
+  <path id="propsShape" d="M229 714 L289 711 L309 675 L393 665 L468 693 L497 730 L489 796 L448 812 L232 809 Z M987 779 L987 727 L959 697 L971 654 L1010 646 L1036 608 L1117 605 L1160 644 L1139 683 L1133 795 L1097 809 L1000 803 Z M898 801 L887 754 L889 705 L913 685 L960 687 L975 721 L974 796 Z"/>
+  <clipPath id="roadClip"><rect x="0" y="1159" width="1254" height="95"/></clipPath>
+  <clipPath id="pavingClip"><rect x="0" y="828" width="1254" height="331"/></clipPath>
+  <clipPath id="awningClip"><use href="#awningShape"/></clipPath>
+  <clipPath id="signClip"><use href="#signShape"/></clipPath>
+  <clipPath id="propsClip"><use href="#propsShape"/></clipPath>
+  <mask id="buildingMask">
+    <rect x="0" y="0" width="1254" height="828" fill="white"/>
+    <use href="#awningShape" fill="black"/><use href="#signShape" fill="black"/><use href="#propsShape" fill="black"/>
+  </mask>
+  <pattern id="grid" width="104.5" height="104.5" patternUnits="userSpaceOnUse">
+    <path d="M104.5 0H0V104.5" fill="none" stroke="#a4c7af" stroke-width="1.8" opacity=".65"/>
+  </pattern>
+</defs>
+<rect width="1254" height="1254" fill="#26322e"/>
+<g id="terrain"><rect width="1254" height="1254" fill="url(#grid)"/></g>
+<g id="road" clip-path="url(#roadClip)"><use href="#master"/></g>
+<g id="paving" clip-path="url(#pavingClip)"><use href="#master"/></g>
+<g id="building" mask="url(#buildingMask)"><use href="#master"/></g>
+<g id="props" clip-path="url(#propsClip)"><use href="#master"/></g>
+<g id="awning" clip-path="url(#awningClip)"><use href="#master"/></g>
+<g id="sign" clip-path="url(#signClip)"><use href="#master"/></g>
+<g id="anchors" hidden fill="none" stroke="#ffe197" stroke-width="4">
+  <use href="#awningShape" stroke-dasharray="10 8"/><use href="#signShape" stroke-dasharray="10 8"/>
+  <path d="M600 789h40m-20-20v40" stroke="#83efce"/>
+</g>
+</svg>
+<p class="note">使用母版裁切蒙版验证层级。隐藏部件后看到的空洞还需要无部件底图补齐。</p>
+</div>
+<aside class="panel">
+<h2>场景图层</h2>
+<div id="layers" class="rows"></div>
+<div class="actions"><button id="showAll">显示全部</button><button id="isolate">只看街面</button></div>
+<h2 style="margin-top:20px">工坊插槽</h2>
+<label><input id="showAnchors" type="checkbox"> 显示雨棚、招牌与门口锚点</label>
+<div class="actions"><button id="download">导出配置 JSON</button></div>
+<p class="note"><label>读取团结回执 <input id="receipt" type="file" accept=".json,application/json"></label></p>
+<output id="status">当前为母版视图</output>
+<p class="note">草案配置包含资产 ID、图层状态和插槽。未写入正式世界。</p>
+</aside>
+</div>
+</main>
+<script>
+const layers = [
+  ["terrain", "地形参考网格"], ["road", "马路"], ["paving", "步道与铺装"],
+  ["building", "建筑主体"], ["props", "独立道具"], ["awning", "雨棚"], ["sign", "搪瓷招牌"],
+];
+const slots = [
+  { id: "shop.awning.front", role: "awning", anchorPx: [566, 508] },
+  { id: "shop.sign.front", role: "sign", anchorPx: [674, 421] },
+  { id: "shop.entry", role: "navigation", anchorPx: [620, 789] },
+];
+const storageKey = "silicon-repair-shop-preview-v1";
+let visible = {};
+try { visible = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const controls = new Map();
+const node = id => document.getElementById(id);
+function setLayer(id, value) {
+  visible[id] = value;
+  controls.get(id).checked = value;
+  node(id).style.display = value ? "" : "none";
+}
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(visible)); } catch {}
+}
+for (const [id, label] of layers) {
+  const row = document.createElement("label");
+  const input = document.createElement("input"); input.type = "checkbox";
+  row.append(input, label); node("layers").append(row); controls.set(id, input);
+  setLayer(id, visible[id] === undefined ? id !== "terrain" : visible[id] === true);
+  input.onchange = () => { setLayer(id, input.checked); save(); };
+}
+function applyVisibility(preset) {
+  for (const [id] of layers) setLayer(id, preset.includes(id));
+  save();
+}
+node("showAll").onclick = () => { applyVisibility(layers.map(([id]) => id)); node("status").value = "已显示全部图层"; };
+node("isolate").onclick = () => { applyVisibility(["terrain","road","paving"]); node("status").value = "只显示地形、道路与铺装"; };
+node("showAnchors").onchange = event => { node("anchors").style.display = event.target.checked ? "inline" : "none"; };
+node("anchors").style.display = "none";
+function draft() {
+  return {
+    schema: "silicon-earth.art-preview/1", previewOnly: true, id: "repair-shop-front",
+    master: "repair-shop-tile-lookdev-v1.png", tileMeters: 12,
+    camera: { projection: "orthographic", pitchDeg: 60, yawDeg: 0, artworkCalibrated: false },
+    layers: layers.map(([id]) => ({ id, visible: visible[id] })),
+    slots,
+  };
+}
+node("download").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(draft(), null, 2)], {type:"application/json"}));
+  const link = document.createElement("a"); link.href = url; link.download = "repair-shop-front.preview.json"; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  node("status").value = "已导出工坊配置草案";
+};
+node("receipt").onchange = async event => {
+  try {
+    const receipt = JSON.parse(await event.target.files[0].text());
+    if (receipt.schema !== "silicon-earth.art-preview-receipt/1" || receipt.id !== draft().id ||
+        receipt.previewOnly !== true || receipt.layerCount !== layers.length || receipt.slotCount !== slots.length)
+      throw new Error("回执与当前样板不匹配");
+    node("status").value = "团结已核对 7 层和 3 个插槽";
+  } catch {
+    node("status").value = "无法读取匹配的团结回执";
+  }
+};
+if (new URLSearchParams(location.search).has("verify")) {
+  let ok = controls.size === 7;
+  const original = {...visible};
+  controls.get("awning").click();
+  ok = ok && visible.awning !== original.awning && node("awning").style.display === (visible.awning ? "" : "none");
+  node("isolate").click();
+  ok = ok && visible.road && visible.paving && !visible.building && node("building").style.display === "none";
+  const exported = JSON.parse(JSON.stringify(draft()));
+  ok = ok && exported.previewOnly && exported.layers.length === 7 && exported.slots[2].id === "shop.entry";
+  node("showAnchors").click();
+  ok = ok && node("anchors").style.display === "inline";
+  for (const [id] of layers) setLayer(id, original[id]);
+  save();
+  document.body.dataset.selftest = ok ? "passed" : "failed";
+  const exportedDraft = document.createElement("script");
+  exportedDraft.type = "application/json"; exportedDraft.id = "verified-draft";
+  exportedDraft.textContent = JSON.stringify(draft()); document.body.append(exportedDraft);
+}
+</script>

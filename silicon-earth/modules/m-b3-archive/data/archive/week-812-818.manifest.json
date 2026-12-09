@@ -1,0 +1,17 @@
+{
+  "bytes": 3345,
+  "count": 8,
+  "created_at_utc": "2026-12-04T16:43:42Z",
+  "created_day": 818,
+  "display_name": "第812–818天",
+  "name": "week-812-818",
+  "schema": 1,
+  "sha256": "42cde6c016b57993ca29d919e97edf4102fa4edbbb226f59720de041d61326e8",
+  "source": "events days 812-818",
+  "source_meta": {
+    "day_from": 812,
+    "day_to": 818,
+    "kind": "events",
+    "path": "events.jsonl"
+  }
+}

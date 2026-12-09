@@ -1,0 +1,14 @@
+turbo_sigma_scheduler.py:9 TURBO_SHIFT = 1.15
+turbo_sigma_scheduler.py:10 VAE_SCALE = 8
+turbo_sigma_scheduler.py:12 PIXEL_ALIGNMENT = VAE_SCALE * DIT_PATCH_SIZE
+turbo_sigma_scheduler.py:24     height = int(samples.shape[-2]) * VAE_SCALE
+turbo_sigma_scheduler.py:25     width = int(samples.shape[-1]) * VAE_SCALE
+turbo_sigma_scheduler.py:40             "Krea 2 Turbo checkpoint."
+turbo_sigma_scheduler.py:44     shift = float(model_sampling.shift)
+turbo_sigma_scheduler.py:45     if not math.isclose(shift, TURBO_SHIFT, rel_tol=0.0, abs_tol=1e-7):
+turbo_sigma_scheduler.py:47             f"Krea 2 Turbo requires the fixed timestep shift {TURBO_SHIFT}; "
+turbo_sigma_scheduler.py:48             f"the connected MODEL currently uses {shift}. Remove the conflicting "
+turbo_sigma_scheduler.py:49             "model-sampling shift node."
+turbo_sigma_scheduler.py:59     exp_shift = math.exp(TURBO_SHIFT)
+turbo_sigma_scheduler.py:60     sigmas = (exp_shift * timesteps) / (1.0 + (exp_shift - 1.0) * timesteps)
+turbo_sigma_scheduler.py:112         "shift is fixed; the RAW checkpoint uses a resolution-dependent rule."

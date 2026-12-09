@@ -1,0 +1,11 @@
+{
+ "id": "SM-MV-STONE-V8-AUDIT",
+ "rc": 1,
+ "seconds": 0.8,
+ "ok": false,
+ "deliverable": "cph4/fleet/out/mv/stone-v8-audit.json",
+ "deliverable_found": false,
+ "finished_at": "2026-12-04T23:32:41",
+ "log": "cph4\\fleet\\selfmedia\\logs\\SM-MV-STONE-V8-AUDIT.log",
+ "tail": "Traceback (most recent call last):\n  File \"K:\\Fluxgroup\\FluxGroup\\Tools\\mv_shot_audit.py\", line 155, in <module>\n    main()\n    ~~~~^^\n  File \"K:\\Fluxgroup\\FluxGroup\\Tools\\mv_shot_audit.py\", line 50, in main\n    import mv_full_shots as M\nModuleNotFoundError: No module named 'mv_full_shots'"
+}

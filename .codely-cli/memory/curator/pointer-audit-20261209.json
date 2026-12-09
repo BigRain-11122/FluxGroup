@@ -1,0 +1,982 @@
+{
+ "files": {
+  "proj-memory": {
+   "file": "D:\\FluxGroup\\.codely-cli\\memory.md",
+   "bytes": 243938,
+   "lines": 366,
+   "entries": 282,
+   "ptr_ok": 139,
+   "ptr_missing": 133,
+   "missing": [
+    {
+     "line": 16,
+     "token": "topics/silicon-world-canon-20261203.md",
+     "head": "- [2026-12-03 18:52:42] 归档索引 ①硅基旧线归档（151 条 three.js/CityWeb/体素/proto）*"
+    },
+    {
+     "line": 18,
+     "token": "topics/art-craft-pixar-dudu-20261130-1203.md",
+     "head": "- [2026-12-03 18:52:42] 归档索引 ②`topics/art-craft-pixar-dudu-20261130-12"
+    },
+    {
+     "line": 18,
+     "token": "topics/xidudu-cognition-20261203.md",
+     "head": "- [2026-12-03 18:52:42] 归档索引 ②`topics/art-craft-pixar-dudu-20261130-12"
+    },
+    {
+     "line": 20,
+     "token": "topics/tool-pitfalls-bma-20261127-1203.md",
+     "head": "- [2026-12-03 18:52:42] 归档索引 ③`topics/tool-pitfalls-bma-20261127-1203."
+    },
+    {
+     "line": 20,
+     "token": "topics/tool-pitfalls.md",
+     "head": "- [2026-12-03 18:52:42] 归档索引 ③`topics/tool-pitfalls-bma-20261127-1203."
+    },
+    {
+     "line": 22,
+     "token": "topics/fleet-repo-governance-20261130-1203.md",
+     "head": "- [2026-12-03 18:52:42] 归档索引 ④`topics/fleet-repo-governance-20261130-1"
+    },
+    {
+     "line": 24,
+     "token": "HANDOFF.md",
+     "head": "- [2026-12-03 18:52:42] 必读顺序：硅基世界=`topics/silicon-world-canon-20261203"
+    },
+    {
+     "line": 27,
+     "token": "GimmeAll/Tools/pv/storyboard/RESHOOT-PLAYBOOK-v1.md",
+     "head": "- [2026-12-03 23:32:46] [重拍手册·2026-12-03] `GimmeAll/Tools/pv/storyboar"
+    },
+    {
+     "line": 28,
+     "token": "STORYBOARD-PV-v3.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "design/{characters,props,scene}/README.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "ERRORS-CANON-v1.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "PROMPTS-KF-ACT2-v2.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "py Tools/pv/pv_status.py",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "I2V-ACT2-v3.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "I2V-ACT3-v1.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "py Tools/pv/pointer_check.py",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "CEO-REQUIREMENTS-PV-v1.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "SCRIPT-PV-v3.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "RETRO-20261204-selfdrive.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "PROMPTS-KF-ACT3-v2.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 28,
+     "token": "SELFCHECK-KF-v1.md",
+     "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
+    },
+    {
+     "line": 29,
+     "token": "Temp/codely_open_scene.txt",
+     "head": "- [2026-12-04 11:18:43] [2026-12-04] 驾驭「已开着的」团结编辑器（工程被交互编辑器占着时批处理必死：Fa"
+    },
+    {
+     "line": 29,
+     "token": "%LOCALAPPDATA%\\Tuanjie\\Editor\\Editor.log",
+     "head": "- [2026-12-04 11:18:43] [2026-12-04] 驾驭「已开着的」团结编辑器（工程被交互编辑器占着时批处理必死：Fa"
+    },
+    {
+     "line": 36,
+     "token": "round-20261206-0502.md",
+     "head": "- [2026-12-06 05:08:34] [2026-12-06 05:08] 证据件数对账口径与定位法（三数法 125/128/13"
+    },
+    {
+     "line": 41,
+     "token": "topics/pv-master-ref-drift-20261207.md",
+     "head": "- [2026-12-07 23:09:56] PV 关键帧审查判例库 §一~§十，全文=`topics/pv-master-ref-dri"
+    },
+    {
+     "line": 47,
+     "token": "g:///节点名?dep",
+     "head": "- [2026-12-08 18:17:00] [2026-12-08] SD Designer 材质节点用法与规则（实证）：.sbs 是纯"
+    },
+    {
+     "line": 55,
+     "token": "D:\\game",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 55,
+     "token": "D:\\FleetWorker",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 55,
+     "token": "D:\\FluxGroup-Offload",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 55,
+     "token": "D:\\AI",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 55,
+     "token": "C:\\Users\\sjs20\\Desktop\\.fluxgroup-state-wt",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 55,
+     "token": "D:\\test",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 55,
+     "token": "D:\\FleetBackup-20261020",
+     "head": "- [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处"
+    },
+    {
+     "line": 57,
+     "token": "cph4/fleet/ART-IMPL-OWNER-20261127.md",
+     "head": "- [2026-12-02 11:39:20] [2026-12-02] 小钢炮职责口径（CEO 纠偏）与 UGC 工具现状：CEO 原话「"
+    },
+    {
+     "line": 72,
+     "token": "cph4/fleet/NESTED-REPOS-v1.md §〇",
+     "head": "- [2026-12-03 16:26:44] 2026-12-03 远程仓清理定案（CEO 令「以前的仓库都移除了，免得引起误解」）：**"
+    },
+    {
+     "line": 72,
+     "token": "D:\\FluxGroup-store\\backups\\git-mirrors\\",
+     "head": "- [2026-12-03 16:26:44] 2026-12-03 远程仓清理定案（CEO 令「以前的仓库都移除了，免得引起误解」）：**"
+    },
+    {
+     "line": 72,
+     "token": "LINES-v1.json",
+     "head": "- [2026-12-03 16:26:44] 2026-12-03 远程仓清理定案（CEO 令「以前的仓库都移除了，免得引起误解」）：**"
+    },
+    {
+     "line": 74,
+     "token": "D:\\FluxGroup\\FamilyBuild_CAR",
+     "head": "- [2026-12-03 18:28:11] [2026-12-03 18:3x] 吸嘟嘟正本唯一律（CEO 原话「GimmeAll 是正"
+    },
+    {
+     "line": 76,
+     "token": "tools/review.py",
+     "head": "- [2026-12-03 20:15:02] [2026-12-03 20:1x 复核] 硅基世界现状（git 实况）：分支 `silic"
+    },
+    {
+     "line": 84,
+     "token": "src/census/llm_fill.py",
+     "head": "- [2026-12-03 20:23:31] [2026-12-03] 硅基世界·居民本地模型生成已交本机模型接手：准则=`silicon"
+    },
+    {
+     "line": 84,
+     "token": "data/voices/faction-nodes.jsonl",
+     "head": "- [2026-12-03 20:23:31] [2026-12-03] 硅基世界·居民本地模型生成已交本机模型接手：准则=`silicon"
+    },
+    {
+     "line": 85,
+     "token": "verify_region_view.py",
+     "head": "- [2026-12-03 22:36:12] [2026-12-03 CEO 令] **本机（公司生产力机）=硅基世界引擎块主责机器 + "
+    },
+    {
+     "line": 85,
+     "token": "_Core/Scenes/Editor/Packages/ProjectSettings",
+     "head": "- [2026-12-03 22:36:12] [2026-12-03 CEO 令] **本机（公司生产力机）=硅基世界引擎块主责机器 + "
+    },
+    {
+     "line": 85,
+     "token": "engine/OWNERS.json",
+     "head": "- [2026-12-03 22:36:12] [2026-12-03 CEO 令] **本机（公司生产力机）=硅基世界引擎块主责机器 + "
+    },
+    {
+     "line": 85,
+     "token": "tools/engine_guard.py",
+     "head": "- [2026-12-03 22:36:12] [2026-12-03 CEO 令] **本机（公司生产力机）=硅基世界引擎块主责机器 + "
+    },
+    {
+     "line": 86,
+     "token": "_Core/Scenes/Editor/Packages/ProjectSettings/OWNERS.json",
+     "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
+    },
+    {
+     "line": 86,
+     "token": "engine/Build/Windows/SiliconEarth.exe",
+     "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
+    },
+    {
+     "line": 86,
+     "token": "modules/m-a4-engine/project-t19",
+     "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
+    },
+    {
+     "line": 86,
+     "token": "engine/ENGINE-BASE-v1.md",
+     "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
+    },
+    {
+     "line": 86,
+     "token": "engine/SiliconEarth/modules/m-a4-engine/docs/verify_region_view.py",
+     "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
+    },
+    {
+     "line": 86,
+     "token": "python engine/SiliconEarth/modules/m-a4-engine/docs/engine_base_check.py",
+     "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
+    },
+    {
+     "line": 87,
+     "token": "topics/silicon-earth-exec-archive-20261209.md",
+     "head": "- [2026-12-03 22:54:55] UGC 开放世界元宇宙架构（D18，全文=`topics/silicon-earth-exe"
+    },
+    {
+     "line": 87,
+     "token": "CONTRACTS/ugc-package.schema.json",
+     "head": "- [2026-12-03 22:54:55] UGC 开放世界元宇宙架构（D18，全文=`topics/silicon-earth-exe"
+    },
+    {
+     "line": 88,
+     "token": "D:\\FluxGroup-store\\worktrees\\gimmeAll-gameplay",
+     "head": "- [2026-12-03 23:03:57] [2026-12-03 23:0x] 吸嘟嘟 W1 落 main（48d161b5 席位化 "
+    },
+    {
+     "line": 89,
+     "token": "tests/test_agent_core.py",
+     "head": "- [2026-12-03 23:10:10] [2026-12-03 CEO 令「单独科学推进居民智能，不仅生成居民，要做智能体设计与底层"
+    },
+    {
+     "line": 89,
+     "token": "src/cognition/agent_core.py",
+     "head": "- [2026-12-03 23:10:10] [2026-12-03 CEO 令「单独科学推进居民智能，不仅生成居民，要做智能体设计与底层"
+    },
+    {
+     "line": 90,
+     "token": "REPORTS/AGENT-EVAL.json",
+     "head": "- [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够…让他们能不依赖算力，靠系统什么的就能自己有智"
+    },
+    {
+     "line": 90,
+     "token": "tools/agent_eval_report.py",
+     "head": "- [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够…让他们能不依赖算力，靠系统什么的就能自己有智"
+    },
+    {
+     "line": 90,
+     "token": "spec/faction-profiles.json",
+     "head": "- [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够…让他们能不依赖算力，靠系统什么的就能自己有智"
+    },
+    {
+     "line": 90,
+     "token": "engine/SiliconEarth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md",
+     "head": "- [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够…让他们能不依赖算力，靠系统什么的就能自己有智"
+    },
+    {
+     "line": 92,
+     "token": "src/cognition/memory_sys.py",
+     "head": "- [2026-12-03 23:42:02] [2026-12-03 CEO 北极星令「逐步实现迄今为止最强大的离线游戏人工智能模拟…好好"
+    },
+    {
+     "line": 94,
+     "token": "intent-conversions.jsonl",
+     "head": "- [2026-12-03 23:58:12] [2026-12-03 CEO 令「所有的路径什么的你自己去搞定，不要顾及我以前的老旧命令」"
+    },
+    {
+     "line": 95,
+     "token": "engine/SiliconEarth/modules/m-p1-resident/src/cognition/opportunities.py",
+     "head": "- [2026-12-04 00:14:05] [2026-12-03 CEO 令「哪怕只有玩家一个真人也能和居民智能体一直玩下去…也要顾及"
+    },
+    {
+     "line": 96,
+     "token": "opportunities.py",
+     "head": "- [2026-12-04 00:18:10] [2026-12-04 CEO 令「一定要解决以前那些开放世界、元宇宙、UGC 游戏的痛点」"
+    },
+    {
+     "line": 96,
+     "token": "create --json REPORTS/CREATIVE-OPPORTUNITIES.json",
+     "head": "- [2026-12-04 00:18:10] [2026-12-04 CEO 令「一定要解决以前那些开放世界、元宇宙、UGC 游戏的痛点」"
+    },
+    {
+     "line": 99,
+     "token": "tools/intake_watch.py",
+     "head": "- [2026-12-04 00:31:29] 远端 UGC 产线接入 + 每日瞭望（全文=`topics/silicon-earth-ex"
+    },
+    {
+     "line": 99,
+     "token": "git archive -o file.tar",
+     "head": "- [2026-12-04 00:31:29] 远端 UGC 产线接入 + 每日瞭望（全文=`topics/silicon-earth-ex"
+    },
+    {
+     "line": 100,
+     "token": "tools/cognition_sync.py",
+     "head": "- [2026-12-04 08:50:03] 认知同步器 + 开工纪律（全文=`topics/silicon-earth-exec-arc"
+    },
+    {
+     "line": 102,
+     "token": "wave_integrate.py",
+     "head": "- [2026-12-04 11:11:54] [2026-12-04 全速波次·第一波收口] 四件全部合入主树（silicon-earth"
+    },
+    {
+     "line": 104,
+     "token": "CodelyCapture.cs",
+     "head": "- [2026-12-04 11:51:29] [2026-12-04 11:50 在飞] 首页液态玻璃验收轮状态：预设「改后」已写进 `L"
+    },
+    {
+     "line": 104,
+     "token": "CodelySceneOpener.cs",
+     "head": "- [2026-12-04 11:51:29] [2026-12-04 11:50 在飞] 首页液态玻璃验收轮状态：预设「改后」已写进 `L"
+    },
+    {
+     "line": 110,
+     "token": "world/README.md",
+     "head": "- [2026-12-04 13:09:05] [2026-12-04] UGC 三分支拓扑与本仓落库形态（已对齐）：`codex/ugc-"
+    },
+    {
+     "line": 110,
+     "token": "node test/run-tests.mjs",
+     "head": "- [2026-12-04 13:09:05] [2026-12-04] UGC 三分支拓扑与本仓落库形态（已对齐）：`codex/ugc-"
+    },
+    {
+     "line": 110,
+     "token": "ugc/INTAKE.md",
+     "head": "- [2026-12-04 13:09:05] [2026-12-04] UGC 三分支拓扑与本仓落库形态（已对齐）：`codex/ugc-"
+    },
+    {
+     "line": 110,
+     "token": "engine/SiliconEarth/modules/m-a1-tile/data/voxel/tile12m-hd/",
+     "head": "- [2026-12-04 13:09:05] [2026-12-04] UGC 三分支拓扑与本仓落库形态（已对齐）：`codex/ugc-"
+    },
+    {
+     "line": 112,
+     "token": "python tools/lanes.py",
+     "head": "- [2026-12-04 13:31:33] 车道制（CEO「各司其职不要互相冲突」，全文=`topics/silicon-earth-e"
+    },
+    {
+     "line": 113,
+     "token": "LayoutElement.preferredWidth/Height",
+     "head": "- [2026-12-04 13:34:40] 2026-12-04 uGUI 排版组三个实锚坑（吸嘟嘟登录页重做时踩到，跨项目复用）：①`"
+    },
+    {
+     "line": 122,
+     "token": "data/voices/resident-voices.jsonl",
+     "head": "- [2026-12-05 00:19:59] [2026-12-05] 居民生产已落到「规则补人 + 本地 4B 填台词」两半（正身：en"
+    },
+    {
+     "line": 122,
+     "token": "manifest-residents-latest.json",
+     "head": "- [2026-12-05 00:19:59] [2026-12-05] 居民生产已落到「规则补人 + 本地 4B 填台词」两半（正身：en"
+    },
+    {
+     "line": 122,
+     "token": "tests/test_wave3_factions.py",
+     "head": "- [2026-12-05 00:19:59] [2026-12-05] 居民生产已落到「规则补人 + 本地 4B 填台词」两半（正身：en"
+    },
+    {
+     "line": 125,
+     "token": "Logs/gates/",
+     "head": "- [2026-12-05 07:07:12] 吸嘟嘟 W8.2「切片测试归属表」2026-12-05 落地（0976e6ba/d32c57"
+    },
+    {
+     "line": 125,
+     "token": "modules.v2.json",
+     "head": "- [2026-12-05 07:07:12] 吸嘟嘟 W8.2「切片测试归属表」2026-12-05 落地（0976e6ba/d32c57"
+    },
+    {
+     "line": 126,
+     "token": "PANEL-VERDICT.md",
+     "head": "- [2026-12-05 10:54:13] [2026-12-05 11:0x] 吸嘟嘟 PV：9 席评审团机制已跑通（9 席全 REV"
+    },
+    {
+     "line": 128,
+     "token": "build/02_clip/x.mp4",
+     "head": "- [2026-12-05 12:53:27] [2026-12-05] 吸嘟嘟 PV 产线两条可复用坑（12:52 轮实踩）：①`norm"
+    },
+    {
+     "line": 131,
+     "token": "_hd24e.mp4",
+     "head": "- [2026-12-05 14:45:02] [2026-12-05 14:4x] PV 出片链工具坑（吸嘟嘟，跨会话复用）：①`norm"
+    },
+    {
+     "line": 131,
+     "token": "build/10_4k/v9e/PV_v9e_MASTER_4K24.mp4",
+     "head": "- [2026-12-05 14:45:02] [2026-12-05 14:4x] PV 出片链工具坑（吸嘟嘟，跨会话复用）：①`norm"
+    },
+    {
+     "line": 135,
+     "token": "C:\\Users\\sjs20\\Desktop\\PV成片_v9f",
+     "head": "- [2026-12-06 00:15:29] 吸嘟嘟 PV 插帧/封装三坑（2026-12-05 v9f 实锚，跨项目复用）：①分段 `m"
+    },
+    {
+     "line": 152,
+     "token": "App/SceneContract.cs",
+     "head": "- [2026-12-07 00:34:31] 吸嘟嘟玩法线 GP-14 收口（2026-12-07，main `1a86661c`）：根因"
+    },
+    {
+     "line": 168,
+     "token": "Assets/VoxelForge/Baked/workshop_manifest.json",
+     "head": "- [2026-12-07 19:58:35] [2026-12-07] 体素生产管线（silicon-earth/engine Voxel"
+    },
+    {
+     "line": 175,
+     "token": "C:\\Tools\\blender-5.2.2-bak",
+     "head": "- [2026-12-08 11:11:06] [2026-12-08] 本机 Blender 已双装升级到 5.3.0：①PATH 上的便"
+    },
+    {
+     "line": 175,
+     "token": "C:\\Program",
+     "head": "- [2026-12-08 11:11:06] [2026-12-08] 本机 Blender 已双装升级到 5.3.0：①PATH 上的便"
+    },
+    {
+     "line": 177,
+     "token": "ProjectVersion.txt",
+     "head": "- [2026-12-08 12:24:00] [2026-12-08] 【现行最高方向令·覆盖全部体素/旧引擎条目】CEO 方向令：停止体"
+    },
+    {
+     "line": 182,
+     "token": "asset_import_list.tsv",
+     "head": "- [2026-12-08 13:30:22] [2026-12-08] [批量导入判例·已完成·1208 素材→硅基 engine] 61"
+    },
+    {
+     "line": 188,
+     "token": "D:\\FluxGroup\\silicon-earth\\engine。①描边",
+     "head": "- [2026-12-08 16:09:05] [2026-12-08] 【SiliconToon 第二轮·水体+MMO 对标·全景指针】工"
+    },
+    {
+     "line": 196,
+     "token": "topics/cartoon-terrain-pbr-20261208.md",
+     "head": "- [2026-12-08 22:50:18] 卡通地表 PBR 工艺判例（三席群审+终审四轮，全文=`topics/cartoon-ter"
+    },
+    {
+     "line": 212,
+     "token": "PROMPTS-KF-REBURN-20261208-v39.md",
+     "head": "- [2026-12-09 00:25:34] [2026-12-09 00:3x 吸嘟嘟 PV 勘误·嘟嘟两版] 全片正版嘟嘟＝`DUDU"
+    },
+    {
+     "line": 212,
+     "token": "DUDU-GIRL-head-ref.jpg",
+     "head": "- [2026-12-09 00:25:34] [2026-12-09 00:3x 吸嘟嘟 PV 勘误·嘟嘟两版] 全片正版嘟嘟＝`DUDU"
+    },
+    {
+     "line": 218,
+     "token": "C:\\Users\\sjs20\\Desktop\\吸嘟嘟\\PV验收_20261207\\pv10\\：PV_v10e_1080p60.mp4",
+     "head": "- [2026-12-09 01:00:18] [2026-12-09 01:1x 吸嘟嘟 PV v10e 本地最终粗稿] 产物在 C:\\U"
+    },
+    {
+     "line": 221,
+     "token": "engine\\SiliconEarth\\DESIGN\\adr\\",
+     "head": "- [2026-12-09 01:24:25] [2026-12-09 01:2x] 硅基世界 ADR+三处留痕闸落地（夜间硬化，只文档+纯"
+    },
+    {
+     "line": 221,
+     "token": "engine\\Tools\\trace_gate.py",
+     "head": "- [2026-12-09 01:24:25] [2026-12-09 01:2x] 硅基世界 ADR+三处留痕闸落地（夜间硬化，只文档+纯"
+    },
+    {
+     "line": 225,
+     "token": "gen-topic-index.py",
+     "head": "- [2026-12-09 11:20] 【记忆面现状与治理口径】四层：注入面=全局 CODELY.md（约 9KB）+ 项目 CODELY"
+    },
+    {
+     "line": 225,
+     "token": "py .codely-cli/memory/curator/pointer-audit-20261209.py",
+     "head": "- [2026-12-09 11:20] 【记忆面现状与治理口径】四层：注入面=全局 CODELY.md（约 9KB）+ 项目 CODELY"
+    },
+    {
+     "line": 226,
+     "token": "GimmeAll/docs/architecture/LIQUID-GLASS-v1.md",
+     "head": "- [2026-12-09 11:20] 吸嘟嘟液态玻璃 GUI 工艺已归 L2：全文（v1→v2→卡通液态→v3 批次、委员会五席决议/R"
+    },
+    {
+     "line": 226,
+     "token": "D:\\FluxGroup\\build\\qa\\glass\\",
+     "head": "- [2026-12-09 11:20] 吸嘟嘟液态玻璃 GUI 工艺已归 L2：全文（v1→v2→卡通液态→v3 批次、委员会五席决议/R"
+    },
+    {
+     "line": 239,
+     "token": "e:///",
+     "head": "- [2026-12-03 17:57:16] [2026-12-03] CEO 令（原话「你每次生成完毕后给我看啊」·吸嘟嘟 PV/美术线"
+    },
+    {
+     "line": 241,
+     "token": "login_x.jpg",
+     "head": "- [2026-12-03 17:26:28] [2026-12-03 吸嘟嘟·CEO 怒斥] **不要把简单事做成管线**（原话「不就是弄"
+    },
+    {
+     "line": 241,
+     "token": "login_x.png",
+     "head": "- [2026-12-03 17:26:28] [2026-12-03 吸嘟嘟·CEO 怒斥] **不要把简单事做成管线**（原话「不就是弄"
+    },
+    {
+     "line": 245,
+     "token": "STAGE1-CHARACTERS.md",
+     "head": "- [2026-12-02 18:24:48] [2026-12-02] 制作必须阶段串行，禁跳步（CEO 原话「按照规划的工作流走，不要一"
+    },
+    {
+     "line": 245,
+     "token": "STAGE0-REVIEW.md",
+     "head": "- [2026-12-02 18:24:48] [2026-12-02] 制作必须阶段串行，禁跳步（CEO 原话「按照规划的工作流走，不要一"
+    },
+    {
+     "line": 249,
+     "token": "D:\\Personal\\AI",
+     "head": "- [2026-12-02 15:48:54] 2026-12-02 事故：把「目录联接（junction）」判成「重复副本」，roboco"
+    },
+    {
+     "line": 249,
+     "token": "D:\\Personal\\FluxGroup-Offload",
+     "head": "- [2026-12-02 15:48:54] 2026-12-02 事故：把「目录联接（junction）」判成「重复副本」，roboco"
+    },
+    {
+     "line": 283,
+     "token": "tools/check_state.py",
+     "head": "- [2026-12-03 20:08:15] [2026-12-03 硅基世界交付门实弹] `agent_ops guard` 把**领取"
+    },
+    {
+     "line": 283,
+     "token": "deliver.py",
+     "head": "- [2026-12-03 20:08:15] [2026-12-03 硅基世界交付门实弹] `agent_ops guard` 把**领取"
+    },
+    {
+     "line": 285,
+     "token": "weekend-hidden.vbs",
+     "head": "- [2026-12-03 23:01:14] [2026-12-03 自动线实例堆积判例] `weekend-hidden.vbs` 用 "
+    },
+    {
+     "line": 287,
+     "token": "D:\\FluxGroup\\build\\qa\\glass\\committee\\",
+     "head": "- [2026-12-04 00:31:02] [2026-12-04] CEO 令「这些你需要建立游戏委员会，列各种专家席位去评估，不要等"
+    },
+    {
+     "line": 293,
+     "token": "python tools/wave_integrate.py [--full] feat/a feat/b",
+     "head": "- [2026-12-04 10:45:15] [2026-12-04 CEO 斥「太慢，你为什么总是这么慢，我要你全力高强度高效率的科学推"
+    },
+    {
+     "line": 296,
+     "token": "GimmeAll/Tools/pv/local_vision_check.py",
+     "head": "- [2026-12-04 11:10:12] [2026-12-04] CEO 令（原话「看图什么的你可以下一个好用的本地多模态模型去识别"
+    },
+    {
+     "line": 297,
+     "token": "Home.unity",
+     "head": "- [2026-12-04 11:18:43] [2026-12-04] CEO 工作方式切换（原话「你停止出包，和我开始调试，先打开登录场"
+    },
+    {
+     "line": 304,
+     "token": "python Tools/gate_run.py --all --run",
+     "head": "- [2026-12-04 12:40:58] [2026-12-04] 【文件搬家后必跑全闸差集】按路径写死判据的文本闸会随搬迁静默失效或"
+    },
+    {
+     "line": 305,
+     "token": ".state/STOP",
+     "head": "- [2026-12-04 13:09:12] [2026-12-04] 勘正 12-04 08:43 条「世界停摆 8.5h」的机制段并给"
+    },
+    {
+     "line": 313,
+     "token": "MetaStore.ItemCount/LevelClearedOnce",
+     "head": "- [2026-12-05 00:06:43] [2026-12-04] 【低层切片只读 Core 契约】做旅行车陈列（F2.Progres"
+    },
+    {
+     "line": 314,
+     "token": "gameplay-audit-v1.json",
+     "head": "- [2026-12-05 00:06:43] [2026-12-04] 【派单行会与台账漂移：先核 status/done_at 再动手】"
+    },
+    {
+     "line": 320,
+     "token": "tools/setup.py",
+     "head": "- [2026-12-05 01:03:28] [2026-12-05] 两条机队/仓库判例（周末波次实测）：①**陈旧分支会真实阻塞合并，"
+    },
+    {
+     "line": 321,
+     "token": "data/people.json",
+     "head": "- [2026-12-05 02:03:28] [2026-12-05] 周末收口抓到的三类\"绿里藏红\"，跨项目复用：①**源/派生分离必须"
+    },
+    {
+     "line": 321,
+     "token": "data/regions/R0x.json",
+     "head": "- [2026-12-05 02:03:28] [2026-12-05] 周末收口抓到的三类\"绿里藏红\"，跨项目复用：①**源/派生分离必须"
+    },
+    {
+     "line": 327,
+     "token": "cv2.imwrite/imread",
+     "head": "- [2026-12-05 16:02:36] [2026-12-05 16:0x] 16:9→9:16 竖屏主版三个工具坑（PV B-4 "
+    },
+    {
+     "line": 328,
+     "token": "PANEL-VERDICT-ROUND2.md",
+     "head": "- [2026-12-05 17:39:04] [2026-12-05 17:3x] 吸嘟嘟 PV 调色 P0-2「暖度漂移」判据三坑（ga"
+    },
+    {
+     "line": 339,
+     "token": ".meta",
+     "head": "- [2026-12-06 16:33:26] [2026-12-06 吸嘟嘟] Unity/团结工作树卫生坑（当天实踩）：任何一次窗口或批"
+    },
+    {
+     "line": 339,
+     "token": "ProjectSettings.asset",
+     "head": "- [2026-12-06 16:33:26] [2026-12-06 吸嘟嘟] Unity/团结工作树卫生坑（当天实踩）：任何一次窗口或批"
+    },
+    {
+     "line": 345,
+     "token": ".genN.jsonl",
+     "head": "- [2026-12-07 23:40:12] 【自伤事故·已恢复】往已有文件追加内容用 `write_file` 会整文件覆盖——2026"
+    },
+    {
+     "line": 347,
+     "token": "asset_catalog.md",
+     "head": "- [2026-12-08 14:43:42] [2026-12-08] 【长期原则·用户决定】「不用的就移除」——判定为弃用/用不上的资产"
+    },
+    {
+     "line": 355,
+     "token": "git push git@github.com:owner/repo",
+     "head": "- [2026-12-08 18:16:19] [2026-12-08] 【把大 Git 仓抽成干净子仓+搬大目录的三条快法/坑】①人为从 "
+    },
+    {
+     "line": 356,
+     "token": "Tools/pv/pv_lint.py shot",
+     "head": "- [2026-12-08 18:21:55] [2026-12-09 吸嘟嘟 PV·CEO 复盘令] CEO「我以前给你说了很多命令和修改"
+    }
+   ],
+   "retired_marked_lines": [
+    5,
+    9,
+    86,
+    88,
+    251,
+    290,
+    305
+   ]
+  },
+  "proj-CODELY": {
+   "file": "D:\\FluxGroup\\CODELY.md",
+   "bytes": 33635,
+   "lines": 59,
+   "entries": 44,
+   "ptr_ok": 14,
+   "ptr_missing": 18,
+   "missing": [
+    {
+     "line": 9,
+     "token": "~/Library/Application Support/com.apple.wallpaper/aerials",
+     "head": "- [2026-11-20] **视觉参照要留，剪辑类不用**（原话「不行，我还是需要苹果系统的设计效果 我是美工」＋「剪辑 音色库等 不用"
+    },
+    {
+     "line": 40,
+     "token": "engine\\Assets\\_Reference\\MK-Toon\\MKToon\\Shader\\URP\\",
+     "head": "- [2026-12-08] 【卡通渲染 shader 定案】用户令「我现在的卡通渲染shader 你选一个出来 好好科学判断」→ 正式选用"
+    },
+    {
+     "line": 40,
+     "token": "engine\\Assets\\_Reference\\MK-Toon\\MKToon\\Shader\\Lib\\",
+     "head": "- [2026-12-08] 【卡通渲染 shader 定案】用户令「我现在的卡通渲染shader 你选一个出来 好好科学判断」→ 正式选用"
+    },
+    {
+     "line": 41,
+     "token": "Cozy Weather Sphere.prefab",
+     "head": "- [2026-12-08] 【COZY 卡通天气包落地 URP】`MISC-049`=COZY Stylized Weather 3 v3"
+    },
+    {
+     "line": 41,
+     "token": ".cs.meta",
+     "head": "- [2026-12-08] 【COZY 卡通天气包落地 URP】`MISC-049`=COZY Stylized Weather 3 v3"
+    },
+    {
+     "line": 42,
+     "token": "engine\\Assets\\SiliconToon\\ARCHITECTURE.md",
+     "head": "- [2026-12-08] 【硅基世界自研卡通 PBR + 天气系统】用户令「参考他写一套自己的、比他更好的、卡通 PBR 风格化、简单版"
+    },
+    {
+     "line": 42,
+     "token": "check_ip_originality.py",
+     "head": "- [2026-12-08] 【硅基世界自研卡通 PBR + 天气系统】用户令「参考他写一套自己的、比他更好的、卡通 PBR 风格化、简单版"
+    },
+    {
+     "line": 42,
+     "token": "ShaderUtil.ShaderHasError/GetShaderMessages",
+     "head": "- [2026-12-08] 【硅基世界自研卡通 PBR + 天气系统】用户令「参考他写一套自己的、比他更好的、卡通 PBR 风格化、简单版"
+    },
+    {
+     "line": 42,
+     "token": "CommonMaterial.hlsl",
+     "head": "- [2026-12-08] 【硅基世界自研卡通 PBR + 天气系统】用户令「参考他写一套自己的、比他更好的、卡通 PBR 风格化、简单版"
+    },
+    {
+     "line": 48,
+     "token": "state/",
+     "head": "- [2026-11-07 00:26:02] [2026-11-07 00:3x] CEO 需求总账 v1 已立并可自动核验（CEO「纵览"
+    },
+    {
+     "line": 51,
+     "token": "blocker_loop.py",
+     "head": "- [2026-11-07 立 · 2026-11-20 压缩] 堵/坏/卡点闭环 16 类：正身=`BLOCKER-TAXONOMY-v1"
+    },
+    {
+     "line": 51,
+     "token": "state/blocker-ledger.jsonl",
+     "head": "- [2026-11-07 立 · 2026-11-20 压缩] 堵/坏/卡点闭环 16 类：正身=`BLOCKER-TAXONOMY-v1"
+    },
+    {
+     "line": 51,
+     "token": "BLOCKER-TAXONOMY-v1.json",
+     "head": "- [2026-11-07 立 · 2026-11-20 压缩] 堵/坏/卡点闭环 16 类：正身=`BLOCKER-TAXONOMY-v1"
+    },
+    {
+     "line": 52,
+     "token": "MODEL-COMPUTE.json",
+     "head": "- [2026-11-11 14:24:20] 两条机队级定案（CEO 连续三令）：①**机器完全自驱**（原话「机器没活自己找，自己全链路"
+    },
+    {
+     "line": 52,
+     "token": "TAXONOMY-v1.json",
+     "head": "- [2026-11-11 14:24:20] 两条机队级定案（CEO 连续三令）：①**机器完全自驱**（原话「机器没活自己找，自己全链路"
+    },
+    {
+     "line": 52,
+     "token": "work_matrix.py",
+     "head": "- [2026-11-11 14:24:20] 两条机队级定案（CEO 连续三令）：①**机器完全自驱**（原话「机器没活自己找，自己全链路"
+    },
+    {
+     "line": 52,
+     "token": "station_drive.py",
+     "head": "- [2026-11-11 14:24:20] 两条机队级定案（CEO 连续三令）：①**机器完全自驱**（原话「机器没活自己找，自己全链路"
+    },
+    {
+     "line": 52,
+     "token": "AUTONOMY-V3.md",
+     "head": "- [2026-11-11 14:24:20] 两条机队级定案（CEO 连续三令）：①**机器完全自驱**（原话「机器没活自己找，自己全链路"
+    }
+   ],
+   "retired_marked_lines": []
+  },
+  "glob-CODELY": {
+   "file": "C:\\Users\\sjs20\\.codely-cli\\CODELY.md",
+   "bytes": 9280,
+   "lines": 41,
+   "entries": 31,
+   "ptr_ok": 6,
+   "ptr_missing": 2,
+   "missing": [
+    {
+     "line": 12,
+     "token": "e:///",
+     "head": "- [2026-10-08 14:22:39] 交付地址直给裁决（原话「找不到 以后直接给我地址」）：一切交付件在汇报正文给完整本地绝对路径"
+    },
+    {
+     "line": 23,
+     "token": ".codely-cli\\machine-state.ps1 -Mode pause",
+     "head": "- [2026-10-06 23:1x] CEO 用机让路律（机队最高机制）：本机会话听到原话「我要打游戏」/「我要工作」=立即进程内执行仓"
+    }
+   ],
+   "retired_marked_lines": []
+  },
+  "glob-memory": {
+   "file": "C:\\Users\\sjs20\\.codely-cli\\memory.md",
+   "bytes": 19614,
+   "lines": 32,
+   "entries": 21,
+   "ptr_ok": 3,
+   "ptr_missing": 3,
+   "missing": [
+    {
+     "line": 11,
+     "token": "e:///C:/完整/路径/文件名",
+     "head": "- [2026-11-26 12:58:49] [2026-11-26] CEO 交付地址硬令（原话「我说你能不能以后给我完整地址 我点一下"
+    },
+    {
+     "line": 18,
+     "token": "Time.frameCount/Time.time",
+     "head": "- [2026-12-04 00:00:32] [2026-12-04 01:0x] 【勘正 12-03 23:51 那条】Unity/团结"
+    },
+    {
+     "line": 32,
+     "token": "-filter_complex FC -map [mix] a.wav -map [evs] b.wav",
+     "head": "- [2026-12-05 17:07:31] [2026-12-05] ffmpeg 两条 API 事实（跨项目）：①`pan` 滤镜表达"
+    }
+   ],
+   "retired_marked_lines": [
+    12,
+    18
+   ]
+  }
+ },
+ "topics": {
+  "indexed": 129,
+  "in_proj": [
+   "agent-ownership-mechanism.md",
+   "art-craft-pixar-dudu-20261130-1203.md",
+   "bigloom-agents-20261125.md",
+   "bili-benchmarks.md",
+   "bili-run-20261128.md",
+   "cartoon-shader-selection-20261208.md",
+   "cartoon-terrain-pbr-20261208.md",
+   "compute-scheduling-time-slicing.md",
+   "cozy-weather-uprp-landing-20261208.md",
+   "fact-supply-20261129.md",
+   "fleet-dispatcher.md",
+   "fleet-narrative-log.md",
+   "fleet-repo-governance-20261130-1203.md",
+   "fleet-revive-runbook-20261115.md",
+   "game-dev.md",
+   "gate-integrity.md",
+   "git-surgery.md",
+   "github-lfs-api-pitfalls-20261207.md",
+   "governance-council.md",
+   "gpu-squeeze-ceiling-20261118.md",
+   "gzh-compute-20261127.md",
+   "gzh-content-system-20261124.md",
+   "gzh-craft-recipe-20261202.md",
+   "gzh-images-20261201.md",
+   "gzh-persona-20261124.md",
+   "gzh-polish-layer-20261202.md",
+   "gzh-prose-psych-20261202.md",
+   "gzh-refactor-20261201.md",
+   "gzh-stock-panel-20261128.md",
+   "gzh-thesis-and-gates-20261129.md",
+   "gzh-topic-judgment-20261124.md",
+   "gzh-wechat-20261123.md",
+   "hardware-procurement.md",
+   "housing-scrape.md",
+   "local-inference.md",
+   "local-lanes-20261127.md",
+   "lora-nan-window-starvation-20261120.md",
+   "lora-train-quality-20261118.md",
+   "mac-startup-whitelist-retired-20261111.md",
+   "macbook-social-seat.md",
+   "machine-tuning-20261119.md",
+   "mem-20261113-drawing-set.md",
+   "mem-20261115-lora-training-fixes.md",
+   "mem-20261117-local-model-vram.md",
+   "mem-20261117-resident-content-quality.md",
+   "mem-20261118-resident-persona-integrity.md",
+   "mem-20261119-lora-product-gate.md",
+   "mem-20261121-persona-gates.md",
+   "mem-20261123-android-device-login.md",
+   "mem-20261123-fleet-tailnet-orders.md",
+   "mem-20261127-fleet-net-naming.md",
+   "mem-20261127-github-tree-incident.md",
+   "mem-20261204-pv-v3-pipeline-lessons.md",
+   "mem-20261207-neon-station-attack.md",
+   "memory-md-governance-20261209.md",
+   "memory-slim-archive-20261209.md",
+   "multi-account-fengxia-20261120.md",
+   "platform-login-state.md",
+   "pv-index-accounting-20261206.md",
+   "pv-master-ref-drift-20261207.md",
+   "pv-mix-beat-align-20261206.md",
+   "pv-mix-gate-lessons-20261206.md",
+   "pv-mux-align-guards-20261206.md",
+   "pv-selfdrive-gate-20261206.md",
+   "quant-backtest.md",
+   "remote-exec-channel-20261119.md",
+   "repo-audit-sync-20261125.md",
+   "res-arbitration-20261123.md",
+   "resident-agent-and-repo-tidy-20261208.md",
+   "sd-node-rules-20261208.md",
+   "session-archaeology.md",
+   "shortvideo-bili.md",
+   "silicon-earth-directory-canon-20261208.md",
+   "silicon-earth-git-topology-20261207.md",
+   "silicon-earth-reorg-exec-20261208.md",
+   "silicon-full-district-shoot-20261209.md",
+   "silicon-toon-weather-selfdeveloped-20261208.md",
+   "silicon-visual-closure-traps-20261209.md",
+   "silicon-voxel-3a-direction-20261207.md",
+   "silicon-world-adr-trace-gate-20261209.md",
+   "silicon-world-canon-20261203.md",
+   "siliconverse-launch-modularization-20261208.md",
+   "siliconverse-remote-resident-20261208.md",
+   "social-bili-20261122.md",
+   "social-loop-20261126.md",
+   "social-loop-20261127.md",
+   "social-loop-conductor-20261120.md",
+   "social-practice-20261118.md",
+   "social-publish-verify-chain.md",
+   "social-reply-20261124.md",
+   "stylized-terrain-pbr-20261208.md",
+   "substance-designer-pbr-20261208.md",
+   "substance-official-docs-20261208.md",
+   "tool-pitfalls-bma-20261127-1203.md",
+   "tool-pitfalls.md",
+   "train-concurrency-segment-acceptance.md",
+   "training-verdict-noise-and-power.md",
+   "unitypackage-bulk-import-20261208.md",
+   "urp-highquality-setup-20261208.md",
+   "wechat-gzh-20261124.md",
+   "xidudu-cognition-20261203.md",
+   "xidudu-gui-glass-lessons.md"
+  ],
+  "in_glob": [
+   "archive-misc.md",
+   "mem-20261017-mv-fullcover-review.md",
+   "mem-20261017-mv-v54-rectify.md",
+   "mem-20261017-v53r-cloud-surgery.md",
+   "mem-20261017-videoseal-wm.md",
+   "mem-20261018-01-adversarial-review-pilot1.md",
+   "mem-20261018-softc-maintain.md",
+   "mem-20261018-wt-atomic-ship.md",
+   "mem-20261020-bma-executor-role.md",
+   "mem-20261020-mv-seat-learning.md",
+   "mem-20261021-machine-role-cleanup.md",
+   "mem-20261021-mv0001-768p-kf-smoke.md",
+   "mem-20261021-mv0001-frame-gate.md",
+   "mem-20261021-mv0001-gate-and-edit-laws.md",
+   "mem-20261021-mv0001-s9-retake.md",
+   "mem-20261021-mv0001-sop-industrial.md",
+   "mem-20261021-mv0001-v511-review.md",
+   "mem-20261021-mv0001-v515-rebuild.md",
+   "mem-20261023-mv0001-shot-audit-repair.md",
+   "mem-20261026-car-layout-and-memory-slim.md",
+   "mem-20261026-l1-feedback-archive.md",
+   "mem-20261026-l1-project-archive.md",
+   "mem-20261102-l1-slim-sink.md",
+   "mem-20261128-design-mobile-firstscreen.md",
+   "metis-popart-restore.md",
+   "mv-production.md",
+   "tuanjie-editor-install-hmi3d.md"
+  ],
+  "nowhere": [],
+  "proj_files": 102,
+  "glob_files": 35,
+  "proj_not_indexed": [],
+  "glob_not_indexed": [],
+  "injected_names": 5,
+  "index_file": "D:\\FluxGroup\\.codely-cli\\memory\\topics\\_INDEX.md"
+ }
+}

@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "status": "active",
+  "currency": "world-credit",
+  "note": "「看免费、动收费」的机读定价分界。free=永不收费；charged=世界内收费（world-credit，与人民币无关）。现实收款另立项（DOMAINS.md §四）。",
+  "boundary_rule": {
+    "sentence": "看别人的世界免费；让世界为你保存/生成/持续占用资源才收费",
+    "mechanical": {
+      "view_resident": "free",
+      "view_memory_chain": "free",
+      "view_weekly_digest": "free",
+      "view_own_wallet": "free",
+      "walk_street": "free",
+      "buy_goods": "charged",
+      "host_world": "charged",
+      "custom_archive": "charged",
+      "creator_compute": "charged"
+    },
+    "unknown_default": "free",
+    "unknown_policy": "未登记动作判 unknown，按 free 处理并打标：宁可少收，不可误收。"
+  },
+  "free": {
+    "view_resident": {
+      "label": "查看居民",
+      "reason": "阅读别人的世界不消耗世界资源：只读展示，不保存、不生成、不占用。"
+    },
+    "view_memory_chain": {
+      "label": "看记忆链",
+      "reason": "记忆链是世界的公共叙事，阅读是理解世界的方式，不因看而收费。"
+    },
+    "view_weekly_digest": {
+      "label": "看周卡日报",
+      "reason": "周卡与日报是已发生之事的只读汇总，不产生新内容，也不新增存储。"
+    },
+    "view_own_wallet": {
+      "label": "看自己钱包",
+      "reason": "查余额不是交易：只有动用余额结算时才产生扣款。"
+    },
+    "walk_street": {
+      "label": "走街区",
+      "reason": "走街区是浏览与在场，不生成内容、不持久占用资源，按分界规则免费。"
+    }
+  },
+  "charged": {
+    "buy_goods": {
+      "label": "下单买货",
+      "unit": "world-credit",
+      "pricing": "per_unit",
+      "example_price": 12,
+      "example": "扳手×1 = 12 world-credit",
+      "source": "data/seed.json#/prices（单价只取价目表，订单不自带价格）",
+      "why": "货物离开店铺库存、进入买家名下，世界为这次交付动了账。"
+    },
+    "host_world": {
+      "label": "托管世界",
+      "unit": "world-credit",
+      "pricing": "per_day",
+      "example_price": 30,
+      "example": "私有世界在线托管 1 天 = 30 world-credit",
+      "why": "世界持续在线、备份与值守按天占用资源。"
+    },
+    "custom_archive": {
+      "label": "定制档案/年鉴",
+      "unit": "world-credit",
+      "pricing": "fixed",
+      "example_price": 120,
+      "example": "一次性编纂并导出一份城市年鉴 = 120 world-credit",
+      "why": "世界为一个人把长期经历整理成新内容并保存交付。"
+    },
+    "creator_compute": {
+      "label": "创作者算力",
+      "unit": "world-credit",
+      "pricing": "per_unit",
+      "example_price": 8,
+      "example": "一次批量生成作业 = 8 world-credit",
+      "why": "远程批量变化、并行试跑、翻译打包消耗世界算力。"
+    }
+  },
+  "red_lines": {
+    "no_land_sale": {
+      "label": "禁炒地",
+      "rule": "卖归属不卖地：地皮与位置不进价目，不做转手升值。",
+      "source": "DOMAINS.md §四"
+    },
+    "no_packaging_premium": {
+      "label": "禁包装溢价叙事",
+      "rule": "同一内容不得靠话术包装抬价。",
+      "source": "DOMAINS.md §四"
+    },
+    "no_governance_sale": {
+      "label": "共治权永不出售",
+      "rule": "治理权与投票权不进价目，任何价格都买不到。",
+      "source": "DOMAINS.md §四"
+    }
+  },
+  "forbidden_actions": {
+    "sell_land": "卖地/炒地：地皮与位置不可交易",
+    "sell_governance": "卖共治权/投票权：治理权永不出售",
+    "sell_progress": "卖关卡/进度优势：不把玩法推进做成付费墙",
+    "sell_packaging_story": "编故事给同一内容溢价：禁包装溢价叙事"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "flux.art-world/1",
+  "lockedAt": "2026-12-04",
+  "authority": "CEO 定版。唯一参数源：工坊、资产烘焙、团结引擎共同读取。旧 64m 地块与旧机位贴片只作参考，首发不做兼容。",
+  "units": {
+    "engineUnitMeters": 1,
+    "worldAxis": { "ground": "XZ", "up": "Y" },
+    "coordStorage": { "type": "int", "unit": "mm", "note": "世界坐标一律存整数毫米；不存浮点米" }
+  },
+  "camera": {
+    "projection": "orthographic",
+    "eulerDeg": { "x": 55, "y": 25, "z": 0 },
+    "orthographicSize": 13,
+    "distanceM": 44,
+    "positionRule": "eye = followPoint - forward * 44",
+    "aspect": 1.7777777777777777,
+    "viewM": { "height": 26, "width": 46.2222 },
+    "groundFootprintM": {
+      "width": 46.2222,
+      "depth": 31.7424,
+      "note": "26 / sin(55°)。屏幕上 26m 高 ≠ 地面 26m 深"
+    },
+    "follow": { "yawFixed": true, "zoomFixed": true, "pan": true },
+    "pixelSnap": { "mode": "screenPixel", "note": "平移量化到整数屏幕像素，防斜格爬行" },
+    "projectionYawOnly": true
+  },
+  "workshop": {
+    "domainM": 48,
+    "blocksPerSide": 4,
+    "blockM": 12
+  },
+  "terrain": {
+    "cellM": 0.5,
+    "cellsPerBlock": 24,
+    "vertsPerSide": 25,
+    "heightSnapM": 0.05,
+    "sharedEdges": true,
+    "heightRangeM": { "min": -2, "max": 25.5 },
+    "note": "每块 24×24 格、25×25 顶点；相邻块共享边界顶点，坐标相同的高度必须逐位相等"
+  },
+  "voxel": {
+    "structureM": 0.25,
+    "attachmentSnapM": 0.125,
+    "detailM": 0.125
+  },
+  "raster": {
+    "pxPerM": 96,
+    "ppu": 96,
+    "pxPerBlock": 1152,
+    "spritePixels": 1152,
+    "note": "12m × 96 = 1152 源采样像素；实际贴片边界由投影与资产外形算，不预设为满格"
+  },
+  "fixtures": {
+    "curbHeightM": 0.15,
+    "doorWidthM": 1.6,
+    "doorHeightM": 2.2,
+    "stepUpToleranceM": 0.2
+  },
+  "placement": {
+    "worldRotationsDeg": [0, 90, 180, 270],
+    "cameraYawIsProjectionOnly": true,
+    "note": "作品世界朝向只允许四档；相机 25° 只用于投影，不进世界朝向"
+  },
+  "anchors": {
+    "spriteAnchor": "2d",
+    "requiresCameraDigest": true
+  },
+  "workspace": {
+    "editingUnitM": 48,
+    "sampleM": { "width": 96, "depth": 48, "plots": 2 },
+    "scales": ["district-overview", "area-edit", "local-detail"],
+    "streaming": "远处先出地貌/路网/轮廓，进入编辑范围再加载完整体素与素材",
+    "note": "48m 是编辑单元，不是世界边界；连续工作区可跨多个 48m 地块"
+  },
+  "editing": {
+    "tools": ["terrain", "road", "building", "prop"],
+    "snap": { "terrainHeightM": 0.05, "structureM": 0.25, "attachmentM": 0.125 },
+    "routeEditing": {
+      "model": "polyline + width + elevation + connections",
+      "generates": ["curb", "corner", "floor"],
+      "why": "道路用路线编辑，比逐格摆马路更合适"
+    },
+    "instances": { "crossBlock": "oneInstanceId", "referencedFromBlocks": true },
+    "strokes": { "atomic": "whole-stroke", "crossBlock": true, "supports": ["undo", "redo", "save"] },
+    "layers": { "lockable": true, "sectionView": true, "voxelViewIsHelper": true },
+    "preview": "进入游戏预览恢复定版机位（55/25、正交半高 13m），不用编辑相机"
+  },
+  "derived": {
+    "viewWidthM": 46.2222,
+    "groundDepthM": 31.7424,
+    "pxPerWorkshop": 4608,
+    "note": "由上面的原始参数算出；校验器会重算并比对"
+  }
+}

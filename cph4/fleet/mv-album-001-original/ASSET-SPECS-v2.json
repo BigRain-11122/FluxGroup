@@ -1,0 +1,537 @@
+{
+ "film": "stone",
+ "policy": "资产先行（CEO 2026-12-03 令）：镜头只引用已签资产 id；世界词面由引擎从资产卡 look/wardrobe 拼接，镜头文本只写这一镜发生什么；每镜过 prompt_lexicon 三名单 + lint_shot_text。源=Tools/selfmedia/films/stone.py",
+ "assets": [
+  {
+   "id": "char-him",
+   "type": "character",
+   "name": "男主：古代刻字人 / 现代看字人（同一人）",
+   "line": "ancient",
+   "look": "jman, a young East Asian man in his early twenties, clean-shaven, with a heavy square jaw, thick straight black fringe and calm heavy-lidded tired eyes",
+   "wardrobe": {
+    "ancient": "wearing only a simple ecru linen tunic with short sleeves and a coarse visible weave, worn next to the skin, belted with a thin woven cord",
+    "modern": "wearing a washed denim jacket over a plain white tee and loose straight jeans"
+   },
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/him-front_ancient-v3.png",
+   "version": 3,
+   "plates": {
+    "threequarter": "media/mv-album-001-jay/asset-build-p2/him-threequarter_ancient-v4.png",
+    "profile": "media/mv-album-001-jay/asset-build-p2/him-profile_ancient-v3.png",
+    "wardrobe_ancient": "media/mv-album-001-jay/asset-build-p2/him-wardrobe_ancient_full-v2.png",
+    "wardrobe_modern": "media/mv-album-001-jay/asset-build-p2/him-fullbody_modern-v3.png"
+   }
+  },
+  {
+   "id": "char-her",
+   "type": "character",
+   "name": "女主：现代看碑人（古代同貌，正片只出背影与手）",
+   "line": "modern",
+   "look": "ljher, a young woman in her early twenties with long dark hair parted in the middle and quiet composed eyes",
+   "wardrobe": {
+    "ancient": "wearing an undyed off-white linen dress with a cloth tie at the waist and a coiled bronze arm ring on her upper arm",
+    "modern": "wearing a cream cable-knit sweater and a long dark skirt"
+   },
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/her-front_modern-v3.png",
+   "version": 3,
+   "plates": {
+    "back_ancient": "media/mv-album-001-jay/asset-build-p2/her-back_ancient-v3.png",
+    "fullbody_modern": "media/mv-album-001-jay/asset-build-p2/her-fullbody_modern-v2.png"
+   }
+  },
+  {
+   "id": "loc-museum-hall",
+   "type": "location",
+   "name": "闭馆展厅（回环锚）",
+   "line": "modern",
+   "look": "the dark museum gallery after closing hours, one tall black basalt stele inside a single glass case under one narrow cool-white spotlight, polished dark floor, the hall beyond in pure black",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/loc-museum-hall-v2b.png",
+   "version": 2,
+   "light": "L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black / L2: warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+  },
+  {
+   "id": "loc-restoration-table",
+   "type": "location",
+   "name": "博物馆修复台",
+   "line": "modern",
+   "look": "a museum restoration table at night, a black basalt fragment on a padded grey cloth, one cool-white desk lamp from the right as the only light",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/loc-restoration-table-v1.png",
+   "version": 1,
+   "light": "L4: one cool-white desk lamp from the right as the only light, the room beyond in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+  },
+  {
+   "id": "loc-scribe-desk",
+   "type": "location",
+   "name": "书吏内室（立碑处）",
+   "line": "ancient",
+   "look": "a narrow mud-brick chamber with ochre brick courses, a tall black basalt stele with a rounded top against the far wall, one small wick flame in a shallow clay dish of oil on the floor at frame left as the only light",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/loc-scribe-desk-v3.png",
+   "version": 3,
+   "light": "L4: one cool-white desk lamp from the right as the only light, the room beyond in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black / L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black / L2: warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+  },
+  {
+   "id": "loc-scribe-shed",
+   "type": "location",
+   "name": "书吏工棚（夜·疲倦）",
+   "line": "ancient",
+   "look": "a work shed at night with walls woven from reed bundles and a low wooden table, one small wick flame in a shallow clay dish of oil at frame left as the only light",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/loc-scribe-shed-v2b.png",
+   "version": 2,
+   "light": "L4: one cool-white desk lamp from the right as the only light, the room beyond in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black / L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black"
+  },
+  {
+   "id": "loc-cuneiform-wall",
+   "type": "location",
+   "name": "楔文墙",
+   "line": "ancient",
+   "look": "a mud-plaster wall inscribed with eight lines of cuneiform signs between thin rule lines, a course of sun-dried bricks along its top edge",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/loc-cuneiform-wall-v3.png",
+   "version": 3,
+   "light": "L2m: a narrow beam of white light moving across the wall as the only light, the rest in pure black / L1: one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+  },
+  {
+   "id": "loc-relief-interior",
+   "type": "location",
+   "name": "碑面浮雕内部（王与行列）",
+   "line": "ancient",
+   "look": "a black basalt relief carving, warm raking light from off frame left bringing the carved edges out of pure black",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/loc-relief-interior-v2.png",
+   "version": 2,
+   "light": "L3: cool-white light from the case as the only light at 5400K, the hall beyond in pure black / L2: warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black / L5: one narrow amber glint far across black water, the only light"
+  },
+  {
+   "id": "loc-river-night",
+   "type": "location",
+   "name": "底格里斯河·夜",
+   "line": "",
+   "look": "the black surface of a wide river at night with one narrow amber glint far across the water",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "cph4/fleet/mv-album-001-original/ASSET-CANON/plates/loc-river-night-v1.png",
+   "version": 1,
+   "light": "L5: one narrow amber glint far across black water, the only light"
+  },
+  {
+   "id": "prop-stele-black",
+   "type": "prop",
+   "name": "玄武岩碑（物质线主锚）",
+   "line": "ancient",
+   "look": "a tall rectangular black basalt stele, dense fine-grained dark stone covered in rows of wedge-shaped cuneiform with pale grey cut edges",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-stele-black-v3.png",
+   "version": 3
+  },
+  {
+   "id": "prop-stele-face",
+   "type": "prop",
+   "name": "碑面刻字特写（字是主体的镜）",
+   "line": "ancient",
+   "look": "the carved face of a black basalt stele filling the frame, rows of wedge-shaped cuneiform signs cut into coarse dark stone, the cut edges pale",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-stele-face-v1.png",
+   "version": 1
+  },
+  {
+   "id": "prop-tablet-clay",
+   "type": "prop",
+   "name": "泥板",
+   "line": "ancient",
+   "look": "a small rectangular unbaked clay tablet inscribed with four lines of cuneiform signs between thin rule lines, a thin crack at one corner",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-tablet-clay-v4.png",
+   "version": 4
+  },
+  {
+   "id": "prop-chisel",
+   "type": "prop",
+   "name": "青铜凿",
+   "line": "ancient",
+   "look": "an ancient copper chisel with a dark worn wooden handle, the copper head dull and hammered with a green-brown patina, only the cutting edge polished pale",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-chisel-v4b.png",
+   "version": 4
+  },
+  {
+   "id": "prop-oil-lamp",
+   "type": "prop",
+   "name": "陶油盏",
+   "line": "ancient",
+   "look": "a shallow pinch-made terracotta dish of oil with one small wick flame",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "cph4/fleet/mv-album-001-original/ASSET-CANON/plates/prop-oil-lamp-v1.png",
+   "version": 1
+  },
+  {
+   "id": "prop-glass-case",
+   "type": "prop",
+   "name": "玻璃展柜",
+   "line": "modern",
+   "look": "a museum glass display case with a thin dark metal frame, cool-white light from a strip inside its top",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-glass-case-v2.png",
+   "version": 2
+  },
+  {
+   "id": "prop-fire-bowl",
+   "type": "prop",
+   "name": "火盆",
+   "line": "ancient",
+   "look": "a shallow terracotta fire bowl with one small quiet flame and a half-burnt reed stick",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-fire-bowl-v3.png",
+   "version": 3
+  },
+  {
+   "id": "prop-brush",
+   "type": "prop",
+   "name": "考古刷",
+   "line": "modern",
+   "look": "a fine soft brush with a wooden handle sweeping sand from a black basalt fragment on a padded grey cloth",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-brush-v2.png",
+   "version": 2
+  },
+  {
+   "id": "prop-silver-hoop-earring",
+   "type": "prop",
+   "name": "银圈耳环（唯一跨时空物证）",
+   "line": "modern",
+   "look": "a thin silver hoop earring at her ear, worn smooth with age",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-silver-hoop-earring-v2.png",
+   "version": 2
+  },
+  {
+   "id": "prop-goddess-statue",
+   "type": "prop",
+   "name": "苏美女神像",
+   "line": "modern",
+   "look": "a small ancient Sumerian bronze goddess with clasped hands and a tall horned headdress, standing in a museum case",
+   "wardrobe": {},
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "plate": "media/mv-album-001-jay/asset-build-p2/prop-goddess-statue-v3.png",
+   "version": 3
+  },
+  {
+   "id": "sc01-stele-king-carving",
+   "type": "scene",
+   "name": "碑·王·刻痕",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "0:00–0:46",
+   "locations": [
+    "loc-museum-hall",
+    "loc-relief-interior"
+   ],
+   "characters": [],
+   "props": [
+    "prop-stele-black",
+    "prop-glass-case",
+    "prop-chisel"
+   ],
+   "action": "全黑→单灯亮→缓推碑面→浮雕里王眼浮出→法典·凿·石屑→石面叠化为玻璃",
+   "purpose": "回环锚与「光=时间」规则（结构件）",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L2"
+   },
+   "wardrobe": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black",
+    "": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+   }
+  },
+  {
+   "id": "sc02-showcase-crowd-wish",
+   "type": "scene",
+   "name": "橱窗·人潮·许愿",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "0:46–1:17 + 1:48–2:06",
+   "locations": [
+    "loc-museum-hall"
+   ],
+   "characters": [
+    "char-her",
+    "char-him"
+   ],
+   "props": [
+    "prop-glass-case",
+    "prop-stele-black",
+    "prop-silver-hoop-earring",
+    "prop-goddess-statue"
+   ],
+   "action": "她侧影读碑→抬眼→人群推散只剩她→经女神像、光渐暗（许愿留在画外）",
+   "purpose": "句8 峰、注视链起点、情感起点",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L2"
+   },
+   "wardrobe": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black",
+    "": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+   }
+  },
+  {
+   "id": "sc03-river",
+   "type": "scene",
+   "name": "河",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "2:00–2:06",
+   "locations": [
+    "loc-river-night",
+    "loc-relief-interior"
+   ],
+   "characters": [],
+   "props": [],
+   "action": "河纹浮雕→水波叠化，水面只有光斑石纹",
+   "purpose": "副歌前唯一的跨时空系带（时空桥）",
+   "light_key": {
+    "modern": "L5",
+    "ancient": "L5"
+   },
+   "wardrobe": {
+    "modern": "one narrow amber glint far across black water, the only light",
+    "ancient": "one narrow amber glint far across black water, the only light",
+    "": "one narrow amber glint far across black water, the only light"
+   }
+  },
+  {
+   "id": "sc04-cuneiform-wall",
+   "type": "scene",
+   "name": "文字墙",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "1:02–1:17（首）/ 2:06–2:22（复）",
+   "locations": [
+    "loc-cuneiform-wall"
+   ],
+   "characters": [],
+   "props": [
+    "prop-oil-lamp"
+   ],
+   "action": "满墙楔形文字、射灯扫过→火光里文字发亮、尘埃浮游",
+   "purpose": "「文字活得比人久」的对立（立意前提）",
+   "light_key": {
+    "modern": "L2m",
+    "ancient": "L1"
+   },
+   "wardrobe": {
+    "modern": "a narrow beam of white light moving across the wall as the only light, the rest in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+    "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   }
+  },
+  {
+   "id": "sc05-carve-and-bury",
+   "type": "scene",
+   "name": "刻字与埋藏",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "1:17–1:48",
+   "locations": [
+    "loc-scribe-desk",
+    "loc-scribe-shed"
+   ],
+   "characters": [
+    "char-him"
+   ],
+   "props": [
+    "prop-chisel",
+    "prop-stele-black",
+    "prop-tablet-clay",
+    "prop-oil-lamp"
+   ],
+   "action": "凿落「爱」第一笔、火光唯一光源→俯拍沙土盖过泥板",
+   "purpose": "副歌主体动作；「第一笔」与「最后一凿」对位",
+   "light_key": {
+    "modern": "L4",
+    "ancient": "L1"
+   },
+   "wardrobe": {
+    "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+    "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   }
+  },
+  {
+   "id": "sc06-unearth",
+   "type": "scene",
+   "name": "出土",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "2:22–2:32",
+   "locations": [
+    "loc-restoration-table"
+   ],
+   "characters": [],
+   "props": [
+    "prop-brush",
+    "prop-stele-black"
+   ],
+   "action": "刷子扫土、字迹浮现、最后一字停住",
+   "purpose": "刻痕的现代端接口（缝合件）：最浪漫的动作",
+   "light_key": {
+    "modern": "L4",
+    "ancient": "L1"
+   },
+   "wardrobe": {
+    "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+    "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   }
+  },
+  {
+   "id": "sc07-last-chisel",
+   "type": "scene",
+   "name": "最后一凿",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "2:32–2:40",
+   "locations": [
+    "loc-scribe-desk"
+   ],
+   "characters": [
+    "char-him"
+   ],
+   "props": [
+    "prop-chisel",
+    "prop-stele-black"
+   ],
+   "action": "与场六同一处刻痕：最后一凿定住、火星落下",
+   "purpose": "「永远」被刻完的那一秒",
+   "light_key": {
+    "modern": "L4",
+    "ancient": "L1"
+   },
+   "wardrobe": {
+    "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+    "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   }
+  },
+  {
+   "id": "sc08-weather-and-replay",
+   "type": "scene",
+   "name": "风化与重演",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "2:40–3:40",
+   "locations": [
+    "loc-museum-hall",
+    "loc-scribe-desk"
+   ],
+   "characters": [
+    "char-him",
+    "char-her"
+   ],
+   "props": [
+    "prop-stele-black",
+    "prop-glass-case",
+    "prop-goddess-statue"
+   ],
+   "action": "风化颗粒→刻痕不动、光从火光换成柜灯→回 0:02 同构图灯亮→灯暗",
+   "purpose": "回环闭合：观众意识到一直是同一块石头（结构件）",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L2"
+   },
+   "wardrobe": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black",
+    "": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+   }
+  },
+  {
+   "id": "sc09-night-fatigue",
+   "type": "scene",
+   "name": "夜·疲倦",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "2:52–3:07",
+   "locations": [
+    "loc-scribe-shed"
+   ],
+   "characters": [
+    "char-him"
+   ],
+   "props": [
+    "prop-oil-lamp",
+    "prop-fire-bowl"
+   ],
+   "action": "塌肩垂头、火将熄→抬眼望黑暗、眼里有火",
+   "purpose": "全片情感落点（回不去）",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L1"
+   },
+   "wardrobe": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+    "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   }
+  },
+  {
+   "id": "sc10-tail-words-remain",
+   "type": "scene",
+   "name": "尾·字存",
+   "line": "",
+   "look": "",
+   "palette": "media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+   "window": "3:40–3:54",
+   "locations": [
+    "loc-museum-hall"
+   ],
+   "characters": [
+    "char-her"
+   ],
+   "props": [
+    "prop-glass-case"
+   ],
+   "action": "她走远、展厅熄灯、黑暗中一行金色字符留存",
+   "purpose": "「往后看」的收束（收束件）；金色字符=装配站用真实楔文字形渲染",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L1"
+   },
+   "wardrobe": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black",
+    "": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   }
+  }
+ ]
+}

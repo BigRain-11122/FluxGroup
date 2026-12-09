@@ -1,0 +1,72 @@
+{
+  "id": "m-p1-resident",
+  "name": "居民智能体",
+  "domain": "人",
+  "status": "usable",
+  "owner": "未指派",
+  "duty": "居民的全部：户籍、身份、记忆、关系、行为推演、被查看；一人一条生命史",
+  "inputs": "契约 / events.jsonl / regions.json",
+  "outputs": "people.json / memory.json / bonds.json / 推演与查看",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "python modules/m-p1-resident/cli.py derive ; python modules/m-p1-resident/src/delegate.py --player P0101 --shop S01 --day 5",
+  "verify": "python modules/m-p1-resident/cli.py selftest ; python modules/m-v3-interact/tests/test_multi_player.py",
+  "forbidden": "不得修改其他模块目录；不得私改契约；不得手写记忆/关系/行为（只能从事件流派生）；代做不改户籍与关系",
+  "next": "接 LLM 只做「他说一句」；行为规则扩到群体；入籍流程单列",
+  "writes": [
+    "modules/m-p1-resident/data/people.json",
+    "modules/m-p1-resident/data/regions/",
+    "modules/m-p1-resident/data/seed.json",
+    "modules/m-p1-resident/data/memory.json",
+    "modules/m-p1-resident/data/bonds.json",
+    "modules/m-p1-resident/data/behavior/",
+    "modules/m-p1-resident/data/voices/",
+    "modules/m-p1-resident/data/origin-map.json",
+    "modules/m-p1-resident/data/people.seed27.json",
+    "modules/m-p1-resident/cli.py",
+    "modules/m-p1-resident/README.md",
+    "modules/m-p1-resident/MODULE.md",
+    "modules/m-p1-resident/AGENT-DESIGN.md",
+    "modules/m-p1-resident/docs/",
+    "modules/m-p1-resident/module.json",
+    "modules/m-p1-resident/spec/",
+    "modules/m-p1-resident/src/",
+    "modules/m-p1-resident/tests/",
+    "modules/m-p1-resident/data/census/"
+  ],
+  "slices": [
+    {
+      "id": "data",
+      "name": "户籍/记忆/关系/行为（派生数据）",
+      "paths": ["modules/m-p1-resident/data/"]
+    },
+    {
+      "id": "code",
+      "name": "代码与规格",
+      "paths": [
+        "modules/m-p1-resident/cli.py",
+        "modules/m-p1-resident/src/",
+        "modules/m-p1-resident/spec/",
+        "modules/m-p1-resident/tests/"
+      ]
+    },
+    {
+      "id": "docs",
+      "name": "文档与模块声明",
+      "paths": [
+        "modules/m-p1-resident/README.md",
+        "modules/m-p1-resident/MODULE.md",
+        "modules/m-p1-resident/AGENT-DESIGN.md",
+        "modules/m-p1-resident/docs/",
+        "modules/m-p1-resident/module.json"
+      ]
+    }
+  ],
+  "reads": [
+    "modules/m-w2-clock/data/events.jsonl",
+    "modules/m-w2-clock/data/time.json",
+    "modules/m-w1-regions/data/regions.json"
+  ]
+}

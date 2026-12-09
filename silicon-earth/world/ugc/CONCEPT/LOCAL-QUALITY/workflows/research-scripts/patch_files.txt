@@ -1,0 +1,14 @@
+### D:\ComfyUI\ComfyUI\custom_nodes\comfyui_controlnet_aux\ckpts\depth-anything\Depth-Anything-V2-Large
+   depth_anything_v2_vitl.pth
+
+### D:\ComfyUI\ComfyUI\custom_nodes\comfyui_controlnet_aux\src\custom_controlnet_aux\diffusion_edge\taming\modules\autoencoder\lpips
+   vgg.pth
+
+### D:\ComfyUI\ComfyUI\models\controlnet
+   controlnet-canny-sdxl-1.0-fp16.safetensors
+   controlnet_union_sdxl_promax.safetensors
+
+### D:\ComfyUI\ComfyUI\models\upscale_models
+   4x-UltraSharp.pth
+   RealESRGAN_x4plus.pth
+

@@ -1,0 +1,22 @@
+{
+ "video": "media/mv-album-001-jay/release/STONE-v9-768p.mp4",
+ "verdict": "PASS",
+ "reasons": [],
+ "meta": {
+  "duration": 234.25,
+  "width": 1344,
+  "height": 768,
+  "fps": 24.0,
+  "audio": true
+ },
+ "frames": 5622,
+ "repeat_pairs": 0,
+ "freeze_segments": 0,
+ "tail_freeze_ignored": [],
+ "gates": {
+  "duration": 234.25,
+  "tol": 0.15,
+  "fps": 24.0,
+  "allow_tail_freeze": 2.0
+ }
+}

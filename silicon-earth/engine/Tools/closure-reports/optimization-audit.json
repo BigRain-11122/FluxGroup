@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-09 15:08:07",
+  "applyFixes": false,
+  "project": {"staticBatching": false, "dynamicBatching": false, "urp": "PC_High:srp=1,hdr=1,shadowDist=120,cascades=4,shadowRes=2048; PC_Low:srp=1,hdr=1,shadowDist=45,cascades=2,shadowRes=2048; PC_Medium:srp=1,hdr=1,shadowDist=80,cascades=3,shadowRes=2048; PC_Ultra:srp=1,hdr=1,shadowDist=150,cascades=4,shadowRes=2048; VoxelForgeURP:srp=1,hdr=1,shadowDist=120,cascades=4,shadowRes=2048; ", "srpBatcherCompat": "SiliconToon/Ground=UNKNOWN; SiliconToon/Building=UNKNOWN; SiliconToon/Character=UNKNOWN; SiliconToon/Simple=UNKNOWN; SiliconToon/Foliage=UNKNOWN; SiliconToon/Sky=UNKNOWN; SiliconToon/Terrain=UNKNOWN; SiliconToon/Water=UNKNOWN; SiliconToon/Particle=UNKNOWN; SiliconToon/WaterSurface=UNKNOWN; "},
+  "scenes": [
+    {"scene": "Assets/Scenes/CharacterFinalShowcase.unity", "renderers": 721, "staticRenderers": 0, "skinned": 720, "uniqueMaterials": 2, "uniqueShaders": 2, "instancingOn": 0, "drawCalls": 721, "shadowDraws": 721, "setPass": 4, "triangles": 206973, "vertices": 426716, "textures": 6, "texUpperMB": 24.0, "lights": 3, "shadowCasters": 721, "colliders": 1, "nonConvexMeshColliders": 1, "findings": ["NONCONVEX_MESH_COLLIDERS 1"]}
+,
+    {"scene": "Assets/Scenes/CharacterPipelineShowcase.unity", "renderers": 720, "staticRenderers": 0, "skinned": 720, "uniqueMaterials": 1, "uniqueShaders": 1, "instancingOn": 0, "drawCalls": 720, "shadowDraws": 720, "setPass": 2, "triangles": 206773, "vertices": 426595, "textures": 6, "texUpperMB": 24.0, "lights": 2, "shadowCasters": 720, "colliders": 0, "nonConvexMeshColliders": 0, "findings": []}
+,
+    {"scene": "Assets/Scenes/FirstStreet.unity", "renderers": 2, "staticRenderers": 0, "skinned": 0, "uniqueMaterials": 1, "uniqueShaders": 1, "instancingOn": 0, "drawCalls": 2, "shadowDraws": 0, "setPass": 2, "triangles": 0, "vertices": 0, "textures": 0, "texUpperMB": 0.0, "lights": 0, "shadowCasters": 0, "colliders": 0, "nonConvexMeshColliders": 0, "findings": []}
+,
+    {"scene": "Assets/Scenes/PolygonToonShowcase.unity", "renderers": 24, "staticRenderers": 0, "skinned": 0, "uniqueMaterials": 24, "uniqueShaders": 1, "instancingOn": 24, "drawCalls": 24, "shadowDraws": 24, "setPass": 2, "triangles": 48, "vertices": 96, "textures": 5, "texUpperMB": 164.0, "lights": 1, "shadowCasters": 24, "colliders": 24, "nonConvexMeshColliders": 24, "findings": ["NONCONVEX_MESH_COLLIDERS 24"]}
+,
+    {"scene": "Assets/Scenes/SiliconEarth_Main.unity", "renderers": 10, "staticRenderers": 9, "skinned": 0, "uniqueMaterials": 2, "uniqueShaders": 2, "instancingOn": 9, "drawCalls": 2, "shadowDraws": 10, "setPass": 4, "triangles": 18632, "vertices": 9922, "textures": 5, "texUpperMB": 32.0, "lights": 1, "shadowCasters": 10, "colliders": 1, "nonConvexMeshColliders": 1, "findings": ["NONCONVEX_MESH_COLLIDERS 1"]}
+,
+    {"scene": "Assets/Scenes/StylizedTerrainShowcase.unity", "renderers": 24, "staticRenderers": 0, "skinned": 0, "uniqueMaterials": 24, "uniqueShaders": 1, "instancingOn": 0, "drawCalls": 24, "shadowDraws": 24, "setPass": 2, "triangles": 48, "vertices": 96, "textures": 72, "texUpperMB": 288.0, "lights": 2, "shadowCasters": 24, "colliders": 24, "nonConvexMeshColliders": 24, "findings": ["NONCONVEX_MESH_COLLIDERS 24", "INSTANCING_OFF (renderers=24)"]}
+,
+    {"scene": "Assets/Scenes/UgcStreetProof.unity", "renderers": 39, "staticRenderers": 2, "skinned": 0, "uniqueMaterials": 19, "uniqueShaders": 3, "instancingOn": 0, "drawCalls": 54, "shadowDraws": 39, "setPass": 6, "triangles": 23690, "vertices": 40513, "textures": 30, "texUpperMB": 693.0, "lights": 1, "shadowCasters": 39, "colliders": 24, "nonConvexMeshColliders": 3, "findings": ["NONCONVEX_MESH_COLLIDERS 3", "INSTANCING_OFF (renderers=39)"]}
+  ],
+  "budget": {"drawCalls": 2500, "setPass": 400, "triangles": 3000000, "uniqueMaterials": 220, "shadowCasters": 900},
+  "verdict": "FAIL",
+  "failScenes": 5
+}

@@ -1,0 +1,45 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\v13-reburn\\V13_KF10_WALK.mp4",
+ "probe": {
+  "dur": 3.041667,
+  "size": 806095,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 3.042,
+   "target": 3.042,
+   "n": 73,
+   "yavg": 43.97,
+   "yavg_min": 42.76,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 3,
+   "dup_ratio": 0.0,
+   "motion": 0.429,
+   "sharp": 322.45,
+   "rb": 27.58,
+   "cx": 0.562,
+   "cy": 0.593,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 3.042
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d20-cross-block",
+  "title": "D20 ①跨块高程 ②单实例 ⑤换件结构不变",
+  "generatedAt": "2026-12-05T17:54:17.667Z",
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "NOT_ASSESSED": 1,
+    "MISSING": 0
+  },
+  "checks": [
+    {
+      "id": "D20-1a",
+      "title": "工作区与权威参数一致：96×48m / 2 个 48m 地块 / 8×4 个 12m 块",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "widthM": 96,
+        "depthM": 48,
+        "blockM": 12,
+        "plots": [
+          [
+            0,
+            0,
+            48,
+            48
+          ],
+          [
+            48,
+            0,
+            96,
+            48
+          ]
+        ],
+        "blocksPerSide": [
+          8,
+          4
+        ]
+      }
+    },
+    {
+      "id": "D20-1b",
+      "title": "相邻块共享边界顶点逐位相等（25×25 顶点，含 48m 地块边界）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "seams": 1300,
+        "mismatch": 0,
+        "examples": []
+      }
+    },
+    {
+      "id": "D20-1c",
+      "title": "路沿高度由权威参数派生，沥青/路沿表面实际落块",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "curbHeightMm": 150,
+        "paramCurbMm": 150,
+        "roadWidthM": 12,
+        "asphaltCells": 4608,
+        "curbCells": 384
+      }
+    },
+    {
+      "id": "D20-2a",
+      "title": "跨块建筑只有一个实例 ID，两个块各引用一次",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "instanceIds": [
+          "bld-01"
+        ],
+        "referencedBy": [
+          "b3_0",
+          "b4_0"
+        ],
+        "declaredBlocks": [
+          "b3_0",
+          "b4_0"
+        ]
+      }
+    },
+    {
+      "id": "D20-2b",
+      "title": "实例足迹跨过 x=48m 的地块边界（同时跨 12m 装配边界）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "footprintMm": {
+          "x0": 42000,
+          "z0": 3000,
+          "w": 18000,
+          "d": 12000
+        },
+        "crossesPlotAtM": 48,
+        "blocks": [
+          "b3_0",
+          "b4_0"
+        ]
+      }
+    },
+    {
+      "id": "D20-5a",
+      "title": "换材质前后结构摘要不变：重算 = swap.before = swap.after = finalHash",
+      "status": "PASS",
+      "note": "摘要字段 = heights/walkable/occupiers/anchors，按生成器口径排除 surfaces",
+      "evidence": {
+        "recomputed": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+        "swapBefore": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+        "swapAfter": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+        "finalHash": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+      }
+    },
+    {
+      "id": "D20-5b",
+      "title": "换件材质确实不同且两种材质都在落块表面中出现",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "materials": [
+          "sidewalk-slate",
+          "sidewalk-basalt"
+        ],
+        "presentInBlocks": [
+          "sidewalk-slate",
+          "sidewalk-basalt"
+        ],
+        "distinctSurfaceCount": 6
+      }
+    },
+    {
+      "id": "D20-5c",
+      "title": "团结实机换雨棚后碰撞/通行/视觉一致",
+      "status": "NOT_ASSESSED",
+      "note": "本机 m-a4-engine 只有接口骨架，团结未编译、无实机录像与截图；禁止以 Node 摘要代替引擎结论",
+      "evidence": null
+    }
+  ]
+}

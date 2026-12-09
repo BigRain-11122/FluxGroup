@@ -1,0 +1,43 @@
+{
+  "schema": "flux.silicon-art-jobs/1",
+  "style": "style.json",
+  "note": "概念图候选批产：按 DESIGN/AESTHETIC-DEFINITION-v1.md 与四栋单体概念 v1 重写主体描述；机位/色板/负面词仍由 style.json 注入，产物只是候选 albedo，不是交付资产。",
+  "jobs": [
+    {
+      "id": "bld-repair-concept-v2",
+      "kind": "building",
+      "subject": "one two-storey wasteland light-science-fiction repair shop module on a chipped 8.5 m concrete slab, gable roof with ridge along X and two unequal chimneys, ONE striped heavy-canvas awning over the entrance, an open garage bay containing a repair bench with an open-cased hub/bearing, two swappable modules and three EMPTY hanging slots, a small robot seen three-quarter from behind holding a tool to the workpiece, one articulated arm gripping the hub on a circular ochre hazard base, one round cream enamel badge carrying a single unlettered gear pictogram; hard-edged material zones, oxide-teal shadow mass, no black outline",
+      "footprintM": [12, 12],
+      "seeds": [42, 1337],
+      "memoryHook": "open repair bay with gripped hub and three empty hanging slots",
+      "tags": ["hero", "repair-shop", "concept-v2"]
+    },
+    {
+      "id": "bld-corner-concept-v2",
+      "kind": "building",
+      "subject": "one single-storey-plus-parapet neighbourhood corner shop on a cracked concrete plinth, 8 m by 8 m, south-east corner cut into THREE stepped diagonal facets each carrying a tall framed glass bay, ONE continuous zigzag cyan guide-light strip under the three facets, flat dark roof with low cream parapet, one galvanized rooftop water tank at rear-left, one small skylight and one static hoist bracket at rear, broad flat display window on south face, plain wooden entrance with glass transom, recessed loading hatch on west face, ONE BLANK cream mounting rail above the entrance with three empty hook points and absolutely no glyphs, dust and sage weeds in plinth joints",
+      "footprintM": [12, 12],
+      "seeds": [42],
+      "memoryHook": "three-step corner glass bay with one continuous zigzag light strip",
+      "tags": ["hero", "corner-shop", "concept-v2"]
+    },
+    {
+      "id": "bld-power-concept-v2",
+      "kind": "building",
+      "subject": "one wasteland light-science-fiction power station on a cracked concrete slab, low ochre-brick machine hall with gable roof and two small south skylights, wide roll-up shutter, two arched windows, one continuous ochre-and-charcoal warning band across the south wall, one tall square brick chimney with dark metal bands, to the right a low brick transformer yard with ochre wall cap and open gate, two lattice towers with ceramic insulators, two oil transformers with exposed cooling fins, sagging dark cables, one horizontal metal pipe along the hall, three small rust drums near entrance; silhouette reads as two towers flanking one chimney",
+      "footprintM": [12, 12],
+      "seeds": [42],
+      "memoryHook": "two lattice towers flanking one tall chimney with ochre warning band",
+      "tags": ["hero", "power-station", "concept-v2"]
+    },
+    {
+      "id": "bld-house-concept-v2",
+      "kind": "building",
+      "subject": "one lived-in two-storey resident gable house on an 8 m concrete slab inside a 12 m tile, stepped rust-red tile gable roof with ridge along X, one small dormer on south slope, one brick chimney, cream plaster walls, oxide-teal shutters, wood front door behind two low brick gate posts, stone stepping stones through a narrow front garden, low hedges and two flower strips, a small south balcony with ONE oxide-teal garment on a clothesline; hard-edged brush zones, dark-teal shadow mass, no people, no staged furniture",
+      "footprintM": [12, 12],
+      "seeds": [42],
+      "memoryHook": "one garment on the balcony clothesline",
+      "tags": ["hero", "gable-house", "concept-v2"]
+    }
+  ]
+}

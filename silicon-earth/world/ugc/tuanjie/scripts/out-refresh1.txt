@@ -1,0 +1,37 @@
+﻿{
+  "success": true,
+  "message": "Asset database refresh completed; no script compilation ran during this refresh, so any script edits were not imported or did not need compiling.",
+  "data": {
+    "status": "completed",
+    "pipeline_kind": "refresh",
+    "requires_console_validation": false,
+    "console": {
+      "mode": "errors",
+      "included": true,
+      "cleared": true,
+      "read_success": true,
+      "entries": [],
+      "error_count": 0,
+      "warning_count": 0
+    },
+    "compile_observed": false,
+    "outcome": "not_observed",
+    "compile_evidence": {
+      "started_during_refresh": false,
+      "compiling_before_refresh": false,
+      "compiling_after_refresh": false,
+      "started_after_refresh": false
+    },
+    "errors": 0,
+    "hasErrors": false,
+    "warnings": 0,
+    "hasWarnings": false
+  }
+}
+tuanjie : ⚠ A new tuanjie CLI is available: v1.6.16 (installed: v1.6.12). Run 'tuanjie upgrade' to update.
+所在位置 行:2 字符: 31
++ ... gc\tuanjie; tuanjie --no-banner command editor refresh --format json  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⚠ A new tuanjie...ade' to update.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

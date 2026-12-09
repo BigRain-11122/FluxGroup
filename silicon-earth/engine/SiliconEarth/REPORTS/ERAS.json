@@ -1,0 +1,31 @@
+{
+  "era_count": 3,
+  "eras": [
+    {
+      "end_day": 280,
+      "era_id": "era-01",
+      "name": "守电站的让抄表的上手",
+      "reason_event_id": "E0006",
+      "start_day": 1
+    },
+    {
+      "end_day": 560,
+      "era_id": "era-02",
+      "name": "接新人那几天过不去",
+      "reason_event_id": "E0281",
+      "start_day": 281
+    },
+    {
+      "end_day": 840,
+      "era_id": "era-03",
+      "name": "一个外来的人帮清账",
+      "reason_event_id": "E0686",
+      "start_day": 561
+    }
+  ],
+  "event_count": 868,
+  "span": [
+    1,
+    840
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "bytes": 5846,
+  "count": 14,
+  "created_at_utc": "2026-12-05T02:50:20Z",
+  "created_day": 830,
+  "display_name": "自动周卷",
+  "name": "auto-week",
+  "schema": 1,
+  "sha256": "717c3712f95c8b25593ba92c2955fde93f571c56e9cf99a513f2d64bfc36105f",
+  "source": "events days 824-830",
+  "source_meta": {
+    "day_from": 824,
+    "day_to": 830,
+    "kind": "events",
+    "path": "modules/m-w2-clock/data/events.jsonl"
+  }
+}

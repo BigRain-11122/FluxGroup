@@ -1,0 +1,15 @@
+{
+  "api": "silicon-earth/ugc/1",
+  "id": "low-power-wrench-001",
+  "version": "1.0.0",
+  "type": "tool",
+  "title": "低算力维修扳手",
+  "author": "sample-author",
+  "entry": "Assets/UGC/Packages/low-power-wrench-001/wrench.prefab",
+  "deps": [],
+  "derived_from": [],
+  "affects": { "cost": -0.12, "lead_days": -0.5, "power": -0.3 },
+  "sandbox": { "passed": true, "evidence": "silicon-earth/ugc-samples/ugc-tool-wrench-001/sandbox.txt" },
+  "moderation": { "status": "approved", "note": "参考样例：ROADMAP 首街『低算力维修工具』" },
+  "license": "internal"
+}

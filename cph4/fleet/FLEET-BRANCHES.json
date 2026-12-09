@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-03",
+  "rule": "一机一分支：每台机器的 checkout 长期停在自己分支，禁切换；main 只在合并机工作树上可写",
+  "machines": [
+    {
+      "machine": "公司生产力机",
+      "node": "bm-a",
+      "branch": "bm-a",
+      "hosts": [
+        "DASHENG",
+        "Dasheng"
+      ]
+    },
+    {
+      "machine": "传家宝",
+      "node": "bm-c",
+      "branch": "bm-c",
+      "hosts": [
+        "FLUXGROUP",
+        "Fluxgroup"
+      ]
+    },
+    {
+      "machine": "小钢炮",
+      "node": "bm-b",
+      "branch": "bm-b",
+      "hosts": [
+        "BIGMONEY",
+        "Bigmoney"
+      ]
+    },
+    {
+      "machine": "MacBook",
+      "node": "bm-m",
+      "branch": "bm-m",
+      "hosts": [
+        "MacBook",
+        "bm-m-1"
+      ]
+    }
+  ],
+  "merge_machine": "bm-a",
+  "limits": {
+    "max_remote_branches": 8,
+    "max_behind": 50,
+    "max_unpushed": 0,
+    "max_emails": 1
+  },
+  "canonical_email": "sjs208@qq.com",
+  "notes": [
+    "合并机在自己工作树上 merge --no-ff 各机分支后推 main",
+    "任何机器检测到自己不在绑定分支上：只报警，不自动切换（自动切会打断正在跑的循环）"
+  ]
+}

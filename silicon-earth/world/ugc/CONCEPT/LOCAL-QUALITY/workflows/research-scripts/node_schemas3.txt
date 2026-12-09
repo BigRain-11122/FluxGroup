@@ -1,0 +1,328 @@
+### ModelPatchLoader
+  req     name : [[]]
+  OUT: [('MODEL_PATCH', 'MODEL_PATCH')]
+
+### ModelSamplingAuraFlow
+  req     model : ["MODEL"]
+  req     shift : ["FLOAT", {"default": 1.73, "min": 0.0, "max": 100.0, "step": 0.01}]
+  opt     sampling : [["flow", "img_to_img_velocity"], {"default": "flow", "advanced": true}]
+  OUT: [('MODEL', 'MODEL')]
+
+### ModelSamplingDiscrete
+  req     model : ["MODEL"]
+  req     sampling : [["eps", "v_prediction", "lcm", "x0", "img_to_img", "img_to_img_flow"]]
+  req     zsnr : ["BOOLEAN", {"default": false, "advanced": true}]
+  OUT: [('MODEL', 'MODEL')]
+
+### ModelSamplingSD3
+  req     model : ["MODEL"]
+  req     shift : ["FLOAT", {"default": 3.0, "min": 0.0, "max": 100.0, "step": 0.01}]
+  OUT: [('MODEL', 'MODEL')]
+
+### ModelSamplingFlux
+  req     model : ["MODEL"]
+  req     max_shift : ["FLOAT", {"default": 1.15, "min": 0.0, "max": 100.0, "step": 0.01, "advanced": true}]
+  req     base_shift : ["FLOAT", {"default": 0.5, "min": 0.0, "max": 100.0, "step": 0.01, "advanced": true}]
+  req     width : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 8}]
+  req     height : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 8}]
+  OUT: [('MODEL', 'MODEL')]
+
+### SamplingPercentToSigma
+  req     model : ["MODEL", {}]
+  req     sampling_percent : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.0001}]
+  req     return_actual_sigma : ["BOOLEAN", {"tooltip": "Return the actual sigma value instead of the value used for interval checks.\nThis only affects results at 0.0 and 1.0.", "default": false}]
+  OUT: [('sigma_value', 'FLOAT')]
+
+### SplitSigmas
+  req     sigmas : ["SIGMAS", {}]
+  req     step : ["INT", {"default": 0, "min": 0, "max": 10000}]
+  OUT: [('high_sigmas', 'SIGMAS'), ('low_sigmas', 'SIGMAS')]
+
+### SplitSigmasDenoise
+  req     sigmas : ["SIGMAS", {}]
+  req     denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OUT: [('high_sigmas', 'SIGMAS'), ('low_sigmas', 'SIGMAS')]
+
+### ScheduledCFGGuidance
+  req     model : ["MODEL"]
+  req     positive : ["CONDITIONING"]
+  req     negative : ["CONDITIONING"]
+  req     cfg : ["FLOAT", {"default": 6.0, "min": 0.0, "max": 100.0, "step": 0.01}]
+  req     start_percent : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  req     end_percent : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OUT: [('GUIDER', 'GUIDER')]
+
+### DualCFGGuider
+  req     model : ["MODEL", {}]
+  req     cond1 : ["CONDITIONING", {}]
+  req     cond2 : ["CONDITIONING", {}]
+  req     negative : ["CONDITIONING", {}]
+  req     cfg_conds : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+  req     cfg_cond2_negative : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+  req     style : ["COMBO", {"multiselect": false, "options": ["regular", "nested"]}]
+  OUT: [('GUIDER', 'GUIDER')]
+
+### PerturbedAttentionGuidance
+  req     model : ["MODEL", {}]
+  req     scale : ["FLOAT", {"default": 3.0, "min": 0.0, "max": 100.0, "step": 0.01, "round": 0.01}]
+  OUT: [('MODEL', 'MODEL')]
+
+### RescaleCFG
+  req     model : ["MODEL"]
+  req     multiplier : ["FLOAT", {"default": 0.7, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OUT: [('MODEL', 'MODEL')]
+
+### RenormCFG
+  req     model : ["MODEL", {}]
+  req     cfg_trunc : ["FLOAT", {"advanced": true, "default": 100, "min": 0.0, "max": 100.0, "step": 0.01}]
+  req     renorm_cfg : ["FLOAT", {"advanced": true, "default": 1.0, "min": 0.0, "max": 100.0, "step": 0.01}]
+  OUT: [('MODEL', 'MODEL')]
+
+### NAGuidance
+  req     model : ["MODEL", {"tooltip": "The model to apply NAG to."}]
+  req     nag_scale : ["FLOAT", {"tooltip": "The guidance scale factor. Higher values push further from the negative prompt.", "default": 5.0, "min": 0.0, "max": 50.0, "step": 0.1}]
+  req     nag_alpha : ["FLOAT", {"tooltip": "Blending factor for the normalized attention. 1.0 is full replacement, 0.0 is no effect.", "default": 0.5, "min": 0.0, "max": 1.0, "step": 0.01}]
+  req     nag_tau : ["FLOAT", {"default": 1.5, "min": 1.0, "max": 10.0, "step": 0.01}]
+  OUT: [('MODEL', 'MODEL')]
+
+### TCFG
+  req     model : ["MODEL", {}]
+  OUT: [('patched_model', 'MODEL')]
+
+### SelfAttentionGuidance
+  req     model : ["MODEL", {}]
+  req     scale : ["FLOAT", {"default": 0.5, "min": -2.0, "max": 5.0, "step": 0.01}]
+  req     blur_sigma : ["FLOAT", {"advanced": true, "default": 2.0, "min": 0.0, "max": 10.0, "step": 0.1}]
+  OUT: [('MODEL', 'MODEL')]
+
+### PerpNegGuider
+  req     model : ["MODEL", {}]
+  req     positive : ["CONDITIONING", {}]
+  req     negative : ["CONDITIONING", {}]
+  req     empty_conditioning : ["CONDITIONING", {}]
+  req     cfg : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+  req     neg_scale : ["FLOAT", {"advanced": true, "default": 1.0, "min": 0.0, "max": 100.0, "step": 0.01}]
+  OUT: [('GUIDER', 'GUIDER')]
+
+### ModelNoiseScale
+  req     model : ["MODEL"]
+  req     noise_scale : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 64.0, "step": 0.01, "tooltip": "Absolute training noise scale. For example HiDream-O1 base: 8.0, dev: 7.5."}]
+  OUT: [('MODEL', 'MODEL')]
+
+### InjectNoiseToLatent
+  req     latents : ["LATENT"]
+  req     strength : ["FLOAT", {"default": 0.1, "min": 0.0, "max": 200.0, "step": 0.0001}]
+  req     noise : ["LATENT"]
+  req     normalize : ["BOOLEAN", {"default": false}]
+  req     average : ["BOOLEAN", {"default": false}]
+  opt     mask : ["MASK"]
+  opt     mix_randn_amount : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1000.0, "step": 0.001}]
+  opt     seed : ["INT", {"default": 123, "min": 0, "max": 18446744073709551615, "step": 1}]
+  OUT: [('LATENT', 'LATENT')]
+
+### ImageAddNoise
+  req     image : ["IMAGE", {}]
+  req     seed : ["INT", {"tooltip": "The random seed used for creating the noise.", "default": 0, "min": 0, "max": 18446744073709551615, "control_after_generate": true}]
+  req     strength : ["FLOAT", {"default": 0.5, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### DisableNoise
+  OUT: [('NOISE', 'NOISE')]
+
+### GenerateNoise
+  req     width : ["INT", {"default": 512, "min": 16, "max": 4096, "step": 1}]
+  req     height : ["INT", {"default": 512, "min": 16, "max": 4096, "step": 1}]
+  req     batch_size : ["INT", {"default": 1, "min": 1, "max": 4096}]
+  req     seed : ["INT", {"default": 123, "min": 0, "max": 18446744073709551615, "step": 1}]
+  req     multiplier : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 4096, "step": 0.01}]
+  req     constant_batch_noise : ["BOOLEAN", {"default": false}]
+  req     normalize : ["BOOLEAN", {"default": false}]
+  opt     model : ["MODEL"]
+  opt     sigmas : ["SIGMAS"]
+  opt     latent_channels : [["4", "16"]]
+  opt     shape : [["BCHW", "BCTHW", "BTCHW"]]
+  OUT: [('LATENT', 'LATENT')]
+
+### RandomNoise
+  req     noise_seed : ["INT", {"default": 0, "min": 0, "max": 18446744073709551615, "control_after_generate": true}]
+  OUT: [('NOISE', 'NOISE')]
+
+### FluxGuidance
+  req     conditioning : ["CONDITIONING", {}]
+  req     guidance : ["FLOAT", {"default": 3.5, "min": 0.0, "max": 100.0, "step": 0.1}]
+  OUT: [('CONDITIONING', 'CONDITIONING')]
+
+### FluxDisableGuidance
+  req     conditioning : ["CONDITIONING", {}]
+  OUT: [('CONDITIONING', 'CONDITIONING')]
+
+### SkipLayerGuidanceSD3
+  req     model : ["MODEL", {}]
+  req     layers : ["STRING", {"advanced": true, "default": "7, 8, 9", "multiline": false}]
+  req     scale : ["FLOAT", {"default": 3.0, "min": 0.0, "max": 10.0, "step": 0.1}]
+  req     start_percent : ["FLOAT", {"advanced": true, "default": 0.01, "min": 0.0, "max": 1.0, "step": 0.001}]
+  req     end_percent : ["FLOAT", {"advanced": true, "default": 0.15, "min": 0.0, "max": 1.0, "step": 0.001}]
+  OUT: [('MODEL', 'MODEL')]
+
+### PatchModelAddDownscale
+  req     model : ["MODEL", {}]
+  req     block_number : ["INT", {"advanced": true, "default": 3, "min": 1, "max": 32, "step": 1}]
+  req     downscale_factor : ["FLOAT", {"default": 2.0, "min": 0.1, "max": 9.0, "step": 0.001}]
+  req     start_percent : ["FLOAT", {"advanced": true, "default": 0.0, "min": 0.0, "max": 1.0, "step": 0.001}]
+  req     end_percent : ["FLOAT", {"advanced": true, "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.001}]
+  req     downscale_after_skip : ["BOOLEAN", {"advanced": true, "default": true}]
+  req     downscale_method : ["COMBO", {"multiselect": false, "options": ["bicubic", "nearest-exact", "bilinear", "area", "bislerp"]}]
+  req     upscale_method : ["COMBO", {"multiselect": false, "options": ["bicubic", "nearest-exact", "bilinear", "area", "bislerp"]}]
+  OUT: [('MODEL', 'MODEL')]
+
+### ModelPatchTorchSettings
+  req     model : ["MODEL"]
+  req     enable_fp16_accumulation : ["BOOLEAN", {"default": false, "tooltip": "Enable torch.backends.cuda.matmul.allow_fp16_accumulation, requires pytorch 2.7.0 nightly."}]
+  OUT: [('MODEL', 'MODEL')]
+
+### PatchModelPatcherOrder
+  req     model : ["MODEL"]
+  req     patch_order : [["object_patch_first", "weight_patch_first"], {"default": "weight_patch_first", "tooltip": "Patch the comfy patch_model function to load weight patches (LoRAs) before compiling the model"}]
+  req     full_load : [["enabled", "disabled", "auto"], {"default": "auto", "tooltip": "Disabling may help with memory issues when loading large models, when changing this you should probably force model reload to avoid issues!"}]
+  OUT: [('MODEL', 'MODEL')]
+
+### ImageCompositeMasked
+  req     destination : ["IMAGE", {}]
+  req     source : ["IMAGE", {}]
+  req     x : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  req     y : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  req     resize_source : ["BOOLEAN", {"default": false}]
+  opt     mask : ["MASK", {}]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### MaskToImage
+  req     mask : ["MASK", {}]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### ImageToMask
+  req     image : ["IMAGE", {}]
+  req     channel : ["COMBO", {"multiselect": false, "options": ["red", "green", "blue", "alpha"]}]
+  OUT: [('MASK', 'MASK')]
+
+### SolidMask
+  req     value : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  req     width : ["INT", {"default": 512, "min": 1, "max": 16384, "step": 1}]
+  req     height : ["INT", {"default": 512, "min": 1, "max": 16384, "step": 1}]
+  OUT: [('MASK', 'MASK')]
+
+### ImageBlend
+  req     image1 : ["IMAGE", {}]
+  req     image2 : ["IMAGE", {}]
+  req     blend_factor : ["FLOAT", {"default": 0.5, "min": 0.0, "max": 1.0, "step": 0.01}]
+  req     blend_mode : ["COMBO", {"multiselect": false, "options": ["normal", "multiply", "screen", "overlay", "soft_light", "difference"]}]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### ImageAdd NOT FOUND
+### ImageMultiply NOT FOUND
+### ImageScaleToTotalPixels
+  req     image : ["IMAGE", {}]
+  req     upscale_method : ["COMBO", {"multiselect": false, "options": ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]}]
+  req     megapixels : ["FLOAT", {"default": 1.0, "min": 0.01, "max": 16.0, "step": 0.01}]
+  req     resolution_steps : ["INT", {"advanced": true, "default": 1, "min": 1, "max": 256}]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### ImageCrop
+  req     image : ["IMAGE", {}]
+  req     width : ["INT", {"default": 512, "min": 1, "max": 16384, "step": 1}]
+  req     height : ["INT", {"default": 512, "min": 1, "max": 16384, "step": 1}]
+  req     x : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  req     y : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### ImagePadForOutpaint
+  req     image : ["IMAGE"]
+  req     left : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 8}]
+  req     top : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 8}]
+  req     right : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 8}]
+  req     bottom : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 8}]
+  req     feathering : ["INT", {"default": 40, "min": 0, "max": 16384, "step": 1, "advanced": true}]
+  OUT: [('IMAGE', 'IMAGE'), ('MASK', 'MASK')]
+
+### ImageInvert
+  req     image : ["IMAGE"]
+  OUT: [('IMAGE', 'IMAGE')]
+
+### InvertMask
+  req     mask : ["MASK", {}]
+  OUT: [('MASK', 'MASK')]
+
+### GrowMask
+  req     mask : ["MASK", {}]
+  req     expand : ["INT", {"default": 0, "min": -16384, "max": 16384, "step": 1}]
+  req     tapered_corners : ["BOOLEAN", {"advanced": true, "default": true}]
+  OUT: [('MASK', 'MASK')]
+
+### FeatherMask
+  req     mask : ["MASK", {}]
+  req     left : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  req     top : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  req     right : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  req     bottom : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+  OUT: [('MASK', 'MASK')]
+
+### BlurMask NOT FOUND
+### DilateMask NOT FOUND
+### NoiseImage NOT FOUND
+### GetLatentSize
+  req     latent : ["LATENT", {"tooltip": "The image or video latent to inspect."}]
+  OUT: [('width', 'INT'), ('height', 'INT'), ('frames', 'INT'), ('batch_size', 'INT')]
+
+### LatentFlip
+  req     samples : ["LATENT"]
+  req     flip_method : [["x-axis: vertically", "y-axis: horizontally"]]
+  OUT: [('LATENT', 'LATENT')]
+
+### SetLatentNoiseMask
+  req     samples : ["LATENT"]
+  req     mask : ["MASK"]
+  OUT: [('LATENT', 'LATENT')]
+
+### EmptyLatentImagePresets
+  req     dimensions : [["512 x 512 (1:1)", "768 x 512 (1.5:1)", "960 x 512 (1.875:1)", "1024 x 512 (2:1)", "1024 x 576 (1.778:1)", "1536 x 640 (2.4:1)", "1344 x 768 (1.75:1)", "1216 x 832 (1.46:1)", "1152 x 896 (1.286:1)", "1024 x 1024 (1:1)"], {"default": "512 x 512 (1:1)"}]
+  req     invert : ["BOOLEAN", {"default": false}]
+  req     batch_size : ["INT", {"default": 1, "min": 1, "max": 4096}]
+  OUT: [('Latent', 'LATENT'), ('Width', 'INT'), ('Height', 'INT')]
+
+### EmptyLatentImageCustomPresets
+  req     dimensions : [[]]
+  req     invert : ["BOOLEAN", {"default": false}]
+  req     batch_size : ["INT", {"default": 1, "min": 1, "max": 4096}]
+  OUT: [('Latent', 'LATENT'), ('Width', 'INT'), ('Height', 'INT')]
+
+### LatentUpscaleBy
+  req     samples : ["LATENT"]
+  req     upscale_method : [["nearest-exact", "bilinear", "area", "bicubic", "bislerp"]]
+  req     scale_by : ["FLOAT", {"default": 1.5, "min": 0.01, "max": 8.0, "step": 0.01}]
+  OUT: [('LATENT', 'LATENT')]
+
+### CLIPTextEncode
+  req     text : ["STRING", {"multiline": true, "dynamicPrompts": true, "tooltip": "The text to be encoded."}]
+  req     clip : ["CLIP", {"tooltip": "The CLIP model used for encoding the text."}]
+  OUT: [('CONDITIONING', 'CONDITIONING')]
+
+### CLIPSetLastLayer
+  req     clip : ["CLIP"]
+  req     stop_at_clip_layer : ["INT", {"default": -1, "min": -24, "max": -1, "step": 1, "advanced": true}]
+  OUT: [('CLIP', 'CLIP')]
+
+### ModelMemoryUseReportPatch
+  req     model : ["MODEL"]
+  OUT: [('MODEL', 'MODEL')]
+
+### USOStyleReference
+  req     model : ["MODEL"]
+  req     model_patch : ["MODEL_PATCH"]
+  req     clip_vision_output : ["CLIP_VISION_OUTPUT"]
+  OUT: [('MODEL', 'MODEL')]
+
+### Krea2TurboReferenceSigmaSchedulerFromLatent
+  req     model : ["MODEL"]
+  req     latent : ["LATENT", {"tooltip": "Connect the same Empty Latent Image used by the sampler. The node validates the actual canvas alignment."}]
+  req     steps : ["INT", {"default": 8, "min": 1, "max": 10000, "tooltip": "The reference Krea 2 Turbo setup uses 8 steps."}]
+  req     denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01, "tooltip": "1.0 uses the complete reference schedule. Lower values keep the final requested number of steps from a longer schedule."}]
+  OUT: [('sigmas', 'SIGMAS'), ('latent', 'LATENT')]

@@ -1,0 +1,27 @@
+{
+  "id": "m-f2-service",
+  "name": "服务与 API",
+  "domain": "平台",
+  "status": "building",
+  "owner": "平台席",
+  "duty": "Export a read-only settled region view for client integration",
+  "inputs": "World clock, event log, and region settlement",
+  "outputs": "UTF-8 JSON on stdout",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "python modules/m-f2-service/src/region_view.py",
+  "verify": "Export exits 0 for settled inputs and rejects stale inputs",
+  "forbidden": "不得修改其他模块目录；不得私改契约",
+  "next": "Integrate the region view into the Tuanjie client and verify version handling",
+  "writes": [
+    "modules/m-f2-service/src/",
+    "modules/m-f2-service/MODULE.md"
+  ],
+  "reads": [
+    "modules/m-w2-clock/data/events.jsonl",
+    "modules/m-w3-settle/data/state.json",
+    "modules/m-w2-clock/data/time.json"
+  ]
+}

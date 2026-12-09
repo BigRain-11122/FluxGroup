@@ -1,0 +1,1859 @@
+########## LS FLEET :: D:\FluxGroup\cph4\fleet
+F  ACCEPTANCE-BOARD.md
+F  ACCEPTANCE-v1.json
+F  ADVANCE-7x24-v1.md
+F  AGENT-CAPACITY-v1.json
+F  AGENT-FLEET-ONESHOT-UNIVERSAL-v1.md
+F  AGENT-MANAGEMENT-MINDMAP.html
+F  AGENT-NET-UNIVERSAL-PROMPT.md
+F  AGENT-TEAMS-v1.json
+F  AGGREGATE-TARGET.json
+F  AI-ENV-SPEC-v1.json
+F  ARCHIVE-LEDGER.jsonl
+F  ARTIFACT-BACKUP-RULES-v1.md
+F  ASK-20261125-BUILD.jsonl
+F  ASK-20261125-ORPHANS.jsonl
+F  ASK-20261127-gzh-data-per-machine.jsonl
+F  ASSET-FIX-20261119.md
+F  ASSET-GEN-PENDING.json
+F  ASSET-HEALTH-20261119.md
+F  ASSET-STORE.json
+F  ASSET-VAULT.json
+F  AUDIO-BGM-SPEC-v1.json
+F  AUDIT-20261027-workflow-director.md
+F  AUTOMATION-GRID-v1.json
+F  AUTOMATION-GRID.md
+F  AUTOMATION-SURFACE-20261103.json
+F  AUTOMATION-v1.json
+F  AUTONOMY-CONFIG.json
+F  AUTONOMY-SYSTEM-v1.md
+F  AUTONOMY-V3.md
+F  BACKLOG-LEDGER-20261103.md
+F  BEHAVIOR-SURFACE-v1.json
+F  BIGLOOM-LINE-MAP-v1.md
+F  BLOCKER-LOOP.md
+F  BLOCKER-TAXONOMY-v1.json
+F  BLOCKERS.md
+F  BRAIN-SEAT.json
+F  BRIEF.md
+F  BU-SURVEY.json
+F  BUSINESS-MAP-v1.json
+F  CAPABILITIES.md
+F  CAPABILITY-BRIEF.md
+F  CAPABILITY-DIMENSIONS-v1.md
+F  CARD-POLICY-v1.json
+F  CEO-DEFECT-LEDGER-v1.md
+F  CEO-DEMAND-LEDGER-v1.json
+F  CEO-NEXT.md
+F  CEO-PAUSED.json
+F  CEO-THREE.md
+F  CITY-FACES-v1.json
+F  CITY-TOP-DESIGN-v1.md
+F  CLOUD-OFF-LANDING-20261020.md
+F  CLOUD-OFF-LOCAL-ONLY-v1.md.disabled-20261023-2358
+F  CODELY-BRIDGE-COMPLIANCE-v1.json
+F  CODELY-BRIDGE-DECISION-v1.md
+F  CODELY-BRIDGE-DEMO-CARD-v1.json
+F  COMMAND-BOARD.md
+F  COMMAND-CADENCE-v1.json
+F  COMMAND-CADENCE-v1.md
+F  COMMAND-CADENCE-v2.json
+F  COMMAND-CADENCE-v2.md
+F  COMMAND-CADENCE-v3.json
+F  COMMAND-CADENCE-v3.md
+F  CONSOLIDATION-20261102.md
+F  CONTENT-GC-POLICY-v1.md
+F  CONTENT-WINS-LEDGER-v1.md
+F  CPU-PLAN-v1.json
+F  CROSS-MACHINE-EXEC-v1.md
+F  CROSS-TALK-INDEX.json
+F  DAILY-BRIEF.md
+F  DECISION-LAYERS-v1.json
+F  DELETED-20261202.md
+F  DIRECTION-20261101.md
+F  DISPATCH-LEDGER-20261109.jsonl
+F  DOC-DELIVERY-LAW-v1.md
+F  FILE-MANAGEMENT-v1.md
+F  FLEET-ALIGN-PROMPT-v1.md
+F  FLEET-BRANCHES.json
+F  FLEET-COMPUTE-ARCHITECTURE.md
+F  FLEET-EXEC-v1.md
+F  FLEET-GIT-RULES-v1.md
+F  FLEET-IDENTITY-v1.json
+F  FLEET-NET-AUDIT-20261127.md
+F  FLEET-PLAN-24H-v1.json
+F  FLEET-SPEC.md
+F  FORECAST-20261103.json
+F  FORECAST-20261104.json
+F  FORECAST-20261105.json
+F  FORECAST.md
+F  FORK-STATUS.json
+F  GAME-PARALLEL-START-20261018.md
+F  GIT-FLEET-MODEL-v1.md
+F  GIT-LAYERS-v1.md
+F  GROWTH-AND-MATERIALS-LEDGER-20261111.md
+F  GZH-COMPUTE-ALLOCATION-v1.json
+F  HANDOVER-20261120-CONTENT-TO-VISUAL.md
+F  IMPROVE-BACKLOG-v1.json
+F  INCIDENT-LEDGER.md
+F  INCREMENT-READINESS-v1.md
+F  INCREMENT-STATUS.md
+F  INDEX.md
+F  INTAKE-PENDING.jsonl
+F  INVARIANTS-BASELINE.json
+F  INVENTORY-20261130.json
+F  ISLANDS.json
+F  JUDGE-PANELS-v1.json
+F  LAB-TOOL-LEDGER.jsonl
+F  LANE-REGISTRY.jsonl
+F  LANES-BOARD.md
+F  LESSONS-LEDGER.jsonl
+F  LESSONS-SEED-v1.json
+F  LINE-NEXT-STEPS.json
+F  LINE-REGISTRY.json
+F  LINES-v1.json
+F  LINES-v1.md
+F  LOCAL-ANALYST.md
+F  LOCAL-CAPACITY-20261111.md
+F  LOCAL-CLOSURE-v1.md
+F  LOCAL-COMPUTE-ALLOCATION-v1.md
+F  LOCAL-DIGEST.md
+F  LOCAL-ENDPOINT.json
+F  LOCAL-INFERENCE-RESEARCH-v1.md
+F  LOCAL-LANES-v1.json
+F  LOCAL-LLM-ROLE-20261103.md
+F  LOCAL-MODEL-CEILING-v1.json
+F  LOCAL-MODEL-POLICY.json
+F  LOCAL-MODEL-SHAPE-v1.md
+F  LOCAL-SESSION-BRIEF.md
+F  MAC-CAPACITY-SURFACE-v1.json
+F  MAC-HYGIENE-v1.json
+F  MAC-MODEL-ALLOCATION-v1.json
+F  MAC-SCOPE-v1.json
+F  MAC-SLOTS-v1.json
+F  MACHINE-ROSTER.json
+F  MASTER-AGENT-DUTIES-v1.json
+F  MASTER-AGENT-v1.md
+F  MASTER-DUTIES-v3.json
+F  MASTER-NODE.json
+F  MASTER-RULING-20261114.md
+F  MASTER-SCREEN.md
+F  MEM-GUARD-v1.json
+F  MEM-GUARD.md
+F  MODEL-COMPUTE.json
+F  MODEL-EVAL-DISCRIMINATE-v1.md
+F  MODEL-EVAL-RESULT.md
+F  MODEL-MONITOR-MATRIX-v1.json
+F  MODEL-MONITOR-MATRIX-v2.json
+F  MODEL-POLICY.json
+F  MODEL-ROUTING-v2.json
+F  MV-LOCAL-LOOP-RUNBOOK-v1.md
+F  NESTED-REPOS-v1.md
+F  NEXT-ACTIONS-20261103.json
+F  NEXT-ACTIONS-20261104.json
+F  NEXT-ACTIONS-20261105.json
+F  NEXT-ACTIONS-20261106.json
+F  NEXT-ACTIONS-20261107.json
+F  NEXT-ACTIONS-20261108.json
+F  NEXT-ACTIONS-20261109.json
+F  NEXT-ACTIONS-20261110.json
+F  NEXT-ACTIONS-20261111.json
+F  NEXT-ACTIONS-20261114.json
+F  NEXT-ACTIONS-20261115.json
+F  NEXT-ACTIONS-20261116.json
+F  NEXT-ACTIONS-20261117.json
+F  NEXT-ACTIONS-20261118.json
+F  NEXT-ACTIONS-20261119.json
+F  NEXT-ACTIONS-20261120.json
+F  NEXT-ACTIONS-20261129.json
+F  NEXT-ACTIONS-20261130.json
+F  NORTH-STAR.json
+F  ONBOARD-AFTER-SYNC.md
+F  OPTIMIZATION-SURFACE-v1.json
+F  ORG-MINDMAP.html
+F  ORG-V3-20261202.md
+F  OS-MATRIX-v1.json
+F  OUTPUT-BOARD.md
+F  OUTPUT-SOURCES.json
+F  PLAN-TODAY.md
+F  PRIORITY-20261103.json
+F  PROBLEM-REGISTRY.md
+F  PRODUCTION-BACKLOG.jsonl
+F  PRODUCTION-QUEUE.jsonl
+F  PRODUCTION-QUEUE.jsonl.94665.1794149140027354000.tmp
+F  PRODUCTION-QUEUE.jsonl.bak2-20261109-005050
+F  PRODUCTS.json
+F  PRODUCTS.jsonl
+F  PROGRESS.md
+F  QUALITY-AGENTS-v1.json
+F  QUALITY-BOARD.md
+F  QUEUE-CONFLICT-RESOLVE-20261108.md
+F  QUOTA.json
+F  RECURRING-WORK.jsonl
+F  REHEARSAL-LOG.md
+F  REPO-AUDIT.json
+F  REPO-AUDIT.md
+F  RESIDENT-VS-ONDEMAND-20261111.md
+F  RETRO-SPEC-v1.json
+F  RETRO-V2-20261202.md
+F  RETRO-V3-20261204.md
+F  RETRO.md
+F  REVIEW-POLICY-v1.json
+D  REVIEWS
+F  RI-DEPT-v1.md
+F  ROOT-CAUSE-LEDGER-v1.json
+F  RULES.md
+F  SELF-AUDIT-20261127.md
+F  SERVICE-LEVEL-v1.json
+F  SHOWCASE.md
+F  SITUATION-CLOSURE.md
+F  SITUATION-REGISTRY-v1.json
+F  SOAK-BASELINE.json
+F  SQUEEZE-MATRIX.md
+F  STAGE-LIVENESS.md
+F  STARTUP-INVENTORY-20261111.json
+F  STATE-MACHINE-v1.json
+F  STATIONS.json
+F  STOP-INVENTORY-20261127.json
+F  STORAGE-POLICY-v1.json
+F  STRUCTURE-CHECK.md
+F  SUBREPO-STATUS.md
+F  SYNC-DESIGN-v2.md
+F  SYNC-STATUS.md
+F  TAXONOMY-v1.json
+F  TEST-PLAN-v2.md
+F  TOOLS-MANUAL.json
+F  UNIFIED-COMMAND-PLANE-v1.md
+F  UNLOCK-PLANS.json
+F  VOICE-V1.md
+F  WORK-RULES.disabled-20261029.jsonl
+F  WORK-RULES.jsonl
+F  WORKBUDDY-UPGRADE-PLAN-v1.md
+F  YIELD-VIOLATION-20261106.jsonl
+D  _archive-20261102
+D  _legacy-root-fleet-20261027
+D  agent
+D  anchor
+D  archive
+D  artifacts
+D  asset-lib-v1
+D  audits
+D  bili-ops
+F  bm-b-model-stack-20261016.md
+D  bm-d-onboarding
+D  bmc
+D  bmc-self-drive
+D  car-gaming-v1
+D  checkups
+F  closeout-bm-a.json
+F  closeout-bm-b.json
+D  cmd
+D  company
+D  conversions
+D  cross-talk
+F  dirty-inventory-20261117.txt
+D  dispatch
+D  dispatcher
+D  domain
+D  drama
+D  drama-001-stockera
+D  drama-dept-v1
+D  duanju-dept-v1
+D  env
+D  game-v1
+D  game-v2
+D  gc-reports
+D  h3-local-test
+D  handover
+D  hardware
+D  idle-guard-kit
+D  inbox
+D  lanes
+D  launchd
+D  lib
+D  lines
+D  machine-state-kit
+D  market
+D  meme-daily-v1
+D  memory
+D  model-policy
+D  model-radar
+D  model-slots
+D  mv-album-001-jay
+D  mv-lora
+D  mv0001-handover
+D  nodes
+D  order-bus
+D  oss
+D  out
+D  plans
+D  production
+D  products
+D  prompt-library
+D  quality
+D  queue-receipts
+F  qwen21-deploy-receipt-c2099.md
+D  receipts
+D  repairs
+D  reports
+D  research
+D  ri
+D  rt
+D  selfmedia
+D  shortvideo-dept
+D  social
+D  state
+D  stations
+D  storage
+D  subsidiary-coo
+D  token-ledger
+D  vault
+D  video-remix-dept
+D  voice
+D  voicebank
+D  work-bank
+D  workflow-audit
+
+########## LS TOOLS-FLEET :: D:\FluxGroup\Tools\fleet
+D  __pycache__
+F  ab_matrix.py
+F  accept_run.py
+F  acceptance.py
+F  account_plan.py
+F  ack_write.py
+F  activity_clock.py
+F  adapter_router.py
+F  agent-bm-b.bat
+F  agent-bm-c.bat
+F  agent.py
+F  agent_audit.py
+F  agent_daemon.py
+F  agent_install.sh
+F  agent_lane.sh
+F  agent_schedule.py
+F  agent_team.py
+F  ai_rate.py
+F  android_collect.py
+F  android_farm.py
+F  android_login.py
+F  arch_perf.py
+F  arm_probe.py
+F  article_quality_check.py
+F  artifact_intake.py
+F  artifact_push.ps1
+F  artifact_push_stage.py
+F  artifact_review.py
+F  artifact_status.py
+F  asr_qc_win.py
+F  asset_board.py
+F  asset_caption.py
+F  asset_dataset_audit.py
+F  asset_dedupe.py
+F  asset_env_check.py
+F  asset_gap_audit.py
+F  asset_gen.py
+F  asset_incoming_verify.py
+F  asset_library_check.py
+F  asset_prompts.py
+F  asset_pull.py
+F  asset_reach.py
+F  asset_relay.py
+F  asset_share.py
+F  audience_panel.py
+F  audio_bgm_fill.py
+F  audit_deep.py
+F  audit_dupes.py
+F  automation_plan.py
+F  automation_runner.py
+F  autowork.py
+F  backlog_fill.py
+F  backup_sync.sh
+F  bank_autofill.py
+F  biggame_onepager.py
+F  bigloom_done.py
+F  bili_login.py
+F  bili_norms.py
+F  bili_sources_refresh.py
+F  blind_ab.py
+F  blocker_ledger.py
+F  blocker_loop.py
+F  bmc_autodrive_guard.py
+F  bmc_chain_publish.py
+F  bmc_env_unblock.py
+F  bmc_orchestrator.py
+F  bmc_pipeline_evolution.py
+F  bmc_prod.py
+F  bmc_production_router.py
+F  bmc_review_feedback_loop.py
+F  bmc_supervisor.py
+F  bootstrap_mac.sh
+F  brain_brief.py
+F  brain_service.py
+F  brain_stress.py
+F  branch_guard.py
+F  browser_daemon.py
+F  bu_survey.py
+F  build_write_trainset.py
+F  bulletin.py
+F  bus_land.py
+F  cadence.py
+F  cadence_build.py
+F  canary.py
+F  canon_check.py
+F  capability_registry.py
+F  capacity_guard.py
+F  capacity_probe.py
+F  card_contract_check.py
+F  card_gate.py
+F  card_policy.py
+F  census.py
+F  ceo_default.py
+F  ceo_mode.sh
+F  ceo_pilot.py
+F  ceo_three.py
+F  chain_cases.py
+F  chain_test.py
+F  char_dataset.py
+F  char_gen.py
+F  char_plan.py
+F  check_local_llm.py
+F  checkups.py
+F  chief.py
+F  city_state.py
+F  claim-bm-a.cmd
+F  clock_resync.py
+F  closer.py
+F  cloud_budget.py
+F  cloud_providers.py
+F  cloud_runner.py
+F  cmd_latency.py
+F  codely_bridge.py
+F  comfy_guard.py
+F  commander.py
+F  comment_ab.py
+F  comment_harvest.py
+F  comment_taste.py
+F  comms_check.py
+F  compose_writer.py
+F  compute_alloc.py
+F  compute_broker.py
+F  compute_ledger.py
+F  compute_meter.py
+F  compute_offer.py
+F  condition_matrix.py
+F  conflict_marker_scrub.py
+F  console_server.py
+F  contact_sheet.py
+F  copy_compliance.py
+F  corpus_bake.py
+F  corpus_classify.py
+F  cost_attrib.py
+F  cpu_alloc.py
+F  cpu_lane.py
+F  cred_vault.py
+F  cross_account_dup.py
+F  daily_brief.py
+F  day_plan.py
+F  dcd_loop.py
+F  deai_check.py
+F  decision_close.py
+F  decision_router.py
+F  deep_reason.py
+F  demand_audit.py
+F  demand_gen.py
+F  deploy_gate.py
+F  digest_agent.py
+F  disk_release.sh
+F  diversity_audit.py
+F  docbus.py
+F  docs_curate.py
+F  domain_funnel.py
+F  domain_prep.py
+F  done_audit.py
+F  dr_check.py
+F  drama_assemble.py
+F  drama_av_manifest.py
+F  drama_canon.py
+F  drama_ep_chain.py
+F  drama_i2v_plan.py
+F  drama_inventory.py
+F  drama_kf_batch.py
+F  drama_kf_plan.py
+F  drama_manifest.py
+F  drama_prompt_critic.py
+F  drama_quality_gate.py
+F  drama_rules.py
+F  dsh_brain.py
+F  dsh_local.py
+F  duties_audit.py
+F  duty24.py
+F  e2e_gate.py
+F  edit_lock.py
+F  embed_dedupe.py
+F  enable-remote-exec.ps1
+F  enable_selftest.py
+F  env-probe-daily.ps1
+F  env_align.py
+F  env_probe.py
+F  env_selfheal.py
+F  eval_trend.py
+F  eval_write_lora.py
+F  evolve_audit.py
+F  executor_guard.py
+F  executor_revive.py
+F  exp_matrix.py
+F  face_report.py
+F  fact_check.py
+F  failed_triage.py
+F  fan_boost.py
+F  fill_loop.sh
+F  fill_loop2.sh
+F  fill_loop3.sh
+F  fleet_agent.py
+F  fleet_board.py
+F  fleet_brain.py
+F  fleet_brief.py
+F  fleet_bus.py
+F  fleet_cmd.py
+F  fleet_contingency.py
+F  fleet_control.py
+F  fleet_dashboard.py
+F  fleet_deadline.py
+F  fleet_doc.py
+F  fleet_governor.py
+F  fleet_hb.py
+F  fleet_health.py
+F  fleet_identity.py
+F  fleet_index.py
+F  fleet_lane.py
+F  fleet_liveness.py
+F  fleet_loop_verify.py
+F  fleet_order_bus.py
+F  fleet_plan24.py
+F  fleet_rehearsal.py
+F  fleet_selfcheck.py
+F  fleet_status.py
+F  fleet_supervisor.py
+F  fleet_sync_probe.py
+F  fleet_verify.py
+F  fleet_view.py
+F  flux_check.py
+F  flux_contracts.py
+F  flux_eventlog.py
+F  fluxctl.py
+F  forecast.py
+F  fork_close.py
+F  fork_repair.py
+F  forum_comments.py
+F  free_mem.py
+F  freq_policy.py
+F  full_load.py
+F  game_pack_scan.py
+F  game_submit_pack.py
+F  gate_calibrate.py
+F  gate_regression.py
+F  gate_report.py
+F  git-rebase-guard.py
+F  go_live_preflight.py
+F  gpu_lease.py
+F  gpu_squeeze.py
+F  gpu_squeeze_run.sh
+F  grid_run.py
+F  guard-c.cmd
+F  gzh.py
+F  gzh_agent.py
+F  gzh_article_check.py
+F  gzh_authority_check.py
+F  gzh_bank.py
+F  gzh_batch.py
+F  gzh_brand.py
+D  gzh_core
+F  gzh_corpus_expand.py
+F  gzh_craft.py
+F  gzh_daily.py
+F  gzh_db.py
+F  gzh_demand.py
+F  gzh_e2e.py
+F  gzh_fact_check.py
+F  gzh_factory.py
+F  gzh_fig.py
+F  gzh_form.py
+F  gzh_formstats.py
+F  gzh_hot.py
+F  gzh_images.py
+F  gzh_images_fetch.py
+F  gzh_logic_check.py
+F  gzh_look.py
+F  gzh_loop.py
+F  gzh_metrics.py
+F  gzh_outline.py
+F  gzh_panel.py
+F  gzh_panel2.py
+F  gzh_pick.py
+F  gzh_pipeline.py
+F  gzh_plan24.py
+F  gzh_plan_year.py
+F  gzh_polish.py
+F  gzh_preview.py
+F  gzh_publish.py
+F  gzh_quality.py
+F  gzh_queue_write.py
+F  gzh_render.py
+F  gzh_reopt.py
+F  gzh_retro.py
+F  gzh_rigor_check.py
+F  gzh_roster.py
+F  gzh_schedule.py
+F  gzh_score.py
+F  gzh_season_check.py
+F  gzh_shift.py
+F  gzh_status.py
+F  gzh_theme.py
+F  gzh_thesis_gen.py
+F  gzh_title.py
+F  gzh_to100.py
+F  gzh_topics.py
+F  gzh_topics_v2_check.py
+F  gzh_trainset.py
+F  gzh_tree.py
+F  gzh_visual_check.py
+F  gzh_week.py
+F  gzh_write.py
+F  handoff.py
+F  harvest_generic.py
+F  harvest_weread.py
+F  human_corpus.py
+F  human_rhythm.py
+F  icon_art_director.py
+F  icon_render_local.py
+F  icon_supply.py
+F  improve_drive.py
+F  increment_probe.py
+F  install-fanctl.sh
+F  install_drive_agent.py
+F  integrity_check.py
+F  inventory_guard.py
+F  job_kf_batch.py
+F  judge_bench.py
+F  kb_build.py
+F  keepalive.sh
+F  lane_agent.py
+F  lane_install.py
+F  lane_registry.py
+F  lane_state.py
+F  lane_trust.py
+F  ledger_guard.py
+F  lib_consolidate.py
+F  line_agents.py
+F  line_canon.py
+F  line_gate.py
+F  line_plan.py
+F  line_runner.py
+F  line_triage.py
+F  lines_check.py
+F  llm_client.py
+F  llm_gateway.py
+F  llm_selftest.py
+F  load_watch.py
+F  local_ai_business.py
+F  local_analyst.py
+F  local_auditor.py
+F  local_brief.py
+F  local_capacity_bench.py
+F  local_decide.py
+F  local_dispatcher.py
+F  local_gen.py
+F  local_inference_audit.py
+F  local_judge.py
+F  local_llm_bench.py
+F  local_loop_check.py
+F  local_model.py
+F  local_planner.py
+F  local_review.py
+F  local_reviewer.py
+F  local_task.py
+F  local_worker.py
+F  login_once.py
+F  login_pass.py
+F  loop_close.py
+F  loop_liveness.py
+F  loop_regression.py
+F  loop_test.py
+F  lora_night_run.py
+F  lora_switch.sh
+D  mac-setup
+F  mac_farm.py
+F  mac_hygiene.py
+F  mac_loadout.py
+F  make_index.py
+F  market_brief.py
+F  master-fallback.cmd
+F  master_agent.py
+F  master_loop.py
+F  master_patrol.py
+F  master_pulse.py
+F  master_solver.py
+F  mem_gate.py
+F  mem_guard.py
+F  mem_probe.py
+F  memory_nightly.py
+F  mine_car_facts.py
+F  mlx_bench.py
+F  mlx_lora_server.sh
+F  model_bench.py
+F  model_eval_business.py
+F  model_eval_discriminate.py
+F  model_eval_extra.py
+F  model_eval_repair.py
+F  model_eval_report.py
+F  model_eval_suite.py
+F  model_fit_bench.py
+F  model_full_scenario.py
+F  model_gateway.py
+F  model_names.py
+F  model_pipeline.py
+F  model_plan.py
+F  model_policy.py
+F  model_queue.py
+F  model_radar.py
+F  model_stress.py
+F  model_watch.py
+F  music_comments.py
+F  news_comments.py
+F  next_actions.py
+F  night_fill.py
+F  night_harvest.py
+F  night_plan.py
+F  no_receipt_audit.py
+F  node_closeout.ps1
+F  node_sync.py
+F  node_write_health.py
+F  notify.py
+F  ops_metrics.py
+F  order_watch.py
+F  org_decide.py
+F  org_design_check.py
+F  os_matrix.py
+F  oss_radar.py
+F  outcome_harvest.py
+F  output_board.py
+F  own_videos.py
+F  pack_release.py
+F  panel_review.py
+F  parallel_sim.py
+F  patrol.py
+F  patrol_local.py
+F  patrol_seats.py
+F  pause_integrity.py
+F  peer_wake.ps1
+F  persona_mine.py
+F  plan_convert.py
+F  planner-c.cmd
+F  planner.py
+F  platform_tone.py
+F  platform_voice.py
+F  pool_expand.py
+F  practice_10.py
+F  practice_due.py
+F  practice_experience.py
+F  practice_feed.py
+F  practice_tick.py
+F  prechange.py
+F  prep_work.py
+F  preview_concat.py
+F  produce_run.py
+F  progress_view.py
+F  promote_ready.py
+F  prompt_en.py
+F  pulse_watchdog.py
+F  quality_agent.py
+F  quality_agents.py
+F  quality_gate.py
+F  quality_score.py
+F  quant_conclusion.py
+F  quant_positions_bridge.py
+F  quant_signal.py
+F  queue_card_audit.py
+F  queue_integrity.py
+F  queue_repair.py
+F  queue_sanitize.py
+F  radar.py
+F  receipt_attrib.py
+F  receipt_match.py
+F  receipts_reconcile.py
+F  recon_analysis.py
+F  recon_recipe.py
+F  redline_guard.py
+F  regression.py
+F  rehearsal.py
+F  remote_closeout_card.py
+F  reply_probe.py
+F  reply_quality.py
+F  reply_tick.py
+F  repo_deep.py
+F  repo_layers.py
+F  repo_map.py
+F  repo_rag.py
+F  res_alloc.py
+F  resilience.py
+F  resource_governor.py
+F  restore_after_train.sh
+F  retro.py
+F  review_packet.py
+F  review_proxy.py
+F  ri_dept.py
+F  risky_diagnose.py
+F  rmbg_matte.py
+F  robustness_suite.py
+F  rollout.py
+F  root_cause_audit.py
+F  router.py
+F  run_all_tests.py
+F  seat_dispatch.py
+F  seat_runner.py
+F  security_ledger.py
+F  seg_policy.py
+F  seg_propose.py
+F  segment_fill.py
+F  segment_personas.py
+F  segments.py
+F  self_acquire.py
+F  self_improve.py
+F  self_loop.py
+F  selfdrive.py
+F  selfgen.py
+F  selfwake.ps1
+F  selfwatch.py
+F  semantic_dupes.py
+F  service_guard.py
+F  session_brief.py
+F  ship_ledger.py
+F  showcase.py
+D  silence-hook
+F  silent_browser.py
+F  situation_audit.py
+F  skill_check.py
+F  skill_eval.py
+F  skill_install.py
+F  skill_promote.py
+F  skill_rollout.py
+F  slo_budget.py
+F  soak_watch.py
+F  social_24x7.py
+F  social_agent_day.py
+F  social_agent_monitor.py
+F  social_audit.py
+F  social_autopilot.py
+F  social_browser.py
+F  social_collect.py
+F  social_comment.py
+F  social_comment_gen.py
+F  social_douyin.py
+F  social_drafts.py
+F  social_eval.py
+F  social_guard.py
+F  social_health.py
+F  social_ingest.py
+F  social_learn.py
+F  social_loop.py
+F  social_metrics.py
+F  social_practice.py
+F  social_profile.py
+F  social_review.py
+F  social_risk.py
+F  social_riskguard.py
+F  social_session.py
+F  social_study.py
+F  social_study_run.sh
+F  social_surface.py
+F  social_sweep.py
+F  social_threads.py
+F  social_topics.py
+F  source_catalog.py
+F  squeeze.py
+F  stage_liveness.py
+F  state_machine.py
+F  state_push.py
+F  state_sync.py
+F  station-delivery-agent.cmd
+F  station-delivery-drive.cmd
+F  station_agent.py
+F  station_drive.py
+F  station_qa.py
+F  station_shards.py
+F  station_status.py
+F  steward.cmd
+F  steward.py
+F  stop-local-automation.sh
+F  storage_curator.py
+F  structure-check.ps1
+F  submit_docs.py
+F  submit_ledger_fill.py
+F  subrepo_probe.py
+F  subs_asr.py
+F  subs_qc.py
+F  supply_batch.py
+F  supply_guard.py
+F  supply_target.py
+F  surface_audit.py
+F  surface_status.py
+F  switch_v3.py
+F  tailnet_audit.py
+F  tailnet_health.py
+F  tailnet_hub.py
+F  taste_dims.py
+F  test_catalog.py
+F  text_clean.py
+F  token_guard.py
+F  tool_watch.py
+F  train_build.py
+F  train_eval.py
+F  train_exclusive_guard.sh
+F  train_forever.py
+F  train_guard.py
+F  train_lessons.py
+F  train_lora.py
+F  train_pipe.py
+F  train_pipeline.py
+F  train_run.sh
+F  train_sample.py
+F  train_showcase.py
+F  tri_lane_probe.py
+F  tts_batch_check.py
+F  tune_loop.py
+F  unlock.py
+F  useful_load.py
+F  user_agent.py
+F  vault.py
+F  verify_done.py
+F  vertical_reframe.py
+F  video_brief.py
+F  video_titles_fill.py
+F  viz_audit.py
+F  voice_corpus_clean.py
+F  voice_corpus_prep.py
+F  voice_dataset.py
+F  voice_fetch_pd.py
+F  voice_gate.py
+F  voice_mine.py
+F  voice_spec.py
+F  voice_train.py
+F  vram_ceiling.py
+F  wait_map.py
+F  warm_models.py
+F  web_ai.py
+F  wechat_article.py
+D  win
+F  work_matrix.py
+F  workgen-c.cmd
+F  workgen.py
+F  zhihu_loop.py
+F  zhihu_verify.py
+
+########## LS MK-TOON :: D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon
+D  MKToon
+F  MKToon.meta
+
+########## LS MK-TOON-MKToon :: D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon
+D  Editor
+F  Editor.meta
+D  Shader
+F  Shader.meta
+
+########## LS PV-STORYBOARD :: D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard
+F  ACT1-DISCUSSION-v9.md
+F  ACT1-RELIGHT-PLAN.md
+F  ACT1-VIDEO-PROMPTS-v1.md
+F  ACT1-v10-EERIE-TO-ANIMATED.md
+F  ACT1-v11-COMPRESSED.md
+F  ACT1-v12-FINAL-SUMMON.md
+F  ACT1-v13-PERFORMANCE.md
+F  ACT1-v14-FINAL-SPIN.md
+F  ACT2-CAMERA-MAP-v1.md
+F  ACT2-SHOTLIST-v1.md
+F  ACT3-SHOTLIST-v1.md
+F  ACTING-UPGRADE-v1.md
+F  APPEARANCE-CRAFT-v1.md
+F  APPEARANCE-CRAFT-v2.md
+F  APPROVED-LEDGER.md
+F  ART-DIRECTION-DUDU-v1.md
+F  ASSETS-PV.md
+F  AUDIT-SHEET.md
+F  AUTO-PROGRESS-v1.md
+F  BOARD-AUDIT-v1.md
+F  CABIN-DESIGN-v2.md
+F  CABIN-DESIGN-v3.md
+F  CABIN-RESEARCH-v1.md
+F  CABIN-SHOT-REWRITE-v1.md
+F  CANON-ERRORS-v1.md
+F  CEO-ORDERS-PV-v1.md
+F  CEO-REQUIREMENTS-PV-v1.md
+F  CHARACTER-DESIGN-v1.md
+F  CHARACTER-DESIGN-v2.md
+F  CHARACTER-DESIGN-v3.md
+F  CHARACTER-IMAGE-SPEC-v1.md
+F  CHARACTER-LOCK-v23.md
+F  CHARACTER-SHEET-v1.md
+F  CHARACTER-SHEET-v2-CHANGES.md
+F  CONNECTIVITY-SPEC-v1.md
+F  COORD-20261204.md
+F  CORRECTION-20261202.md
+F  DECISION-QUEUE-20261206.md
+F  DECISION-v16-FINAL.md
+F  DELIVERY-CHECKLIST.md
+F  DIRECTOR-REVIEW-PV-v3.md
+F  DIRECTOR-REVIEW-PV-v4.md
+F  DIRECTOR-REVIEW-v7.md
+F  DISNEY-KIDROOM-RECON-v1.md
+F  ENTRANCE-SHOT-v1.md
+F  ENTRANCE-v3-FINGER-LIGHT.md
+F  ENTRANCE-v4-SUMMON.md
+F  ERRORS-CANON-v1.md
+F  EVIDENCE-INDEX-20261206.md
+F  EXPERT-PANEL-20261130.md
+F  GATE-REVIEW-v1.md
+F  I2V-ACT2-v1.md
+F  I2V-ACT2-v2.md
+F  I2V-ACT2-v3.md
+F  I2V-ACT3-C14-v3.md
+F  I2V-ACT3-C9-v2.md
+F  I2V-ACT3-R1-v1.md
+F  I2V-ACT3-reburns-1204pm.md
+F  I2V-ACT3-v1.md
+F  I2V-ACT34-N-v1.md
+F  I2V-PROMPTS-ACT3-20261208-v1.md
+F  I2V-PROMPTS-ACT3-20261208-v2.md
+F  I2V-PROMPTS-ACT3-20261208-v3.md
+F  I2V-PROMPTS-ACT3-20261208-v4.md
+F  I2V-PROMPTS-ACT3-20261208-v5.md
+F  I2V-PROMPTS-ACT3-20261208-v6.md
+F  I2V-v8-fixes.md
+F  INTRO-DURATION-SPEC.md
+F  LEDGER-ACT1-4SHOT.md
+F  LEDGER-PV-v1.md
+F  LEDGER-PV-v2.md
+F  LEDGER-PV-v3.md
+F  LIGHTING-DESIGN-v2.md
+F  LIGHTING-SPEC-DUDU-v1.md
+F  LOGIC-AUDIT-v1.md
+F  LOOK-SPEC-clean-v1.md
+F  NARRATIVE-20S-v1.md
+F  NARRATIVE-20S-v2.md
+F  NARRATIVE-CG-v10.md
+F  NARRATIVE-CG-v11.md
+F  NARRATIVE-CG-v12.md
+F  NARRATIVE-CG-v13.md
+F  NARRATIVE-CG-v14.md
+F  NARRATIVE-CG-v15.md
+F  NARRATIVE-CG-v16.md
+F  NARRATIVE-CG-v17.md
+F  NARRATIVE-CG-v18.md
+F  NARRATIVE-CG-v22.md
+F  NARRATIVE-CG-v23.md
+F  NARRATIVE-v15-VISUAL-FIXED.md
+F  NARRATIVE-v7-FINAL.md
+F  NEXT-ROUND.md
+F  OPENING-v5-brother-gives.md
+F  OPENING-v6-candybox.md
+F  PANEL-ACT2-v1.md
+F  PANEL-REVIEW-v1.md
+F  PANEL-REVIEW-v16-i2v.md
+F  PARENTS-MEMORY-POINTS-v2.md
+F  PARENTS-RETHINK-v1.md
+F  PARENTS-SHEET-v1.md
+F  PERFORMANCE-DUDU-v1.md
+F  PERFORMANCE-EMOTION-v17.md
+F  PIPELINE-v1.md
+F  PIXAR-LIGHT-SPEC-v1.md
+F  PIXAR-STANDARD-v1.md
+F  PLAN-PV-TONIGHT.md
+F  PROBLEM-REVIEW-v1.md
+F  PROMPT-PLAYBOOK-v2.md
+F  PROMPT-TEMPLATE-KF-v1.md
+F  PROMPTS-C1-C5.md
+F  PROMPTS-C6-C9.md
+F  PROMPTS-KF-ACT2-v2.md
+F  PROMPTS-KF-ACT3-C14-v3.md
+F  PROMPTS-KF-ACT3-N-v2.md
+F  PROMPTS-KF-ACT3-v1.md
+F  PROMPTS-KF-ACT3-v2.md
+F  PROMPTS-KF-REBURN-20261207-v10.md
+F  PROMPTS-KF-REBURN-20261207-v12.md
+F  PROMPTS-KF-REBURN-20261207-v13.md
+F  PROMPTS-KF-REBURN-20261207-v14.md
+F  PROMPTS-KF-REBURN-20261207-v2.md
+F  PROMPTS-KF-REBURN-20261207-v3.md
+F  PROMPTS-KF-REBURN-20261207-v4.md
+F  PROMPTS-KF-REBURN-20261207-v5.md
+F  PROMPTS-KF-REBURN-20261207-v6.md
+F  PROMPTS-KF-REBURN-20261207-v8.md
+F  PROMPTS-KF-REBURN-20261207-v9.md
+F  PROMPTS-KF-REBURN-20261207.md
+F  PROMPTS-KF-REBURN-20261208-v15.md
+F  PROMPTS-KF-REBURN-20261208-v16.md
+F  PROMPTS-KF-REBURN-20261208-v17.md
+F  PROMPTS-KF-REBURN-20261208-v18.md
+F  PROMPTS-KF-REBURN-20261208-v19.md
+F  PROMPTS-KF-REBURN-20261208-v20.md
+F  PROMPTS-KF-REBURN-20261208-v21.md
+F  PROMPTS-KF-REBURN-20261208-v22.md
+F  PROMPTS-KF-REBURN-20261208-v23.md
+F  PROMPTS-KF-REBURN-20261208-v24.md
+F  PROMPTS-KF-REBURN-20261208-v25.md
+F  PROMPTS-KF-REBURN-20261208-v26.md
+F  PROMPTS-KF-REBURN-20261208-v29.md
+F  PROMPTS-KF-REBURN-20261208-v30.md
+F  PROMPTS-KF-REBURN-20261208-v31.md
+F  PROMPTS-KF-REBURN-20261208-v32.md
+F  PROMPTS-KF-REBURN-20261208-v34.md
+F  PROMPTS-KF-REBURN-20261208-v35.md
+F  PROMPTS-KF-REBURN-20261208-v36.md
+F  PROMPTS-KF-REBURN-20261208-v37.md
+F  PROMPTS-KF-REBURN-20261208-v38.md
+F  PROMPTS-KF-REBURN-20261208-v39.md
+F  PROMPTS-KF-v8.md
+F  PV-MASTER-PLAN-v2.md
+F  PV-MASTER-PLAN-v3.md
+F  R1-DESIGN-KF-v1.md
+F  RECAP-v8-continuity.md
+F  REF-URLS-v1.md
+F  RESHOOT-PLAYBOOK-v1.md
+F  RETRO-20261201-repeat-mistakes.md
+F  RETRO-20261204-selfdrive.md
+F  RETRO-20261204-v6.md
+F  RETRO-20261205-pv-v9e.md
+F  RETRO-20261205-pv-v9f.md
+F  ROOF-LOCK-v1.md
+F  ROOM-ARC-v1.md
+F  ROOM-ARC-v2.md
+F  SCENE-PROPS-SPEC.md
+F  SCRIPT-PV-v1.md
+F  SCRIPT-PV-v2.md
+F  SCRIPT-PV-v3.md
+F  SEATING-LOCK-v1.md
+F  SELF-ASSESS-v9.md
+F  SELFCHECK-KF-v1.md
+F  SEQUENCE-v8-REORDER.md
+F  SHOT-DIAGNOSIS-v1.md
+F  SHOTLIST-v3.md
+F  SISTER-FACE-SPEC.md
+F  SOUND-DESIGN-v1.md
+F  STAGE-PLAN-v1.md
+F  STAGE0-REVIEW.md
+F  STAGE1-CHARACTERS-v2.md
+F  STAGE1-CHARACTERS.md
+F  STAGE2-PROPS-v1.md
+F  STAGE3-CABIN-MATERIAL-v1.md
+F  STAGE4-COLOR-SCRIPT-v1.md
+F  STORYBOARD-PV-v1.md
+F  STORYBOARD-PV-v2.md
+F  STORYBOARD-PV-v3.md
+F  STORYBOARD-PV-v4.md
+F  STYLE-DNA-v1.md
+F  STYLE-LOCK-v1.md
+F  TIMELINE-PV-v9.md
+F  TRANSITION-v1.md
+F  V10-RECEIPT-20261209.md
+F  VIDEO-RETRO-v1.md
+F  VISUAL-MP4-SURGERY.md
+
+########## LS BACKUPS :: D:\FluxGroup-store\backups
+D  memory-snapshot-20261209
+D  startup-20261207
+D  tasks-20261207
+
+########## MK-TOON Lib 搜索
+LIBDIR D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Common.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Composite.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Config.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Core.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DotsInstancingSetup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\GlobalShaderFeatures.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Lighting.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Pipeline.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\RenderersSetup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Surface.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Uniform.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DepthNormals\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DepthNormals\ProgramDepthNormals.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DepthNormals\Setup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DepthOnly\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DepthOnly\ProgramDepthOnly.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\DepthOnly\Setup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Forward\AddSetup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Forward\BaseSetup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Forward\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Forward\ProgramForward.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Meta\Common.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Meta\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Meta\ProgramMeta.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Meta\Setup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\MotionVectors\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\MotionVectors\ProgramMotionVectors.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\MotionVectors\Setup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Outline\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Outline\ProgramOutline.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Outline\Setup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\ShadowCaster\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\ShadowCaster\ProgramShadowCaster.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\ShadowCaster\Setup.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Universal2D\Data.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Universal2D\ProgramUniversal2D.hlsl
+HLSL D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\Universal2D\Setup.hlsl
+
+########## HEAD PV-MASTER-PLAN-v2
+# 吸嘟嘟 PV 总计划 v2 —— 从关键帧到可直接上线的成片（2026-12-03 · CEO 授权全片到底）
+
+> CEO 令（12-03 原话）：「按我们反复打磨的科学流程，列好所有任务，科学推进，直到成片，成片是要能直接上线的，音乐，配音，音效，调色，剪辑，字幕等等 全部都是迪士尼皮克斯的天花板级别的质量！」
+> 本文是任务链正身；状态在 `Tools/pv/PV-STATE.json`；夜班执行书 `night_produce.md`；裁决记录 `storyboard/PANEL-ACT2-v1.md`；分镜 `ROOM-ARC-v2.md`（第二幕）/ `ACT3-SHOTLIST-v1.md`（第三幕）。
+
+## 〇、质量天花板（每一项都有可核验的判据，不写形容词）
+
+| 维度 | 天花板口径 | 判据/工具 |
+|---|---|---|
+| 画面 | 三维动画电影画法统一；造型零漂移 | 关键帧六席 ≥8.5 + 导演三问；视频 analyze_video 无崩坏、eval 单帧跳变 <6；60fps 母版（RIFE ×2/×3 补帧） |
+| 剪辑 | 切点落拍、长短快慢有节奏、转场只用电影语法 | 配乐 BPM 实测（librosa）；ASL 2.4–2.6s，冲击拍 0.5–1.0s，情绪拍 ≥3.4s；禁白闪/缩放/故障抖动；情绪曲线两谷一峰（0.05 / 0.85） |
+| 音乐 | 原创配乐与画面逐段对位 + 「吸嘟嘟」奶音 hook | sonilo 分段生成→按剪辑点硬拼（`audio_reshape.py`）；假胜利最亮、卡住抽掉、炸毛重击、谷底极静、峰回暖；hook 完整 3 次+碎片 2–3 次，间隔 ≥5s |
+| 配音 | 嘟嘟非语言声（嘟/嗝/叹/惊）同一把嗓子 | TTS voice design 固定 voiceId；无对白；禁 AI 视频原生音轨 |
+| 音效 | 全部拟音来自音效库或自合成，音画 1:1 | search_audio_lib 下载（首次扣分）+ `sfx_build.py`；吸=hook 同帧；撞击/脱手/玻璃闷响按帧对齐（≤13ms） |
+| 调色 | 全片单一 3D LUT + 质感层，跨来源同链 | `grade_pixar.py`/3D LUT；逐段 p50 跳变 ≤15；`kf_dna` 落在色彩脚本区间；禁各镜各 grade |
+| 字幕字卡 | 片名卡 + slogan 字卡；字级 56/40/32/24 | 官方双语 logo（`make_endcard.py`）；软暗投影禁硬描边；字层渲染存在性与可读性三查；片内不加 AI 标识（CEO 10-30 令，发布时走平台声明位） |
+| 混音 | −14 LUFS / TP ≤ −1.0，静音可懂 | `audio_dynamics.py`/`audio_measure.py`；三总线（音乐/音效/人声）+ ducking；前 30s 静音看懂 |
+| 交付 | Steam 主档 1920×1080 H.264 ≥5Mbps 60fps AAC 48k + poster；Google Play 30s YouTube 链接；车机 16:9 + 9:16 备 | `ffprobe` 核规格；英文文件名；`-preset slow -crf 18 -tune animation +faststart` |
+| 成片闸 | 盲评全席 ≥9 + 导演三问 + 合规 15 条 + CEO 终审 | DIRECTOR-REV
+--- mtime=1796296974.1405303 size=9058
+
+########## HEAD PV-MASTER-PLAN-v3
+# 吸嘟嘟 PV 总计划 v3 · 死线模式（2026-12-04 00:5x · CEO「我明天要看到成片」）
+
+> 覆盖 PV-MASTER-PLAN-v2 的 §一 阶段表；§〇 质量口径与 §四 铁律不变。要求正本＝`CEO-REQUIREMENTS-PV-v1.md`；剧本/分镜＝SCRIPT-PV-v3 / STORYBOARD-PV-v3。
+> 三条车道（COORD-20261204）：**A＝生成席**（关键帧→视频、状态机、夜班执行书）；**B＝导演席**（本会话：评审直读、导演签、提示词、剪辑/成片 QC）；**S＝声音/调色席**（会话 addaec77 若在线；否则 A 在 P2 后接其脚本 `build_score.py / mix_v5.py / cut_v7.py / master_4k60.py / qc_cuts.py`）。
+
+## 一、死线与交付物（12-04 当日）
+
+| 时刻 | 交付物 | 判据 |
+|---|---|---|
+| 12-04 06:00 | 全部关键帧 PASS（13 帧 + C14a） | 三席直读 ≥8.5 + 导演三问；板 ACT2-BOARD-v2 / ACT3-BOARD-v1 |
+| 12-04 16:00 | 全部视频可用段（11 条新烧 + 3 条复用） | analyze 无崩坏 + eval 跳变<6 + 抽帧板；LEDGER-PV-v2 |
+| 12-04 20:00 | **成片 v3 主版 36.0s（1080p60）+ Play 版 29.0s** | 四闸 + 盲评 ≥9 + 导演签 + 合规 15 条 |
+| 12-04 22:00 | 4K60 母版 + 首启开场 ≤15s 可跳版（16:10 车机） | ffprobe 规格；INTRO-DURATION-SPEC |
+| 12-05 早 | CEO 终审 | 路径 + 大白话评审团结论 |
+
+## 二、资产复用审计（CEO「能用就用，科学判断」）
+
+| 资产 | 判定 | 理由 |
+|---|---|---|
+| A1 第一幕四拍（视频） | ✅ 复用 | CEO「第一幕镜头通过」；K4 肚窗光 P6 调冷白 |
+| C6_raw（糖飞走，视频） | ✅ 复用 | 只见手与糖，无脸；取 1.2–3.2；屏下沿亮边与弧线让 C10 承担 |
+| C14_v2_raw（掌心相对，视频） | ✅ 复用 | 屏内暖房间+绒毛掌+她的手，无脸；光路/糖暗下＝后期叠光 |
+| ENDCARD.png | ✅ 复用 | 官方双语 logo |
+| PV_SCORE_v2 / PV_MIX_v2 / sfx_local | ✅ 复用（按新剪辑点重排） | 另一会话已交；声音时间线画面锁定后重排 |
+| C1_v3 / C4_v2 / C9 / C2 / C3 | ❌ 不用 | 妹妹脸/发型与 FINAL 不符；布局中岛版；C2/C3 已砍 |
+| 需新烧 11 条 | B1 B2 B3 B4 B5 C1′ D1 D2 C4′ C9′ C10（+ C14a 0.6s） | ≈18k 积分（+20% 余量） |
+
+## 三、当日时间表（A 执行 / B 评审 / S 声音调色）
+
+| 时段 | A（生成） | B（导演席） | S（声音/调色） |
+|---|---|---|---|
+| 00:50–01:30 | AISLE-v2 → C1′ → D2（提示词 PROMPTS-KF-ACT3-v2 K0–K2；先 li
+--- mtime=1796726025.2478201 size=4867
+
+########## SKELETON PROJ-CODELY :: D:\FluxGroup\CODELY.md
+# lines=129
+   1| ## Codely Structured Memories
+   2| 
+   3| # CODELY 全局结构记忆 — 分层制 v3（2026-10-15 立·2026-10-18 记忆治理席 memory-curator 接管）
+   4| > 机制：注入面预算（预警 35KB/80 条·执法 50KB/120 条）·Tools/memory-budget-gate.py v2  ...[259 chars]
+   5| 
+   6| > **2026-12-03 CEO 令：总控=CEO 本人，没有总控电脑；本文件里所有「主控/总控」一律读作职责（当班机器/会话），不是某 ...[145 chars]
+   7| 
+   8| ### User
+   9| - [2026-11-20] **视觉参照要留，剪辑类不用**（原话「不行，我还是需要苹果系统的设计效果 我是美工」＋「剪辑 音色库等 不用 ...[431 chars]
+  10| - [2026-09-23 14:49:30] Jason 的 CEO 运转模式（2026-09-23 宣言并已立法）：AI 赋能自治——他 ...[181 chars]
+  11| - [2026-09-23 16:26:48] CEO 非常喜欢电影《超体》(Lucy, 2014·吕克·贝松)——2026-09-23 元 ...[228 chars]
+  12| - [2026-11-11 11:34:50] CEO 明确要求：**不许用 bm-a/bm-b/bm-c/bm-d/bm-m 这类机位代号 ...[233 chars]
+  13| 
+  14| ### Feedback
+  15| - [2026-09-23 15:26:40] CEO 批评「考虑的很不全面」（2026-09-23 元宙讨论）：单点线性推进不够，重大立项 ...[391 chars]
+  16| - [2026-09-23/24] CEO 常设令指针三则（全文=项目 .codely-cli\memory\，已随 git 分发）：直言谏 ...[232 chars]
+  17| - [2026-10-23 11:57:20] CEO 方法论校正（原话「破解反编译是手段不是目的…快速复制方法论，快速产出」）：竞品拆解/ ...[190 chars]
+  18| - [2026-10-23 12:40:56] CEO 交付纪律（原话「以后没改好别给我看，哪怕我催」＋「一个个镜头过，写好计划修复」）：① ...[311 chars]
+  19| - [2026-10-24 00:33:06] 玩法方向（CEO 原话「前面特别单调没有意思…前三个关卡一定要有付费下载的欲望，把最好最强的 ...[247 chars]
+  20| - [2026-10-24 10:57:25] CEO 修片红线补记（原话「转场不要用抖音那些手法，好好研究mv如何转场」「有的加速镜头调整 ...[300 chars]
+  21| - [2026-10-24 11:26:11] CEO 划定车机游戏条线职责边界（原话「你只管市场调研立项和研发，其他放那里我会做」）：BU ...[197 chars]
+  22| - [2026-10-24 23:06:19] 吸嘟嘟商业模式判断（CEO 问「如何差异化、前面爽玩然后引导付费」后结论）：**锁关系不锁关 ...[299 chars]
+  23| - [2026-10-25 11:31:16] CEO 分工令（原话「你不用管，把内容做好做合规 回到研发条线来」）：引擎授权/商业化谈判不 ...[270 chars]
+  24| - [2026-10-25/10-27] 闸工程铁律合订（原文=home .codely-cli\memory\topics\mem-202 ...[281 chars]
+  25| - [2026-10-31 16:58:16] 【复记·曾被外部改写删除】CEO 硬边界（原话「这个机器不要干重度生产的活，他主要是调度，监 ...[358 chars]
+  26| - [2026-11-01 22:40:24] CEO「榨干算力但不许造假活、不许硬扛 swap」（原话）：主控与机队产出必须落在磁盘事实（ ...[231 chars]
+  27| - [2026-11-01 22:40:31] CEO 最高规则（原话「所有的你们都可以按以前制定的规则和方案自我决策和推进，不要等我…不能 ...[313 chars]
+  28| - [2026-11-01 23:09:36] CEO 对大脑的四条标准（原话「你做为大脑要及时，准确，创新，严格等，毕竟你有32g」）：① ...[243 chars]
+  29| - [2026-11-02 14:37:13] CEO 换挡令（2026-11-02 原话「彻底的且全面的换挡，把以前不科学的全部改掉…真正 ...[291 chars]
+  30| - [2026-11-02 14:55:53] CEO 要的汇报形式（2026-11-02 原话「我说了列表简单清晰让我看到，我看到不对的会 ...[154 chars]
+  31| - [2026-11-03 11:36:22] CEO 两次纠正「漫剧到底怎么做」（2026-11-03，原话「屁啊 就和mv一样走图生视频 ...[435 chars]
+  32| - [2026-11-03 14:36:54] [2026-11-03] CEO 长期要求（原话「以后都是 你要考虑的比我全面和科学 不是我 ...[364 chars]
+  33| - [2026-11-07 00:02:03] [2026-11-07 00:02] 排查机队故障前先读机器自己写的 CEO 令台账（doc ...[346 chars]
+  34| - [2026-11-11 13:31:06] 4B 写中文"语感糟糕"的根因与修法（2026-11-11 实测，可复用到任何本地小模型文案 ...[491 chars]
+  35| - [2026-11-11 17:20:11] 工具体系必须防"互相调用递归"：2026-11-11 实测事故——fleet_doc 渲染文 ...[383 chars]
+  36| - [2026-11-23 r2010 bm-c] 「买不到」不是一件事，是两件：**墙**（钱没了）和**慢**（钱晚到）——任何把「没成 ...[401 chars]
+  37| 
+  38| ### Project
+  39| - [2026-12-08] 【现行技术方向·覆盖体素线全部旧令】CEO 令「停止体素这一块，准备转向」「全部整理归库，我看着烦」「强调，我 ...[543 chars]
+  40| - [2026-12-08] 【卡通渲染 shader 定案】用户令「我现在的卡通渲染shader 你选一个出来 好好科学判断」→ 正式选用 ...[359 chars]
+  41| - [2026-12-08] 【COZY 卡通天气包落地 URP】`MISC-049`=COZY Stylized Weather 3 v3 ...[538 chars]
+  42| - [2026-12-08] 【硅基世界自研卡通 PBR + 天气系统】用户令「参考他写一套自己的、比他更好的、卡通 PBR 风格化、简单版 ...[793 chars]
+  43| - [2026-09-23] 集团法条指针（复述禁令·正身在各正典件）：治理闭环律=docs/governance.md（docs/orde ...[382 chars]
+  44| - [2026-10-30 13:23:53] bm-a NATS 总线铁律（原文=10-30 orders 行+commit 6af4db ...[386 chars]
+  45| - [2026-11-02 14:56:04] 顶层三岔口定案（2026-11-02·CEO 授权"你科学做吧"→取推荐项，后续以"算了我科 ...[273 chars]
+  46| - [2026-11-03 00:25:21] [2026-11-03 凌晨] 吸嘟嘟夜批全链收口判例合订：①batchmode 构建铁律= ...[615 chars]
+  47| - [2026-11-03 立 · 2026-11-20 校订] 本地模型每日雷达机制：正身=`Tools/fleet/model_rada ...[560 chars]
+  48| - [2026-11-07 00:26:02] [2026-11-07 00:3x] CEO 需求总账 v1 已立并可自动核验（CEO「纵览 ...[583 chars]
+  49| - [2026-11-07 22:57:06] [2026-11-07 22:5x] 复盘席建成（CEO「也要复盘总结并推广经验的智能体」） ...[543 chars]
+  50| - [2026-11-07 立 · 2026-11-20 压缩] 「堵点」五类形态（CEO「我说过很多次不要有卡点堵点」）：堵点多为**制度 ...[307 chars]
+  51| - [2026-11-07 立 · 2026-11-20 压缩] 堵/坏/卡点闭环 16 类：正身=`BLOCKER-TAXONOMY-v1 ...[402 chars]
+  52| - [2026-11-11 立 · 2026-11-19 校订] 本机自启白名单：CEO 令「都记录在案然后全部暂停，等我梳理工作流」→ 4 ...[492 chars]
+  53| - [2026-11-11 14:24:20] 两条机队级定案（CEO 连续三令）：①**机器完全自驱**（原话「机器没活自己找，自己全链路 ...[439 chars]
+  54| - [2026-11-11 16:58:44] [2026-11-11] 跨系统事实正身已立（cph4/fleet/OS-MATRIX-v1 ...[770 chars]
+  55| 
+  56| ### Reference
+  57| - [2026-11-11 18:06:37] [2026-11-11] 环境条件矩阵=`Tools/fleet/condition_mat ...[640 chars]
+  58| 
+  59| - [memory-gate] 记忆分层主题索引（按需读·2026-12-03 清退后由脚本重生成·69 份）：
+  60| - agent-ownership-mechanism.md（0 条）=.codely-cli/memory/topics/agent-ownership-mechanism.md
+  61| - art-craft-pixar-dudu-20261130-1203.md（84 条）=.codely-cli/memory/topics/art-craft-pixar-dudu-20261130-1203.md
+  62| - bigloom-agents-20261125.md（0 条）=.codely-cli/memory/topics/bigloom-agents-20261125.md
+  63| - bili-benchmarks.md（0 条）=.codely-cli/memory/topics/bili-benchmarks.md
+  64| - bili-run-20261128.md（0 条）=.codely-cli/memory/topics/bili-run-20261128.md
+  65| - compute-scheduling-time-slicing.md（0 条）=.codely-cli/memory/topics/compute-scheduling-time-slicing.md
+  66| - fact-supply-20261129.md（0 条）=.codely-cli/memory/topics/fact-supply-20261129.md
+  67| - fleet-dispatcher.md（110 条）=.codely-cli/memory/topics/fleet-dispatcher.md
+  68| - fleet-narrative-log.md（8 条）=.codely-cli/memory/topics/fleet-narrative-log.md
+  69| - fleet-repo-governance-20261130-1203.md（23 条）=.codely-cli/memory/topics/fleet-repo-governance-20261130-1203.md
+  70| - fleet-revive-runbook-20261115.md（0 条）=.codely-cli/memory/topics/fleet-revive-runbook-20261115.md
+  71| - game-dev.md（60 条）=.codely-cli/memory/topics/game-dev.md
+  72| - gate-integrity.md（12 条）=.codely-cli/memory/topics/gate-integrity.md
+  73| - git-surgery.md（19 条）=.codely-cli/memory/topics/git-surgery.md
+  74| - governance-council.md（5 条）=.codely-cli/memory/topics/governance-council.md
+  75| - gpu-squeeze-ceiling-20261118.md（0 条）=.codely-cli/memory/topics/gpu-squeeze-ceiling-20261118.md
+  76| - gzh-compute-20261127.md（0 条）=.codely-cli/memory/topics/gzh-compute-20261127.md
+  77| - gzh-content-system-20261124.md（0 条）=.codely-cli/memory/topics/gzh-content-system-20261124.md
+  78| - gzh-craft-recipe-20261202.md（0 条）=.codely-cli/memory/topics/gzh-craft-recipe-20261202.md
+  79| - gzh-images-20261201.md（0 条）=.codely-cli/memory/topics/gzh-images-20261201.md
+  80| - gzh-persona-20261124.md（0 条）=.codely-cli/memory/topics/gzh-persona-20261124.md
+  81| - gzh-polish-layer-20261202.md（0 条）=.codely-cli/memory/topics/gzh-polish-layer-20261202.md
+  82| - gzh-prose-psych-20261202.md（0 条）=.codely-cli/memory/topics/gzh-prose-psych-20261202.md
+  83| - gzh-refactor-20261201.md（0 条）=.codely-cli/memory/topics/gzh-refactor-20261201.md
+  84| - gzh-stock-panel-20261128.md（0 条）=.codely-cli/memory/topics/gzh-stock-panel-20261128.md
+  85| - gzh-thesis-and-gates-20261129.md（0 条）=.codely-cli/memory/topics/gzh-thesis-and-gates-20261129.md
+  86| - gzh-topic-judgment-20261124.md（0 条）=.codely-cli/memory/topics/gzh-topic-judgment-20261124.md
+  87| - gzh-wechat-20261123.md（0 条）=.codely-cli/memory/topics/gzh-wechat-20261123.md
+  88| - hardware-procurement.md（7 条）=.codely-cli/memory/topics/hardware-procurement.md
+  89| - housing-scrape.md（0 条）=.codely-cli/memory/topics/housing-scrape.md
+  90| - local-inference.md（14 条）=.codely-cli/memory/topics/local-inference.md
+  91| - local-lanes-20261127.md（0 条）=.codely-cli/memory/topics/local-lanes-20261127.md
+  92| - lora-nan-window-starvation-20261120.md（0 条）=.codely-cli/memory/topics/lora-nan-window-starvation-20261120.md
+  93| - lora-train-quality-20261118.md（0 条）=.codely-cli/memory/topics/lora-train-quality-20261118.md
+  94| - macbook-social-seat.md（0 条）=.codely-cli/memory/topics/macbook-social-seat.md
+  95| - machine-tuning-20261119.md（0 条）=.codely-cli/memory/topics/machine-tuning-20261119.md
+  96| - mem-20261113-drawing-set.md（0 条）=.codely-cli/memory/topics/mem-20261113-drawing-set.md
+  97| - mem-20261115-lora-training-fixes.md（0 条）=.codely-cli/memory/topics/mem-20261115-lora-training-fixes.md
+  98| - mem-20261117-local-model-vram.md（3 条）=.codely-cli/memory/topics/mem-20261117-local-model-vram.md
+  99| - mem-20261117-resident-content-quality.md（4 条）=.codely-cli/memory/topics/mem-20261117-resident-content-quality.md
+ 100| - mem-20261118-resident-persona-integrity.md（0 条）=.codely-cli/memory/topics/mem-20261118-resident-persona-integrity.md
+ 101| - mem-20261119-lora-product-gate.md（0 条）=.codely-cli/memory/topics/mem-20261119-lora-product-gate.md
+ 102| - mem-20261121-persona-gates.md（0 条）=.codely-cli/memory/topics/mem-20261121-persona-gates.md
+ 103| - mem-20261123-android-device-login.md（0 条）=.codely-cli/memory/topics/mem-20261123-android-device-login.md
+ 104| - mem-20261123-fleet-tailnet-orders.md（0 条）=.codely-cli/memory/topics/mem-20261123-fleet-tailnet-orders.md
+ 105| - mem-20261127-fleet-net-naming.md（0 条）=.codely-cli/memory/topics/mem-20261127-fleet-net-naming.md
+ 106| - mem-20261127-github-tree-incident.md（0 条）=.codely-cli/memory/topics/mem-20261127-github-tree-incident.md
+ 107| - multi-account-fengxia-20261120.md（0 条）=.codely-cli/memory/topics/multi-account-fengxia-20261120.md
+ 108| - platform-login-state.md（0 条）=.codely-cli/memory/topics/platform-login-state.md
+ 109| - quant-backtest.md（25 条）=.codely-cli/memory/topics/quant-backtest.md
+ 110| - remote-exec-channel-20261119.md（0 条）=.codely-cli/memory/topics/remote-exec-channel-20261119.md
+ 111| - repo-audit-sync-20261125.md（0 条）=.codely-cli/memory/topics/repo-audit-sync-20261125.md
+ 112| - res-arbitration-20261123.md（0 条）=.codely-cli/memory/topics/res-arbitration-20261123.md
+ 113| - session-archaeology.md（0 条）=.codely-cli/memory/topics/session-archaeology.md
+ 114| - shortvideo-bili.md（9 条）=.codely-cli/memory/topics/shortvideo-bili.md
+ 115| - silicon-world-canon-20261203.md（0 条）=.codely-cli/memory/topics/silicon-world-canon-20261203.md
+ 116| - social-bili-20261122.md（0 条）=.codely-cli/memory/topics/social-bili-20261122.md
+ 117| - social-loop-20261126.md（0 条）=.codely-cli/memory/topics/social-loop-20261126.md
+ 118| - social-loop-20261127.md（0 条）=.codely-cli/memory/topics/social-loop-20261127.md
+ 119| - social-loop-conductor-20261120.md（0 条）=.codely-cli/memory/topics/social-loop-conductor-20261120.md
+ 120| - social-practice-20261118.md（0 条）=.codely-cli/memory/topics/social-practice-20261118.md
+ 121| - social-publish-verify-chain.md（0 条）=.codely-cli/memory/topics/social-publish-verify-chain.md
+ 122| - social-reply-20261124.md（0 条）=.codely-cli/memory/topics/social-reply-20261124.md
+ 123| - tool-pitfalls-bma-20261127-1203.md（25 条）=.codely-cli/memory/topics/tool-pitfalls-bma-20261127-1203.md
+ 124| - tool-pitfalls.md（54 条）=.codely-cli/memory/topics/tool-pitfalls.md
+ 125| - train-concurrency-segment-acceptance.md（0 条）=.codely-cli/memory/topics/train-concurrency-segment-acceptance.md
+ 126| - training-verdict-noise-and-power.md（0 条）=.codely-cli/memory/topics/training-verdict-noise-and-power.md
+ 127| - wechat-gzh-20261124.md（0 条）=.codely-cli/memory/topics/wechat-gzh-20261124.md
+ 128| - xidudu-cognition-20261203.md（0 条）=.codely-cli/memory/topics/xidudu-cognition-20261203.md
+ 129| 
+
+########## SKELETON PROJ-MEM :: D:\FluxGroup\.codely-cli\memory.md
+# lines=382
+   1| ## Codely Structured Memories
+   2| 
+   3| ### Reference
+   4| 
+   5| - [2026-12-03 15:40:11] 硅基世界认知正本 v2（2026-12-03 重建，按盘上实装重写）=.codely-cli ...[440 chars]
+   6| 
+   7| - [2026-12-03 17:31:49] [吸嘟嘟 2026-12-03 认知正本·必读] CEO 令「好好梳理认知和记忆，不要再来这 ...[465 chars]
+   8| 
+   9| - [2026-12-04 00:30:30] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）： ...[842 chars]
+  10| 
+  11| 
+  12| - [2026-12-03 17:55:02] [2026-12-03] 吸嘟嘟项目「唯一行为准则」正本=D:\FluxGroup\.cod ...[404 chars]
+  13| 
+  14| - [2026-12-03 19:00:01] 记忆治理·手动瘦身+清退（bm-a 交互窗 2026-12-03）：项目记忆 318 条/2 ...[617 chars]
+  15| 
+  16| 
+  17| - [2026-12-03 18:52:42] 归档索引 ①硅基旧线归档（151 条 three.js/CityWeb/体素/proto）* ...[332 chars]
+  18| 
+  19| - [2026-12-03 18:52:42] 归档索引 ②`topics/art-craft-pixar-dudu-20261130-12 ...[180 chars]
+  20| 
+  21| - [2026-12-03 18:52:42] 归档索引 ③`topics/tool-pitfalls-bma-20261127-1203. ...[191 chars]
+  22| 
+  23| - [2026-12-03 18:52:42] 归档索引 ④`topics/fleet-repo-governance-20261130-1 ...[186 chars]
+  24| 
+  25| - [2026-12-03 18:52:42] 必读顺序：硅基世界=`topics/silicon-world-canon-20261203 ...[258 chars]
+  26| - [2026-12-03 23:51:57] [2026-12-03] 吸嘟嘟液态玻璃 GUI v2 已对齐 CEO 定版设计稿（桌面\吸 ...[643 chars]
+  27| 
+  28| - [2026-12-03 22:54:41] [PV 后期链·2026-12-03 建] 脚本在 `GimmeAll/Tools/pv/` ...[486 chars]
+  29| - [2026-12-03 23:32:46] [重拍手册·2026-12-03] `GimmeAll/Tools/pv/storyboar ...[534 chars]
+  30| - [2026-12-04 01:26:00] [2026-12-04 更新，取代 12-03「吸嘟嘟液态玻璃 GUI 已落地并提交（933 ...[874 chars]
+  31| - [2026-12-04 09:41:07] [2026-12-04 10:xx] 吸嘟嘟卡通液态玻璃已提交 98d9b789（CEO「苹 ...[530 chars]
+  32| - [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版"吸嘟嘟 PV 线接 ...[845 chars]
+  33| - [2026-12-04 11:18:43] [2026-12-04] 驾驭「已开着的」团结编辑器（工程被交互编辑器占着时批处理必死：Fa ...[617 chars]
+  34| - [2026-12-04 11:51:28] [2026-12-04] 首页 GUI 验收取证工具链（build/qa/glass 下，Q ...[778 chars]
+  35| - [2026-12-04 13:56:36] [2026-12-04] 吸嘟嘟 PV v3 成片线教训正本（看图额度耗尽后的机核法 / f ...[283 chars]
+  36| - [2026-12-05 00:14:06] [2026-12-05] 周末作战计划正身＝`docs/design/WEEKEND-PLA ...[372 chars]
+  37| - [2026-12-05 00:27:19] 2026-12-05 美术线三份正典索引（吸嘟嘟 GimmeAll）：①任务台账 `docs ...[563 chars]
+  38| - [2026-12-05 19:32:07] 吸嘟嘟主题记忆正本（持续追加）＝D:\FluxGroup\.codely-cli\memor ...[369 chars]
+  39| - [2026-12-06 00:33:33] [2026-12-06] PV 配乐/拍点判例（B-10 mix_v12）=D:\FluxG ...[201 chars]
+  40| - [2026-12-06 00:52:08] PV 混音/拍点闸四条判例（2026-12-06 B-11 实测）：0.35 strengt ...[282 chars]
+  41| - [2026-12-06 05:08:34] [2026-12-06 05:08] 证据件数对账口径与定位法（三数法 125/128/13 ...[333 chars]
+  42| - [2026-12-07 15:32:11] Codely 会话/缓存真实落点（本机 C:）：①侧边栏会话列表=`C:\Users\sjs ...[707 chars]
+  43| 
+  44| - [2026-12-07 14:15:01] 本机 AI 环境台账（2026-12-07 探针实测）：正身=`cph4/fleet/env ...[663 chars]
+  45| - [2026-12-07 16:36:38] [2026-12-07] GitHub 抓取两坑（跨项目）：①Git LFS 图片用 raw ...[410 chars]
+  46| - [2026-12-07 23:09:56] PV 关键帧审查判例库（2026-12-07，v12 收口后扩到 §一~§十）：正身=`D: ...[1121 chars]
+  47| - [2026-12-07 23:40:12] 吸嘟嘟 PV 关键帧一致性判例库（2026-12-07，正身=`D:\FluxGroup\. ...[492 chars]
+  48| - [2026-12-08 18:21:55] PV 核验纪律正身=`D:\FluxGroup\.codely-cli\memory\top ...[528 chars]
+  49| 
+  50| - [2026-12-08 16:37:45] Steam/PC 发行技能指针：D:\FluxGroup\.codely-cli\skill ...[307 chars]
+  51| - [2026-12-08 18:11:48] [2026-12-08] Substance Designer 程序化 PBR 实证（本机  ...[431 chars]
+  52| - [2026-12-08 18:17:00] [2026-12-08] SD Designer 材质节点用法与规则（实证）：.sbs 是纯 ...[605 chars]
+  53| - [2026-12-08 18:17:51] [2026-12-08] Substance 3D 官方文档精读（交叉验证 AdobeDoc ...[727 chars]
+  54| - [2026-12-09 00:33:32] [2026-12-09] 硅基世界「雷达调研→决策委员会→才准进 backlog」闸门机制（ ...[471 chars]
+  55| 
+  56| ### Project
+  57| 
+  58| - [2026-11-30 10:30:15] [2026-11-30 10:28] 本机自动化全停（CEO 令「把本机的自动化全部暂停，和 ...[446 chars]
+  59| 
+  60| - [2026-12-02 11:38:19] [2026-12-02] bm-a 本机目录大整理（CEO 令「fluxgroup 工程到处 ...[860 chars]
+  61| 
+  62| - [2026-12-02 11:39:20] [2026-12-02] 小钢炮职责口径（CEO 纠偏）与 UGC 工具现状：CEO 原话「 ...[570 chars]
+  63| 
+  64| - [2026-12-02 16:21:20] 2026-12-02 组织归属修正（覆盖此前「BigLife/BigDomain 是待砍子公 ...[575 chars]
+  65| 
+  66| - [2026-12-08 11:54:59] [2026-12-02] 【已作废·仅存档：引擎版本被 2026-12-08「团结最新引擎」 ...[510 chars]
+  67| 
+  68| 
+  69| 
+  70| - [2026-12-02 17:37:59] [2026-12-02] 嵌套仓事实（正身=cph4/fleet/NESTED-REPOS- ...[316 chars]
+  71| 
+  72| - [2026-12-02 18:35:53] [2026-12-02] 12-02 彻底清理（CEO 令「开弓没有回头箭」）：`_atti ...[354 chars]
+  73| 
+  74| - [2026-12-02 20:49:09] [2026-12-02] 正典体系（`cph4/canon/`）：MASTER.md=纪律+ ...[367 chars]
+  75| 
+  76| - [2026-12-03 14:42:12] 硅基世界工程正身=D:\FluxGroup\silicon-earth；远端交付基线分支是  ...[362 chars]
+  77| 
+  78| - [2026-12-03 16:26:44] 2026-12-03 远程仓清理定案（CEO 令「以前的仓库都移除了，免得引起误解」）：** ...[704 chars]
+  79| 
+  80| - [2026-12-03 18:28:11] [2026-12-03 18:3x] 吸嘟嘟正本唯一律（CEO 原话「GimmeAll 是正 ...[392 chars]
+  81| 
+  82| - [2026-12-03 20:15:02] [2026-12-03 20:1x 复核] 硅基世界现状（git 实况）：分支 `silic ...[654 chars]
+  83| 
+  84| 
+  85| 
+  86| 
+  87| - [2026-12-03 18:52:42] [2026-12-03 复核] 工作树事实：D:\FluxGroup=唯一权威工作树（11- ...[219 chars]
+  88| - [2026-12-03 19:25:30] [2026-12-03] CEO 全片授权令（原话「你就按我们反复打磨的科学流程，列好所有任 ...[619 chars]
+  89| - [2026-12-03 20:20:48] [2026-12-03 20:2x] 吸嘟嘟玩法重构面已立：审计 docs/design/G ...[427 chars]
+  90| - [2026-12-03 20:23:31] [2026-12-03] 硅基世界·居民本地模型生成已交本机模型接手：准则=`silicon ...[578 chars]
+  91| - [2026-12-03 22:36:12] [2026-12-03 CEO 令] **本机（公司生产力机）=硅基世界引擎块主责机器 +  ...[1010 chars]
+  92| - [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前"project-t19 为现役基座"的记 ...[795 chars]
+  93| - [2026-12-03 22:54:55] [2026-12-03 CEO 令「你要做一个真正的UGC开放世界元宇宙的工程支持」→ D1 ...[832 chars]
+  94| - [2026-12-03 23:03:57] [2026-12-03 23:0x] 吸嘟嘟 W1 落 main（48d161b5 席位化  ...[483 chars]
+  95| - [2026-12-03 23:10:10] [2026-12-03 CEO 令「单独科学推进居民智能，不仅生成居民，要做智能体设计与底层 ...[782 chars]
+  96| - [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够…让他们能不依赖算力，靠系统什么的就能自己有智 ...[720 chars]
+  97| - [2026-12-03 23:37:51] [2026-12-04 00:1x] 吸嘟嘟 CEO 全权授权夜（原话「你全部自行决策 我下 ...[421 chars]
+  98| - [2026-12-03 23:42:02] [2026-12-03 CEO 北极星令「逐步实现迄今为止最强大的离线游戏人工智能模拟…好好 ...[746 chars]
+  99| - [2026-12-03 23:53:51] [2026-12-03 全授权·闭环推进] **S1 闭环已上线**（T20 生产者 + T ...[1208 chars]
+ 100| - [2026-12-03 23:58:12] [2026-12-03 CEO 令「所有的路径什么的你自己去搞定，不要顾及我以前的老旧命令」 ...[615 chars]
+ 101| - [2026-12-04 00:14:05] [2026-12-03 CEO 令「哪怕只有玩家一个真人也能和居民智能体一直玩下去…也要顾及 ...[731 chars]
+ 102| - [2026-12-04 00:18:10] [2026-12-04 CEO 令「一定要解决以前那些开放世界、元宇宙、UGC 游戏的痛点」 ...[649 chars]
+ 103| - [2026-12-04 00:19:52] [2026-12-04 CEO 令「借鉴爆款/常青树玩法…大缝合怪物…缝得自然不反感…包装到 ...[673 chars]
+ 104| - [2026-12-04 00:20:15] [2026-12-04 00:4x] 吸嘟嘟自群审（CEO「自己群审、复盘、迭代」）：两席  ...[407 chars]
+ 105| - [2026-12-04 00:31:29] [2026-12-04 CEO 令「经常检查仓库更新，尤其商业化和 UGC，尽早合理接入总工 ...[1101 chars]
+ 106| - [2026-12-04 02:14:06] [2026-12-04 03:xx] 吸嘟嘟液态玻璃委员会闭环：决议执行已提交 3684dd ...[486 chars]
+ 107| - [2026-12-04 08:50:03] [2026-12-04 CEO 令「仓库经常整理，要及时更新自己的认知，不要等靠要」→ 认知 ...[907 chars]
+ 108| - [2026-12-04 08:57:46] [2026-12-04 09:xx] 吸嘟嘟「高级卡通液态」v3 批次（CEO 令「好好打磨 ...[703 chars]
+ 109| - [2026-12-04 10:39:36] [2026-12-04 CEO 令「复盘以前所有问题，从机制上环境上做好自循环自驱力推进」→ ...[920 chars]
+ 110| - [2026-12-04 11:11:54] [2026-12-04 全速波次·第一波收口] 四件全部合入主树（silicon-earth ...[683 chars]
+ 111| - [2026-12-04 11:18:44] [2026-12-04 上午] 并行车道「卡通液态批次」状态：另一会话派了 5 个批次给家长 ...[522 chars]
+ 112| - [2026-12-04 11:31:14] [2026-12-04 03:xx] 吸嘟嘟 W8 模块化收口（CEO 转来审计：「骨架搭起 ...[669 chars]
+ 113| - [2026-12-04 11:51:29] [2026-12-04 11:50 在飞] 首页液态玻璃验收轮状态：预设「改后」已写进 `L ...[643 chars]
+ 114| - [2026-12-04 11:57:24] [2026-12-04 波次推进实绩·三波 11 件合入（silicon-earth 分支） ...[1270 chars]
+ 115| - [2026-12-04 12:33:37] [2026-12-04 第三波收口] 群体面标定 94e249d8f、街区阶梯代码 88a4 ...[698 chars]
+ 116| - [2026-12-05 00:26:39] 2026-12-04 登录页（图2 四层版·最新）：正身 `Assets/_Project/ ...[900 chars]
+ 117| 
+ 118| 
+ 119| 
+ 120| - [2026-12-04 13:09:05] [2026-12-04] UGC 三分支拓扑与本仓落库形态（已对齐）：`codex/ugc- ...[772 chars]
+ 121| - [2026-12-04 13:18:25] [2026-12-04] 商业化域现状与 B26 v0.1 脊柱（正身=silicon-ea ...[920 chars]
+ 122| - [2026-12-04 13:31:33] [2026-12-04] 车道制（CEO「各司其职 不要互相冲突，信息同步要快和准确」落地） ...[1133 chars]
+ 123| - [2026-12-04 13:34:40] 2026-12-04 uGUI 排版组三个实锚坑（吸嘟嘟登录页重做时踩到，跨项目复用）：①` ...[535 chars]
+ 124| - [2026-12-04 17:43:03] 2026-12-04 CEO 明令（原话「这个工程 你给我永远记住，这是吸嘟嘟车机游戏的正典 ...[419 chars]
+ 125| - [2026-12-04 18:22:11] [2026-12-04] 3D 生成探针（CEO 令「拆分参考图→团结最牛逼 3D 大模型→ ...[1054 chars]
+ 126| - [2026-12-04 19:00:40] 2026-12-04 两个 uGUI 反复踩的坑（跨项目，吸嘟嘟登录页实锚）：①`Outli ...[491 chars]
+ 127| - [2026-12-04 19:08:10] [2026-12-04 19:1x] 吸嘟嘟 PV 第三/四幕 N 系列十条回件（CEO 1 ...[562 chars]
+ 128| - [2026-12-04 19:37:36] 吸嘟嘟工程事件总线 GameEventBus.Publish 是「从后往前」遍历（后订阅者先 ...[262 chars]
+ 129| - [2026-12-04 23:09:48] [吸嘟嘟 GP-11 2026-12-04 2b0cf5a6] 车机「不做失败」收口：判据单 ...[506 chars]
+ 130| - [2026-12-05 00:06:43] [2026-12-04] 旅行车陈列（设计令 T1）v1 落点＝`Assets/_Proje ...[446 chars]
+ 131| - [2026-12-05 00:13:14] [2026-12-05 00:2x] 吸嘟嘟 PV v7 逐镜体检 → v8 本地修复版（C ...[690 chars]
+ 132| - [2026-12-05 00:19:59] [2026-12-05] 居民生产已落到「规则补人 + 本地 4B 填台词」两半（正身：mo ...[681 chars]
+ 133| - [2026-12-05 01:03:09] [2026-12-05] 周末作战（CEO「把周末 2 天任务规划好，一步步执行」）的机制与 ...[1064 chars]
+ 134| - [2026-12-05 02:03:47] [2026-12-05] 周末 Day-1 收口状态（正身：`silicon-earth/W ...[587 chars]
+ 135| - [2026-12-05 07:07:12] 吸嘟嘟 W8.2「切片测试归属表」2026-12-05 落地（0976e6ba/d32c57 ...[787 chars]
+ 136| - [2026-12-05 10:54:13] [2026-12-05 11:0x] 吸嘟嘟 PV：9 席评审团机制已跑通（9 席全 REV ...[792 chars]
+ 137| - [2026-12-05 11:04:47] 吸嘟嘟软着陆口径分界（2026-12-05 SY-07 定谳）：软着陆＝到站但不是通关/首通 ...[307 chars]
+ 138| - [2026-12-05 12:53:27] [2026-12-05] 吸嘟嘟 PV 产线两条可复用坑（12:52 轮实踩）：①`norm ...[464 chars]
+ 139| - [2026-12-05 13:31:05] [2026-12-05 13:3x 吸嘟嘟 PV·B-2 首启版收口] 首启开场版（≤15s ...[486 chars]
+ 140| - [2026-12-05 14:44:52] [2026-12-05 14:4x] PV 线「换源重剪」判例（吸嘟嘟 v9e 实锚）：重烧 ...[345 chars]
+ 141| - [2026-12-05 14:45:02] [2026-12-05 14:4x] PV 出片链工具坑（吸嘟嘟，跨会话复用）：①`norm ...[519 chars]
+ 142| - [2026-12-05 17:07:27] [2026-12-05] 吸嘟嘟 PV 声音链正典＝`Tools/pv/mix_v11.py ...[300 chars]
+ 143| - [2026-12-05 20:53:42] [2026-12-05 20:5x] 吸嘟嘟 PV 竖版双人镜两条判律（跨项目可复用）：①* ...[589 chars]
+ 144| - [2026-12-06 00:11:34] [2026-12-06 00:0x] CEO 重构令：吸嘟嘟是 2D 车机游戏、已有一批 C ...[471 chars]
+ 145| - [2026-12-06 00:15:29] 吸嘟嘟 PV 插帧/封装三坑（2026-12-05 v9f 实锚，跨项目复用）：①分段 `m ...[567 chars]
+ 146| - [2026-12-06 00:39:19] [2026-12-06] 吸嘟嘟 PV 拍点闸的度量口子（B-10 实锚）：用成片 MIX  ...[420 chars]
+ 147| - [2026-12-06 01:58:13] [2026-12-06 02:xx] 机核脚本换版本必做「三方互锁 + 基线条同源锁」，否则 ...[646 chars]
+ 148| - [2026-12-06 02:10:08] [2026-12-06 B-17] 两条可复用判例（吸嘟嘟 PV 机核扩五件·跨项目）：①假 ...[638 chars]
+ 149| - [2026-12-06 02:18:29] [2026-12-06 02:2x] PV p0 段链判据（B-18 立，只登记不改切点表） ...[309 chars]
+ 150| - [2026-12-06 02:42:29] 吸嘟嘟 PV 线路径基准：PV-STATE.json 的 canon 指针是相对 `Tool ...[283 chars]
+ 151| - [2026-12-06 02:42:29] 覆写守卫判例（PV B-19·2026-12-06，可复用）：守交付件的 --force 若 ...[260 chars]
+ 152| - [2026-12-06 03:23:16] [2026-12-06 PV 线] minterpolate 帧数公式 N_out=floo ...[439 chars]
+ 153| - [2026-12-06 03:23:19] [2026-12-06 PV 线] 证据链结构缺口：`Tools/pv/build/` 被  ...[326 chars]
+ 154| - [2026-12-06 03:23:23] [2026-12-06 工具坑·跨项目] 新版 ffmpeg 用 `-metadata:s: ...[325 chars]
+ 155| - [2026-12-06 04:32:47] 吸嘟嘟 W7 标定现状（2026-12-06 合 main `593c613f`/`2b8c ...[545 chars]
+ 156| - [2026-12-06 04:43:26] [2026-12-06] 合流对齐 + 守卫入库判据（吸嘟嘟 PV B-31b 实锚·跨项目 ...[693 chars]
+ 157| - [2026-12-06 05:08:30] [2026-12-06 05:0x] 「入库 N 件」类断言必须先钉口径：`git ls-f ...[745 chars]
+ 158| - [2026-12-06 06:58:01] PV 线自驱链反空转判据与坑（2026-12-06 B-34b 实证）：rc=2 只看状态字 ...[431 chars]
+ 159| - [2026-12-06 08:20:17] 2026-12-06 吸嘟嘟「一起吸」伙伴局取证跑不出 AI 份额的真机制与正法（已实跑验证 ...[875 chars]
+ 160| - [2026-12-06 16:33:17] [2026-12-06 吸嘟嘟 GimmeAll] 两技吞吐口径改写并实测（正身 `docs ...[435 chars]
+ 161| - [2026-12-06 20:32:02] 吸嘟嘟 QA-10 已收口（2026-12-06，a0b2286b+80a74955）：L1 ...[361 chars]
+ 162| - [2026-12-07 00:34:31] 吸嘟嘟玩法线 GP-14 收口（2026-12-07，main `1a86661c`）：根因 ...[515 chars]
+ 163| - [2026-12-07 04:35:37] [2026-12-07] 吸嘟嘟 GP-15 两技调平已合 main（代码 506954b8 ...[425 chars]
+ 164| - [2026-12-07 08:33:41] [2026-12-07 吸嘟嘟 QA-11·跨项目] 三条取证/读判例：①**测试断言必须调 ...[491 chars]
+ 165| - [2026-12-07 13:19:39] 2026-12-07 13:30 CEO 令清理本机自动化：Cowork 定时任务 3 条全 ...[547 chars]
+ 166| - [2026-12-07 14:37:25] CEO 明确（2026-12-07 14:3x）：「C:\Users\sjs20\.code ...[228 chars]
+ 167| - [2026-12-07 16:34:19] 2026-12-07 CEO 追加吸嘟嘟 PV 硬锁：车内全员（父母前排 + 哥妹二排独立座 ...[237 chars]
+ 168| - [2026-12-07 16:36:32] [2026-12-07] 硅基世界 git 真拓扑：origin/main 才是最新线（D2 ...[379 chars]
+ 169| - [2026-12-08 11:55:06] [2026-12-07] 【2026-12-07 已停止·仅存档：CEO 2026-12-0 ...[464 chars]
+ 170| 
+ 171| - [2026-12-07 17:10:40] 2026-12-07 CEO 第二轮 PV 关键帧硬锁：父母必须前排主驾/副驾、孩子二排、三 ...[351 chars]
+ 172| - [2026-12-07 17:19:20] 2026-12-07 CEO 怒斥更正（吸嘟嘟 PV 车厢镜）：禁止把父母和孩子四个正脸硬塞 ...[269 chars]
+ 173| - [2026-12-07 19:04:39] 吸嘟嘟 PV 关键帧一致性事故的总根因＝**REF 表指向废件/过期件**（2026-12- ...[1540 chars]
+ 174| 
+ 175| 
+ 176| - [2026-12-07 17:42:53] [2026-12-07] VoxelForge 接入已端到端跑通（.vox v150 多模型 ...[257 chars]
+ 177| - [2026-12-07 17:54:21] [2026-12-07] VoxelForge 已在 silicon-earth/engin ...[377 chars]
+ 178| - [2026-12-07 18:26:05] [2026-12-07] 高质量体素模型生产手册已立：cph4/research/R-202 ...[211 chars]
+ 179| - [2026-12-07 18:38:44] [2026-12-07] MagicaVoxel 三张示例图已细拆并落地到 URP：R-20 ...[317 chars]
+ 180| - [2026-12-07 19:23:46] 吸嘟嘟 PV R1 收口三条判例（2026-12-07 19:5x，承接本日 19:04:3 ...[1075 chars]
+ 181| - [2026-12-07 19:36:26] 吸嘟嘟 PV v8a/v8b 判废 + 两条新判例（2026-12-07 20:0x，承接本 ...[896 chars]
+ 182| - [2026-12-07 19:58:35] [2026-12-07] 体素生产管线（silicon-earth/engine Voxel ...[645 chars]
+ 183| - [2026-12-07 20:09:34] [2026-12-07] 高精度体素建模流程 SOP v2 建成（silicon-earth ...[840 chars]
+ 184| - [2026-12-08 00:33:34] [2026-12-08] 吸嘟嘟 PV 第三幕关键帧 v13/v14 重烧的五条写法判例（图 ...[518 chars]
+ 185| - [2026-12-08 00:45:44] [2026-12-08] TJGenerators 两个工具机制坑（跨项目复用）：①**高成 ...[510 chars]
+ 186| - [2026-12-08 01:06:11] 吸嘟嘟 PV 第三幕 i2v 收口判例，正身=`D:\FluxGroup\.codely-c ...[357 chars]
+ 187| - [2026-12-08 11:55:11] [2026-12-07] 【2026-12-08 裁决已到：两条路都不继续，CEO 停止体素 ...[783 chars]
+ 188| 
+ 189| - [2026-12-08 11:11:06] [2026-12-08] 本机 Blender 已双装升级到 5.3.0：①PATH 上的便 ...[988 chars]
+ 190| - [2026-12-08 11:25:02] [2026-12-08] 体素线全部整理归库（CEO「全部整理归库，我看着烦」+ 前令「停止 ...[507 chars]
+ 191| - [2026-12-08 12:24:00] [2026-12-08] 【现行最高方向令·覆盖全部体素/旧引擎条目】CEO 方向令：停止体 ...[560 chars]
+ 192| 
+ 193| 
+ 194| - [2026-12-08 11:50:57] [2026-12-08] 技能库现状审计（本地 50 技能全量精读后）：①官方装机唯一正法= ...[799 chars]
+ 195| - [2026-12-08 13:02:57] [2026-12-08] 技能收编与 GitHub 取证两条可复用判例：①`Tools/ag ...[703 chars]
+ 196| - [2026-12-08 13:30:22] [2026-12-08] [批量导入判例·已完成·1208 素材→硅基 engine] 61 ...[1031 chars]
+ 197| 
+ 198| - [2026-12-08 13:23:02] [2026-12-08] 卡通风格化地表贴图+PBR 派生工艺正本=`.codely-cli ...[554 chars]
+ 199| - [2026-12-08 13:48:52] [2026-12-08] [团结/URP batchmode 离屏渲染四坑·跨项目] 给 U ...[1072 chars]
+ 200| - [2026-12-08 14:26:18] [2026-12-08] [卡通地表 PBR 辨识度优化·四专家团结论，正身=.codely ...[1287 chars]
+ 201| - [2026-12-08 14:41:35] [2026-12-08] [3A级卡通PBR贴图 v3 重制·正身=.codely-cli/ ...[885 chars]
+ 202| - [2026-12-08 15:08:32] [2026-12-08] [PBR像素级对齐标准·跨项目复用] 用户令「PBR 全通道都要像 ...[611 chars]
+ 203| - [2026-12-08 15:28:49] [2026-12-08] [PBR对齐闸群审加固·跨项目复用] 专家四席群审04标准样件，裁 ...[631 chars]
+ 204| - [2026-12-08 15:52:34] [2026-12-08] [判据加固·"自洽重算型假绿"·跨项目复用] PBR标准呈审第一道 ...[791 chars]
+ 205| - [2026-12-08 16:09:05] [2026-12-08] 【SiliconToon 第二轮·水体+MMO 对标·全景指针】工 ...[824 chars]
+ 206| - [2026-12-08 16:12:49] [2026-12-08] [呈审终审抓出的两类系统性假绿·跨项目] PBR标准走完"专家群审 ...[816 chars]
+ 207| - [2026-12-08 16:13:39] 硅基世界 PC Steam 画质基线（2026-12-08 定）：ColorSpace=Li ...[434 chars]
+ 208| - [2026-12-08 16:13:39] URP 风格化水体选型判据（2026-12-08）：团结/URP14 首选 Tidework ...[298 chars]
+ 209| - [2026-12-08 16:36:29] Flux 技能库新增 steam-ship（Steam 发行席：Steamworks/dep ...[284 chars]
+ 210| - [2026-12-08 16:36:29] PC 性能基线修正（2026-12-08，三席审查）：默认分辨率=显示器原生，不固定 2K； ...[255 chars]
+ 211| - [2026-12-08 16:38:34] [2026-12-08] 【工程目录两区分离·正典草案已立】用户令「参考资产一波、干净版权工 ...[587 chars]
+ 212| - [2026-12-08 17:08:39] [2026-12-08] 【硅基世界工程重组·已落地】engine(D:\FluxGroup ...[670 chars]
+ 213| - [2026-12-08 18:16:19] [2026-12-08] 【SILICONVERSE 定名+建远程+居民模拟入工程】①工程定 ...[623 chars]
+ 214| - [2026-12-08 22:50:18] [2026-12-08] [卡通地表PBR工艺判例·三席群审+终审四轮闭环] 全文=topi ...[1318 chars]
+ 215| 
+ 216| 
+ 217| - [2026-12-08 19:13:53] [2026-12-08 晚 吸嘟嘟 PV v10 重构] CEO 令「整个PV全部重构，明早 ...[636 chars]
+ 218| - [2026-12-08 22:41:51] [2026-12-08] 【SILICONVERSE 达上线级构建·模块化只做到1/3】①玩 ...[693 chars]
+ 219| - [2026-12-08 23:05:17] 【策略更正·2026-12-08】用户明令「不要自己瞎搞，我下载的能抄就抄」：硅基世界水体/ ...[500 chars]
+ 220| - [2026-12-08 23:12:56] [2026-12-08] 【居民智能体整理好+全仓文档收编+仓库收口】engine/Sili ...[504 chars]
+ 221| - [2026-12-08 23:29:58] 【贯通判例·2026-12-08】COZY 3.6.23 → SiliconToon 的正确 ...[480 chars]
+ 222| - [2026-12-08 23:30:03] 【资产落地·2026-12-08】硅基世界已完成商业资产正式移植与版权正规化：SW2 1.7 ...[448 chars]
+ 223| - [2026-12-08 23:49:53] 【五席审查结论·2026-12-08】用户要求拉齐技术/QA/美术/UX/合规五席独立审查， ...[366 chars]
+ 224| - [2026-12-08 23:57:34] [2026-12-08] 【硅基世界玩法核心裁决·POLYGON×九势力】用户「很多POLY ...[527 chars]
+ 225| - [2026-12-09 00:07:05] 【自研化基准·2026-12-09】用户令「学习他们是基础，超越他们并碾压他们才是目标」+「 ...[316 chars]
+ 226| - [2026-12-09 00:07:11] 【C1+第1步闭环·2026-12-09】C1 时序内核 SiliconChronos（可注 ...[407 chars]
+ 227| - [2026-12-09 00:18:46] [2026-12-09] 硅基世界 batchmode 切片渲染四轮实踩（跨项目复用）：①R ...[694 chars]
+ 228| - [2026-12-09 00:19:21] [2026-12-09 00:3x 吸嘟嘟 PV v10a 已交付] 38 秒主版 720p ...[539 chars]
+ 229| - [2026-12-09 00:25:00] 【连续推进·2026-12-09】用户令「完成一个马上开始下一个，闭环测试才算通过」。已闭环 ...[372 chars]
+ 230| - [2026-12-09 00:25:34] [2026-12-09 00:3x 吸嘟嘟 PV 勘误·嘟嘟两版] 全片正版嘟嘟＝`DUDU ...[432 chars]
+ 231| - [2026-12-09 00:36:05] UGC 工具已按 POLYGON 3D 重构（2026-12-09，engine/Asset ...[708 chars]
+ 232| - [2026-12-09 00:45:29] 【P0全闭环·2026-12-09】连续推进完成并 batchmode 3/3+版权闸 PA ...[465 chars]
+ 233| - [2026-12-09 01:04:56] [2026-12-09] [角色产线全链闭环·Humanoid muscle属性名根因] 全 ...[836 chars]
+ 234| 
+ 235| - [2026-12-09 00:56:21] [2026-12-09 00:5x] UGC 夜班三批（吸嘟嘟/硅基无关）可复用结论：①PO ...[604 chars]
+ 236| - [2026-12-09 01:00:18] [2026-12-09 01:1x 吸嘟嘟 PV v10e 本地最终粗稿] 产物在 C:\U ...[518 chars]
+ 237| - [2026-12-09 01:06:20] 【B1-B7对标闭环·2026-12-09】用户令「对标市面最牛同类+卡通化开发+不许停」。 ...[374 chars]
+ 238| - [2026-12-09 01:18:14] [2026-12-09] [POLYGON8包卡通化改造+批量脚本三坑] 全文=topics ...[670 chars]
+ 239| - [2026-12-09 01:24:25] [2026-12-09 01:2x] 硅基世界 ADR+三处留痕闸落地（夜间硬化，只文档+纯 ...[555 chars]
+ 240| - [2026-12-09 01:35:22] [2026-12-09] 【硅基世界·视觉闭环真审四坑·跨项目复用】夜间自动化截图+MD5负 ...[694 chars]
+ 241| - [2026-12-09 08:32:11] [2026-12-09 08:3x 吸嘟嘟 PV v10f 四镜换新完成] 产物=C:\Us ...[474 chars]
+ 242| 
+ 243| ### Feedback
+ 244| 
+ 245| - [2026-12-03 18:52:42] [2026-12-03 CEO 令·最高条] **CEO 是唯一总控，没有总控电脑**（原话 ...[487 chars]
+ 246| 
+ 247| - [2026-12-03 18:50:37] [2026-12-03] CEO 令·第二幕放行烧视频（原话「第二幕可以烧视频了，注意戏剧性 ...[323 chars]
+ 248| 
+ 249| - [2026-12-03 18:22:10] [2026-12-03] CEO 斥「主驾坐了2个椅子，你能不能不要犯低级错误浪费积分」（C ...[370 chars]
+ 250| 
+ 251| - [2026-12-03 18:00:46] [2026-12-03] CEO 令（原话「你这个对话只管PV和过场动画相关，都是走图生视频 ...[274 chars]
+ 252| 
+ 253| - [2026-12-03 17:57:16] [2026-12-03] CEO 令（原话「你每次生成完毕后给我看啊」·吸嘟嘟 PV/美术线 ...[253 chars]
+ 254| 
+ 255| - [2026-12-03 17:26:28] [2026-12-03 吸嘟嘟·CEO 怒斥] **不要把简单事做成管线**（原话「不就是弄 ...[489 chars]
+ 256| 
+ 257| - [2026-12-02 19:16:47] [2026-12-02] 跨项目记忆串味判例（CEO 当场纠正·最高优先级纪律）：我在吸嘟嘟 ...[494 chars]
+ 258| 
+ 259| - [2026-12-02 18:24:48] [2026-12-02] 制作必须阶段串行，禁跳步（CEO 原话「按照规划的工作流走，不要一 ...[543 chars]
+ 260| 
+ 261| - [2026-12-02 16:35:35] 2026-12-02 CEO 看穿一次设计错误（原话「我觉得你分的还不是很好」）：我把 21 ...[548 chars]
+ 262| 
+ 263| - [2026-12-02 15:48:54] 2026-12-02 事故：把「目录联接（junction）」判成「重复副本」，roboco ...[627 chars]
+ 264| 
+ 265| - [2026-12-02 11:42:58] [2026-12-02] **勘正上一条"目录统一"记忆（边界错）**：CEO 明确「UE  ...[457 chars]
+ 266| 
+ 267| - [2026-12-01 15:22:43] [2026-12-01] 推进节奏（原话「你赶紧的 半天弄不出来」）：**别写长文档，先出图 ...[169 chars]
+ 268| 
+ 269| - [2026-12-01 12:18:16] [2026-12-01] CEO 斥「你觉得好看吗？你就这么敷衍？」判例（本会话最重要美术教 ...[322 chars]
+ 270| 
+ 271| - [2026-12-01 12:14:23] [2026-12-01] 视觉件交付方式（原话「以后直接打开让我看」）：产出 HTML/图片 ...[172 chars]
+ 272| 
+ 273| - [2026-11-30 19:42:57] [2026-11-30] 交付判据＝成品本身，不接受过程物（原话「我不管你什么方法，给我还原 ...[240 chars]
+ 274| 
+ 275| - [2026-11-30 14:26:44] [2026-11-30] 图像生成模型固定：以后一律用 Seedream Pro（provi ...[222 chars]
+ 276| 
+ 277| - [2026-11-30 13:31:55] [2026-11-30] CEO 对车辆/美术的审美红线（三次否决实证）：①写实渲染＝直接判 ...[273 chars]
+ 278| 
+ 279| - [2026-11-30 12:22:53] [2026-11-30] CEO 说「我已经有很多素材和镜头了，不要另搞」时的正确反应：先停 ...[275 chars]
+ 280| 
+ 281| - [2026-11-28 22:32:57] [2026-11-28] CEO 交付法则（原话「任何产出都是闭环验证才算完结，不是写一堆判 ...[368 chars]
+ 282| 
+ 283| - [2026-11-27 17:28:58] [2026-11-27 17:2x] 美术/选型类任务的协作模式（CEO 原话「我来下指令， ...[222 chars]
+ 284| 
+ 285| - [2026-11-27 16:21:26] [2026-11-27] 多机任务交付偏好：不要逐机定制提示词，只给一条**通用、自识别** ...[269 chars]
+ 286| 
+ 287| - [2026-11-27 13:42:21] [2026-11-27] CEO 选型硬令（原话「你自己调研后去拆去找，我自己都看到很多牛逼 ...[207 chars]
+ 288| 
+ 289| - [2026-11-27 13:16:21] [2026-11-27] 自证失效判例：我在汇报中称「城层已落盘 docs/SILICON- ...[300 chars]
+ 290| 
+ 291| - [2026-11-27 12:39:40] [2026-11-27] CEO 审美与交付偏好：喜欢《疯狂动物城》《皮克斯》风格；要**直 ...[226 chars]
+ 292| 
+ 293| - [2026-11-27 11:46:10] [2026-11-27] CEO 并行开发硬要求（硅基世界线）：必须模块化；多机器+多云端  ...[244 chars]
+ 294| 
+ 295| - [2026-11-27 11:42:53] [2026-11-27] CEO 对顶层设计的要求（原话「你也要基于我个人开发和机队算力的能 ...[342 chars]
+ 296| - [2026-12-03 19:00:47] [2026-12-03] `search_file_content`（ripgrep）默认跳 ...[337 chars]
+ 297| - [2026-12-03 20:08:15] [2026-12-03 硅基世界交付门实弹] `agent_ops guard` 把**领取 ...[460 chars]
+ 298| - [2026-12-03 22:54:15] 成片后期四条实测判例（2026-12-03 吸嘟嘟 PV 本地打磨）：①**暗角会毁掉整片亮 ...[587 chars]
+ 299| - [2026-12-03 23:01:14] [2026-12-03 自动线实例堆积判例] `weekend-hidden.vbs` 用  ...[553 chars]
+ 300| - [2026-12-03 23:32:20] 4K 终稿两条硬判例（2026-12-03 吸嘟嘟 PV 实测）：①**Real-ESRGA ...[463 chars]
+ 301| - [2026-12-04 00:31:02] [2026-12-04] CEO 令「这些你需要建立游戏委员会，列各种专家席位去评估，不要等 ...[511 chars]
+ 302| - [2026-12-04 00:31:36] [2026-12-03] CEO 令（原话「仓库经常整理，所以要及时更新自己的认知，不要等靠 ...[330 chars]
+ 303| - [2026-12-04 00:54:24] [2026-12-04 00:5x] CEO 死线令（原话「我明天要看到成片！迪士尼动画大片 ...[596 chars]
+ 304| - [2026-12-08 11:55:38] [2026-12-04] 【2026-12-08 勘正：①里的体素路线已被 CEO 叫停并全 ...[555 chars]
+ 305| 
+ 306| - [2026-12-04 10:39:44] [2026-12-04 10:5x] CEO 裁决（原话「算了 不要儿童座椅了」「兄妹都做第 ...[288 chars]
+ 307| - [2026-12-04 10:45:15] [2026-12-04 CEO 斥「太慢，你为什么总是这么慢，我要你全力高强度高效率的科学推 ...[513 chars]
+ 308| - [2026-12-04 11:06:30] [2026-12-04] 自驱力判例（CEO「从机制上环境上做好所有的自循环自驱力推进」，实 ...[479 chars]
+ 309| - [2026-12-04 11:06:30] [2026-12-04] 审帧操作判例（本会话实锚）：同一轮里连续 read_image 多 ...[257 chars]
+ 310| - [2026-12-04 11:10:12] [2026-12-04] CEO 令（原话「看图什么的你可以下一个好用的本地多模态模型去识别 ...[420 chars]
+ 311| - [2026-12-04 11:18:43] [2026-12-04] CEO 工作方式切换（原话「你停止出包，和我开始调试，先打开登录场 ...[574 chars]
+ 312| - [2026-12-04 11:40:45] [2026-12-04] 本地模型审图/审文的可靠边界（qwen3-vl:8b + qwen ...[636 chars]
+ 313| - [2026-12-04 11:40:46] [2026-12-04] 出图/i2v 工艺判例（吸嘟嘟 PV 实锚）：①**圆球角色"越肩 ...[387 chars]
+ 314| - [2026-12-04 11:51:28] [2026-12-04] CEO 的 GUI 验收出题范式（原令「做一轮车机首页液态玻璃与字 ...[555 chars]
+ 315| - [2026-12-04 11:55:47] [2026-12-04] CEO 斥 B1 视频（原话「B1 视频吸的很丑没有包装还有就是你 ...[315 chars]
+ 316| - [2026-12-04 12:29:34] [2026-12-04] CEO 分工令（两句原话「你这个对话管玩法，系统，数值，程序，代码 ...[397 chars]
+ 317| - [2026-12-04 12:40:58] [2026-12-04] 【asmdef 平台限定·团结 2022.3 实测】微信小游戏是独 ...[693 chars]
+ 318| - [2026-12-04 12:40:58] [2026-12-04] 【文件搬家后必跑全闸差集】按路径写死判据的文本闸会随搬迁静默失效或 ...[499 chars]
+ 319| - [2026-12-04 13:09:12] [2026-12-04] 勘正 12-04 08:43 条「世界停摆 8.5h」的机制段并给 ...[664 chars]
+ 320| - [2026-12-04 13:15:09] [2026-12-04] 【asmdef 不引 SDK ≠ 源码不碰 SDK】W8 我按 a ...[565 chars]
+ 321| - [2026-12-04 13:15:09] [2026-12-04] 【合流前两席群审的派单口径·实证】W8 合流前派两席（代码架构席  ...[429 chars]
+ 322| - [2026-12-04 13:15:09] [2026-12-04] PowerShell 调工具的小坑两条（当天各踩一次）：①`git ...[332 chars]
+ 323| - [2026-12-04 13:56:36] [2026-12-04] 长会话里看图额度（read_image）会中途耗尽，且子代理共享同 ...[322 chars]
+ 324| - [2026-12-04 15:47:16] [2026-12-04] CEO 斥 v3 成片「调色剪辑一塌糊涂还有很多问题，配音bgm什 ...[439 chars]
+ 325| - [2026-12-04 17:12:40] [2026-12-04] CEO 连斥三句：「定稿的第一幕你给他切这么碎干嘛」「谁他么告诉我 ...[439 chars]
+ 326| - [2026-12-04 18:22:24] [2026-12-04] 团结/Unity 无头渲染两类必踩坑（当天各踩一次，跨项目复用）： ...[617 chars]
+ 327| - [2026-12-05 00:06:43] [2026-12-04] 【低层切片只读 Core 契约】做旅行车陈列（F2.Progres ...[524 chars]
+ 328| - [2026-12-05 00:06:43] [2026-12-04] 【派单行会与台账漂移：先核 status/done_at 再动手】 ...[366 chars]
+ 329| - [2026-12-05 00:06:43] [2026-12-04] 【台账里有坏字符 → 逐字 replace 必然失配，改按行前缀整 ...[321 chars]
+ 330| - [2026-12-05 00:14:06] [2026-12-05] 【EditMode 测试里建了布局，必须还原竖屏口径】我在 `Te ...[401 chars]
+ 331| - [2026-12-05 00:14:06] [2026-12-05] 【位置断言要管“在哪一侧”，不能只查不互压/在框内】陈列屏首版把左 ...[264 chars]
+ 332| - [2026-12-05 00:14:06] [2026-12-05] 【主树上有他人在飞件时，禁止在主树做验证；接手前先核对提交来源】① ...[419 chars]
+ 333| - [2026-12-05 00:20:22] [2026-12-05] 造「文本池给模型当输入」的四条硬规则（居民生成当天各踩一次，可复用 ...[528 chars]
+ 334| - [2026-12-05 01:03:28] [2026-12-05] 两条机队/仓库判例（周末波次实测）：①**陈旧分支会真实阻塞合并， ...[622 chars]
+ 335| - [2026-12-05 02:03:28] [2026-12-05] 周末收口抓到的三类"绿里藏红"，跨项目复用：①**源/派生分离必须 ...[689 chars]
+ 336| - [2026-12-05 02:58:22] [2026-12-05] 自驱合流纪律（吸嘟嘟 T1 实证，可复用）：selfdrive_g ...[411 chars]
+ 337| - [2026-12-05 11:25:56] 吸嘟嘟 PV 模型政策定死（CEO 2026-12-05 原话「你十家报价干嘛/？？我说了出 ...[380 chars]
+ 338| - [2026-12-05 12:16:45] PV v9 装配线六条硬判例（2026-12-05，跨项目可复用，全文=topics/mem ...[466 chars]
+ 339| - [2026-12-05 12:38:47] [2026-12-05 吸嘟嘟 PV·1080p60 插帧三坑·跨项目可复用] ①`mast ...[665 chars]
+ 340| - [2026-12-05 15:18:34] [2026-12-05 15:2x] 吸嘟嘟 PV 线工具坑：PowerShell `cd  ...[296 chars]
+ 341| - [2026-12-05 16:02:36] [2026-12-05 16:0x] 16:9→9:16 竖屏主版三个工具坑（PV B-4  ...[698 chars]
+ 342| - [2026-12-05 17:39:04] [2026-12-05 17:3x] 吸嘟嘟 PV 调色 P0-2「暖度漂移」判据三坑（ga ...[645 chars]
+ 343| - [2026-12-06 00:11:17] [2026-12-06 00:1x] 假绿十形态判例（吸嘟嘟 PV/玩法门禁走查席逐条构造反 ...[527 chars]
+ 344| - [2026-12-06 00:33:37] [2026-12-06] 混音/滤镜图重构后必须对拍"输入源"而不是只看日志：mix_v9  ...[397 chars]
+ 345| - [2026-12-06 00:55:15] [2026-12-06 00:5x] 前三关玩法重构第一波·群审闭环合 main（可复用的" ...[603 chars]
+ 346| - [2026-12-06 01:37:08] [2026-12-06 01:3x] 立闸第二族教训（吸嘟嘟 PV P2-2 实锚·跨项目） ...[503 chars]
+ 347| - [2026-12-06 02:18:29] [2026-12-06 02:2x] 删硬编码默认源防取错（B-18 实锚）：①改脚本默认源 ...[369 chars]
+ 348| - [2026-12-06 04:23:31] [2026-12-06 04:2x] 证据回灌/收口四条硬教训（吸嘟嘟 PV B-29 实锚 ...[495 chars]
+ 349| - [2026-12-06 06:58:05] 自驱链「有活」判据只能有一份实现（2026-12-06 实锚）：给任何「按状态字段决定要不要 ...[311 chars]
+ 350| - [2026-12-06 12:16:50] 立闸判律（2026-12-06 吸嘟嘟 QA-8 实锚·跨项目）：凡「占比/比率」型验收判据 ...[469 chars]
+ 351| - [2026-12-06 12:35:37] 轮次租约/互斥锁的身份不许写进「当前写者」字段（2026-12-06 吸嘟嘟 PV B-43 ...[483 chars]
+ 352| - [2026-12-06 16:33:22] [2026-12-06] 标定类测量的「仪器饱和」判据（吸嘟嘟 QA-9 实锚，跨项目复用） ...[298 chars]
+ 353| - [2026-12-06 16:33:26] [2026-12-06 吸嘟嘟] Unity/团结工作树卫生坑（当天实踩）：任何一次窗口或批 ...[324 chars]
+ 354| - [2026-12-06 20:32:08] 「够不够得着」类判据的三条硬律（2026-12-06 吸嘟嘟 QA-10 实锚，跨项目）：① ...[300 chars]
+ 355| - [2026-12-07 08:33:36] [2026-12-07 吸嘟嘟 QA-11 实锚·跨项目] 「累计位移/时间才触发」的自动臂 ...[431 chars]
+ 356| - [2026-12-07 13:15:29] 清理 Codely 缓存/对话的四条硬教训（2026-12-07 实锚）：①运行中的 Cod ...[654 chars]
+ 357| - [2026-12-07 15:50:05] 2026-12-07 15:5x CEO 两条创作令（吸嘟嘟 PV 验收）：①「你自己看到问 ...[367 chars]
+ 358| - [2026-12-08 11:55:20] [2026-12-07] 【体素线已停·仅存档：禁 LOD 是俯视角固定距离下的工艺结论，转 ...[266 chars]
+ 359| 
+ 360| - [2026-12-07 23:40:12] 【自伤事故·已恢复】往已有文件追加内容用 `write_file` 会整文件覆盖——2026 ...[560 chars]
+ 361| - [2026-12-08 14:40:53] [2026-12-08] Unity/团结脚本恢复+prefab 断链坑（COZY 天气包实 ...[685 chars]
+ 362| - [2026-12-08 14:43:42] [2026-12-08] 【长期原则·用户决定】「不用的就移除」——判定为弃用/用不上的资产 ...[288 chars]
+ 363| - [2026-12-08 15:29:52] [2026-12-08] 【呈审流程令·CEO 原话「以后给我看之前要全面专家群审，各个总监 ...[398 chars]
+ 364| - [2026-12-08 15:39:42] CEO 2026-12-08 驳回「你过一遍这三张，没问题我就烧 i2v」：「你不要来问我， ...[245 chars]
+ 365| - [2026-12-08 16:09:11] [2026-12-08] 【团结/Unity 三条硬坑·跨项目复用·SiliconToon  ...[812 chars]
+ 366| - [2026-12-08 16:13:39] 团结编辑器工具坑（2026-12-08 实踩，跨项目复用）：①编辑器运行中在盘上新增 .cs ...[369 chars]
+ 367| - [2026-12-08 16:37:45] Unity/PC 发行判据补记（2026-12-08 三席审查）：①Steam Deck 在 ...[520 chars]
+ 368| - [2026-12-08 16:38:34] [2026-12-08] 【色彩空间枚举判据：以 PlayerSettings.colorS ...[741 chars]
+ 369| - [2026-12-08 17:08:39] [2026-12-08] 【Unity 资产搬迁三条硬坑·跨项目复用】①AssetDatab ...[485 chars]
+ 370| - [2026-12-08 18:16:19] [2026-12-08] 【把大 Git 仓抽成干净子仓+搬大目录的三条快法/坑】①人为从  ...[588 chars]
+ 371| - [2026-12-08 18:21:55] [2026-12-09 吸嘟嘟 PV·CEO 复盘令] CEO「我以前给你说了很多命令和修改 ...[508 chars]
+ 372| - [2026-12-08 22:41:51] [2026-12-08] 【团结/Unity 无头构建与测试两坑·跨项目】①batchmod ...[452 chars]
+ 373| - [2026-12-08 23:05:25] 【判例·2026-12-08】用户「我下载的能抄就抄」= 复用优先级高于自研：动手前先盘点工 ...[240 chars]
+ 374| - [2026-12-08 23:13:05] [2026-12-08] 【两族测试假红·跨项目复用】①断言写快照：测试写死数据数字（写死人 ...[438 chars]
+ 375| - [2026-12-08 23:49:48] 【真闭环判例·2026-12-08】静态/结构回执不能冒充闭环：QA 席实证 5 份回执全是 ...[546 chars]
+ 376| - [2026-12-09 00:25:06] 【外部工程锁判例·2026-12-09】batchmode 报 “another Tuanj ...[360 chars]
+ 377| - [2026-12-09 00:33:27] [2026-12-09] 派后台 general-purpose agent 做「联网检索类 ...[345 chars]
+ 378| - [2026-12-09 00:45:36] 【团结62t19 shader坑·2026-12-09】clean-room 写 URP s ...[473 chars]
+ 379| - [2026-12-09 01:06:26] 【SiliconChronos季节判例·2026-12-09】自研时序内核 Season 必 ...[278 chars]
+ 380| 
+ 381| ### User
+ 382| 
+
+########## SKELETON GLOB-CODELY :: C:\Users\sjs20\.codely-cli\CODELY.md
+# lines=43
+   1| # CODELY 全局结构记忆 — 分层制 v3 · 2026-12-03 清退重建
+   2| 
+   3| > 机制：本页=跨域 CEO 常设法与用户长期事实（每会话注入）。细节一律在 git 正典：规则唯一入口 `cph4/fleet/RULES ...[187 chars]
+   4| > 2026-12-03 CEO 令「作废的，老旧的，错误的，都给我干掉不要再影响我了」：原 41KB（10-08~10-19 MV 时代法 ...[199 chars]
+   5| 
+   6| ### User
+   7| - [2026-09-20 08:45:31] 用户核心偏好：全自动化开发不中途请示；方向性指令后放权、自主决策执行到验证闭环；沟通简洁直接 ...[140 chars]
+   8| - [2026-09-20 22:13:18] HMI 线已废止（可逆·禁复活除非用户明令）。
+   9| - [2026-09-29 21:57:36] 静默纪律（原话「不要给我弹窗 静默工作」/「ceo 命令，所有都是静默」）：①交互会话默认零 ...[176 chars]
+  10| - [2026-09-29 23:17:39] 黑窗根治律：本机一切车道计划任务一律 **S4U 注册**（禁 InteractiveTok ...[127 chars]
+  11| - [2026-10-08 11:22:30] 迭代式交付裁决（原话「先给我剪几个几十秒的片段，我来看看，然后再去输出完整版本」）：创作/生产类任务先快后全——几十秒粗样当日呈看供点方向，再投全量；禁「调研全归才动工」。
+  12| - [2026-10-08 14:22:39] 交付地址直给裁决（原话「找不到 以后直接给我地址」）：一切交付件在汇报正文给完整本地绝对路径 ...[140 chars]
+  13| - [2026-10-08 14:47:55] 呈审纪律总令（原话「你公司务必要解决问题后，呈现给我看」）：问题解决后才准呈现——中间态/半成品/未过门材料禁呈 CEO；中间过程零打扰。
+  14| - [2026-10-14 00:28:08] 校时判例：写令件/台账前**必先 Get-Date 实测 NOW**再定文件名与时点，禁按上一动作时刻顺延推算。
+  15| - [2026-10-18 19:59:09] 合规阶段门控令（原话「合规不要这么严格，只有我开始商业化的时候再严格介入」）：合规席=预商业化轻量顾问模式，内部跑零介入；介入点=发布前；真金法定红线+账号安全事件律恒定。
+  16| - [2026-12-03 18:4x] **CEO 是唯一总控，没有总控电脑**（原话「修改最高正典，没有所谓的总控电脑，都是机队的一份子 ...[241 chars]
+  17| 
+  18| ### Feedback
+  19| - [2026-09-19 00:22:19] 用户规则（2026-09-19 重申）：项目命名必须用项目英文名（禁 MinigameXX 序号式）；建远程仓前必须先经过用户 git 上的自动化机制，严禁私自建仓推送。
+  20| - [2026-09-20 22:11:07] 交互会话零窗口铁律（用户怒斥实录）：严禁从会话内 spawn powershell/cmd  ...[152 chars]
+  21| - [2026-09-23 23:31:38] 全自动化裁决律（三次重申：「我说过你全面自动化 科学决策不要问我」「不间断24小时工作，不要 ...[158 chars]
+  22| - [2026-09-26 23:22:26] 大文件红线（U187）：>95MB 绝对禁入 git、单批 push≤200MB、正式资产  ...[132 chars]
+  23| - [2026-10-06 23:1x] CEO 用机让路律（机队最高机制）：本机会话听到原话「我要打游戏」/「我要工作」=立即进程内执行仓 ...[209 chars]
+  24| - [2026-10-08 12:16:58] 命令查重律（CEO「各种命令重复」根治）：承接 CEO 令落账前必先查现行法面（rg 正典+orders）——已有法覆盖=登记执法强化件，零新法条零新文件；真缺口才立法；重申≠重立。
+  25| - [2026-10-14 13:23:55] 效率方法论令（原话「你验证的时候不用高清，确认可以了再出高清」）：低清验证律（新镜型/新配方 ...[124 chars]
+  26| - [2026-10-14 14:30:44] 账号安全令（原话「你不要瞎搞导致我封号，毁号！」）：账号写操作出问题第一动作=停任务停进程， ...[131 chars]
+  27| - [2026-10-15 09:16:16] BM 仓任务 LogonType 回归坑：iteration_loop.ps1 自愈配方会以 ...[149 chars]
+  28| - [2026-10-15 11:17:47] bm 仓推送通道判例：晨盘窗 pathspec 限定式提交同样会挂死；被杀提交遗留孤儿 in ...[131 chars]
+  29| - [2026-10-15 17:1x] git 直投 refspec 坑：`git push <sha>:refs/heads/main` ...[206 chars]
+  30| - [2026-10-15 17:2x] 同令多窗重复投递处置律：收到重复令=①先查盘上现状；②他窗已登记在飞→禁重登记禁重派单；③只加死信验收保险；④呈报=状态简报零重立。
+  31| - [2026-10-15 17:4x] 重审型后台代理 completed_partial 判例：中途输出可回收先捞发现；续审席预载遗留发 ...[125 chars]
+  32| - [2026-10-16 01:0x] bm-b GPU 长批判例：CLI 进程重启击杀全部子进程树；游戏车道轮对 GPU 进程有清场配方；长烧一律「自愈循环 runner」；本机 GPU 长批禁裸 Start-Process 承载。
+  33| - [2026-10-16 23:22:21] CEO 常设工作律（原话「github上面有现成的工具，你每次想做什么都先去github上面 ...[157 chars]
+  34| - [2026-10-17 12:32:21] 机队交付核对+收敛律：runner log 无 PUSH-OK=从未上链，「pushed b ...[144 chars]
+  35| - [2026-10-19 11:59:50] 创作三律（CEO 颁·长期硬门）：「务必要高级，要去烂俗，要去AI感！」——适用一切创作产出；MV 专项工艺（KTV 工业逻辑/导演产物链/角色面律/音轨禁令）随内容线移交，不在本页。
+  36| - [2026-10-19 12:22:55] 文件库治理令·REPO-SLIM：gc.auto=0 定谳（打包权归 RepoSlim 哨） ...[176 chars]
+  37| - [2026-10-08 19:55:52] bm-a 弹窗根治终态：WT 收容所（settings.json windowingBeha ...[135 chars]
+  38| 
+  39| ### Reference
+  40| - [2026-12-03] 规则唯一入口=`cph4/fleet/RULES.md`（§〇 谁指挥 · §一 七个不可违背 · §一之二  ...[129 chars]
+  41| - [2026-12-03] 本机项目记忆面=`D:\FluxGroup\.codely-cli\memory.md`；主题文件在 `.codely-cli/memory/topics/`（12-03 清退后仅留现行线知识与工艺判例）。
+  42| - [2026-12-03] 被清退的全局 L0 旧条目（MV 时代法条/已废止线/过期常数）备份=`D:\FluxGroup-store\backups\memory-retired-20261203\`，需要时查阅，不再注入。
+  43| 
+
+########## SKELETON GLOB-MEM :: C:\Users\sjs20\.codely-cli\memory.md
+# lines=33
+   1| 
+   2| 
+   3| ## Codely Structured Memories
+   4| 
+   5| ### User
+   6| 
+   7| ### Feedback
+   8| - [2026-11-20 19:01:07] [2026-11-20] CEO 斥「你为什么捞出这样的问题，浪费时间和算力」——纪律裁决（ ...[659 chars]
+   9| - [2026-11-20 21:14:28] [2026-11-20 21:2x] 我用 PowerShell 内联 Python 改代码 ...[620 chars]
+  10| - [2026-11-20 22:39:51] [2026-11-20 22:5x] CEO 授权：「我有时候会发出重复或者错误、不科学、不 ...[484 chars]
+  11| - [2026-11-26 12:58:49] [2026-11-26] CEO 交付地址硬令（原话「我说你能不能以后给我完整地址 我点一下 ...[275 chars]
+  12| - [2026-12-03 19:52:21] [2026-12-03 18:3x→19:5x 勘正] Unity/团结无头调用的三个坑（当 ...[540 chars]
+  13| - [2026-12-03 19:52:21] [2026-12-03 19:5x] 【嵌套 MonoBehaviour 不可序列化】两个会 ...[679 chars]
+  14| - [2026-12-03 20:20:48] [2026-12-03 20:2x] Unity/团结编辑器脚本进 Play 取证的坑（当天 ...[653 chars]
+  15| - [2026-12-03 22:47:32] [2026-12-03 20:4x] CEO 并行纠正（原话「你做你的关卡玩法，我说过模块化 ...[547 chars]
+  16| - [2026-12-03 22:47:32] [2026-12-03 20:4x] Unity/团结三条实操坑（当天实踩·跨项目）：①** ...[776 chars]
+  17| - [2026-12-03 23:51:24] [2026-12-04 00:5x] Unity 无头自动试玩（Play 模式跑一局）两个坑 ...[583 chars]
+  18| - [2026-12-04 00:00:32] [2026-12-04 01:0x] 【勘正 12-03 23:51 那条】Unity/团结 ...[455 chars]
+  19| - [2026-12-04 00:20:15] [2026-12-04 00:4x] CEO「自己推进，自己群审，复盘，迭代，修问题，完善」 ...[582 chars]
+  20| - [2026-12-04 10:45:34] [2026-12-04 02:5x] CEO「从机制上环境上做好所有的自循环自驱力推进」—— ...[689 chars]
+  21| - [2026-12-04 11:31:14] [2026-12-04 03:xx] 模块化审计三条可复用判例（吸嘟嘟实证）：①**lint ...[482 chars]
+  22| - [2026-12-05 17:07:22] [2026-12-05 17:1x] 立闸/交付三条硬教训（吸嘟嘟 PV 声音 P2 实锚， ...[486 chars]
+  23| - [2026-12-05 22:11:55] [2026-12-05 22:1x] 混音台「摆好 cue ≠ 可闻」判例（吸嘟嘟 PV v ...[449 chars]
+  24| - [2026-12-07 16:57:03] 2026-12-07 CEO 新偏好（以后通用）：多张图/关键帧完成后必须拼成一张总览图并直 ...[123 chars]
+  25| - [2026-12-07 16:59:11] [2026-12-07 实锚·跨项目] 两条工具用法教训：①大仓里用 search_file ...[408 chars]
+  26| - [2026-12-07 17:44:58] [2026-12-07 实锚] 补充工具判例：`hmirp_inspect(domain:  ...[282 chars]
+  27| - [2026-12-07 18:27:09] [2026-12-07 实锚·跨项目] Unity 编辑器脚本三个静默失败坑（当天全部实踩） ...[706 chars]
+  28| 
+  29| ### Project
+  30| 
+  31| ### Reference
+  32| - [2026-12-05 17:07:31] [2026-12-05] ffmpeg 两条 API 事实（跨项目）：①`pan` 滤镜表达 ...[336 chars]
+  33| 

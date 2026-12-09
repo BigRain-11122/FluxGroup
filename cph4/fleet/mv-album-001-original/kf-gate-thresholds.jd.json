@@ -1,0 +1,21 @@
+{
+ "_note": "2026-12-04 bm-c 二次标定：朴素的爱动画线。hot 保留为真保护线（过曝团用），blobs 放宽到 120（动画背景窗格/高光碎点多），luma 覆盖日戏/夜戏，warmth 允许冷调。 hot 由 0.16 收到 0.10（负控验证：16% 面积的纯白过曝团必须 FAIL）。",
+ "luma": {
+  "min": 0.1,
+  "max": 0.95
+ },
+ "contrast_min": 0.04,
+ "warmth_min": -0.15,
+ "hot_max_by_type": {
+  "place": 0.1,
+  "face": 0.1,
+  "light": 0.1,
+  "text": 0.18
+ },
+ "blobs_max_by_type": {
+  "place": 120,
+  "face": 40,
+  "light": 40,
+  "text": 200
+ }
+}

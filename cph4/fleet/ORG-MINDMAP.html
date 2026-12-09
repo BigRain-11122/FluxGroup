@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FluxGroup 组织架构 · 思维导图</title>
+<style>
+  :root{
+    --ink:#1d1d1f; --sub:#6e6e73; --line:#d2d2d7; --bg:#fbfbfd;
+    --main:#0b6bcb; --subs:#8a5a00; --core:#1a7f5a; --fleet:#6b4fa0; --idle:#9a9a9e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 28px 64px;background:var(--bg);color:var(--ink);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  header{max-width:1100px;margin:0 auto 26px}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:.2px}
+  .meta{color:var(--sub);font-size:13px}
+  .legend{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:1px}
+  main{max-width:1100px;margin:0 auto}
+
+  ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}
+  ul.tree ul{margin-left:26px;padding-left:22px;border-left:1px solid var(--line)}
+  ul.tree li{position:relative;padding:3px 0}
+  ul.tree ul > li::before{content:"";position:absolute;left:-22px;top:18px;width:16px;
+                          border-top:1px solid var(--line)}
+
+  .node{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;
+        background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px}
+  .node small{font-weight:400;color:var(--sub);font-size:12px}
+  .node.main{border-color:#b7d4f2;background:#f2f8ff;color:var(--main)}
+  .node.subs{border-color:#efdcb8;background:#fffaf0;color:var(--subs)}
+  .node.core{border-color:#bfe3d3;background:#f2fbf7;color:var(--core)}
+  .node.fleet{border-color:#d6cbe9;background:#faf8ff;color:var(--fleet)}
+  .node.idle{color:var(--idle);border-style:dashed}
+
+  ul.leaf{margin-left:26px;padding-left:22px;border-left:1px solid var(--line)}
+  ul.leaf li{list-style:none;position:relative;padding:2px 0;font-size:13px;color:#3a3a3c}
+  ul.leaf li::before{content:"";position:absolute;left:-22px;top:14px;width:16px;border-top:1px solid var(--line)}
+  .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;background:#eef2f7;
+       color:#5a6472;margin-left:6px}
+  .tag.on{background:#e6f4ec;color:#1a7f5a}
+  .tag.off{background:#f3f0f0;color:#9a6b6b}
+  .tag.go{background:#e8f0fb;color:#0b6bcb}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+       background:#f4f4f6;padding:1px 5px;border-radius:4px}
+  footer{max-width:1100px;margin:34px auto 0;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>FluxGroup · 组织架构与业务线</h1>
+  <div class="meta">2026-12-02 · 一集团 / 一条主营 / 三个存量子公司 / 一个中枢 / 一支机队<br>
+  正身：<code>cph4/fleet/ORG-V3-20261202.md</code> · <code>silicon-earth/CHARTER.md</code> · <code>silicon-earth/PLAN.json</code></div>
+  <div class="legend">
+    <span><i style="background:#0b6bcb"></i>主营业务</span>
+    <span><i style="background:#8a5a00"></i>存量子公司</span>
+    <span><i style="background:#1a7f5a"></i>中枢</span>
+    <span><i style="background:#6b4fa0"></i>机队</span>
+    <span><i style="background:#9a9a9e"></i>未上线</span>
+  </div>
+</header>
+
+<main>
+<ul class="tree">
+  <li>
+    <span class="node">FluxGroup 集团</span>
+    <ul>
+      <li>
+        <span class="node main">L1 主营业务 · 硅基未来世界 <small>silicon-earth · 19 模块 · 团结引擎 2022.3.62t17</small></span>
+        <ul class="leaf">
+          <li><b>居民域（人从哪来）</b>　<code>life/BigLife</code> 生产人口 → <code>m-p1-resident</code> 消费个体<span class="tag on">OSLoop 在跑</span></li>
+          <li><b>商业化域（钱从哪来）</b>　<code>domain/BigDomain</code> 蓝图 → <code>m-b1-output</code> / <code>m-b4-billing</code></li>
+          <li><b>世界内核</b>　m-f1 契约 · m-f2 服务 · m-f4 质量闸 · m-f5 接入 · m-w1 区域 · m-w2 时钟 · m-w3 结算 · m-w4 纪年 · m-p1 居民 · m-r1 采集 · m-r2 翻译</li>
+          <li><b>表现层（引擎内）</b>　m-a4 工程基座 · m-a1 tile · m-a2 烘焙 · m-a3 拼装 · m-v3 交互<span class="tag on">团结 2022.3.62t17</span></li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="node subs">L2 子公司 ×3 <small>存量，只维护不扩张</small></span>
+        <ul class="leaf">
+          <li><b>BigStream 内容</b>　MV 1242 · 漫剧 69 · 短剧 12 · 账号运营 350</li>
+          <li><b>BigMoney 量化</b>　quant 249,460 文件</li>
+          <li><b>BigGame 游戏</b>　gaming 44,440 · game-v2 133 · 车机 car-gaming 5</li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="node core">L3 中枢 <small>cph4 · 不产出业务</small></span>
+        <ul class="leaf">
+          <li>调度　dispatcher · lanes · order-bus</li>
+          <li>记忆　memory（三层 + 主题文件）</li>
+          <li>审计　audits · receipts · quality</li>
+          <li>法务　legal</li>
+          <li>工具　Tools（全集团共享）</li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="node fleet">L3 机队运维线 <small>不产出业务，产出「能干活」</small></span>
+        <ul class="leaf">
+          <li>公司生产力机 DASHENG<span class="tag on">在线</span>　P1 世界席 / P2 人席</li>
+          <li>传家宝 FLUXGROUP<span class="tag on">在线</span>　P4 表现席（唯一出片位）</li>
+          <li>小钢炮 BIGMONEY<span class="tag on">在线</span>　P5 生意席</li>
+          <li>MacBook<span class="tag on">在线</span>　总控 / P3 平台席</li>
+          <li>算力大脑 3×V100<span class="tag off">未入网</span>　P6 长线席挂起</li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="node">在飞 ×4 <small>一模块一 owner</small></span>
+        <ul class="leaf">
+          <li><code>m-a4-engine</code> 团结工程基座<span class="tag go">传家宝</span></li>
+          <li><code>m-w2-clock</code> 一天一推进保持绿<span class="tag go">公司生产力机</span></li>
+          <li><code>m-f4-qa</code> 负控自测<span class="tag go">MacBook</span></li>
+          <li><code>m-b4-billing</code> 收费分界<span class="tag go">小钢炮</span></li>
+        </ul>
+      </li>
+      </li>
+    </ul>
+  </li>
+</ul>
+</main>
+
+<footer>
+  判据：主营增量的活只准服务硅基世界；存量线连续 30 天无产物自动挂起；机器不在线的模块只能排队。
+</footer>
+</body>
+</html>

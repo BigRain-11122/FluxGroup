@@ -1,0 +1,1567 @@
+### sampling_shift (16)
+  BetaSamplingScheduler
+  LTX2AudioLatentNormalizingSampling
+  LTX2SamplingPreviewOverride
+  MiniMaxH3SigmaShift
+  ModelMergeAuraflow
+  ModelSamplingAuraFlow
+  ModelSamplingContinuousEDM
+  ModelSamplingContinuousV
+  ModelSamplingDiscrete
+  ModelSamplingFlux
+  ModelSamplingLTXV
+  ModelSamplingSD3
+  ModelSamplingStableCascade
+  SamplingPercentToSigma
+  SenseNovaSamplingOptions
+  TripoSplatSamplingPreview
+
+### model_patch (15)
+  HiDreamO1PatchSeamSmoothing
+  LTX2AttentionTunerPatch
+  LTX2MemoryEfficientSageAttentionPatch
+  LatentPatchGridRemoveKJ
+  LeapfusionHunyuanI2VPatcher
+  MiniMaxH3MemoryEfficientSageAttentionPatch
+  ModelMemoryUseReportPatch
+  ModelPatchLoader
+  ModelPatchTorchSettings
+  PatchFlashAttentionKJ
+  PatchModelAddDownscale
+  PatchModelPatcherOrder
+  QwenImageDiffsynthControlnet
+  TomePatchModel
+  WanVideoMemoryEfficientSageAttentionPatch
+
+### noise (79)
+  AddNoise
+  AddNoiseToTrackPath
+  BatchCLIPSeg
+  BatchCameras
+  BatchCropFromMask
+  BatchCropFromMaskAdvanced
+  BatchImagesNode
+  BatchLatentsNode
+  BatchMasksNode
+  BatchUncrop
+  BatchUncropAdvanced
+  DisableNoise
+  FastPreviewBatch
+  GLIGENTextBoxApplyBatchCoords
+  GenerateNoise
+  GetImageRangeFromBatch
+  GetImagesFromBatchIndexed
+  GetLatentRangeFromBatch
+  GetLatentsFromBatchIndexed
+  ImageAddNoise
+  ImageBatch
+  ImageBatchExtendWithOverlap
+  ImageBatchFilter
+  ImageBatchJoinWithTransition
+  ImageBatchMulti
+  ImageBatchRepeatInterleaving
+  ImageBatchTestPattern
+  ImageConcatFromBatch
+  ImageCropByMaskBatch
+  ImageFromBatch
+  ImageGridtoBatch
+  ImageNoiseAugmentation
+  ImageUpscaleWithModelBatched
+  InjectNoiseToLatent
+  InsertImageBatchByIndexes
+  InsertImagesToBatchIndexed
+  KSampler Gradually Adding More Denoise (efficient)
+  LTXVAddGuidesFromBatch
+  LatentBatch
+  LatentBatchSeedBehavior
+  LatentCutToBatch
+  LatentFromBatch
+  MaskBatchMulti
+  ModelNoiseScale
+  PadImageBatchInterleaved
+  PreviewLatentNoiseMask
+  RandomImageFromBatch
+  RandomNoise
+  RebatchImages
+  RebatchLatents
+  RepeatImageBatch
+  RepeatLatentBatch
+  ReplaceImagesInBatch
+  ReverseImageBatch
+  SV3D_BatchSchedule
+  ScaleBatchPromptSchedule
+  SetLatentNoiseMask
+  ShuffleImageBatch
+  SplitAudioChannels
+  SplitBboxes
+  SplitImageChannels
+  SplitImageToTileList
+  SplitImageWithAlpha
+  SplitSigmas
+  SplitSigmasDenoise
+  StableZero123_BatchSchedule
+  StableZero123_Conditioning_Batched
+  TransitionImagesInBatch
+  VHS_BatchManager
+  VHS_SplitImages
+  VHS_SplitLatents
+  VHS_SplitMasks
+  VHS_Unbatch
+  VHS_VAEDecodeBatched
+  VHS_VAEEncodeBatched
+  VOIDWarpedNoise
+  VOIDWarpedNoiseSource
+  _AccumulationToImageBatch
+  _BatchOps
+
+### guidance (38)
+  BasicGuider
+  BriaGuidedRemoveBackground
+  CFGGuider
+  CFGNorm
+  CFGOverride
+  CFGZeroStar
+  CFGZeroStarAndInit
+  DualCFGGuider
+  DualModelGuider
+  FluxDisableGuidance
+  FluxGuidance
+  LTXVAddGuide
+  LTXVAddGuideMulti
+  LTXVAddGuidesFromBatch
+  LTXVAddLatentGuide
+  LTXVCropGuides
+  LTXVDualCFGGuider
+  LTXVGeneratedKeyframesToGuides
+  LTXVModalityGuidance
+  LTXVSpatioTemporalGuidance
+  LatentApplyOperationCFG
+  MiniMaxH3AddGuide
+  NAGuidance
+  PerpNegGuider
+  PerturbedAttentionGuidance
+  RenormCFG
+  RescaleCFG
+  SamplerEulerAncestralCFGPP
+  SamplerEulerCFGpp
+  ScheduledCFGGuidance
+  SelfAttentionGuidance
+  SkipLayerGuidanceDiT
+  SkipLayerGuidanceDiTSimple
+  SkipLayerGuidanceSD3
+  SkipLayerGuidanceWanVideo
+  TCFG
+  VideoLinearCFGGuidance
+  VideoTriangleCFGGuidance
+
+### latent_tools (95)
+  BatchLatentsNode
+  CosmosImageToVideoLatent
+  CosmosPredict2ImageToVideoLatent
+  EmptyARVideoLatent
+  EmptyAceStep1.5LatentAudio
+  EmptyAceStepLatentAudio
+  EmptyChromaRadianceLatentImage
+  EmptyCosmosLatentVideo
+  EmptyFlux2LatentImage
+  EmptyHiDreamO1LatentImage
+  EmptyHunyuanImageLatent
+  EmptyHunyuanLatentVideo
+  EmptyHunyuanVideo15Latent
+  EmptyLTXVLatentVideo
+  EmptyLatentAudio
+  EmptyLatentHunyuan3Dv2
+  EmptyLatentImage
+  EmptyLatentImageCustomPresets
+  EmptyLatentImagePresets
+  EmptyMiniMaxH3LatentAV
+  EmptyMiniMaxMusic3LatentAudio
+  EmptyMochiLatentVideo
+  EmptyQwenImage21LatentImage
+  EmptyQwenImageLayeredLatentImage
+  EmptySD3LatentImage
+  EmptyTrellis2LatentStructure
+  EmptyYuE2LatentAudio
+  FluxKontextMultiReferenceLatentMethod
+  GetAudioLatentSize
+  GetLatentRangeFromBatch
+  GetLatentSize
+  GetLatentSizeAndCount
+  GetLatentsFromBatchIndexed
+  HunyuanRefinerLatent
+  HunyuanVideo15LatentUpscaleWithModel
+  Image or Latent Size (rgthree)
+  ImageGenResolutionFromLatent
+  InjectNoiseToLatent
+  InsertLatentToIndexed
+  Krea2TurboReferenceSigmaSchedulerFromLatent
+  LTX2AudioLatentNormalizingSampling
+  LTXVAddLatentGuide
+  LTXVConcatAVLatent
+  LTXVEmptyLatentAudio
+  LTXVFreezeLatent
+  LTXVLatentUpsampler
+  LTXVSeparateAVLatent
+  LatentAdd
+  LatentApplyOperation
+  LatentApplyOperationCFG
+  LatentBatch
+  LatentBatchSeedBehavior
+  LatentBlend
+  LatentComposite
+  LatentCompositeMasked
+  LatentConcat
+  LatentCrop
+  LatentCut
+  LatentCutToBatch
+  LatentFlip
+  LatentFromBatch
+  LatentInpaintTTM
+  LatentInterpolate
+  LatentMultiply
+  LatentOperationBlend
+  LatentOperationSharpen
+  LatentOperationTonemapReinhard
+  LatentPatchGridRemoveKJ
+  LatentRotate
+  LatentSubtract
+  LatentUpscale
+  LatentUpscaleBy
+  LatentUpscaleModelLoader
+  LoadLatent
+  MiniMaxH3LatentUpscaleWithModel
+  NormalizeVideoLatentStart
+  PreviewLatentNoiseMask
+  RebatchLatents
+  ReferenceLatent
+  ReferenceMultiLatent
+  RepeatLatentBatch
+  ReplaceVideoLatentFrames
+  SDXL Empty Latent Image (rgthree)
+  SaveLatent
+  SetLatentNoiseMask
+  StableCascade_EmptyLatentImage
+  Switch latent [Crystools]
+  TrimVideoLatent
+  VHS_DuplicateLatents
+  VHS_GetLatentCount
+  VHS_MergeLatents
+  VHS_SelectEveryNthLatent
+  VHS_SelectLatents
+  VHS_SplitLatents
+  Wan22ImageToVideoLatent
+
+### consumers of KREA_STYLE_REF (2)
+  Krea2ImageNode
+  Krea2StyleReferenceNode
+
+### consumers of MODEL_PATCH (9)
+  AnimaLLLiteApply
+  LTXVDurationPredictor
+  MiniMaxH3FunControlNetApply
+  QwenImageDiffsynthControlnet
+  SUPIRApply
+  USOStyleReference
+  WanInfiniteTalkToVideo
+  WanUni3CControlnetApply
+  ZImageFunControlnet
+
+### Krea2ImageNode FULL
+{
+ "input": {
+  "required": {
+   "prompt": [
+    "STRING",
+    {
+     "tooltip": "Text prompt for the image.",
+     "default": "",
+     "multiline": true
+    }
+   ],
+   "model": [
+    "COMFY_DYNAMICCOMBO_V3",
+    {
+     "tooltip": "Krea 2 Medium is best for expressive illustrations; Krea 2 Large is best for expressive photorealism.",
+     "options": [
+      {
+       "key": "Krea 2 Medium",
+       "inputs": {
+        "required": {
+         "aspect_ratio": [
+          "COMBO",
+          {
+           "tooltip": "Output aspect ratio.",
+           "multiselect": false,
+           "options": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2.35:1",
+            "4:5",
+            "2:3",
+            "9:16"
+           ]
+          }
+         ],
+         "resolution": [
+          "COMBO",
+          {
+           "tooltip": "Resolution scale.",
+           "multiselect": false,
+           "options": [
+            "1K"
+           ]
+          }
+         ],
+         "creativity": [
+          "COMBO",
+          {
+           "tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.",
+           "default": "medium",
+           "multiselect": false,
+           "options": [
+            "raw",
+            "low",
+            "medium",
+            "high"
+           ]
+          }
+         ]
+        },
+        "optional": {
+         "moodboard_id": [
+          "STRING",
+          {
+           "tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.",
+           "default": "",
+           "multiline": false
+          }
+         ],
+         "moodboard_strength": [
+          "FLOAT",
+          {
+           "tooltip": "Moodboard influence; ignored when moodboard_id is empty.",
+           "default": 0.35,
+           "min": 0.0,
+           "max": 1.0,
+           "step": 0.05
+          }
+         ],
+         "style_reference": [
+          "KREA_STYLE_REF",
+          {
+           "tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."
+          }
+         ]
+        }
+       }
+      },
+      {
+       "key": "Krea 2 Medium Turbo",
+       "inputs": {
+        "required": {
+         "aspect_ratio": [
+          "COMBO",
+          {
+           "tooltip": "Output aspect ratio.",
+           "multiselect": false,
+           "options": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2.35:1",
+            "4:5",
+            "2:3",
+            "9:16"
+           ]
+          }
+         ],
+         "resolution": [
+          "COMBO",
+          {
+           "tooltip": "Resolution scale.",
+           "multiselect": false,
+           "options": [
+            "1K"
+           ]
+          }
+         ],
+         "creativity": [
+          "COMBO",
+          {
+           "tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.",
+           "default": "medium",
+           "multiselect": false,
+           "options": [
+            "raw",
+            "low",
+            "medium",
+            "high"
+           ]
+          }
+         ]
+        },
+        "optional": {
+         "moodboard_id": [
+          "STRING",
+          {
+           "tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.",
+           "default": "",
+           "multiline": false
+          }
+         ],
+         "moodboard_strength": [
+          "FLOAT",
+          {
+           "tooltip": "Moodboard influence; ignored when moodboard_id is empty.",
+           "default": 0.35,
+           "min": 0.0,
+           "max": 1.0,
+           "step": 0.05
+          }
+         ],
+         "style_reference": [
+          "KREA_STYLE_REF",
+          {
+           "tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."
+          }
+         ]
+        }
+       }
+      },
+      {
+       "key": "Krea 2 Large",
+       "inputs": {
+        "required": {
+         "aspect_ratio": [
+          "COMBO",
+          {
+           "tooltip": "Output aspect ratio.",
+           "multiselect": false,
+           "options": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2.35:1",
+            "4:5",
+            "2:3",
+            "9:16"
+           ]
+          }
+         ],
+         "resolution": [
+          "COMBO",
+          {
+           "tooltip": "Resolution scale.",
+           "multiselect": false,
+           "options": [
+            "1K"
+           ]
+          }
+         ],
+         "creativity": [
+          "COMBO",
+          {
+           "tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.",
+           "default": "medium",
+           "multiselect": false,
+           "options": [
+            "raw",
+            "low",
+            "medium",
+            "high"
+           ]
+          }
+         ]
+        },
+        "optional": {
+         "moodboard_id": [
+          "STRING",
+          {
+           "tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.",
+           "default": "",
+           "multiline": false
+          }
+         ],
+         "moodboard_strength": [
+          "FLOAT",
+          {
+           "tooltip": "Moodboard influence; ignored when moodboard_id is empty.",
+           "default": 0.35,
+           "min": 0.0,
+           "max": 1.0,
+           "step": 0.05
+          }
+         ],
+         "style_reference": [
+          "KREA_STYLE_REF",
+          {
+           "tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "seed": [
+    "INT",
+    {
+     "tooltip": "Random seed for reproducibility.",
+     "default": 0,
+     "min": 0,
+     "max": 2147483647,
+     "control_after_generate": true
+    }
+   ]
+  },
+  "hidden": {
+   "auth_token_comfy_org": [
+    "AUTH_TOKEN_COMFY_ORG"
+   ],
+   "api_key_comfy_org": [
+    "API_KEY_COMFY_ORG"
+   ],
+   "unique_id": [
+    "UNIQUE_ID"
+   ],
+   "comfy_usage_source": [
+    "COMFY_USAGE_SOURCE"
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "prompt",
+   "model",
+   "seed"
+  ],
+  "hidden": [
+   "auth_token_comfy_org",
+   "api_key_comfy_org",
+   "unique_id",
+   "comfy_usage_source"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "IMAGE"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "IMAGE"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "Krea2ImageNode",
+ "display_name": "Krea 2 Image",
+ "description": "Generate images via Krea 2 — pick Medium (expressive illustrations) or Large (expressive photorealism). Supports an optional moodboard and up to 10 chained image style references.",
+ "python_module": "comfy_api_nodes.nodes_krea",
+ "category": "partner/image/Krea",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": true,
+ "price_badge": {
+  "engine": "jsonata",
+  "depends_on": {
+   "widgets": [
+    {
+     "name": "model",
+     "type": "COMFY_DYNAMICCOMBO_V3"
+    },
+    {
+     "name": "model.moodboard_id",
+     "type": "STRING"
+    }
+   ],
+   "inputs": [
+    "model.style_reference"
+   ],
+   "input_groups": []
+  },
+  "expr": "\n                (\n                  $rates := {\n                    \"krea 2 medium turbo\": {\"text\": 0.015, \"style\": 0.0175, \"moodboard\": 0.02},\n                    \"krea 2 medium\": {\"text\": 0.03, \"style\": 0.035, \"moodboard\": 0.04},\n                    \"krea 2 large\": {\"text\": 0.06, \"style\": 0.065, \"moodboard\": 0.07}\n                  };\n                  $r := $lookup($rates, widgets.model);\n                  $hasMoodboard := $length($lookup(widgets, \"model.moodboard_id\")) > 0;\n                  $hasStyle := $lookup(inputs, \"model.style_reference\").connected;\n                  $usd := $hasMoodboard ? $r.moodboard : ($hasStyle ? $r.style : $r.text);\n                  {\"type\":\"usd\",\"usd\": $usd}\n                )\n                "
+ },
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL BetaSamplingScheduler
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {}
+   ],
+   "steps": [
+    "INT",
+    {
+     "default": 20,
+     "min": 1,
+     "max": 10000
+    }
+   ],
+   "alpha": [
+    "FLOAT",
+    {
+     "advanced": true,
+     "default": 0.6,
+     "min": 0.0,
+     "max": 50.0,
+     "step": 0.01,
+     "round": false
+    }
+   ],
+   "beta": [
+    "FLOAT",
+    {
+     "advanced": true,
+     "default": 0.6,
+     "min": 0.0,
+     "max": 50.0,
+     "step": 0.01,
+     "round": false
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "steps",
+   "alpha",
+   "beta"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "SIGMAS"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "SIGMAS"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "BetaSamplingScheduler",
+ "display_name": null,
+ "description": "",
+ "python_module": "comfy_extras.nodes_custom_sampler",
+ "category": "model/sampling/schedulers",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL LTX2AudioLatentNormalizingSampling
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {
+     "tooltip": "The model to add preview override to."
+    }
+   ],
+   "audio_normalization_factors": [
+    "STRING",
+    {
+     "tooltip": "Comma-separated list of audio normalization factors to apply at each sampling step. For example, '1,1,0.25,1,1,0.25,1,1' will apply a factor of 0.25 at the 3rd and 6th steps.",
+     "default": "1,1,0.25,1,1,0.25,1,1",
+     "multiline": false
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "audio_normalization_factors"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "output_tooltips": [
+  "The model with Audio Latent Normalizing Sampling."
+ ],
+ "output_matchtypes": null,
+ "name": "LTX2AudioLatentNormalizingSampling",
+ "display_name": "LTX2 Audio Latent Normalizing Sampling",
+ "description": "Improves LTX2 generated audio quality by normalizing audio latents at specified sampling steps.",
+ "python_module": "custom_nodes.ComfyUI-KJNodes",
+ "category": "KJNodes/ltxv",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": true,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL LTX2SamplingPreviewOverride
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {
+     "tooltip": "The model to add preview override to."
+    }
+   ],
+   "preview_rate": [
+    "FLOAT,INT",
+    {
+     "tooltip": "Preview frame rate.",
+     "default": 8.0,
+     "widgetType": "FLOAT",
+     "min": 1.0,
+     "max": 60.0,
+     "step": 0.01
+    }
+   ]
+  },
+  "optional": {
+   "latent_upscale_model": [
+    "LATENT_UPSCALE_MODEL",
+    {
+     "tooltip": "Optional upscale model to use for higher resolution previews."
+    }
+   ],
+   "vae": [
+    "VAE",
+    {
+     "tooltip": "VAE model to use normalizing the latents for the upscale model."
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "preview_rate"
+  ],
+  "optional": [
+   "latent_upscale_model",
+   "vae"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "output_tooltips": [
+  "The model with Sampling Preview Override."
+ ],
+ "output_matchtypes": null,
+ "name": "LTX2SamplingPreviewOverride",
+ "display_name": "LTX2 Sampling Preview Override",
+ "description": "Overrides the LTX2 preview sampling preview function, temporary measure until previews are in comfy core",
+ "python_module": "custom_nodes.ComfyUI-KJNodes",
+ "category": "KJNodes/ltxv",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": true,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL MiniMaxH3SigmaShift
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {}
+   ],
+   "shift_video": [
+    "FLOAT",
+    {
+     "default": 12.0,
+     "min": 0.01,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ],
+   "shift_audio": [
+    "FLOAT",
+    {
+     "default": 3.0,
+     "min": 0.01,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "shift_video",
+   "shift_audio"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "MiniMaxH3SigmaShift",
+ "display_name": "ModelSamplingMiniMaxH3",
+ "description": "Set the video/audio flow shifts.",
+ "python_module": "comfy_extras.nodes_minimax_h3",
+ "category": "model/patch/minimax",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": [
+  "sigma shift",
+  "minimax shift"
+ ],
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL ModelSamplingAuraFlow
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "shift": [
+    "FLOAT",
+    {
+     "default": 1.73,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ]
+  },
+  "optional": {
+   "sampling": [
+    [
+     "flow",
+     "img_to_img_velocity"
+    ],
+    {
+     "default": "flow",
+     "advanced": true
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "shift"
+  ],
+  "optional": [
+   "sampling"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingAuraFlow",
+ "display_name": "ModelSamplingAuraFlow",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL ModelSamplingContinuousEDM
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "sampling": [
+    [
+     "v_prediction",
+     "edm",
+     "edm_playground_v2.5",
+     "eps",
+     "cosmos_rflow"
+    ]
+   ],
+   "sigma_max": [
+    "FLOAT",
+    {
+     "default": 120.0,
+     "min": 0.0,
+     "max": 1000.0,
+     "step": 0.001,
+     "round": false,
+     "advanced": true
+    }
+   ],
+   "sigma_min": [
+    "FLOAT",
+    {
+     "default": 0.002,
+     "min": 0.0,
+     "max": 1000.0,
+     "step": 0.001,
+     "round": false,
+     "advanced": true
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "sampling",
+   "sigma_max",
+   "sigma_min"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingContinuousEDM",
+ "display_name": "ModelSamplingContinuousEDM",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL ModelSamplingContinuousV
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "sampling": [
+    [
+     "v_prediction"
+    ]
+   ],
+   "sigma_max": [
+    "FLOAT",
+    {
+     "default": 500.0,
+     "min": 0.0,
+     "max": 1000.0,
+     "step": 0.001,
+     "round": false,
+     "advanced": true
+    }
+   ],
+   "sigma_min": [
+    "FLOAT",
+    {
+     "default": 0.03,
+     "min": 0.0,
+     "max": 1000.0,
+     "step": 0.001,
+     "round": false,
+     "advanced": true
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "sampling",
+   "sigma_max",
+   "sigma_min"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingContinuousV",
+ "display_name": "ModelSamplingContinuousV",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL ModelSamplingDiscrete
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "sampling": [
+    [
+     "eps",
+     "v_prediction",
+     "lcm",
+     "x0",
+     "img_to_img",
+     "img_to_img_flow"
+    ]
+   ],
+   "zsnr": [
+    "BOOLEAN",
+    {
+     "default": false,
+     "advanced": true
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "sampling",
+   "zsnr"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingDiscrete",
+ "display_name": "ModelSamplingDiscrete",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL ModelSamplingFlux
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "max_shift": [
+    "FLOAT",
+    {
+     "default": 1.15,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01,
+     "advanced": true
+    }
+   ],
+   "base_shift": [
+    "FLOAT",
+    {
+     "default": 0.5,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01,
+     "advanced": true
+    }
+   ],
+   "width": [
+    "INT",
+    {
+     "default": 1024,
+     "min": 16,
+     "max": 16384,
+     "step": 8
+    }
+   ],
+   "height": [
+    "INT",
+    {
+     "default": 1024,
+     "min": 16,
+     "max": 16384,
+     "step": 8
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "max_shift",
+   "base_shift",
+   "width",
+   "height"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingFlux",
+ "display_name": "ModelSamplingFlux",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch/flux",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL ModelSamplingLTXV
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {}
+   ],
+   "max_shift": [
+    "FLOAT",
+    {
+     "default": 2.05,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ],
+   "base_shift": [
+    "FLOAT",
+    {
+     "default": 0.95,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ]
+  },
+  "optional": {
+   "latent": [
+    "LATENT",
+    {}
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "max_shift",
+   "base_shift"
+  ],
+  "optional": [
+   "latent"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "ModelSamplingLTXV",
+ "display_name": null,
+ "description": "",
+ "python_module": "comfy_extras.nodes_lt",
+ "category": "model/patch/ltxv",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL ModelSamplingSD3
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "shift": [
+    "FLOAT",
+    {
+     "default": 3.0,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "shift"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingSD3",
+ "display_name": "ModelSamplingSD3",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch/stable diffusion",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL ModelSamplingStableCascade
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL"
+   ],
+   "shift": [
+    "FLOAT",
+    {
+     "default": 2.0,
+     "min": 0.0,
+     "max": 100.0,
+     "step": 0.01
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "shift"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "name": "ModelSamplingStableCascade",
+ "display_name": "ModelSamplingStableCascade",
+ "description": "",
+ "python_module": "comfy_extras.nodes_model_advanced",
+ "category": "model/patch/stable cascade",
+ "output_node": false,
+ "has_intermediate_output": false,
+ "search_aliases": []
+}
+### FULL SamplingPercentToSigma
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {}
+   ],
+   "sampling_percent": [
+    "FLOAT",
+    {
+     "default": 0.0,
+     "min": 0.0,
+     "max": 1.0,
+     "step": 0.0001
+    }
+   ],
+   "return_actual_sigma": [
+    "BOOLEAN",
+    {
+     "tooltip": "Return the actual sigma value instead of the value used for interval checks.\nThis only affects results at 0.0 and 1.0.",
+     "default": false
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "sampling_percent",
+   "return_actual_sigma"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "FLOAT"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "sigma_value"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "SamplingPercentToSigma",
+ "display_name": null,
+ "description": "",
+ "python_module": "comfy_extras.nodes_custom_sampler",
+ "category": "model/sampling/sigmas",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL SenseNovaSamplingOptions
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {}
+   ],
+   "shift": [
+    "FLOAT",
+    {
+     "default": 3.0,
+     "step": 0.01
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "shift"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "SenseNovaSamplingOptions",
+ "display_name": "SenseNova Sampling Options",
+ "description": "Set the SenseNova flow shift.",
+ "python_module": "comfy_extras.nodes_sensenova",
+ "category": "model/patch/sensenova",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}
+### FULL TripoSplatSamplingPreview
+{
+ "input": {
+  "required": {
+   "model": [
+    "MODEL",
+    {}
+   ],
+   "vae": [
+    "VAE",
+    {
+     "tooltip": "TripoSplat VAE decoder"
+    }
+   ],
+   "octree_level": [
+    "INT",
+    {
+     "tooltip": "Octree depth for the preview decode (lower = cheaper/coarser).",
+     "advanced": true,
+     "default": 5,
+     "min": 2,
+     "max": 8
+    }
+   ],
+   "num_gaussians": [
+    "INT",
+    {
+     "tooltip": "Number of gaussians to produce for the preview (rounded to a multiple of 32).",
+     "default": 16384,
+     "min": 1024,
+     "max": 262144,
+     "step": 32
+    }
+   ],
+   "yaw": [
+    "FLOAT",
+    {
+     "tooltip": "Preview camera yaw in degrees.",
+     "advanced": true,
+     "default": 90.0,
+     "min": -360.0,
+     "max": 360.0,
+     "step": 1.0
+    }
+   ],
+   "pitch": [
+    "FLOAT",
+    {
+     "tooltip": "Preview camera pitch in degrees.",
+     "advanced": true,
+     "default": 15.0,
+     "min": -89.0,
+     "max": 89.0,
+     "step": 1.0
+    }
+   ],
+   "point_size": [
+    "INT",
+    {
+     "tooltip": "Maximum splat radius in pixels. Each gaussian is sized from its scale and capped here; lower = finer/pointier, higher = chunkier.",
+     "default": 3,
+     "min": 1,
+     "max": 16
+    }
+   ]
+  }
+ },
+ "input_order": {
+  "required": [
+   "model",
+   "vae",
+   "octree_level",
+   "num_gaussians",
+   "yaw",
+   "pitch",
+   "point_size"
+  ]
+ },
+ "is_input_list": false,
+ "output": [
+  "MODEL"
+ ],
+ "output_is_list": [
+  false
+ ],
+ "output_name": [
+  "MODEL"
+ ],
+ "output_tooltips": [
+  null
+ ],
+ "output_matchtypes": null,
+ "name": "TripoSplatSamplingPreview",
+ "display_name": "TripoSplat Sampling Preview",
+ "description": "Patch the TripoSplat model for the standard Ksampler node to show a live decoded gaussian splat preview at each step.",
+ "python_module": "comfy_extras.nodes_triposplat",
+ "category": "model/latent/triposplat",
+ "output_node": false,
+ "deprecated": false,
+ "experimental": false,
+ "dev_only": false,
+ "api_node": false,
+ "price_badge": null,
+ "search_aliases": null,
+ "essentials_category": null,
+ "has_intermediate_output": false
+}

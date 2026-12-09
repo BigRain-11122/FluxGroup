@@ -1,0 +1,78 @@
+{
+ "schema": "flux.gbuffer/2",
+ "renderer": "voxel-render2",
+ "pxPerMeter": 96,
+ "pitchDeg": 55,
+ "yawDeg": 25,
+ "projection": "orthographic",
+ "cameraDigest": "sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a",
+ "channels": [
+  "beauty",
+  "albedo",
+  "normal",
+  "depth",
+  "mask",
+  "material",
+  "emissive",
+  "ao"
+ ],
+ "palette": {
+  "source": "style.json",
+  "roles": 48,
+  "rampsPerRole": 4,
+  "pixelColors": 192,
+  "digest": "sha256:ca36ac88e1fe1562dea8f43dde1112a9673c44a96b135071752341aae6192d73"
+ },
+ "voxelMeters": 0.25,
+ "width": 1152,
+ "height": 1152,
+ "supersample": 2,
+ "originPx": [
+  0,
+  1134.72
+ ],
+ "footprintM": [
+  12,
+  12
+ ],
+ "heightM": 12,
+ "depthNearM": -8.6759,
+ "depthFarM": 6.6766,
+ "materials": [
+  "wall",
+  "wallDark",
+  "trim",
+  "stone",
+  "stoneDark",
+  "roof",
+  "roofAlt",
+  "roofDark",
+  "teal",
+  "tealDark",
+  "wood",
+  "woodDark",
+  "metal",
+  "metalDark",
+  "brick",
+  "glass",
+  "glassLit",
+  "sign",
+  "lamp",
+  "leaf",
+  "leafDark",
+  "trunk",
+  "asphalt",
+  "coal",
+  "grass",
+  "hazard",
+  "skin",
+  "brickDark"
+ ],
+ "emissive": [
+  "glassLit",
+  "sign",
+  "lamp"
+ ],
+ "voxels": 20754,
+ "note": "albedo 为平色（style.json 派生笔触色阶，不带光/无烘焙阴影）；beauty 仅预览；法线：顶=(0,1,0) 正=(0,0,-1) 左=(-1,0,0) 右=(1,0,0)；材质图灰度 = 材质序号×9"
+}

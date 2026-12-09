@@ -1,0 +1,26 @@
+{
+  "note": "v11 重建：2026-12-04 清理误删，按 h3_i2v_album.py 消费字段最小复原；lane=bmc 供 v11 新镜批。",
+  "lanes": {
+    "bmc": {
+      "manifest": "media/mv-album-001-jay/v11/clips/manifest-v11.json",
+      "width": 1344,
+      "height": 768,
+      "quant": "int8",
+      "wf": "wf_h3_i2v_768p_int8.json",
+      "out": "media/mv-album-001-jay/v11/clips",
+      "all": true
+    },
+    "bma": {
+      "manifest": "media/mv-album-001-jay/v11/clips/manifest-v11.json",
+      "width": 1344, "height": 768, "quant": "int8",
+      "wf": "wf_h3_i2v_768p_int8.json",
+      "out": "media/mv-album-001-jay/v11/clips", "all": false, "track": "none"
+    },
+    "bmb": {
+      "manifest": "media/mv-album-001-jay/v11/clips/manifest-v11.json",
+      "width": 1344, "height": 768, "quant": "int4",
+      "wf": "wf_h3_i2v_768p_int4.json",
+      "out": "media/mv-album-001-jay/v11/clips", "all": false, "track": "none"
+    }
+  }
+}

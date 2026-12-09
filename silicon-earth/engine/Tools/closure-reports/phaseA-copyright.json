@@ -1,0 +1,29 @@
+{
+  "phase": "A",
+  "mode": "static",
+  "time": "2026-12-08",
+  "criteria": {
+    "THIRD_PARTY_NOTICES": "PASS",
+    "check_ip_originality": {
+      "OWN_FILES": 17,
+      "THIRD_FILES": 293,
+      "MARKER_HITS": 0,
+      "MISSING_ORIGIN_HEADER": 0,
+      "DUP_WINDOWS": 0,
+      "VERDICT": "PASS"
+    },
+    "POLYGON_L1_REDLINE": "declared_not_in_delivery",
+    "commercial_assets_moved": {
+      "StylizedWater2": "ThirdParty/Water/StylizedWater2 (491 files)",
+      "COZY": "ThirdParty/VFX/COZY (1852 files)"
+    }
+  },
+  "runs": [
+    { "run": 1, "verdict": "PASS" },
+    { "run": 2, "verdict": "PASS" },
+    { "run": 3, "verdict": "PASS" }
+  ],
+  "verdict": "PASS",
+  "streak": 3,
+  "closed": true
+}

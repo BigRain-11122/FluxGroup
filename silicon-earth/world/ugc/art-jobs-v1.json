@@ -1,0 +1,43 @@
+{
+  "schema": "flux.silicon-art-jobs/1",
+  "style": "style.json",
+  "note": "spec 驱动本地批产作业。每个 job 只声明身份/主体/占地/种子；机位、风格、像素、负面词一律从 style.json 注入，作业不得覆盖。",
+  "jobs": [
+    {
+      "id": "bld-repair-01",
+      "kind": "building",
+      "subject": "a two-storey maintenance workshop with an open ground-floor garage bay, a band of rectangular upper windows, an orange-and-cream striped canvas awning with one round gear pictogram badge, four square rooftop fans, two exhaust stacks and a small satellite dish at rear left",
+      "footprintM": [4, 4],
+      "seeds": [42, 7],
+      "memoryHook": "striped gear awning and open repair bay",
+      "tags": ["hero", "repair-shop", "first-street"]
+    },
+    {
+      "id": "prop-lamp-01",
+      "kind": "prop",
+      "subject": "a single weathered street lamp with a painted steel pole, a small warm lens, a riveted base flange and chipped enamel",
+      "footprintM": [0.5, 0.5],
+      "seeds": [42],
+      "memoryHook": "bent lamp head with chipped enamel",
+      "tags": ["prop", "street"]
+    },
+    {
+      "id": "prop-bench-01",
+      "kind": "prop",
+      "subject": "a single low repair bench with an open tool tray, three replaceable modules and a clean service clearance in front",
+      "footprintM": [1.5, 0.75],
+      "seeds": [42],
+      "memoryHook": "three empty module slots on the bench",
+      "tags": ["prop", "repair"]
+    },
+    {
+      "id": "tree-street-01",
+      "kind": "nature",
+      "subject": "a single young street tree in a square concrete planter, sparse green foliage, visible trunk and root flare",
+      "footprintM": [1, 1],
+      "seeds": [42],
+      "memoryHook": "asymmetric sparse crown",
+      "tags": ["nature", "street"]
+    }
+  ]
+}

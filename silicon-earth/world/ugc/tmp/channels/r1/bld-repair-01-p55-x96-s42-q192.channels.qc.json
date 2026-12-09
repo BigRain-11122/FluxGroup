@@ -1,0 +1,121 @@
+{
+  "schema": "flux.silicon-channels/1",
+  "tool": "silicon_channels.py",
+  "toolVersion": "2.0.0",
+  "generatedAt": "2026-12-06T00:45:20+08:00",
+  "source": {
+    "file": "bld-repair-01-p55-x96-s42-q192.png",
+    "path": "K:\\Fluxgroup\\FluxGroup\\world\\ugc\\media\\silicon-art\\r1\\bld-repair-01-p55-x96-s42-q192.png",
+    "sha256": "d32a8a339be8786899a22964ed96e29619c0b7b0f36eb4e0e27934511d90190f",
+    "sizeBytes": 684598,
+    "nativeSize": [
+      1152,
+      1152
+    ]
+  },
+  "channels": {
+    "mask": "bld-repair-01-p55-x96-s42-q192.mask.png",
+    "depth": "bld-repair-01-p55-x96-s42-q192.depth.png",
+    "normal": "bld-repair-01-p55-x96-s42-q192.normal.png",
+    "material": "bld-repair-01-p55-x96-s42-q192.material.png"
+  },
+  "channelModes": {
+    "mask": "L",
+    "depth": "L",
+    "normal": "RGB",
+    "material": "L"
+  },
+  "size": [
+    1152,
+    1152
+  ],
+  "cameraDigest": "sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a",
+  "provenance": {
+    "used": false,
+    "reason": "local deterministic candidate; no queue / no VRAM",
+    "depth": "luma-height + orthographic projection from style.camera.eulerDeg.x",
+    "normal": "Sobel gradient of luma-height proxy; screen-space-like, NOT world gbuffer",
+    "toolVersion": "2.0.0"
+  },
+  "materialRoleIds": {
+    "rustEnamel": 9,
+    "oxideTeal": 18,
+    "signalCyan": 27,
+    "dustConcrete": 36,
+    "charcoalOpenings": 45,
+    "animeCream": 54,
+    "hazardOchre": 63,
+    "sageWeeds": 72,
+    "skinWarm": 81
+  },
+  "stats": {
+    "mask": {
+      "min": 0,
+      "max": 255,
+      "mean": 152.49,
+      "p50": 254,
+      "p95": 254,
+      "nonzeroFrac": 0.60145
+    },
+    "depth": {
+      "min": 0,
+      "max": 255,
+      "mean": 66.89,
+      "p50": 59,
+      "p95": 201,
+      "nonzeroFrac": 0.59523
+    },
+    "normal": {
+      "R": {
+        "min": 45,
+        "max": 212,
+        "mean": 127.86,
+        "p50": 128,
+        "p95": 149,
+        "nonzeroFrac": 1.0
+      },
+      "G": {
+        "min": 128,
+        "max": 255,
+        "mean": 202.82,
+        "p50": 250,
+        "p95": 255,
+        "nonzeroFrac": 1.0
+      },
+      "B": {
+        "min": 35,
+        "max": 217,
+        "mean": 127.67,
+        "p50": 128,
+        "p95": 152,
+        "nonzeroFrac": 1.0
+      }
+    },
+    "material": {
+      "min": 0,
+      "max": 81,
+      "mean": 30.2,
+      "p50": 36,
+      "p95": 72,
+      "nonzeroFrac": 0.60145
+    },
+    "alphaCoverage": 0.60145,
+    "alphaHard": 0.00522,
+    "alphaPartial": 0.59623,
+    "pitchDeg": 55.0,
+    "blurPx": 2.0,
+    "normalStrength": 6.0
+  },
+  "verdict": "CANDIDATE",
+  "gbufferTruth": false,
+  "gates": {
+    "G3": "NOT ASSESSED（非 gbuffer 真值）",
+    "G4": "NOT ASSESSED"
+  },
+  "note": "depth/normal 为单张 RGBA 的确定性近似或单目估计，material 为色板角色最近色候选；不得作为 G3/G4 的几何真值。真值须走 tools/voxel-gbuffer.mjs (flux.gbuffer/1)。",
+  "unverified": [
+    "未与 voxel-gbuffer 真值逐像素比对（无对应草模/机位参数）",
+    "未验证 IoU>=0.90 / bakedLightContrast<=0.30（需 align.py 另行执行）",
+    "法线未验证正交 55/25 世界坐标系朝向；深度无真实米制标定"
+  ]
+}

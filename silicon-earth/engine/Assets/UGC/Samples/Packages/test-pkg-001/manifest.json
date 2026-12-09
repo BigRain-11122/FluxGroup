@@ -1,0 +1,14 @@
+{
+  "api": "silicon-earth/ugc/1",
+  "id": "test-pkg-001",
+  "version": "1.0.0",
+  "type": "prop",
+  "title": "Loader test cube",
+  "author": "engine-tests",
+  "entry": "Assets/UGC/Samples/Packages/test-pkg-001/payload.prefab",
+  "deps": [],
+  "affects": { "cost": 0, "lead_days": 0, "power": 0 },
+  "sandbox": { "passed": true, "evidence": "engine/Assets/UGC/Tests/Editor/UgcLoadingTests.cs" },
+  "moderation": { "status": "approved", "note": "built and verified by UgcLoadingTests" },
+  "license": "internal"
+}

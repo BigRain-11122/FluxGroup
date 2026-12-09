@@ -1,0 +1,15 @@
+=== patch3 锚点预检 ===
+  锚点=- [2026-12-09 11:20] 【记忆面现状与治理口径 hits=1（必须恰好 1）
+  命中 L232 len=548
+
+=== 改后预览 ===
+- [2026-12-09 11:20] 【记忆面现状与治理口径】四层：注入面=全局 CODELY.md（约 9KB）+ 项目 CODELY.md（约 33KB，git 跟踪）；**memory.md 不进注入**（项目约 270KB/近 290 条，超 L1 预算 6 倍以上，git 未跟踪），它只是平台工具面；L2 topics=项目约 100 份（git 跟踪 71，其余未入库）+ 全局 35 份，导航一律走 `.codely-cli/memory/topics/_INDEX.md`。**记忆面在多会话并发写入下持续变化，瞬时行数/条数一律不记入本条**——精确值跑 `py .codely-cli/memory/curator/pointer-audit-20261209.py` 取。`Tools/memory-budget-gate.py` 在盘但 12-07 删 125 个计划任务后无人调度，4h 闸与日班均已停，治理改由会话接令手动执行。四条铁律：①改 memory.md 前先快照到 `D:\FluxGroup-store\backups\memory-snapshot-<date>\`；②删条目必先归档全文到 topics；③写任何指针前必先实测该路径存在（PowerShell Select-String 对反斜杠路径会零命中，须用 Python 兜底）；④新增/删除 topic 后必须重跑 `gen-topic-index.py` 刷新 `_INDEX.md`，否则导航与磁盘不一致（审计会报 proj_not_indexed）。
+
+  快照 -> D:\FluxGroup-store\backups\memory-snapshot-20261209\prepatch3-memory.md
+  SAVED memory.md lines 374->374 bytes 273088->273334
+
+=== 后检 ===
+  应消失仍存在: 无
+  应保留却丢失: 无
+
+APPLY=True EXIT=0

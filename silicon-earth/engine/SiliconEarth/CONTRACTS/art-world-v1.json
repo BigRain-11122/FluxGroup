@@ -1,0 +1,41 @@
+{
+  "schema": "silicon-earth.art-world/1",
+  "coordinateSystem": {
+    "ground": "XZ",
+    "height": "Y",
+    "storage": "integer-millimetres",
+    "metresPerEngineUnit": 1
+  },
+  "grid": {
+    "plotMm": 48000,
+    "chunkMm": 12000,
+    "terrainCellMm": 500,
+    "structureVoxelMm": 250,
+    "detailSnapMm": 125,
+    "terrainHeightSnapMm": 50,
+    "heightSamples": "shared-grid-vertices"
+  },
+  "camera": {
+    "projection": "orthographic",
+    "pitchDeg": 55,
+    "yawDeg": 25,
+    "rollDeg": 0,
+    "orthoSizeM": 13,
+    "followDistanceM": 44,
+    "referenceAspect": [
+      16,
+      9
+    ]
+  },
+  "art": {
+    "sourcePixelsPerMetre": 96,
+    "spritePPU": 96,
+    "anchor": "screen-xy",
+    "placementYawDeg": [
+      0,
+      90,
+      180,
+      270
+    ]
+  }
+}

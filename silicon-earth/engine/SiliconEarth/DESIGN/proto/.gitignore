@@ -1,0 +1,10 @@
+# 原型目录的生成物与运行时文件，不进 git
+*.png
+content.json
+.autopilot.lock
+.autopilot.pid
+.autopilot.paused
+.round.out
+.round.err
+autopilot.log
+autopilot.log.1

@@ -1,0 +1,18 @@
+{
+  "schema": "flux.concept-style-matrix/1",
+  "date": "2026-12-06",
+  "subject": "R06 newcomer mutual-aid market",
+  "hard_direction": "COLOR-DIRECTION-v4-SUNNY-WESTERN-3D-STUDIO.md + REALITY-ABOVE-REALITY-v1.md",
+  "note": "Concept candidates only; not approved assets; no style LoRA suitable for architecture was available locally.",
+  "variants": [
+    {"id":"A","file":"images/STYLE-A-PAINTERLY.png","engine":"ComfyUI local","checkpoint":"DreamShaperXL_Lightning-SFW","sampler":"euler/normal","steps":8,"cfg":2.0,"seed":42,"verdict":"REJECT","reason":"too dark and industrial for v4"},
+    {"id":"B","file":"images/STYLE-B-ANIME.png","engine":"ComfyUI local","checkpoint":"animagine-xl-4.0","sampler":"dpmpp_2m/karras","steps":28,"cfg":6.0,"seed":42,"verdict":"REJECT","reason":"subject drifted to shop collection"},
+    {"id":"C","file":"images/STYLE-C-PBR.png","engine":"ComfyUI local","checkpoint":"sd_xl_base_1.0","sampler":"dpmpp_2m/karras","steps":30,"cfg":7.0,"seed":42,"verdict":"REJECT","reason":"grey clay, not sunny colour direction"},
+    {"id":"D","file":"images/STYLE-D-WESTERN-3D-STUDIO-PRO.png","engine":"TJGenerators","model":"doubao-seedream-5-0-pro-260628","mcp_task_id":"6b151a3865d951128a80a62b","verdict":"FAIL","reason":"props only, missing scene subject"},
+    {"id":"E","file":"images/STYLE-E-WATERCOLOR.png","engine":"TJGenerators","model":"doubao-seedream-5-5-261028","mcp_task_id":"6b151a4865d951128a80a7c6","verdict":"CANDIDATE","reason":"bright, coherent subject, clean silhouette"},
+    {"id":"F","file":"images/STYLE-F-HD2D.png","engine":"TJGenerators","model":"doubao-seedream-5-5-261028","mcp_task_id":"6b151a5865d951128a80a964","verdict":"CANDIDATE","reason":"bright but medieval drift; needs silicon/tech constraints"},
+    {"id":"G","file":"images/STYLE-G-CLAY.png","engine":"TJGenerators","model":"doubao-seedream-5-5-261028","mcp_task_id":"6b151a68326dd6eaec87ef54","verdict":"STRONG_CANDIDATE","reason":"bright tactile diorama, coherent subject"},
+    {"id":"H","file":"images/STYLE-H-BLUEPRINT.png","engine":"TJGenerators","model":"doubao-seedream-5-5-261028","mcp_task_id":"6b151a82ce3dfcf98e1dafbe","verdict":"STRONG_CANDIDATE","reason":"technical readability and v4 brightness"}
+  ],
+  "contact_sheet": "images/STYLE-MATRIX-CONTACT-SHEET.jpg"
+}

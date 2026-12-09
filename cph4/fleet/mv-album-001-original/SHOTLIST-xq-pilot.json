@@ -1,0 +1,77 @@
+{
+ "policy": "星夜晴朗 pilot 6 镜（验证机制换片即用）",
+ "shots": [
+  {
+   "id": "X01",
+   "beat": 1,
+   "lyric": "乘着风游荡在蓝天边",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "A night road along a low ridge seen from above, one distant sodium street lamp casting a small warm pool on the asphalt, the rest falling into darkness, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "kfB": "The same road a moment later, the lamp pool has shifted a little and the road surface catches a thin sheen of light, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "motion": "very slow push, the lamp flickers once"
+  },
+  {
+   "id": "X02",
+   "beat": 2,
+   "lyric": "一片云掉落在我面前",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "drift",
+   "kfA": "A low hill of dry grass at dusk with one thin cloud shadow crossing it, a single warm sky glow low on the horizon, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "kfB": "The same hill with the cloud shadow now further across the grass and the glow slightly deeper, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "motion": "locked camera, the shadow travels across the grass"
+  },
+  {
+   "id": "X03",
+   "beat": 3,
+   "lyric": "捏成你的形状随风跟着我",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "pan_l",
+   "kfA": "A hand holding a small paper folded figure against a dark evening sky, one warm light from the left on the fingers, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "kfB": "The same hand a beat later, the paper figure lifted higher and turning so its edge catches the light, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "motion": "very slow lateral drift, the figure turns slightly"
+  },
+  {
+   "id": "X04",
+   "beat": 4,
+   "lyric": "一口一口吃掉忧愁",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "push",
+   "kfA": "A dandelion seed head at night lit by one small lamp from behind, most seeds still attached, seeds drifting in the air, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "kfB": "The same dandelion a beat later with more seeds lifted away, the light behind it smaller, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "motion": "very slow push, seeds lift away from the head"
+  },
+  {
+   "id": "X05",
+   "beat": 5,
+   "lyric": "载着你仿佛载着阳光",
+   "engine": "lora",
+   "char": "ljher",
+   "dur": 3.81,
+   "move": "drift",
+   "kfA": "ljher a young woman with long dark hair in a cream knit sweater standing beside an old bicycle on a night road, one warm street lamp above her, hands on the handlebar, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "kfB": "The same woman a beat later, her head turned a little toward the road ahead and the lamp light now on her cheek, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "motion": "locked camera, she turns her head slightly, one blink"
+  },
+  {
+   "id": "X06",
+   "beat": 6,
+   "lyric": "不管到哪里都是雨后初晴",
+   "engine": "qwen",
+   "char": null,
+   "dur": 3.81,
+   "move": "pull",
+   "kfA": "A long straight road at night with a single row of distant lamps fading toward the horizon, warm pools of light on the asphalt, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "kfB": "The same road with the nearest lamp now dimmer and the far lamps slightly brighter, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+   "motion": "very slow pull back, lamps breathe once"
+  }
+ ]
+}

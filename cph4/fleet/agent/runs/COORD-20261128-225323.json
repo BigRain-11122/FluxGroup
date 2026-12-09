@@ -1,0 +1,51 @@
+{
+  "ts": "2026-11-28T22:53:23",
+  "verdict": "OK",
+  "findings": [
+    {
+      "level": "info",
+      "kind": "main-ready",
+      "message": "主线可领 4 件，下一件=T01",
+      "evidence": []
+    },
+    {
+      "level": "info",
+      "kind": "not-a-station",
+      "message": "本克隆缺工位分片（queue-receipts/rt/out/lanes）→ 不是工位执行面，不代造卡",
+      "evidence": []
+    }
+  ],
+  "actions": [
+    {
+      "owner": "主线执行席",
+      "action": "领 T01（P0）：坏数据负控 5 例全部拦住",
+      "why": "可领且无未完成前置；按 D-20261128-01 串行顺序（T01→T02→T03→T11）",
+      "command": "cd silicon-earth; python tools/world_ops.py claim T01 agent-<名字>",
+      "verify": "python tools/sim_test.py --only T3"
+    }
+  ],
+  "summary": {
+    "verdict": "OK",
+    "ready_rc": 0,
+    "dirty_unowned": 0,
+    "dirty_fresh": 0,
+    "ready_tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T11"
+    ],
+    "blocked": [
+      "T12"
+    ],
+    "autopilot": true,
+    "lines_stale": [
+      "soft-copyright"
+    ],
+    "world_day": 685
+  },
+  "opened": [],
+  "apply": true,
+  "board_verdict": "OK",
+  "problems": []
+}

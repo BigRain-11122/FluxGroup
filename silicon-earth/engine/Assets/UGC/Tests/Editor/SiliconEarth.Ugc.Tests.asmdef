@@ -1,0 +1,5 @@
+{
+    "name": "SiliconEarth.Ugc.Tests",
+    "references": ["SiliconEarth.Ugc", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": ["Editor"]
+}

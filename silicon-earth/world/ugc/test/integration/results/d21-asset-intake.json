@@ -1,0 +1,103 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d21-asset-intake",
+  "title": "D21 ①资产入库",
+  "generatedAt": "2026-12-05T17:54:17.943Z",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_ASSESSED": 1,
+    "MISSING": 0
+  },
+  "checks": [
+    {
+      "id": "D21-1a",
+      "title": "asset-check 既有 33 项全绿（不降覆盖）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "rc": 0,
+        "passes": 33,
+        "failures": [],
+        "stderr": ""
+      }
+    },
+    {
+      "id": "D21-1b",
+      "title": "五类几何字段在全部资产上齐全（solid/walkable/install/clearance/anchors）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "assets": [
+          "ground-sidewalk",
+          "wall-facade",
+          "door-shop",
+          "awning-span",
+          "bench-repair"
+        ],
+        "missingFields": []
+      }
+    },
+    {
+      "id": "D21-1c",
+      "title": "资产 ID 稳定唯一、修订为整数、目录覆盖全部资产且旧修订可解析",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "ids": [
+          "ground-sidewalk",
+          "wall-facade",
+          "door-shop",
+          "awning-span",
+          "bench-repair"
+        ],
+        "unique": true,
+        "revisionsOk": true,
+        "catalogIds": [
+          "ground-sidewalk",
+          "wall-facade",
+          "door-shop",
+          "awning-span",
+          "bench-repair"
+        ],
+        "oldResolvable": true,
+        "instanceRevision": 1,
+        "latestFacadeRevision": 2
+      }
+    },
+    {
+      "id": "D21-1d",
+      "title": "能力声明含角色/站位容量/净空槽，且默认开启",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "capability": {
+          "id": "service.repair",
+          "requires": {
+            "role": "resident",
+            "capacity": 1,
+            "clearanceSlot": 0
+          },
+          "enabledByDefault": true
+        },
+        "anchors": [
+          {
+            "id": "service",
+            "pos": [
+              8,
+              0.9,
+              -1.2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "D21-1e",
+      "title": "团结工程可加载这些资产定义",
+      "status": "NOT_ASSESSED",
+      "note": "m-a4-engine 三个 .cs 为接口骨架、未编译；无 VERSION.md、无引擎导入日志与 Prefab 证据",
+      "evidence": null
+    }
+  ]
+}

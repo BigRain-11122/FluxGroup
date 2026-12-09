@@ -1,0 +1,913 @@
+### DetailDaemonSamplerNode
+  display_name: Detail Daemon Sampler
+  REQUIRED:
+    sampler : ["SAMPLER"]
+    detail_amount : ["FLOAT", {"default": 0.1, "min": -5.0, "max": 5.0, "step": 0.01}]
+    start : ["FLOAT", {"default": 0.2, "min": 0.0, "max": 1.0, "step": 0.01}]
+    end : ["FLOAT", {"default": 0.8, "min": 0.0, "max": 1.0, "step": 0.01}]
+    bias : ["FLOAT", {"default": 0.5, "min": 0.0, "max": 1.0, "step": 0.01}]
+    exponent : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 10.0, "step": 0.05}]
+    start_offset : ["FLOAT", {"default": 0.0, "min": -1.0, "max": 1.0, "step": 0.01}]
+    end_offset : ["FLOAT", {"default": 0.0, "min": -1.0, "max": 1.0, "step": 0.01}]
+    fade : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.05}]
+    smooth : ["BOOLEAN", {"default": true}]
+    cfg_scale_override : ["FLOAT", {"default": 0, "min": 0.0, "max": 100.0, "step": 0.5, "round": 0.01, "tooltip": "If set to 0, the sampler will automatically determine the CFG scale (if possible). Set to some other value to override."}]
+  OPTIONAL:
+  OUTPUTS: [('SAMPLER', 'SAMPLER')]
+
+### DetailDaemonSamplerGUINode
+  display_name: Detail Daemon Sampler GUI
+  REQUIRED:
+    sampler : ["SAMPLER"]
+    sigmas : ["SIGMAS", {"forceInput": true}]
+    detail_amount : ["FLOAT", {"default": 0.1, "min": -5.0, "max": 5.0, "step": 0.01}]
+    start : ["FLOAT", {"default": 0.2, "min": 0.0, "max": 1.0, "step": 0.01}]
+    end : ["FLOAT", {"default": 0.8, "min": 0.0, "max": 1.0, "step": 0.01}]
+    bias : ["FLOAT", {"default": 0.5, "min": 0.0, "max": 1.0, "step": 0.01}]
+    exponent : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 10.0, "step": 0.05}]
+    start_offset : ["FLOAT", {"default": 0.0, "min": -1.0, "max": 1.0, "step": 0.01}]
+    end_offset : ["FLOAT", {"default": 0.0, "min": -1.0, "max": 1.0, "step": 0.01}]
+    fade : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.05}]
+    smooth : ["BOOLEAN", {"default": true}]
+    cfg_scale_override : ["FLOAT", {"default": 0, "min": 0.0, "max": 100.0, "step": 0.5, "round": 0.01, "tooltip": "If set to 0, the sampler will automatically determine the CFG scale (if possible). Set to some other value to override."}]
+  OPTIONAL:
+  OUTPUTS: [('sampler', 'SAMPLER'), ('sigmas', 'SIGMAS')]
+
+### DetailDaemonGraphSigmasNode
+  display_name: Detail Daemon Graph Sigmas
+  REQUIRED:
+    sigmas : ["SIGMAS", {"forceInput": true}]
+    detail_amount : ["FLOAT", {"default": 0.1, "min": -5.0, "max": 5.0, "step": 0.01}]
+    start : ["FLOAT", {"default": 0.2, "min": 0.0, "max": 1.0, "step": 0.01}]
+    end : ["FLOAT", {"default": 0.8, "min": 0.0, "max": 1.0, "step": 0.01}]
+    bias : ["FLOAT", {"default": 0.5, "min": 0.0, "max": 1.0, "step": 0.01}]
+    exponent : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 10.0, "step": 0.05}]
+    start_offset : ["FLOAT", {"default": 0.0, "min": -1.0, "max": 1.0, "step": 0.01}]
+    end_offset : ["FLOAT", {"default": 0.0, "min": -1.0, "max": 1.0, "step": 0.01}]
+    fade : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.05}]
+    smooth : ["BOOLEAN", {"default": true}]
+    cfg_scale : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 100.0, "step": 0.5, "round": 0.01}]
+  OPTIONAL:
+  OUTPUTS: []
+
+### DetailTransfer
+  display_name: Detail Transfer
+  REQUIRED:
+    target : ["IMAGE"]
+    source : ["IMAGE"]
+    mode : [["add", "multiply", "screen", "overlay", "soft_light", "hard_light", "color_dodge", "color_burn", "difference", "exclusion", "divide"], {"default": "add"}]
+    blur_sigma : ["FLOAT", {"default": 1.0, "min": 0.1, "max": 100.0, "step": 0.01}]
+    blend_factor : ["FLOAT", {"default": 1.0, "min": -10.0, "max": 10.0, "step": 0.001, "round": 0.001}]
+  OPTIONAL:
+    mask : ["MASK"]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### ComfyUI-Krea2T-Enhancer
+  display_name: ComfyUI-Krea2T-Enhancer
+  REQUIRED:
+    model : ["MODEL"]
+    enabled : ["BOOLEAN", {"default": true}]
+    strength : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}]
+    debug : ["BOOLEAN", {"default": false}]
+  OPTIONAL:
+  OUTPUTS: [('model', 'MODEL')]
+
+### Krea2T-Enhancer-Advanced
+  display_name: Krea2T Enhancer Advanced
+  REQUIRED:
+    model : ["MODEL"]
+    enabled : ["BOOLEAN", {"default": true}]
+    strength : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 2.0, "step": 0.05}]
+    text_scale : ["FLOAT", {"default": 1.0, "min": 0.25, "max": 4.0, "step": 0.05}]
+    debug : ["BOOLEAN", {"default": false}]
+  OPTIONAL:
+  OUTPUTS: [('model', 'MODEL')]
+
+### Krea2ImageNode
+  display_name: Krea 2 Image
+  REQUIRED:
+    prompt : ["STRING", {"tooltip": "Text prompt for the image.", "default": "", "multiline": true}]
+    model : ["COMFY_DYNAMICCOMBO_V3", {"tooltip": "Krea 2 Medium is best for expressive illustrations; Krea 2 Large is best for expressive photorealism.", "options": [{"key": "Krea 2 Medium", "inputs": {"required": {"aspect_ratio": ["COMBO", {"tooltip": "Output aspect ratio.", "multiselect": false, "options": ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"]}], "resolution": ["COMBO", {"tooltip": "Resolution scale.", "multiselect": false, "options": ["1K"]}], "creativity": ["COMBO", {"tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.", "default": "medium", "multiselect": false, "options": ["raw", "low", "medium", "high"]}]}, "optional": {"moodboard_id": ["STRING", {"tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.", "default": "", "multiline": false}], "moodboard_strength": ["FLOAT", {"tooltip": "Moodboard influence; ignored when moodboard_id is empty.", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.05}], "style_reference": ["KREA_STYLE_REF", {"tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."}]}}}, {"key": "Krea 2 Medium Turbo", "inputs": {"required": {"aspect_ratio": ["COMBO", {"tooltip": "Output aspect ratio.", "multiselect": false, "options": ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"]}], "resolution": ["COMBO", {"tooltip": "Resolution scale.", "multiselect": false, "options": ["1K"]}], "creativity": ["COMBO", {"tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.", "default": "medium", "multiselect": false, "options": ["raw", "low", "medium", "high"]}]}, "optional": {"moodboard_id": ["STRING", {"tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.", "default": "", "multiline": false}], "moodboard_strength": ["FLOAT", {"tooltip": "Moodboard influence; ignored when moodboard_id is empty.", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.05}], "style_reference": ["KREA_STYLE_REF", {"tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."}]}}}, {"key": "Krea 2 Large", "inputs": {"required": {"aspect_ratio": ["COMBO", {"tooltip": "Output aspect ratio.", "multiselect": false, "options": ["1:1", "4:3", "3:2", "16:9", "2.35:1", "4:5", "2:3", "9:16"]}], "resolution": ["COMBO", {"tooltip": "Resolution scale.", "multiselect": false, "options": ["1K"]}], "creativity": ["COMBO", {"tooltip": "Prompt interpretation strength: raw stays closest to the prompt; high is most creative.", "default": "medium", "multiselect": false, "options": ["raw", "low", "medium", "high"]}]}, "optional": {"moodboard_id": ["STRING", {"tooltip": "Optional Krea moodboard UUID (e.g. from the Krea website). Leave empty to disable. Only one moodboard is supported per request.", "default": "", "multiline": false}], "moodboard_strength": ["FLOAT", {"tooltip": "Moodboard influence; ignored when moodboard_id is empty.", "default": 0.35, "min": 0.0, "max": 1.0, "step": 0.05}], "style_reference": ["KREA_STYLE_REF", {"tooltip": "Optional chain of style references (max 10) from Krea 2 Style Reference nodes."}]}}}]}]
+    seed : ["INT", {"tooltip": "Random seed for reproducibility.", "default": 0, "min": 0, "max": 2147483647, "control_after_generate": true}]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### Krea3ImageNode
+  display_name: Krea 3 Image
+  REQUIRED:
+    model : ["COMFY_DYNAMICCOMBO_V3", {"options": [{"key": "Krea 3", "inputs": {"required": {"images": ["COMFY_AUTOGROW_V3", {"tooltip": "Up to 8 images, numbered in connection order. Leave empty for text-to-image.", "template": {"input": {"required": {"image": ["IMAGE", {}]}}, "prefix": "image_", "min": 0, "max": 8}}], "prompt": ["STRING", {"tooltip": "What to change and what to keep. Refer to the images as @Image1, @Image2, ... or image 1, image 2, ...", "default": "", "multiline": true}], "aspect_ratio": ["COMBO", {"tooltip": "auto lets Krea pick the shape from the connected images and the prompt.", "default": "auto", "multiselect": false, "options": ["auto", "1:1", "4:5", "3:4", "2:3", "9:16", "5:4", "4:3", "3:2", "16:9", "21:9"]}], "resolution": ["COMBO", {"default": "2K", "multiselect": false, "options": ["1K", "2K"]}], "thinking_mode": ["COMBO", {"tooltip": "fast is recommended. high plans complex edits in more detail and takes longer. ultra generates several candidates and returns the best one; it needs at least one image, always outputs 2K and does not support precise_edit.", "default": "fast", "multiselect": false, "options": ["fast", "high", "ultra"]}], "precise_edit": ["BOOLEAN", {"tooltip": "Keep everything outside the edited area unchanged. Needs at least one image.", "default": false}], "seed": ["INT", {"tooltip": "Krea rewrites the prompt before generating, so the same seed does not repeat an image.", "default": 42, "min": 0, "max": 2147483647, "control_after_generate": true}]}}}]}]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### Krea2StyleReferenceNode
+  display_name: Krea 2 Style Reference
+  REQUIRED:
+    image : ["IMAGE", {"tooltip": "Reference image whose style influences the generation."}]
+    strength : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05}]
+  OPTIONAL:
+    style_reference : ["KREA_STYLE_REF", {"tooltip": "Optional incoming chain of style references; this node appends one more."}]
+  OUTPUTS: [('style_reference', 'KREA_STYLE_REF')]
+
+### Krea2PromptWeight
+  display_name: Krea2 Prompt Weight
+  REQUIRED:
+    clip : ["CLIP"]
+    model : ["MODEL"]
+    text : ["STRING", {"multiline": true, "default": "", "tooltip": "Prompt with per-token weights in parentheses, e.g. (word:-1) removes/represses a concept, (word:2) emphasizes it, plain text = 1.0. Works on Krea2 where ComfyUI's normal (word:weight) does nothing (the Qwen3-VL LLM encoder ignores it). weight<1 scales the token's attention VALUE (subtracts/removes at <0); weight>1 boosts how much the image ATTENDS to the token (adds more of it). [cat|fox:-1] blends one prompt per option, the number is that option's attention bias. Set sampler CFG to 1.0."}]
+    strength : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 4.0, "step": 0.05, "tooltip": "Global multiplier on the weighting effect. Effect compounds over all 28 blocks; lower if results break up, raise for a stronger effect. Removal (weight<0) is the reliable direction; emphasis (weight>1) works but is looser."}]
+  OPTIONAL:
+  OUTPUTS: [('model', 'MODEL'), ('conditioning', 'CONDITIONING')]
+
+### Krea2AttentionWeightedPhraseEncoder
+  display_name: Krea2 Text Encode — Attention-Weighted Phrases
+  REQUIRED:
+    model : ["MODEL"]
+    clip : ["CLIP"]
+    text : ["STRING", {"multiline": true, "dynamicPrompts": false, "default": "", "tooltip": "Use (phrase:weight). The clean phrase is encoded normally. Weight changes only the image-query -> phrase-text-key attention odds in every Krea2 shared DiT block. 1 is exact no-op; 0 suppresses; values above 1 increase. No rows are copied or scaled."}]
+  OPTIONAL:
+  OUTPUTS: [('model', 'MODEL'), ('conditioning', 'CONDITIONING'), ('weight_report', 'STRING')]
+
+### Krea2SelectiveLoraLoaderModelOnlyProjection
+  display_name: Krea2 Selective LoRA Loader Model Only (Projection Split)
+  REQUIRED:
+    model : ["MODEL"]
+    lora_name : [["2000s_Flash_Portrait.safetensors", "Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors", "face_caiyilin_v1.safetensors", "face_chenyirong_v1.safetensors", "face_houpeicen_v1.safetensors", "face_wenlan_v1.safetensors", "face_xuruoyan_v1.safetensors", "heroine_eu_v1.safetensors", "heroine_hk_v1.safetensors", "heroine_hk_v2.safetensors", "heroine_hx_v1.safetensors", "heroine_hx_v2.safetensors", "heroine_ql_v1.safetensors", "heroine_ql_v2.safetensors", "heroine_rx_v1.safetensors", "heroine_rx_v2.safetensors", "heroine_sx_v1.safetensors", "heroine_tm_v1.safetensors", "heroine_tm_v2.safetensors", "heroine_wm_v1.safetensors", "heroine_yj_v1.safetensors", "heroine_yj_v2.safetensors", "jayman_v1.safetensors", "jayman_v2.safetensors", "jayman_v3.safetensors", "jayman_v4.safetensors", "jman_lora_v2.safetensors", "jman_lora_v3.safetensors", "jman_v1_640_rank32_final.safetensors", "jman_v1_rank32.safetensors", "jman_v4-step00000200.safetensors", "jman_v4-step00000400.safetensors", "jman_v4-step00000600.safetensors", "jman_v4-step00000800.safetensors", "jman_v4.safetensors", "ljher_v1-step00000200.safetensors", "ljher_v1-step00000400.safetensors", "ljher_v1-step00000600.safetensors", "ljher_v1-step00000800.safetensors", "ljher_v1.safetensors", "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors", "qwen_image_2.1_turbo_lora_avg_rank_178_bf16.safetensors", "xugirl_v1.safetensors", "xugirl_v2.safetensors", "xugirl_v2s1200.safetensors"], {"tooltip": "LoRA applied only to the diffusion model."}]
+    strength_model : ["FLOAT", {"default": 1.0, "min": -100.0, "max": 100.0, "step": 0.01}]
+    load_projection : ["BOOLEAN", {"default": true, "tooltip": "Load only txtfusion.projector LoRA tensors."}]
+    load_textfusion : ["BOOLEAN", {"default": true, "tooltip": "Load txtfusion layerwise/refiner tensors, excluding the projector."}]
+    load_txtmlp : ["BOOLEAN", {"default": true, "tooltip": "Load txtmlp linear-layer LoRA tensors."}]
+    debug : ["BOOLEAN", {"default": false}]
+  OPTIONAL:
+  OUTPUTS: [('model', 'MODEL'), ('report', 'STRING')]
+
+### Krea2TextPathDeltaIsolation
+  display_name: Krea2 · Projector + External MLP · LoRA Isolation
+  REQUIRED:
+    model : ["MODEL", {"tooltip": "Use the base Krea2 MODEL output for an isolated test. Existing input patches are retained."}]
+    source_lora : [["2000s_Flash_Portrait.safetensors", "Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors", "face_caiyilin_v1.safetensors", "face_chenyirong_v1.safetensors", "face_houpeicen_v1.safetensors", "face_wenlan_v1.safetensors", "face_xuruoyan_v1.safetensors", "heroine_eu_v1.safetensors", "heroine_hk_v1.safetensors", "heroine_hk_v2.safetensors", "heroine_hx_v1.safetensors", "heroine_hx_v2.safetensors", "heroine_ql_v1.safetensors", "heroine_ql_v2.safetensors", "heroine_rx_v1.safetensors", "heroine_rx_v2.safetensors", "heroine_sx_v1.safetensors", "heroine_tm_v1.safetensors", "heroine_tm_v2.safetensors", "heroine_wm_v1.safetensors", "heroine_yj_v1.safetensors", "heroine_yj_v2.safetensors", "jayman_v1.safetensors", "jayman_v2.safetensors", "jayman_v3.safetensors", "jayman_v4.safetensors", "jman_lora_v2.safetensors", "jman_lora_v3.safetensors", "jman_v1_640_rank32_final.safetensors", "jman_v1_rank32.safetensors", "jman_v4-step00000200.safetensors", "jman_v4-step00000400.safetensors", "jman_v4-step00000600.safetensors", "jman_v4-step00000800.safetensors", "jman_v4.safetensors", "ljher_v1-step00000200.safetensors", "ljher_v1-step00000400.safetensors", "ljher_v1-step00000600.safetensors", "ljher_v1-step00000800.safetensors", "ljher_v1.safetensors", "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors", "qwen_image_2.1_turbo_lora_avg_rank_178_bf16.safetensors", "xugirl_v1.safetensors", "xugirl_v2.safetensors", "xugirl_v2s1200.safetensors"], {"tooltip": "Reference adapter. Only the three named weight updates are read. Its attention, internal MLP, norm, and other updates are excluded."}]
+    projector_mix : ["FLOAT", {"default": 1.0, "min": -1.7976931348623157e+308, "max": 1.7976931348623157e+308, "step": 0.05, "tooltip": "Changes how the 12 text taps are combined between LW1 and R0. 0 = no added update; 1 = the saved adapter update; 0.5 = half that update; -1 = subtract it. This does not scale the whole layer output."}]
+    before_gelu : ["FLOAT", {"default": 1.0, "min": -1.7976931348623157e+308, "max": 1.7976931348623157e+308, "step": 0.05, "tooltip": "Changes external MLP layer 1: the linear transformation before GELU, after R1. 0 = no added update; 1 = the saved adapter update; 0.5 = half that update; -1 = subtract it. This does not scale the whole layer output."}]
+    after_gelu : ["FLOAT", {"default": 1.0, "min": -1.7976931348623157e+308, "max": 1.7976931348623157e+308, "step": 0.05, "tooltip": "Changes external MLP layer 3: the linear transformation after GELU, before the DiT. 0 = no added update; 1 = the saved adapter update; 0.5 = half that update; -1 = subtract it. This does not scale the whole layer output."}]
+    enabled : ["BOOLEAN", {"default": true, "tooltip": "Off returns the input model unchanged. Useful for a baseline with the same seed."}]
+  OPTIONAL:
+  OUTPUTS: [('model', 'MODEL'), ('configuration', 'STRING')]
+
+### Krea2TurboReferenceSigmaSchedulerFromLatent
+  display_name: Krea2 Turbo Reference Sigmas (From Latent)
+  REQUIRED:
+    model : ["MODEL"]
+    latent : ["LATENT", {"tooltip": "Connect the same Empty Latent Image used by the sampler. The node validates the actual canvas alignment."}]
+    steps : ["INT", {"default": 8, "min": 1, "max": 10000, "tooltip": "The reference Krea 2 Turbo setup uses 8 steps."}]
+    denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01, "tooltip": "1.0 uses the complete reference schedule. Lower values keep the final requested number of steps from a longer schedule."}]
+  OPTIONAL:
+  OUTPUTS: [('sigmas', 'SIGMAS'), ('latent', 'LATENT')]
+
+### ModelMergeKrea2
+  display_name: ModelMergeKrea2
+  REQUIRED:
+    model1 : ["MODEL"]
+    model2 : ["MODEL"]
+    first. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    tmlp. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txtmlp. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    tproj. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txtfusion.layerwise_blocks.0. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txtfusion.layerwise_blocks.1. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txtfusion.projector. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txtfusion.refiner_blocks.0. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txtfusion.refiner_blocks.1. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.0. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.1. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.2. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.3. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.4. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.5. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.6. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.7. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.8. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.9. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.10. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.11. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.12. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.13. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.14. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.15. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.16. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.17. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.18. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.19. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.20. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.21. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.22. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.23. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.24. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.25. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.26. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    blocks.27. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    last. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### ICLightConditioning
+  display_name: IC-Light Conditioning
+  REQUIRED:
+    positive : ["CONDITIONING"]
+    negative : ["CONDITIONING"]
+    vae : ["VAE"]
+    foreground : ["LATENT"]
+    multiplier : ["FLOAT", {"default": 0.18215, "min": 0.0, "max": 1.0, "step": 0.001}]
+  OPTIONAL:
+    opt_background : ["LATENT"]
+  OUTPUTS: [('positive', 'CONDITIONING'), ('negative', 'CONDITIONING'), ('empty_latent', 'LATENT')]
+
+### LoadAndApplyICLightUnet
+  display_name: Load And Apply IC-Light
+  REQUIRED:
+    model : ["MODEL"]
+    model_path : [["krea2_turbo_fp8_scaled.safetensors", "krea2_turbo_int8_convrot.safetensors", "minimax_h3_fl2va_pruned_int4_convrot_simple.safetensors", "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "qwen_image_2.1_turbo_int8_convrot.safetensors", "qwen_image_2512_fp8_e4m3fn.safetensors", "qwen_image_edit_2511_int8_convrot.safetensors"]]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### TextEncodeQwenImageEditPlus
+  display_name: Text Encode Qwen Image Edit Plus
+  REQUIRED:
+    clip : ["CLIP", {}]
+    prompt : ["STRING", {"multiline": true, "dynamicPrompts": true}]
+  OPTIONAL:
+    vae : ["VAE", {}]
+    image1 : ["IMAGE", {}]
+    image2 : ["IMAGE", {}]
+    image3 : ["IMAGE", {}]
+  OUTPUTS: [('CONDITIONING', 'CONDITIONING')]
+
+### TextEncodeQwenImageEdit
+  display_name: Text Encode Qwen Image Edit
+  REQUIRED:
+    clip : ["CLIP", {}]
+    prompt : ["STRING", {"multiline": true, "dynamicPrompts": true}]
+  OPTIONAL:
+    vae : ["VAE", {}]
+    image : ["IMAGE", {}]
+  OUTPUTS: [('CONDITIONING', 'CONDITIONING')]
+
+### TextEncodeQwenImage21
+  display_name: Text Encode Qwen Image 2.1
+  REQUIRED:
+    clip : ["CLIP", {}]
+    prompt : ["STRING", {"multiline": true, "dynamicPrompts": true}]
+    negative_prompt : ["STRING", {"multiline": true, "dynamicPrompts": true}]
+    resolution : ["INT", {"tooltip": "Reference images are resized to about resolution x resolution pixels, at multiples of 32, preserving aspect ratio. 0 keeps each reference at its own size, rounded to a multiple of 32. ", "default": 1024, "min": 0, "max": 4096, "step": 32}]
+    images : ["COMFY_AUTOGROW_V3", {"tooltip": "Reference images, seen by the text encoder and spliced into the sequence as VAE latents.", "template": {"input": {"required": {"image": ["IMAGE", {}]}}, "names": ["image_1", "image_2", "image_3", "image_4", "image_5", "image_6", "image_7", "image_8", "image_9", "image_10", "image_11", "image_12", "image_13", "image_14", "image_15", "image_16"], "min": 0}}]
+  OPTIONAL:
+    vae : ["VAE", {}]
+  OUTPUTS: [('positive', 'CONDITIONING'), ('negative', 'CONDITIONING'), ('latent', 'LATENT')]
+
+### EmptyQwenImage21LatentImage
+  display_name: Empty Qwen Image 2.1 Latent
+  REQUIRED:
+    width : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 16, "tooltip": "输出图像的宽度（像素），需为 16 的倍数。"}]
+    height : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 16, "tooltip": "输出图像的高度（像素），需为 16 的倍数。"}]
+    batch_size : ["INT", {"default": 1, "min": 1, "max": 4096}]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### EmptyQwenImageLayeredLatentImage
+  display_name: Empty Qwen Image Layered Latent
+  REQUIRED:
+    width : ["INT", {"default": 640, "min": 16, "max": 16384, "step": 16}]
+    height : ["INT", {"default": 640, "min": 16, "max": 16384, "step": 16}]
+    layers : ["INT", {"default": 3, "min": 0, "max": 16384, "step": 1}]
+    batch_size : ["INT", {"default": 1, "min": 1, "max": 4096}]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### QwenImage21Cache
+  display_name: Qwen Image 2.1 Cache
+  REQUIRED:
+    model : ["MODEL", {}]
+    device : ["COMBO", {"tooltip": "auto uses spare VRAM, then RAM. cpu (RAM) is prefetched behind compute and costs little speed. off recomputes the prefix every step, which is slower but is the one way to rule the cache out.", "default": "auto", "multiselect": false, "options": ["auto", "gpu", "cpu", "off"]}]
+    dtype : ["COMBO", {"tooltip": "Storage precision. default is lossless. int8 halves the cache at about bf16 accuracy, int4 quarters it but roughly doubles the per-step error.", "default": "default", "multiselect": false, "options": ["default", "int8", "int4"]}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### QwenImageDiffsynthControlnet
+  display_name: Apply Qwen Image DiffSynth ControlNet
+  REQUIRED:
+    model : ["MODEL"]
+    model_patch : ["MODEL_PATCH"]
+    vae : ["VAE"]
+    image : ["IMAGE"]
+    strength : ["FLOAT", {"default": 1.0, "min": -10.0, "max": 10.0, "step": 0.01}]
+  OPTIONAL:
+    mask : ["MASK"]
+    start_percent : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.001, "advanced": true}]
+    end_percent : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.001, "advanced": true}]
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### TorchCompileModelQwenImage
+  display_name: TorchCompileModelQwenImage
+  REQUIRED:
+    model : ["*"]
+  OPTIONAL:
+  OUTPUTS: [('*', '*')]
+
+### ModelMergeQwenImage
+  display_name: ModelMergeQwenImage
+  REQUIRED:
+    model1 : ["MODEL"]
+    model2 : ["MODEL"]
+    pos_embeds. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    img_in. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txt_norm. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    txt_in. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    time_text_embed. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.0. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.1. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.2. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.3. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.4. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.5. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.6. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.7. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.8. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.9. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.10. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.11. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.12. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.13. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.14. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.15. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.16. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.17. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.18. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.19. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.20. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.21. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.22. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.23. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.24. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.25. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.26. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.27. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.28. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.29. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.30. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.31. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.32. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.33. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.34. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.35. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.36. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.37. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.38. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.39. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.40. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.41. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.42. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.43. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.44. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.45. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.46. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.47. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.48. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.49. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.50. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.51. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.52. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.53. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.54. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.55. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.56. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.57. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.58. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    transformer_blocks.59. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+    proj_out. : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### KSamplerAdvanced
+  display_name: KSampler (Advanced)
+  REQUIRED:
+    model : ["MODEL"]
+    add_noise : [["enable", "disable"], {"advanced": true}]
+    noise_seed : ["INT", {"default": 0, "min": 0, "max": 18446744073709551615, "control_after_generate": true}]
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    cfg : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+    sampler_name : [["euler", "euler_cfg_pp", "euler_ancestral", "euler_ancestral_cfg_pp", "heun", "heunpp2", "exp_heun_2_x0", "exp_heun_2_x0_sde", "dpm_2", "dpm_2_ancestral", "lms", "dpm_fast", "dpm_adaptive", "dpmpp_2s_ancestral", "dpmpp_2s_ancestral_cfg_pp", "dpmpp_sde", "dpmpp_sde_gpu", "dpmpp_2m", "dpmpp_2m_cfg_pp", "dpmpp_2m_sde", "dpmpp_2m_sde_gpu", "dpmpp_2m_sde_heun", "dpmpp_2m_sde_heun_gpu", "dpmpp_3m_sde", "dpmpp_3m_sde_gpu", "ddpm", "lcm", "ipndm", "ipndm_v", "deis", "cfgpp_ud10_ab", "res_multistep", "res_multistep_cfg_pp", "res_multistep_ancestral", "res_multistep_ancestral_cfg_pp", "gradient_estimation", "gradient_estimation_cfg_pp", "er_sde", "seeds_2", "seeds_3", "sa_solver", "sa_solver_pece", "ddim", "uni_pc", "uni_pc_bh2"]]
+    scheduler : [["simple", "sgm_uniform", "karras", "exponential", "ddim_uniform", "beta", "normal", "linear_quadratic", "kl_optimal"]]
+    positive : ["CONDITIONING"]
+    negative : ["CONDITIONING"]
+    latent_image : ["LATENT"]
+    start_at_step : ["INT", {"default": 0, "min": 0, "max": 10000, "advanced": true}]
+    end_at_step : ["INT", {"default": 10000, "min": 0, "max": 10000, "advanced": true}]
+    return_with_leftover_noise : [["disable", "enable"], {"advanced": true}]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### KSampler
+  display_name: KSampler
+  REQUIRED:
+    model : ["MODEL", {"tooltip": "The model used for denoising the input latent."}]
+    seed : ["INT", {"default": 0, "min": 0, "max": 18446744073709551615, "control_after_generate": true, "tooltip": "The random seed used for creating the noise."}]
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000, "tooltip": "The number of steps used in the denoising process."}]
+    cfg : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01, "tooltip": "The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will negatively impact quality."}]
+    sampler_name : [["euler", "euler_cfg_pp", "euler_ancestral", "euler_ancestral_cfg_pp", "heun", "heunpp2", "exp_heun_2_x0", "exp_heun_2_x0_sde", "dpm_2", "dpm_2_ancestral", "lms", "dpm_fast", "dpm_adaptive", "dpmpp_2s_ancestral", "dpmpp_2s_ancestral_cfg_pp", "dpmpp_sde", "dpmpp_sde_gpu", "dpmpp_2m", "dpmpp_2m_cfg_pp", "dpmpp_2m_sde", "dpmpp_2m_sde_gpu", "dpmpp_2m_sde_heun", "dpmpp_2m_sde_heun_gpu", "dpmpp_3m_sde", "dpmpp_3m_sde_gpu", "ddpm", "lcm", "ipndm", "ipndm_v", "deis", "cfgpp_ud10_ab", "res_multistep", "res_multistep_cfg_pp", "res_multistep_ancestral", "res_multistep_ancestral_cfg_pp", "gradient_estimation", "gradient_estimation_cfg_pp", "er_sde", "seeds_2", "seeds_3", "sa_solver", "sa_solver_pece", "ddim", "uni_pc", "uni_pc_bh2"], {"tooltip": "The algorithm used when sampling, this can affect the quality, speed, and style of the generated output."}]
+    scheduler : [["simple", "sgm_uniform", "karras", "exponential", "ddim_uniform", "beta", "normal", "linear_quadratic", "kl_optimal"], {"tooltip": "The scheduler controls how noise is gradually removed to form the image."}]
+    positive : ["CONDITIONING", {"tooltip": "The conditioning describing the attributes you want to include in the image."}]
+    negative : ["CONDITIONING", {"tooltip": "The conditioning describing the attributes you want to exclude from the image."}]
+    latent_image : ["LATENT", {"tooltip": "The latent image to denoise."}]
+    denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01, "tooltip": "The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling."}]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### SamplerCustomAdvanced
+  display_name: None
+  REQUIRED:
+    noise : ["NOISE", {}]
+    guider : ["GUIDER", {}]
+    sampler : ["SAMPLER", {}]
+    sigmas : ["SIGMAS", {}]
+    latent_image : ["LATENT", {}]
+  OPTIONAL:
+  OUTPUTS: [('output', 'LATENT'), ('denoised_output', 'LATENT')]
+
+### SamplerCustom
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    add_noise : ["BOOLEAN", {"advanced": true, "default": true}]
+    noise_seed : ["INT", {"default": 0, "min": 0, "max": 18446744073709551615, "control_after_generate": true}]
+    cfg : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+    positive : ["CONDITIONING", {}]
+    negative : ["CONDITIONING", {}]
+    sampler : ["SAMPLER", {}]
+    sigmas : ["SIGMAS", {}]
+    latent_image : ["LATENT", {}]
+  OPTIONAL:
+  OUTPUTS: [('output', 'LATENT'), ('denoised_output', 'LATENT')]
+
+### BasicScheduler
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    scheduler : ["COMBO", {"multiselect": false, "options": ["simple", "sgm_uniform", "karras", "exponential", "ddim_uniform", "beta", "normal", "linear_quadratic", "kl_optimal"]}]
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### KarrasScheduler
+  display_name: None
+  REQUIRED:
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    sigma_max : ["FLOAT", {"advanced": true, "default": 14.614642, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    sigma_min : ["FLOAT", {"advanced": true, "default": 0.0291675, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    rho : ["FLOAT", {"advanced": true, "default": 7.0, "min": 0.0, "max": 100.0, "step": 0.01, "round": false}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### SDTurboScheduler
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    steps : ["INT", {"default": 1, "min": 1, "max": 10}]
+    denoise : ["FLOAT", {"default": 1.0, "min": 0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### ExponentialScheduler
+  display_name: None
+  REQUIRED:
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    sigma_max : ["FLOAT", {"advanced": true, "default": 14.614642, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    sigma_min : ["FLOAT", {"advanced": true, "default": 0.0291675, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### PolyexponentialScheduler
+  display_name: None
+  REQUIRED:
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    sigma_max : ["FLOAT", {"advanced": true, "default": 14.614642, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    sigma_min : ["FLOAT", {"advanced": true, "default": 0.0291675, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    rho : ["FLOAT", {"advanced": true, "default": 1.0, "min": 0.0, "max": 100.0, "step": 0.01, "round": false}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### BetaSamplingScheduler
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    alpha : ["FLOAT", {"advanced": true, "default": 0.6, "min": 0.0, "max": 50.0, "step": 0.01, "round": false}]
+    beta : ["FLOAT", {"advanced": true, "default": 0.6, "min": 0.0, "max": 50.0, "step": 0.01, "round": false}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### VPScheduler
+  display_name: None
+  REQUIRED:
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    beta_d : ["FLOAT", {"advanced": true, "default": 19.9, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    beta_min : ["FLOAT", {"advanced": true, "default": 0.1, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    eps_s : ["FLOAT", {"advanced": true, "default": 0.001, "min": 0.0, "max": 1.0, "step": 0.0001, "round": false}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### LaplaceScheduler
+  display_name: None
+  REQUIRED:
+    steps : ["INT", {"default": 20, "min": 1, "max": 10000}]
+    sigma_max : ["FLOAT", {"advanced": true, "default": 14.614642, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    sigma_min : ["FLOAT", {"advanced": true, "default": 0.0291675, "min": 0.0, "max": 5000.0, "step": 0.01, "round": false}]
+    mu : ["FLOAT", {"advanced": true, "default": 0.0, "min": -10.0, "max": 10.0, "step": 0.1, "round": false}]
+    beta : ["FLOAT", {"advanced": true, "default": 0.5, "min": 0.0, "max": 10.0, "step": 0.1, "round": false}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### AlignYourStepsScheduler
+  display_name: None
+  REQUIRED:
+    model_type : ["COMBO", {"multiselect": false, "options": ["SD1", "SDXL", "SVD"]}]
+    steps : ["INT", {"default": 10, "min": 1, "max": 10000}]
+    denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### Flux2Scheduler
+  display_name: None
+  REQUIRED:
+    steps : ["INT", {"default": 20, "min": 1, "max": 4096}]
+    width : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 1}]
+    height : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 1}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### OptimalStepsScheduler
+  display_name: None
+  REQUIRED:
+    model_type : ["COMBO", {"multiselect": false, "options": ["FLUX", "Wan", "Chroma"]}]
+    steps : ["INT", {"default": 20, "min": 3, "max": 1000}]
+    denoise : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('SIGMAS', 'SIGMAS')]
+
+### CFGGuider
+  display_name: CFG Guider
+  REQUIRED:
+    model : ["MODEL", {}]
+    positive : ["CONDITIONING", {}]
+    negative : ["CONDITIONING", {}]
+    cfg : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('GUIDER', 'GUIDER')]
+
+### BasicGuider
+  display_name: Basic Guider
+  REQUIRED:
+    model : ["MODEL", {}]
+    conditioning : ["CONDITIONING", {}]
+  OPTIONAL:
+  OUTPUTS: [('GUIDER', 'GUIDER')]
+
+### CFGGuider
+  display_name: CFG Guider
+  REQUIRED:
+    model : ["MODEL", {}]
+    positive : ["CONDITIONING", {}]
+    negative : ["CONDITIONING", {}]
+    cfg : ["FLOAT", {"default": 8.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('GUIDER', 'GUIDER')]
+
+### CFGOverride
+  display_name: CFG Override
+  REQUIRED:
+    model : ["MODEL", {}]
+    cfg : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 100.0, "step": 0.1, "round": 0.01}]
+    start_percent : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 1.0, "step": 0.001}]
+    end_percent : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 1.0, "step": 0.001}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### CFGZeroStar
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+  OPTIONAL:
+  OUTPUTS: [('patched_model', 'MODEL')]
+
+### CFGZeroStarAndInit
+  display_name: CFG Zero Star/Init
+  REQUIRED:
+    model : ["MODEL"]
+    use_zero_init : ["BOOLEAN", {"default": true}]
+    zero_init_steps : ["INT", {"default": 0, "min": 0, "tooltip": "for zero init, starts from 0 so first step is always zeroed out if use_zero_init enabled"}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### CFGNorm
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    strength : ["FLOAT", {"default": 1.0, "min": 0.0, "max": 100.0, "step": 0.01}]
+  OPTIONAL:
+    pre_cfg : ["BOOLEAN", {"tooltip": "If true, rescale the combined noise BEFORE the sampler's CFG combine, without clamping (can amplify). Matches the norm-scaled CFG used by models like Lens. Default false keeps the original post-CFG x0-space attenuate-only behavior.", "default": false}]
+  OUTPUTS: [('patched_model', 'MODEL')]
+
+### SkipLayerGuidanceDiT
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    double_layers : ["STRING", {"advanced": true, "default": "7, 8, 9", "multiline": false}]
+    single_layers : ["STRING", {"advanced": true, "default": "7, 8, 9", "multiline": false}]
+    scale : ["FLOAT", {"default": 3.0, "min": 0.0, "max": 10.0, "step": 0.1}]
+    start_percent : ["FLOAT", {"advanced": true, "default": 0.01, "min": 0.0, "max": 1.0, "step": 0.001}]
+    end_percent : ["FLOAT", {"advanced": true, "default": 0.15, "min": 0.0, "max": 1.0, "step": 0.001}]
+    rescaling_scale : ["FLOAT", {"default": 0.0, "min": 0.0, "max": 10.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### SkipLayerGuidanceDiTSimple
+  display_name: None
+  REQUIRED:
+    model : ["MODEL", {}]
+    double_layers : ["STRING", {"advanced": true, "default": "7, 8, 9", "multiline": false}]
+    single_layers : ["STRING", {"advanced": true, "default": "7, 8, 9", "multiline": false}]
+    start_percent : ["FLOAT", {"advanced": true, "default": 0.0, "min": 0.0, "max": 1.0, "step": 0.001}]
+    end_percent : ["FLOAT", {"advanced": true, "default": 1.0, "min": 0.0, "max": 1.0, "step": 0.001}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### APG
+  display_name: Adaptive Projected Guidance
+  REQUIRED:
+    model : ["MODEL", {}]
+    eta : ["FLOAT", {"tooltip": "Controls the scale of the parallel guidance vector. Default CFG behavior at a setting of 1.", "advanced": true, "default": 1.0, "min": -10.0, "max": 10.0, "step": 0.01}]
+    norm_threshold : ["FLOAT", {"tooltip": "Normalize guidance vector to this value, normalization disable at a setting of 0.", "advanced": true, "default": 5.0, "min": 0.0, "max": 50.0, "step": 0.1}]
+    momentum : ["FLOAT", {"tooltip": "Controls a running average of guidance during diffusion, disabled at a setting of 0.", "advanced": true, "default": 0.0, "min": -5.0, "max": 1.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### UpscaleModelLoader
+  display_name: Load Upscale Model
+  REQUIRED:
+    model_name : ["COMBO", {"multiselect": false, "options": ["4x-UltraSharp.pth", "RealESRGAN_x4plus.pth"]}]
+  OPTIONAL:
+  OUTPUTS: [('UPSCALE_MODEL', 'UPSCALE_MODEL')]
+
+### ImageUpscaleWithModel
+  display_name: Upscale Image (using Model)
+  REQUIRED:
+    upscale_model : ["UPSCALE_MODEL", {}]
+    image : ["IMAGE", {}]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### ImageUpscaleWithModelBatched
+  display_name: Image Upscale With Model Batched
+  REQUIRED:
+    upscale_model : ["UPSCALE_MODEL"]
+    images : ["IMAGE"]
+    per_batch : ["INT", {"default": 16, "min": 1, "max": 4096, "step": 1}]
+  OPTIONAL:
+    downscale_ratio : ["FLOAT", {"default": 1.0, "min": 0.01, "max": 1.0, "step": 0.01}]
+    downscale_method : [["nearest-exact", "bilinear", "area", "bicubic", "lanczos"], {"default": "lanczos"}]
+    precision : [["float32", "float16", "bfloat16"], {"default": "float32"}]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### LatentUpscale
+  display_name: Upscale Latent
+  REQUIRED:
+    samples : ["LATENT"]
+    upscale_method : [["nearest-exact", "bilinear", "area", "bicubic", "bislerp"]]
+    width : ["INT", {"default": 512, "min": 0, "max": 16384, "step": 8}]
+    height : ["INT", {"default": 512, "min": 0, "max": 16384, "step": 8}]
+    crop : [["disabled", "center"]]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### LatentUpscaleBy
+  display_name: Upscale Latent By
+  REQUIRED:
+    samples : ["LATENT"]
+    upscale_method : [["nearest-exact", "bilinear", "area", "bicubic", "bislerp"]]
+    scale_by : ["FLOAT", {"default": 1.5, "min": 0.01, "max": 8.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### ImageScale
+  display_name: Upscale Image
+  REQUIRED:
+    image : ["IMAGE"]
+    upscale_method : [["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]]
+    width : ["INT", {"default": 512, "min": 0, "max": 16384, "step": 1}]
+    height : ["INT", {"default": 512, "min": 0, "max": 16384, "step": 1}]
+    crop : [["disabled", "center"]]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### ImageScaleBy
+  display_name: Upscale Image By
+  REQUIRED:
+    image : ["IMAGE"]
+    upscale_method : [["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]]
+    scale_by : ["FLOAT", {"default": 1.0, "min": 0.01, "max": 8.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### CannyEdgePreprocessor
+  display_name: Canny Edge
+  REQUIRED:
+    image : ["IMAGE"]
+  OPTIONAL:
+    low_threshold : ["INT", {"default": 100, "min": 0, "max": 255, "step": 1}]
+    high_threshold : ["INT", {"default": 200, "min": 0, "max": 255, "step": 1}]
+    resolution : ["INT", {"default": 512, "min": 64, "max": 16384, "step": 64}]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### DepthAnythingV2Preprocessor
+  display_name: Depth Anything V2 - Relative
+  REQUIRED:
+    image : ["IMAGE"]
+  OPTIONAL:
+    ckpt_name : [["depth_anything_v2_vitg.pth", "depth_anything_v2_vitl.pth", "depth_anything_v2_vitb.pth", "depth_anything_v2_vits.pth"], {"default": "depth_anything_v2_vitl.pth"}]
+    resolution : ["INT", {"default": 512, "min": 64, "max": 16384, "step": 64}]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### AIO_Preprocessor
+  display_name: AIO Aux Preprocessor
+  REQUIRED:
+    image : ["IMAGE"]
+  OPTIONAL:
+    preprocessor : [["none", "AnimeFace_SemSegPreprocessor", "AnyLineArtPreprocessor_aux", "BinaryPreprocessor", "CannyEdgePreprocessor", "ColorPreprocessor", "DensePosePreprocessor", "DepthAnythingPreprocessor", "Zoe_DepthAnythingPreprocessor", "DepthAnythingV2Preprocessor", "DSINE-NormalMapPreprocessor", "DWPreprocessor", "AnimalPosePreprocessor", "HEDPreprocessor", "FakeScribblePreprocessor", "LeReS-DepthMapPreprocessor", "LineArtPreprocessor", "AnimeLineArtPreprocessor", "LineartStandardPreprocessor", "Manga2Anime_LineArt_Preprocessor", "MediaPipe-FaceMeshPreprocessor", "MeshGraphormer-DepthMapPreprocessor", "Metric3D-DepthMapPreprocessor", "Metric3D-NormalMapPreprocessor", "MiDaS-NormalMapPreprocessor", "MiDaS-DepthMapPreprocessor", "M-LSDPreprocessor", "BAE-NormalMapPreprocessor", "OneFormer-COCO-SemSegPreprocessor", "OneFormer-ADE20K-SemSegPreprocessor", "OpenposePreprocessor", "PiDiNetPreprocessor", "PyraCannyPreprocessor", "ImageLuminanceDetector", "ImageIntensityDetector", "ScribblePreprocessor", "Scribble_XDoG_Preprocessor", "Scribble_PiDiNet_Preprocessor", "SAMPreprocessor", "ShufflePreprocessor", "TEEDPreprocessor", "TilePreprocessor", "TTPlanet_TileGF_Preprocessor", "TTPlanet_TileSimple_Preprocessor", "UniFormer-SemSegPreprocessor", "SemSegPreprocessor", "Zoe-DepthMapPreprocessor"], {"default": "none"}]
+    resolution : ["INT", {"default": 512, "min": 64, "max": 16384, "step": 64}]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### TilePreprocessor
+  display_name: Tile
+  REQUIRED:
+    image : ["IMAGE"]
+  OPTIONAL:
+    pyrUp_iters : ["INT", {"default": 3, "min": 1, "max": 10, "step": 1}]
+    resolution : ["INT", {"default": 512, "min": 64, "max": 16384, "step": 64}]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### CheckpointLoaderSimple
+  display_name: Load Checkpoint
+  REQUIRED:
+    ckpt_name : [["DreamShaperXL_Lightning-SFW.safetensors", "_chunk.bin", "animagine-xl-4.0.safetensors", "sd_xl_base_1.0.safetensors"], {"tooltip": "The name of the checkpoint (model) to load."}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL'), ('CLIP', 'CLIP'), ('VAE', 'VAE')]
+
+### UNETLoader
+  display_name: Load Diffusion Model
+  REQUIRED:
+    unet_name : [["krea2_turbo_fp8_scaled.safetensors", "krea2_turbo_int8_convrot.safetensors", "minimax_h3_fl2va_pruned_int4_convrot_simple.safetensors", "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "qwen_image_2.1_turbo_int8_convrot.safetensors", "qwen_image_2512_fp8_e4m3fn.safetensors", "qwen_image_edit_2511_int8_convrot.safetensors"]]
+    weight_dtype : [["default", "fp8_e4m3fn", "fp8_e4m3fn_fast", "fp8_e5m2"], {"advanced": true}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### CLIPLoader
+  display_name: Load CLIP
+  REQUIRED:
+    clip_name : [["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "qwen3vl_4b_fp8_scaled.safetensors", "qwen3vl_8b_w4a8.safetensors", "qwen_2.5_vl_7b_fp8_scaled.safetensors"]]
+    type : [["stable_diffusion", "stable_cascade", "sd3", "stable_audio", "mochi", "ltxv", "pixart", "cosmos", "lumina2", "wan", "hidream", "chroma", "ace", "omnigen2", "qwen_image", "hunyuan_image", "flux2", "ovis", "longcat_image", "cogvideox", "lens", "pixeldit", "ideogram4", "boogu", "krea2", "joyimage", "mage", "minimax", "yue2", "flux3", "moss_image", "fibo2", "pan2"]]
+  OPTIONAL:
+    device : [["default", "cpu"], {"advanced": true}]
+  OUTPUTS: [('CLIP', 'CLIP')]
+
+### CLIPLoaderGGUF
+  display_name: CLIPLoader (GGUF)
+  REQUIRED:
+    clip_name : [["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "qwen3vl_4b_fp8_scaled.safetensors", "qwen3vl_8b_w4a8.safetensors", "qwen_2.5_vl_7b_fp8_scaled.safetensors"]]
+    type : [["stable_diffusion", "stable_cascade", "sd3", "stable_audio", "mochi", "ltxv", "pixart", "cosmos", "lumina2", "wan", "hidream", "chroma", "ace", "omnigen2", "qwen_image", "hunyuan_image", "flux2", "ovis", "longcat_image", "cogvideox", "lens", "pixeldit", "ideogram4", "boogu", "krea2", "joyimage", "mage", "minimax", "yue2", "flux3", "moss_image", "fibo2", "pan2"]]
+  OPTIONAL:
+  OUTPUTS: [('CLIP', 'CLIP')]
+
+### DualCLIPLoader
+  display_name: Load CLIP (Dual)
+  REQUIRED:
+    clip_name1 : [["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "qwen3vl_4b_fp8_scaled.safetensors", "qwen3vl_8b_w4a8.safetensors", "qwen_2.5_vl_7b_fp8_scaled.safetensors"]]
+    clip_name2 : [["qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "qwen3vl_4b_fp8_scaled.safetensors", "qwen3vl_8b_w4a8.safetensors", "qwen_2.5_vl_7b_fp8_scaled.safetensors"]]
+    type : [["sdxl", "sd3", "flux", "hunyuan_video", "hidream", "hunyuan_image", "hunyuan_video_15", "kandinsky5", "kandinsky5_image", "ltxv", "newbie", "ace"]]
+  OPTIONAL:
+    device : [["default", "cpu"], {"advanced": true}]
+  OUTPUTS: [('CLIP', 'CLIP')]
+
+### VAELoader
+  display_name: Load VAE
+  REQUIRED:
+    vae_name : [["Wan2.2_VAE.safetensors", "minimax_h3_audio_vae_fp32.safetensors", "minimax_h3_video_vae_fp16.safetensors", "qwen_image_2.1_vae_bf16.safetensors", "qwen_image_vae.safetensors", "sdxl_vae.safetensors", "taesdxl", "taesd", "taef1", "pixel_space"]]
+  OPTIONAL:
+  OUTPUTS: [('VAE', 'VAE')]
+
+### LoraLoader
+  display_name: Load LoRA (Model and CLIP)
+  REQUIRED:
+    model : ["MODEL", {"tooltip": "The diffusion model the LoRA will be applied to."}]
+    clip : ["CLIP", {"tooltip": "The CLIP model the LoRA will be applied to."}]
+    lora_name : [["2000s_Flash_Portrait.safetensors", "Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors", "face_caiyilin_v1.safetensors", "face_chenyirong_v1.safetensors", "face_houpeicen_v1.safetensors", "face_wenlan_v1.safetensors", "face_xuruoyan_v1.safetensors", "heroine_eu_v1.safetensors", "heroine_hk_v1.safetensors", "heroine_hk_v2.safetensors", "heroine_hx_v1.safetensors", "heroine_hx_v2.safetensors", "heroine_ql_v1.safetensors", "heroine_ql_v2.safetensors", "heroine_rx_v1.safetensors", "heroine_rx_v2.safetensors", "heroine_sx_v1.safetensors", "heroine_tm_v1.safetensors", "heroine_tm_v2.safetensors", "heroine_wm_v1.safetensors", "heroine_yj_v1.safetensors", "heroine_yj_v2.safetensors", "jayman_v1.safetensors", "jayman_v2.safetensors", "jayman_v3.safetensors", "jayman_v4.safetensors", "jman_lora_v2.safetensors", "jman_lora_v3.safetensors", "jman_v1_640_rank32_final.safetensors", "jman_v1_rank32.safetensors", "jman_v4-step00000200.safetensors", "jman_v4-step00000400.safetensors", "jman_v4-step00000600.safetensors", "jman_v4-step00000800.safetensors", "jman_v4.safetensors", "ljher_v1-step00000200.safetensors", "ljher_v1-step00000400.safetensors", "ljher_v1-step00000600.safetensors", "ljher_v1-step00000800.safetensors", "ljher_v1.safetensors", "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors", "qwen_image_2.1_turbo_lora_avg_rank_178_bf16.safetensors", "xugirl_v1.safetensors", "xugirl_v2.safetensors", "xugirl_v2s1200.safetensors"], {"tooltip": "The name of the LoRA."}]
+    strength_model : ["FLOAT", {"default": 1.0, "min": -100.0, "max": 100.0, "step": 0.01, "tooltip": "How strongly to modify the diffusion model. This value can be negative."}]
+    strength_clip : ["FLOAT", {"default": 1.0, "min": -100.0, "max": 100.0, "step": 0.01, "tooltip": "How strongly to modify the CLIP model. This value can be negative."}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL'), ('CLIP', 'CLIP')]
+
+### LoraLoaderModelOnly
+  display_name: Load LoRA
+  REQUIRED:
+    model : ["MODEL"]
+    lora_name : [["2000s_Flash_Portrait.safetensors", "Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors", "face_caiyilin_v1.safetensors", "face_chenyirong_v1.safetensors", "face_houpeicen_v1.safetensors", "face_wenlan_v1.safetensors", "face_xuruoyan_v1.safetensors", "heroine_eu_v1.safetensors", "heroine_hk_v1.safetensors", "heroine_hk_v2.safetensors", "heroine_hx_v1.safetensors", "heroine_hx_v2.safetensors", "heroine_ql_v1.safetensors", "heroine_ql_v2.safetensors", "heroine_rx_v1.safetensors", "heroine_rx_v2.safetensors", "heroine_sx_v1.safetensors", "heroine_tm_v1.safetensors", "heroine_tm_v2.safetensors", "heroine_wm_v1.safetensors", "heroine_yj_v1.safetensors", "heroine_yj_v2.safetensors", "jayman_v1.safetensors", "jayman_v2.safetensors", "jayman_v3.safetensors", "jayman_v4.safetensors", "jman_lora_v2.safetensors", "jman_lora_v3.safetensors", "jman_v1_640_rank32_final.safetensors", "jman_v1_rank32.safetensors", "jman_v4-step00000200.safetensors", "jman_v4-step00000400.safetensors", "jman_v4-step00000600.safetensors", "jman_v4-step00000800.safetensors", "jman_v4.safetensors", "ljher_v1-step00000200.safetensors", "ljher_v1-step00000400.safetensors", "ljher_v1-step00000600.safetensors", "ljher_v1-step00000800.safetensors", "ljher_v1.safetensors", "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors", "qwen_image_2.1_turbo_lora_avg_rank_178_bf16.safetensors", "xugirl_v1.safetensors", "xugirl_v2.safetensors", "xugirl_v2s1200.safetensors"]]
+    strength_model : ["FLOAT", {"default": 1.0, "min": -100.0, "max": 100.0, "step": 0.01}]
+  OPTIONAL:
+  OUTPUTS: [('MODEL', 'MODEL')]
+
+### LoadImage
+  display_name: Load Image
+  REQUIRED:
+    image : [["0s_desk.png", "A0.png", "A10_D01v2_carver_alt.png", "A11_B02v2_far_home.png", "A1_C01v2_carver_face.png", "A2.png", "A2_B01v2_weary.png", "A3_D01v2_carver_words.png", "A4_KF3v2_male_carver.png", "A4v2_stele_rect.png", "A4v3_slab_cuneiform.png", "A5.png", "A5_SIL2v2_tablet_hand.png", "A6_E04v2_replay_faces.png", "A7_R02v2_she_turns.png", "A8_C01v3_carver_alt.png", "A9_C01v4_carver_wide.png", "AN_M_0p6.png", "AN_M_1p8.png", "AN_M_3.png", "AN_M_4p2.png", "B01_weary.png", "B01_weary_v5_s9911.png", "B01_weary_v5_s9912.png", "B02_far_home.png", "B03_last_look.png", "B04_embers.png", "B1_N_plain_burial.png", "B1v2_N_burial_solid.png", "B2_N_river_flow.png", "B2v2_N_river_wedges.png", "B2v3_N_river_night.png", "B3_N_gold_glyph_wall.png", "B4_N_modern_her_glass.png", "B5_N_loop_lights_out.png", "B6_N_tablet_close.png", "B7_N_stars_time.png", "B8_N_glyph_fade_out.png", "B8v2_N_glyph_wedge.png", "C01_carver_face.png", "C01_carver_face_src.png", "C01_carver_face_v5_s9913.png", "C01_carver_face_v5_s9932.png", "C01_lp_expr_src.png", "C01_lp_smoke_src.png", "C02_sand_bury.png", "C03_dig_reveal.png", "C03_dig_reveal_v2.png", "C04_words_alive.png", "C04_words_alive_v2.png", "C04_words_alive_v5_s9920.png", "C04_words_alive_v5_s9931.png", "C05_flame_gap.png", "C06_forever_cut.png", "C07_stele_sink.png", "C08_strike_burst.png", "C09_oath_weather.png", "C09_oath_weather_v2.png", "D01_carver_words.png", "D01_carver_words_v5_s9914.png", "D01_carver_words_v5_s9931.png", "D02_she_reads.png", "D03_two_worlds.png", "D03b_direct_gaze_v5_s9915.png", "D03b_jman_c4_seed30972904.png", "D04_her_brush.png", "D04_her_brush_v5_s9934.png", "D05_words_warm.png", "D05_words_warm_v5_s9921.png", "D06_chisel_fingertip.png", "D07_oath_river.png", "D08_world_flip.png", "E01c_first_line_v5_s9916.png", "E01c_first_line_v5_s9931.png", "E01cv3_s9019.png", "E03_gaze_meet.png", "E03_gaze_meet_v5_s9917.png", "E04_kf_blonde.png", "E04_replay_faces.png", "E04_replay_faces_v5_s9919.png", "EP001_01.png", "EP001_02.png", "EP001_03.png", "EP001_05.png", "EP001_06.png", "EP001_07.png", "EP001_08.png", "EP001_09.png", "EP001_10.png", "EP001_11.png", "EP001_12.png", "EP001_13.png", "EP001_14.png", "EP001_15.png", "EP001_16.png", "EP001_17.png", "EP001_18.png", "EP001_19.png", "EP001_20.png", "EP001_21.png", "EP001_22.png", "EP002_01.png", "EP002_02.png", "EP002_03.png", "EP002_04.png", "EP002_05.png", "EP002_06.png", "EP002_07.png", "EP002_08.png", "EP002_09.png", "EP002_10.png", "EP002_11.png", "EP002_12.png", "EP002_13.png", "EP002_14.png", "EP002_15.png", "EP002_16.png", "EP002_17.png", "EP002_18.png", "EP002_19.png", "EP003_01.png", "EP003_02.png", "EP003_03.png", "EP003_04.png", "EP003_05.png", "EP003_06.png", "EP003_07.png", "EP003_08.png", "EP003_09.png", "EP003_10.png", "EP003_11.png", "EP003_12.png", "EP003_13.png", "EP003_14.png", "EP003_15.png", "EP003_16.png", "EP003_17.png", "EP003_18.png", "EP003_19.png", "EP003_20.png", "EP004_01.png", "EP004_02.png", "EP004_03.png", "EP004_04.png", "EP004_05.png", "EP004_06.png", "EP004_07.png", "EP004_08.png", "EP004_09.png", "EP004_10.png", "EP004_11.png", "EP004_12.png", "EP004_13.png", "EP004_14.png", "EP004_15.png", "EP004_16.png", "EP004_17.png", "EP004_18.png", "EP004_19.png", "EP004_20.png", "EP004_21.png", "EP005_01.png", "EP005_02.png", "EP005_03.png", "EP005_04.png", "EP005_05.png", "EP005_06.png", "EP005_07.png", "EP005_08.png", "EP005_09.png", "EP005_10.png", "EP005_11.png", "EP005_12.png", "EP005_13.png", "EP005_14.png", "EP005_15.png", "EP005_16.png", "EP005_17.png", "EP005_18.png", "EP005_19.png", "EP005_20.png", "EP006_01.png", "EP006_02.png", "EP006_03.png", "EP006_04.png", "EP006_05.png", "EP006_06.png", "EP006_07.png", "EP006_08.png", "EP006_09.png", "EP006_10.png", "EP006_11.png", "EP006_12.png", "EP006_13.png", "EP006_14.png", "EP006_15.png", "EP006_16.png", "EP006_17.png", "EP006_18.png", "EP006_19.png", "EP006_20.png", "EP006_21.png", "EP006_22.png", "EP007_01.png", "EP007_02.png", "EP007_03.png", "EP007_04.png", "EP007_05.png", "EP007_06.png", "EP007_07.png", "EP007_08.png", "EP007_09.png", "EP007_10.png", "EP007_11.png", "EP007_12.png", "EP007_13.png", "EP007_14.png", "EP007_15.png", "EP007_16.png", "EP007_17.png", "EP007_18.png", "EP007_19.png", "EP007_20.png", "EP007_21.png", "EP008_01.png", "EP008_02.png", "EP008_03.png", "EP008_04.png", "EP008_05.png", "EP008_06.png", "EP008_07.png", "EP008_08.png", "EP008_09.png", "EP008_10.png", "EP008_11.png", "EP008_12.png", "EP008_13.png", "EP008_14.png", "EP008_15.png", "EP008_16.png", "EP008_17.png", "EP008_18.png", "EP008_19.png", "EP008_20.png", "EP008_21.png", "F0-01a_s20007.png", "F0-01b_s20012.png", "F5-33a_s20234.png", "F5-33a_s897596.png", "F5-33b_s20242.png", "F5-33c_s502092.png", "F5-34_s21069.png", "GAZE_HIM.png", "GAZE_STELE (1).png", "GAZE_STELE.png", "H001.png", "H002.png", "H003.png", "H004.png", "H005.png", "H006.png", "H007.png", "H008.png", "H009.png", "H010.png", "H011.png", "H012.png", "H013.png", "H014.png", "H015.png", "H016.png", "H017.png", "H018.png", "H019.png", "H020.png", "H021.png", "H022.png", "H023.png", "H024.png", "H025.png", "H026.png", "H027.png", "H028.png", "H029.png", "H030.png", "H031.png", "H032.png", "H033.png", "H034.png", "H035.png", "H036.png", "H037.png", "H038.png", "H039.png", "H040.png", "H041.png", "H042.png", "H043.png", "H044.png", "H045.png", "H046.png", "H047.png", "H048.png", "H049.png", "H050.png", "H051.png", "H052.png", "H053.png", "H054.png", "H055.png", "H056.png", "H057.png", "H058.png", "H059.png", "H060.png", "H061.png", "H062.png", "H063.png", "H064.png", "H065.png", "H066.png", "H067.png", "H068.png", "H069.png", "H070.png", "H071.png", "H072.png", "H073.png", "H074.png", "H075.png", "H076.png", "H077.png", "H078.png", "H079.png", "H080.png", "H081.png", "H082.png", "H083.png", "H084.png", "H085.png", "H086.png", "H087.png", "H088.png", "H089.png", "HALL_PAN.png", "HANDGLASS.png", "INT1_desk_breath_v5_s9901.png", "INT1_desk_breath_v5_s9902.png", "INT1_hall_breath.png", "INT2_paper_v5_s9903.png", "INT2_paper_v5_s9904.png", "INT2_row_wake.png", "INT2v1_s9026.png", "INT3_her_walk.png", "INT3_photo_stare_v5_s9905.png", "INT3_photo_stare_v5_s9906.png", "INT4_rubbing_v5_s9907.png", "INT4_rubbing_v5_s9908.png", "INT4v2_s9030.png", "INT5_head_bow_v5_s9909.png", "INT5_head_bow_v5_s9910.png", "JD_T01.png", "JD_T03.png", "JD_T04.png", "JD_T11.png", "JD_T12.png", "JD_T13.png", "JD_T14.png", "JD_T21.png", "JD_T22.png", "JD_T23.png", "JD_T24.png", "JD_T25.png", "JD_T26.png", "JD_T28.png", "JD_T29.png", "JD_T30.png", "KF-E05-stele.png", "KF-L.png", "KF01.png", "KF03.png", "KF05.png", "KF06.png", "KF08.png", "KF09.png", "KF10.png", "KF10_walkaway (1).png", "KF10_walkaway.png", "KF12.png", "KF13.png", "KF14.png", "KF15.png", "KF17.png", "KF18.png", "KF1_fire_wake.png", "KF1_s9013.png", "KF1v2_s9015.png", "KF1v3_s9020.png", "KF1v4_s9023.png", "KF23.png", "KF25.png", "KF28.png", "KF2_sweep (1).png", "KF2_sweep.png", "KF2v2_s9015.png", "KF2v3_s9018.png", "KF3_R3_STELE.png", "KF3_stele (1).png", "KF3_stele.png", "KF3v2_s9016.png", "KF3v3_s9018.png", "KF4_crown (1).png", "KF4_crown.png", "KF4v3_s9019.png", "KF5_columns (1).png", "KF5_columns.png", "KF5v3_s9018.png", "KF6_chisel.png", "KF7_hall.png", "KF8_R4_CASE.png", "KF8_case (1).png", "KF8_case.png", "KF9_profile (1).png", "KF9_profile.png", "KF9_profile_tight.png", "KFPB_MP_B-EX1_spool_s143992.png", "KFPB_MP_B-EX2_occl_s204921.png", "KFPB_MP_S1-08_hands_s726816.png", "KFPB_MP_S3-17_feet_s266291.png", "KFPB_MP_S3-21_lookup_s129686.png", "KFPB_MP_S5-31_twoshot_s323825.png", "KFT_glyphs.png", "KN21_r2_s770341.png", "KN_KN01.png", "KN_KN02.png", "KN_KN03.png", "KN_KN04.png", "KN_KN05.png", "KN_KN06.png", "KN_KN07.png", "KN_KN08.png", "KN_KN09.png", "KN_KN10.png", "KN_KN11.png", "KN_KN12.png", "KN_KN13.png", "KN_KN14.png", "KN_KN15.png", "KN_KN16.png", "KN_KN17.png", "KN_KN18 (1).png", "KN_KN18 (2).png", "KN_KN18.png", "KN_KN19.png", "KN_KN20.png", "KN_KN20b.png", "KN_KN21.png", "KN_KN22a.png", "KN_KN22b.png", "KN_KN23.png", "KN_KN24 (1).png", "KN_KN24.png", "KN_KN25.png", "KN_KN28.png", "KN_KN29.png", "KN_KN30.png", "L01_A_hall_wide.png", "L01_B_at_case.png", "L03_A_desk.png", "L03_B_stele.png", "LJ_T01.png", "LJ_T02.png", "LJ_T03.png", "LJ_T04 (1).png", "LJ_T04.png", "LJ_T05.png", "LJ_T06.png", "LJ_T07.png", "LJ_T08.png", "LJ_T10.png", "LJ_T11.png", "LJ_T12.png", "LJ_T13.png", "LJ_T14.png", "LJ_T15.png", "LJ_T16.png", "LJ_T17.png", "LJ_T18.png", "LJ_T19.png", "LJ_T21.png", "LJ_T25.png", "MODERN_M_INT1.png", "MODERN_M_INT5.png", "N01_war_relief.png", "N02_crowd_her.png", "N03_goddess_pass.png", "N04_river_marks.png", "N05_dead_language.png", "N06_poem_light.png", "N07_fire_breath.png", "N10_N_fire_embers_close.png", "N11_N_hand_chisel_close.png", "N12_N_dust_light_hall.png", "N9_N_her_back_glow.png", "NZ-11.png", "NZ-11_B.png", "NZ-12.png", "NZ-12_B.png", "NZ-21.png", "NZ-21_B.png", "NZ-22.png", "NZ-22_B.png", "NZ-31.png", "NZ-31_B.png", "NZ-32.png", "NZ-32_B.png", "NZ-41.png", "NZ-41_B.png", "NZ-42.png", "NZ-42_B.png", "NZ-51.png", "NZ-51_B.png", "NZ-52.png", "NZ-52_B.png", "NZ-53.png", "NZ-53_B.png", "NZ-54.png", "NZ-54_B.png", "NZ-55.png", "NZ-55_B.png", "NZ-56.png", "NZ-56_B.png", "NZ-57.png", "NZ-57_B.png", "NZ-58.png", "NZ-58_B.png", "P1_he_looks_window.png", "P2_she_walks_past.png", "P3_his_hand_on_stone.png", "P4_empty_stele_hall.png", "Q01_A.png", "Q01_B.png", "R01_war_later.png", "R02_she_turns.png", "R03_goddess_dim.png", "R04_river_dry.png", "R05_gold_threads.png", "R06_museum_verse.png", "R06_museum_verse_v5_s9918.png", "S0-02_s20016_s7rB.jpg", "S0-03_s20027_s7rB.jpg", "S0-04_s20039_s7rB.jpg", "S0-05_s20044_s7rB.jpg", "S0-06_s20053_s7rA.png", "S01.png", "S02.png", "S03.png", "S04.png", "S05.png", "S06.png", "S07.png", "S08.png", "S09.png", "S1-07_s21009.png", "S1-09_s20064.png", "S10.png", "S107_R5_plate_S1-07-r5-1_s924075.png", "S11.png", "S12.png", "S13.png", "S14.png", "S15.png", "S16.png", "S17.png", "S18.png", "S19.png", "S1_seedream.png", "S2-10_s20072.png", "S2-11_s20086.png", "S2-12_s21020.png", "S2-13_s21027.png", "S2-14_s20105.png", "S2-15_s20112.png", "S2-16_s20125.png", "S20.png", "S21.png", "S2_SING.png", "S3-18_s20128.png", "S3-19_s20143.png", "S3-19_s979448.png", "S3-20_s20146.png", "S3_SING.png", "S4-22_s20158.png", "S4-23_s20164.png", "S4-24_s21037.png", "S4-24_s361394.png", "S4_SING.png", "S5-25_s20176.png", "S5-26_s20185.png", "S5-26_s20191.png", "S5-26_s20191_s7rB.jpg", "S5-27-shake-s20210.png", "S5-27-shake-s20210_s7rC.png", "S5-27_s20192.png", "S5-27_s20192_clean2.png", "S5-27_s20193.png", "S5-28_s20202.png", "S5-28_s20202_s7rC.png", "S5-28_s20205.png", "S5-29_s21045.png", "S5-30_s20222_s7rB.jpg", "S5-32_s21052.png", "SIL1_babylon_v5_s9922.png", "SIL1_stele_backlit_v4b_s9021.png", "SIL1_stele_backlit_v4b_s9021_s9021.png", "SIL2_ots_crowd_v4_s9018.png", "SIL3_case_rim_v2_s9013_hd.png", "SIL4_crowd_edge_src.png", "SIL4_crowd_edge_v2_s9013_hd.png", "SING1_torch_song_v2_s9013_hd.png", "SING2_firepit_song_s9014_hd.png", "SING3b_morning_song_open_v4_s9019.png", "SONG_01.png", "SONG_01B.png", "SONG_02.png", "SONG_03.png", "T01.png", "T01_B.png", "T02.png", "T02_B.png", "T03.png", "T03_B.png", "T04.png", "T04_B.png", "T05b.png", "T05b_B.png", "T06.png", "T06_B.png", "T07.png", "T07_B.png", "T08.png", "T08_B.png", "T09.png", "T09_B.png", "T10.png", "T10_B.png", "T11.png", "T11_B.png", "T12.png", "T12_B.png", "T13.png", "T13_B.png", "T14.png", "T14_B.png", "T15.png", "T15_B.png", "T16.png", "T16_B.png", "T17.png", "T17_B.png", "T18.png", "T18_B.png", "T19.png", "T19_B.png", "T20.png", "T20_B.png", "T21b.png", "T21b_B.png", "T22b.png", "T22b_B.png", "T23.png", "T23_B.png", "T24.png", "T24_B.png", "T25b.png", "T25b_B.png", "T26.png", "T26_B.png", "T27.png", "T27_B.png", "T28.png", "T28_B.png", "T29.png", "T29_B.png", "T30.png", "T30_B.png", "TOUCH.png", "W10_glass_audience.png", "W1_first_strike.png", "W2_incision_lit.png", "W3_chips_and_hand.png", "W4_slab_torch_sweep.png", "W5_incisions_in_dark.png", "W6_she_at_glass.png", "W7_he_looks_up.png", "W8_gaze_through_glass.png", "W9_she_turns_soft.png", "WIDE.png", "XQ01.png", "XQ02.png", "XQ03 (1).png", "XQ03.png", "XQ04.png", "XQ05.png", "XQ06.png", "XQ07.png", "XQ08.png", "XQ09.png", "XQ09b.png", "XQ10.png", "XQ11.png", "XQ12.png", "XQ13 (1).png", "XQ13.png", "XQ14.png", "XQ15.png", "XQ16.png", "XQ17a.png", "XQ17b.png", "XQ17c.png", "XQ17d.png", "XQ18a.png", "XQ18b.png", "XQ19.png", "XQ20.png", "XQ21.png", "XQ22.png", "XQ23.png", "XQ24.png", "XQ25.png", "XQ26.png", "XQ27.png", "XQ28.png", "XQ29.png", "XQ30.png", "XQ31.png", "XQ32.png", "XQ33.png", "XQ_XQ01.png", "XQ_XQ02 (1).png", "XQ_XQ02 (2).png", "XQ_XQ02.png", "XQ_XQ03.png", "XQ_XQ04.png", "XQ_XQ05 (1).png", "XQ_XQ05.png", "XQ_XQ06.png", "XQ_XQ07 (1).png", "XQ_XQ07.png", "XQ_XQ08.png", "XQ_XQ09.png", "XQ_XQ09b.png", "XQ_XQ10.png", "XQ_XQ11.png", "XQ_XQ12.png", "XQ_XQ13.png", "XQ_XQ14.png", "XQ_XQ15.png", "XQ_XQ16.png", "XQ_XQ17.png", "XQ_XQ18a.png", "XQ_XQ18b.png", "XQ_XQ19.png", "XQ_XQ20.png", "XQ_XQ21.png", "XQ_XQ22.png", "XQ_XQ23.png", "XQ_XQ24.png", "XQ_XQ25.png", "XQ_XQ26 (1).png", "XQ_XQ26.png", "XQ_XQ27.png", "XQ_XQ28.png", "XQ_XQ29.png", "XQ_XQ30 (1).png", "XQ_XQ30.png", "XQ_XQ31.png", "XQ_XQ32.png", "XQ_XQ33.png", "Z01_words_alone.png", "Z03_lights_out.png", "Z04_glyph_remains.png", "anchor-her.png", "anchor-him.png", "anchor_eu.png", "anchor_hk.png", "anchor_hx.png", "anchor_ql.png", "anchor_rx.png", "anchor_sx.png", "anchor_tm.png", "anchor_wm.png", "anchor_yj.png", "stone-B01_A (1).png", "stone-B01_A.png", "stone-B01_B.png", "stone-C01_A.png", "stone-C03_A (1).png", "stone-C03_A.png", "stone-C03_B.png", "stone-C05_A (1).png", "stone-C05_A.png", "stone-C05_B.png", "stone-D05_A (1).png", "stone-D05_A.png", "stone-D05_B.png", "stone-P05_A (1).png", "stone-P05_A.png", "stone-P05_B.png", "stone-P07_A (1).png", "stone-P07_A (2).png", "stone-P07_A (3).png", "stone-P07_A.png", "stone-P07_B (1).png", "stone-P07_B.png", "stone-Q01_A.png", "stone-Q01_B.png", "stone-Q02_A.png", "stone-Q02_B.png", "stone-Q03_A.png", "stone-Q03_B.png", "stone-Q04_A.png", "stone-Q04_B.png", "stone-Q05_A.png", "stone-Q05_B.png", "stone-Q06_A.png", "stone-Q06_B.png", "stone-Q07_A.png", "stone-Q07_B.png", "stone-Q08_A.png", "stone-Q08_B.png", "stone-Q09_A.png", "stone-Q09_B.png", "stone-Q10_A.png", "stone-Q10_B.png", "stone-Q11_A.png", "stone-Q11_B.png", "stone-Q12_A.png", "stone-Q12_B.png", "stone-R2_A (1).png", "stone-R2_A (2).png", "stone-R2_A (3).png", "stone-R2_A.png", "stone-R2_B (1).png", "stone-R2_B.png", "stone-S001_A (1).png", "stone-S001_A (2).png", "stone-S001_A (3).png", "stone-S001_A.png", "stone-S001_B (1).png", "stone-S001_B (2).png", "stone-S001_B (3).png", "stone-S001_B.png", "stone-S003_A (1).png", "stone-S003_A.png", "stone-S003_B.png", "stone-S004_A (1).png", "stone-S004_A (2).png", "stone-S004_A (3).png", "stone-S004_A (4).png", "stone-S004_A (5).png", "stone-S004_A.png", "stone-S004_B (1).png", "stone-S004_B.png", "stone-S005_A (1).png", "stone-S005_A (2).png", "stone-S005_A (3).png", "stone-S005_A (4).png", "stone-S005_A (5).png", "stone-S005_A.png", "stone-S005_B (1).png", "stone-S005_B.png", "stone-S006_A (1).png", "stone-S006_A (2).png", "stone-S006_A.png", "stone-S006_B.png", "stone-S008_A (1).png", "stone-S008_A (2).png", "stone-S008_A.png", "stone-S008_B (1).png", "stone-S008_B.png", "stone-S009_A (1).png", "stone-S009_A (2).png", "stone-S009_A (3).png", "stone-S009_A.png", "stone-S009_B (1).png", "stone-S009_B.png", "stone-S011_A (1).png", "stone-S011_A.png", "stone-S011_B.png", "stone-S012_A (1).png", "stone-S012_A.png", "stone-S012_B.png", "stone-S013_A (1).png", "stone-S013_A.png", "stone-S013_B.png", "stone-S014_A (1).png", "stone-S014_A (2).png", "stone-S014_A.png", "stone-S015_A (1).png", "stone-S015_A (2).png", "stone-S015_A (3).png", "stone-S015_A (4).png", "stone-S015_A (5).png", "stone-S015_A.png", "stone-S015_B (1).png", "stone-S015_B (2).png", "stone-S015_B.png", "stone-S016_A (1).png", "stone-S016_A.png", "stone-S016_B.png", "stone-S017_A (1).png", "stone-S017_A (2).png", "stone-S017_A (3).png", "stone-S017_A.png", "stone-S017_B (1).png", "stone-S017_B.png", "stone-S019_A (1).png", "stone-S019_A (2).png", "stone-S019_A (3).png", "stone-S019_A.png", "stone-S019_B.png", "stone-S020_A (1).png", "stone-S020_A (2).png", "stone-S020_A (3).png", "stone-S020_A (4).png", "stone-S020_A (5).png", "stone-S020_A.png", "stone-S020_B (1).png", "stone-S020_B.png", "stone-S021_A (1).png", "stone-S021_A.png", "stone-S021_B.png", "stone-S022_A (1).png", "stone-S022_A (2).png", "stone-S022_A.png", "stone-S022_B.png", "stone-S023_A.png", "stone-S023_B.png", "stone-S046_A (1).png", "stone-S046_A.png", "stone-S046_B.png", "stone-S047_A (1).png", "stone-S047_A (2).png", "stone-S047_A (3).png", "stone-S047_A (4).png", "stone-S047_A.png", "stone-S047_B.png", "stone-S049_A (1).png", "stone-S049_A (2).png", "stone-S049_A (3).png", "stone-S049_A.png", "stone-S049_B (1).png", "stone-S049_B.png", "stone-S055_A (1).png", "stone-S055_A.png", "stone-S055_B.png", "b18_chef.png", "b18_gardener.png", "b18_keeper.png", "b18_librarian.png", "b18_patisserie.png", "bld-repair-01-p55-x96-s42-q56.png", "c2119_S5-26_s20185_s7rC.png", "c2119_S5-26_s20191_s7rC.png", "c2119_S5-27_s20192_s7rC.png", "c2119_S5-27_s20193_s7rC.png", "c2119_S5-28_s20202_s7rC.png", "c2119_S5-28_s20205_s7rC.png", "c2122_S5-26_s20185_s7rC.png", "c2122_S5-26_s20191_s7rC.png", "c2122_S5-27_s20192_s7rC.png", "c2122_S5-27_s20193_s7rC.png", "c2122_S5-28_s20202_s7rC.png", "c2122_S5-28_s20205_s7rC.png", "c2153_s318_cont_last.png", "c2552_a13_src.png", "cast_mv0002-longjuanfeng_HER.png", "cast_mv0002-longjuanfeng_HIM.png", "example.png", "gap7_D03b_direct_gaze.png", "gap7_E01c_first_line.png", "gap7_INT1_desk_breath.png", "gap7_INT2_paper_fight.png", "gap7_INT3_photo_stare.png", "gap7_INT4_rubbing_glow.png", "gap7_INT5_head_bow.png", "i2i_test_optimus.png", "jay_writing_t7.0.png", "jayredo_00001_.png", "jayredo_00002_.png", "jayredo_00003_.png", "jayredo_00004_.png", "jayredo_00006_.png", "jayredo_00007_.png", "jayredo_00008_.png", "jayredo_00010_.png", "jayredo_00011_.png", "jayredo_00013_.png", "jayredo_00014_.png", "kf1_carve.png", "kf2_strata.png", "kf3_unearth.png", "kf4_palms.png", "loc-babylon-chamber-v1.png", "loc-cuneiform-wall-v3.jpg", "loc-museum-hall-v2.jpg", "loc-museum-hall-v2.png", "loc-museum-hall-v2b.png", "loc-relief-interior-v2.jpg", "loc-river-night-v1.jpg", "loc-scribe-desk-v2.png", "loc-scribe-desk-v3.jpg", "loc-scribe-shed-v2.jpg", "ops_draft_g02_era_board_2000s_r4d2.png", "ops_draft_g02_menu_visual_hammer_v1_s20260919.png", "ops_draft_g02_stage_icon_screw.png", "ops_draft_g02_stage_icon_screw_r4c2.png", "ops_draft_g03_catmelon_hero_v2.png", "ops_draft_g12_stylegate_dog_v5r3.png", "ops_draft_rv_b01_t4.png", "ops_draft_rv_r01_t5b.png", "ops_edge_board_grid.png", "ops_edge_brick_phone.png", "ops_edge_draft_g02_stage_icon_screw.png", "ops_edge_era_counter.png", "ops_edge_iconrow_ref.png", "ops_edge_screw_icon.png", "ops_edge_snap_ref.png", "ops_eraser_ref.png", "ops_ops_edge_board_grid.png", "ops_ops_edge_brick_phone.png", "ops_ops_edge_draft_g02_stage_icon_screw.png", "ops_ops_edge_era_counter.png", "ops_ops_edge_iconrow_ref.png", "ops_ops_edge_screw_icon.png", "ops_ops_edge_snap_ref.png", "ops_sp_b10_cartridge.jpg", "ops_sp_b10_cph4dome.jpg", "ops_sp_b10_donut.jpg", "ops_sp_b10_enginehall.jpg", "ops_sp_b10_monolith.jpg", "ops_sp_b12_apartment30.jpg", "ops_sp_b12_bakery30.jpg", "ops_sp_b12_clinic30.jpg", "ops_sp_b12_flower30.jpg", "ops_sp_b12_grocery30.jpg", "ops_sp_b12_hq30.jpg", "ops_sp_b2_cloud_chef.jpg", "ops_sp_b2_cloud_gardener.jpg", "ops_sp_b2_cloud_keeper.jpg", "ops_sp_b2_cloud_librarian.jpg", "ops_sp_b2_cloud_patisserie.jpg", "ops_sp_b7_hq_tower.jpg", "prop-brush-v2.jpg", "prop-chisel-v4.jpg", "prop-fire-bowl-v3.jpg", "prop-glass-case-v2.jpg", "prop-goddess-statue-v3.jpg", "prop-oil-lamp-v1.jpg", "prop-stele-face-v1.jpg", "prop-tablet-clay-v4.jpg", "props-01.png", "pulid-ref-face.png", "pulid_her_ref.png", "ref_close_1.jpg", "ref_main_9.jpg", "ref_mv_91.jpg", "rife_a.png", "rife_b.png", "rs_B01_weary_s9618.png", "rs_C01_carver_face_s9612.png", "rs_D01_carver_words_s9623.png", "rs_E01c_first_line_s9600.png", "rs_SIL2_ots_crowd_v4_s9018_s9604.png", "rs_SING1_torch_song_v2_s9013_s9608.png", "shop-repair-canny.png", "shop-repair-p55-x96.albedo.png", "silicon_ref2_energy.png", "silicon_ref2_kiosk.png", "silicon_ref2_repair.png", "silicon_ref_energy.png", "silicon_ref_kiosk.png", "silicon_ref_repair.png", "smoke_frame_v045.png", "v11_DUST_AFTER_s2.png", "v11_HER_ENTER_s1.png", "v11_WINDOW_PROFILE_FIX_s1.png", "v11_WINDOW_PROFILE_s2.png", "v12_GAZE_HER_s1.png", "v12_GAZE_HIM_s1.png", "v12_SING1_s1.png", "v12_SING2_s1.png", "v12_SING3_s1.png", "v12_SING4_s1.png", "v12_TOUCH_HAND_s1.png", "v12_WIDE_MUSEUM_s1.png", "xq-X01_A.png", "xq-X01_B.png", "xq-X02_A.png", "xq-X02_B.png", "xq-X03_A.png", "xq-X03_B.png", "xq-X04_A.png", "xq-X04_B.png", "xq-X05_A.png", "xq-X05_B.png", "xq-X06_A.png", "xq-X06_B.png"], {"image_upload": true}]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE'), ('MASK', 'MASK')]
+
+### SaveImage
+  display_name: Save Image
+  REQUIRED:
+    images : ["IMAGE", {"tooltip": "The images to save."}]
+    filename_prefix : ["STRING", {"default": "ComfyUI", "tooltip": "The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes."}]
+  OPTIONAL:
+  OUTPUTS: [('images', 'IMAGE')]
+
+### PreviewImage
+  display_name: Preview Image
+  REQUIRED:
+    images : ["IMAGE"]
+  OPTIONAL:
+  OUTPUTS: [('images', 'IMAGE')]
+
+### EmptyLatentImage
+  display_name: Empty Latent Image
+  REQUIRED:
+    width : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 8, "tooltip": "The width of the latent images in pixels."}]
+    height : ["INT", {"default": 1024, "min": 16, "max": 16384, "step": 8, "tooltip": "The height of the latent images in pixels."}]
+    batch_size : ["INT", {"default": 1, "min": 1, "max": 4096, "tooltip": "The number of latent images in the batch."}]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### VAEDecode
+  display_name: VAE Decode
+  REQUIRED:
+    samples : ["LATENT", {"tooltip": "The latent to be decoded."}]
+    vae : ["VAE", {"tooltip": "The VAE model used for decoding the latent."}]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### VAEEncode
+  display_name: VAE Encode
+  REQUIRED:
+    pixels : ["IMAGE"]
+    vae : ["VAE"]
+  OPTIONAL:
+  OUTPUTS: [('LATENT', 'LATENT')]
+
+### ImageInvert
+  display_name: Invert Image Colors
+  REQUIRED:
+    image : ["IMAGE"]
+  OPTIONAL:
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### ImageCompositeMasked
+  display_name: Image Composite Masked
+  REQUIRED:
+    destination : ["IMAGE", {}]
+    source : ["IMAGE", {}]
+    x : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+    y : ["INT", {"default": 0, "min": 0, "max": 16384, "step": 1}]
+    resize_source : ["BOOLEAN", {"default": false}]
+  OPTIONAL:
+    mask : ["MASK", {}]
+  OUTPUTS: [('IMAGE', 'IMAGE')]
+
+### WeightScheduleConvert
+  display_name: Weight Schedule Convert
+  REQUIRED:
+    input_values : ["FLOAT", {"default": 0.0, "forceInput": true}]
+    output_type : [["match_input", "list", "pandas series", "tensor"], {"default": "list"}]
+    invert : ["BOOLEAN", {"default": false}]
+    repeat : ["INT", {"default": 1, "min": 1, "max": 255, "step": 1}]
+  OPTIONAL:
+    remap_to_frames : ["INT", {"default": 0}]
+    interpolation_curve : ["FLOAT", {"forceInput": true}]
+    remap_values : ["BOOLEAN", {"default": false}]
+    remap_min : ["FLOAT", {"default": 0.0, "min": -100000, "max": 100000.0, "step": 0.01}]
+    remap_max : ["FLOAT", {"default": 1.0, "min": -100000, "max": 100000.0, "step": 0.01}]
+  OUTPUTS: [('FLOAT', 'FLOAT'), ('STRING', 'STRING'), ('INT', 'INT')]
+
+### WeightScheduleExtend
+  display_name: Weight Schedule Extend
+  REQUIRED:
+    input_values_1 : ["FLOAT", {"default": 0.0, "forceInput": true}]
+    input_values_2 : ["FLOAT", {"default": 0.0, "forceInput": true}]
+    output_type : [["match_input", "list", "pandas series", "tensor"], {"default": "match_input"}]
+  OPTIONAL:
+  OUTPUTS: [('FLOAT', 'FLOAT')]

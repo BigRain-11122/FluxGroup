@@ -1,0 +1,138 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "a1-a10-evidence",
+  "title": "D16 A1–A10 证据探针",
+  "generatedAt": "2026-12-05T16:55:13.305Z",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_ASSESSED": 0,
+    "MISSING": 10
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "title": "包自检退出码 0",
+      "status": "MISSING",
+      "note": "build/win64/FluxStreet.exe 不存在，无法取 selftest rc",
+      "evidence": {
+        "checked": [
+          "silicon-earth/world/ugc/build/win64/FluxStreet.exe"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "title": "只有一份真人存档",
+      "status": "MISSING",
+      "note": "Windows 包与存档清单均不存在；module data 里的 day-573 数据不是真人存档",
+      "evidence": {
+        "checked": [
+          "silicon-earth/world/ugc/build/win64/saves",
+          "receipts/accept-first-street.json"
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "title": "外部工坊入口关闭",
+      "status": "MISSING",
+      "note": "无 build/win64 配置与 meta.json.saveCount，workshop.enabled=false 只能见诸文档，无法机检",
+      "evidence": {
+        "checked": [
+          "silicon-earth/world/ugc/build/win64/meta.json",
+          "receipts/accept-first-street.json"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "title": "随包内容 ≥2 件可用",
+      "status": "MISSING",
+      "note": "examples/pkg 不存在；samples/first-street 与 samples/repair-shop 是 art-sample，不是 flux.ugc-package/1",
+      "evidence": {
+        "checked": [
+          "silicon-earth/world/ugc/examples/pkg"
+        ],
+        "presentButNotEquivalent": [
+          "samples/first-street/sample.json",
+          "samples/repair-shop/assets.json"
+        ]
+      }
+    },
+    {
+      "id": "A5",
+      "title": "同一存档三次进入 + 三次回访",
+      "status": "MISSING",
+      "note": "缺会话脚本 tools/session.mjs、脚本输入与回执；module events.jsonl 是日流，不是三进三出会话记录",
+      "evidence": {
+        "checked": [
+          "silicon-earth/world/ugc/tools/session.mjs",
+          "scripts/three-visits.json",
+          "receipts/accept-first-street.json"
+        ]
+      }
+    },
+    {
+      "id": "A6",
+      "title": "三次分别体验 live / operate / create",
+      "status": "MISSING",
+      "note": "无会话回执与模式标记；events.jsonl 无 live/operate/create 字段",
+      "evidence": {
+        "checked": [
+          "../../silicon-earth/modules/m-w2-clock/data/events.jsonl",
+          "receipts/accept-first-street.json"
+        ]
+      }
+    },
+    {
+      "id": "A7",
+      "title": "离线 world.tick 至少一批且与墙钟差对得上",
+      "status": "MISSING",
+      "note": "events.jsonl 不存在",
+      "evidence": {
+        "checked": [
+          "../../silicon-earth/modules/m-w2-clock/data/events.jsonl"
+        ]
+      }
+    },
+    {
+      "id": "A8",
+      "title": "≥1 名居民自主处置且 reason.chain 可追溯",
+      "status": "MISSING",
+      "note": "居民数据缺失",
+      "evidence": {
+        "checked": [
+          "../../silicon-earth/modules/m-p1-resident/data/people.json",
+          "../../silicon-earth/modules/m-p1-resident/data/memory.json"
+        ]
+      }
+    },
+    {
+      "id": "A9",
+      "title": "≥1 件作品走完需求→试用→回馈，另 ≥1 个拒绝样本带 reason",
+      "status": "MISSING",
+      "note": "无 works.json、无 adoption 回执、无 refused 样本；契约 schema 在盘但无运行时数据",
+      "evidence": {
+        "checked": [
+          "works.json",
+          "contracts/adoption.schema.json",
+          "receipts/accept-first-street.json"
+        ]
+      }
+    },
+    {
+      "id": "A10",
+      "title": "plan.json{who,next,why} 由世界状态派生",
+      "status": "MISSING",
+      "note": "无第三次进入点的 plan.json 与派生来源记录",
+      "evidence": {
+        "checked": [
+          "../../silicon-earth/PLAN.json",
+          "plan.json",
+          "receipts/plan.json"
+        ]
+      }
+    }
+  ]
+}

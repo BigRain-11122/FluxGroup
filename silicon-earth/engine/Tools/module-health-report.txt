@@ -1,0 +1,13 @@
+== UNITY 模块 ==
+  SiliconToon     hasCs=True asmdef=False tests=True
+  SiliconWeather  hasCs=True asmdef=True tests=True
+  RegionView      hasCs=True asmdef=True tests=True
+  UGC             hasCs=True asmdef=True tests=True
+== WORLD 模块 ==
+  m-w4-history   py=3 tests=True
+== 硬缺口 1 / 软提示 3 ==
+  HARD unity:no_asmdef:SiliconToon
+  NOTE world:no_tests:m-a1-tile
+  NOTE world:no_tests:m-a4-engine
+  NOTE world:no_tests:m-f5-onboard
+VERDICT=FAIL

@@ -1,0 +1,30 @@
+{
+  "phase": "D-final",
+  "mode": "static+structure",
+  "time": "2026-12-08",
+  "criteria": [
+    "THIRD-PARTY-NOTICES.md",
+    "phaseA copyright closed",
+    "phase0 static closed",
+    "phaseC migration closed",
+    "SW2 watershader at formal path",
+    "COZY core at formal path",
+    "CozySiliconBridge.cs",
+    "SiliconEarthSceneBuilder.cs",
+    "SiliconClosureRunner.cs",
+    "FULL-MIGRATION-PLAN.md"
+  ],
+  "runs": [
+    { "run": 1, "pass": 10, "fail": 0, "verdict": "PASS" },
+    { "run": 2, "pass": 10, "fail": 0, "verdict": "PASS" },
+    { "run": 3, "pass": 10, "fail": 0, "verdict": "PASS" }
+  ],
+  "verdict": "PASS",
+  "streak": 3,
+  "closed": true,
+  "remaining": [
+    "Editor-side ShaderUtil真验 (Tools/Closure/Run Phase 0 x3)",
+    "Runtime scene validation after Build Main Scene x3",
+    "Phase E performance baseline x3 per resolution"
+  ]
+}

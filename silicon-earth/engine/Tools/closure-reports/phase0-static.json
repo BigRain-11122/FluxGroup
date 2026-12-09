@@ -1,0 +1,22 @@
+{
+  "phase": "0",
+  "mode": "static",
+  "criteria": [
+    "roslyn_no_CS1xxx",
+    "m_ActiveColorSpace:1",
+    "m_CurrentQuality:3",
+    "Standalone:3",
+    "m_MSAA:2",
+    "water_rawWS_fix",
+    "sky_cloudcover_present"
+  ],
+  "runs": [
+    { "run": 1, "time": "2026-12-08", "syntax": "PASS", "color": "PASS", "quality": "PASS", "msaa": "PASS", "waterRaw": "PASS", "skyCloud": "PASS", "verdict": "PASS" },
+    { "run": 2, "time": "2026-12-08", "syntax": "PASS", "color": "PASS", "quality": "PASS", "msaa": "PASS", "waterRaw": "PASS", "skyCloud": "PASS", "verdict": "PASS" },
+    { "run": 3, "time": "2026-12-08", "syntax": "PASS", "color": "PASS", "quality": "PASS", "msaa": "PASS", "waterRaw": "PASS", "skyCloud": "PASS", "verdict": "PASS" }
+  ],
+  "verdict": "PASS",
+  "streak": 3,
+  "closed": true,
+  "note": "静态闭环完成；运行时闭环需编辑器内 Tools/Closure/Run Phase 0 连续 3 次。"
+}

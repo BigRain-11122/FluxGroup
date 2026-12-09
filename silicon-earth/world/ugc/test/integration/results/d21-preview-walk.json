@@ -1,0 +1,116 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d21-preview-walk",
+  "title": "D21 ③预览与试走（数据层）",
+  "generatedAt": "2026-12-05T17:54:18.221Z",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_ASSESSED": 1,
+    "MISSING": 0
+  },
+  "checks": [
+    {
+      "id": "D21-3a",
+      "title": "试走：路起点 → 门 → 雨棚下方全程可通行",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "toDoor": {
+          "ok": true,
+          "steps": 60,
+          "visited": 6877
+        },
+        "underAwning": {
+          "ok": true,
+          "steps": 3,
+          "visited": 28
+        }
+      }
+    },
+    {
+      "id": "D21-3b",
+      "title": "门与雨棚锚点同 x/z，雨棚高于门洞净高",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "doorMm": {
+          "x": 51000,
+          "y": 150,
+          "z": 15000
+        },
+        "awningMm": {
+          "x": 51000,
+          "y": 2750,
+          "z": 15000
+        },
+        "requiredAwningYmm": 2350
+      }
+    },
+    {
+      "id": "D21-3c",
+      "title": "雨棚上方占用、下方通行：install/solid 在 walkable 层之上",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "walkTopM": 2.6,
+        "solidBottomM": 2.6,
+        "installBottomM": 2.6,
+        "clearanceTopM": 2.2,
+        "requiredDoorHeightM": 2.2
+      }
+    },
+    {
+      "id": "D21-3d",
+      "title": "堵住维修台净空可被定位：测试货架与 clearance 相交",
+      "status": "PASS",
+      "note": "相交给出可定位 blocker；能力是否真的禁用需运行时结算",
+      "evidence": {
+        "shelf": [
+          7,
+          0,
+          -1.4,
+          7.9,
+          1.6,
+          -0.6
+        ],
+        "clearance": [
+          [
+            7,
+            0,
+            -2,
+            8.9,
+            1.8,
+            -0.5
+          ]
+        ],
+        "overlappingBoxes": [
+          [
+            7,
+            0,
+            -2,
+            8.9,
+            1.8,
+            -0.5
+          ]
+        ],
+        "capability": {
+          "id": "service.repair",
+          "requires": {
+            "role": "resident",
+            "capacity": 1,
+            "clearanceSlot": 0
+          },
+          "enabledByDefault": true
+        }
+      }
+    },
+    {
+      "id": "D21-3e",
+      "title": "团结实机试走与截图：穿雨棚进店、换门面仍可用、堵台定位",
+      "status": "NOT_ASSESSED",
+      "note": "无引擎运行时、无角色控制器、无实机录像；本入口只证明数据层具备可走性与净空判据",
+      "evidence": null
+    }
+  ]
+}

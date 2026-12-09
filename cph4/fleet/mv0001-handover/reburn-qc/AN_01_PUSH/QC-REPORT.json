@@ -1,0 +1,45 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\v2-reburn\\AN_01_PUSH.mp4",
+ "probe": {
+  "dur": 4.458333,
+  "size": 1889235,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 4.458,
+   "target": 4.458,
+   "n": 107,
+   "yavg": 60.34,
+   "yavg_min": 58.34,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 5.882,
+   "sharp": 450.87,
+   "rb": 46.79,
+   "cx": 0.529,
+   "cy": 0.643,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 4.458
+  }
+ ]
+}

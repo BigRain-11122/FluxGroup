@@ -1,0 +1,12 @@
+{
+  "note": "硅基世界参考/商业资产锁（不入干净工程 git）。SHA256 待资产落盘到 reference_root 后回填。",
+  "reference_root": "D:\\FluxGroup-store\\reference-assets\\silicon-earth",
+  "policy": "仅 development/staging 挂载(junction 或本地包)；release 构建排除；商业资产不得进干净仓 git。",
+  "assets": [
+    {"name":"POLYGON","files":137744,"size_mb":4152.1,"license":"commercial(Synty)","to":"POLYGON"},
+    {"name":"COZY","files":1852,"size_mb":512.8,"license":"commercial(Distant Lands)","to":"COZY"},
+    {"name":"StylizedWater2","files":491,"size_mb":88.2,"license":"commercial(Staggart)","to":"StylizedWater2"},
+    {"name":"MK-Toon","files":134,"size_mb":1.3,"license":"commercial","to":"MK-Toon"},
+    {"name":"VoxelForge","files":96,"size_mb":27.1,"license":"legacy(已停)","to":"_archive-voxel"}
+  ]
+}

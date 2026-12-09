@@ -1,0 +1,132 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d20-walk-loadorder",
+  "title": "D20 ③通行 ④加载顺序/重开存档",
+  "generatedAt": "2026-12-05T17:54:17.823Z",
+  "counts": {
+    "PASS": 6,
+    "FAIL": 0,
+    "NOT_ASSESSED": 1,
+    "MISSING": 0
+  },
+  "checks": [
+    {
+      "id": "D20-3a",
+      "title": "0.5m 格 BFS：路起点 → 店门可达",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "from": [
+          30,
+          24
+        ],
+        "to": [
+          51,
+          15
+        ],
+        "ok": true,
+        "steps": 60,
+        "visited": 6877
+      }
+    },
+    {
+      "id": "D20-3b",
+      "title": "店门 → 雨棚下方航点可达（雨棚下方可走）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "from": [
+          51,
+          15
+        ],
+        "to": [
+          51,
+          16.25
+        ],
+        "ok": true,
+        "steps": 3,
+        "visited": 28
+      }
+    },
+    {
+      "id": "D20-3c",
+      "title": "建筑实体不可走、门洞可走：通行掩码按占用分层",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "blockedCellsInsideFootprint": 860,
+        "walkableDoorCells": 2,
+        "doorMm": {
+          "x": 51000,
+          "y": 150,
+          "z": 15000
+        }
+      }
+    },
+    {
+      "id": "D20-4a",
+      "title": "换三种读盘顺序：规范坐标序结构摘要恒定",
+      "status": "PASS",
+      "note": "读盘顺序可变；摘要按块坐标规范化，避免把序列化顺序当作世界状态",
+      "evidence": {
+        "orderHashes": [
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ],
+        "expected": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+        "orderSizes": [
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "id": "D20-4b",
+      "title": "存档重开等价：JSON 往返后结构摘要不变",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "reopenedHash": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+        "expected": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+      }
+    },
+    {
+      "id": "D20-4c",
+      "title": "整笔撤销/重做逐笔回到历史状态（4 笔 × 5 态）",
+      "status": "PASS",
+      "note": "仅验证数据层笔画补丁；不是引擎内撤销栈",
+      "evidence": {
+        "expected": [
+          "sha256:428b60fd28d1f5284cda22f66efe7d67135b914fd2c03875c384409a60f05595",
+          "sha256:546c342d3b113d93d99206202d58a822bec2955da7fe48af4b6561ca6e28bd53",
+          "sha256:3d36163d4bc0fe3855e3a37159f6e50545f84ac33ae8864876d44b0515938610",
+          "sha256:f8f144457c64c2762b7ed1ad1b2570f43d8d31ee5d3f63d73cf2b42794e56572",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ],
+        "undo": [
+          "sha256:428b60fd28d1f5284cda22f66efe7d67135b914fd2c03875c384409a60f05595",
+          "sha256:546c342d3b113d93d99206202d58a822bec2955da7fe48af4b6561ca6e28bd53",
+          "sha256:3d36163d4bc0fe3855e3a37159f6e50545f84ac33ae8864876d44b0515938610",
+          "sha256:f8f144457c64c2762b7ed1ad1b2570f43d8d31ee5d3f63d73cf2b42794e56572",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ],
+        "redo": [
+          "sha256:428b60fd28d1f5284cda22f66efe7d67135b914fd2c03875c384409a60f05595",
+          "sha256:546c342d3b113d93d99206202d58a822bec2955da7fe48af4b6561ca6e28bd53",
+          "sha256:3d36163d4bc0fe3855e3a37159f6e50545f84ac33ae8864876d44b0515938610",
+          "sha256:f8f144457c64c2762b7ed1ad1b2570f43d8d31ee5d3f63d73cf2b42794e56572",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ]
+      }
+    },
+    {
+      "id": "D20-4d",
+      "title": "团结里换分块加载顺序 / 真正重开存档再走一遍",
+      "status": "NOT_ASSESSED",
+      "note": "无引擎运行时与存档文件；Node 摘要等价不能替代实机重开与截图",
+      "evidence": null
+    }
+  ]
+}

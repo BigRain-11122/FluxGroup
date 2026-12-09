@@ -1,0 +1,19 @@
+{
+  "phase": "NIGHT-CLOSURE-20261209",
+  "time": "2026-12-09 01:29 +08:00",
+  "mode": "batchmode-editor+runtime-e2e x3 + gates",
+  "batchmode": {
+    "runs": 4,
+    "all_csErrors": 0,
+    "all_shaderErrors": 0,
+    "all_passRuns": 3,
+    "verdict": "PASS",
+    "logs": ["Logs/closure-20261209-final2.log", "Logs/closure-20261209-run3.log", "Logs/closure-20261209-run4.log"],
+    "note": "first run after adding SiPerfSampler.cs showed CS0246 (new-file import false-red); cleared on 2nd run per known Tuanjie behavior"
+  },
+  "copyright_gate": {"verdict": "PASS", "own": 33, "third": 293, "marker_hits": 0, "missing_header": 0, "dup_windows": 0},
+  "release_gate": {"verdict": "EXPECTED_FAIL_IN_DEV", "reason": "POLYGON/MISC-060/GUI still mounted; owned by external session; release-project isolation prepared", "exit": 2},
+  "visual_capture": {"shots": 11, "written": 11, "md5_unique": 10, "allowed_duplicate": "dawn/dusk (solar elevation ~0)", "verdict": "PASS", "bugfixes": 3},
+  "verdict": "PASS",
+  "note": "3 core gates green (batchmode+copyright+visual); release gate deferred to isolated release project per RELEASE-EXCLUSION-ANALYSIS.md"
+}

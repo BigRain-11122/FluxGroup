@@ -1,0 +1,97 @@
+{
+ "shot": "stone-S021",
+ "film": "stone",
+ "test": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-S021_480.mp4",
+  "clip_mtime": 1796352327.3737986,
+  "strip": "media/mv-album-001-jay/review/stone/stone-S021-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-S021_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 1405879,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.169,
+     "contrast": 0.153,
+     "warmth": 0.056
+    },
+    {
+     "luma": 0.174,
+     "contrast": 0.19,
+     "warmth": 0.055
+    },
+    {
+     "luma": 0.15,
+     "contrast": 0.114,
+     "warmth": 0.052
+    }
+   ],
+   "warmth_mid": 0.055,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 10:45:48",
+  "verdict": null
+ },
+ "scene": "sc03-river",
+ "lyric": "思念像底格里斯河般的漫延",
+ "final": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-S021_768.mp4",
+  "clip_mtime": 1796354268.2274337,
+  "strip": "media/mv-album-001-jay/review/stone/stone-S021-final-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-S021_768.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 4851032,
+   "w": 1344,
+   "h": 768,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.137,
+     "contrast": 0.162,
+     "warmth": 0.07
+    },
+    {
+     "luma": 0.158,
+     "contrast": 0.175,
+     "warmth": 0.087
+    },
+    {
+     "luma": 0.154,
+     "contrast": 0.175,
+     "warmth": 0.087
+    }
+   ],
+   "warmth_mid": 0.087,
+   "ok": true
+  },
+  "round": 0,
+  "built_at": "2026-12-04 11:19:12",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director-reuse",
+   "at": "2026-12-04 11:19:12",
+   "round": 0,
+   "fails": [],
+   "note": "复用 v3 成片片段 v3-burn/clips/B2v3_N_river_night.mp4（导演席目检：内容对位、时长够槽）"
+  }
+ }
+}

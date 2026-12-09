@@ -1,0 +1,16 @@
+{
+  "schema": "flux.local-quality-eval/1",
+  "round": "v1",
+  "pipeline": "DepthAnythingV2 + ControlNet union + two-stage hires + tiled VAE",
+  "verdict": "ALL_REJECTED",
+  "reason": "Depth control from voxel beauty references produced flat elevations, wall panels, signage poles and prop-like fragments instead of isolated 55/25 building exteriors. Two-stage hires amplified flatness. No candidate passed the rubric's composition and future-tech gates.",
+  "candidates": [
+    {"id":"LQ-DS-REPAIR","score":{"composition":2,"future_tech":3,"wasteland":2,"clean":4,"brushwork":2,"mood":2},"average":2.5,"verdict":"REJECT","reason":"flat interior wall, not isolated building"},
+    {"id":"LQ-DS-KIOSK","score":{"composition":2,"future_tech":3,"wasteland":1,"clean":4,"brushwork":2,"mood":2},"average":2.3,"verdict":"REJECT","reason":"signage pole, not building"},
+    {"id":"LQ-DS-ENERGY","score":{"composition":3,"future_tech":3,"wasteland":2,"clean":3,"brushwork":2,"mood":2},"average":2.5,"verdict":"REJECT","reason":"flat industrial facade"},
+    {"id":"LQ-SDXL-REPAIR","score":{"composition":2,"future_tech":2,"wasteland":1,"clean":4,"brushwork":2,"mood":2},"average":2.2,"verdict":"REJECT","reason":"flat wall panel"},
+    {"id":"LQ-SDXL-KIOSK","score":{"composition":2,"future_tech":2,"wasteland":1,"clean":4,"brushwork":2,"mood":2},"average":2.2,"verdict":"REJECT","reason":"flat wall panel"},
+    {"id":"LQ-SDXL-ENERGY","score":{"composition":3,"future_tech":3,"wasteland":2,"clean":3,"brushwork":2,"mood":2},"average":2.5,"verdict":"REJECT","reason":"fragment, not isolated building"}
+  ],
+  "action": "Switch to Canny + img2img low-denoise using already-good cloud candidates as composition references; keep two-stage hires and tiled VAE."
+}

@@ -1,0 +1,32 @@
+{
+ "cloud": {
+  "file": "K:\\Fluxgroup\\FluxGroup\\world\\ugc\\CONCEPT\\LOCAL-QUALITY\\compare\\CLOUD-seedpro-repair.png",
+  "size": [
+   1024,
+   1024
+  ],
+  "mean_sat": 32.99,
+  "sampled_colors": 245,
+  "warm_orange_ratio": 0.009,
+  "teal_green_ratio": 0.708,
+  "cream_ratio": 0.015,
+  "dark_ratio": 0.0884,
+  "center_edge": 5.11,
+  "transparent_ratio": 0.621
+ },
+ "local": {
+  "file": "D:\\ComfyUI\\ComfyUI\\output\\CMP-LOCAL-SEEDPRO-prompt_00001_.png",
+  "size": [
+   2048,
+   2048
+  ],
+  "mean_sat": 33.76,
+  "sampled_colors": 14673,
+  "warm_orange_ratio": 0.008,
+  "teal_green_ratio": 0.841,
+  "cream_ratio": 0.658,
+  "dark_ratio": 0.0338,
+  "center_edge": 6.32,
+  "transparent_ratio": 0.0
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "flux.replay-receipt/1",
+  "status": "candidate",
+  "accepted": false,
+  "notAuthoritative": true,
+  "tool": "world-run",
+  "source": {
+    "kind": "real-snapshot",
+    "asOfDay": 573,
+    "seq": 573,
+    "day685": "ABSENT: not reconstructed, not asserted",
+    "files": {
+      "time": {
+        "path": "silicon-earth/modules/m-w2-clock/data/time.json",
+        "sha256": "sha256:bec5ae07e478ea7f57020e196cec9548bf39edb8b42e5f7565f9c34f5b040a90"
+      },
+      "events": {
+        "path": "silicon-earth/modules/m-w2-clock/data/events.jsonl",
+        "sha256": "sha256:8a96137479ab747675f330cd22e73f2f3145adf4966f00ba81f08a22b9b5f2ae",
+        "lines": 573
+      },
+      "state": {
+        "path": "silicon-earth/modules/m-w3-settle/data/state.json",
+        "sha256": "sha256:182a62ba9aef68e26c2cde6a98035e00526c20c7260bd78d9bcc9cf9d9cb8c3a"
+      }
+    }
+  },
+  "run": {
+    "days": 30,
+    "seed": 7,
+    "fromDay": 544,
+    "toDay": 573,
+    "seedNote": "seed is a deterministic run tag only; no PRNG is used"
+  },
+  "replayDigest": "sha256:ee39de0ccbebc75730c8a3858d43c2496df58209c06f99471cbf863860f26f79",
+  "runs": [
+    {
+      "path": "silicon-earth/world/ugc/media/w2-adoption/candidates/world-run/replay-a.json",
+      "sha256": "sha256:437154ec98a3d2cb8e1b1a810232a6e059e8458dc396bad65c52517c7cb85986"
+    },
+    {
+      "path": "silicon-earth/world/ugc/media/w2-adoption/candidates/world-run/replay-b.json",
+      "sha256": "sha256:437154ec98a3d2cb8e1b1a810232a6e059e8458dc396bad65c52517c7cb85986"
+    }
+  ],
+  "byteIdentical": true,
+  "note": "Derived from real day573 snapshot; two in-process passes byte-identical. Not an accepted world state; day685 absent."
+}

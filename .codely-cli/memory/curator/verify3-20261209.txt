@@ -1,0 +1,243 @@
+########## PATH VERIFY 3
+OK       p1 LLM-RULES             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\docs\LLM-GENERATION-RULES-v1.md
+OK       p1 AGENT-ARCH            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\docs\AGENT-ARCHITECTURE-v1.md
+OK       p1 opportunities         D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\cognition\opportunities.py
+OK       p1 agent_core            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\cognition\agent_core.py
+OK       p1 gen_wave3             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\census\gen_wave3.py
+OK       p1 llm_fill              D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\census\llm_fill.py
+MISSING  p1 behavior dir          D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\data\behavior
+OK       p1 voices                D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\data\voices
+OK       p1 faction-profiles      D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\spec\faction-profiles.json
+OK       p1 tests agent_core      D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\tests\test_agent_core.py
+OK       w2 engine.py             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-w2-clock\engine.py
+OK       w2 data dir              D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-w2-clock\data
+OK       a1 tile12m               D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a1-tile\data\voxel\tile12m
+OK       a1 tile12m-hd            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a1-tile\data\voxel\tile12m-hd
+OK       b4 MODULE.md             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing\MODULE.md
+OK       b4 ledger.py             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing\src\ledger.py
+MISSING  b4 order.schema          D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing\CONTRACTS\order.schema.json
+OK       a4 engine_base_check     D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine\docs\engine_base_check.py
+OK       a4 verify_region_view    D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine\docs\verify_region_view.py
+OK       eng OWNERS.json          D:\FluxGroup\silicon-earth\engine\OWNERS.json
+OK       eng ENGINE-BASE-v1       D:\FluxGroup\silicon-earth\engine\ENGINE-BASE-v1.md
+OK       eng DIRECTORY-CANON-v1   D:\FluxGroup\silicon-earth\engine\DIRECTORY-CANON-v1.md
+OK       eng SiliconToon ARCH     D:\FluxGroup\silicon-earth\engine\Assets\SiliconToon\ARCHITECTURE.md
+OK       eng REUSE-FIRST-PLAN     D:\FluxGroup\silicon-earth\engine\Tools\REUSE-FIRST-PLAN.md
+OK       eng CLOSURE-PLAN         D:\FluxGroup\silicon-earth\engine\Tools\CLOSURE-PLAN-20261208.md
+OK       eng FULL-MIGRATION       D:\FluxGroup\silicon-earth\engine\Tools\FULL-MIGRATION-PLAN.md
+OK       eng MIGRATION-STATUS     D:\FluxGroup\silicon-earth\engine\Tools\MIGRATION-STATUS.md
+OK       eng ITERATION-STATUS     D:\FluxGroup\silicon-earth\engine\Tools\ITERATION-STATUS.md
+OK       eng REVIEW-SUMMARY       D:\FluxGroup\silicon-earth\engine\Tools\REVIEW-SUMMARY.md
+OK       eng PROGRESS-1209        D:\FluxGroup\silicon-earth\engine\Tools\PROGRESS-20261209.md
+OK       eng closure-reports      D:\FluxGroup\silicon-earth\engine\Tools\closure-reports
+OK       eng genshin-gap          D:\FluxGroup\silicon-earth\engine\Tools\genshin-mmorpg-shader-gap.md
+OK       eng genshin-water        D:\FluxGroup\silicon-earth\engine\Tools\genshin-water-recipe.md
+OK       eng sw2-analysis         D:\FluxGroup\silicon-earth\engine\Tools\stylizedwater2-analysis.md
+OK       eng CozySiliconBridge    D:\FluxGroup\silicon-earth\engine\Assets\SiliconWeather\Runtime\CozySiliconBridge.cs
+OK       eng THIRD-NOTICES        D:\FluxGroup\silicon-earth\engine\THIRD-PARTY-NOTICES.md
+MISSING  eng Showcase Polygon     D:\FluxGroup\silicon-earth\engine\Assets\Showcase\Polygon
+MISSING  eng Showcase Water       D:\FluxGroup\silicon-earth\engine\Assets\Showcase\Water
+OK       se supervisor.py         D:\FluxGroup\silicon-earth\tools\supervisor.py
+OK       se autoloop.py           D:\FluxGroup\silicon-earth\tools\autoloop.py
+OK       se intake_watch.py       D:\FluxGroup\silicon-earth\tools\intake_watch.py
+OK       se engine_guard.py       D:\FluxGroup\silicon-earth\tools\engine_guard.py
+OK       se advance.py            D:\FluxGroup\silicon-earth\tools\advance.py
+OK       se ugc INTAKE            D:\FluxGroup\silicon-earth\ugc\INTAKE.md
+OK       se DECISIONS.md          D:\FluxGroup\silicon-earth\DECISIONS.md
+OK       GLASS LIQUID-GLASS-v1    D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\LIQUID-GLASS-v1.md
+OK       GLASS ART-BACKLOG        D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\ART-BACKLOG-v1.md
+OK       GLASS UI-LAYERS          D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\UI-LAYERS-v1.md
+OK       GLASS UI-AESTHETICS      D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\UI-AESTHETICS-v1.md
+OK       GIM root docs            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs
+OK       GIM root                 D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll
+OK       curator report-1203      D:\FluxGroup\.codely-cli\memory\curator\manual-20261203-report.json
+OK       curator dir              D:\FluxGroup\.codely-cli\memory\curator
+MISSING  STARTUP-INV json         D:\FluxGroup\STARTUP-INVENTORY-20261111.json
+MISSING  STARTUP-INV md           D:\FluxGroup\STARTUP-INVENTORY-20261111.md
+MISSING  ART-IMPL-OWNER           D:\FluxGroup\cph4\fleet\ART-IMPL-OWNER-20261127.md
+OK       PV v39 reburn            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PROMPTS-KF-REBURN-20261208-v39.md
+OK       PV SCRIPT v3             D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\SCRIPT-PV-v3.md
+OK       PV STORYBOARD v2         D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\STORYBOARD-PV-v2.md
+OK       PV STORYBOARD v3         D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\STORYBOARD-PV-v3.md
+OK       PV CEO-ORDERS            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\CEO-ORDERS-PV-v1.md
+OK       PV ENABLE-UNATT          D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\ENABLE-UNATTENDED.cmd
+OK       PV desktop pv10          C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10
+OK       PV desktop 吸嘟嘟           C:\Users\sjs20\Desktop\吸嘟嘟
+OK       PV desktop 首页            C:\Users\sjs20\Desktop\吸嘟嘟\首页
+OK       PV desktop logo          C:\Users\sjs20\Desktop\吸嘟嘟\logo
+# ok=59 missing=7 total=66
+
+########## LS GimmeAll
+D  .git
+F  .gitignore
+D  .module-lock
+F  .vsconfig
+F  AI-ONBOARDING.md
+F  Assembly-CSharp-Editor.csproj
+F  Assembly-CSharp.csproj
+D  Assets
+D  Build
+F  CODELY.md
+F  DEV_CONTRACTS.md
+D  Design
+F  GimmeAll.App.Editor.csproj
+F  GimmeAll.App.csproj
+F  GimmeAll.AudioKit.csproj
+F  GimmeAll.Contracts.csproj
+F  GimmeAll.EditorTools.csproj
+F  GimmeAll.F1.Capture.csproj
+F  GimmeAll.F2.Progression.Editor.csproj
+F  GimmeAll.F2.Progression.csproj
+F  GimmeAll.F3.Car.csproj
+F  GimmeAll.F5.Monetization.csproj
+F  GimmeAll.F6.Replay.csproj
+F  GimmeAll.F6.Social.csproj
+F  GimmeAll.Kernel.csproj
+F  GimmeAll.PlayGate.csproj
+F  GimmeAll.Tests.Editor.csproj
+F  GimmeAll.UIKit.csproj
+F  GimmeAll.sln
+D  Library
+D  Logs
+F  PROJECT-INDEX.md
+D  Packages
+D  ProjectSettings
+F  README.md
+D  Tools
+D  UserSettings
+F  _hdtest.mp4
+D  docs
+F  gimmeallcar.sln
+D  production
+F  美术资产索引.md
+
+########## LS GimmeAll docs/architecture
+F  2D-OFFICIAL-RULES-v1.md
+F  2D-RESEARCH-v1.md
+F  ART-BACKLOG-v1.md
+F  GATE-STATUS-20261127.md
+F  LIQUID-GLASS-v1.md
+F  MODULARIZATION-v2.md
+F  PANEL-BRIEF-20261125.md
+F  PANEL-VERDICT-20261125.md
+F  REBUILD-2D-PLATFORM-v1.md
+F  REPO-LAYOUT-v2.md
+F  RESEARCH-AI-DEV-MODULARITY-v1.md
+F  RETRO-20261125.md
+F  SCREEN-OWNERSHIP-v1.md
+F  THREE-FLAVORS-v1.md
+F  UI-AESTHETICS-v1.md
+F  UI-LAYERS-v1.md
+F  WEEKEND-PLAN-20261205-06.md
+F  WX-ISOLATION-PLAN-v1.md
+F  WX-LOCAL-PACK.md
+F  module-lint-20261124.json
+F  module-lint-v2-20261124.json
+F  modules.v2.json
+D  receipts
+
+########## SCHEDULED TASKS DuduPV
+TaskName                            State LogonType
+--------                            ----- ---------
+AutomaticOfflineMemoryDiagnostic    Ready          
+ProcessMemoryDiagnosticEvents       Ready          
+RunFullMemoryDiagnostic          Disabled
+
+########## LS engine/Tools
+F  BEAT-THE-BENCHMARK.md
+F  BENCHMARK-GAP-QUEUE.md
+F  CLEANROOM-RESEARCH-SUMMARY.md
+F  CLEANROOM-WATER-BASE.md
+F  CLOSURE-PLAN-20261208.md
+F  FULL-CLEANROOM-PLAN.md
+F  FULL-MIGRATION-PLAN.md
+F  GAP-BACKLOG-PLAN.md
+F  IP-AND-STEAM-SAFETY.md
+F  ITERATION-STATUS.md
+F  MIGRATION-STATUS.md
+F  MK_Toon_ReadMe.pdf
+F  MK_Toon_ReadMe.txt
+F  NIGHTLY-ITERATION-PLAN.md
+F  OFFICIAL-DOC-GAP.md
+F  OVERNIGHT-PLAN-20261209.md
+F  PROGRESS-20261209.md
+F  REUSE-FIRST-PLAN.md
+F  REVIEW-SUMMARY.md
+F  STEAM-PC-FINAL.md
+D  __pycache__
+F  asset_catalog.md
+F  asset_import_list.tsv
+F  build_release_filter.py
+F  check_ip_originality.py
+D  closure-reports
+F  compare_station.ps1
+F  cozy_decision.md
+F  cozy_toggle.py
+F  dir-arch-1-inventory.md
+F  dir-arch-3-copyright.md
+F  dir-arch-4-multimachine.md
+F  engine_module_health.py
+F  extract_mk_readme.py
+F  fix_cozy_meta.py
+F  gameplay-gate-README.md
+F  gameplay_autodrive.py
+F  gameplay_gate.py
+F  gameplay_loop.py
+F  genshin-mmorpg-shader-gap.md
+F  genshin-water-recipe.md
+F  github-toon-research.md
+F  module-health-report.txt
+F  nightly-iteration.ps1
+F  parse_gh_results.py
+F  pc-quality-presets-20261208.md
+F  performance-baseline-20261208.md
+F  prepare_release_project.py
+F  probe_cozy.py
+F  probe_cozy_guid_map.py
+F  probe_cozy_meta.py
+F  probe_mk_lib.py
+F  probe_mk_license.py
+F  probe_mk_urp.py
+F  queued-closure.ps1
+F  review-A-shader.md
+F  review-B-color-weather.md
+F  review-C-integration.md
+F  run_voxel_pipeline.ps1
+F  scan_excluded_refs.py
+F  scan_excluded_summary.py
+F  silicon-toon-IP.md
+F  silicon-toon-scene-audit.md
+F  silicon-toon-spec.md
+F  silicon-toon-urp-skeleton.md
+F  silicon-weather-rendering.md
+F  silicon-weather-spec.md
+F  silicon-weather-water-audit-20261208.md
+F  silicon-weather-water-research-20261208.md
+F  silicon-world-style-gap-20261208.md
+F  slice-asset-manifest.md
+F  stylizedwater2-analysis.md
+F  thirdparty.lock.json
+F  trace_gate.py
+F  unitypackage_unpack.py
+F  unpack_all.py
+F  unpack_mk_lib.py
+F  verify_clean_build.py
+F  verify_cozy_prefab.py
+F  voxel_highprec_gate.py
+F  voxel_quality_benchmark.py
+F  voxel_silhouette_iou.py
+
+########## LS curator
+F  MERGE-QUEUE.md
+F  dump-targets-20261209.py
+F  last-report.json
+F  list-entries-20261209.py
+F  manual-20261203-report.json
+F  pointer-audit-20261209.json
+F  pointer-audit-20261209.py
+F  targets-20261209.txt
+F  verify-20261209.py
+F  verify-20261209.txt
+F  verify2-20261209.py
+F  verify2-20261209.txt
+F  verify3-20261209.py

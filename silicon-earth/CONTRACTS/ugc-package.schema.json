@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "silicon-earth/ugc-package/1",
+  "title": "UGC 包清单（ugc-package v1.1，2026-12-03 D18；2026-12-04 增可选字段 derived_from / attribution_note / region）",
+  "description": "创作工具（小钢炮）导出的每个作品包必须带一份 package.json 符合本契约。包=清单+资产（预制体/精灵/数据），不含代码；三态 pending/approved/rejected，采用前须有沙箱试跑证据。采用本身是世界权威的事件，客户端只读。v1.1 只加可选字段（署名/引用链/区登记 region），v1 包原样有效。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api", "id", "version", "type", "title", "author", "entry", "deps", "sandbox", "moderation"],
+  "properties": {
+    "api": { "const": "silicon-earth/ugc/1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,47}$", "description": "稳定运行时标识，不随显示名变化" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "type": { "enum": ["tool", "prop", "sign", "scene-kit", "character-kit", "institution"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "entry": { "type": "string", "pattern": "^Assets/.*\\.(prefab|png|asset|json)$", "description": "包内入口资产路径（导入引擎后）" },
+    "region": { "type": "string", "enum": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"], "description": "包登记/适用的区（v1.1 可选，B27 step 1）：九区 R01–R09 之一；省略＝不限定区。采用时实际生效的区记在采用记录 adoption.scope.region_id" },
+    "deps": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,47}$" }, "maxItems": 8, "description": "依赖的其他包 id" },
+    "derived_from": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,47}$" }, "maxItems": 8, "description": "署名/引用链（v1.1 可选）：本作品派生自哪些包 id，最多 8 项；只用于署名与追溯，不是运行时依赖" },
+    "attribution_note": { "type": "string", "maxLength": 200, "description": "署名说明（v1.1 可选）：原作者、改编说明等，≤200 字" },
+    "affects": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "cost": { "type": "number" }, "lead_days": { "type": "number" }, "power": { "type": "number" } },
+      "description": "采用后对维修成本/交期/功耗的可观察影响（世界侧据此结算）"
+    },
+    "sandbox": {
+      "type": "object", "additionalProperties": false, "required": ["passed", "evidence"],
+      "properties": { "passed": { "type": "boolean" }, "evidence": { "type": "string", "minLength": 1, "maxLength": 200 } }
+    },
+    "moderation": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": { "status": { "enum": ["pending", "approved", "rejected"] }, "note": { "type": "string", "maxLength": 200 } }
+    },
+    "license": { "type": "string", "maxLength": 64 }
+  }
+}

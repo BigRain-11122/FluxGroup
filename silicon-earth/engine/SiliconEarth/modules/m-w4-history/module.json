@@ -1,0 +1,25 @@
+{
+  "id": "m-w4-history",
+  "name": "历史与纪年",
+  "domain": "世界",
+  "status": "usable",
+  "owner": "世界席",
+  "duty": "把事件沉淀成历史：哪一天发生了什么，谁记得；用一件大事给年代命名",
+  "inputs": "events.jsonl",
+  "outputs": "history.json",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "python modules/m-w4-history/cli.py eras",
+  "verify": "python modules/m-w4-history/tests/test_history.py",
+  "forbidden": "不得修改其他模块目录；不得私改契约",
+  "next": "在纪年之上做「谁记得」：按年代回放见证人与后果链",
+  "writes": [
+    "modules/m-w4-history/data/history.json"
+  ],
+  "reads": [
+    "modules/m-w2-clock/data/events.jsonl",
+    "modules/m-w1-regions/data/regions.json"
+  ]
+}

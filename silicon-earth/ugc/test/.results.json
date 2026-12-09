@@ -1,0 +1,557 @@
+{
+  "schema": "ugc.results/1",
+  "level": "unit",
+  "total": 62,
+  "pass": 62,
+  "fail": 0,
+  "unitGroups": 62,
+  "cases": {
+    "manifest": 45,
+    "count": 45,
+    "names": [
+      "good-cross",
+      "good-minimal",
+      "good-room",
+      "good-l0-room",
+      "good-room-door-clear",
+      "good-room-portal",
+      "good-room-portal-plot",
+      "good-cross-portal",
+      "good-history",
+      "bad-schema",
+      "bad-id",
+      "bad-size",
+      "bad-origin",
+      "bad-palette",
+      "bad-extension",
+      "bad-edge-kind",
+      "bad-edge-offset",
+      "bad-budget",
+      "bad-pos",
+      "bad-tiles",
+      "bad-asset",
+      "bad-room-item",
+      "bad-room-pos",
+      "bad-room-door",
+      "bad-room-overlap",
+      "bad-room-indoor",
+      "bad-room-door-blocked",
+      "bad-room-outdoor",
+      "bad-room-kind",
+      "bad-room-portal",
+      "bad-room-portal-loop",
+      "bad-portal-address",
+      "bad-portal-scheme",
+      "bad-portal-loop-uri",
+      "bad-history",
+      "bad-schema-required",
+      "bad-schema-extra",
+      "bad-schema-enum",
+      "bad-schema-max",
+      "join-ok",
+      "join-fail",
+      "join-origin-dup",
+      "join-origin-overlap",
+      "join-origin-neg",
+      "demo-export"
+    ]
+  },
+  "groups": [
+    {
+      "kind": "rules",
+      "label": "L1 规则回归",
+      "file": "test/run-tests.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 69
+    },
+    {
+      "kind": "unit",
+      "label": "L1 asset-atlas",
+      "file": "test/unit/asset-atlas.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 57
+    },
+    {
+      "kind": "unit",
+      "label": "L1 asset-pipeline",
+      "file": "test/unit/asset-pipeline.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 187
+    },
+    {
+      "kind": "unit",
+      "label": "L1 asset-prompts",
+      "file": "test/unit/asset-prompts.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 47
+    },
+    {
+      "kind": "unit",
+      "label": "L1 block-schema",
+      "file": "test/unit/block-schema.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 52
+    },
+    {
+      "kind": "unit",
+      "label": "L1 camera-sheet",
+      "file": "test/unit/camera-sheet.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 295
+    },
+    {
+      "kind": "unit",
+      "label": "L1 contract-align",
+      "file": "test/unit/contract-align.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 50
+    },
+    {
+      "kind": "unit",
+      "label": "L1 editor-contract",
+      "file": "test/unit/editor-contract.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
+    },
+    {
+      "kind": "unit",
+      "label": "L1 extensibility",
+      "file": "test/unit/extensibility.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 50
+    },
+    {
+      "kind": "unit",
+      "label": "L1 gen-plot",
+      "file": "test/unit/gen-plot.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 92
+    },
+    {
+      "kind": "unit",
+      "label": "L1 gen-region-resume",
+      "file": "test/unit/gen-region-resume.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 242
+    },
+    {
+      "kind": "unit",
+      "label": "L1 gen-region-shard",
+      "file": "test/unit/gen-region-shard.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 138
+    },
+    {
+      "kind": "unit",
+      "label": "L1 judge-results",
+      "file": "test/unit/judge-results.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 53
+    },
+    {
+      "kind": "unit",
+      "label": "L1 layers",
+      "file": "test/unit/layers.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 45
+    },
+    {
+      "kind": "unit",
+      "label": "L1 origin-unique",
+      "file": "test/unit/origin-unique.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-a11y",
+      "file": "test/unit/plot-a11y.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 53
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-axiom",
+      "file": "test/unit/plot-axiom.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 65
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-backend",
+      "file": "test/unit/plot-backend.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 95
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-bible",
+      "file": "test/unit/plot-bible.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 65
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-check-service",
+      "file": "test/unit/plot-check-service.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 57
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-discover",
+      "file": "test/unit/plot-discover.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 60
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-distribution",
+      "file": "test/unit/plot-distribution.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 68
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-districts",
+      "file": "test/unit/plot-districts.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 129
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-doorplate",
+      "file": "test/unit/plot-doorplate.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 66
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-e2e",
+      "file": "test/unit/plot-e2e.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-experiments",
+      "file": "test/unit/plot-experiments.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 72
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-feedback",
+      "file": "test/unit/plot-feedback.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 58
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-first-timer",
+      "file": "test/unit/plot-first-timer.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 54
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-guestbook",
+      "file": "test/unit/plot-guestbook.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 52
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-history",
+      "file": "test/unit/plot-history.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 65
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-io",
+      "file": "test/unit/plot-io.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 100
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-mine",
+      "file": "test/unit/plot-mine.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 62
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-mobile",
+      "file": "test/unit/plot-mobile.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 54
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-offline",
+      "file": "test/unit/plot-offline.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 67
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-order-board",
+      "file": "test/unit/plot-order-board.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 58
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-orders",
+      "file": "test/unit/plot-orders.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-portal",
+      "file": "test/unit/plot-portal.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 61
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-remnant",
+      "file": "test/unit/plot-remnant.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 56
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-resilience",
+      "file": "test/unit/plot-resilience.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 66
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-store",
+      "file": "test/unit/plot-store.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 60
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-timeline-axis",
+      "file": "test/unit/plot-timeline-axis.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 57
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-timeline",
+      "file": "test/unit/plot-timeline.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 57
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-version-fallback",
+      "file": "test/unit/plot-version-fallback.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 61
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-version",
+      "file": "test/unit/plot-version.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 54
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-visitor",
+      "file": "test/unit/plot-visitor.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 54
+    },
+    {
+      "kind": "unit",
+      "label": "L1 plot-world-lock",
+      "file": "test/unit/plot-world-lock.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
+    },
+    {
+      "kind": "unit",
+      "label": "L1 portal-guard",
+      "file": "test/unit/portal-guard.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 68
+    },
+    {
+      "kind": "unit",
+      "label": "L1 robustness",
+      "file": "test/unit/robustness.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 63
+    },
+    {
+      "kind": "unit",
+      "label": "L1 schema-subset",
+      "file": "test/unit/schema-subset.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 61
+    },
+    {
+      "kind": "unit",
+      "label": "L1 security",
+      "file": "test/unit/security.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 56
+    },
+    {
+      "kind": "unit",
+      "label": "L1 stability",
+      "file": "test/unit/stability.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 70
+    },
+    {
+      "kind": "unit",
+      "label": "L1 submit-flow",
+      "file": "test/unit/submit-flow.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 48
+    },
+    {
+      "kind": "unit",
+      "label": "L1 units",
+      "file": "test/unit/units.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 49
+    },
+    {
+      "kind": "unit",
+      "label": "L1 voxel-gbuffer",
+      "file": "test/unit/voxel-gbuffer.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 537
+    },
+    {
+      "kind": "unit",
+      "label": "L1 voxel-kits",
+      "file": "test/unit/voxel-kits.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 2677
+    },
+    {
+      "kind": "unit",
+      "label": "L1 worker-criteria-gate",
+      "file": "test/unit/worker-criteria-gate.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 50
+    },
+    {
+      "kind": "unit",
+      "label": "L1 world-integration",
+      "file": "test/unit/world-integration.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 62
+    },
+    {
+      "kind": "unit",
+      "label": "L1 world-perf",
+      "file": "test/unit/world-perf.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 67
+    },
+    {
+      "kind": "unit",
+      "label": "L1 world-scene",
+      "file": "test/unit/world-scene.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 56
+    },
+    {
+      "kind": "unit",
+      "label": "L1 world-tiles",
+      "file": "test/unit/world-tiles.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 65
+    },
+    {
+      "kind": "unit",
+      "label": "L1 world-view",
+      "file": "test/unit/world-view.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 57
+    },
+    {
+      "kind": "unit",
+      "label": "L1 worldgen",
+      "file": "test/unit/worldgen.mjs",
+      "ok": true,
+      "code": 0,
+      "ms": 71
+    }
+  ]
+}

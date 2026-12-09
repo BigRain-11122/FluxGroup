@@ -1,0 +1,57 @@
+{
+ "ts": "2026-12-04T22:07:26",
+ "node": "bm-c",
+ "kind": "pipeline-evolution",
+ "cycle": "6h",
+ "canon_age_days": {
+  "drama_v3": 12.0,
+  "heroine_factory": null,
+  "production_router": 11.0
+ },
+ "router_signals": {
+  "ts": "2026-12-04T22:05:37",
+  "stalls": [],
+  "throughput": {
+   "pl_ql_last10min": 0
+  },
+  "plan": "gpu-mainline"
+ },
+ "recent_receipts": [
+  {
+   "file": "autodrive-hb-bm-c.json",
+   "ts": "2026-12-04T22:06:30.968",
+   "name": null
+  },
+  {
+   "file": "_last_lane_bm-c.json",
+   "ts": "2026-12-04T22:06:30",
+   "name": null
+  },
+  {
+   "file": "production-router-bm-c.json",
+   "ts": "2026-12-04T22:05:37",
+   "name": null
+  },
+  {
+   "file": "review-feedback-bm-c.json",
+   "ts": "2026-12-04T22:04:58",
+   "name": null
+  },
+  {
+   "file": "pipeline-evolution-bm-c.json",
+   "ts": "2026-12-04T16:07:26",
+   "name": null
+  }
+ ],
+ "issues": [
+  {
+   "kind": "slow-throughput",
+   "lane": "pl_ql_last10min",
+   "rate": 0
+  }
+ ],
+ "proposals": [
+  "[proposal] 车道 pl_ql_last10min 出货 0/10min 偏慢——优化等待参数或换更快的生成通道"
+ ],
+ "note": "observation+proposal only; canon changes go through director/council channel"
+}

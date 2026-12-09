@@ -1,0 +1,639 @@
+{
+ "intro": {
+  "shots": [
+   "S7_hall@i2v",
+   "S3_stele",
+   "burn:S1_fire_wake",
+   "S6_chisel",
+   "B01_weary@i2v",
+   "burn:N07_fire_breath"
+  ],
+  "intent": "器乐段：从空厅到火到第一下凿声（不解释，只铺世界）"
+ },
+ "beats": [
+  {
+   "i": 0,
+   "s": 31.75,
+   "e": 33.42,
+   "lyric": "古巴比伦王颁布了",
+   "shots": [
+    "S4_crown",
+    "N06_poem_light"
+   ],
+   "intent": "王与新法：先给「谁下的令」"
+  },
+  {
+   "i": 1,
+   "s": 33.42,
+   "e": 35.17,
+   "lyric": "汉摩拉比法典",
+   "shots": [
+    "burn:A4v3_slab_cuneiform",
+    "S5_columns"
+   ],
+   "intent": "法刻在石上：整碑+满版楔形"
+  },
+  {
+   "i": 2,
+   "s": 35.17,
+   "e": 37.0,
+   "lyric": "刻在黑色的玄武岩",
+   "shots": [
+    "burn:W1_first_strike",
+    "burn:W2_incision_lit",
+    "burn:W4_slab_torch_sweep"
+   ],
+   "intent": "第一凿→刻痕亮→火光扫整碑"
+  },
+  {
+   "i": 3,
+   "s": 37.0,
+   "e": 39.42,
+   "lyric": "距今已经三千七百多年",
+   "shots": [
+    "C09_oath_weather",
+    "burn:B7_N_stars_time"
+   ],
+   "intent": "风化岩面接星轨：时间重量"
+  },
+  {
+   "i": 4,
+   "s": 39.42,
+   "e": 40.79,
+   "lyric": "你在橱窗前",
+   "shots": [
+    "S9_profile",
+    "burn:W6_she_at_glass"
+   ],
+   "intent": "古代侧脸→现代隔玻璃（同一姿态）"
+  },
+  {
+   "i": 5,
+   "s": 40.79,
+   "e": 43.03,
+   "lyric": "凝视碑文的字眼",
+   "shots": [
+    "D02_she_reads",
+    "S8_case"
+   ],
+   "intent": "她读碑；玻璃里两张脸叠在字上"
+  },
+  {
+   "i": 6,
+   "s": 43.03,
+   "e": 44.52,
+   "lyric": "我却在旁静静欣赏",
+   "shots": [
+    "burn:W7_he_looks_up",
+    "burn:D03b_direct_gaze@i2v"
+   ],
+   "intent": "他抬眼看她（现代线起手）"
+  },
+  {
+   "i": 7,
+   "s": 44.52,
+   "e": 47.21,
+   "lyric": "你那张我深爱的脸",
+   "shots": [
+    "burn:A6_E04v2_replay_faces",
+    "D03_two_worlds"
+   ],
+   "intent": "石上双影↔现代玻璃：同一张脸"
+  },
+  {
+   "i": 8,
+   "s": 47.21,
+   "e": 49.14,
+   "lyric": "祭司神殿征战",
+   "shots": [
+    "N01_war_relief",
+    "burn:A1_C01v2_carver_face"
+   ],
+   "intent": "战争浮雕→他仍在刻"
+  },
+  {
+   "i": 9,
+   "s": 49.14,
+   "e": 51.0,
+   "lyric": "弓箭是谁的从前",
+   "shots": [
+    "R01_war_later"
+   ],
+   "intent": "弓箭特写：从前是谁的"
+  },
+  {
+   "i": 10,
+   "s": 51.0,
+   "e": 52.2,
+   "lyric": "喜欢在人潮中",
+   "shots": [
+    "N02_crowd_her",
+    "SIL4_crowd_edge_v5"
+   ],
+   "intent": "人潮里她逆行"
+  },
+  {
+   "i": 11,
+   "s": 52.09,
+   "e": 54.69,
+   "lyric": "你只属于我的那画面",
+   "shots": [
+    "burn:W8_gaze_through_glass",
+    "E03_gaze_meet@i2v"
+   ],
+   "intent": "隔玻璃对视（支点）"
+  },
+  {
+   "i": 12,
+   "s": 54.69,
+   "e": 56.72,
+   "lyric": "经过苏美女神身边",
+   "shots": [
+    "N03_goddess_pass"
+   ],
+   "intent": "女神像与她同框"
+  },
+  {
+   "i": 13,
+   "s": 56.72,
+   "e": 58.95,
+   "lyric": "我以女神之名许愿",
+   "shots": [
+    "R03_goddess_dim"
+   ],
+   "intent": "女神在烟里（许愿的重量）"
+  },
+  {
+   "i": 14,
+   "s": 58.95,
+   "e": 62.81,
+   "lyric": "思念像底格里斯河般的漫延",
+   "shots": [
+    "N04_river_marks",
+    "burn:B2v3_N_river_night"
+   ],
+   "intent": "河痕图腾→夜色河面"
+  },
+  {
+   "i": 15,
+   "s": 62.81,
+   "e": 68.31,
+   "lyric": "当古文明只剩下难解的语言",
+   "shots": [
+    "N05_dead_language",
+    "burn:C04_words_alive_v2"
+   ],
+   "intent": "楔形方块→只有字还亮"
+  },
+  {
+   "i": 16,
+   "s": 69.2,
+   "e": 74.7,
+   "lyric": "传说就成了永垂不朽的诗篇",
+   "shots": [
+    "T_glyphs_f1",
+    "burn:B3_N_gold_glyph_wall"
+   ],
+   "intent": "光字→金字墙（永远）"
+  },
+  {
+   "i": 17,
+   "s": 77.96,
+   "e": 80.51,
+   "lyric": "我给你的爱写在西元前",
+   "shots": [
+    "burn:C04_words_alive",
+    "burn:A3_D01v2_carver_words"
+   ],
+   "intent": "字先亮，再回到手在刻"
+  },
+  {
+   "i": 18,
+   "s": 80.51,
+   "e": 85.54,
+   "lyric": "深埋在美索不达米亚平原",
+   "shots": [
+    "burn:B1v2_N_burial_solid",
+    "C07_stele_sink"
+   ],
+   "intent": "沙埋实心碑→碑沉入地平线"
+  },
+  {
+   "i": 19,
+   "s": 85.54,
+   "e": 88.05,
+   "lyric": "几十个世纪后出土发现",
+   "shots": [
+    "C03_dig_reveal",
+    "burn:A5_SIL2v2_tablet_hand"
+   ],
+   "intent": "刷沙出土→手里那块泥板"
+  },
+  {
+   "i": 20,
+   "s": 88.05,
+   "e": 93.13,
+   "lyric": "泥板上的字迹依然清晰可见",
+   "shots": [
+    "burn:B6_N_tablet_close",
+    "INT4_rubbing_glow@i2v"
+   ],
+   "intent": "泥板微距→现代拓印"
+  },
+  {
+   "i": 21,
+   "s": 93.13,
+   "e": 95.65,
+   "lyric": "我给你的爱写在西元前",
+   "shots": [
+    "burn:C04_words_alive",
+    "burn:A3_D01v2_carver_words"
+   ],
+   "intent": "字先亮，再回到手在刻"
+  },
+  {
+   "i": 22,
+   "s": 95.65,
+   "e": 100.69,
+   "lyric": "深埋在美索不达米亚平原",
+   "shots": [
+    "burn:B1v2_N_burial_solid",
+    "C07_stele_sink"
+   ],
+   "intent": "沙埋实心碑→碑沉入地平线"
+  },
+  {
+   "i": 23,
+   "s": 100.69,
+   "e": 103.34,
+   "lyric": "用楔形文字刻下了永远",
+   "shots": [
+    "burn:W3_chips_and_hand",
+    "burn:B8v2_N_glyph_wedge"
+   ],
+   "intent": "石屑与手→楔形符号一排"
+  },
+  {
+   "i": 24,
+   "s": 103.34,
+   "e": 106.76,
+   "lyric": "那已风化千年的誓言",
+   "shots": [
+    "KF5v3_s9018",
+    "burn:N10_N_fire_embers_close"
+   ],
+   "intent": "岩面纹理→火烧到最后"
+  },
+  {
+   "i": 25,
+   "s": 106.76,
+   "e": 111.14,
+   "lyric": "一切又重演",
+   "shots": [
+    "burn:B5_N_loop_lights_out",
+    "E04_replay_faces@i2v"
+   ],
+   "intent": "回环：开场同机位火渐熄"
+  },
+  {
+   "i": 26,
+   "s": 111.14,
+   "e": 112.86,
+   "lyric": "祭司神殿征战",
+   "shots": [
+    "N01_war_relief",
+    "burn:A1_C01v2_carver_face"
+   ],
+   "intent": "战争浮雕→他仍在刻"
+  },
+  {
+   "i": 27,
+   "s": 112.86,
+   "e": 115.33,
+   "lyric": "弓箭是谁的从前",
+   "shots": [
+    "R01_war_later"
+   ],
+   "intent": "弓箭特写：从前是谁的"
+  },
+  {
+   "i": 28,
+   "s": 115.33,
+   "e": 116.53,
+   "lyric": "喜欢在人潮中",
+   "shots": [
+    "N02_crowd_her",
+    "SIL4_crowd_edge_v5"
+   ],
+   "intent": "人潮里她逆行"
+  },
+  {
+   "i": 29,
+   "s": 116.42,
+   "e": 119.07,
+   "lyric": "你只属于我的那画面",
+   "shots": [
+    "burn:W8_gaze_through_glass",
+    "E03_gaze_meet@i2v"
+   ],
+   "intent": "隔玻璃对视（支点）"
+  },
+  {
+   "i": 30,
+   "s": 119.07,
+   "e": 120.98,
+   "lyric": "经过苏美女神身边",
+   "shots": [
+    "N03_goddess_pass"
+   ],
+   "intent": "女神像与她同框"
+  },
+  {
+   "i": 31,
+   "s": 120.98,
+   "e": 123.36,
+   "lyric": "我以女神之名许愿",
+   "shots": [
+    "R03_goddess_dim"
+   ],
+   "intent": "女神在烟里（许愿的重量）"
+  },
+  {
+   "i": 32,
+   "s": 123.36,
+   "e": 127.17,
+   "lyric": "思念像底格里斯河般的漫延",
+   "shots": [
+    "N04_river_marks",
+    "burn:B2v3_N_river_night"
+   ],
+   "intent": "河痕图腾→夜色河面"
+  },
+  {
+   "i": 33,
+   "s": 127.17,
+   "e": 132.67,
+   "lyric": "当古文明只剩下难解的语言",
+   "shots": [
+    "N05_dead_language",
+    "burn:C04_words_alive_v2"
+   ],
+   "intent": "楔形方块→只有字还亮"
+  },
+  {
+   "i": 34,
+   "s": 133.48,
+   "e": 138.98,
+   "lyric": "传说就成了永垂不朽的诗篇",
+   "shots": [
+    "T_glyphs_f1",
+    "burn:B3_N_gold_glyph_wall"
+   ],
+   "intent": "光字→金字墙（永远）"
+  },
+  {
+   "i": 35,
+   "s": 142.33,
+   "e": 144.88,
+   "lyric": "我给你的爱写在西元前",
+   "shots": [
+    "burn:C04_words_alive",
+    "burn:A3_D01v2_carver_words"
+   ],
+   "intent": "字先亮，再回到手在刻"
+  },
+  {
+   "i": 36,
+   "s": 144.88,
+   "e": 149.9,
+   "lyric": "深埋在美索不达米亚平原",
+   "shots": [
+    "burn:B1v2_N_burial_solid",
+    "C07_stele_sink"
+   ],
+   "intent": "沙埋实心碑→碑沉入地平线"
+  },
+  {
+   "i": 37,
+   "s": 149.9,
+   "e": 152.38,
+   "lyric": "几十个世纪后出土发现",
+   "shots": [
+    "C03_dig_reveal",
+    "burn:A5_SIL2v2_tablet_hand"
+   ],
+   "intent": "刷沙出土→手里那块泥板"
+  },
+  {
+   "i": 38,
+   "s": 152.38,
+   "e": 157.48,
+   "lyric": "泥板上的字迹依然清晰可见",
+   "shots": [
+    "burn:B6_N_tablet_close",
+    "INT4_rubbing_glow@i2v"
+   ],
+   "intent": "泥板微距→现代拓印"
+  },
+  {
+   "i": 39,
+   "s": 157.48,
+   "e": 160.02,
+   "lyric": "我给你的爱写在西元前",
+   "shots": [
+    "burn:C04_words_alive",
+    "burn:A3_D01v2_carver_words"
+   ],
+   "intent": "字先亮，再回到手在刻"
+  },
+  {
+   "i": 40,
+   "s": 160.02,
+   "e": 165.06,
+   "lyric": "深埋在美索不达米亚平原",
+   "shots": [
+    "burn:B1v2_N_burial_solid",
+    "C07_stele_sink"
+   ],
+   "intent": "沙埋实心碑→碑沉入地平线"
+  },
+  {
+   "i": 41,
+   "s": 165.06,
+   "e": 167.59,
+   "lyric": "用楔形文字刻下了永远",
+   "shots": [
+    "burn:W3_chips_and_hand",
+    "burn:B8v2_N_glyph_wedge"
+   ],
+   "intent": "石屑与手→楔形符号一排"
+  },
+  {
+   "i": 42,
+   "s": 167.59,
+   "e": 171.06,
+   "lyric": "那已风化千年的誓言",
+   "shots": [
+    "KF5v3_s9018",
+    "burn:N10_N_fire_embers_close"
+   ],
+   "intent": "岩面纹理→火烧到最后"
+  },
+  {
+   "i": 43,
+   "s": 171.06,
+   "e": 172.26,
+   "lyric": "一切又重演",
+   "shots": [
+    "burn:B5_N_loop_lights_out",
+    "E04_replay_faces@i2v"
+   ],
+   "intent": "回环：开场同机位火渐熄"
+  },
+  {
+   "i": 44,
+   "s": 172.1,
+   "e": 177.6,
+   "lyric": "我感到很疲倦离家乡还是很远",
+   "shots": [
+    "INT1_desk_breath@i2v",
+    "B02_far_home@i2v"
+   ],
+   "intent": "伏案→门口远望"
+  },
+  {
+   "i": 45,
+   "s": 178.84,
+   "e": 184.34,
+   "lyric": "害怕再也不能回到你身边",
+   "shots": [
+    "burn:W9_she_turns_soft",
+    "burn:N9_N_her_back_glow"
+   ],
+   "intent": "她回头→她在柜前背影"
+  },
+  {
+   "i": 46,
+   "s": 187.81,
+   "e": 190.3,
+   "lyric": "我给你的爱写在西元前",
+   "shots": [
+    "burn:C04_words_alive",
+    "burn:A3_D01v2_carver_words"
+   ],
+   "intent": "字先亮，再回到手在刻"
+  },
+  {
+   "i": 47,
+   "s": 190.3,
+   "e": 195.32,
+   "lyric": "深埋在美索不达米亚平原",
+   "shots": [
+    "burn:B1v2_N_burial_solid",
+    "C07_stele_sink"
+   ],
+   "intent": "沙埋实心碑→碑沉入地平线"
+  },
+  {
+   "i": 48,
+   "s": 195.32,
+   "e": 197.81,
+   "lyric": "几十个世纪后出土发现",
+   "shots": [
+    "C03_dig_reveal",
+    "burn:A5_SIL2v2_tablet_hand"
+   ],
+   "intent": "刷沙出土→手里那块泥板"
+  },
+  {
+   "i": 49,
+   "s": 197.81,
+   "e": 202.87,
+   "lyric": "泥板上的字迹依然清晰可见",
+   "shots": [
+    "burn:B6_N_tablet_close",
+    "INT4_rubbing_glow@i2v"
+   ],
+   "intent": "泥板微距→现代拓印"
+  },
+  {
+   "i": 50,
+   "s": 202.87,
+   "e": 205.36,
+   "lyric": "我给你的爱写在西元前",
+   "shots": [
+    "burn:C04_words_alive",
+    "burn:A3_D01v2_carver_words"
+   ],
+   "intent": "字先亮，再回到手在刻"
+  },
+  {
+   "i": 51,
+   "s": 205.36,
+   "e": 210.45,
+   "lyric": "深埋在美索不达米亚平原",
+   "shots": [
+    "burn:B1v2_N_burial_solid",
+    "C07_stele_sink"
+   ],
+   "intent": "沙埋实心碑→碑沉入地平线"
+  },
+  {
+   "i": 52,
+   "s": 210.45,
+   "e": 212.96,
+   "lyric": "用楔形文字刻下了永远",
+   "shots": [
+    "burn:W3_chips_and_hand",
+    "burn:B8v2_N_glyph_wedge"
+   ],
+   "intent": "石屑与手→楔形符号一排"
+  },
+  {
+   "i": 53,
+   "s": 212.96,
+   "e": 216.39,
+   "lyric": "那已风化千年的誓言",
+   "shots": [
+    "KF5v3_s9018",
+    "burn:N10_N_fire_embers_close"
+   ],
+   "intent": "岩面纹理→火烧到最后"
+  },
+  {
+   "i": 54,
+   "s": 216.39,
+   "e": 217.82,
+   "lyric": "一切又重演",
+   "shots": [
+    "burn:B5_N_loop_lights_out",
+    "E04_replay_faces@i2v"
+   ],
+   "intent": "回环：开场同机位火渐熄"
+  },
+  {
+   "i": 55,
+   "s": 217.82,
+   "e": 223.32,
+   "lyric": "石刻之约",
+   "shots": [
+    "burn:W5_incisions_in_dark",
+    "Z04_glyph_remains",
+    "burn:W10_glass_audience"
+   ],
+   "intent": "暗场刻痕→金字→玻璃里的你"
+  },
+  {
+   "i": 56,
+   "s": 224.66,
+   "e": 228.66,
+   "lyric": "石刻之约",
+   "shots": [
+    "burn:W5_incisions_in_dark",
+    "Z04_glyph_remains",
+    "burn:W10_glass_audience"
+   ],
+   "intent": "暗场刻痕→金字→玻璃里的你"
+  }
+ ]
+}

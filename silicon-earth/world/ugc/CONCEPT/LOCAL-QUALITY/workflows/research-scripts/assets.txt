@@ -1,0 +1,78 @@
+### checkpoints (4)
+   animagine-xl-4.0.safetensors
+   DreamShaperXL_Lightning-SFW.safetensors
+   sd_xl_base_1.0.safetensors
+   _chunk.bin
+
+### unet (0)
+
+### clip (0)
+
+### vae (6)
+   minimax_h3_audio_vae_fp32.safetensors
+   minimax_h3_video_vae_fp16.safetensors
+   qwen_image_2.1_vae_bf16.safetensors
+   qwen_image_vae.safetensors
+   sdxl_vae.safetensors
+   Wan2.2_VAE.safetensors
+
+### loras (45)
+   2000s_Flash_Portrait.safetensors
+   face_caiyilin_v1.safetensors
+   face_chenyirong_v1.safetensors
+   face_houpeicen_v1.safetensors
+   face_wenlan_v1.safetensors
+   face_xuruoyan_v1.safetensors
+   heroine_eu_v1.safetensors
+   heroine_hk_v1.safetensors
+   heroine_hk_v2.safetensors
+   heroine_hx_v1.safetensors
+   heroine_hx_v2.safetensors
+   heroine_ql_v1.safetensors
+   heroine_ql_v2.safetensors
+   heroine_rx_v1.safetensors
+   heroine_rx_v2.safetensors
+   heroine_sx_v1.safetensors
+   heroine_tm_v1.safetensors
+   heroine_tm_v2.safetensors
+   heroine_wm_v1.safetensors
+   heroine_yj_v1.safetensors
+   heroine_yj_v2.safetensors
+   jayman_v1.safetensors
+   jayman_v2.safetensors
+   jayman_v3.safetensors
+   jayman_v4.safetensors
+   jman_lora_v2.safetensors
+   jman_lora_v3.safetensors
+   jman_v1_640_rank32_final.safetensors
+   jman_v1_rank32.safetensors
+   jman_v4-step00000200.safetensors
+   jman_v4-step00000400.safetensors
+   jman_v4-step00000600.safetensors
+   jman_v4-step00000800.safetensors
+   jman_v4.safetensors
+   ljher_v1-step00000200.safetensors
+   ljher_v1-step00000400.safetensors
+   ljher_v1-step00000600.safetensors
+   ljher_v1-step00000800.safetensors
+   ljher_v1.safetensors
+   minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors
+   qwen_image_2.1_turbo_lora_avg_rank_178_bf16.safetensors
+   Wuli-Qwen-Image-2512-Turbo-LoRA-2steps-V1.0-bf16.safetensors
+   xugirl_v1.safetensors
+   xugirl_v2.safetensors
+   xugirl_v2s1200.safetensors
+
+### model_patch : MISSING
+### controlnet (2)
+   controlnet-canny-sdxl-1.0-fp16.safetensors
+   controlnet_union_sdxl_promax.safetensors
+
+### diffusion_models (7)
+   krea2_turbo_fp8_scaled.safetensors
+   krea2_turbo_int8_convrot.safetensors
+   minimax_h3_fl2va_pruned_int4_convrot_simple.safetensors
+   minimax_h3_fl2va_pruned_int8_convrot.safetensors
+   qwen_image_2.1_turbo_int8_convrot.safetensors
+   qwen_image_2512_fp8_e4m3fn.safetensors
+   qwen_image_edit_2511_int8_convrot.safetensors

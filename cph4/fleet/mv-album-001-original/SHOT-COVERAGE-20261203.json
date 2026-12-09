@@ -1,0 +1,1056 @@
+{
+ "LJ": {
+  "src": "风之回旋-shots-v2.py",
+  "total": 29,
+  "burned": [
+   "T01",
+   "T02",
+   "T04",
+   "T05",
+   "T06",
+   "T07",
+   "T08",
+   "T10",
+   "T11",
+   "T12",
+   "T13",
+   "T14",
+   "T15",
+   "T16",
+   "T17",
+   "T18",
+   "T19",
+   "T21",
+   "T25"
+  ],
+  "missing": [
+   "T03",
+   "T09",
+   "T20",
+   "T22",
+   "T23",
+   "T24",
+   "T26",
+   "T27",
+   "T28",
+   "T29"
+  ],
+  "shots": [
+   {
+    "id": "T01",
+    "dur": 11.36,
+    "note": "狼藉空房间一帧缓推（倒下的相框/歪的钟/碎玻璃）",
+    "kf": "A wide shot of a wrecked 2000 Taipei apartment room in flat grey morning light, an overturned wooden picture frame lying face-down on the floor, a stopped mechanical wall clock hanging crooked, its hands stopped at ten past four, splinters of window glass along the sill, dust hanging in the air, from a high angle. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 24mm wide-angle lens, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a high angle; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A wrecked apartment room in grey morning light, an overturned wooden frame face-down on the floor, a crooked mechanical clock stopped, glass splinters along the sill, the camera easing forward through the still dust. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T02",
+    "dur": 8.89,
+    "note": "墙上浅方形一瞥（相框原位日晒色差·首刷几乎看不见）",
+    "kf": "A medium shot of one wall of the wrecked room seen at a glancing angle, the paint two stops paler in a tall rectangle where a wooden frame hung for years, everything around it in cool shadow, at eye level. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A wall of a wrecked room at a glancing angle, a tall paler rectangle of paint where a frame once hung, the camera holding steady as the grey light shifts slowly across the wall. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T03",
+    "dur": 14.14,
+    "note": "他背窗而坐（背影剪影①·灰晨光·全片最慢点之一）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Sitting on the floor at the centre of the wrecked room with his back to a rain-washed window, a low-contrast silhouette against the grey glass, the room wrecked around him, at eye level. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man sitting on the floor at the centre of a wrecked room, his back to a rain-washed window, the grey glass holding him as a low-contrast silhouette, the room still around him. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T04",
+    "dur": 3.33,
+    "note": "拿起相框擦灰（拇指停在她的脸那格）",
+    "kf": "A close-up of his hands lifting the overturned wooden frame off the floor and wiping the glass with a cloth, turning the frame face-up in his hands, one thumb coming to rest on the corner where her face is, from a high angle. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera holds a locked-off tripod frame, everything still except the living light and air. Hands lifting an overturned wooden picture frame and wiping the glass in slow passes, the thumb stopping at one corner of the photograph, the cloth pausing there. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T05",
+    "dur": 3.18,
+    "note": "闪回1=她在铅蓝风暴里回头（暖残光·唯一暖点首现）",
+    "kf": "A close-up of a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top. Turning her head inside a lead-blue storm light, her loose black hair lifting at the side of her face, one warm band of light laid across her cheek, at eye level. A warm residual light at 2200k held on her face inside the cold storm, like a candle's last reach. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young woman turning her head inside a lead-blue storm light, her loose black hair lifting, one warm band of light crossing her cheek, the cold blue holding everything else. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T06",
+    "dur": 2.5,
+    "note": "空掉的半张床（关系的物质残留）",
+    "kf": "A medium shot of the empty half of an old wooden bed in the grey room, the sheet still holding the shallow shape of someone who left long ago, the other half turned down, from a high angle. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot from a high angle; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. The empty half of an old wooden bed in a grey room, the sheet holding a shallow dent, the camera easing toward it until the dent fills the frame. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T07",
+    "dur": 6.15,
+    "note": "闪回2=她替他拂掉肩上的灰（他站着不动）",
+    "kf": "A medium shot of a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top. Reaching up to brush ash from his shoulder in the storm light, jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Standing still under her hand, at eye level. A warm residual light at 2200k held on her face inside the cold storm, like a candle's last reach. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young woman reaching up to brush ash off a young man's shoulder in storm light, his body still under her hand, the small motion the only movement in the frame. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T08",
+    "dur": 4.82,
+    "note": "闪回3=黑云降落+两人被风拖走（词面超现实镜·物理轨迹真实）",
+    "kf": "An extreme wide establishing shot of a low black cloud rolling down over the rooftops of a 2000 Taipei street, dust and litter lifted and driven sideways, two small figures far below leaning against the wind, from a low angle. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 24mm wide-angle lens, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot from a low angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A low black cloud rolling down over the rooftops of a Taipei street, litter driven sideways through the air, two small figures below leaning hard into the wind as the camera tracks with the gust. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T09",
+    "dur": 13.01,
+    "note": "拖椅子归位·两把椅子只拖一把（空的那把不动）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Sliding one wooden chair back under the table, the second chair beside it left standing exactly where it was, untouched, the room half tidied around him, at eye level. One old table lamp burning a small pool of teal-grey light at 3000k in a dark corner of the room, the surrounding furniture nearly black. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young man sliding one wooden chair back under a table, the second chair left standing where it drifted, his movement slow and deliberate in the teal-grey lamplight. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T10",
+    "dur": 4.67,
+    "note": "暴雨斜打窄街（水从雨棚成片泻下）",
+    "kf": "A medium shot of rain striking a narrow 2000 Taipei street almost horizontally, water sheeting off a corrugated awning, a folded umbrella jammed against a wall, at eye level. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera pans right in one slow unbroken sweep, easing in and out, the foreground sliding past first. Rain striking a narrow street almost horizontally, water sheeting off a corrugated awning in one continuous sheet, the camera panning across the flooded kerb. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T11",
+    "dur": 6.82,
+    "note": "伞骨外翻+她隔着被风灌满的街（唯一暖点·L1 可读锚）",
+    "kf": "A wide shot of an umbrella turned inside out at the near kerb in the wind, and across the flooded street a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top. Standing still under the rain, a warm band held on her cheek, the storm staying cold around her, at eye level. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. An umbrella turned inside out at the near kerb, and across a flooded street a young woman standing still under the rain, her warm light the only warmth in the cold blue frame. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T12",
+    "dur": 5.3,
+    "note": "暴风圈来不及逃=牵手奔跑剪影（背影剪影②）",
+    "kf": "A wide shot of young trees bowed flat by the wind along the street, two silhouettes running hand in hand through the rain between them, from a low angle. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Young trees bowed flat by the wind along a street, two silhouettes running hand in hand through the rain between them, the camera tracking alongside their run. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T13",
+    "dur": 6.52,
+    "note": "他抓她手腕抓得太紧（腕上勒痕一帧·失控外化）",
+    "kf": "An extreme close-up of his hand closed hard around her wrist in the rain, her skin pale between his fingers, a red pressure line across her wrist, at eye level. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A hand closed hard around a wrist in the rain, the skin pale and pressed between the fingers, the grip staying tight a beat too long. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T14",
+    "dur": 6.87,
+    "note": "静一拍=他抬眼缓推（风暴里唯一清醒的一秒·单硬光低位）",
+    "kf": "A close-up of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Lifting his eyes in the storm light, the background falling to full black behind him, one hard light low on his face, from a low angle. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a low angle; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A young man lifting his eyes inside storm light, everything behind him fallen to black, one hard light low on his face, the camera pushing in slowly. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T15",
+    "dur": 8.93,
+    "note": "收拾的手越来越慢（每个「不觉得」=一拍放慢）",
+    "kf": "A close-up of his hands moving over a small pile of objects on the floor, the motion slowing, one hand lowering a ceramic cup and stopping, top-down. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a top angle; the camera holds a locked-off tripod frame, everything still except the living light and air. Hands moving over a small pile of objects on a floor, the motion slowing with each pass, one hand lowering a ceramic cup and coming to rest. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T16",
+    "dur": 7.11,
+    "note": "放下手里的东西→手空了才停（v2.1 打磨 #4 动作因果先于情绪）",
+    "kf": "A close-up of his hand laying the wooden frame face-down on the table, the fingers letting go one by one, the hand then resting open and empty, at eye level. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A hand laying a wooden picture frame face-down on a table, the fingers releasing one by one, the hand then resting open and empty on the wood. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T17",
+    "dur": 4.74,
+    "note": "同构图房间半净（停手时刻·与开场同机位）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Sitting on the floor at the centre of the room with his back to the window, the room around him half tidied, a tall pale rectangle of paint on the wall just visible in the grey light, at eye level. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man sitting on the floor at the centre of a half-tidied room, his back to the window, the pale rectangle on the wall just readable, the frame held still. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T18",
+    "dur": 5.31,
+    "note": "闪回重演=同一动作更短更淡（回忆在褪色）",
+    "kf": "A medium shot of a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top. Brushing ash from his shoulder in the storm light, the light around them a stop dimmer, the gesture held a beat less, at eye level. A warm residual light at 2200k held on her face inside the cold storm, like a candle's last reach. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. The same gesture of brushing ash from a shoulder in storm light, everything a stop dimmer, the movement shorter and softer than before. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T19",
+    "dur": 7.91,
+    "note": "她的暖残光逐次减一档+越往后越侧越背（v2.1 #5 记忆被转过去）",
+    "kf": "A close-up of a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top half turned away inside the storm, the warm light on her cheek already a stop cooler, her face turned away from the lens, at eye level. A warm residual light at 2200k held on her face inside the cold storm, like a candle's last reach. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young woman half turned away inside storm light, the warmth on her cheek a stop cooler, her face staying turned as the frame holds. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T20",
+    "dur": 10.18,
+    "note": "房间越来越空净+空相框在桌上（完成度递增）",
+    "kf": "A wide shot of the room almost cleared, the floor swept, the frame lying face-down on the table, the photograph already slipped out beside it, a tall pale rectangle of paint catching the grey light, from a high angle. Flat grey morning light through a rain-washed window at 6200k, low saturation, the corners of the room falling into cool shadow. Shot on 24mm wide-angle lens, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a high angle; the camera cranes down slowly, the height easing off as it arrives at eye level. An almost cleared room, the floor swept bare, one empty wooden frame face-down on the table, the camera easing down toward the pale rectangle on the wall. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T21",
+    "dur": 5.81,
+    "note": "演唱锚①=钢琴旁侧影（零脸·2.5s 实拍位 5s 源）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor at an old upright piano in profile, only his shoulder and the line of his jaw in frame, the head cut off by the top edge of the frame, his face entirely out of view, his hands resting lightly on the keys, the keys still level, the varnish dull and worn, at eye level. One old table lamp burning a small pool of teal-grey light at 3000k in a dark corner of the room, the surrounding furniture nearly black. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young man at an old upright piano in profile, only his shoulder and jawline in frame, his hands resting lightly on the keys, the keys still level, the dull varnish catching a thin light. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T22",
+    "dur": 14.64,
+    "note": "拉开窗帘=日光第一次入房（手臂全程匀速不停顿·接受态）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Drawing the heavy curtains open with one steady arm, grey-white daylight breaking into the room and laying a long bright path across the bare floor, at eye level. Clean white daylight at 5600k pouring through an opened curtain, fine dust suspended in the beam. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man drawing heavy curtains open with one steady arm, grey-white daylight breaking into the room and laying a long bright path across the bare floor. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T23",
+    "dur": 12.0,
+    "note": "浅方形显形+抬手停半空（v2.2 给观众的手指·唯一指路）",
+    "kf": "A medium shot of the wall in raking white daylight, the paint two stops paler in a tall rectangle where a wooden frame hung, his raised palm stopping in the air a hand-span clear of the wall, the palm held clear of the paint, open air visible between hand and wall, the fingers curled just short of contact, at eye level. Raking white daylight across one wall, the paint two stops paler in a tall rectangle where a wooden frame once hung. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A wall in raking white daylight with a tall paler rectangle of paint, a raised palm stopping in the air a hand-span clear of it, the fingers curled just short of contact, the hand held still. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T24",
+    "dur": 12.97,
+    "note": "演唱锚②=窗前背影哼尾段（最静处理·反向于副歌1）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Standing at the opened window with his back to the room, his shoulders level, the white daylight clean on the window frame around him, at eye level. Clean white daylight at 5600k pouring through an opened curtain, fine dust suspended in the beam. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man standing at an opened window with his back to the room, his shoulders level, white daylight clean on the frame around him, the room behind him still. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T25",
+    "dur": 8.1,
+    "note": "她最后回望的半张脸（白光收走前一秒·记忆被转过去）",
+    "kf": "A close-up of a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top turned back for one last look inside a blown-out white light, only the near half of her face still readable, her mouth moving once in silence, at eye level. Clean white daylight at 5600k pouring through an opened curtain, fine dust suspended in the beam. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young woman turned back for one last look inside a blown-out white light, only the near half of her face readable, her mouth moving once in silence. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T26",
+    "dur": 12.09,
+    "note": "「你」渐弱蒙太奇1（她走远·边缘开始发白）",
+    "kf": "A medium shot of a 24-year-old Taiwanese woman with a clear oval face and calm almond eyes, long straight black hair tied loosely back, in a soft knitted scarf and a plain cream knit top. Standing far down the rain-washed street, already pale at the edges of the frame, the street greys washing over her silhouette, at eye level. A street under lead-blue storm cloud at 5600k, rain slanting through the air, brief white lightning light on the wet asphalt. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera eases back on a slow floor dolly, beginning gently, holding through the middle, and settling to a stop. A young woman standing far down a rain-washed street, her edges already pale, the camera easing back as the grey street washes over her outline. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T27",
+    "dur": 13.33,
+    "note": "「你」渐弱蒙太奇2（只剩轮廓·街已溶解）",
+    "kf": "A wide shot of a pale street emptied of detail, only the faint outline of a figure left standing in the white haze, the kerb and wall nearly dissolved, at eye level. Clean white daylight at 5600k pouring through an opened curtain, fine dust suspended in the beam. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot through a 1/2 Black Pro-Mist diffusion filter with heavy highlight bloom through haze, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A pale street emptied of detail, only the faint outline of a figure standing in white haze, the kerb and wall dissolving as the light swells. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T28",
+    "dur": 14.77,
+    "note": "推窗全开（接受·光进满屋）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Pressing the old aluminium window fully open with both hands, the white light pouring over the sill and across the floor, the room behind him bright and bare, at eye level. Clean white daylight at 5600k pouring through an opened curtain, fine dust suspended in the beam. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A young man pressing an old aluminium window fully open with both hands, white light pouring over the sill and across the bare floor, the room behind him bright. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "T29",
+    "dur": 14.84,
+    "note": "回望墙上浅方形一拍→满屋白光收黑（v2.1 #1 钟并肩物证·尾窗对齐歌长）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a charcoal grey wool crewneck sweater, loose dark trousers, bare feet on the wooden floor. Pausing in the bright doorway to look back across the empty room at a tall pale rectangle of paint on the wall, his hands loose at his sides, the stopped clock now standing level on the shelf, its hands still at ten past four, the white light swelling behind him, at eye level. Raking white daylight across one wall, the paint two stops paler in a tall rectangle where a wooden frame once hung. Shot on 50mm lens at f/2.8, 2000 telecine grade, cold neutral skin left unlit, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man pausing in a bright doorway to look back across an empty room at a pale rectangle on the wall, his hands loose, the white light swelling until only the wall remains. Cold 2000 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   }
+  ]
+ },
+ "JD": {
+  "src": "朴素的爱-shots-v2.py",
+  "total": 30,
+  "burned": [
+   "T03",
+   "T04",
+   "T11",
+   "T12",
+   "T13",
+   "T14",
+   "T21",
+   "T22",
+   "T23",
+   "T24",
+   "T25",
+   "T26",
+   "T28",
+   "T29",
+   "T30"
+  ],
+  "missing": [
+   "T01",
+   "T02",
+   "T05",
+   "T06",
+   "T07",
+   "T08",
+   "T09",
+   "T10",
+   "T15",
+   "T16",
+   "T17",
+   "T18",
+   "T19",
+   "T20",
+   "T27"
+  ],
+  "shots": [
+   {
+    "id": "T01",
+    "dur": 13.0,
+    "note": "前奏=黑场鼓点起→巷口石板路渐亮（无人·只有风与光）",
+    "kf": "A wide shot of an empty 2001 Taipei lane at mid-morning in clear white daylight, grey concrete paving with a pale worn stripe down the middle, an old shopfront shutter half raised at the far end, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. An empty Taipei lane in clear white daylight, grey concrete paving with a worn pale stripe, the shutter at the far end lifting slowly, dust drifting in the open light. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T02",
+    "dur": 12.5,
+    "note": "他推车入画（鼓音）→ 镜头随车轮缓摇",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes. Pushing an old steel single-speed city bicycle with chrome fenders, a wire front basket and a worn leather saddle along the lane, his hand on the saddle, the chrome fender throwing a small hard glint, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera pans right in one slow unbroken sweep, easing in and out, the foreground sliding past first. A young man pushing an old steel bicycle along a lane, his hand resting on the saddle, the chrome fender throwing a small hard glint as the camera pans with the wheels. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T03",
+    "dur": 9.49,
+    "note": "她跑进巷口（鼓点落·人群零添加）",
+    "kf": "A medium shot of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt. Running into the lane from a side street, one hand holding the hem of her skirt, her school bag swinging out behind her, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young woman running into a lane from a side street, one hand holding the hem of her skirt, her bag swinging out behind her, the camera holding as she fills the frame. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T04",
+    "dur": 9.11,
+    "note": "石阶绊倒（失误=动作链真实·裙摆与掌心同框）",
+    "kf": "A wide shot of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt. Catching her canvas shoe on a low stone step and pitching forward, one palm thrown out toward the paving, the bicycle stopping at the near edge of the frame, from a low angle. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. A young woman catching her shoe on a low stone step and pitching forward, one palm thrown out toward the paving, the bicycle stopping at the near edge of the frame. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T05",
+    "dur": 10.64,
+    "note": "伸手扶起（外化：他先在裤缝蹭一下手·扶起后多停半拍·掌心蹭破一划）",
+    "kf": "A close-up of his hand pressed flat against the seam of his trousers once before reaching out, then closing around her forearm above a small graze on her palm, the fingers staying there a beat too long, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A hand pressing flat against a trouser seam once, then reaching out and closing around a forearm above a small graze on the palm, the fingers staying a beat too long. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T06",
+    "dur": 10.52,
+    "note": "她抓他袖口又放开（羞涩三态①）→ 视线落到后座",
+    "kf": "A medium shot of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt. Standing up with her fingers hooked in his shirt cuff for balance and then letting go, her eyes dropping to the ground, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young woman standing up with her fingers hooked in a shirt cuff for balance, then letting go, her eyes dropping to the ground. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T07",
+    "dur": 11.02,
+    "note": "他用自己的袖子擦车座（郑重到笨拙·v2.1 #3）→ 她坐上后座发丝逆风",
+    "kf": "A medium shot of his forearm wiping the leather saddle twice with his own shirt sleeve, a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt already side-saddle behind him with her hair lifting in the lane wind, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. An arm wiping a leather bicycle saddle twice with a shirt sleeve, then a young woman side-saddle behind him with her hair lifting in the wind, the camera tracking alongside. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T08",
+    "dur": 11.86,
+    "note": "河堤并肩坐·日落逆光双影一长一短（背影剪影①·原版保真）",
+    "kf": "A wide shot of two figures sitting shoulder to shoulder on a concrete river embankment facing the low sun, their long shadows laid out on the concrete in front of them, from a low angle. The low sun at 3200k placed behind the two figures, a two-stop bleed around their silhouettes, the embankment wall catching the spill. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. Two figures sitting shoulder to shoulder on a concrete embankment facing the low sun, their long shadows laid on the concrete in front of them, the frame held still. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T09",
+    "dur": 11.6,
+    "note": "她的头一点一点磕在他肩上（困意外化·不煽情）+ 他回头看她一眼（演唱锚②·零口型）",
+    "kf": "A close-up of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt, her head dipping toward his shoulder and catching there, her eyes closing, one strand of hair lifting in the wind, jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes, his face turning back into the near edge of the frame, at eye level. The low sun at 3200k placed behind the two figures, a two-stop bleed around their silhouettes, the embankment wall catching the spill. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young woman's head dipping slowly toward a shoulder and catching there, her eyes closing, a strand of hair lifting in the wind, a face turning back into the near edge of the frame. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T10",
+    "dur": 10.98,
+    "note": "真实的手先入画牵住（低角度逆光·v2.3 #7）",
+    "kf": "A close-up of his hand entering the frame from the left and closing over hers against the low sun, the fingers lacing, the embankment concrete falling out of focus, from a low angle. The low sun at 3200k placed behind the two figures, a two-stop bleed around their silhouettes, the embankment wall catching the spill. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. A hand entering the frame from the left and closing over another hand against the low sun, the fingers lacing, the concrete falling out of focus. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T11",
+    "dur": 9.7,
+    "note": "影子先牵手=独立镜（堤面占画幅 ≥60%·多停 4-6 帧·v2.2 #6）",
+    "kf": "A wide shot of two long shadows on the embankment concrete, the shadow hands meeting and closing, the real bodies cropped out above the frame line, the shadow heads touching, from a high angle. The low sun at 3200k placed behind the two figures, a two-stop bleed around their silhouettes, the embankment wall catching the spill. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a high angle; the camera holds a locked-off tripod frame, everything still except the living light and air. Two long shadows on embankment concrete, the shadow hands meeting and closing while the bodies stay cropped out above, the frame held still until the shadows settle. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T12",
+    "dur": 6.79,
+    "note": "牵手奔跑过整条街（扣紧那一下=识别句拍点·拇指压一下）",
+    "kf": "A wide shot of two figures running hand in hand down a narrow street away from the camera, her skirt and his shirt pulling back in the wind, the street empty behind them, at eye level. The low sun at 3200k placed behind the two figures, a two-stop bleed around their silhouettes, the embankment wall catching the spill. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Two figures running hand in hand down a narrow street away from the camera, her skirt and his shirt pulling back in the wind, the camera tracking behind them. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T13",
+    "dur": 5.77,
+    "note": "午后操场·他投她打（挥棒起手）",
+    "kf": "A wide shot of a school sports field in the afternoon with netting and a dirt infield, jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes mid-pitch and a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt at the plate with a wooden bat, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A school sports field in the afternoon with netting and a dirt infield, a young man mid-pitch and a young woman at the plate with a wooden bat. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T14",
+    "dur": 5.79,
+    "note": "挥空三次笑场（玩心档·挥拍三连快切）",
+    "kf": "A medium shot of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt. Swinging the bat through empty air for the third time and laughing at herself, the bat dropping to her shoulder, at eye level. One large north-facing sky source at 6200k raking through an open lane, soft-edged shadows on grey concrete, contrast about three to one. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young woman swinging a bat through empty air for the third time and laughing at herself, the bat dropping to her shoulder. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T15",
+    "dur": 10.22,
+    "note": "暴雨突至·伞永远斜向她那边（他半肩湿=守护外化）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes. Holding a plain long umbrella tilted hard toward her while his own shoulder darkens with rain, the street behind them blue-grey and empty, at eye level. Flat overcast rain light at 6800k, everything desaturated to blue-grey, one warm 2700k lamp under the eaves holding a small pool. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young man holding a plain long umbrella tilted hard toward a young woman while his own shoulder darkens with rain, the blue-grey street behind them empty. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T16",
+    "dur": 10.17,
+    "note": "伞下的分歧（她伸手接雨·他轻轻拉回=全片唯一分歧·v2.1 #1）",
+    "kf": "A close-up of her hand reaching out past the umbrella rim with the palm open to the rain, and his hand closing gently around her wrist to draw it back under the canopy, at eye level. Flat overcast rain light at 6800k, everything desaturated to blue-grey, one warm 2700k lamp under the eaves holding a small pool. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A hand reaching past an umbrella rim with the palm open to the rain, and another hand closing gently around the wrist to draw it back under the canopy. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T17",
+    "dur": 10.8,
+    "note": "屋檐躲雨笑出声（暖池/青灰分界可见）",
+    "kf": "A wide shot of the two of them standing under a narrow eave with the rain sheeting off the edge in a bright line, both laughing, one warm lamp behind them and the wet street cold beyond, at eye level. Flat overcast rain light at 6800k, everything desaturated to blue-grey, one warm 2700k lamp under the eaves holding a small pool. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. Two young people standing under a narrow eave with rain sheeting off the edge in a bright line, both laughing, a warm lamp behind them and the wet street cold beyond. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T18",
+    "dur": 11.86,
+    "note": "屋檐下教她假装弹吉他（耳根红·指尖只碰三根指头·羞涩三态②）",
+    "kf": "A medium shot of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt. Sitting on a step with a guitar across her knee and her hand flat on the strings, jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes crouched beside her guiding her wrist with three fingertips, his ears reddening, at eye level. Daylight through an old window at 5600k, a pale rectangle on the floor of a covered walkway, dust drifting in the beam. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young woman sitting on a step with a guitar across her knee and a hand flat on the strings, a young man crouched beside her guiding her wrist with three fingertips. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T19",
+    "dur": 10.42,
+    "note": "独自撑伞漫步街头（间奏·原版记忆点「最青涩最纯情」）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes. Walking alone along the wet street under the umbrella, the rain easing, his reflection travelling with him along the pavement, at eye level. Flat overcast rain light at 6800k, everything desaturated to blue-grey, one warm 2700k lamp under the eaves holding a small pool. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot through a 1/2 Black Pro-Mist diffusion filter with heavy highlight bloom through haze, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A young man walking alone along a wet street under an umbrella, the rain easing, his reflection travelling with him along the pavement, the camera tracking at his pace. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T20",
+    "dur": 11.16,
+    "note": "（词面物质镜）他蹲下用手指在积水里写「朴素的爱」",
+    "kf": "A close-up of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes. Crouching at the edge of a shallow puddle with one finger tracing three short strokes into the water, the marks already illegible and closing over, the surface breaking and reforming behind his fingertip, from a high angle. Daylight through an old window at 5600k, a pale rectangle on the floor of a covered walkway, dust drifting in the beam. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man crouching at the edge of a shallow puddle, one finger drawing characters in the water, the surface breaking and reforming behind his fingertip. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T21",
+    "dur": 7.34,
+    "note": "雨停后堤面空镜（水洼反光·无人物）",
+    "kf": "A wide shot of a rain-washed embankment with shallow water standing in the paving, the sky opening pale behind the railing, the concrete still dark where it is wet, from a high angle. Flat overcast rain light at 6800k, everything desaturated to blue-grey, one warm 2700k lamp under the eaves holding a small pool. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot through a 1/2 Black Pro-Mist diffusion filter with heavy highlight bloom through haze, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a high angle; the camera cranes down slowly, the height easing off as it arrives at eye level. A rain-washed embankment with shallow water standing in the paving, the sky opening pale behind the railing, the camera easing down toward the reflection in the water. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T22",
+    "dur": 7.85,
+    "note": "收起的伞靠在栏杆上（关系的静物残留）",
+    "kf": "A medium shot of a closed umbrella leaning against the concrete railing of the embankment, water running off its folds onto the paving, the sky pale behind it, at eye level. Flat overcast rain light at 6800k, everything desaturated to blue-grey, one warm 2700k lamp under the eaves holding a small pool. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot through a 1/2 Black Pro-Mist diffusion filter with heavy highlight bloom through haze, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A closed umbrella leaning against a concrete railing with water running off its folds onto the paving, the camera easing toward the wet folds. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T23",
+    "dur": 8.52,
+    "note": "回外婆家=堤面再坐（她的头又磕上肩·愿望回环）",
+    "kf": "A wide shot of the two figures sitting on the same embankment concrete in the late sun, closer together than before, her head resting against his shoulder, from a low angle. The last twenty minutes of sun at 2800k rimming hair and shoulders from camera left, the rest of the frame falling two stops under. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. Two figures sitting on the same embankment concrete in the late sun, closer together than before, her head resting against his shoulder. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T24",
+    "dur": 8.62,
+    "note": "她的手放在他胸口（上衣布料起皱=接触的物质证据）",
+    "kf": "A close-up of her palm resting flat on his chest, the cotton of his shirt creasing under her fingers, the low sun laying a thin rim across both hands, at eye level. The last twenty minutes of sun at 2800k rimming hair and shoulders from camera left, the rest of the frame falling two stops under. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A palm resting flat on a chest, the cotton creasing under the fingers, a thin rim of low sun crossing both hands. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T25",
+    "dur": 7.67,
+    "note": "黄昏骑车载她远去（背影剪影·愿望第一项的回收）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes. Riding an old steel single-speed city bicycle with chrome fenders, a wire front basket and a worn leather saddle away down the embankment road with her behind him, both reduced to dark silhouettes against the low sun, at eye level. The low sun at 3200k placed behind the two figures, a two-stop bleed around their silhouettes, the embankment wall catching the spill. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man riding a steel bicycle away down an embankment road with a young woman behind him, both reduced to dark silhouettes against the low sun. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T26",
+    "dur": 7.62,
+    "note": "巷口晚灯亮起（钠灯不校正·暖橙只落在口那里）",
+    "kf": "A wide shot of the mouth of an old alley at dusk with a single sodium lamp switching on, warm orange pooling on the concrete while the rest of the street stays cool grey, at eye level. A single sodium street lamp at 2200k over the alley mouth, warm orange pooling on the concrete, the unlit street falling into cool grey. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. The mouth of an old alley at dusk with a single sodium lamp switching on, warm orange pooling on the concrete while the rest of the street stays cool grey. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T27",
+    "dur": 11.44,
+    "note": "她先伸手（坦荡三态③·反转）→ 他愣半拍→扣紧",
+    "kf": "A medium shot of a 20-year-old East Asian woman with a soft round face and clear dark eyes, shoulder-length black hair tucked behind one ear, in a pale blue cotton blouse and a knee-length pleated skirt. Reaching her hand out first with the palm open, jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt with the collar open, straight dark trousers, scuffed canvas shoes. Pausing half a beat before his fingers close over hers, his throat moving once, at eye level. A single sodium street lamp at 2200k over the alley mouth, warm orange pooling on the concrete, the unlit street falling into cool grey. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young woman reaching her hand out first with the palm open, a young man pausing half a beat before his fingers close over hers, his throat moving once. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T28",
+    "dur": 8.62,
+    "note": "十指相扣特写（拇指压一下）+「就这样」字帧 1s（思源宋体系）",
+    "kf": "An extreme close-up of two hands laced together at the centre of the frame, the thumbs pressing once into the backs of the hands, the sodium light warm on the knuckles, at eye level. A single sodium street lamp at 2200k over the alley mouth, warm orange pooling on the concrete, the unlit street falling into cool grey. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. Two hands laced together at the centre of the frame, the thumbs pressing once into the backs of the hands, warm sodium light on the knuckles. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T29",
+    "dur": 8.02,
+    "note": "多年后同一段河堤：老单车锈成深褐·车筐野草开花",
+    "kf": "A wide shot of an old steel single-speed city bicycle with rusted chrome fenders and a wire basket leaning against a concrete railing with a chipped corner on a river embankment, its frame rusted deep brown, weeds flowering up out of the wire basket, the low river sun steady behind it, from a low angle. The low sun at 3200k over the river behind the embankment, a two-stop bleed along the concrete railing, the water flat and pale in the light. Shot on 35mm lens at f/2.8 with honest depth of field, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. An old steel bicycle leaning against a concrete railing, its frame rusted deep brown, weeds flowering out of the wire basket, the river light unchanged behind it. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   },
+   {
+    "id": "T30",
+    "dur": 7.77,
+    "note": "旁边一辆同款新车（亮漆/干净铃面/褪色红绳·橡胶把套有磨损）→ 缓摇收→黑场片名",
+    "kf": "A medium shot of a second steel single-speed city bicycle with chrome fenders and a wire front basket standing beside the rusted one on the embankment, its paint still glossy, its bell face clean, a faded red cord tied at the grip where the rubber is worn smooth, from a low angle. The low sun at 3200k over the river behind the embankment, a two-stop bleed along the concrete railing, the water flat and pale in the light. Shot on 50mm lens at f/2.8, 2001 telecine grade, skin tones natural and unlit under the daylight, black point lifted to 10-14 code with the toe intact, restrained practical bloom, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2001 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot from a low angle; the camera pans right in one slow unbroken sweep, easing in and out, the foreground sliding past first. A second bicycle of the same old city model standing beside a rusted one, glossy paint and a clean bell face, a faded red cord tied at a worn grip, the camera panning slowly across both then settling. Warm 2001 Taiwanese telecine grade, skin tones kept natural and unlit, black point lifted to 10-14 code with shadow crush intact. Fine 35mm grain. Continuous unhurried motion, camera and subject motion only."
+   }
+  ]
+ },
+ "XQ": {
+  "src": "星夜晴朗-shots-v2.py",
+  "total": 38,
+  "burned": [],
+  "missing": [
+   "XQ01",
+   "XQ02",
+   "XQ03",
+   "XQ04",
+   "XQ05",
+   "XQ06",
+   "XQ07",
+   "XQ08",
+   "XQ09",
+   "XQ09b",
+   "XQ10",
+   "XQ11",
+   "XQ12",
+   "XQ13",
+   "XQ14",
+   "XQ15",
+   "XQ16",
+   "XQ17a",
+   "XQ17b",
+   "XQ17c",
+   "XQ17d",
+   "XQ18a",
+   "XQ18b",
+   "XQ19",
+   "XQ20",
+   "XQ21",
+   "XQ22",
+   "XQ23",
+   "XQ24",
+   "XQ25",
+   "XQ26",
+   "XQ27",
+   "XQ28",
+   "XQ29",
+   "XQ30",
+   "XQ31",
+   "XQ32",
+   "XQ33"
+  ],
+  "shots": [
+   {
+    "id": "XQ01",
+    "dur": 5.78,
+    "note": "黄昏街角她靠墙等（蓝调×钠灯开场）",
+    "kf": "A medium shot of a 2000 Taipei street corner at dusk, a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes waiting leaning against a tiled shopfront wall, her canvas bag on one shoulder, her breath visible in the cooling air, at eye level. Blue-hour dusk at 8000k over a 2000 taipei street corner, low-pressure sodium streetlamp pools at 2200k laying deep orange over ink-blue asphalt, aged hand-painted signboards and old neon tubes just waking. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A Taipei street corner at dusk, a girl in a plain knit tank top leaning against a shopfront wall under a sodium streetlamp, her medium-length straight black hair with a soft side fringe and a small colored hair clip moved by a light breeze, shop lights waking one by one along the street. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ02",
+    "dur": 4.6,
+    "note": "他骑单车来",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes arriving on an old 2000 Taipei campus bicycle with a rear rack and a chrome bell, its paint dull from use, a plaid flannel shirt tied around his waist, a thin silver chain catching the streetlamp, slowing to a stop at the curb, one small ring of the chrome bell, at eye level. Blue-hour dusk at 8000k over a 2000 taipei street corner, low-pressure sodium streetlamp pools at 2200k laying deep orange over ink-blue asphalt, aged hand-painted signboards and old neon tubes just waking. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A young man on an old black campus bicycle rolling to the curb at dusk, a plaid flannel shirt tied around his waist, a thin silver chain catching the sodium orange, a distant, soft-focus girl waiting at the wall behind him. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ03",
+    "dur": 4.95,
+    "note": "她上后座",
+    "kf": "A close-up of a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes stepping to the old 2000 Taipei campus bicycle and settling onto its rear rack seat behind jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes on the saddle, her hand on his shoulder, at eye level. Blue-hour dusk at 8000k over a 2000 taipei street corner, low-pressure sodium streetlamp pools at 2200k laying deep orange over ink-blue asphalt, aged hand-painted signboards and old neon tubes just waking. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A girl in a knit tank top settling onto the rear rack of a parked old campus bicycle at dusk, the boy seated on the saddle in front of her, her hand resting on his shoulder as she settles in, sodium light warm on her sleeve. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ04",
+    "dur": 5.56,
+    "note": "双载穿过黄昏街景（街灯次亮）",
+    "kf": "A medium-wide framing of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes and a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes riding double on the old campus bicycle through the dusk street, her arms around his waist, shopfront lights waking, at eye level. Blue-hour dusk at 8000k over a 2000 taipei street corner, low-pressure sodium streetlamp pools at 2200k laying deep orange over ink-blue asphalt, aged hand-painted signboards and old neon tubes just waking. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium-wide shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. An old campus bicycle with two riders passing through a Taipei street at dusk, the girl seated on the rear rack behind the boy with her arms around his waist, her medium-length straight black hair with a soft side fringe lifting in the moving air, shop lights passing in warm layers on both sides. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ05",
+    "dur": 9.05,
+    "note": "出城上郊山公路（城灯留在身后·片头车辆记忆）",
+    "kf": "A extreme wide establishing shot of two distant figures small on an old 2000 Taipei campus bicycle with a rear rack and a chrome bell, its paint dull from use climbing the mountain highway out of the city, the Taipei basin haze sinking behind, the road pale ahead, from a high angle. Deep blue-hour ambience at 8000k with the first tungsten road lamp at 2800k waking on the mountain road, a warm band still holding at the horizon. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video. an old sedan passing in the opposite lane",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot from a high angle; the camera eases back on a slow floor dolly, beginning gently, holding through the middle, and settling to a stop. An old bicycle with two riders small on a mountain highway climbing away from the city, the pedals turning slowly, the basin lights falling behind, the road curving up toward the ridge in the last light, a single old sedan passing in the opposite lane. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ06",
+    "dur": 2.87,
+    "note": "乘着风=车侧跟拍·风灌衣袖",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes pedaling the old 2000 Taipei campus bicycle with a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes side-saddle on its rear rack, her arms around his waist, wind lifting her soft side fringe, the ridge haze bright, at eye level. Soft bright late-afternoon daylight at 5200k over a mountain highway, the asphalt pale, the far ridge haze warm. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. An old campus bicycle with two riders rolling along a mountain highway in late daylight, the girl seated on the rear rack behind the boy, the pedals turning steadily, the wind pressing the girl's knit tank top flat and streaming her side-fringed hair, the road unrolling beside them. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ07",
+    "dur": 5.83,
+    "note": "蓝天边=天大远景车小",
+    "kf": "A extreme wide establishing shot of the sky taking most of the frame, a thin ridge line and an old 2000 Taipei campus bicycle with a rear rack and a chrome bell, its paint dull from use with its two riders tiny on the road below, the blue afternoon haze deep, at eye level. Soft bright late-afternoon daylight at 5200k over a mountain highway, the asphalt pale, the far ridge haze warm. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot at eye level; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. A wide sky over a thin mountain ridge, an old bicycle with its two riders tiny on the pale road below, the camera easing up until the sky fills the frame, afternoon haze drifting. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ08",
+    "dur": 5.34,
+    "note": "一片云掉落=云影压过公路",
+    "kf": "A medium shot of a large soft cloud shadow sliding across the highway asphalt, the road grain deepening as the shadow passes over it, from a high angle. Soft bright late-afternoon daylight at 5200k over a mountain highway, the asphalt pale, the far ridge haze warm. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot from a high angle; the camera holds a locked-off tripod frame, everything still except the living light and air. The pale asphalt of a mountain highway as a large soft cloud shadow slides across it edge to edge, the road brightening and dimming as the cloud passes. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ09",
+    "dur": 3.57,
+    "note": "捏成你的形状=她对云伸手",
+    "kf": "A medium shot of a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes on the rear rack seat of an old 2000 Taipei campus bicycle with a rear rack and a chrome bell, its paint dull from use behind the boy pedaling ahead of her, her hand reaching up toward the far sky, a tall cloud standing over the ridge like a quiet figure, her fingers open, at eye level. Soft bright late-afternoon daylight at 5200k over a mountain highway, the asphalt pale, the far ridge haze warm. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A girl on the rear rack of a moving old campus bicycle, the boy pedaling in front of her, her hand reaching slowly up toward a tall cloud over the ridge, her fingers spreading against the sky, the cloud holding its shape. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ09b",
+    "dur": 5.22,
+    "note": "一口一口吃掉忧愁=风把路边蒲公英逐颗吃走（判决一 TOP3 补镜）",
+    "kf": "A close-up of wind lifting dandelion seeds one by one off the roadside grass, each small white head breaking free and drifting away over the road, from a high angle. Soft bright late-afternoon daylight at 5200k over a mountain highway, the asphalt pale, the far ridge haze warm. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera holds a locked-off tripod frame, everything still except the living light and air. Dandelion seed heads breaking free of the roadside grass one by one, each white head lifting and drifting away over the warm road, the bare stems left behind. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ10",
+    "dur": 5.29,
+    "note": "载着阳光=车影拉长在夕照",
+    "kf": "A wide shot of two distant figures riding double on an old 2000 Taipei campus bicycle with a rear rack and a chrome bell, its paint dull from use with their long shadows stretched far down the road by the low sun, the asphalt warm and bright, from a low angle. Golden-hour sun at 2900k raking low across a grass slope, long warm shadows, a single small flare where the sun clips the ridge. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. An old bicycle carrying its two riders steadily down a sunlit mountain road, their long shadows reaching the whole way, the low sun warm across the asphalt, the shadows breathing with the road surface. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ11",
+    "dur": 5.49,
+    "note": "都是雨后初晴=她仰脸",
+    "kf": "A head-and-shoulders framing of a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes on the rear rack seat of an old 2000 Taipei campus bicycle with a rear rack and a chrome bell, its paint dull from use, the boy pedaling ahead of her, her face tipped up into the late sun, eyes closed, the warm light on her skin, a small smile settling, at eye level. Golden-hour sun at 2900k raking low across a grass slope, long warm shadows, a single small flare where the sun clips the ridge. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A head-and-shoulders framing at eye level; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A girl on the rear rack of a moving bicycle, the boy pedaling in front of her, her face tipped up into the warm low sun, eyes closed, sun freckles bright, her breath slow and easy as the ride hums on. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ12",
+    "dur": 4.75,
+    "note": "蝴蝶自在飞=她追蝶（草地停车点）",
+    "kf": "A medium shot of a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes running a few light steps across the grass slope after a white butterfly drifting ahead of her, silvergrass heads bowing in her wake, at eye level. Golden-hour sun at 2900k raking low across a grass slope, long warm shadows, a single small flare where the sun clips the ridge. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A girl in a knit tank top stepping quickly across a golden grass slope after a white butterfly, silvergrass heads swaying around her, her straight hair swinging with each step, a small colored hair clip holding her side fringe. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ13",
+    "dur": 3.93,
+    "note": "因你而香=他看她（注视链·逆光·手持生活流=残余③）",
+    "kf": "A close-up of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes standing beside the parked old bicycle, one hand resting on its saddle, watching a distant girl figure chase a white butterfly across the slope, the low sun behind her, his quiet attention carried in his stillness, at eye level. Golden-hour sun at 2900k raking low across a grass slope, long warm shadows, a single small flare where the sun clips the ridge. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; a light handheld hold with a natural breath-sway of the frame, the operator easing to a stop. A young man beside a parked old bicycle watching a girl chase a butterfly across a golden slope, the low sun flaring gently behind her, his stillness holding the whole frame. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ14",
+    "dur": 5.4,
+    "note": "让夕阳飞翔=风筝线轴特写",
+    "kf": "A close-up of hands paying out a simple diamond paper kite in faded warm colors, a wooden cross spar and a long pale string wound on a bamboo spool, the string unspooling through fingers, pale string dust lifting in the golden light, from a high angle. Golden-hour sun at 2900k raking low across a grass slope, long warm shadows, a single small flare where the sun clips the ridge. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera slides laterally with small amplitude at slow speed in shallow focus. Hands unwinding string from a bamboo spool for a diamond paper kite, the pale line running out whole and taut through steady fingers, golden light on the paper. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ15",
+    "dur": 8.42,
+    "note": "风筝上天（摇起）",
+    "kf": "A wide shot of a simple diamond paper kite in faded warm colors, a wooden cross spar and a long pale string wound on a bamboo spool rising above the grass slope into the golden sky, its string taut from a low hand hold, the sun behind the paper, from a low angle. Golden-hour sun at 2900k raking low across a grass slope, long warm shadows, a single small flare where the sun clips the ridge. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 250D 5246, fine visible grain, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. A diamond paper kite climbing away from a golden grass slope, the camera easing up to follow it into the warm sky, the string singing taut. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ16",
+    "dur": 9.73,
+    "note": "并肩坐·线在两人之间（蓝调时刻转场）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes and a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes sitting side by side on the grass slope, the kite string passing between them, the first road lamp waking warm down the highway, at eye level. Deep blue-hour ambience at 8000k with the first tungsten road lamp at 2800k waking on the mountain road, a warm band still holding at the horizon. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A young man and a girl sitting side by side on a grass slope at blue hour, a kite string running up between them out of frame, the first road lamp waking warm down the highway. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ17a",
+    "dur": 1.46,
+    "note": "手牵手一步两步三步四步=白线并走·一步一剪①（同种子同帧·装配切分）",
+    "kf": "A close-up of two pairs of feet stepping together along the road center line under one streetlamp, his canvas shoe and her canvas shoe landing just past the white line, asphalt grain in the warm pool, from a high angle. One streetlamp pool at 2800k lying on the road center line, the white line bright inside the warm circle, the asphalt fading to blue-black beyond. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Two pairs of shoes stepping together in easy rhythm along a white road line under a streetlamp, the warm pool bright on the asphalt, each pair of steps landing just past the line in time. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ17b",
+    "dur": 1.38,
+    "note": "手牵手一步两步三步四步=白线并走·一步一剪②（阶梯渐快）",
+    "kf": "A close-up of two pairs of feet stepping together along the road center line under one streetlamp, his canvas shoe and her canvas shoe landing just past the white line, asphalt grain in the warm pool, from a high angle. One streetlamp pool at 2800k lying on the road center line, the white line bright inside the warm circle, the asphalt fading to blue-black beyond. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Two pairs of shoes stepping together in easy rhythm along a white road line under a streetlamp, the warm pool bright on the asphalt, each pair of steps landing just past the line in time. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ17c",
+    "dur": 1.28,
+    "note": "手牵手一步两步三步四步=白线并走·一步一剪③（阶梯渐快）",
+    "kf": "A close-up of two pairs of feet stepping together along the road center line under one streetlamp, his canvas shoe and her canvas shoe landing just past the white line, asphalt grain in the warm pool, from a high angle. One streetlamp pool at 2800k lying on the road center line, the white line bright inside the warm circle, the asphalt fading to blue-black beyond. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Two pairs of shoes stepping together in easy rhythm along a white road line under a streetlamp, the warm pool bright on the asphalt, each pair of steps landing just past the line in time. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ17d",
+    "dur": 1.21,
+    "note": "手牵手一步两步三步四步=白线并走·一步一剪④（阶梯渐快）",
+    "kf": "A close-up of two pairs of feet stepping together along the road center line under one streetlamp, his canvas shoe and her canvas shoe landing just past the white line, asphalt grain in the warm pool, from a high angle. One streetlamp pool at 2800k lying on the road center line, the white line bright inside the warm circle, the asphalt fading to blue-black beyond. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Two pairs of shoes stepping together in easy rhythm along a white road line under a streetlamp, the warm pool bright on the asphalt, each pair of steps landing just past the line in time. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ18a",
+    "dur": 2.54,
+    "note": "看星星一颗两颗三颗四颗=散星逐颗亮（数星段·一星一连线·无丝版=叠化源帧A）",
+    "kf": "A wide shot of the night sky above the dark slope, scattered warm gold stars, their places steady, a faint denser band across the middle of the sky, from a low angle. An ink-blue natural night sky crowded with warm gold stars over a dark grass slope, a denser band of faint starlight across the middle of the sky, one warm flashlight pool low in frame. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. Warm gold stars lighting one after another, each star holding its place with a slow twinkle. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ18b",
+    "dur": 2.74,
+    "note": "连成线=光丝连星（成丝版=叠化源帧B·XF_T1 落点）",
+    "kf": "A wide shot of the same night sky, a crooked line of five warm gold stars now linked by fine pale threads of light, the threads thin and steady, from a low angle. An ink-blue natural night sky crowded with warm gold stars over a dark grass slope, a denser band of faint starlight across the middle of the sky, one warm flashlight pool low in frame. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera holds a locked-off tripod frame, everything still except the living light and air. The linked stars holding their threads steady, each star holding its place with a slow twinkle. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ19",
+    "dur": 4.89,
+    "note": "背对背默默许下心愿（缓升）",
+    "kf": "A medium-wide framing of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes and a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes sitting back to back on the night grass, silhouettes against the faint starlight, at eye level. An ink-blue natural night sky crowded with warm gold stars, a denser band of faint starlight across the middle, the dark grass a low rim at the frame bottom. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium-wide shot at eye level; the camera cranes up slowly from the face, the hall opening out as the move gathers, settling on the full frame. Two silhouettes sitting back to back on night grass under a sky of warm gold stars holding their places, the camera easing up and away from them, the night wind moving her hair strands. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ20",
+    "dur": 5.76,
+    "note": "看远方的星=远星特写呼吸",
+    "kf": "A close-up of a single distant star steady in the ink-blue field, its warm point breathing with the fine grain of the night air around it, at eye level. An ink-blue natural night sky crowded with warm gold stars over a dark grass slope, a denser band of faint starlight across the middle of the sky, one warm flashlight pool low in frame. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. A single warm gold star holding steady in the ink-blue night, its point breathing softly, the fine starfield drifting almost imperceptibly around it. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ21",
+    "dur": 5.67,
+    "note": "重复句=星线五点成形·第六星初醒（判决二工4）",
+    "kf": "A wide shot of the crooked line of five warm stars holding its threads, a sixth star beginning to wake at the line's end, from a low angle. An ink-blue natural night sky crowded with warm gold stars over a dark grass slope, a denser band of faint starlight across the middle of the sky, one warm flashlight pool low in frame. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera eases back on a slow floor dolly, beginning gently, holding through the middle, and settling to a stop. A completed line of five warm gold stars linked by pale threads holding steady across the night sky, a sixth star waking brighter at the line's end as the camera eases back until the whole line reads end to end above the dark slope. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ22",
+    "dur": 2.24,
+    "note": "它一定实现=指尖沿光丝划到头",
+    "kf": "A close-up of a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes with her arm raised, one fingertip tracing slowly along the faint thread of the star line above her, her face following the star path, at eye level. An ink-blue natural night sky crowded with warm gold stars, a denser band of faint starlight across the middle, the dark grass a low rim at the frame bottom. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A girl on night grass with her arm raised, her fingertip moving slowly along the faint gold thread already in the sky, the thread holding steady, her face catching the star line's warm glow as she follows it to the end. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ23",
+    "dur": 7.24,
+    "note": "风筝线在夜里仍牵着",
+    "kf": "A close-up of the kite string running up out of frame into the dark, one hand holding the spool low, the line's faint silver catching starlight, at eye level. One warm flashlight beam at 2800k lying low across night grass, silvergrass heads catching the rim, the slope beyond sinking into blue-black darkness. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. A pale kite string running up from a steady hand into the night sky, the camera following the line up out of frame, the line's faint silver catching starlight, the spool turning a slow notch, the fingers clear. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ24",
+    "dur": 7.37,
+    "note": "夜风·线微颤",
+    "kf": "A close-up of the kite line trembling in a night gust, the grass heads bowing in the same wind, one streetlamp far down the road breathing warm, at eye level. One warm flashlight beam at 2800k lying low across night grass, silvergrass heads catching the rim, the slope beyond sinking into blue-black darkness. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. A kite line trembling in a night gust while silvergrass heads bow around it in the same wind, the distant streetlamp a small steady point of warm orange far down the road. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ25",
+    "dur": 8.69,
+    "note": "两人回头望城里灯=俯拍人物致敬（受众卡①·判决一受1）",
+    "kf": "A medium shot of two distant figures standing on the dark mountain road seen from directly above, turned toward the far city lights, the road a pale thread beside them, top-down. Ink-blue natural night over the mountain road, a small bicycle battery lamp pool at 3000k carrying ahead, distant sodium village lights, the sky deep blue-black. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot; the camera holds a locked-off tripod frame, everything still except the living light and air. A top-down view of only two figures standing close on an empty dark road, the far city a scatter of soft unreadable light points beyond the ridge, the night wind moving their clothes. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ26",
+    "dur": 9.02,
+    "note": "夜骑=载着你仿佛载着阳光（夜版）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes pedaling the old 2000 Taipei campus bicycle seen from behind, a girl with medium-length straight black hair and a small colored hair clip, in a plain knit tank top and low-rise jeans seated side-saddle on its rear rack, her arms around his waist, her head bowed toward his back, at eye level. Ink-blue night over the mountain road, the small battery lamp's warm pool held low on the asphalt, the two riders sinking into shadow against far sodium lights, only their outlines catching the far glow, deep blue-black sky. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. An old bicycle carrying two down a night mountain road seen from behind, the girl seated on the rear rack leaning with the curves, both riders dark silhouettes, the small lamp's thin warm beam touching the asphalt ahead, far sodium lights sliding past. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ27",
+    "dur": 7.96,
+    "note": "路旁花影夜版（花主体+她发肩软边·人脸变体四翻车判例弃用=单人脸暖光构图看镜头先验不可破）",
+    "kf": "A close-up of white roadside flowers catching the small bicycle lamp glow, her shoulder and the soft edge of her hair entering the frame beside them, the night road dark beyond, at eye level. Ink-blue natural night over the mountain road, a small bicycle battery lamp pool at 3000k carrying ahead, distant sodium village lights, the sky deep blue-black. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. White flowers swaying in the warm glow of a small bicycle lamp, her hair edge and shoulder soft at the frame edge, the night road breathing dark beyond. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ28",
+    "dur": 11.4,
+    "note": "风筝更高=夕飞夜版（逆着星）",
+    "kf": "A wide shot of a simple diamond paper kite in faded warm colors, a wooden cross spar and a long pale string wound on a bamboo spool high in the dark sky above the slope, its paper dim against the stars, the string running down to a small hand at the frame edge, at eye level. An ink-blue natural night sky crowded with warm gold stars over a dark grass slope, a denser band of faint starlight across the middle of the sky, one warm flashlight pool low in frame. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. A diamond kite small and dark high in a starfield night, its pale string running down out of frame, the stars steady behind it as the paper sways. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ29",
+    "dur": 7.52,
+    "note": "迎着风=夜路并肩走",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a plain white short-sleeve shirt, dark denim jeans and worn canvas shoes and a 20-year-old Taipei girl of the year 2000 with a soft oval face, gentle almond eyes, a small rounded nose, medium-length straight black hair with a soft side fringe pinned by a small colored hair clip, in a plain knit tank top, low-rise jeans and canvas shoes walking side by side along the night highway shoulder, their hands nearly joined, the warm road lamp ahead of them, at eye level. Ink-blue natural night over the mountain road, a small bicycle battery lamp pool at 3000k carrying ahead, distant sodium village lights, the sky deep blue-black. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; a steadicam follows with fluid motion at walking pace, a faint handmade sway under the glide. A young man and a girl walking side by side along a night road toward a warm streetlamp, their hands nearly joined between them, the night wind moving their clothes. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ30",
+    "dur": 6.04,
+    "note": "手牵手夜版=白线并走（路灯池）",
+    "kf": "A wide shot of two distant figures small on the road walking the white center line from lamp pool to lamp pool, their joined hands between them, their shadows paired and re-paired, from a high angle. Ink-blue natural night over the mountain road, a small bicycle battery lamp pool at 3000k carrying ahead, distant sodium village lights, the sky deep blue-black. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a high angle; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. Two figures small on a night road walking the white center line from one streetlamp pool to the next, their joined hands between them, their paired shadows stretching and turning as they pass each lamp. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ31",
+    "dur": 5.43,
+    "note": "连线第二次=更亮",
+    "kf": "A wide shot of the star line lighting brighter this time, its five linked threads a warmer gold, a sixth star awake at the line's end, the whole sky a deep ink-blue drum, from a low angle. An ink-blue natural night sky crowded with warm gold stars over a dark grass slope, a denser band of faint starlight across the middle of the sky, one warm flashlight pool low in frame. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a low angle; the camera eases in from almost still on a slow floor dolly, gathering pace gently and settling as it arrives. The star line over the dark slope holding brighter, its five warm gold threads steady and whole end to end, a sixth star awake at the line's end, the camera easing toward it. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ32",
+    "dur": 5.57,
+    "note": "星线全貌映着两个剪影",
+    "kf": "A extreme wide establishing shot of the full star line arched above the slope, and small below it the two silhouettes standing close, their heads tipped back, at eye level. An ink-blue natural night sky crowded with warm gold stars, a denser band of faint starlight across the middle, the dark grass a low rim at the frame bottom. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot at eye level; the camera cranes down slowly, the height easing off as it arrives at eye level. A complete line of linked stars arched above a dark slope, its threads even and steady as the only light in the sky, two tiny silhouettes below with their heads tipped back, the camera easing down toward them. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "XQ33",
+    "dur": 18.77,
+    "note": "第六星光丝落定+定格延窗收尾奏（装配=剪辑席微呼吸案：冻结+极慢推 13s 累计缩 3-4%·fade 251s 起 8s 渐黑·源 5s·i2v 禁现画线=残余④）",
+    "kf": "A medium shot of the sixth star of the line joined by one last thread of pale gold light, the line complete end to end, and below in the dark the two silhouettes hand in hand, the grass heads still, at eye level. An ink-blue natural night sky crowded with warm gold stars, a denser band of faint starlight across the middle, the dark grass a low rim at the frame bottom. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off tripod frame, everything still except the living light and air. The completed star line resting still and whole end to end, its threads quiet, the newest thread of pale gold light settled between the last two stars, and below in the dark two silhouettes standing hand in hand, everything settling to stillness. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   }
+  ]
+ },
+ "KN": {
+  "src": "初见的她-shots-v2.py",
+  "total": 30,
+  "burned": [],
+  "missing": [
+   "KN01",
+   "KN02",
+   "KN03",
+   "KN04",
+   "KN05",
+   "KN06",
+   "KN07",
+   "KN08",
+   "KN09",
+   "KN10",
+   "KN11",
+   "KN12",
+   "KN13",
+   "KN14",
+   "KN15",
+   "KN16",
+   "KN17",
+   "KN18",
+   "KN19",
+   "KN20",
+   "KN20b",
+   "KN21",
+   "KN22a",
+   "KN22b",
+   "KN23",
+   "KN24",
+   "KN25",
+   "KN28",
+   "KN29",
+   "KN30"
+  ],
+  "shots": [
+   {
+    "id": "KN01",
+    "dur": 7.22,
+    "note": "他叠机（手部特写）",
+    "kf": "A close-up of two hands folding a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight on a rooftop ledge, five fingers clearly separated on each hand, the thumb and index finger pinching the wing edge, knuckle creases visible, the creases pressed flat one by one, the dusk city soft below, from a high angle. Blue-hour dusk at 8000k over a 2000 taipei rooftop, sodium haze rising from the streets, a water tower standing black against the sky glow. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up from a high angle; the camera slides laterally with small amplitude in shallow focus, easing in at the start and settling to a stop at the end. Hands folding a white paper plane on a rooftop ledge at dusk, each crease pressed flat in turn, the paper catching the last light. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN02",
+    "dur": 6.84,
+    "note": "天台全景（水塔/晾衣绳·城在脚下）",
+    "kf": "A medium shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a washed denim jacket over a white graphic tee, loose straight jeans, a thin silver chain and a braided leather bracelet, white canvas shoes standing on a 2000 Taipei rooftop among strung clotheslines and a black corrugated-tin water tower, his thick black fringe lying flat over his eyebrows, the dusk city soft below the parapet, at eye level. Blue-hour dusk at 8000k over a 2000 taipei rooftop, sodium haze rising from the streets, a water tower standing black against the sky glow. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off frame, everything still except the living light and air. A young man in a washed denim jacket standing on a Taipei rooftop at dusk among strung clotheslines and a water tower, the whole city bowl dim and warm below the parapet, his gaze drifting off past the camera toward the sky above the city. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN03",
+    "dur": 9.0,
+    "note": "他持机立于边缘（城为底）",
+    "kf": "A close-up of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a washed denim jacket over a white graphic tee, loose straight jeans, a thin silver chain and a braided leather bracelet, white canvas shoes at the parapet edge holding a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight back by its tail, his eyes on the sky above the city, the wind in his fringe, at eye level. Blue-hour dusk at 8000k over a 2000 taipei rooftop, sodium haze rising from the streets, a water tower standing black against the sky glow. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera eases in from almost still on a slow level move, gathering pace gently and settling as it arrives. A young man at a rooftop parapet holding a white paper plane back by its tail, the dusk city far below, his fringe moved by the rising wind. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN04",
+    "dur": 6.78,
+    "note": "掷出（burst 快）",
+    "kf": "A close-up of the throw: a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight just released from a follow-through hand, the thrower's open hand with five separated fingers still in frame at the lower right, the wrist following through, a faint motion streak just behind the wing, the rooftop ledge and water tower streaking past below, at eye level. Blue-hour dusk at 8000k over a 2000 taipei rooftop, sodium haze rising from the streets, a water tower standing black against the sky glow. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera picks the plane up at its release and rises with it, easing into a settle as it climbs. A single white paper plane with crisp folded edges lifting away in one clean arc off a rooftop into an open dusk sky, the thrower's open hand still in its follow-through at the lower right, the one black corrugated-tin water tower standing on its steel legs below, clean air and open dusk sky around that one plane. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN05",
+    "dur": 6.74,
+    "note": "想要有直升机=纸机穿探照光柱（CEO 10-12 00:2x 歌词意象令：真飞行器入画=字面直译判负·删机·纸机=少年的直升机）",
+    "kf": "A medium shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight climbing through the silver-blue night above the city bowl, the paper crossing between two pale searchlight pillars, at eye level. The night city bowl under a silver-blue moonlit haze, the street lights a cool fine scatter with the warm points small and sparse, two pale searchlight pillars rising thin and steady from far rooftops into the sky. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A white paper plane climbing through a silver-blue night over the city bowl, crossing between two pale searchlight pillars holding thin and steady, the pillar light laying a soft edge on its wings as it climbs. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN06",
+    "dur": 6.42,
+    "note": "掠过屋顶升空（蓝渐深）",
+    "kf": "A medium shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight rising past the last rooftops of the city edge into deepening blue air, the streets falling away beneath it, at eye level. Blue-hour dusk at 8000k over a 2000 taipei rooftop, sodium haze rising from the streets, a water tower standing black against the sky glow. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. A paper plane climbing past dark rooftops into deep blue air, the camera easing up with it as the street lights sink below the frame. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN07",
+    "dur": 7.2,
+    "note": "每天每天想着你=升空寻望俯瞰城（她的天台亮一盏灯·判决一立3）",
+    "kf": "A extreme wide establishing shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight small and high above the whole city bowl, and far below one single rooftop window warm-lit among the sodium scatter, from a high angle. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot from a high angle; the camera holds a locked-off frame, everything still except the living light and air. A paper plane holding high above the whole night city bowl, and far below one single rooftop window burning warm among the scatter of sodium lights. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN08",
+    "dur": 5.76,
+    "note": "她的灯窗（让我碰到你·许愿锚）",
+    "kf": "A close-up of a rooftop window lit warm, a slim girl in a striped knit top with a small beaded bracelet pausing inside the light, her straight black hair with a solid full fringe, a red-tipped paper plane resting on the ledge outside, at eye level. One small rooftop window lit warm at 2800k in the blue darkness, its light laying a short amber path across the roof ledge. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera eases in from almost still on a slow level move, gathering pace gently and settling as it arrives. A warm rooftop window with a slim girl in a striped knit top with a small beaded bracelet and a solid full fringe pausing inside the light, a red-tipped paper plane resting on the ledge, the window breathing softly as she stands still. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN09",
+    "dur": 2.59,
+    "note": "漂亮得让我面红=他天台仰脸（夜天台·判决二年2·手持生活流=残余③）",
+    "kf": "A head-and-shoulders framing of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a washed denim jacket over a white graphic tee, loose straight jeans, a thin silver chain and a braided leather bracelet, white canvas shoes on the rooftop with his face tipped up to the first stars, his thick black fringe lying flat over his eyebrows, a warm flush on his cheeks, the plane gone from his hand, at eye level. A night rooftop with the city glow rising from below the parapet, the first stars faint above the haze. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium framing at eye level; a light handheld hold with a natural breath-sway of the frame, easing to a stop. A young man on a night rooftop with his face tipped up to the first stars, a warm flush on his cheeks, his eyes following something high above. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN10",
+    "dur": 3.2,
+    "note": "飞姿1=宽弧回旋（卡「初见的她」hook 行首）",
+    "kf": "A medium shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight carving a wide slow arc over the city lights, its wings catching a streetlamp flare, at eye level. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera pans right in one slow unbroken sweep, easing in and out, the foreground sliding past first. A paper plane carving a wide slow arc above night city lights, its white wings flashing as they cross a streetlamp flare, the skyline wheeling past. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN11",
+    "dur": 3.6,
+    "note": "飞姿2=迎面直飞（翼尖弹·hook 行首）",
+    "kf": "A close-up of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight nose-on to the camera, its wings flexing once as it climbs, the city lights soft circles behind, at eye level. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera eases in from almost still on a slow level move, gathering pace gently and settling as it arrives. A paper plane climbing past the camera on its three-quarter line, its near wing flexing once, the night city reduced to soft circles of light behind it. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN12",
+    "dur": 3.08,
+    "note": "飞姿3=穿过两楼灯阵之间（hook 行首）",
+    "kf": "A medium shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight threading between two apartment towers whose windows are strung with warm lights, the gaps closing around its path, at eye level. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A paper plane threading between two lit apartment towers, warm windows sliding past on both sides close to its wingtips, the gap opening again beyond. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN13",
+    "dur": 9.16,
+    "note": "飞姿4=全城灯碗上的小点（四连 hook 收口）",
+    "kf": "A extreme wide establishing shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight a single pale point high above the whole lit bowl of the city, the streets a warm drift far below, at eye level. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot at eye level; the camera holds a locked-off frame, everything still except the living light and air. A paper plane holding high over the whole lit bowl of a night city, the streets a slow warm drift far below, the sky holding it still. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN14",
+    "dur": 7.32,
+    "note": "收拍=暖微光尾迹（夜空语义对齐·判决二年2）",
+    "kf": "A close-up of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight trailing a faint warm shimmer through the dark, its paper edge lit from the city below, at eye level. Night air ambience with a faint warm shimmer trailing behind a small paper plane, the city lights below catching the paper. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A paper plane trailing a faint warm shimmer through the night, its white edge lit softly from the city below as it holds a steady line. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN15",
+    "dur": 10.95,
+    "note": "穿云（雾流过翼）",
+    "kf": "A medium shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight punching up through a moving cloud layer, thin mist streaming off its wings, the grey breaking into blue above, at eye level. Silver-blue moonlight at 4400k over an endless cloud deck, the cloud tops carrying a faint warm rim from the city glow far below, the moon ringed by a soft halo. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off frame, everything still except the living light and air. A paper plane holding its line just above a moving cloud deck, thin mist lifting from its wings, the blue opening ahead. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN16",
+    "dur": 11.9,
+    "note": "云海月晕（极缓长镜）",
+    "kf": "A wide shot of an endless moonlit cloud deck under a haloed moon, a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight small above the white sea, the city gone far below, at eye level. Silver-blue moonlight at 4400k over an endless cloud deck, the cloud tops carrying a faint warm rim from the city glow far below, the moon ringed by a soft halo. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot at eye level; the camera eases back on a slow level move, beginning gently, holding through the middle, and settling to a stop. An endless cloud deck under a haloed moon, the paper plane holding still above the white sea, the camera easing back until the moon halo fills the sky. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN17",
+    "dur": 10.32,
+    "note": "银河全景（主呼吸镜1·星尘缓旋·伪影锚=判决二可5）",
+    "kf": "A extreme wide establishing shot of the whole arc of a warm gold star band across the ink-blue night, the cloud deck a dark rim below, star dust thick along the middle of the sky, at eye level. A broad band of warm gold star dust arched across an ink-blue night sky, fine stars seeded through the dark, the grain of the night air thick and soft. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot at eye level; the camera eases in from almost still on a slow level move, gathering pace gently and settling as it arrives. The night sky full of countless separate round points of warm gold light, each point small, round and distinct, spread evenly through an ink-blue sky, the points drifting apart at the slowest breath, the cloud deck a dark rim below the frame. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN18",
+    "dur": 10.53,
+    "note": "银河近景（主呼吸镜2·伪影锚=判决二可5）",
+    "kf": "A close-up of a dense field of small round warm gold points filling the frame edge to edge, the points close together, the blue-black between them still deep and dark, the film grain fine and soft, at eye level. Deep blue-black night air seen at the closest grain, a dense field of small round warm gold points filling the frame edge to edge, the points sitting close together, the blue-black between the points still deep and dark. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera slides laterally with small amplitude in shallow focus, easing in at the start and settling to a stop at the end. The night sky in close detail, a dense field of separate round points of warm gold light holding across the whole frame, every point small and round and distinct, the points drifting apart at the slowest breath, the star dust staying thick through the dark. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN19",
+    "dur": 5.3,
+    "note": "纸机漂进星流（纸面染金）",
+    "kf": "A medium shot of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight drifting into the gold star stream, its white paper warming gold at the edges, the stars thickening around it, at eye level. A broad band of warm gold star dust arched across an ink-blue night sky, fine stars seeded through the dark, the grain of the night air thick and soft. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera travels alongside the subject at the subject's own pace, easing with each step and settling when the subject stills. A paper plane drifting up into a stream of warm gold stars, its white paper warming to gold at the edges as the star field thickens around it. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN20",
+    "dur": 4.25,
+    "note": "融化在银河里（XF_T2 唯一叠化源帧）",
+    "kf": "A close-up of a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight dissolving softly into the star stream, its silhouette thinning into light, the fold lines of the paper becoming threads of star dust, at eye level. A broad band of warm gold star dust arched across an ink-blue night sky, fine stars seeded through the dark, the grain of the night air thick and soft. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off frame, everything still except the living light and air. A paper plane dissolving softly into a stream of warm gold stars, its silhouette thinning into light until only the fold lines remain as threads of star dust. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN20b",
+    "dur": 3.84,
+    "note": "感谢地心引力=星尘逆引力折拢成纸机下坠（归返因果补·判决一立2）",
+    "kf": "A medium shot of the warm gold star dust gathering back inward against its own drift, folding itself into the small sharp shape of a paper plane high above the far city lights, its nose tilted down toward the streets below, the whole shape angled downhill in a slow dive, a faint streak of gold dust trailing above it, at eye level. A broad band of warm gold star dust arched across an ink-blue night sky, fine stars seeded through the dark, the grain of the night air thick and soft. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off frame, everything still except the living light and air. The gold paper plane of the frame easing into a slow dive toward the city far below, the star dust still threading above it. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN21",
+    "dur": 14.85,
+    "note": "她的天台·红尾纸机停在檐上（13.66s 窗·15s 政策内单挂·判决二配1）",
+    "kf": "A close-up of a small plain white paper plane folded from unruled notebook paper, its single red mark on the tail tip resting on a rooftop ledge beside a warm-lit window, the red wing tip turned toward the light, at eye level. One small rooftop window lit warm at 2800k in the blue darkness, its light laying a short amber path across the roof ledge. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera eases in from almost still on a slow level move, gathering pace gently and settling as it arrives. A cream paper plane, its single red mark on the tail tip, resting on a rooftop ledge beside a warm-lit window, the red tail catching the light as the window breathes. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN22a",
+    "dur": 8.63,
+    "note": "两天台隔城相望·她的天台端（双线交叉锚帧A）",
+    "kf": "A extreme wide establishing shot of a far rooftop alone on one side of the night city bowl, one small warm window light burning on its ledge, the streets a soft warm drift running away toward the far side of the city, from a high angle. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot from a high angle; the camera holds a locked-off frame, everything still except the living light and air. A single far rooftop with one small warm light burning on its ledge, the streets a soft warm drift running away from it toward the far side of the night city, the frame holding still. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN22b",
+    "dur": 8.57,
+    "note": "两天台隔城相望·他的天台端（双线交叉锚帧B）",
+    "kf": "A extreme wide establishing shot of a rooftop on the near side of the night city bowl, the black corrugated-tin water tower and strung clotheslines dark against the sky glow, the whole bowl of lights spread below the parapet, from a high angle. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot from a high angle; the camera holds a locked-off frame, everything still except the living light and air. A rooftop with the dark wooden water tank on its steel legs and strung clotheslines against the night sky glow, the whole bowl of city lights spread below the parapet, the frame holding still. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN23",
+    "dur": 3.71,
+    "note": "他的天台（俯望城）",
+    "kf": "A wide shot of jman, a 20-year-old Taiwanese student with heavy-lidded monolid eyes, a thick lower lip, softly rounded cheeks, a flat round nose tip, a blunt rounded jaw and natural unretouched skin with visible pores, in a washed denim jacket over a white graphic tee, loose straight jeans, a thin silver chain and a braided leather bracelet, white canvas shoes sitting on the rooftop edge with his elbows on his knees, his thick black fringe lying flat over his eyebrows, looking across the whole night city, the water tower behind him, from a high angle. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 35mm lens at f/2.8 with honest depth of field, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A wide shot from a high angle; the camera cranes down slowly, the height easing off as it arrives at eye level. A young man sitting on a rooftop edge above the night city, elbows on knees, the whole bowl of lights below him, the camera easing down behind his stillness. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN24",
+    "dur": 3.93,
+    "note": "她的天台（仰·灯窗内初见=升 med 露脸投递·选A）",
+    "kf": "A medium shot of the warm rooftop window from across the gap, a 20-year-old Taiwanese girl of the year 2000, a softly sweet oval face with full rounded cheeks, large bright dark double-lidded eyes with gentle innocent warmth, a small straight nose, soft medium-full rosy lips, long straight black hair with a solid blunt full fringe, in a striped knit top with a small beaded bracelet inside the light, her skin carrying fine natural texture and faint unevenness, her lips matte and soft, her long straight hair and gentle bright eyes visible for the first time, a small plain white paper plane folded from unruled notebook paper, its single red mark on the tail tip held to her chest, at eye level. One small rooftop window lit warm at 2800k in the blue darkness, its light laying a short amber path across the roof ledge. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera holds a locked-off frame, everything still except the living light and air. A girl inside a warm rooftop window holding a cream paper plane, its red tail tip toward the window, to her chest, her eyes lifting slowly toward the stars, the window light breathing. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN25",
+    "dur": 5.4,
+    "note": "两灯之间的城（全力包含你）",
+    "kf": "A extreme wide establishing shot of a single small warm window light burning on one far rooftop at the left of the frame, a cold white street-lamp glow far across the city at the right of the frame, the whole night city bowl lying open between the two distant lights, the streets a slow warm drift far below, at eye level. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 24mm wide-angle lens, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. An extreme wide establishing shot at eye level; the camera holds a locked-off frame, everything still except the living light and air. A night city seen between the single warm window at the left and the cold white street lamp at the right, the whole lit city lying open between them, the streets drifting below. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN28",
+    "dur": 8.92,
+    "note": "她的红尾机从她的天台升空（她的回答·15s 政策内 10s 源）",
+    "kf": "A medium shot of a small plain white paper plane folded from unruled notebook paper, its single red mark on the tail tip lifting off from her rooftop window light, the warm square falling away below it as it climbs, at eye level. One small rooftop window lit warm at 2800k in the blue darkness, its light laying a short amber path across the roof ledge. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera tilts up in one slow unbroken ascent, easing in and settling as the upper subject enters the frame. A cream paper plane, its single red mark on the tail tip, lifting off from a warm rooftop window, the square of light falling away below it as it climbs into the night. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN29",
+    "dur": 7.52,
+    "note": "让我碰到你=双机航线交错而过（卡「初见的她」hook 串·定格源）",
+    "kf": "A close-up of two small hand-folded paper planes crossing paths high above the city, one plain white and one cream paper plane with its wing tip dipped in red, their thin notebook-paper wings slight against the towers, wingtips a hand-span apart, the streets far below, at eye level. The night city bowl of taipei seen from high above, warm sodium scatter across ink-blue darkness, aged hand-painted signboards and old neon shop fronts among the apartment windows, a slow drift of small lights, a low-rise 2000 taipei skyline of apartment rooftops and water towers. Shot on 85mm portrait lens at f/2.8, gentle falloff softened by diffusion filter, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A close-up at eye level; the camera holds a locked-off frame, everything still except the living light and air. Two hand-folded paper planes, one on ruled white paper and one on cream paper with a single red mark on its tail tip, crossing paths high above a night city with a hand-span of air between their wingtips, their thin paper wings catching the city light, both holding their line as they pass. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   },
+   {
+    "id": "KN30",
+    "dur": 4.8,
+    "note": "落回天台双机并排定格收（239.03=歌长·定格收口）",
+    "kf": "A medium shot of a small plain white paper plane folded from unruled notebook paper, its single red mark on the tail tip settling onto the rooftop ledge beside a plain white paper plane folded from a single sheet of notebook paper, its creases crisp, one wing slightly buckled from an earlier flight, two planes side by side in the window light, the city dim beyond, at eye level. One small rooftop window lit warm at 2800k in the blue darkness, its light laying a short amber path across the roof ledge. Shot on 50mm lens at f/2.8, 2000 telecine grade, warm skin tones, milky lifted blacks, blooming practical highlights, slight color bleed, shot on 35mm Kodak Vision 500T 5279, visible grain, halation on practical lights, as a film still from a 2000 Taiwanese music video.",
+    "i2v": "Single continuous take at 24fps, 16:9. A medium shot at eye level; the camera eases in from almost still on a slow level move, gathering pace gently and settling as it arrives. The ruled white plane and the cream plane with its red tail tip coming to rest side by side on the rooftop ledge in the warm window light, then holding absolutely still to the last frame. Warm 2000 Taiwanese telecine grade, warm skin tones, milky lifted blacks. Visible 35mm film grain. Restrained continuous motion, camera and subject motion only."
+   }
+  ]
+ }
+}

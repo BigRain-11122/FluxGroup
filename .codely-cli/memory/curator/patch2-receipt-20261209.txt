@@ -1,0 +1,27 @@
+=== patch2 锚点预检（每条必须恰好命中 1 次） ===
+  [OK] hits=1 :: ????????????2026-12-09 ???
+  [OK] hits=1 :: ?? CODELY.md?39.5KB/128 ??git ???
+  [OK] hits=1 :: ?? 275KB/382 ?/298 ??? L1 ?? 7 ?
+  [OK] hits=1 :: L2 topics=?? 97 ??git ?? 71?26 ???????????? 2 ? ? 99 ??
+
+=== 改后 L232 预览 ===
+- [2026-12-09 11:20] 【记忆面现状与治理口径·2026-12-09 治理后实测】四层：注入面=全局 CODELY.md（9.3KB/42 行）+ 项目 CODELY.md（32.8KB/59 行，git 跟踪）；**memory.md 不进注入**（项目 266KB/371 行/288 条，超 L1 预算约 6.6 倍，git 未跟踪），它只是平台工具面；L2 topics=项目 99 份（git 跟踪 71，未入库 29 含导航 _INDEX.md；本次治理新归档 2 份）+ 全局 35 份，导航一律走 `.codely-cli/memory/topics/_INDEX.md`。`Tools/memory-budget-gate.py` 在盘但 12-07 删 125 个计划任务后无人调度，4h 闸与日班均已停，治理改由会话接令手动执行。三条铁律：①改 memory.md 前先快照到 `D:\FluxGroup-store\backups\memory-snapshot-<date>\`；②删条目必先归档全文到 topics；③写任何指针前必先实测该路径存在（PowerShell Select-String 对反斜杠路径会零命中，须用 Python 兜底）。
+
+=== 落盘 ===
+  快照 -> D:\FluxGroup-store\backups\memory-snapshot-20261209\postpatch2-memory.md
+  SAVED memory.md lines 374->374 bytes 273069->273088
+
+=== 后检 ===
+  memory.md
+    应消失仍存在: 无
+    应保留却丢失: 无
+  CODELY.md
+    应消失仍存在: 无
+    应保留却丢失: 无
+  残留裸 modules/: 3 处
+    ... （独立单元，团结 2022.3.62t19 / 1.11.2；D16 接替 D12 的 t17，旧 modules/m-a4-engine/project 已退役）。机制（D17）：`engine/O ...
+    ... *（团结 2022.3.62t19 / 1.11.2；D16 立基、**D17** 独立为单元——`modules/m-a4-engine/project-t19` 与旧 t17 均已退役，另一会话  ...
+    ... 块会被 claim→deliver 判"零工作量"；新模块登记时先自检 `writes` 是否含 `modules/<id>/`，否则交付必假红。另：新工作树默认没有 gitignored 的运行时数 ...
+  残留 G 盘符: 0 处
+
+APPLY=True EXIT=0

@@ -1,0 +1,248 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09",
+  "purpose": "把集团切成互不重叠的条线。一个路径只属于一条线；一条线只有一个写者；跨线只读。",
+  "org": {
+    "updated": "2026-12-09",
+    "authority": "CEO 2026-12-09 口述正典：FLUX 下面只有 2 条线——硅基宇宙、子公司条线；子公司=金融 / 自媒体 / 游戏 / CPH4实验室，实验室里含雷达、技能库、专家库等。",
+    "lines": [
+      {
+        "id": "A",
+        "name": "硅基宇宙",
+        "root": "silicon-earth",
+        "lanes": ["L1-world", "L2-resident"],
+        "components": [
+          { "name": "世界引擎", "path": "silicon-earth/engine/", "note": "团结 2022.3.62t19 + URP，世界本体" },
+          { "name": "UGC", "path": "silicon-earth/world/", "note": "内容侧：概念/资产/规格/tuanjie 原型（2026-12-09 已迁入 silicon-earth）" },
+          { "name": "硅基居民智能体", "path": "life/", "note": "BigLife 独立仓：genes/census/年轮/智能体身份与记忆" }
+        ],
+        "output": "团结 URP 世界 + UGC 内容 + 居民智能体"
+      },
+      {
+        "id": "B",
+        "name": "子公司条线",
+        "subsidiaries": [
+          { "name": "金融", "lanes": ["L5-quant"] },
+          { "name": "自媒体", "lanes": ["L4-content"] },
+          { "name": "游戏", "lanes": ["L6-game"] },
+          {
+            "name": "CPH4实验室",
+            "lanes": ["L8-hub", "L9-tools"],
+            "charter": "cph4/LAB-CHARTER.md",
+            "modules": ["AI引擎与本地模型", "服务器端与城市运行", "研究部门", "生产管线与SOP", "角色与动作自动化", "程序化工具赋能", "雷达", "技能库", "专家库"]
+          }
+        ]
+      },
+      {
+        "id": "0",
+        "name": "系统与根（不属任何业务线）",
+        "lanes": ["L11-root", "L10-local"]
+      },
+      {
+        "id": "X",
+        "name": "存量仓（盘上保留，不在四条现役子公司内）",
+        "lanes": ["L3-commerce", "L7-compute"]
+      }
+    ],
+    "note": "lanes 仍是路径归属的机器判据（R1 一路径一写者）；org 是组织层归口，二者不冲突。"
+  },
+  "rules": [
+    "R1 一个路径只属于一条线（最深前缀胜），未归线视为违规",
+    "R2 一条线在同一时刻只有一个写者（人/机器/循环），其余角色只读",
+    "R3 一个仓库只有一个推送者；其他克隆只读，要改先提卡给该线 owner",
+    "R4 每个常驻循环必须登记在册，且只准写自己线的路径",
+    "R5 顶层新增目录/文件必须先在 LINES 登记，否则 pre-commit 告警",
+    "R6 冲突时后到者停手，由该线 owner 裁决，不许两边各改各的",
+    "R7 跨线依赖只读引用，不许直接改对方数据；要改走契约"
+  ],
+  "lanes": [
+    {
+      "id": "L1-world",
+      "name": "硅基未来世界",
+      "kind": "主营",
+      "paths": ["silicon-earth/"],
+      "owner": "表现席 / 世界席 / 人席",
+      "machines": ["传家宝", "公司生产力机"],
+      "git": { "repo": "FluxGroup(主仓)", "publisher": "同主仓" },
+      "output": "团结工程 + tile 资产 + 世界内核",
+      "loops": [],
+      "status": "在飞"
+    },
+    {
+      "id": "L2-resident",
+      "name": "居民域（人口生产）",
+      "kind": "主营上游",
+      "paths": ["life/"],
+      "owner": "人席",
+      "machines": ["公司生产力机"],
+      "git": { "repo": "Biglife.git", "publisher": "公司生产力机（2026-12-02 已归一）" },
+      "output": "genes 基因库 / census 户籍 / 年轮迭代",
+      "loops": ["BigLife-OSLoop", "BigLife-PoolGenLoop"],
+      "status": "已归一（旧历史存 archive/pre-fork-20261127）"
+    },
+    {
+      "id": "L3-commerce",
+      "name": "商业化域",
+      "kind": "主营下游",
+      "paths": ["domain/"],
+      "owner": "生意席",
+      "machines": ["小钢炮"],
+      "git": { "repo": "BigDomain.git", "publisher": "BigDomain-OSLoop 所在机" },
+      "output": "归属感经济蓝图 / 定价与共治",
+      "loops": ["BigDomain-OSLoop"],
+      "status": "OSLoop 已停"
+    },
+    {
+      "id": "L4-content",
+      "name": "BigStream 内容",
+      "kind": "子公司",
+      "paths": [
+        "cph4/fleet/mv-album-001-jay/",
+        "cph4/fleet/drama-dept-v1/",
+        "cph4/fleet/drama-001-stockera/",
+        "cph4/fleet/duanju-dept-v1/",
+        "cph4/fleet/social/",
+        "cph4/fleet/shortvideo-dept/",
+        "cph4/fleet/bili-ops/",
+        "cph4/fleet/selfmedia/",
+        "cph4/fleet/meme-daily-v1/",
+        "cph4/fleet/video-remix-dept/",
+        "cangku/"
+      ],
+      "owner": "内容席",
+      "machines": ["传家宝"],
+      "git": { "repo": "FluxGroup(主仓)", "publisher": "同主仓" },
+      "output": "成片 / 短视频 / 账号内容",
+      "loops": [],
+      "status": "存量维护"
+    },
+    {
+      "id": "L5-quant",
+      "name": "BigMoney 量化",
+      "kind": "子公司",
+      "paths": ["quant/"],
+      "owner": "量化席",
+      "machines": ["小钢炮", "算力大脑"],
+      "git": { "repo": "BigMoney.git + 其下 vendor 克隆", "publisher": "quant/bigmoney" },
+      "output": "回测报告 / 策略资产",
+      "loops": [],
+      "status": "存量维护"
+    },
+    {
+      "id": "L6-game",
+      "name": "BigGame 游戏（主项目 GimmeAll / 吸嘟嘟车机）",
+      "kind": "子公司",
+      "paths": ["gaming/", "FamilyBuild_CAR/"],
+      "owner": "游戏席",
+      "machines": ["公司生产力机"],
+      "git": { "repo": "MiniGame.git（子目录 吸嘟嘟_车机版_主工程/GimmeAll）", "publisher": "游戏席" },
+      "output": "可玩包（车机主项目 + 独立小游戏）",
+      "loops": [],
+      "status": "主项目；代码归属 MiniGame 仓（2026-12-02 更正：不另建独立仓）"
+    },
+    {
+      "id": "L7-compute",
+      "name": "算力与模型",
+      "kind": "支撑",
+      "paths": ["compute/"],
+      "owner": "算力席",
+      "machines": ["算力大脑", "公司生产力机"],
+      "git": { "repo": "BigCompute.git", "publisher": "BigCompute-OSLoop 所在机" },
+      "output": "本地模型服务 / 批处理",
+      "loops": ["BigCompute-OSLoop"],
+      "status": "存量"
+    },
+    {
+      "id": "L8-hub",
+      "name": "中枢（含机队运维）",
+      "kind": "中枢",
+      "paths": ["cph4/", "docs/", "AI-KB/", "fleet-inbox/"],
+      "exclude": [
+        "cph4/fleet/mv-album-001-jay/",
+        "cph4/fleet/drama-dept-v1/",
+        "cph4/fleet/drama-001-stockera/",
+        "cph4/fleet/duanju-dept-v1/",
+        "cph4/fleet/social/",
+        "cph4/fleet/shortvideo-dept/",
+        "cph4/fleet/bili-ops/",
+        "cph4/fleet/selfmedia/",
+        "cph4/fleet/meme-daily-v1/",
+        "cph4/fleet/video-remix-dept/"
+      ],
+      "owner": "总控",
+      "machines": ["MacBook", "公司生产力机"],
+      "git": { "repo": "FluxGroup(主仓)", "publisher": "同主仓" },
+      "output": "调度 / 记忆 / 审计 / 法务 / 令台账",
+      "loops": ["FluxGroup-RepoSlim(Disabled)", "HQ-* 巡检族"],
+      "status": "在跑"
+    },
+    {
+      "id": "L9-tools",
+      "name": "工具",
+      "kind": "支撑",
+      "paths": ["Tools/", "skills/", "agents/"],
+      "owner": "总控",
+      "machines": ["全部"],
+      "git": { "repo": "FluxGroup(主仓)", "publisher": "同主仓" },
+      "output": "全集团共享脚本与门禁",
+      "loops": [],
+      "status": "在跑"
+    },
+    {
+      "id": "L10-local",
+      "name": "仓内本地存储",
+      "kind": "本地",
+      "paths": ["media/", "_attic/", "_data/", "build/"],
+      "owner": "总控",
+      "machines": ["公司生产力机"],
+      "git": { "repo": "不入库（gitignored）", "publisher": "无" },
+      "output": "媒体产物 / 归档 / 缓存 / 工具落地",
+      "loops": [],
+      "status": "只增不删（build 除外）"
+    },
+    {
+      "id": "L11-root",
+      "name": "集团根与仓规则",
+      "kind": "系统",
+      "paths": ["<root>", ".codely-cli/", ".codely/"],
+      "owner": "总控",
+      "machines": ["MacBook"],
+      "git": { "repo": "FluxGroup(主仓)", "publisher": "同主仓" },
+      "output": "NOW/AI/CODELY/REPO-MAP/.gitignore/.gitattributes/hooks",
+      "loops": [],
+      "status": "在跑"
+    }
+  ],
+  "conflicts_resolved": [
+    {
+      "id": "X1",
+      "问题": "BigLife 两侧同时推同一仓，历史分叉（领先1277/落后27955）",
+      "规则": "R3，一仓一推送者",
+      "处置": "冻结一侧后按人判规则并增量（未决）"
+    },
+    {
+      "id": "X2",
+      "问题": "多窗口/多机直推主仓 main，反复非快进",
+      "规则": "R3 + 推前必 fetch/pull --rebase",
+      "处置": "推送者=主仓工作副本；其余只读"
+    },
+    {
+      "id": "X3",
+      "问题": "33 个嵌套仓主仓看不见",
+      "规则": "R3，登记在 NESTED-REPOS-v1",
+      "处置": "已出册"
+    },
+    {
+      "id": "X4",
+      "问题": "顶层目录无主（build/data/state/research/_archive）",
+      "规则": "R5，顶层必须归线",
+      "处置": "已归位/已移出，build 登记为本地工具区"
+    },
+    {
+      "id": "X5",
+      "问题": "循环写别人线的路径",
+      "规则": "R4，循环必须登记且只写自己线",
+      "处置": "本册列出已知循环；未登记的循环视为违规"
+    }
+  ]
+}

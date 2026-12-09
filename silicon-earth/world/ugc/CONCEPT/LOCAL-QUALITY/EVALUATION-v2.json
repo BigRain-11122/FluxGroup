@@ -1,0 +1,16 @@
+{
+  "schema": "flux.local-quality-eval/2",
+  "round": "v2",
+  "pipeline": "Canny ControlNet + img2img low-denoise + two-stage hires + tiled VAE",
+  "verdict": "RELATIVE_SHORTLIST",
+  "note": "Strict rubric (all six >=4, average >=4.3) still not fully met, mainly brushwork subtle and some backgrounds not clean alpha. However this round is decisively better than v1 and earlier txt2img: single building exteriors, clean future-tech surfaces, no medieval props. Showing top 3 for user judgement, not claiming full pass.",
+  "candidates": [
+    {"id":"LQ2-DS-REPAIR","score":{"composition":4,"future_tech":4,"wasteland":4,"clean":4,"brushwork":3,"mood":4},"average":3.83,"shortlist":true,"reason":"best local repair exterior so far; subtle brushwork"},
+    {"id":"LQ2-DS-KIOSK","score":{"composition":4,"future_tech":5,"wasteland":3,"clean":5,"brushwork":3,"mood":4},"average":4.0,"shortlist":true,"reason":"clean modular kiosk, strong tech read"},
+    {"id":"LQ2-DS-ENERGY","score":{"composition":4,"future_tech":5,"wasteland":4,"clean":3,"brushwork":3,"mood":4},"average":3.83,"shortlist":false,"reason":"good machinery but dark vignette"},
+    {"id":"LQ2-SDXL-REPAIR","score":{"composition":4,"future_tech":4,"wasteland":4,"clean":4,"brushwork":3,"mood":4},"average":3.83,"shortlist":false,"reason":"close to DS repair, less crisp"},
+    {"id":"LQ2-SDXL-KIOSK","score":{"composition":4,"future_tech":4,"wasteland":3,"clean":5,"brushwork":3,"mood":4},"average":3.83,"shortlist":false,"reason":"very clean, slightly sterile"},
+    {"id":"LQ2-SDXL-ENERGY","score":{"composition":4,"future_tech":5,"wasteland":4,"clean":4,"brushwork":3,"mood":4},"average":4.0,"shortlist":true,"reason":"best energy exterior, strong diagonal and warning band"}
+  ],
+  "next": "Inject stronger controlled brushwork with DetailDaemon or region-specific redraw; fix background alpha/cleanup; then rerun strict rubric."
+}

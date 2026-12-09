@@ -1,0 +1,89 @@
+{
+  "schema": "flux.art-style/1",
+  "lockedAt": "2026-12-05",
+  "authority": "silicon-earth/CONTRACTS/art-world-v1.json",
+  "note": "硅基世界美术风格锁。任何字段与 art-world-v1.json 冲突时以契约为准；本文件只提供风格词、色板角色与批产默认值。",
+  "camera": {
+    "projection": "orthographic",
+    "eulerDeg": { "x": 55, "y": 25, "z": 0 },
+    "orthographicSize": 13,
+    "distanceM": 44,
+    "digest": "sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a",
+    "phrase": "fixed orthographic top-down three-quarter view, camera Euler 55 degrees pitch, 25 degrees yaw, zero perspective convergence, no lens distortion"
+  },
+  "raster": {
+    "pxPerM": 96,
+    "pxPerBlock": 1152,
+    "ppu": 96,
+    "tileM": 12,
+    "alphaFeatherMaxPx": 2,
+    "colorRoles": { "min": 48, "max": 64, "target": 56 },
+    "pixelColors": {
+      "scope": "global",
+      "min": 96,
+      "max": 256,
+      "target": 192,
+      "perAssetMin": 16,
+      "perAssetMax": 96
+    },
+    "note": "颜色角色 48–64 为调色板角色数；pixelColors 96–256 是全局调色板总量，不是单件使用量。单件实测 16–85 色，故单件门槛 16–96。W4 判定的假绿口径按此唯一化。"
+  },
+  "modular": {
+    "terrainM": 0.5,
+    "structureM": 0.25,
+    "detailM": 0.125,
+    "heightSnapM": 0.05,
+    "worldRotationsDeg": [0, 90, 180, 270],
+    "fiveGeometries": ["solid", "walkable", "install", "clearance", "anchor"],
+    "fourOccupancy": ["solid", "walkable", "install", "clearance"],
+    "idPattern": "^[a-z][a-z0-9-]{2,47}$"
+  },
+  "paletteRoles": {
+    "rustEnamel": "#C65A2E",
+    "oxideTeal": "#4A7C82",
+    "signalCyan": "#6FD3D6",
+    "dustConcrete": "#A7A196",
+    "charcoalOpenings": "#262A2C",
+    "animeCream": "#E8DCC4",
+    "hazardOchre": "#D8A93A",
+    "sageWeeds": "#7E8B6A",
+    "skinWarm": "#E8B89A"
+  },
+  "materials": [
+    "chipped enamel over oxidized steel, visible brush drag and edge wear",
+    "riveted galvanized sheet with matte cartoon-PBR response, restrained specular",
+    "weathered concrete with dust, cracks and sage weeds in joints",
+    "heavy canvas awning with folded seams and impasto brush texture",
+    "cast resin robot shell with painted joint seams",
+    "anime-leaning clean colour separation with dark teal shadow mass, not black outline"
+  ],
+  "edgeTreatment": "thick brush-painted texture with visible stroke edges, 3 to 5 value ramps per colour role, heavy silhouette, restrained dark contour only where value separation fails, no photoreal micro-detail, no baked cast shadow in base colour",
+  "detailDensity": "one readable memory hook per asset, silhouette legible at 96px, structure voxel 0.25m, detail 0.125m, terrain 0.5m, at most 12 materials per asset, brushwork must survive 50% downscale",
+  "prompt": {
+    "stylePrefix": "wasteland light science-fiction game asset, Western AAA Studio-style fixed orthographic top-down view, brush-painted heavy impasto texture, cartoon PBR, anime-leaning colour palette, isolated modular world asset",
+    "styleSuffix": "albedo base-colour layer only with visible brushwork, light and ambient occlusion delivered as separate channels, 48 to 64 colour roles with 3 to 5 value ramps each, one object only, transparent background with real alpha",
+    "negative": "photorealistic, 3d render, octane, text, letters, watermark, logo, signature, people, characters, animals, perspective distortion, fisheye, multiple objects, grid, frame, border, background scenery, landscape, sky, neon, heavy black outline, blurry, low quality, jpeg artifacts, flat vector, pure flat colour, no brush texture, baked shadow, contact shadow, window glow"
+  },
+  "gates": {
+    "minIoU": 0.9,
+    "maxBakedLightContrast": 0.3,
+    "bakedStatistic": "p95",
+    "bakedFormula": "|L_albedo - L_beauty| / 255, opaque pixels, L=0.299R+0.587G+0.114B",
+    "alphaFeatherMaxPx": 2,
+    "maxAssetBytes": 4194304,
+    "assetByteBasis": "sourcePNG",
+    "runtimeBudget": "NOT_ASSESSED - 需通道打包/压缩分档方案后定义",
+    "manifestSchema": "flux.sd-manifest/1"
+  },
+  "localBatch": {
+    "server": "http://127.0.0.1:8188",
+    "checkpoint": "DreamShaperXL_Lightning-SFW.safetensors",
+    "steps": 8,
+    "cfg": 2.0,
+    "sampler": "euler",
+    "scheduler": "normal",
+    "batchSize": 1,
+    "skipMinBytes": 100000,
+    "minFreeVramMb": 6000
+  }
+}

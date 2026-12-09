@@ -1,0 +1,48 @@
+{
+ "shot": "stone-S020",
+ "film": "stone",
+ "test": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-S020_480.mp4",
+  "clip_mtime": 1796363927.1258833,
+  "strip": "media/mv-album-001-jay/review/stone/stone-S020-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-S020_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 357687,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.112,
+     "contrast": 0.153,
+     "warmth": -0.028
+    },
+    {
+     "luma": 0.11,
+     "contrast": 0.144,
+     "warmth": -0.023
+    },
+    {
+     "luma": 0.117,
+     "contrast": 0.152,
+     "warmth": -0.018
+    }
+   ],
+   "warmth_mid": -0.023,
+   "ok": true
+  },
+  "round": 2,
+  "built_at": "2026-12-04 13:58:56",
+  "verdict": null
+ },
+ "scene": "sc02-showcase-crowd-wish",
+ "lyric": "经过苏美女神身边 我以女神之名许愿"
+}

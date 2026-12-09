@@ -1,0 +1,24 @@
+{
+  "id": "m-b3-archive",
+  "name": "保管",
+  "domain": "生意",
+  "status": "usable",
+  "owner": "生意席",
+  "duty": "把一段真实的话/影像存进来，且能被找到",
+  "inputs": "用户内容 / events.jsonl 的某一段",
+  "outputs": "具名、带 sha256 的档案卷（.jsonl + .manifest.json）",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "python modules/m-b3-archive/archive.py save --name week-812-818 --from-events 812 818",
+  "verify": "python modules/m-b3-archive/tests/test_archive.py",
+  "forbidden": "不得修改其他模块目录；不得私改契约；不得改写事件流",
+  "next": "接真实用户内容（话/影像）与跨卷索引，先定一条真实内容的入库路径",
+  "writes": [
+    "modules/m-b3-archive/data/"
+  ],
+  "reads": [
+    "modules/m-w2-clock/data/events.jsonl"
+  ]
+}

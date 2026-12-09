@@ -1,0 +1,36 @@
+{
+  "schema": "flux.region/1",
+  "seed": 42,
+  "domain": "city-01",
+  "cols": 4,
+  "rows": 4,
+  "count": 16,
+  "edges": {
+    "pairs": 24,
+    "conflicts": 0
+  },
+  "validate": {
+    "ok": 16,
+    "bad": 0
+  },
+  "hash": "9447f9af6040cac156a35d083c9c4f27edcd9f970c8cc7daff23db9c8e2acd7a",
+  "generatedAt": "2026-12-03T06:48:02.856Z",
+  "files": [
+    "city-01__p-0001.json",
+    "city-01__p-0002.json",
+    "city-01__p-0003.json",
+    "city-01__p-0004.json",
+    "city-01__p-0005.json",
+    "city-01__p-0006.json",
+    "city-01__p-0007.json",
+    "city-01__p-0008.json",
+    "city-01__p-0009.json",
+    "city-01__p-0010.json",
+    "city-01__p-0011.json",
+    "city-01__p-0012.json",
+    "city-01__p-0013.json",
+    "city-01__p-0014.json",
+    "city-01__p-0015.json",
+    "city-01__p-0016.json"
+  ]
+}

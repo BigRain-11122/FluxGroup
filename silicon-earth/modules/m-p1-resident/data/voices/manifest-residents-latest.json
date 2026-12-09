@@ -1,0 +1,12 @@
+{
+ "mode": "residents",
+ "model": "qwen3.5:4b",
+ "seed": 20261203,
+ "ts": "2026-12-07 09:54",
+ "people": 24,
+ "fallback": 1,
+ "fallback_rate": 0.042,
+ "tok_per_s": 122.8,
+ "elapsed_s": 12.2,
+ "out": "modules/m-p1-resident/data/voices/resident-voices.jsonl"
+}

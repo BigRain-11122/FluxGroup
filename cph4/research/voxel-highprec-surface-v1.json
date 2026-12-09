@@ -1,0 +1,129 @@
+{
+  "id": "VOXEL-HIGHPREC-SURFACE-v1",
+  "title": "高精度体素建模流程 · 领域整面清单",
+  "created": "2026-12-07",
+  "owner": "silicon-earth 体素美术线",
+  "note": "接到『建立高精度体素建模流程』指令后 5 分钟内先出的领域整面。状态=已具备/缺口/待调研；trigger=该面何时成为关键路径。四路调研已全部回填到 R-20261207-voxel-highprec-modeling-sop.md v2。",
+  "resolution_ladder_official": {
+    "source": "48个.vox本地实测 + ephtracy/voxel-model，见 SOP §4.4.2",
+    "character": "20×21×20 / 294-563体素 / 实到用色12-21",
+    "animation": "24-31格 / 351-1287体素每帧",
+    "landmark": "84-126³ / 226k-848469体素 / 实到用色6-12",
+    "scan": "126×57×89 / 40265体素",
+    "canvas_max": "256³单物体画布；512³渲染体积；SVO 16k³属离线层不是建模精度",
+    "principle": "256槽是寻址空间，实到用色≤12才是质量门；细节不靠色数（Aerialod 968色仍达梯度0.304）"
+  },
+  "hard_constraints": [
+    "不做 LOD/SVDAG（CEO 令，俯视角固定距离）",
+    "URP 14.2.0-t1 单一渲染栈，不引第二套",
+    "44 色上限，主色60/辅30/强调10",
+    "AI 只出概念/三视图/深度/mesh 草稿，禁 mesh 直出成品库",
+    "明度跨度 p10-p90≥60，示例图实测 152-162"
+  ],
+  "surface": [
+    {
+      "id": "S01",
+      "face": "技术框锁定",
+      "status": "已具备/官方分辨率锚点已补",
+      "trigger": "立项第一件事；分辨率/尺度档位/机位一变全盘返工",
+      "current": "0.5m建筑/0.25m道具/0.125m角色；俯视3/4固定；无LOD；Froxel导入0.08m/格",
+      "gap": "官方实测分辨率阶梯已补（见下 resolution_ladder）；仍需把它写成本项目资产卡的强制档位"
+    },
+    {
+      "id": "S02",
+      "face": "参考与三视图",
+      "status": "已具备方向/缺操作细则",
+      "trigger": "任何英雄资产开建前",
+      "current": "手册要求主视+前/侧/顶三视图，格距一致",
+      "gap": "三视图不一致的重画判据、格距标定方法未落 SOP"
+    },
+    {
+      "id": "S03",
+      "face": "Blockout / visual hull",
+      "status": "缺口",
+      "trigger": "剪影不过不进细节；这是高精度地基",
+      "current": "手册写了 visual hull 交集 + 圆角 intersect 原则",
+      "gap": "没有可执行的 visual hull 生成工具/脚本；IoU 0.95 阈值未用本项目实测标定"
+    },
+    {
+      "id": "S04",
+      "face": "剪影 IoU 量化闸",
+      "status": "工具已落地/阈值待标定",
+      "trigger": "Blockout 完成后、细化之前",
+      "current": "Tools/voxel_silhouette_iou.py：Otsu+最大连通域抠图算 IoU/Precision/Recall；三态验证=自比1.0/噪声0.0035/当前样件0.546",
+      "gap": "IoU≥0.95 是手册假设值未用本项目标定；当前 workshop 样件实测 0.546 FAIL（recall0.889/precision0.586，剪影偏瘦偏小）；缺遮挡物掩膜流程"
+    },
+    {
+      "id": "S05",
+      "face": "曲面阶梯/倒角/圆角工艺",
+      "status": "调研进行中（4.2 工艺agent）",
+      "trigger": "任何曲面/圆形件；决定有没有『塑料方块感』",
+      "current": "已确认手法来源：MagicaCSG SDF 倒角前处理 / IsoMesh 角色1体素倒角 / Froxel import_mesh --voxel-size 0.08",
+      "gap": "等 4.2 工艺调研回填：倒角链、法线/材质补偿、阶梯节奏的具体操作"
+    },
+    {
+      "id": "S06",
+      "face": "三级细节与节奏",
+      "status": "部分具备",
+      "trigger": "单格细化阶段",
+      "current": "大形→中形→微形；每10-20体素一个节奏破；平面留白",
+      "gap": "微形（铆钉/磨损/苔斑）如何不噪点化的具体操作与密度公式未量化"
+    },
+    {
+      "id": "S07",
+      "face": "色板与材质 ID 系统",
+      "status": "部分具备",
+      "trigger": "细化后、烘焙前",
+      "current": "6-8槽/44上限；MATL _diffuse/_metal/_glass/_emit",
+      "gap": "VoxelMeshBuilder 目前只用顶点色，材质 ID 未走 shader 分槽；金属/玻璃/发光的高精度表达缺落地"
+    },
+    {
+      "id": "S08",
+      "face": "AO/软阴影/GI 烘焙",
+      "status": "部分具备",
+      "trigger": "材质确定后",
+      "current": "4档AO(0.52/0.70/0.86/1.0)；Froxel HLSL 路径追踪出 GI PNG",
+      "gap": "VoxBaker.cs 确定性逐面 AO 未实现；GI 目前是调制项非最终质感；边角 AO 过渡不够细腻"
+    },
+    {
+      "id": "S09",
+      "face": "引擎真实机位验收",
+      "status": "已具备（生产管线）",
+      "trigger": "入库前最后一道",
+      "current": "VoxelForgePipeline 五闸+七负控+URP 正交预览+manifest",
+      "gap": "验收闸目前只有明度/色板/bounds/密度/非空白，缺剪影/材质分层/细节密度闸"
+    },
+    {
+      "id": "S10",
+      "face": "工具链与编辑器",
+      "status": "调研完成",
+      "trigger": "决定手工/程序化分工时",
+      "current": "MagicaVoxel 0.99.7.2 DCC + cuda_voxelizer(656★)扫描转.vox + Froxel(17★)校验批渲 + 自有VoxelLit.shader（GitHub无现成URP方块体素asset）",
+      "gap": "无阻塞；贪心合并须按同色+同AO+同材质分组（P1）；GPL工具只用产物不嵌代码"
+    },
+    {
+      "id": "S11",
+      "face": "程序化/AI 辅助生成边界",
+      "status": "调研完成",
+      "trigger": "批量资产/UGC 管线设计",
+      "current": "三张清单已定：进生产=cuda_voxelizer/manifold/IsoMesh；只概念=Hunyuan3D/InstantMesh/TripoSR/TRELLIS/DVD(64³)；禁用=AI直出终版/非商用许可/GPL入库",
+      "gap": "无阻塞；DVD 64³+预测熵可做待补洞热图（P2）"
+    },
+    {
+      "id": "S12",
+      "face": "Benchmark 与量化锚点",
+      "status": "工具已落地/已测出差距",
+      "trigger": "判定『高精度』达标与否",
+      "current": "Tools/voxel_quality_benchmark.py 已跑：sample0=spread160.9/edge0.270/flat0.311/center+72.7；当前样件=spread184.3/edge0.147/flat0.753/center-30.9",
+      "gap": "当前样件三大差距：flat_frac 0.75 vs 标杆0.31（细节密度不足）、edge_density 0.147 vs 0.27、center_vs_side -30.9 vs +72.7（构图落点反向）；官方示例体素维度/色板数待核查"
+    },
+    {
+      "id": "S13",
+      "face": "缺陷模式库",
+      "status": "部分具备",
+      "trigger": "验收判负时归因",
+      "current": "手册列了 frog 8 个反例 + 一票否决项",
+      "gap": "缺按『症状→根因→修法』索引的缺陷库，便于自动判负后直接给修法"
+    }
+  ]
+}

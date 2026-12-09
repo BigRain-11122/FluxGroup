@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flux.world/schemas/flux.placement/1",
+  "title": "Flux Placement Instance",
+  "description": "落位实例契约。作品版本被放进世界的一次存在。lockedVersion 一旦写入，作者后续发版不自动跟随；升级须落位者显式选择。本文件由世界侧写，不进作者包。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "instanceId", "work", "spot", "owner", "state", "locked", "adoptedAt"],
+  "properties": {
+    "schema": { "const": "flux.placement/1" },
+    "instanceId": { "type": "string", "pattern": "^pl-[a-z0-9-]{4,48}$" },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workId", "version", "digest"],
+      "properties": {
+        "workId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,47}$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "spot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worldId", "x", "y", "z", "yaw"],
+      "properties": {
+        "worldId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,47}$" },
+        "plotId": { "type": "string", "maxLength": 32 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "yaw": { "enum": [0, 90, 180, 270] }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["player", "resident", "world"] },
+        "id": { "type": "string", "minLength": 1, "maxLength": 48 }
+      }
+    },
+    "state": { "enum": ["trial", "adopted", "retired"] },
+    "locked": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "digest"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "adoptionId": { "type": "string", "pattern": "^ad-[a-z0-9-]{4,48}$" },
+    "adoptedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "retiredAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "retireReason": { "type": "string", "maxLength": 200 }
+  }
+}

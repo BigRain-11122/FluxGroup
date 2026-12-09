@@ -1,0 +1,55 @@
+{
+ "shot": "stone-C05",
+ "film": "stone",
+ "test": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-C05_480.mp4",
+  "clip_mtime": 1796356451.1634984,
+  "strip": "media/mv-album-001-jay/review/stone/stone-C05-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-C05_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 758210,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.2,
+     "contrast": 0.159,
+     "warmth": 0.077
+    },
+    {
+     "luma": 0.213,
+     "contrast": 0.168,
+     "warmth": 0.071
+    },
+    {
+     "luma": 0.2,
+     "contrast": 0.157,
+     "warmth": 0.081
+    }
+   ],
+   "warmth_mid": 0.071,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 11:54:20",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director",
+   "at": "2026-12-04 13:14:27",
+   "round": 1,
+   "fails": [],
+   "note": "油盏微距干净：火苗+一缕青烟、石面质感对、无伪影"
+  }
+ },
+ "scene": "sc05-carve-and-bury",
+ "lyric": "我给你的爱写在西元前（二唱）"
+}

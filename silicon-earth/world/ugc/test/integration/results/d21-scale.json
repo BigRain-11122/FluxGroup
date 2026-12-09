@@ -1,0 +1,87 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d21-scale",
+  "title": "D21 ⑤规模验证",
+  "generatedAt": "2026-12-05T17:54:18.302Z",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "NOT_ASSESSED": 2,
+    "MISSING": 0
+  },
+  "checks": [
+    {
+      "id": "D21-5a",
+      "title": "32 块（96×48m）逐块网格尺寸与参数源一致",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "blockCount": 32,
+        "nx": 8,
+        "nz": 4,
+        "badBlocks": [],
+        "totalHeightVerts": 20000,
+        "totalWalkableCells": 18432
+      }
+    },
+    {
+      "id": "D21-5b",
+      "title": "全量结构摘要可复算且与历史终态一致",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "recomputed": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa",
+        "expected": "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+      }
+    },
+    {
+      "id": "D21-5c",
+      "title": "重建范围可按笔画枚举（每笔受影响块数可机读）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "stages": [
+          {
+            "id": "st1-flatten-corridor",
+            "tool": "terrain",
+            "op": "flatten",
+            "blockCount": 18
+          },
+          {
+            "id": "st2-draw-road",
+            "tool": "road",
+            "op": "draw",
+            "blockCount": 32
+          },
+          {
+            "id": "st3-place-building",
+            "tool": "building",
+            "op": "place",
+            "blockCount": 2
+          },
+          {
+            "id": "st4-attach-awning",
+            "tool": "prop",
+            "op": "attach",
+            "blockCount": 1
+          }
+        ],
+        "totalBlockTouches": 53
+      }
+    },
+    {
+      "id": "D21-5d",
+      "title": "帧时间 / 显存 / 引擎重建耗时",
+      "status": "NOT_ASSESSED",
+      "note": "本机无 Profiler 采样、无团结实机会话、无 VERSION.md；不编数字，捕获计划见 REVISION-20261205/W7-QA-PERF.md",
+      "evidence": null
+    },
+    {
+      "id": "D21-5e",
+      "title": "多地块压力（>2 地块）与卸载重载只出现一次实例",
+      "status": "NOT_ASSESSED",
+      "note": "当前仅 96×48 双地块样板；D22 已把多地块压力测试延至 M2",
+      "evidence": null
+    }
+  ]
+}

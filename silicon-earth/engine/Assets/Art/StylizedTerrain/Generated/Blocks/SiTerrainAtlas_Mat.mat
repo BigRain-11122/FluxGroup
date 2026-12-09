@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SiTerrainAtlas_Mat
+  m_Shader: {fileID: 4800000, guid: b0b41896d5c40cf408ab9f472b27f628, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _ControlMap:
+        m_Texture: {fileID: 2800000, guid: 5da5e3cd047afe34b9e6c5c435f65d7c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer0Map:
+        m_Texture: {fileID: 2800000, guid: 0e5bc9874f4d50944a9c3a7f23927a9c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer0Normal:
+        m_Texture: {fileID: 2800000, guid: 1675cf539637ca24e8357d2438ca5fa6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer1Map:
+        m_Texture: {fileID: 2800000, guid: 3fec0190575a37b448990cb11f153d54, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer1Normal:
+        m_Texture: {fileID: 2800000, guid: 60ee4b2904445234ab372ce8e3066b56, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer2Map:
+        m_Texture: {fileID: 2800000, guid: 679325d77f78f5542a0b8a7d788f8b4a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer2Normal:
+        m_Texture: {fileID: 2800000, guid: 9faa80e65bfb5834d954ae60db99639a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer3Map:
+        m_Texture: {fileID: 2800000, guid: 610d09ab6a90be947bf53c2d9f0d0b5b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Layer3Normal:
+        m_Texture: {fileID: 2800000, guid: a84bb62610d367a428a056d32ffeba1e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Layer0Tiling: 18
+    - _Layer1Tiling: 12
+    - _Layer2Tiling: 9
+    - _Layer3Tiling: 14
+    - _Metallic: 0
+    - _SiAmbientMin: 0.28
+    - _SiBandSoftness: 0.08
+    - _SiBands: 4
+    - _SiControlSharpness: 6
+    - _SiControlTiles: 16
+    - _SiNormalStrength: 1.6
+    - _SiSpecBands: 2
+    - _SiTileMeters: 64
+    - _Smoothness: 0.2
+    m_Colors:
+    - _Layer0Color: {r: 0.69, g: 0.84, b: 0.57, a: 1}
+    - _Layer1Color: {r: 0.8, g: 0.79, b: 0.73, a: 1}
+    - _Layer2Color: {r: 0.9, g: 0.7, b: 0.48, a: 1}
+    - _Layer3Color: {r: 0.92, g: 0.9, b: 0.86, a: 1}
+    - _SiLightTint: {r: 1, g: 0.95, b: 0.86, a: 1}
+    - _SiMidTint: {r: 0.82, g: 0.85, b: 0.89, a: 1}
+    - _SiShadowTint: {r: 0.41999996, g: 0.47999996, b: 0.54999995, a: 1}
+  m_BuildTextureStacks: []

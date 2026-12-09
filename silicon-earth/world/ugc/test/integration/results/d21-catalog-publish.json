@@ -1,0 +1,142 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d21-catalog-publish",
+  "title": "D21 ④目录与发布",
+  "generatedAt": "2026-12-05T17:54:18.004Z",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "NOT_ASSESSED": 1,
+    "MISSING": 1
+  },
+  "checks": [
+    {
+      "id": "D21-4a",
+      "title": "目录覆盖全部资产、解锁标记与最新修订均为可机读字段",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "catalog": [
+          {
+            "assetId": "ground-sidewalk",
+            "latestRevision": 1,
+            "unlocked": true
+          },
+          {
+            "assetId": "wall-facade",
+            "latestRevision": 2,
+            "unlocked": true
+          },
+          {
+            "assetId": "door-shop",
+            "latestRevision": 1,
+            "unlocked": true
+          },
+          {
+            "assetId": "awning-span",
+            "latestRevision": 1,
+            "unlocked": true
+          },
+          {
+            "assetId": "bench-repair",
+            "latestRevision": 1,
+            "unlocked": true
+          }
+        ],
+        "assetIds": [
+          "ground-sidewalk",
+          "wall-facade",
+          "door-shop",
+          "awning-span",
+          "bench-repair"
+        ]
+      }
+    },
+    {
+      "id": "D21-4b",
+      "title": "升级后旧修订仍可解析：实例锁 v1、目录最新 v2、v1 定义在册",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "instance": {
+          "instanceId": "shop-01",
+          "assetId": "wall-facade",
+          "revision": 1,
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rotDeg": 0,
+          "chunks": [
+            "b3_0",
+            "b4_0"
+          ],
+          "state": {
+            "open": true
+          }
+        },
+        "catalogRevisions": [
+          {
+            "assetId": "wall-facade",
+            "revision": 1,
+            "note": "旧修订仍可解析（已摆实例锁定它）"
+          },
+          {
+            "assetId": "wall-facade",
+            "revision": 2,
+            "note": "新修订：换皮，不改入口"
+          }
+        ],
+        "catalog": [
+          {
+            "assetId": "ground-sidewalk",
+            "latestRevision": 1,
+            "unlocked": true
+          },
+          {
+            "assetId": "wall-facade",
+            "latestRevision": 2,
+            "unlocked": true
+          },
+          {
+            "assetId": "door-shop",
+            "latestRevision": 1,
+            "unlocked": true
+          },
+          {
+            "assetId": "awning-span",
+            "latestRevision": 1,
+            "unlocked": true
+          },
+          {
+            "assetId": "bench-repair",
+            "latestRevision": 1,
+            "unlocked": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D21-4c",
+      "title": "两间不同布局的店（含一套测试解锁）",
+      "status": "MISSING",
+      "note": "samples/repair-shop 只有一份资产包与一份跨块实例，无第二布局/解锁记录",
+      "evidence": {
+        "checkedPaths": [
+          "samples/repair-shop/layouts",
+          "samples/repair-shop/shop-a.json",
+          "samples/repair-shop/shop-b.json",
+          "examples/pkg"
+        ]
+      }
+    },
+    {
+      "id": "D21-4d",
+      "title": "目录发布到工坊并验证 workshop.enabled=false 的发布边界",
+      "status": "NOT_ASSESSED",
+      "note": "无 build/win64 包、无发布回执、无工坊配置；不得用 catalog 字段代替发布证据",
+      "evidence": null
+    }
+  ]
+}

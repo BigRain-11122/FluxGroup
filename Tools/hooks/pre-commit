@@ -1,0 +1,135 @@
+#!/bin/sh
+# FluxGroup REPO-BLOAT-GATE (birth-grade, CEO order 2026-10-19 "file library bloat")
+# Law: cph4/resource-chain.md SS11.10 - single staged file >20MB = BLOCK (move to gitignored
+# media/ instead); >5MB = WARN (listed in daily repo-slim report).
+# Override for legitimate exceptions: git commit --no-verify + one law-note line in the message.
+# ZERO external tools: pure git plumbing + sh builtins only (tr/wc/cut are NOT on hook PATH).
+# This file MUST stay LF (CRLF breaks sh) - enforced by .gitattributes eol=lf.
+LIMIT_BLOCK=20971520
+LIMIT_WARN=5242880
+
+# FluxGroup CONFLICT-MARKER-GATE (D-20261103-15 交付物, D-20261104-05 落地)
+# 病根: orders.md 冲突标记四次回归, 每次都是"未提交面被后台路径追加后再被 commit 带走".
+# 故在提交前对 staged blob 做全文件级断言: 命中 <<<<<<< / >>>>>>> 行首标记即拒绝提交.
+# 只用 git plumbing, 零外部工具; 例外走 --no-verify + 令注一行.
+conflict=$(git grep --cached -l -e '^<<<<<<< ' -e '^>>>>>>> ' 2>/dev/null)
+if [ -n "$conflict" ]; then
+  echo "[CONFLICT-MARKER-GATE] BLOCK: unresolved conflict marker in staged file(s):" >&2
+  echo "$conflict" >&2
+  echo "  -> resolve the merge/stash block first (D-20261103-15). Override: --no-verify + note." >&2
+  exit 1
+fi
+
+# 2026-12-09 FIX: 旧版把这段循环写在 'git diff | while' 管道里, exit 1 只退出子壳,
+# 脚本照常以 0 结束 —— 闸打印了 BLOCK 却放行, 5.8GB 索引 db 就是这样进过一次提交.
+# 正法: 先把 raw diff 收进变量, 在主壳里 for 循环, exit 直接生效.
+raw=$(git diff --cached --raw)
+oldifs=$IFS
+IFS='
+'
+# 先收集所有新 blob sha（一次 cat-file --batch-check 取代逐件 spawn：
+# 2544 件的提交用旧写法要跑 4+ 分钟，闸太慢等于逼人 --no-verify）
+shalist=''
+for line in $raw; do
+  IFS=$oldifs
+  [ -n "$line" ] || continue
+  set -- $line
+  newsha=$4
+  case $newsha in ''|0000000000000000000000000000000000000000) continue ;; esac
+  shalist="$shalist$newsha
+"
+done
+IFS=$oldifs
+SZFILE="${TMPDIR:-/tmp}/bloat-gate.$$"
+printf '%s' "$shalist" | git cat-file --batch-check='%(objectsize)' > "$SZFILE" 2>/dev/null
+exec 3< "$SZFILE"
+# 关键：$raw 必须按「行」切，否则 for 会按空白拆词、$4 取空（2026-12-09 实测）
+IFS='
+'
+for line in $raw; do
+  IFS=$oldifs
+  [ -n "$line" ] || continue
+  set -- $line
+  newsha=$4
+  case $newsha in ''|0000000000000000000000000000000000000000) continue ;; esac
+  sz=''
+  read -r sz <&3
+  case $sz in ''|*[!0-9]*) continue ;; esac
+  if [ "$sz" -gt "$LIMIT_BLOCK" ]; then
+    echo "[REPO-BLOAT-GATE] BLOCK: $line ($sz bytes > 20MB). Move it to gitignored media/ (media delivery law 2026-10-08). Override: --no-verify + note." >&2
+    exit 1
+  elif [ "$sz" -gt "$LIMIT_WARN" ]; then
+    echo "[REPO-BLOAT-GATE] WARN: $line ($sz bytes, 5-20MB band -> repo-slim daily report)" >&2
+  fi
+done
+IFS=$oldifs
+exec 3<&-
+rm -f "$SZFILE"
+
+# ---- 2026-12-02 DGF-05/06 (C-20261202-03): PATH-VALIDITY-GATE + LOCAL-AREA-GATE ----
+# DGF-05: Windows 无法检出的路径字符一旦进主干，全机队 pull/checkout 直接失败
+#         (2026-12-02 实锚: _archive-*/stray/K:/... 冒号路径让所有 Windows 机器拉不动).
+# DGF-06: _attic/ 与 _data/ 是仓内本地磁盘 (合计 300GB)，被 gitignore 保护但挡不住 -f.
+#         一旦被暂存即拒。media/ 只告警 (存在 releases 清单等需要入库的小件).
+staged=$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null)
+# 只对「新增」文件做本地目录拦截：把已跟踪文件 git mv 进 _attic 是合法归档，
+# 不应被当成"往仓里塞 300GB"（2026-12-02 实测踩到：归档动作被自家门禁拦下）。
+staged_add=$(git diff --cached --name-only --diff-filter=A 2>/dev/null)
+badpath=''
+badarea=''
+warnarea=''
+oldifs=$IFS
+IFS='
+'
+for p in $staged; do
+  case "$p" in
+    *:*|*\**|*\?*|*\<*|*\>*|*\|*) badpath="$badpath
+  $p" ;;
+  esac
+done
+for p in $staged_add; do
+  case "$p" in
+    _attic/*|_data/*) badarea="$badarea
+  $p" ;;
+    media/*) warnarea="$warnarea
+  $p" ;;
+  esac
+done
+IFS=$oldifs
+if [ -n "$badpath" ]; then
+  echo "[PATH-VALIDITY-GATE] BLOCK: 路径含 Windows 非法字符 (: * ? < > |):" >&2
+  echo "$badpath" >&2
+  echo "  -> 改成不含这些字符的名字再提交 (DGF-05). Override: --no-verify + note." >&2
+  exit 1
+fi
+if [ -n "$badarea" ]; then
+  echo "[LOCAL-AREA-GATE] BLOCK: _attic/ 与 _data/ 是仓内本地目录, 不得入库:" >&2
+  echo "$badarea" >&2
+  echo "  -> 移到 media/ 或仓外; 见 cph4/fleet/FILE-MANAGEMENT-v1.md (DGF-06). Override: --no-verify + note." >&2
+  exit 1
+fi
+if [ -n "$warnarea" ]; then
+  echo "[LOCAL-AREA-GATE] WARN: 正在提交 media/ 下的文件, 确认是清单不是大件:" >&2
+  echo "$warnarea" >&2
+fi
+
+# ---- 2026-12-02 TOPLEVEL-GATE (C-20261202-03): 顶层只允许白名单，新增项告警不拦 ----
+# 病根: 顶层曾同时存在 _attic 与 _archive-20261130 两套归档、build/data/state/research 各一个残件、
+# _apps 安装副本、FamilyBuild_CAR 2.7GB 工程产物，26 个顶层项里只有一半有主。
+# 白名单正身 = cph4/fleet/FILE-MANAGEMENT-v1.md §一；这里只告警，避免误伤紧急提交。
+# 2026-12-09 同步现实：现役跟踪顶层 = silicon-earth(3D主线) / world(硅基世界UGC) / skills / agents / cangku。
+ALLOWED=".gitattributes .gitignore .codely-cli AI.md BRAND.md CANON-INDEX-20261020.md CODELY.md NOW.md README.md REPO-MAP.md RULES.md AI-KB Tools cph4 compute docs domain gaming life media quant silicon-earth world skills agents cangku _attic _data build FamilyBuild_CAR fleet-inbox"
+newtop=''
+for p in $staged; do
+  top=${p%%/*}
+  case "$ALLOWED" in
+    *" $top "*) : ;;
+    *) case "$newtop" in *"|$top"*) : ;; *) newtop="$newtop|$top" ;; esac ;;
+  esac
+done
+if [ -n "$newtop" ]; then
+  echo "[TOPLEVEL-GATE] WARN: 提交里出现白名单外的顶层项:$newtop" >&2
+  echo "  -> 要么归位到既有目录, 要么先登记进 FILE-MANAGEMENT-v1.md §一 (只告警, 不拦)" >&2
+fi
+
+exit 0

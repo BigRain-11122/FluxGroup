@@ -1,0 +1,48 @@
+{
+  "packages": [
+    {
+      "api": "silicon-earth/ugc/1",
+      "id": "low-power-wrench-001",
+      "version": "1.0.0",
+      "type": "tool",
+      "title": "低算力维修扳手",
+      "author": "sample-author",
+      "entry": "Assets/UGC/Packages/low-power-wrench-001/wrench.prefab",
+      "deps": [],
+      "derived_from": [],
+      "affects": { "cost": -0.12, "lead_days": -0.5, "power": -0.3 },
+      "sandbox": { "passed": true, "evidence": "silicon-earth/ugc-samples/ugc-tool-wrench-001/sandbox.txt" },
+      "moderation": { "status": "approved", "note": "参考样例：ROADMAP 首街『低算力维修工具』" },
+      "license": "internal"
+    },
+    {
+      "api": "silicon-earth/ugc/1",
+      "id": "low-power-wrench-night-001",
+      "version": "0.3.0",
+      "type": "tool",
+      "title": "低算力维修扳手·夜灯版",
+      "author": "sample-author",
+      "entry": "Assets/UGC/Packages/low-power-wrench-night-001/wrench.prefab",
+      "deps": [],
+      "derived_from": ["low-power-wrench-001"],
+      "attribution_note": "在 sample-author 的低算力维修扳手 1.0.0 基础上加了一枚夜间照明灯，其余结构未改",
+      "affects": { "cost": -0.12, "lead_days": -0.5, "power": -0.2 },
+      "sandbox": { "passed": true, "evidence": "隔离副本试跑 3 天：功耗 0.80（相对值），回滚=卸载包" },
+      "moderation": { "status": "pending", "note": "排队等世界侧审核" },
+      "license": "internal"
+    },
+    {
+      "api": "silicon-earth/ugc/0",
+      "id": "holo-booth-001",
+      "version": "1.0.0",
+      "type": "prop",
+      "title": "全息电话亭",
+      "author": "sample-author",
+      "entry": "Assets/UGC/Packages/holo-booth-001/booth.prefab",
+      "deps": [],
+      "sandbox": { "passed": true, "evidence": "隔离副本试跑 3 天" },
+      "moderation": { "status": "approved", "note": "用旧版 api 导出，引擎拒绝" },
+      "license": "internal"
+    }
+  ]
+}

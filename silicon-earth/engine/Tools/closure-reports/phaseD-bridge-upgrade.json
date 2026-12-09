@@ -1,0 +1,22 @@
+{
+  "phase": "D-bridge-upgrade",
+  "mode": "static+content",
+  "time": "2026-12-08",
+  "upgrade": "CozySiliconBridge 从反射读 COZY C# API 升级为直接读 COZY 已写入的 CZY_* 全局 shader 变量，跨版本最稳",
+  "criteria": [
+    "CZY_SunDirection", "CZY_LightColor", "CZY_FogIntensity",
+    "CZY_CumulusCoverageMultiplier", "CZY_NimbusMultiplier",
+    "_SW_WeatherRain", "_SiCloudCover", "_SW_Wetness", "_SW_Snow",
+    "public bool Apply()"
+  ],
+  "runs": [
+    { "run": 1, "pass": 10, "fail": 0, "verdict": "PASS" },
+    { "run": 2, "pass": 10, "fail": 0, "verdict": "PASS" },
+    { "run": 3, "pass": 10, "fail": 0, "verdict": "PASS" }
+  ],
+  "syntax_errors_CS1xxx": 0,
+  "verdict": "PASS",
+  "streak": 3,
+  "closed": true,
+  "note": "运行时验证（COZY 四时刻 → SiliconToon 材质变化）仍需在编辑器内 Play 3 次。"
+}

@@ -1,0 +1,55 @@
+{
+ "shot": "stone-S015",
+ "film": "stone",
+ "test": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-S015_480.mp4",
+  "clip_mtime": 1796360724.793626,
+  "strip": "media/mv-album-001-jay/review/stone/stone-S015-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-S015_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 548321,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.255,
+     "contrast": 0.192,
+     "warmth": 0.07
+    },
+    {
+     "luma": 0.254,
+     "contrast": 0.19,
+     "warmth": 0.07
+    },
+    {
+     "luma": 0.255,
+     "contrast": 0.191,
+     "warmth": 0.078
+    }
+   ],
+   "warmth_mid": 0.07,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 13:05:34",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director",
+   "at": "2026-12-04 13:49:18",
+   "round": 1,
+   "fails": [],
+   "note": "细圆素银圈正确（唯一物证）、侧脸视线落在画外碑、背景暗厅+边缘冷光；4.4s内可用"
+  }
+ },
+ "scene": "sc02-showcase-crowd-wish",
+ "lyric": "凝视碑文的字眼"
+}

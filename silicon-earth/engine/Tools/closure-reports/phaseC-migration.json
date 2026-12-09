@@ -1,0 +1,24 @@
+{
+  "phase": "C",
+  "mode": "static+structure",
+  "time": "2026-12-08",
+  "criteria": [
+    "SW2 watershader present",
+    "SW2 runtime present",
+    "SW2 ShaderConfigurator present",
+    "COZY CozyWeather.cs present",
+    "COZY seasons sample present",
+    "CozySiliconBridge.cs present",
+    "THIRD-PARTY-NOTICES.md present",
+    "SW2 native COZY fog integration present"
+  ],
+  "runs": [
+    { "run": 1, "pass": 8, "fail": 0, "verdict": "PASS" },
+    { "run": 2, "pass": 8, "fail": 0, "verdict": "PASS" },
+    { "run": 3, "pass": 8, "fail": 0, "verdict": "PASS" }
+  ],
+  "verdict": "PASS",
+  "streak": 3,
+  "closed": true,
+  "note": "第一次 3 轮全部 FAIL（CozySiliconBridge 未落盘），已重写文件并重跑 3 轮全绿；失败归零规则生效。"
+}

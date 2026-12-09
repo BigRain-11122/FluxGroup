@@ -1,0 +1,55 @@
+{
+ "shot": "stone-D03",
+ "film": "stone",
+ "final": {
+  "clip": "media/mv-album-001-jay/clips-loop/stone-D03_768.mp4",
+  "clip_mtime": 1796354268.1371481,
+  "strip": "media/mv-album-001-jay/review/stone/stone-D03-final-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\clips-loop\\stone-D03_768.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 5131576,
+   "w": 1344,
+   "h": 768,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.183,
+     "contrast": 0.138,
+     "warmth": 0.129
+    },
+    {
+     "luma": 0.202,
+     "contrast": 0.152,
+     "warmth": 0.14
+    },
+    {
+     "luma": 0.218,
+     "contrast": 0.161,
+     "warmth": 0.169
+    }
+   ],
+   "warmth_mid": 0.14,
+   "ok": true
+  },
+  "round": 0,
+  "built_at": "2026-12-04 11:18:23",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director-reuse",
+   "at": "2026-12-04 11:18:23",
+   "round": 0,
+   "fails": [],
+   "note": "复用 v3 成片片段 v3-burn/clips/A4_KF3v2_male_carver.mp4（导演席目检：内容对位、时长够槽）"
+  }
+ },
+ "scene": "sc05-carve-and-bury",
+ "lyric": "深埋在美索不达米亚平原（尾）"
+}

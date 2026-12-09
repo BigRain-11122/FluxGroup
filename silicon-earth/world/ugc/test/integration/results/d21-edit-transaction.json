@@ -1,0 +1,144 @@
+{
+  "schema": "ugc.integration/1",
+  "name": "d21-edit-transaction",
+  "title": "D21 ②编辑事务",
+  "generatedAt": "2026-12-05T17:54:18.132Z",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT_ASSESSED": 2,
+    "MISSING": 0
+  },
+  "checks": [
+    {
+      "id": "D21-2a",
+      "title": "四笔编辑均有 from/to 补丁且 blockCount 自洽（整笔提交载体）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "stages": [
+          {
+            "id": "st1-flatten-corridor",
+            "tool": "terrain",
+            "op": "flatten",
+            "blockCount": 18
+          },
+          {
+            "id": "st2-draw-road",
+            "tool": "road",
+            "op": "draw",
+            "blockCount": 32
+          },
+          {
+            "id": "st3-place-building",
+            "tool": "building",
+            "op": "place",
+            "blockCount": 2
+          },
+          {
+            "id": "st4-attach-awning",
+            "tool": "prop",
+            "op": "attach",
+            "blockCount": 1
+          }
+        ],
+        "problems": []
+      }
+    },
+    {
+      "id": "D21-2b",
+      "title": "路线从 x=0 连到 x=96，跨 48m 地块边界两侧都实际铺了沥青",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "roadPoints": [
+          [
+            0,
+            24
+          ],
+          [
+            96,
+            24
+          ]
+        ],
+        "asphaltLeftOfPlotEdge": 2304,
+        "asphaltRightOfPlotEdge": 2304
+      }
+    },
+    {
+      "id": "D21-2c",
+      "title": "整笔撤销/重做逐笔哈希对齐 history.states（确认后一次写入、失败可整退）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "expected": [
+          "sha256:428b60fd28d1f5284cda22f66efe7d67135b914fd2c03875c384409a60f05595",
+          "sha256:546c342d3b113d93d99206202d58a822bec2955da7fe48af4b6561ca6e28bd53",
+          "sha256:3d36163d4bc0fe3855e3a37159f6e50545f84ac33ae8864876d44b0515938610",
+          "sha256:f8f144457c64c2762b7ed1ad1b2570f43d8d31ee5d3f63d73cf2b42794e56572",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ],
+        "undo": [
+          "sha256:428b60fd28d1f5284cda22f66efe7d67135b914fd2c03875c384409a60f05595",
+          "sha256:546c342d3b113d93d99206202d58a822bec2955da7fe48af4b6561ca6e28bd53",
+          "sha256:3d36163d4bc0fe3855e3a37159f6e50545f84ac33ae8864876d44b0515938610",
+          "sha256:f8f144457c64c2762b7ed1ad1b2570f43d8d31ee5d3f63d73cf2b42794e56572",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ],
+        "redo": [
+          "sha256:428b60fd28d1f5284cda22f66efe7d67135b914fd2c03875c384409a60f05595",
+          "sha256:546c342d3b113d93d99206202d58a822bec2955da7fe48af4b6561ca6e28bd53",
+          "sha256:3d36163d4bc0fe3855e3a37159f6e50545f84ac33ae8864876d44b0515938610",
+          "sha256:f8f144457c64c2762b7ed1ad1b2570f43d8d31ee5d3f63d73cf2b42794e56572",
+          "sha256:969fb7fc1dc55af6769532b34b21a44c7a22a3540daf87a7be6d88a23d355efa"
+        ]
+      }
+    },
+    {
+      "id": "D21-2d",
+      "title": "落位契约具备锁版/摘要/所有者/状态字段（确认前校验的静态前提）",
+      "status": "PASS",
+      "note": "",
+      "evidence": {
+        "required": [
+          "schema",
+          "instanceId",
+          "work",
+          "spot",
+          "owner",
+          "state",
+          "locked",
+          "adoptedAt"
+        ],
+        "locked": [
+          "version",
+          "digest"
+        ],
+        "ownerKinds": [
+          "player",
+          "resident",
+          "world"
+        ],
+        "states": [
+          "trial",
+          "adopted",
+          "retired"
+        ]
+      }
+    },
+    {
+      "id": "D21-2e",
+      "title": "越权放置触发整次回滚 / 保存重开后事务完整",
+      "status": "NOT_ASSESSED",
+      "note": "无权限运行时、无作者身份、无事务日志或存档；静态 schema 不等于运行时回滚",
+      "evidence": null
+    },
+    {
+      "id": "D21-2f",
+      "title": "三尺度编辑器（总览/跨地块连续一笔/局部精修）实机操作",
+      "status": "NOT_ASSESSED",
+      "note": "四工具编辑器按 D22 延后；本机无编辑器可执行入口与录像",
+      "evidence": null
+    }
+  ]
+}

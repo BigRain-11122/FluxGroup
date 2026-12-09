@@ -1,0 +1,40 @@
+{
+ "verdict": "PASS",
+ "checks": [
+  {
+   "check": "素材唯一率",
+   "pass": true,
+   "detail": "59 镜 / 59 段素材"
+  },
+  {
+   "check": "像素复读",
+   "pass": true,
+   "detail": "重复帧 0 / 5622"
+  },
+  {
+   "check": "时长",
+   "pass": true,
+   "detail": "234.25s (target 234.25)"
+  },
+  {
+   "check": "分辨率",
+   "pass": true,
+   "detail": "1344x768"
+  },
+  {
+   "check": "响度",
+   "pass": true,
+   "detail": "-14.2 LUFS"
+  },
+  {
+   "check": "呆镜率",
+   "pass": true,
+   "detail": "0/59 (0%) "
+  },
+  {
+   "check": "多点光率",
+   "pass": true,
+   "detail": "0/59 (0%) "
+  }
+ ]
+}

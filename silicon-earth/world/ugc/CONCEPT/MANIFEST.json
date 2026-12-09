@@ -1,0 +1,24 @@
+{
+  "schema": "flux.concept-manifest/1",
+  "date": "2026-12-06",
+  "provider": "TJGenerators",
+  "model": "doubao-seedream-5-0-pro-260628",
+  "note": "前期概念候选图；非资产、非 Work、非已验收产物。源文件见 INDEX.md。",
+  "images": [
+    {"id": "WORLD-OVERVIEW", "file": "images/WORLD-OVERVIEW-seedpro.jpg", "mcp_task_id": "6b14ddff65d951128a67a096", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/aigc/files/fbe373dce7c3f6ef751d7c4731ea105e_imgv2.jpg", "size": [1536, 864]},
+    {"id": "R01-PROTOCOL", "file": "images/R01-PROTOCOL.png", "mcp_task_id": "6b14df5365d951128a6b21d3", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530072_244a4733.png", "size": [1152, 1152]},
+    {"id": "R02-PRODUCTION", "file": "images/R02-PRODUCTION.png", "mcp_task_id": "6b14df69ce3dfcf98efe182b", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530092_dc9148f1.png", "size": [1152, 1152]},
+    {"id": "R03-LAW", "file": "images/R03-LAW.png", "mcp_task_id": "6b14df75326dd6eaec61df09", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530101_cda42afa.png", "size": [1152, 1152]},
+    {"id": "R04-ENERGY", "file": "images/R04-ENERGY.png", "mcp_task_id": "6b14df84c7c4b1fa88dfcf5c", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530120_abe0ddb0.png", "size": [1152, 1152]},
+    {"id": "R05-CAPITAL", "file": "images/R05-CAPITAL.png", "mcp_task_id": "6b14df99ce3dfcf98efe200f", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530124_978917b7.png", "size": [1152, 1152]},
+    {"id": "R06-NEWCITY", "file": "images/R06-NEWCITY.png", "mcp_task_id": "6b14dfaa326dd6eaec61e93c", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530147_5f432e28.png", "size": [1152, 1152]},
+    {"id": "R07-RIFT", "file": "images/R07-RIFT.png", "mcp_task_id": "6b14dfb7326dd6eaec61eba1", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530153_1f08e333.png", "size": [1152, 1152]},
+    {"id": "R08-LOCKDOWN", "file": "images/R08-LOCKDOWN.png", "mcp_task_id": "6b14dfcece3dfcf98efe2593", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530208_9de24759.png", "size": [1152, 1152]},
+    {"id": "R09-BORDER", "file": "images/R09-BORDER.png", "mcp_task_id": "6b14dfdfce3dfcf98efe26fb", "url": "https://tuanjie-ai-prd.tos-cn-shanghai.volces.com/segmented/1796530204_f423e307.png", "size": [1152, 1152]}
+  ],
+  "gates": {
+    "canonAudit": "CONCEPT/CANON-AUDIT-v1.md",
+    "status": "CONCEPT_CANDIDATE_NOT_APPROVED",
+    "note": "未过 G-DESIGN/G-TECH/G-ART、asset-check、IoU、色数与引擎导入；不得作为已采用资产。"
+  }
+}

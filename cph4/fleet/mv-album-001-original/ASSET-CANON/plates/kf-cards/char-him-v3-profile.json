@@ -1,0 +1,39 @@
+{
+ "file": "char-him-v3-profile.jpg",
+ "path": "cph4/fleet/mv-album-001-original/ASSET-CANON/plates/char-him-v3-profile.jpg",
+ "size": [
+  1344,
+  768
+ ],
+ "type": "face",
+ "line": "",
+ "ruler": "kf-gate-thresholds.stone.json",
+ "checks": {
+  "规格": {
+   "ok": true,
+   "detail": "1344x768"
+  },
+  "曝光": {
+   "ok": true,
+   "detail": "luma 0.496"
+  },
+  "对比": {
+   "ok": true,
+   "detail": "contrast 0.171"
+  },
+  "高光占比": {
+   "ok": true,
+   "detail": "hot 0.000/0.020"
+  },
+  "色温": {
+   "ok": true,
+   "detail": "warmth +0.146"
+  },
+  "亮点团": {
+   "ok": true,
+   "detail": "0/≤2 团"
+  }
+ },
+ "verdict": "PASS",
+ "fails": []
+}

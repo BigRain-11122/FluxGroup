@@ -1,0 +1,37 @@
+﻿# silicon-earth 运行时与生成物（不进 git）
+modules/*/dist/
+**/__pycache__/
+*.pyc
+*.tmp
+TASKS.lock
+.board/
+STATUS.md
+
+modules/m-w2-clock/data/events.jsonl
+modules/m-w2-clock/data/time.json
+modules/m-w2-clock/data/intent-conversions.jsonl
+modules/m-w2-clock/data/faction-trace.jsonl
+modules/m-w3-settle/data/state.json
+modules/m-w3-settle/data/supply.json
+modules/m-w3-settle/data/baseline-migration.jsonl
+modules/m-p1-resident/data/memory.json
+modules/m-p1-resident/data/people.json
+modules/m-p1-resident/data/bonds.json
+modules/m-p1-resident/data/behavior/
+REPORTS/AUTOLOOP-*.md
+REPORTS/DAILY/
+.state/
+REPORTS/SUPERVISOR-*.md
+
+# 团结工程：只收 Assets/ 与 ProjectSettings/，其余是引擎本地产物（动辄数 GB）
+modules/m-a4-engine/project/Library/
+modules/m-a4-engine/project/Temp/
+modules/m-a4-engine/project/Logs/
+modules/m-a4-engine/project/obj/
+modules/m-a4-engine/project/UserSettings/
+modules/m-a4-engine/project/Build/
+modules/m-a4-engine/project/Builds/
+modules/m-a4-engine/project/*.sln
+modules/m-a4-engine/project/*.csproj
+modules/m-a4-engine/project/.vs/
+modules/m-p1-resident/data/player-receipts.jsonl

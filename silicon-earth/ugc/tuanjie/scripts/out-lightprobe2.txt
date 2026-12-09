@@ -1,0 +1,12 @@
+﻿{
+  "success": true,
+  "message": "C# script executed successfully. Result is in data.result.",
+  "data": {
+    "result": "shop-repair-p60-x96.albedo pos=(1.75, 3.38, 0.00) scale=(1.00, 1.00, 1.00)\r\n  emissive n=4032 centroid(px,bottom-origin)=(551.5,636.5) bbox x[384,719] y[631,642] colorSample=RGBA(64, 224, 210, 255)\r\n  material sign n=4032 centroid(px,bottom-origin)=(551.5,636.5)\r\n  mask opaque rows(bottom-origin) [251,1151] cols[168,983] => baseY_obj=-3.385417 maskSample=RGBA(255, 255, 255, 255)\r\nlamp-street-p60-x96.albedo pos=(5.18, 2.10, 0.00) scale=(1.00, 1.00, 1.00)\r\n  emissive n=1152 centroid(px,bottom-origin)=(575.5,541.5) bbox x[564,587] y[518,565] colorSample=RGBA(255, 228, 160, 255)\r\n  material lamp n=1152 centroid(px,bottom-origin)=(575.5,541.5)\r\n  mask opaque rows(bottom-origin) [231,640] cols[540,611] => baseY_obj=-3.59375 maskSample=RGBA(255, 255, 255, 255)\r\nLamp Light -> blendStyle=1 pos=(5.18, 8.30, -0.30)\r\nSign Light -> blendStyle=1 pos=(1.75, 9.98, -0.40)\r\n",
+    "elapsed_ms": 2009,
+    "logs": [],
+    "log_count": 0,
+    "play_mode": "stopped",
+    "mode_switched": false
+  }
+}

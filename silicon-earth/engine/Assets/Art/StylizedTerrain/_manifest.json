@@ -1,0 +1,218 @@
+{
+  "01_grass_flower": {
+    "family": "GRASS",
+    "tilt_p50": 3.6,
+    "tilt_p95": 17.0,
+    "rough_mu": 0.885,
+    "rough_sig": 0.036,
+    "ao_mu": 0.906,
+    "target": "GRASS"
+  },
+  "02_sand_desert": {
+    "family": "SOIL",
+    "tilt_p50": 7.0,
+    "tilt_p95": 27.0,
+    "rough_mu": 0.845,
+    "rough_sig": 0.019,
+    "ao_mu": 0.915,
+    "target": "SOIL"
+  },
+  "03_cracked_earth": {
+    "family": "SOIL",
+    "tilt_p50": 6.4,
+    "tilt_p95": 27.0,
+    "rough_mu": 0.845,
+    "rough_sig": 0.019,
+    "ao_mu": 0.914,
+    "target": "SOIL"
+  },
+  "04_cobblestone": {
+    "family": "STONE",
+    "tilt_p50": 13.9,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.626,
+    "rough_sig": 0.168,
+    "ao_mu": 0.697,
+    "target": "STONE"
+  },
+  "05_moss_rock": {
+    "family": "STONE",
+    "tilt_p50": 18.1,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.588,
+    "rough_sig": 0.166,
+    "ao_mu": 0.697,
+    "target": "STONE"
+  },
+  "06_red_cracked_earth": {
+    "family": "SOIL",
+    "tilt_p50": 6.7,
+    "tilt_p95": 27.0,
+    "rough_mu": 0.845,
+    "rough_sig": 0.018,
+    "ao_mu": 0.914,
+    "target": "SOIL"
+  },
+  "07_cyan_water": {
+    "family": "WET",
+    "tilt_p50": 5.6,
+    "tilt_p95": 11.0,
+    "rough_mu": 0.112,
+    "rough_sig": 0.011,
+    "ao_mu": 0.918,
+    "target": "WET"
+  },
+  "08_cobalt_ice": {
+    "family": "WET",
+    "tilt_p50": 1.0,
+    "tilt_p95": 11.0,
+    "rough_mu": 0.13,
+    "rough_sig": 0.024,
+    "ao_mu": 0.914,
+    "target": "WET"
+  },
+  "09_teal_tile": {
+    "family": "TILE",
+    "tilt_p50": 5.3,
+    "tilt_p95": 32.0,
+    "rough_mu": 0.647,
+    "rough_sig": 0.171,
+    "ao_mu": 0.691,
+    "target": "TILE"
+  },
+  "10_mossy_sandstone": {
+    "family": "STONE",
+    "tilt_p50": 12.1,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.641,
+    "rough_sig": 0.173,
+    "ao_mu": 0.699,
+    "target": "STONE"
+  },
+  "11_cream_pebble": {
+    "family": "STONE",
+    "tilt_p50": 11.3,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.649,
+    "rough_sig": 0.173,
+    "ao_mu": 0.695,
+    "target": "STONE"
+  },
+  "12_beige_sandstone": {
+    "family": "STONE",
+    "tilt_p50": 13.8,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.623,
+    "rough_sig": 0.174,
+    "ao_mu": 0.695,
+    "target": "STONE"
+  },
+  "13_mossy_beige_sandstone": {
+    "family": "STONE",
+    "tilt_p50": 14.1,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.618,
+    "rough_sig": 0.172,
+    "ao_mu": 0.695,
+    "target": "STONE"
+  },
+  "14_green_grid": {
+    "family": "TILE",
+    "tilt_p50": 7.9,
+    "tilt_p95": 32.0,
+    "rough_mu": 0.633,
+    "rough_sig": 0.171,
+    "ao_mu": 0.696,
+    "target": "TILE"
+  },
+  "15_brown_hex_cobble": {
+    "family": "STONE",
+    "tilt_p50": 10.6,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.665,
+    "rough_sig": 0.175,
+    "ao_mu": 0.698,
+    "target": "STONE"
+  },
+  "16_dense_green_grass": {
+    "family": "GRASS",
+    "tilt_p50": 7.2,
+    "tilt_p95": 17.0,
+    "rough_mu": 0.9,
+    "rough_sig": 0.014,
+    "ao_mu": 0.915,
+    "target": "GRASS"
+  },
+  "17_green_blue_flower": {
+    "family": "GRASS",
+    "tilt_p50": 5.4,
+    "tilt_p95": 17.0,
+    "rough_mu": 0.868,
+    "rough_sig": 0.042,
+    "ao_mu": 0.907,
+    "target": "GRASS"
+  },
+  "18_warm_orange_gravel": {
+    "family": "SOIL",
+    "tilt_p50": 6.7,
+    "tilt_p95": 27.0,
+    "rough_mu": 0.845,
+    "rough_sig": 0.019,
+    "ao_mu": 0.915,
+    "target": "SOIL"
+  },
+  "19_red_root_moss": {
+    "family": "GRASS",
+    "tilt_p50": 4.8,
+    "tilt_p95": 17.0,
+    "rough_mu": 0.896,
+    "rough_sig": 0.022,
+    "ao_mu": 0.91,
+    "target": "GRASS"
+  },
+  "20_blue_white_camo_ice": {
+    "family": "WET",
+    "tilt_p50": 1.6,
+    "tilt_p95": 11.0,
+    "rough_mu": 0.13,
+    "rough_sig": 0.024,
+    "ao_mu": 0.917,
+    "target": "WET"
+  },
+  "21_white_hex_stone": {
+    "family": "STONE",
+    "tilt_p50": 12.3,
+    "tilt_p95": 44.0,
+    "rough_mu": 0.638,
+    "rough_sig": 0.171,
+    "ao_mu": 0.696,
+    "target": "STONE"
+  },
+  "22_red_white_camo": {
+    "family": "SOIL",
+    "tilt_p50": 6.7,
+    "tilt_p95": 27.0,
+    "rough_mu": 0.845,
+    "rough_sig": 0.018,
+    "ao_mu": 0.914,
+    "target": "SOIL"
+  },
+  "23_red_orange_leaf_litter": {
+    "family": "SOIL",
+    "tilt_p50": 7.4,
+    "tilt_p95": 27.0,
+    "rough_mu": 0.845,
+    "rough_sig": 0.018,
+    "ao_mu": 0.915,
+    "target": "SOIL"
+  },
+  "24_snow_green_moss": {
+    "family": "GRASS",
+    "tilt_p50": 4.9,
+    "tilt_p95": 17.0,
+    "rough_mu": 0.818,
+    "rough_sig": 0.047,
+    "ao_mu": 0.909,
+    "target": "GRASS"
+  }
+}

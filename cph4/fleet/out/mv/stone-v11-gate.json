@@ -1,0 +1,39 @@
+{
+  "video": "K:\\Fluxgroup\\FluxGroup\\media\\mv-album-001-jay\\v11\\STONE-v11-768p.mp4",
+  "duration": 234.253,
+  "frames": 5622,
+  "size_bytes": 102229181,
+  "duplicate_frames": 0,
+  "freeze_segments": [
+    {
+      "start": 211.291667,
+      "end": 216.791667,
+      "tail": false
+    },
+    {
+      "start": 233.291667,
+      "end": 233.625,
+      "tail": false
+    },
+    {
+      "start": 233.625,
+      "end": null,
+      "tail": true
+    }
+  ],
+  "interior_freeze": 0,
+  "freeze_whitelist": [
+    [
+      211.0,
+      217.5
+    ],
+    [
+      232.253,
+      234.35299999999998
+    ]
+  ],
+  "tail_freeze_ok": true,
+  "loop_ssim": 0.9331,
+  "loudness_lufs": -14.1,
+  "tech_verdict": "PASS"
+}

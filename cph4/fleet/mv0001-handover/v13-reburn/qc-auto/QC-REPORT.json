@@ -1,0 +1,525 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\media\\mv0001-handover\\deliverable\\石刻之约-30s-v13-final.mp4",
+ "probe": {
+  "dur": 30.0,
+  "size": 43607493,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": {
+   "codec": "aac",
+   "sr": "48000",
+   "ch": 2,
+   "dur": "30.000000"
+  }
+ },
+ "fps_used": 12.0,
+ "mode": "all",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 3.417,
+   "target": 3.417,
+   "n": 41,
+   "yavg": 29.72,
+   "yavg_min": 3.1,
+   "dark_ratio": 0.073,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 5.602,
+   "sharp": 259.34,
+   "rb": 29.71,
+   "cx": 0.668,
+   "cy": 0.362,
+   "bars": [
+    0.2625,
+    0.15,
+    0.0,
+    0.044
+   ],
+   "notes": [
+    "单侧暗区 26%（构图，非黑边）"
+   ],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 3.417
+  },
+  {
+   "desc": "seg2",
+   "dur": 1.0,
+   "target": 1.0,
+   "n": 12,
+   "yavg": 40.38,
+   "yavg_min": 36.42,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 7.416,
+   "sharp": 388.61,
+   "rb": 39.1,
+   "cx": 0.607,
+   "cy": 0.383,
+   "bars": [
+    0.2,
+    0.175,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [
+    "BARS 左右对称 20%/18%"
+   ],
+   "i": 2,
+   "t0": 3.417,
+   "t1": 4.417
+  },
+  {
+   "desc": "seg3",
+   "dur": 4.0,
+   "target": 4.0,
+   "n": 48,
+   "yavg": 32.01,
+   "yavg_min": 15.84,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 5.603,
+   "sharp": 225.89,
+   "rb": 23.57,
+   "cx": 0.656,
+   "cy": 0.306,
+   "bars": [
+    0.0187,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 3,
+   "t0": 4.417,
+   "t1": 8.417
+  },
+  {
+   "desc": "seg4",
+   "dur": 3.5,
+   "target": 3.5,
+   "n": 42,
+   "yavg": 33.89,
+   "yavg_min": 17.82,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 2.802,
+   "sharp": 202.58,
+   "rb": 43.31,
+   "cx": 0.5,
+   "cy": 0.452,
+   "bars": [
+    0.0,
+    0.0063,
+    0.022,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 4,
+   "t0": 8.417,
+   "t1": 11.917
+  },
+  {
+   "desc": "seg5",
+   "dur": 1.583,
+   "target": 1.583,
+   "n": 19,
+   "yavg": 15.15,
+   "yavg_min": 12.86,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 4.995,
+   "sharp": 69.79,
+   "rb": 18.31,
+   "cx": 0.477,
+   "cy": 0.477,
+   "bars": [
+    0.0,
+    0.1187,
+    0.0,
+    0.0
+   ],
+   "notes": [
+    "单侧暗区 12%（构图，非黑边）"
+   ],
+   "flags": [
+    "SHARP 断档 69.8 (片中位 214.2)"
+   ],
+   "i": 5,
+   "t0": 11.917,
+   "t1": 13.5
+  },
+  {
+   "desc": "seg6",
+   "dur": 3.833,
+   "target": 3.833,
+   "n": 46,
+   "yavg": 15.22,
+   "yavg_min": 9.64,
+   "dark_ratio": 0.043,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 5.523,
+   "sharp": 49.02,
+   "rb": 22.05,
+   "cx": 0.502,
+   "cy": 0.288,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.044
+   ],
+   "notes": [],
+   "flags": [
+    "SHARP 断档 49.0 (片中位 214.2)"
+   ],
+   "i": 6,
+   "t0": 13.5,
+   "t1": 17.333
+  },
+  {
+   "desc": "seg7",
+   "dur": 2.167,
+   "target": 2.167,
+   "n": 26,
+   "yavg": 34.48,
+   "yavg_min": 33.62,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 1.516,
+   "sharp": 239.72,
+   "rb": 26.81,
+   "cx": 0.524,
+   "cy": 0.469,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 7,
+   "t0": 17.333,
+   "t1": 19.5
+  },
+  {
+   "desc": "seg8",
+   "dur": 1.917,
+   "target": 1.917,
+   "n": 23,
+   "yavg": 27.73,
+   "yavg_min": 26.41,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 2.319,
+   "sharp": 180.25,
+   "rb": 32.34,
+   "cx": 0.498,
+   "cy": 0.492,
+   "bars": [
+    0.025,
+    0.0312,
+    0.0,
+    0.0769
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 8,
+   "t0": 19.5,
+   "t1": 21.417
+  },
+  {
+   "desc": "seg9",
+   "dur": 1.25,
+   "target": 1.25,
+   "n": 15,
+   "yavg": 37.45,
+   "yavg_min": 11.08,
+   "dark_ratio": 0.067,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 7.452,
+   "sharp": 163.44,
+   "rb": 17.8,
+   "cx": 0.465,
+   "cy": 0.421,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 9,
+   "t0": 21.417,
+   "t1": 22.667
+  },
+  {
+   "desc": "seg10",
+   "dur": 2.083,
+   "target": 2.083,
+   "n": 25,
+   "yavg": 33.74,
+   "yavg_min": 26.41,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 3,
+   "dup_ratio": 0.042,
+   "motion": 2.533,
+   "sharp": 104.66,
+   "rb": 42.34,
+   "cx": 0.296,
+   "cy": 0.443,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 10,
+   "t0": 22.667,
+   "t1": 24.75
+  },
+  {
+   "desc": "seg11",
+   "dur": 3.0,
+   "target": 3.0,
+   "n": 36,
+   "yavg": 41.4,
+   "yavg_min": 39.48,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 1.732,
+   "sharp": 256.25,
+   "rb": 41.63,
+   "cx": 0.366,
+   "cy": 0.641,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 11,
+   "t0": 24.75,
+   "t1": 27.75
+  },
+  {
+   "desc": "seg12",
+   "dur": 2.25,
+   "target": 2.25,
+   "n": 27,
+   "yavg": 44.54,
+   "yavg_min": 44.05,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 1.056,
+   "sharp": 280.77,
+   "rb": 27.53,
+   "cx": 0.563,
+   "cy": 0.557,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 12,
+   "t0": 27.75,
+   "t1": 30.0
+  }
+ ],
+ "assembly": {
+  "sum_blocks": 30.0,
+  "film_dur": 30.0,
+  "sum_delta": 0.0,
+  "pairs": [
+   {
+    "at": 3.417,
+    "from": "seg1",
+    "to": "seg2",
+    "d_yavg": 10.66,
+    "d_rb": 9.39,
+    "d_cx": -0.061,
+    "d_cy": 0.021,
+    "notes": []
+   },
+   {
+    "at": 4.417,
+    "from": "seg2",
+    "to": "seg3",
+    "d_yavg": -8.37,
+    "d_rb": -15.53,
+    "d_cx": 0.049,
+    "d_cy": -0.077,
+    "notes": []
+   },
+   {
+    "at": 8.417,
+    "from": "seg3",
+    "to": "seg4",
+    "d_yavg": 1.88,
+    "d_rb": 19.74,
+    "d_cx": -0.156,
+    "d_cy": 0.146,
+    "notes": []
+   },
+   {
+    "at": 11.917,
+    "from": "seg4",
+    "to": "seg5",
+    "d_yavg": -18.74,
+    "d_rb": -25.0,
+    "d_cx": -0.023,
+    "d_cy": 0.025,
+    "notes": [
+     "色温断档"
+    ]
+   },
+   {
+    "at": 13.5,
+    "from": "seg5",
+    "to": "seg6",
+    "d_yavg": 0.07,
+    "d_rb": 3.74,
+    "d_cx": 0.025,
+    "d_cy": -0.189,
+    "notes": []
+   },
+   {
+    "at": 17.333,
+    "from": "seg6",
+    "to": "seg7",
+    "d_yavg": 19.26,
+    "d_rb": 4.76,
+    "d_cx": 0.022,
+    "d_cy": 0.181,
+    "notes": []
+   },
+   {
+    "at": 19.5,
+    "from": "seg7",
+    "to": "seg8",
+    "d_yavg": -6.75,
+    "d_rb": 5.53,
+    "d_cx": -0.026,
+    "d_cy": 0.023,
+    "notes": []
+   },
+   {
+    "at": 21.417,
+    "from": "seg8",
+    "to": "seg9",
+    "d_yavg": 9.72,
+    "d_rb": -14.54,
+    "d_cx": -0.033,
+    "d_cy": -0.071,
+    "notes": []
+   },
+   {
+    "at": 22.667,
+    "from": "seg9",
+    "to": "seg10",
+    "d_yavg": -3.71,
+    "d_rb": 24.54,
+    "d_cx": -0.169,
+    "d_cy": 0.022,
+    "notes": [
+     "色温断档"
+    ]
+   },
+   {
+    "at": 24.75,
+    "from": "seg10",
+    "to": "seg11",
+    "d_yavg": 7.66,
+    "d_rb": -0.71,
+    "d_cx": 0.07,
+    "d_cy": 0.198,
+    "notes": []
+   },
+   {
+    "at": 27.75,
+    "from": "seg11",
+    "to": "seg12",
+    "d_yavg": 3.14,
+    "d_rb": -14.1,
+    "d_cx": 0.197,
+    "d_cy": -0.084,
+    "notes": []
+   }
+  ],
+  "pair_issues": [
+   {
+    "at": 11.917,
+    "from": "seg4",
+    "to": "seg5",
+    "d_yavg": -18.74,
+    "d_rb": -25.0,
+    "d_cx": -0.023,
+    "d_cy": 0.025,
+    "notes": [
+     "色温断档"
+    ]
+   },
+   {
+    "at": 22.667,
+    "from": "seg9",
+    "to": "seg10",
+    "d_yavg": -3.71,
+    "d_rb": 24.54,
+    "d_cx": -0.169,
+    "d_cy": 0.022,
+    "notes": [
+     "色温断档"
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "lufs": -14.9,
+  "true_peak": -1.1,
+  "lra": 2.3,
+  "flags": []
+ },
+ "subtitle": {
+  "bottom_bright_frame_ratio": 0.067,
+  "max": 0.0482
+ }
+}

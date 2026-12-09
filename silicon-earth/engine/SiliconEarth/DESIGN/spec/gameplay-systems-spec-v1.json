@@ -1,0 +1,1675 @@
+{
+  "spec_version": "1.0",
+  "module": "m-p1-gameplay-systems",
+  "name": "硅基世界·玩法系统机器规格",
+  "updated": "2026-12-08",
+  "read_order": [
+    "DESIGN/POLYGON-FACTIONS-PLAY-v1.md",
+    "DESIGN/GAME-DESIGN-SYNTHESIS-v1.md",
+    "DESIGN/SILICON-WORLD-PLAY-v0.2.md",
+    "modules/m-p1-resident/spec/agent-spec.json",
+    "modules/m-p1-resident/spec/faction-profiles.json",
+    "CONTRACTS/world.schema.json"
+  ],
+  "authority": {
+    "rule": "实现与测试 > 本规格 > 散文设计稿",
+    "drift_gate": "验收判据由测试实现；判据与实现不一致时先改实现与测试，再改本文件，三步同一次提交",
+    "conflict_action": "与 agent-spec.json / faction-profiles.json / world.schema.json 冲突时以后三者为准；本文件不修改它们"
+  },
+  "purpose": "给九个势力各一份可复算的玩法机会判定：入口来自模拟、动词只有帮/问/记/建、世界回应进同一事件流、指标可机检。",
+  "non_goals": [
+    "不做金币/抽卡/皮肤/体力/第二套货币，经济只有记忆、关系、算力",
+    "不新增事件型、不新增记忆 kind、不新增区字段",
+    "不把玩家写成居民，不产生玩家户籍与玩家记忆",
+    "不做模式切换菜单/关卡/任务表，机会由模拟数据筛选",
+    "不让 LLM 决定行为；LLM 最多润色一句话且不写回世界"
+  ],
+  "contracts": {
+    "event_types": [
+      "help",
+      "teach",
+      "breach",
+      "build",
+      "repair",
+      "blackout",
+      "weather",
+      "slip"
+    ],
+    "event_types_note": "world.schema.json 的 type 枚举还含 gather；本规格不使用 gather，也不新增任何事件型。",
+    "verbs": {
+      "allowed": [
+        "帮",
+        "问",
+        "记",
+        "建"
+      ],
+      "mapping": {
+        "帮": "emit help, by=player, actors=[被帮居民]",
+        "问": "emit teach, by=player, actors=[讲解者居民, 被讲解居民]；玩家听到的答案只作本次读取视图，不落盘为玩家记忆",
+        "记": "emit help 或 repair, by=player, actors=[当事人居民]；由既有 derive_rules 写 kept",
+        "建": "emit build, by=player, actors=[受益居民]；由既有 derive_rules 写 kept"
+      },
+      "note": "记不是新事件型；它靠 help/repair 事件加既有 memory.kind=kept 实现。"
+    },
+    "economies": [
+      "记忆",
+      "关系",
+      "算力"
+    ],
+    "memory_kinds": [
+      "given",
+      "taken",
+      "kept",
+      "lost"
+    ],
+    "region_fields_observable": [
+      "positivity",
+      "state"
+    ],
+    "region_fields_note": "positivity 与由 positivity 推导的 state band（growing/repairing/waiting/dispersing/stalled）归 m-w3-settle 计算；本规格只读不改数值。",
+    "inputs": {
+      "events": {
+        "file": "modules/m-w2-clock/data/events.jsonl",
+        "mode": "read-only",
+        "writer": "m-w2-clock"
+      },
+      "time": {
+        "file": "modules/m-w2-clock/data/time.json",
+        "mode": "read-only",
+        "writer": "m-w2-clock",
+        "use": "只取 day 作世界公开时间"
+      },
+      "regions": {
+        "file": "modules/m-w1-regions/data/regions.json",
+        "mode": "read-only"
+      },
+      "people": {
+        "file": "data/people.json",
+        "mode": "read-only",
+        "source_of_truth": "data/regions/R01..R09.json"
+      },
+      "memories": {
+        "file": "data/memory.json",
+        "mode": "read-only",
+        "writer": "m-p1-resident"
+      },
+      "bonds": {
+        "file": "data/bonds.json",
+        "mode": "read-only",
+        "writer": "m-p1-resident"
+      },
+      "faction_profiles": {
+        "file": "modules/m-p1-resident/spec/faction-profiles.json",
+        "mode": "read-only"
+      },
+      "supply_state": {
+        "file": "modules/m-w3-settle/data/state.json",
+        "mode": "read-only",
+        "writer": "m-w3-settle",
+        "use": "喂给 supply() 纯函数；supply.json 是派生物，不进 git"
+      }
+    },
+    "write_discipline": {
+      "world_writes": "none",
+      "only_sanctioned_append": "玩家确认一个动词后，由 tools/act.py 以 by=player 追加一条事件到 events.jsonl；只有被帮/被讲的居民进 actors",
+      "derived_by_others": {
+        "memory": "m-p1-resident 既有 derive_rules 从事件派生；本规格不写 memory.json",
+        "bonds": "玩家不是居民，玩家动作不产生 bonds 行；居民之间仍按 a/b 规则派生",
+        "positivity_state": "m-w3-settle 既有公式派生；本规格不写 regions.json",
+        "time": "m-w2-clock 独占；本规格不写 time.json"
+      },
+      "relation_view": "玩家侧的关系体现为 witnesses 与被帮居民的 kept 记忆叠加，而不是给玩家新建关系字段"
+    },
+    "time_base": {
+      "priority": [
+        "ctx.today（调用方显式传入）",
+        "time.json 的 day",
+        "max(memory.day)（仅前两者不可用时兜底）"
+      ],
+      "rule": "同 agent-spec.json 的 decision.time_base_rule；公共日只做「近 N 天」判断，记忆可见性仍用 person_reference_day",
+      "window_days": 7
+    },
+    "determinism": {
+      "input_tuple": [
+        "events.jsonl 按 (day,id) 排序后的快照",
+        "time.day 或 ctx.today",
+        "regions 快照",
+        "people 快照",
+        "memory 快照",
+        "bonds 快照",
+        "玩家所在 region_id"
+      ],
+      "rule": "无随机、无时钟直读、无模型决策；规则按 order 从小到大，首个命中即输出；同样输入两次输出字节一致",
+      "pick": "max(day,id) = 按 day 降序、同日按 id 字典序降序取第一个",
+      "tie_break": "同一规则内多个候选一律用 pick；仍并列时取 id 字典序最小者",
+      "salience_use": "只读 faction-profiles.json 的 profiles.<势力>.salience；近 7 天同区同类事件存在且 salience>1.0 才作为入口信号，不自行发明乘数公式",
+      "llm_policy": "允许把选中的一句话润色为符合身份的台词；不得新增事实、不得改变动词/事件/指标、润色失败退回模板文本"
+    },
+    "predicate_catalog": [
+      {
+        "id": "P1",
+        "name": "事件型白名单",
+        "expr": "∀e∈emitted_events: e.type ∈ contracts.event_types"
+      },
+      {
+        "id": "P2",
+        "name": "动词白名单",
+        "expr": "∀a∈proposals: a.verb ∈ contracts.verbs"
+      },
+      {
+        "id": "P3",
+        "name": "三处留痕",
+        "expr": "∀已执行a: ∃e(by=player) ∧ ∃m(m.event_id=e.id ∧ m.kind∈contracts.memory_kinds) ∧ ∃r(region.positivity或state的原因链含e.id)"
+      },
+      {
+        "id": "P4",
+        "name": "确定性",
+        "expr": "propose(input) 连续两次输出的字节完全一致"
+      },
+      {
+        "id": "P5",
+        "name": "只读世界",
+        "expr": "除 act.py 的 by=player 追加外，events.jsonl 字节不变；time.json/regions.json/memory.json/bonds.json 字节不变"
+      },
+      {
+        "id": "P6",
+        "name": "无新经济",
+        "expr": "输出键集合与 {coin,gold,currency,gacha,draw,skin,card,energy,stamina} 交集为空；经济白名单仅 记忆/关系/算力"
+      },
+      {
+        "id": "P7",
+        "name": "时间基准",
+        "expr": "ctx.today > time.day > max(memory.day) 的优先级成立，且无直接系统时钟读取"
+      },
+      {
+        "id": "P8",
+        "name": "受益人真实",
+        "expr": "∀e(by=player): ∀a∈e.actors 匹配 ^P\\d{4,}$ 且存在于 people.json；玩家无 P 编号"
+      },
+      {
+        "id": "P9",
+        "name": "指标可复算",
+        "expr": "对同一 events.jsonl/memory.json 快照，指标公式两次求值结果相等"
+      },
+      {
+        "id": "P10",
+        "name": "供给信号只读",
+        "expr": "supply() 的 quota/price/blackmarket 只用于 SYS-02 入口与分支；不写 supply.json，不新增事件型，verb 仍属四白名单"
+      },
+      {
+        "id": "P11",
+        "name": "资产原型参照",
+        "expr": "∀a∈polygon_assets: a.ad 匹配 ^AD-\\d{3}$ 且 a.prototype_only==true；无 AD-004 引用，无『48 套全归位』宣称"
+      }
+    ],
+    "verb_field_rule": "verb 字段（若出现）只能取 帮/问/记/建；none 规则不设 verb 而用 produces_action=false；帮修/调配/找回/转述/结案等情境词只写 subaction 或 do，不是动词",
+    "supply_function": {
+      "path": "modules/m-w3-settle/supply.py",
+      "signature": "supply(day, regions_state, events)",
+      "status": "已在 m-w3-settle 实现为纯函数；尚未接 m-w2-clock",
+      "returns": {
+        "day": "integer",
+        "quota": "{region_id: 0.5–1.0}",
+        "price": "{region_id: 1.0–3.0}",
+        "why": "{region_id: [code...]}，price>=2.0 时含 blackmarket 信号"
+      },
+      "consumption": "SYS-02 直接调用并只读结果：regions_state=state.json 整包，events=events.jsonl 对象列表，day 取 contracts.time_base 解析值",
+      "not_do": [
+        "不把 supply.json 当世界输入",
+        "不改 supply.py",
+        "不把 quota/price 写成第二货币",
+        "不等 m-w2-clock 接线"
+      ]
+    },
+    "asset_policy": {
+      "prototype_only": true,
+      "license": "POLYGON 包无商业授权，仅原型参照；不得进入商业发行包或商店物料",
+      "unique_ad_count": 47,
+      "missing_ad": "AD-004",
+      "claim": "不声称 48 套全归位；只把已映射 AD 号作势力空间语言标识"
+    }
+  },
+  "systems": [
+    {
+      "id": "SYS-01",
+      "name": "维修店订单",
+      "faction": "产能方",
+      "slice": "A",
+      "entry_conditions": [
+        {
+          "id": "EC-01-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在 type=repair 且无 by 字段的事件（居民发起的待修订单）",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-01-2",
+          "source": "memory",
+          "selector": "同区当事人有可见 lost 记忆且 unrecognized 为空，代表断供原因待查",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "帮",
+        "记"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "repair",
+            "by": "player",
+            "actors_rule": "只写发起订单的居民 P",
+            "causes_rule": "引用触发的居民 repair 事件 id",
+            "weights_rule": "沿用既有事件模板，不新增字段"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[build|repair]",
+            "text": "我做过这件事。",
+            "visibility": "按 memory_span 与 person_reference_day 过滤"
+          }
+        ],
+        "relation": "witnesses + 该 kept 记忆；玩家不写 bonds",
+        "economy": [
+          "记忆",
+          "关系",
+          "算力"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-01-1",
+          "name": "订单完成率",
+          "window_days": 30,
+          "formula": "窗口内 by=player 且 causes 指向居民 repair 事件的 repair 事件数 / 窗口内居民 repair 事件数"
+        },
+        {
+          "id": "M-01-2",
+          "name": "纪念物收藏数",
+          "window_days": 30,
+          "formula": "窗口内 causes 指向已关闭订单的 build 事件去重 id 数"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-027",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-022",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-021",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-042",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "ask_supply",
+          "when": "EC-01-1 命中且同区近7天有 blackout 事件",
+          "do": "先给「问断供」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问断供"
+        },
+        {
+          "order": 2,
+          "code": "repair_order",
+          "when": "EC-01-1 命中且该订单事件 id 未出现在任何 by=player 的 repair 事件 causes 中",
+          "do": "给「帮修」机会（verb=帮, type=repair）",
+          "verb": "帮",
+          "event_type": "repair",
+          "subaction": "帮修"
+        },
+        {
+          "order": 3,
+          "code": "memorize",
+          "when": "已帮且当事人 memory_span=记不住",
+          "do": "追加「记一笔」机会（verb=记, type=help, kept）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "记一笔"
+        },
+        {
+          "order": 4,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会，不写任何文件",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-01-1",
+          "ref": "P3",
+          "params": {
+            "system": "SYS-01",
+            "event_type": "repair",
+            "memory_kind": "kept"
+          }
+        },
+        {
+          "id": "AC-01-2",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-01-3",
+          "ref": "P5"
+        },
+        {
+          "id": "AC-01-4",
+          "ref": "P9",
+          "params": {
+            "metric": "M-01-1"
+          }
+        },
+        {
+          "id": "AC-01-5",
+          "ref": "P8"
+        },
+        {
+          "id": "AC-xx01-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-02",
+      "name": "算力配额调配",
+      "faction": "能量方",
+      "slice": "B",
+      "entry_conditions": [
+        {
+          "id": "EC-02-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在 type=blackout 事件，且 profiles.能量方.salience.blackout=1.6>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-02-2",
+          "source": "people",
+          "selector": "同区存在 needs 含算力的居民，且未在本日已有 by=player 的 repair/help 事件处理同一 blackout 事件 id",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-02-3",
+          "source": "supply",
+          "selector": "supply(day, state, events) 的 quota[玩家区] < 1.0 或 price[玩家区] >= 2.0（why[区] 含 blackmarket）",
+          "min_count": 1,
+          "from_simulation": true,
+          "note": "直接消费 m-w3-settle/supply.py 的纯函数输出；未接 m-w2-clock 不影响本系统，不把 supply.json 当事件流"
+        }
+      ],
+      "allowed_verbs": [
+        "帮",
+        "问"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "repair",
+            "by": "player",
+            "actors_rule": "只写被调配到的居民 P",
+            "causes_rule": "引用触发的 blackout 事件 id"
+          },
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写被帮的排队居民 P",
+            "causes_rule": "引用同一 blackout 事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help|repair]",
+            "text": "有人帮过我 / 我做过这件事。"
+          },
+          {
+            "kind": "lost",
+            "person": "blackout 事件的 actors[0]",
+            "unrecognized": "blackout 事件的 actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[blackout]"
+          }
+        ],
+        "relation": "witnesses + kept 记忆；不写 bonds",
+        "economy": [
+          "算力",
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-02-1",
+          "name": "断供恢复时间",
+          "window_days": 30,
+          "formula": "min(同区在触发 blackout 之后出现 by=player 的 repair/help 且当日无新增 blackout 的 day) - 触发 blackout.day"
+        },
+        {
+          "id": "M-02-2",
+          "name": "blackout 簇减少数",
+          "window_days": 30,
+          "formula": "相邻两日同区 blackout 事件计数的下降量之和（只计非负下降）"
+        },
+        {
+          "id": "M-02-3",
+          "name": "配额回升天数",
+          "window_days": 30,
+          "formula": "触发 blackout 后，首个 supply(day,state,events).quota[rid] 高于触发日 quota[rid] 的 day 减触发日 day；按同快照复算"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-001",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-019",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-047",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "emergency_repair",
+          "when": "EC-02-1 命中且该 blackout 事件 id 未被 by=player 的 repair 事件引用",
+          "do": "给「帮调配」机会（verb=帮, type=repair）",
+          "verb": "帮",
+          "event_type": "repair",
+          "subaction": "帮调配"
+        },
+        {
+          "order": 2,
+          "code": "ask_blackmarket",
+          "when": "EC-02-1 命中且同区近7天有 breach 事件",
+          "do": "给「问黑市配额」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问黑市配额"
+        },
+        {
+          "order": 3,
+          "code": "queue_help",
+          "when": "EC-02-2 命中且当日已有 repair 事件",
+          "do": "给「帮排队居民」机会（verb=帮, type=help）",
+          "verb": "帮",
+          "event_type": "help",
+          "subaction": "帮排队居民"
+        },
+        {
+          "order": 4,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-02-1",
+          "ref": "P3",
+          "params": {
+            "system": "SYS-02",
+            "event_type": "repair",
+            "memory_kind": "kept"
+          }
+        },
+        {
+          "id": "AC-02-2",
+          "ref": "P7"
+        },
+        {
+          "id": "AC-02-3",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-02-4",
+          "ref": "P9",
+          "params": {
+            "metric": "M-02-1"
+          }
+        },
+        {
+          "id": "AC-02-5",
+          "ref": "P5"
+        },
+        {
+          "id": "AC-xx02-P11",
+          "ref": "P11"
+        },
+        {
+          "id": "AC-02-6",
+          "ref": "P10"
+        }
+      ]
+    },
+    {
+      "id": "SYS-03",
+      "name": "记忆寻人",
+      "faction": "边境帮派",
+      "slice": "C",
+      "entry_conditions": [
+        {
+          "id": "EC-03-1",
+          "source": "memory",
+          "selector": "同区居民有可见 lost 记忆且 unrecognized 非空（agent-spec.json order=1 find_unrecognized 的同一选择器）",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-03-2",
+          "source": "events",
+          "selector": "同区近7天有 breach 事件且 profiles.边境帮派.salience.breach=1.4>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "问",
+        "记"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "teach",
+            "by": "player",
+            "actors_rule": "讲解者居民与求助居民",
+            "causes_rule": "引用触发的 lost 记忆 event_id"
+          },
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写求助居民 P",
+            "causes_rule": "引用同一 lost 记忆 event_id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "given",
+            "person": "actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[teach]",
+            "text": "有人教过我一件事。"
+          },
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help, by=player]",
+            "text": "有个外来的人帮过我。"
+          }
+        ],
+        "relation": "witnesses + given/kept 记忆；玩家不写 bonds",
+        "economy": [
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-03-1",
+          "name": "结案率",
+          "window_days": 30,
+          "formula": "窗口内被 by=player 且 causes 指向该 lost 记忆 event_id 的 help 事件关闭的案件数 / 窗口内可见 lost 且 unrecognized 非空的案件数"
+        },
+        {
+          "id": "M-03-2",
+          "name": "误判率",
+          "window_days": 30,
+          "formula": "已关闭案件中，7天内同一求助居民又产生新 lost 记忆且 unrecognized 指向同一人的案件数 / 已关闭案件数"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-029",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-038",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-036",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "find_unrecognized",
+          "when": "EC-03-1 命中且该 unrecognized 尚无 by=player 的 help 事件关闭",
+          "do": "给「问管记忆的」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问管记忆的"
+        },
+        {
+          "order": 2,
+          "code": "close_case",
+          "when": "已有对应 teach 事件且案件未关闭",
+          "do": "给「记下结果」机会（verb=记, type=help）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "记下结果"
+        },
+        {
+          "order": 3,
+          "code": "recheck",
+          "when": "同案已关闭但出现新的 lost 记忆指向同一 unrecognized",
+          "do": "给「复问」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "复问"
+        },
+        {
+          "order": 4,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-03-1",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-03-2",
+          "ref": "P8"
+        },
+        {
+          "id": "AC-03-3",
+          "ref": "P9",
+          "params": {
+            "metric": "M-03-2"
+          }
+        },
+        {
+          "id": "AC-03-4",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-03-5",
+          "ref": "P6"
+        },
+        {
+          "id": "AC-xx03-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-04",
+      "name": "协议解读",
+      "faction": "协议方",
+      "entry_conditions": [
+        {
+          "id": "EC-04-1",
+          "source": "memory",
+          "selector": "同区居民有可见 lost 记忆且 unrecognized 为空（知道丢了但不知道丢了什么）",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-04-2",
+          "source": "events",
+          "selector": "同区近7天有 teach 事件且 profiles.协议方.salience.teach=1.5>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "问",
+        "记"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "teach",
+            "by": "player",
+            "actors_rule": "标准局讲解者居民与求助居民",
+            "causes_rule": "引用触发的 lost 记忆 event_id 或 teach 事件 id"
+          },
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写求助居民 P",
+            "causes_rule": "引用同一触发事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "given",
+            "person": "actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[teach]",
+            "text": "有人教过我一件事。"
+          },
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help, by=player]",
+            "text": "有个外来的人帮过我。"
+          }
+        ],
+        "relation": "witnesses + given/kept 记忆；不写 bonds",
+        "economy": [
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-04-1",
+          "name": "跨协议解读成功率",
+          "window_days": 30,
+          "formula": "窗口内由 by=player 的 teach 事件派生 given 记忆且 causes 指向 lost 记忆 event_id 的案件数 / 窗口内 lost 且 unrecognized 为空的案件数"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-018",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-006",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-020",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-025",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "vague_loss",
+          "when": "EC-04-1 命中且该 lost 记忆尚无 by=player 的 teach 事件引用",
+          "do": "给「问版本墙」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问版本墙"
+        },
+        {
+          "order": 2,
+          "code": "record_reading",
+          "when": "已有对应 teach 事件且当事人 memory_span=记不住",
+          "do": "给「记下版本」机会（verb=记, type=help）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "记下版本"
+        },
+        {
+          "order": 3,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-04-1",
+          "ref": "P1"
+        },
+        {
+          "id": "AC-04-2",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-04-3",
+          "ref": "P9",
+          "params": {
+            "metric": "M-04-1"
+          }
+        },
+        {
+          "id": "AC-04-4",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-xx04-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-05",
+      "name": "选边建造",
+      "faction": "无主",
+      "entry_conditions": [
+        {
+          "id": "EC-05-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在至少两个不同 actor 的 build 事件，且该区 positivity 处于 waiting(40-54) 或 dispersing(25-39) band",
+          "min_count": 2,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-05-2",
+          "source": "events",
+          "selector": "同区近7天有 help 事件且 profiles.无主.salience.help=1.4>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "建",
+        "问"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "build",
+            "by": "player",
+            "actors_rule": "只写使用公共物的受益居民 P",
+            "causes_rule": "引用触发的居民 build 事件 id",
+            "weights_rule": "沿用既有事件模板"
+          },
+          {
+            "type": "teach",
+            "by": "player",
+            "actors_rule": "讲解者居民与受益居民",
+            "causes_rule": "引用同一 build 事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[build|repair]",
+            "text": "我做过这件事。"
+          },
+          {
+            "kind": "given",
+            "person": "actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[teach]"
+          }
+        ],
+        "relation": "witnesses + kept/given 记忆；不写 bonds",
+        "economy": [
+          "算力",
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-05-1",
+          "name": "街区采用数",
+          "window_days": 30,
+          "formula": "去重 region_id 数：该区存在 by=player 且 causes 指向居民 build 事件的 build 事件，且其后30天内 state band 至少上升一档"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-023",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-031",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-045",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-024",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-043",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "ask_both_sides",
+          "when": "EC-05-1 命中且两个 build 事件分属不同 actor",
+          "do": "给「问两边要什么」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问两边要什么"
+        },
+        {
+          "order": 2,
+          "code": "build_shared",
+          "when": "EC-05-1 命中且该 build 事件 id 未被 by=player 的 build 事件引用",
+          "do": "给「建两协议都能读的公共物」机会（verb=建, type=build）",
+          "verb": "建",
+          "event_type": "build",
+          "subaction": "建两协议都能读的公共物"
+        },
+        {
+          "order": 3,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-05-1",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-05-2",
+          "ref": "P2"
+        },
+        {
+          "id": "AC-05-3",
+          "ref": "P9",
+          "params": {
+            "metric": "M-05-1"
+          }
+        },
+        {
+          "id": "AC-05-4",
+          "ref": "P5"
+        },
+        {
+          "id": "AC-xx05-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-06",
+      "name": "传闻转述",
+      "faction": "裂谷派系",
+      "entry_conditions": [
+        {
+          "id": "EC-06-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在 witnesses 长度≥2 的事件，且同区近7天有 help 或 repair 事件",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-06-2",
+          "source": "faction_profiles",
+          "selector": "profiles.裂谷派系.salience.help=1.5>1.0 或 salience.repair=1.3>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "问",
+        "记"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "teach",
+            "by": "player",
+            "actors_rule": "转述者居民与被转述对象居民",
+            "causes_rule": "引用被转述的原事件 id；转述走形由不同 actors 的派生记忆体现，不新增字段"
+          },
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写听到转述的居民 P",
+            "causes_rule": "引用同一原事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "given",
+            "person": "actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[teach]",
+            "text": "有人教过我一件事。"
+          },
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help, by=player]"
+          }
+        ],
+        "relation": "witnesses + given/kept 记忆；不写 bonds",
+        "economy": [
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-06-1",
+          "name": "名声覆盖区数",
+          "window_days": 30,
+          "formula": "去重 region_id 数：该区存在 by=player 的 teach 或 help 事件且 causes 指向同一原事件 id，且该区至少一名居民有对应 given/kept 记忆"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-034",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-041",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-032",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "ask_witness",
+          "when": "EC-06-1 命中且原事件的 witnesses 中有本区居民",
+          "do": "给「问目击者」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问目击者"
+        },
+        {
+          "order": 2,
+          "code": "relay",
+          "when": "已有对应 teach 事件且听众区与源事件区不同",
+          "do": "给「转述给另一区」机会（verb=记, type=help）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "转述给另一区"
+        },
+        {
+          "order": 3,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-06-1",
+          "ref": "P1"
+        },
+        {
+          "id": "AC-06-2",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-06-3",
+          "ref": "P9",
+          "params": {
+            "metric": "M-06-1"
+          }
+        },
+        {
+          "id": "AC-06-4",
+          "ref": "P8"
+        },
+        {
+          "id": "AC-xx06-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-07",
+      "name": "真档保全",
+      "faction": "封锁区",
+      "entry_conditions": [
+        {
+          "id": "EC-07-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在 blackout 或 slip 事件，且 profiles.封锁区.salience 对应项 >1.0",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-07-2",
+          "source": "memory",
+          "selector": "同区居民有可见 lost 记忆且 unrecognized 为空",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "记",
+        "帮"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写藏真档的居民 P",
+            "causes_rule": "引用触发的 lost 记忆 event_id"
+          },
+          {
+            "type": "repair",
+            "by": "player",
+            "actors_rule": "只写受益居民 P",
+            "causes_rule": "引用触发的 blackout/slip 事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help|repair]",
+            "text": "有人帮过我 / 我做过这件事。"
+          },
+          {
+            "kind": "lost",
+            "person": "blackout 事件的 actors[0]",
+            "unrecognized": "blackout 事件的 actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[blackout]"
+          }
+        ],
+        "relation": "witnesses + kept 记忆；不写 bonds",
+        "economy": [
+          "记忆",
+          "算力",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-07-1",
+          "name": "真档保全数",
+          "window_days": 30,
+          "formula": "窗口内 by=player 且 causes 指向 lost 记忆 event_id 的 help 事件数，减去其后7天内 causes 含同一 event_id 的 breach 事件数（下限0）"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-033",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-044",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-005",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-014",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "secure_archive",
+          "when": "EC-07-2 命中且该 lost 记忆 event_id 未被 by=player 的 help 事件引用",
+          "do": "给「记下真档位置」机会（verb=记, type=help）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "记下真档位置"
+        },
+        {
+          "order": 2,
+          "code": "repair_cache",
+          "when": "EC-07-1 命中且同区当日有 blackout/slip 事件",
+          "do": "给「帮修储备窖」机会（verb=帮, type=repair）",
+          "verb": "帮",
+          "event_type": "repair",
+          "subaction": "帮修储备窖"
+        },
+        {
+          "order": 3,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-07-1",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-07-2",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-07-3",
+          "ref": "P9",
+          "params": {
+            "metric": "M-07-1"
+          }
+        },
+        {
+          "id": "AC-07-4",
+          "ref": "P6"
+        },
+        {
+          "id": "AC-xx07-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-08",
+      "name": "评级作证",
+      "faction": "资本方",
+      "entry_conditions": [
+        {
+          "id": "EC-08-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在 breach 事件且 profiles.资本方.salience.breach=1.5>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-08-2",
+          "source": "events",
+          "selector": "同区近7天有 help 事件且 salience.help=1.4>1.0",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "记",
+        "问"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写作证对象居民 P",
+            "causes_rule": "引用触发的 breach 或 help 事件 id"
+          },
+          {
+            "type": "teach",
+            "by": "player",
+            "actors_rule": "评级方讲解者居民与作证对象居民",
+            "causes_rule": "引用同一事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help, by=player]",
+            "text": "有个外来的人帮过我。"
+          },
+          {
+            "kind": "given",
+            "person": "actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[teach]"
+          }
+        ],
+        "relation": "witnesses + kept/given 记忆；玩家不写 bonds",
+        "economy": [
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-08-1",
+          "name": "被引用为证人的次数",
+          "window_days": 30,
+          "formula": "窗口内 by=player 的 help 事件 id 出现在其他事件 causes 数组中的去重事件数（档案引用）"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-035",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-002",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-008",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-042",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "ask_rating",
+          "when": "EC-08-1 命中且该 breach 事件 id 尚未被 by=player 的 help 事件引用",
+          "do": "给「问评级为何下调」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问评级为何下调"
+        },
+        {
+          "order": 2,
+          "code": "witness",
+          "when": "EC-08-1 或 EC-08-2 命中且已有对应 teach 事件",
+          "do": "给「记下真实交割」机会（verb=记, type=help）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "记下真实交割"
+        },
+        {
+          "order": 3,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-08-1",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-08-2",
+          "ref": "P9",
+          "params": {
+            "metric": "M-08-1"
+          }
+        },
+        {
+          "id": "AC-08-3",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-08-4",
+          "ref": "P5"
+        },
+        {
+          "id": "AC-xx08-P11",
+          "ref": "P11"
+        }
+      ]
+    },
+    {
+      "id": "SYS-09",
+      "name": "清账案卷",
+      "faction": "法规方",
+      "entry_conditions": [
+        {
+          "id": "EC-09-1",
+          "source": "events",
+          "selector": "玩家所在区近7天存在 breach 或 slip 事件，且 profiles.法规方.salience 对应项 >1.0",
+          "min_count": 1,
+          "from_simulation": true
+        },
+        {
+          "id": "EC-09-2",
+          "source": "memory",
+          "selector": "同区当事人有可见 lost 记忆（案件从真实事件生成，不从任务表生成）",
+          "min_count": 1,
+          "from_simulation": true
+        }
+      ],
+      "allowed_verbs": [
+        "问",
+        "记"
+      ],
+      "world_response": {
+        "events": [
+          {
+            "type": "teach",
+            "by": "player",
+            "actors_rule": "案卷讲解者居民与当事居民",
+            "causes_rule": "引用触发的 breach/slip 事件 id"
+          },
+          {
+            "type": "help",
+            "by": "player",
+            "actors_rule": "只写被澄清的居民 P",
+            "causes_rule": "引用同一事件 id"
+          }
+        ],
+        "memory": [
+          {
+            "kind": "given",
+            "person": "actors[1]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[teach]"
+          },
+          {
+            "kind": "kept",
+            "person": "actors[0]",
+            "derive_ref": "agent-spec.json#/memory/derive_rules[help, by=player]"
+          }
+        ],
+        "relation": "witnesses + given/kept 记忆；不写 bonds",
+        "economy": [
+          "记忆",
+          "关系"
+        ],
+        "region_fields": [
+          "positivity",
+          "state"
+        ]
+      },
+      "metrics": [
+        {
+          "id": "M-09-1",
+          "name": "结案率",
+          "window_days": 30,
+          "formula": "窗口内由 by=player 的 help 事件关闭的 breach/slip 案卷数 / 窗口内 breach/slip 案卷数"
+        },
+        {
+          "id": "M-09-2",
+          "name": "误判率",
+          "window_days": 30,
+          "formula": "已关闭案卷中，7天内同一 breach 事件 id 再次出现在新 breach 事件的 causes 中的案卷数 / 已关闭案卷数"
+        }
+      ],
+      "polygon_assets": [
+        {
+          "ad": "AD-013",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-046",
+          "prototype_only": true
+        },
+        {
+          "ad": "AD-037",
+          "prototype_only": true
+        }
+      ],
+      "priority_chain": [
+        {
+          "order": 1,
+          "code": "ask_case",
+          "when": "EC-09-1 命中且该事件 id 未被 by=player 的 teach 事件引用",
+          "do": "给「问案卷指向谁」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "问案卷指向谁"
+        },
+        {
+          "order": 2,
+          "code": "close_case",
+          "when": "已有对应 teach 事件且当事人有可见 lost 记忆未关闭",
+          "do": "给「记下澄清结果」机会（verb=记, type=help）",
+          "verb": "记",
+          "event_type": "help",
+          "subaction": "记下澄清结果"
+        },
+        {
+          "order": 3,
+          "code": "recheck",
+          "when": "已结案但同一事件 id 再次被 breach 事件引用",
+          "do": "给「复查」机会（verb=问, type=teach）",
+          "verb": "问",
+          "event_type": "teach",
+          "subaction": "复查"
+        },
+        {
+          "order": 4,
+          "code": "none",
+          "when": "default",
+          "do": "不生成机会",
+          "produces_action": false
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-09-1",
+          "ref": "P1"
+        },
+        {
+          "id": "AC-09-2",
+          "ref": "P3"
+        },
+        {
+          "id": "AC-09-3",
+          "ref": "P9",
+          "params": {
+            "metric": "M-09-2"
+          }
+        },
+        {
+          "id": "AC-09-4",
+          "ref": "P4"
+        },
+        {
+          "id": "AC-09-5",
+          "ref": "P8"
+        },
+        {
+          "id": "AC-xx09-P11",
+          "ref": "P11"
+        }
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I1",
+      "text": "九个系统只产生 contracts.event_types 内的事件型；gather/新事件型一律拒绝"
+    },
+    {
+      "id": "I2",
+      "text": "九个系统的 allowed_verbs 是 {帮,问,记,建} 的子集；无第五种动词"
+    },
+    {
+      "id": "I3",
+      "text": "九个系统的 world_response.memory.kind 都在 {given,taken,kept,lost} 内且不新增 kind"
+    },
+    {
+      "id": "I4",
+      "text": "九个系统都不写 events.jsonl（除 act.py append）、time.json、regions.json、memory.json、bonds.json"
+    },
+    {
+      "id": "I5",
+      "text": "每个已执行动作都可查到事件、派生记忆与区状态原因链三处痕迹"
+    },
+    {
+      "id": "I6",
+      "text": "每个 priority_chain 首条命中即返回；order 不重复、含 default 兜底"
+    },
+    {
+      "id": "I7",
+      "text": "指标只用事件/记忆/区字段计算；不含金币、抽卡、皮肤或任何第二经济字段"
+    },
+    {
+      "id": "I8",
+      "text": "入口条件全部来自模拟数据；不存在静态任务表或每日任务清单"
+    },
+    {
+      "id": "I9",
+      "text": "势力 salience 只读 faction-profiles.json；无本文件内自带的权重乘数"
+    },
+    {
+      "id": "I10",
+      "text": "玩家不产生户籍与玩家记忆；by=player 事件的 actors 全是真实居民 P 编号"
+    }
+  ],
+  "failure_modes": [
+    {
+      "mode": "把风格式样做成换皮菜单",
+      "symptom": "出现模式切换弹窗或多套美术",
+      "fix": "风格只作势力空间语言；AD 号固定在对应系统的区里"
+    },
+    {
+      "mode": "给系统加独立货币或抽卡",
+      "symptom": "出现金币/皮肤/卡池字段",
+      "fix": "回到记忆/关系/算力三经济，收益只写进事件与记忆"
+    },
+    {
+      "mode": "玩法模块直接写世界",
+      "symptom": "time.json/regions.json 被改动，确定性被破坏",
+      "fix": "只读输入；玩家动作走 act.py append；派生交给既有模块"
+    },
+    {
+      "mode": "用系统时钟或随机决定机会",
+      "symptom": "同输入两次结果不同",
+      "fix": "统一走 contracts.time_base 与 deterministic.pick"
+    },
+    {
+      "mode": "把玩家写成居民",
+      "symptom": "people.json 多出玩家 P 编号",
+      "fix": "by=player，actors 只放被帮居民"
+    }
+  ],
+  "files": {
+    "spec": "DESIGN/spec/gameplay-systems-spec-v1.json",
+    "rules": "DESIGN/SYSTEM-RULES-v1.md",
+    "resident_spec": "modules/m-p1-resident/spec/agent-spec.json",
+    "resident_rules": "modules/m-p1-resident/src/agent.py",
+    "world_contract": "CONTRACTS/world.schema.json",
+    "event_stream": "modules/m-w2-clock/data/events.jsonl",
+    "player_action": "tools/act.py"
+  }
+}

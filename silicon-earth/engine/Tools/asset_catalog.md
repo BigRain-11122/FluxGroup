@@ -1,0 +1,70 @@
+# 1208 素材导入清单（silicon-earth/engine）
+
+源：D:\BaiduNetdiskDownload\1208 ｜ 61 唯一包（48 套 Synty POLYGON + 10 GUI + 2 Shader + 1 VFX）｜ 导入日 2026-12-08
+
+> 引用法：AD-NNN=多边形包，MISC-NNN=其它；引用一律写 AD-NNN + 一句话，禁裸包名。
+> 许可：48 包为转售无商业授权，仅原型/风格验证用，禁入交付链/提审包/商用面。
+
+| ID | 类别 | 资产名 | 文件数 | 大小MB |
+|---|---|---|---:|---:|
+| AD-001 | POLYGON | AD-001 | 7560 | 236 |
+| AD-002 | POLYGON | AD-002 | 10870 | 196 |
+| AD-003 | POLYGON | AD-003 | 972 | 329 |
+| AD-004 | POLYGON | AD-004 | 4595 | 223 |
+| AD-005 | POLYGON | AD-005 | 4371 | 108 |
+| AD-006 | POLYGON | AD-006 | 7552 | 294 |
+| AD-007 | POLYGON | AD-007 | 6296 | 167 |
+| AD-008 | POLYGON | AD-008 | 5190 | 207 |
+| AD-009 | POLYGON | AD-009 | 6620 | 118 |
+| AD-010 | POLYGON | AD-010 | 666 | 49 |
+| AD-011 | POLYGON | AD-011 | 3507 | 263 |
+| AD-012 | POLYGON | AD-012 | 13176 | 290 |
+| AD-013 | POLYGON | AD-013 | 8653 | 227 |
+| AD-014 | POLYGON | AD-014 | 3336 | 61 |
+| AD-015 | POLYGON | AD-015 | 1276 | 85 |
+| AD-016 | POLYGON | AD-016 | 251 | 14 |
+| AD-017 | POLYGON | AD-017 | 364 | 20 |
+| AD-018 | POLYGON | AD-018 | 3539 | 81 |
+| AD-019 | POLYGON | AD-019 | 817 | 33 |
+| AD-020 | POLYGON | AD-020 | 4170 | 113 |
+| AD-021 | POLYGON | AD-021 | 2910 | 41 |
+| AD-022 | POLYGON | AD-022 | 1442 | 40 |
+| AD-023 | POLYGON | AD-023 | 2101 | 103 |
+| AD-024 | POLYGON | AD-024 | 4074 | 91 |
+| AD-025 | POLYGON | AD-025 | 2089 | 33 |
+| AD-026 | POLYGON | AD-026 | 2165 | 63 |
+| AD-027 | POLYGON | AD-027 | 3342 | 74 |
+| AD-028 | POLYGON | AD-028 | 1666 | 43 |
+| AD-029 | POLYGON | AD-029 | 2078 | 37 |
+| AD-030 | POLYGON | AD-030 | 1416 | 31 |
+| AD-031 | POLYGON | AD-031 | 1140 | 16 |
+| AD-032 | POLYGON | AD-032 | 1518 | 25 |
+| AD-033 | POLYGON | AD-033 | 193 | 45 |
+| AD-034 | POLYGON | AD-034 | 2159 | 44 |
+| AD-035 | POLYGON | AD-035 | 4826 | 59 |
+| AD-036 | POLYGON | AD-036 | 186 | 9 |
+| AD-037 | POLYGON | AD-037 | 1130 | 18 |
+| AD-038 | POLYGON | AD-038 | 1794 | 27 |
+| AD-039 | POLYGON | AD-039 | 2154 | 26 |
+| AD-040 | POLYGON | AD-040 | 2571 | 74 |
+| AD-041 | POLYGON | AD-041 | 1356 | 52 |
+| AD-042 | POLYGON | AD-042 | 98 | 6 |
+| AD-043 | POLYGON | AD-043 | 35 | 1 |
+| AD-044 | POLYGON | AD-044 | 208 | 21 |
+| AD-045 | POLYGON | AD-045 | 187 | 37 |
+| AD-046 | POLYGON | AD-046 | 206 | 9 |
+| AD-047 | POLYGON | AD-047 | 361 | 5 |
+| AD-048 | POLYGON | AD-048 | 307 | 7 |
+| MISC-049 | VFX | MISC-049 | 1748 | 513 |
+| MISC-050 | GUI | MISC-050 | 1919 | 392 |
+| MISC-051 | GUI | MISC-051 | 1899 | 36 |
+| MISC-052 | GUI | MISC-052 | 4916 | 197 |
+| MISC-053 | GUI | MISC-053 | 1832 | 519 |
+| MISC-054 | GUI | MISC-054 | 4398 | 165 |
+| MISC-055 | GUI | MISC-055 | 2088 | 267 |
+| MISC-056 | GUI | MISC-056 | 7924 | 250 |
+| MISC-057 | GUI | MISC-057 | 9873 | 259 |
+| MISC-058 | GUI | MISC-058 | 8462 | 156 |
+| MISC-059 | GUI | MISC-059 | 7570 | 218 |
+| MISC-060 | Shader | MISC-060 | 403 | 126 |
+| MISC-061 | Shader | MISC-061 | 0 | 0 | 已移除：选型弃用（Toony Colors Pro 2），2026-12-08 删除，源包保留在 staging |

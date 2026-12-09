@@ -1,0 +1,20 @@
+{
+ "video": "media/mv-album-001-jay/release/STONE-v8-2160p60.mp4",
+ "verdict": "PASS",
+ "reasons": [],
+ "meta": {
+  "duration": 234.242993,
+  "width": 3840,
+  "height": 2160,
+  "fps": 60.0,
+  "audio": true
+ },
+ "frames": 14051,
+ "repeat_pairs": 0,
+ "freeze_segments": 0,
+ "gates": {
+  "duration": 234.25,
+  "tol": 0.1,
+  "fps": 60.0
+ }
+}

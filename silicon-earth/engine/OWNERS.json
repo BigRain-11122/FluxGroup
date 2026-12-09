@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "note": "引擎工程所有权表：一个文件夹一个 owner；owner=机器（可带模块）。集成席（公司生产力机）独占 shared 段。tools/engine_guard.py 按本表机械判越界；新增功能先登记再动手。",
+  "integrator": {"machine": "公司生产力机", "module": "m-a4-engine", "duty": "拉取功能分支→YAML 合并→无头编译/测试/出包三闸→进基线"},
+  "shared": [
+    {"path": "engine/Assets/_Core/", "owner": "公司生产力机", "why": "启动、组合根、快照读取、全局服务"},
+    {"path": "engine/Assets/Scenes/", "owner": "公司生产力机", "why": "主场景（只做加载，功能走附加场景）"},
+    {"path": "engine/Assets/Editor/", "owner": "公司生产力机", "why": "构建与导出脚本"},
+    {"path": "engine/Packages/", "owner": "公司生产力机", "why": "包清单只由集成席改"},
+    {"path": "engine/ProjectSettings/", "owner": "公司生产力机", "why": "项目设置只由集成席改"},
+    {"path": "engine/OWNERS.json", "owner": "公司生产力机", "why": "所有权表只由集成席改"}
+  ],
+  "features": [
+    {"path": "engine/Assets/RegionView/", "owner": "公司生产力机", "module": "m-a4-engine", "scene": " additive", "status": "active", "note": "首街区域视图 v1（T13）；待拆到独立 asmdef"},
+    {"path": "engine/Assets/Art/", "owner": "传家宝", "module": "m-a1-tile", "scene": "none", "status": "planned", "note": "tile/精灵由烘焙管线产出，带 manifest 进库"},
+    {"path": "engine/Assets/WorldScene/", "owner": "传家宝", "module": "m-a3-scene", "scene": "additive", "status": "planned", "note": "街区拼装，主场景只加载"},
+    {"path": "engine/Assets/Interaction/", "owner": "待定", "module": "m-v3-interact", "scene": "additive", "status": "planned", "note": "真人操作/回访/因果展示（首街第 3 步）"},
+    {"path": "engine/Assets/UGC/", "owner": "公司生产力机", "module": "m-a4-engine", "scene": "none", "status": "active", "note": "UGC 包清单闸/目录/采用视图（D18）；创作工具产物按 CONTRACTS/ugc-package.schema.json 进包，运行时加载待 B27 Addressables"},
+    {"path": "engine/Assets/SiliconToon/", "owner": "公司生产力机", "module": "m-a4-engine", "scene": "none", "status": "active", "note": "自研卡通PBR/水体/描边 shader 体系（定稿 2026-12-08）；待补 asmdef+Tests"},
+    {"path": "engine/Assets/SiliconWeather/", "owner": "公司生产力机", "module": "m-a4-engine", "scene": "additive", "status": "active", "note": "自研 24h 天气（定稿 2026-12-08）；已有 Runtime/Tests asmdef"}
+  ],
+  "rules": [
+    "功能分支命名 feat/<文件夹>；从基线分支 engine-baseline 建；不直接提交到基线",
+    "功能目录必须有自己的 .asmdef 与 Tests/；不得引用其他功能目录的内部类型，跨功能只走 _Core 契约",
+    "场景/预制件冲突用 Tuanjie 自带 YAML 合并器解（merge=union 兜底），解不了就退回分支不改基线",
+    "meta 文件必须随资产一起提交；禁止删除 Library 以外的任何 meta 再生",
+    "二进制资产单件 >20MB 走 LFS 或改为管线产物+manifest（RULES §一.6 / §四）"
+  ]
+}

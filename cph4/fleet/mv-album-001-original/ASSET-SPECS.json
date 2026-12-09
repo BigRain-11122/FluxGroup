@@ -1,0 +1,83 @@
+{
+ "policy": "资产先行：先定稿，再开拍；镜头只能引用已定稿资产",
+ "assets": [
+  {
+   "id": "loc-babylon-chamber", "type": "location", "engine": "qwen", "seed": 91001, "w": 1344, "h": 768,
+   "light": "one clay oil lamp on the floor at frame left; warm 1900K; two thirds of frame in shadow",
+   "palette": "black basalt, ochre brick, amber flame",
+   "props": ["prop-stele-black", "prop-oil-lamp", "prop-chisel"],
+   "prompt": "A narrow mud-brick chamber lit by a single clay oil lamp standing on the floor at the left, a tall black basalt stele with carved cuneiform against the far wall, ochre brick courses, a low stone bench on the right, dust suspended in the air, two thirds of the frame falling into shadow, cinematic film still, 16:9, 35mm film grain, warm amber light, deep blacks"
+  },
+  {
+   "id": "loc-plain-night", "type": "location", "engine": "qwen", "seed": 91002, "w": 1344, "h": 768,
+   "light": "one distant warm glow on the horizon; no moon; foreground almost black",
+   "palette": "dust ochre, charcoal, ember orange",
+   "props": ["prop-stele-black"],
+   "prompt": "A vast empty plain at night seen from a low ridge, a single black basalt stele standing alone in the middle distance, thin dust drifting low across the ground, one small warm glow far on the horizon, the foreground almost black, cinematic film still, 16:9, 35mm film grain, deep blacks"
+  },
+  {
+   "id": "loc-museum-hall", "type": "location", "engine": "qwen", "seed": 91003, "w": 1344, "h": 768,
+   "light": "one lit glass case providing the only light source; corridor falling into darkness",
+   "palette": "warm case light, black floor, faint reflection",
+   "props": ["prop-glass-case", "prop-stele-black"],
+   "prompt": "A dark museum corridor at night with one lit glass case along the left wall holding a black basalt stele, warm light spilling onto a polished floor, the rest of the corridor in darkness, faint reflections in the glass, dust in the beam, cinematic film still, 16:9, 35mm film grain, deep blacks"
+  },
+  {
+   "id": "loc-river-night", "type": "location", "engine": "qwen", "seed": 91004, "w": 1344, "h": 768,
+   "light": "one narrow amber glint far across the water; everything else near black",
+   "palette": "black water, amber streak, cold sky",
+   "props": [],
+   "prompt": "Night surface of a wide dark river seen from just above the water, angular ripple crests catching one narrow amber glint far out, the near water nearly black, no bank detail, cinematic film still, 16:9, 35mm film grain, deep blacks"
+  },
+  {
+   "id": "prop-stele-black", "type": "prop", "engine": "qwen", "seed": 91101, "w": 1344, "h": 768,
+   "light": "raking warm light from the left edge; the carved rows catching it",
+   "palette": "black basalt, grey-white fresh cuts",
+   "prompt": "A tall rectangular black basalt stele standing against a dark background, its face covered in rows of carved wedge-shaped cuneiform, the cut edges showing pale grey fresh stone, chipped corners, one raking warm light from the left so the rows read as bands of light and shadow, cinematic film still, 16:9, 35mm film grain"
+  },
+  {
+   "id": "prop-tablet-clay", "type": "prop", "engine": "qwen", "seed": 91102, "w": 1344, "h": 768,
+   "light": "single warm lamp raking across the wet clay surface",
+   "palette": "wet clay ochre, lamp amber",
+   "prompt": "A palm-sized wet clay tablet covered in freshly cut wedge-shaped marks, thumbprints along the edge, small crumbs of clay beside it, one warm lamp raking across the surface so the cuts throw short shadows, dark background, cinematic film still, 16:9, 35mm film grain, macro detail"
+  },
+  {
+   "id": "prop-chisel", "type": "prop", "engine": "qwen", "seed": 91103, "w": 1344, "h": 768,
+   "light": "single warm light from the right, the bronze edge catching a thin highlight",
+   "palette": "bronze, wood handle, stone dust",
+   "prompt": "A short bronze chisel with a worn wooden handle resting on black basalt, its edge dusted with pale stone powder, a few stone chips nearby, one warm light from the right catching a thin highlight along the bronze, dark background, cinematic film still, 16:9, 35mm film grain, macro detail"
+  },
+  {
+   "id": "prop-oil-lamp", "type": "prop", "engine": "qwen", "seed": 91104, "w": 1344, "h": 768,
+   "light": "the lamp's own small flame; everything else in darkness",
+   "palette": "terracotta, flame amber, smoke grey",
+   "prompt": "A small terracotta oil lamp with a single low flame sitting on a stone floor, a thin ribbon of smoke rising, the flame lighting only the rim and the floor immediately around it, the rest in darkness, cinematic film still, 16:9, 35mm film grain, macro detail"
+  },
+  {
+   "id": "prop-glass-case", "type": "prop", "engine": "qwen", "seed": 91105, "w": 1344, "h": 768,
+   "light": "one warm case light from inside the top; glass reflections",
+   "palette": "glass, black frame, warm interior light",
+   "prompt": "A museum glass display case with a black metal frame at night, one warm light inside its top washing down over a black basalt stele, faint reflections of a dark room on the glass, the floor below catching a pool of light, cinematic film still, 16:9, 35mm film grain, deep blacks"
+  },
+  {
+   "id": "prop-fire-bowl", "type": "prop", "engine": "qwen", "seed": 91106, "w": 1344, "h": 768,
+   "light": "the bowl's own flame; the surrounding brick nearly black",
+   "palette": "iron bowl, ember orange, ash grey",
+   "prompt": "An iron fire bowl filled with glowing embers and a small flame on a stone floor, thin smoke rising, the surrounding brickwork almost black, embers throwing a low amber light, cinematic film still, 16:9, 35mm film grain, macro detail"
+  },
+  {
+   "id": "char-him", "type": "character", "engine": "lora", "lora": "jman_v4.safetensors", "lora_strength": 0.85,
+   "seed": 91201, "w": 1344, "h": 768,
+   "light": "single warm key from the left, soft falloff, deep shadow on the right",
+   "palette": "linen off-white, warm skin, black background",
+   "prompt": "jman a young East Asian man in his early twenties with a heavy square jaw and thick straight fringe, clean shaven, plain undyed linen tunic, looking slightly down and to the left, calm tired expression, one warm key light from the left, black background, cinematic film still, 16:9, 35mm film grain, shallow depth of field"
+  },
+  {
+   "id": "char-her", "type": "character", "engine": "lora", "lora": "ljher_v1.safetensors", "lora_strength": 0.85,
+   "seed": 91202, "w": 1344, "h": 768,
+   "light": "single warm case light from the right, soft falloff",
+   "palette": "cream knit, warm skin, dark background",
+   "prompt": "ljher a young woman with long dark hair in a cream knit sweater, standing in three-quarter view with her eyes lowered, quiet composed expression, one warm light from the right, dark background, cinematic film still, 16:9, 35mm film grain, shallow depth of field"
+  }
+ ]
+}

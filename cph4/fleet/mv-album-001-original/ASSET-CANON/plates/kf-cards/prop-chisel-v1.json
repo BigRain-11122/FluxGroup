@@ -1,0 +1,38 @@
+{
+ "file": "prop-chisel-v1.png",
+ "path": "K:\\Fluxgroup\\FluxGroup\\cph4\\fleet\\mv-album-001-jay\\ASSET-CANON\\plates\\prop-chisel-v1.png",
+ "size": [
+  1344,
+  768
+ ],
+ "checks": {
+  "规格": {
+   "ok": true,
+   "detail": "1344x768"
+  },
+  "曝光": {
+   "ok": true,
+   "detail": "luma 0.237"
+  },
+  "对比": {
+   "ok": true,
+   "detail": "contrast 0.196"
+  },
+  "高光占比": {
+   "ok": true,
+   "detail": "hot 0.010/0.065"
+  },
+  "色温": {
+   "ok": true,
+   "detail": "warmth +0.046"
+  },
+  "亮点团": {
+   "ok": false,
+   "detail": "43/≤14 团"
+  }
+ },
+ "verdict": "FAIL",
+ "fails": [
+  "亮点团"
+ ]
+}
