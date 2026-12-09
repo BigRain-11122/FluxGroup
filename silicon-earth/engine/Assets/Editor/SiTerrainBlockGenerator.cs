@@ -35,6 +35,40 @@ namespace SiliconEarth.EditorTools
         [MenuItem("Tools/Silicon Earth/Generate Map Terrain (16x16 = 1km)")]
         public static void RunMapFromMenu() => RunMap1km();
 
+        /// <summary>把默认图重写到盘上（JSON 可复跑重生）。
+        /// 用法：-executeMethod SiliconEarth.EditorTools.SiTerrainBlockGenerator.WriteDefaultGraph
+        /// 存在意义：盘上 JSON 是"当前真身"，CreateDefault 改了以后必须能一条命令把它对齐，
+        /// 否则闸门会一直判旧图（本次就是 litterOut=21 的旧图）。写完立即回读校验。</summary>
+        public static void WriteDefaultGraph()
+        {
+            int exit = 1;
+            try
+            {
+                const string graphPath = "Assets/Art/StylizedTerrain/Graphs/map01.graph.json";
+                var g = SiTerrainGraph.CreateDefault();
+                if (!g.IsValid()) { Debug.LogError("[SIBLOCK] default graph invalid"); }
+                else
+                {
+                    System.IO.Directory.CreateDirectory("Assets/Art/StylizedTerrain/Graphs");
+                    string text = SiTerrainGraphJson.Save(g);
+                    System.IO.File.WriteAllText(graphPath, text);
+                    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    bool ok = SiTerrainGraphJson.TryLoad(text, out SiTerrainGraph back, out string err)
+                              && back.nodes.Length == g.nodes.Length
+                              && back.heightOut == g.heightOut && back.soilOut == g.soilOut
+                              && back.rockOut == g.rockOut && back.litterOut == g.litterOut;
+                    Debug.Log("[SIBLOCK] GRAPH written nodes=" + g.nodes.Length
+                              + " heightOut=" + g.heightOut + " soilOut=" + g.soilOut
+                              + " rockOut=" + g.rockOut + " litterOut=" + g.litterOut
+                              + " reload=" + ok + (ok ? "" : " err=" + err)
+                              + " => " + (ok ? "PASS" : "FAIL"));
+                    exit = ok ? 0 : 1;
+                }
+            }
+            catch (Exception e) { Debug.LogError("[SIBLOCK] EXCEPTION " + e); }
+            finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
+        }
+
         private static void Exec(Func<bool> body)
         {
             int exit = 1;

@@ -543,10 +543,17 @@ namespace SiliconEarth.World
             g.nodes = L.ToArray();
             g.heightOut = warped;
             g.soilOut = soilCity;   // G = 土
-            g.litterOut = curbMask; // A = 路缘
             g.rockOut = roadN;      // B = 路面（原来这里是岩层，已由路面取代）
-            g.litterOut = litterMask;
+            // A = 路缘。必须是 RoadGrid 环带 curbMask（#14），不能是噪声撒点：
+            // 闸门 CH-CURB 判「必须派生自 RoadGrid」+「与路面互斥」，旧写法被下面一行覆盖成
+            // litterMask（噪声），实测路缘 15.53%、压路面 6.20% —— 那是覆盖写错，不是设计。
+            g.litterOut = curbMask;
+            // 植被 R = 1 − 土 − 路面 − 路缘，由图集侧归一化算出，不占输出端口。
             g.grassOut = -1;
+            // 未接输出的实验节点（保留作结论 A 的证据：1.8m 缓地形上坡度/曲率恒不触发，
+            // 任何「坡度/曲率门控」的材质层都会归零）：slope/curvN/convex/rockN/rockSeed、
+            // patch/soilMask、litterNoise/litterMask、eroded（侵蚀高度不回灌 heightOut，
+            // 见 job 38：实测侵蚀把起伏磨掉 14%，std 比 0.859 < 0.9）。
             return g;
         }
     }

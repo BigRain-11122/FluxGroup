@@ -6,7 +6,7 @@
   "grassOut": -1,
   "soilOut": 17,
   "rockOut": 11,
-  "litterOut": 21,
+  "litterOut": 14,
   "nodes": [
     {"id": 0, "op": "Fbm", "a": -1, "b": -1, "c": -1, "mask": -1, "p": [0.035, 4, 0, 0]},
     {"id": 1, "op": "Remap", "a": 0, "b": -1, "c": -1, "mask": -1, "p": [0, 1, -0.5, 0.5]},
