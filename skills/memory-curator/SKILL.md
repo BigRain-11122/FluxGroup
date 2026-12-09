@@ -48,4 +48,4 @@ description: 记忆治理席（集团三层记忆体系的预算守门人）。U
 
 ## 六、部署面（新机/他机）
 
-canon=cph4/skills/memory-curator/（git 分发）；装机=Tools\agent-library-sync.ps1；闸任务=task-register.ps1 正门注册 `daily` 或 `every:240m`（S4U 强制·fire test 必过）；部署机自加本机身份 KEEP_RULES 元组（bm-a 样例：("本机（C 机/bm-a）定位",)）。
+canon=skills/memory-curator/（git 分发）；装机=Tools\agent-library-sync.ps1；闸任务=task-register.ps1 正门注册 `daily` 或 `every:240m`（S4U 强制·fire test 必过）；部署机自加本机身份 KEEP_RULES 元组（bm-a 样例：("本机（C 机/bm-a）定位",)）。

@@ -86,7 +86,7 @@
 | L2 | 模型与算力 | **models** 本地模型/算力调度 | `cph4/oss-harvest` |
 | L3 | 管线与 SOP | **pipeline** 2D/动作/城市程序化 SOP | `cph4/registry` |
 | L4 | 工具与门禁 | **tools** 全集团脚本与闸 | `Tools` |
-| L5 | 知识资产 | **knowledge** 雷达/技能库/专家库<br>**canon** 正典与议事 | `cph4/skills`<br>`cph4/canon`<br>`cph4/agents` |
+| L5 | 知识资产 | **knowledge** 雷达/技能库/专家库<br>**canon** 正典与议事 | `skills`<br>`cph4/canon`<br>`agents` |
 
 ---
 

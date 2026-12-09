@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """skill_rollout.py - 一台机上的技能对齐（质检 → 安装 → 回执）。
 
-为什么要有它：技能源在 cph4/skills/（随 git 分发），但只有装进本机激活面
+为什么要有它：技能源在 skills/（随 git 分发），但只有装进本机激活面
 （~/.codely-cli/skills/）才会被真正激活——"仓里写得再好，没装=不存在"。
 机队每台机都要能自己跑这一步，并且留下**远端可验的回执**（state/ 是 gitignore，
 写在那里等于远端永远看不到）。
@@ -59,7 +59,7 @@ def main():
 
     src = os.path.join(ROOT, "cph4", "skills")
     if not os.path.isdir(src):
-        print(json.dumps({"verdict": "BLOCKED", "error": "no cph4/skills"}, ensure_ascii=False))
+        print(json.dumps({"verdict": "BLOCKED", "error": "no skills"}, ensure_ascii=False))
         return 3
 
     py = sys.executable
@@ -82,7 +82,7 @@ def main():
         "card": "SKILL-ROLLOUT-%s-%s" % (a.node, time.strftime("%Y%m%d")),
         "node": a.node,
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "skills_source": "cph4/skills",
+        "skills_source": "skills",
         "activation_dir": DST,
         "check": check,
         "install": inst,

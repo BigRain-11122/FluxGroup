@@ -38,7 +38,7 @@ ARCHIVE_ROOT = os.path.join(ROOT, "docs", "_archive-%s" % time.strftime("%Y%m%d"
 
 PROTECTED_PREFIX = (
     "cph4/registry/", "cph4/fleet/stations/", "Tools/", ".codely-cli/", ".github/",
-    "cph4/skills/", "docs/_archive",
+    "skills/", "docs/_archive",
 )
 PROTECTED_EXACT = {
     "README.md", "RULES.md", "BRAND.md", "AI.md", "CODELY.md",

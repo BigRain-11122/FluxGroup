@@ -20,7 +20,7 @@
   },
   "open_cards_now": 0,
   "open_cards_reason": "本窗 cph4/fleet/dispatcher/POOL.json 对该车道无新增可领卡（POOL-0018/0019 已 done，POOL-0020 回执已交候代理席闭卡）；轮首已扫 order-bus 与 POOL 面，无 bm-b 可执行件 → 按「可执行件挂 0 即报」条款，本件即报告。",
-  "agent_install": "本机 agent 面=库内 Skills/Tools 走各机 agent-library-sync.ps1 装机（次会话生效）；本轮未发现需要新装的分发件（总册 cph4/agents/AGENT-LIBRARY.md origin 面未新增 bm-b 席）",
+  "agent_install": "本机 agent 面=库内 Skills/Tools 走各机 agent-library-sync.ps1 装机（次会话生效）；本轮未发现需要新装的分发件（总册 agents/AGENT-LIBRARY.md origin 面未新增 bm-b 席）",
   "hot_sync": "已做：S0 `git merge --ff-only origin/main` 吸收 bm-a r1131 postscript（43 文件）+ 推送前 rebase 吸收 bm-a r1132（marks 面）→ 收口 HEAD==origin/main==fb0cab60f"
  },
  "resources": {

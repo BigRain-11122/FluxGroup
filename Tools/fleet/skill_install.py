@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把仓内 cph4/skills/ 同步进本机激活面 ~/.codely-cli/skills/。
+"""把仓内 skills/ 同步进本机激活面 ~/.codely-cli/skills/。
 
 为什么需要这一步：仓内 45 个技能里，本机只挂了 4 个（2026-11-03 实测），
 技能写得再好，没装进激活面就等于不存在。本工具把"装"变成可重复的一步。
 
 规则：
-  - 只装 cph4/skills/<name>/ 顶层；ccgs/ 等外部包与 _quarantine/ 不自动装
+  - 只装 skills/<name>/ 顶层；ccgs/ 等外部包与 _quarantine/ 不自动装
   - 跳过 status: parked（CEO 令暂停）与 3D 城市族（CEO 2026-09-23 全部 2D 令）
   - **装之前先过 skill_check 闸**：FAIL 的不装（--force 可强装，慎用）
   - 只同步 SKILL.md 与同目录附加文件；不删本机独有技能（除非 --prune）

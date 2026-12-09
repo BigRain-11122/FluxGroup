@@ -31,7 +31,7 @@
 | 烧片唯一闸 | `mv-album-001-jay/prompt-writing-spec-v1/PREFLIGHT-GATE-v1.md`（漫剧 profile="drama" 同闸） |
 | 判例册 | `mv0001-handover/.../EXPERIENCE-LEDGER-v1.md`（J-01…J-32） |
 
-### 1.2 技能（`cph4/skills/` 43 件 → 阶段映射·本机已装同名副本）
+### 1.2 技能（`skills/` 43 件 → 阶段映射·本机已装同名副本）
 | 站 | 技能 |
 |---|---|
 | D1 选题/调研 | `content-recon` `cph4-research-dispatch` `github-repo-ops` `growth-ops` |

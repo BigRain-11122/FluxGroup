@@ -72,7 +72,7 @@
    "name": "中枢（含机队运维）",
    "owner": "机队当班者（职责）",
    "canon": "cph4/canon/L8-hub.md",
-   "paths": "`cph4/`（挖掉 L4 十个内容目录）、`docs/`、`AI-KB/`、`fleet-inbox/`",
+   "paths": "`cph4/`（挖掉 L4 十个内容目录）、`docs/`、`docs/AI-KB/`、`fleet-inbox/`",
    "git": "FluxGroup 主仓",
    "review_by": "2027-03-02"
   },

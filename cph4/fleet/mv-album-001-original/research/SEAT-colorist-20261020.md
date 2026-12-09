@@ -51,7 +51,7 @@
 - 先降噪/超分再加颗粒（拿颗粒当遮羞布）。
 - 闪电/闪白帧上挂 halation。
 
-## SKILL-PATCH 建议（沉淀为 cph4/skills/ 调色技能时最该写的 5 条）
+## SKILL-PATCH 建议（沉淀为 skills/ 调色技能时最该写的 5 条）
 
 1. **带位表首屏**：colorbalance mid=32-104、high=96-255、code128 灰 dR=0；curves 黑点=code/255。
 2. **量测闸**：任何链先跑 3 帧出三带 R−B/黑位/高光，再落参数；无数不入判据。

@@ -50,7 +50,7 @@
 
 ## 八、技能库落地（2026-10-20）
 
-七件 canon 技能已入 `cph4/skills/` 并登记 AGENT-LIBRARY §三：`mv-intent-to-prompt`（立意→关键词+执行契约卡）、`mv-performance`、`mv-lighting`、`mv-colorist`、`mv-edit-rhythm`、`mv-props-era`、`mv-casting`。每件带可机检阈值，不是经验谈。
+七件 canon 技能已入 `skills/` 并登记 AGENT-LIBRARY §三：`mv-intent-to-prompt`（立意→关键词+执行契约卡）、`mv-performance`、`mv-lighting`、`mv-colorist`、`mv-edit-rhythm`、`mv-props-era`、`mv-casting`。每件带可机检阈值，不是经验谈。
 
 ## 九、待验证（未过线不得称"对齐顶级"）
 

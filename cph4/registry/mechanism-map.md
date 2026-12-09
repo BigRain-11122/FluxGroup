@@ -19,7 +19,7 @@ CEO Jason（唯一决策者）
   │  五雷达（满载/死线/回执/关注点20/盲区14）·台账唯一写手（orders/decisions/POOL）
   │  交接卡九要素+card-lint 打回·POOL 五态+核销双勾·落单+poke·催办升级
   │  思考路由律：量产/分类/草拟→L1 本地 35B 零 token；深判/架构→云端好模型
-  │  落单必带交付契约（expected_paths+deadline→交付哨盯货）+build 类子任务寻源闸（GitHub 高星有轮直接用）·调用面=智能体库 cph4/agents/（不登记不存在）
+  │  落单必带交付契约（expected_paths+deadline→交付哨盯货）+build 类子任务寻源闸（GitHub 高星有轮直接用）·调用面=智能体库 agents/（不登记不存在）
   ▼
 巡视舰队（PATROL-FLEET v1·10 域席·每域一个专业巡视）
   │  PT30M 传感扫描（零 token）──▶ 旗 ──▶ 域巡视班（按域章程执法·锁+防抖+同签+日帽+snooze）

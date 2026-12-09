@@ -404,7 +404,7 @@
                   "id": "knowledge",
                   "name": "雷达/技能库/专家库",
                   "paths": [
-                    "cph4/skills"
+                    "skills"
                   ]
                 },
                 {
@@ -412,7 +412,7 @@
                   "name": "正典与议事",
                   "paths": [
                     "cph4/canon",
-                    "cph4/agents"
+                    "agents"
                   ]
                 }
               ]

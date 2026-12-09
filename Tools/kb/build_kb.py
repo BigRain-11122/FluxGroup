@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_kb.py — 生成 AI 可读的集团资料库（AI-KB/）。
+"""build_kb.py — 生成 AI 可读的集团资料库（docs/AI-KB/）。
 
 为什么（CEO 2026-11-08 原话）：「建立一个我现在开发的资料库，要 ai 能快速识别的，
 让他们完全能理解我要做什么，业务方向，实现方式，进度，产量，skill 库等等全部，
@@ -146,7 +146,7 @@ def facts_queue():
 
 
 def facts_skills():
-    """技能库：全局 ~/.codely-cli/skills 与集团 cph4/skills 两处，读 SKILL.md 头。"""
+    """技能库：全局 ~/.codely-cli/skills 与集团 skills 两处，读 SKILL.md 头。"""
     out = []
     for base, scope in ((os.path.expanduser("~/.codely-cli/skills"), "global"),
                         (os.path.join(ROOT, "cph4", "skills"), "group")):
@@ -717,7 +717,7 @@ def build(only=None, use_llm=True):
                                {"id": "skills.catalog", "title": "技能库目录",
                                 "layer": "skills",
                                 "questions": ["有哪些技能", "做某事该载入哪个技能"],
-                                "facts": ["~/.codely-cli/skills", "cph4/skills"],
+                                "facts": ["~/.codely-cli/skills", "skills"],
                                 "generated_at": now}, body, "template"))
 
         body = ("## 一句话\n常驻角色不是人，是分工：每条线的工序都标了 owner 与用哪台机。\n\n"
@@ -731,12 +731,12 @@ def build(only=None, use_llm=True):
                                {"id": "skills.seats", "title": "席位与工序分工",
                                 "layer": "skills",
                                 "questions": ["谁负责哪道工序", "哪台机跑"],
-                                "facts": ["LINE-REGISTRY.json(stages)", "cph4/agents/AGENT-LIBRARY.md"],
+                                "facts": ["LINE-REGISTRY.json(stages)", "agents/AGENT-LIBRARY.md"],
                                 "generated_at": now}, body, "template"))
 
     # ---- INDEX + README
     idx = {"generated_at": now, "repo_root": ROOT,
-           "how_to_use": ["先读 AI-KB/README.md", "再读 INDEX.json 选文档",
+           "how_to_use": ["先读 docs/AI-KB/README.md", "再读 INDEX.json 选文档",
                           "数字以 90-machine/facts.json 为准，正文是解释"],
            "count": len(metas), "docs": metas}
     with open(os.path.join(KB, "INDEX.json"), "w", encoding="utf-8") as f:

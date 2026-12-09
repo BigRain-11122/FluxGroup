@@ -61,7 +61,7 @@
 - 6500K 冷白 LED、RGB 渐变霓虹（年代穿帮）。
 - 夜戏尾句无条件挂 `warm skin tones`（隐形补光，XQ26 实锚）。
 
-## 七、SKILL-PATCH 建议（若沉淀 cph4/skills/mv-lighting）
+## 七、SKILL-PATCH 建议（若沉淀 skills/mv-lighting）
 
 1. **光块 lint**：五槽齐全（源/向/质/比/K），缺方位词或 K 值即 FAIL——直接接现有 prompt_lexicon lint。
 2. **光锁表**：一曲一份 LIGHT dict 逐字复用，改景不改光句；跨镜只换主体与运镜。

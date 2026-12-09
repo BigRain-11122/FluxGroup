@@ -1,7 +1,7 @@
 # OH-20261208-cph4 技能库扩容调研（CEO 令「去 GitHub 找相关技能和专家智能体，建立最强大最全面的库」）
 
 > 窗：2026-12-08 11:3x–11:5x（北京时间）｜实搜面：GitHub Search API（search/repositories·sort=stars）+ raw.githubusercontent README/LICENSE 原文（core 端点限流 403，改 search + raw 交叉核对）｜四组并行 explore 代理｜全程只读，未采未装。
-> 判据：`cph4/fleet/oss-harvest.md` §四 五门（契合/反重复/许可/健康/成本安全）＋ `cph4/agents/GOVERNANCE.md`。stars/license 为 API/源页原值，**导入件许可须逐件复核**（导入件保留原许可，整仓许可≠每件许可）。
+> 判据：`cph4/fleet/oss-harvest.md` §四 五门（契合/反重复/许可/健康/成本安全）＋ `agents/GOVERNANCE.md`。stars/license 为 API/源页原值，**导入件许可须逐件复核**（导入件保留原许可，整仓许可≠每件许可）。
 
 ## 结论应用表（先读这张）
 
@@ -22,7 +22,7 @@
 | tractorjuice/arc-kit | https://github.com/tractorjuice/arc-kit | 2,295 | 2026-12-07 | NOASSERTION（核心 MIT+专有 overlay·未验原文） | HLD/DLD design-review + onFailure:block/file-protection/secret-file-scanner 三闸 + 文档ID/版本/owner 物证链→design-review/gate-check | 契合PASS/反重复PASS/许可存疑/健康PASS/成本PASS（纯 Markdown） |
 | dagoSte/squadra | https://github.com/dagoSte/squadra | 1,269 | 2026-11-29 | MIT | prechecks + 并行测试 + source-bound proofs + 独立 review→把 verification 变成可执行命令 | 契合PASS/反重复存疑/许可PASS/健康PASS/成本存疑（编排层弃用） |
 
-**用法**：只摘 SKILL.md 文本落 `cph4/skills/{code-review,design-review,verification-before-completion}/`，gate-check 仍由 gate-rigor 裁决；不整仓安装（方法论与 fleet-ops/estimate 重叠、自动触发会冲闸序）。
+**用法**：只摘 SKILL.md 文本落 `skills/{code-review,design-review,verification-before-completion}/`，gate-check 仍由 gate-rigor 裁决；不整仓安装（方法论与 fleet-ops/estimate 重叠、自动触发会冲闸序）。
 
 ### B 档 · 补内容产线执行层（纯增量·反重复全 PASS）
 | 项目 | URL | stars | 最近提交 | License | 补什么 | 五门 |
@@ -66,7 +66,7 @@
 
 ## 四、正典勘误
 
-`cph4/agents/AGENT-LIBRARY.md` §三 写「alirezarezvani/claude-skills（380·MIT）」——实抓 **31,035★·MIT·2026-12-05 提交·410+ skills**。「380」应为早期 skill 计数非 stars。建议改注为「410+ skills·MIT·31k★」。（本次只读未改，待 CEO 裁决后连同采纳一起改。）
+`agents/AGENT-LIBRARY.md` §三 写「alirezarezvani/claude-skills（380·MIT）」——实抓 **31,035★·MIT·2026-12-05 提交·410+ skills**。「380」应为早期 skill 计数非 stars。建议改注为「410+ skills·MIT·31k★」。（本次只读未改，待 CEO 裁决后连同采纳一起改。）
 
 ## 五、负面证据（缺口确需自建·非调研疏漏）
 
@@ -76,7 +76,7 @@
 
 ## 六、下窗指针
 
-1. 待 CEO 裁决 A/B/C 档采纳范围 → 建卡登记 AGENT-LIBRARY.md §六 + canon 落 cph4/skills/ + agent-library-sync.ps1 装机（次会话生效）。
+1. 待 CEO 裁决 A/B/C 档采纳范围 → 建卡登记 AGENT-LIBRARY.md §六 + canon 落 skills/ + agent-library-sync.ps1 装机（次会话生效）。
 2. Top PoC（30 分钟）：ffmpeg-skill 跑「切片+烧字幕」、hyperframes 跑 HTML 模板渲 MP4、VideoLingo 跑 60s 中英字幕链。
 3. 二次核验 NOASSERTION/空许可：huobao-drama / herk-edit-kit / liangdabiao/Seedance2-Storyboard-Generator 的 LICENSE 原文。
 4. 五业务缺口自建立项（game-greenlight/market-sizing/monetization/analytics/car-hmi）——建议走 skill-creator，范式参考 Donchitos/Claude-Code-Game-Studios(42,504★·MIT·49 agents/75 skills·仅读分工不克隆)。

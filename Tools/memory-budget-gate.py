@@ -497,7 +497,7 @@ def main():
            "# CODELY 全局结构记忆 — 分层制 v3（2026-10-15 立·2026-10-18 记忆治理席 memory-curator 接管）\n"
            "> 机制：注入面预算（预警 35KB/80 条·执法 50KB/120 条）·Tools/memory-budget-gate.py v2 每 4h 静默闸（S4U·快照零删除·法条自动保留+同题去重）；"
            "长文/状态/领域细节=memory/topics/（按需读·索引见 ### Reference）；>300 字新条目=先落主题文件再回写指针；"
-           "跨机价值一律走 git 正典+L1（memory.md §8/§10·联合回灌已退役）；写入纪律正身=skill memory-curator（cph4/skills/）。\n\n"]
+           "跨机价值一律走 git 正典+L1（memory.md §8/§10·联合回灌已退役）；写入纪律正身=skill memory-curator（skills/）。\n\n"]
     n_keep = 0
     for sec, title in (("User", "### User"), ("Feedback", "### Feedback"), ("Project", "### Project"), ("Reference", "### Reference")):
         out.append(title + "\n")

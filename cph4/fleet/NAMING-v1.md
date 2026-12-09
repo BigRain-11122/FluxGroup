@@ -65,7 +65,7 @@
 | `Silicon Earth`（作产品名） | Silicon Universe | 目录/命名空间可用，产品名不用 |
 | `元宙城` / `FluxCity` 等 | 未登记 | 未登记名一律禁用 |
 
-**豁免面**（可以出现旧名）：`docs/orders-archive*`、`docs/decisions*`、`cph4/evolution-ledger*`、`cph4/fleet/archive/**`、`_attic/**`、`silicon-earth/world/**`（历史研究件）、`gaming/FluxVerse/**`（本地遗留目录）。
+**豁免面**（可以出现旧名）：docs/AI-KB/** （知识库条目）、`docs/orders-archive*`、`docs/decisions*`、`cph4/evolution-ledger*`、`cph4/fleet/archive/**`、`_attic/**`、`silicon-earth/world/**`（历史研究件）、`gaming/FluxVerse/**`（本地遗留目录）。
 理由：这些是**历史记录**，改了就篡改事实。
 
 ---

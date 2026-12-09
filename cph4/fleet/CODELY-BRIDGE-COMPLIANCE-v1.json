@@ -32,7 +32,7 @@
    "id": "C02",
    "domain": "许可与使用条款",
    "fact": "本机与仓库内均未找到企业 AI 工具 AUP、许可协议或数据处理条款（DPA）文本。",
-   "evidence": "grep docs/governance.md + cph4/agents/GOVERNANCE.md + ~/.codely/ 配置，0 命中",
+   "evidence": "grep docs/governance.md + agents/GOVERNANCE.md + ~/.codely/ 配置，0 命中",
    "status": "UNKNOWN",
    "risk": "high",
    "trigger": "判断可否自动化调用 / 可否代操作之前",

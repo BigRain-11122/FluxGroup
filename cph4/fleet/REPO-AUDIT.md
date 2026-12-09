@@ -234,9 +234,9 @@
 - `.codely-cli/memory/topics/quant-backtest.md`（2 处）
 - `.codely-cli/memory/topics/repo-audit-sync-20261125.md`（1 处）
 - `.codely-cli/memory/topics/train-concurrency-segment-acceptance.md`（1 处）
-- `AI-KB/00-identity/01-who-we-are.md`（1 处）
-- `AI-KB/90-machine/facts.json`（6 处）
-- `AI-KB/INDEX.json`（1 处）
+- `docs/AI-KB/00-identity/01-who-we-are.md`（1 处）
+- `docs/AI-KB/90-machine/facts.json`（6 处）
+- `docs/AI-KB/INDEX.json`（1 处）
 - `CODELY.md`（2 处）
 - `REMOTE-EXEC-FIX.cmd`（1 处）
 - `REPO-MAP.md`（1 处）

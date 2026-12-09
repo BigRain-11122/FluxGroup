@@ -6,7 +6,7 @@
   "相关 ≠ 有用"。结构合规只能证明格式对，证明不了它真的改变行为；
   唯一可用的证据是 with/without 成对对照。
 
-数据：cph4/skills/<name>/eval.json
+数据：skills/<name>/eval.json
   {"model":"qwen3:4b-instruct","tasks":[{"q":"...","must":["必须出现的词1","词2"]}]}
 
 判分：每个任务命中 must 的比例；聚合 = 均值。delta = with - without（同模型同温度）。

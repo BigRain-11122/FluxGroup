@@ -1,7 +1,7 @@
 # 块面 / 组装质检闸（shot_qc + make_board）
 
 CEO 2026-11-25 令：「每个环节每个块面都要严格检查，组装起来更要，审美面也要出动」。
-本目录两件工具是这条令的机械面；席位面在 `cph4/agents/seats/mv-aesthetic-seats.json`（10 席）。
+本目录两件工具是这条令的机械面；席位面在 `agents/seats/mv-aesthetic-seats.json`（10 席）。
 
 ## 快速跑法
 

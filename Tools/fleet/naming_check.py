@@ -36,6 +36,8 @@ EXEMPT = (
     "cph4/fleet/HANDOVER-20261120-CONTENT-TO-VISUAL.md",
     "cph4/fleet/archive/", "cph4/fleet/rt/",
     "cph4/research/", "_attic/",
+    # 知识库：AI-KB 条目是当时事实（含旧名），搬迁不改写
+    "docs/AI-KB/",
     # 旧线遗留与第三方副本
     "silicon-earth/world/", "silicon-earth/REVISION-",
     "silicon-earth/DESIGN/", "silicon-earth/REPORTS/",

@@ -30,7 +30,7 @@
 | L5 | BigMoney 量化 | `quant/` | 量化席 | 回测 / 策略 | 存量 |
 | L6 | BigGame 游戏 | `gaming/` | 游戏席 | 可玩包 | 存量，**伪远程** |
 | L7 | 算力与模型 | `compute/` | 算力席 | 本地模型 / 批处理 | 存量 |
-| L8 | 中枢（含机队） | `cph4/`（挖掉 L4 十个目录）、`docs/`、`AI-KB/`、`fleet-inbox/` | 总控 | 调度 / 记忆 / 审计 / 法务 | 在跑 |
+| L8 | 中枢（含机队） | `cph4/`（挖掉 L4 十个目录）、`docs/`、`docs/AI-KB/`、`fleet-inbox/` | 总控 | 调度 / 记忆 / 审计 / 法务 | 在跑 |
 | L9 | 工具 | `Tools/` | 总控 | 共享脚本 + 门禁 | 在跑 |
 | L10 | 仓内本地 | `media/` `_attic/` `_data/` `build/` | 总控 | 媒体 / 归档 / 缓存 | 不进 git |
 | L11 | 集团根与仓规则 | 根文件 + `.codely-cli/` | 总控 | NOW/AI/CODELY/REPO-MAP/hooks | 在跑 |

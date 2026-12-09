@@ -1,6 +1,6 @@
 # cph4/fleet/memory — 已退役目录（联合正本冻结归档·2026-10-18）
 
-> 退役令：CEO 记忆治理直令 2026-10-18（「实验室，给我研究如何控制好项目记忆，整体记忆等，创立一个专门的agent，现在膨胀的太厉害太快了，浪费多少算力和时间！务必科学有效，确认后马上执行！」）·执法=记忆治理席 memory-curator（skill canon=cph4/skills/memory-curator）。
+> 退役令：CEO 记忆治理直令 2026-10-18（「实验室，给我研究如何控制好项目记忆，整体记忆等，创立一个专门的agent，现在膨胀的太厉害太快了，浪费多少算力和时间！务必科学有效，确认后马上执行！」）·执法=记忆治理席 memory-curator（skill canon=skills/memory-curator）。
 >
 > 本目录原职能=机队联合正本面：`CODELY-fleet-global.md`（三机 L0 union 唯一权威）+poke 双向同步 inbox（bm-a/bm-c 收件）+墓碑（memory-tombstones.jsonl·union 永不复活机制）。
 >

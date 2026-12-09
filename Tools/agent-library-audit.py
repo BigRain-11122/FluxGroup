@@ -3,7 +3,7 @@
 
 Usage: python Tools/agent-library-audit.py
 Read-only, ASCII output. Used by agent-librarian skill and the weekly
-CEO-PROXY deep review (cph4/agents/GOVERNANCE.md section 2).
+CEO-PROXY deep review (agents/GOVERNANCE.md section 2).
 """
 import os
 import re
@@ -61,7 +61,7 @@ def main():
     canon_not_installed = [d for d in canon if d not in local]
 
     print("=== AGENT-LIBRARY AUDIT ===")
-    print("canon skills (cph4/skills): %d" % len(canon))
+    print("canon skills (skills): %d" % len(canon))
     print("local installs (.codely-cli/skills): %d" % len(local))
     print("registry file present: %s" % ("yes" if registry else "MISSING"))
     print("-- canon skills missing from registry (ORPHAN-CANON, register them):")
@@ -70,7 +70,7 @@ def main():
     print("-- local installs missing from registry (ORPHAN-LOCAL, register them):")
     for d in orphan_local:
         print("   %s (name=%s)" % (d, local[d]))
-    print("-- local installs with NO canon source (need canonization to cph4/skills/):")
+    print("-- local installs with NO canon source (need canonization to skills/):")
     for d in local_only:
         print("   %s" % d)
     print("-- canon skills not installed locally (run Tools/agent-library-sync.ps1):")

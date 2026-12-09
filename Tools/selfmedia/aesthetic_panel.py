@@ -4,7 +4,7 @@
 
 为什么（CEO 2026-11-25「不仅要工具，还要美学技能和专家」）：
   专家评审以前靠会话临时写提示词，判据散落、每次不一样。这个工具把
-  ① 席位判据（cph4/agents/seats/mv-aesthetic-seats.json）
+  ① 席位判据（agents/seats/mv-aesthetic-seats.json）
   ② 机器可测的那一半（镜长/切点/黑帧/冻结/清晰度断层/音频）
   ③ 逐席证据包（每席只拿到自己该看的数字与图）
   固化成一次可复跑的动作：`python Tools/selfmedia/aesthetic_panel.py --film X.mp4`

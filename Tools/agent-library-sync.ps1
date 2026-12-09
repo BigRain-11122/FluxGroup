@@ -1,12 +1,12 @@
-﻿# agent-library-sync.ps1 - install/update local skill copies from git canon (cph4/skills).
-# Canon = cph4/skills/<name>/SKILL.md (+ ccgs/* children). Install copy = .codely-cli/skills/<name>/.
+﻿# agent-library-sync.ps1 - install/update local skill copies from git canon (skills).
+# Canon = skills/<name>/SKILL.md (+ ccgs/* children). Install copy = .codely-cli/skills/<name>/.
 # Idempotent; -WhatIf supported (reports only). Skills activate from the NEXT session start.
-# Per cph4/agents/GOVERNANCE.md section 3. ASCII only (PS5.1 encoding law).
+# Per agents/GOVERNANCE.md section 3. ASCII only (PS5.1 encoding law).
 param([switch]$WhatIf)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$canonRoot = Join-Path $root 'cph4\skills'
+$canonRoot = Join-Path $root 'skills'
 $localRoot = Join-Path $root '.codely-cli\skills'
 
 if (-not (Test-Path $canonRoot)) { Write-Output 'FATAL: canon dir not found: ' + $canonRoot; exit 1 }

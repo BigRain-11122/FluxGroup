@@ -35,7 +35,7 @@
 | cph4/fleet/dispatcher/PATROL-FLEET/（BLUEPRINT+CHARTERS+LOG+reviews） | ~30 | 活跃 | 子公司巡视席舰队正典（10-14 立·O-20261014-2250·十域章程·首战真发现 5 例·v1.1 晨波在排） |
 | cph4/registry/mechanism-map.md | ~9 | 活跃 | 机制总图（从上往下一条线·O-20261014-2345·只描述不立新法·三件互指：cadence/law-registry/本件） |
 | cph4/fleet/dispatcher/AGENT-BUSINESS-LAW-v1.md | ~9 | 活跃 | Agent 业务法（发现＞创新＞审查·O-20261015-1030·并档收编件零新法条·失败分类学五类 28 项+判读四律+处置矩阵+SLI-6/7 预注册+三补件·与 mechanism-map/cadence/本表四件互指） |
-| cph4/agents/（AGENT-LIBRARY.md+GOVERNANCE.md+机读登记表） | ~15 | 活跃 | 智能体库总册+治理法（CEO 建库令 2026-10-16·不登记不存在·周审保鲜·分发=Tools/agent-library-sync.ps1+audit.py） |
+| agents/（AGENT-LIBRARY.md+GOVERNANCE.md+机读登记表） | ~15 | 活跃 | 智能体库总册+治理法（CEO 建库令 2026-10-16·不登记不存在·周审保鲜·分发=Tools/agent-library-sync.ps1+audit.py） |
 
 ## 二、L1 司规层（各司 BLUEPRINT/CODEX/CHARTER——按司归口，此处只登记不入册）
 
@@ -82,7 +82,7 @@ docs/orders.md 709.5KB（10-16 23:5x 复测·含 10-15/16 新令高峰·10-19 �
 - 2026-10-16 三批（bm-d 六卡机分层批·C-20261016-01·CEO 直令 11:16 四连令）：resource-chain §9.1 bm-d 行（大脑机+草稿厂+回测厂三合一·RAM>8G 分片归口首选）+fleet-nodes bm-d 行（enabled=false 候入队）——数据面。
 - 2026-10-16 四批（游戏公司云道批·O-20261016-2145·CEO 直令）：token-economy §10.1 增注（Biggame 全项目云道=车道级 CEO 直令授权·非新增第七类）——执法强化件零新法条。
 - 2026-10-16 五批（自媒体双机制批·CEO 直令 21:3x「清理机制+经验好坏双账」）：CONTENT-GC-POLICY-v1（废料四类+分级 S0-S3+安全闸五条）+CONTENT-WINS-LEDGER-v1+漫剧/切片两线 LEDGER+DIRECTOR-STEP-GATE §五 站尾三连——L2 产线层。
-- 2026-10-16 六批（智能体库批·CEO 建库令 23:0x）：L0 架构族登记 1 册=cph4/agents/（AGENT-LIBRARY 总册+GOVERNANCE 治理法·非法条·同 MASTER-AGENT 判定）+五席 skill+sync/audit 双工具。
+- 2026-10-16 六批（智能体库批·CEO 建库令 23:0x）：L0 架构族登记 1 册=agents/（AGENT-LIBRARY 总册+GOVERNANCE 治理法·非法条·同 MASTER-AGENT 判定）+五席 skill+sync/audit 双工具。
 - 2026-10-16 七批（需求拆解寻源闸+雷达日频批·CEO 直令 23:2x「不重复造轮子机制」）：CEO-PROXY ROUND 步6 增行（build 类子任务带寻源结论）+github-radar §七 日频扫+radar-daily-sweep.ps1——执法强化件零新法条。
 - 2026-10-16 八批（合规阶段门控批·CEO 直令 23:3x「合规不要这么严格，只有我开始商业化再严格介入」·commit 8631822）：compliance-guard 席转阶段门控（预商业化轻量顾问·商业化令触发全检）+AGENT-LIBRARY 三行改写——勘注级修订零新法条。
 - 2026-10-16 九批（本地故障→云端恢复批·CEO 直令 23:5x「本地不行的时候就恢复云端，生产不能停！」·commit 77d6d07）：本地故障/不足同列云端触发条件+生产连续性>省 token·修复与生产解耦——既有法执法强化（O-20261013-2245+token-economy §十）零新法条+HotApi 自愈件入仓。
