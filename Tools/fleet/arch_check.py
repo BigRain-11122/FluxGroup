@@ -25,21 +25,15 @@ def overlap(a, b):
     return bool(a and b) and (a == b or a.startswith(b + "/") or b.startswith(a + "/"))
 
 
-def provisioned(root, sub):
-    """子公司是否在盘上就位。quant/media/gaming/life 等是独立子仓，
-    没克隆时整棵树不存在——此时路径实存无从机检，只能记警。"""
-    dirs = sub.get("dirs") or []
-    if not dirs:
-        return True
-    return any(os.path.isdir(os.path.join(root, norm(d).replace("/", os.sep))) for d in dirs)
-
-
 def load_json(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
 
 
-def check(arch, lines, root):
+def check(arch, lines, root, strict_paths=False):
+    """strict_paths=False（默认）：路径不在盘上 → 记警。独立子仓（quant/gaming/）
+    与本地目录（media/）在别的机器 clone 后本来就不在，强判等于让所有新机红。
+    strict_paths=True：路径不在盘上 → 记错（给已完整配置的机器/发布前用）。"""
     errs, warns = [], []
     subs = []
     for line in arch.get("lines") or []:
@@ -68,10 +62,6 @@ def check(arch, lines, root):
     for s in subs:
         name = s.get("name_cn") or "?"
         layers = s.get("layers") or []
-        ready = provisioned(root, s)
-        if not ready:
-            warns.append("%s: 子仓未就位（%s 都不在盘上）→ 跳过路径实存检查"
-                         % (name, ",".join(s.get("dirs") or [])))
         if len(layers) < MIN_LAYERS:
             errs.append("%s: 只有 %d 层（至少 %d 层）" % (name, len(layers), MIN_LAYERS))
         ids = [l.get("layer") for l in layers]
@@ -91,8 +81,9 @@ def check(arch, lines, root):
                 if not paths:
                     errs.append("%s/%s: 模块 %s 没写 paths" % (name, lay.get("layer"), mid))
                 for p in paths:
-                    if ready and not os.path.exists(os.path.join(root, norm(p).replace("/", os.sep))):
-                        errs.append("%s: 模块 %s 的路径不存在 %s" % (name, mid, p))
+                    if not os.path.exists(os.path.join(root, norm(p).replace("/", os.sep))):
+                        (errs if strict_paths else warns).append(
+                            "%s: 模块 %s 的路径不在盘上 %s" % (name, mid, p))
                     all_paths.append((name, p))
         # 子公司内重叠（只看本子公司，避免跨子公司重复报）
         local = [p for (sn, p) in all_paths if sn == name]
@@ -139,21 +130,17 @@ def selftest():
     expect("空路径必红", any("没写 paths" in x for x in e))
     expect("层数不足不报（3 层）", not any("至少" in x for x in e))
 
-    # 负控：独立子仓没克隆 → 路径无从机检，只能记警；子仓在盘但路径缺 → 必须红
+    # 负控：独立子仓（quant/gaming）与本地目录（media）在别的机器 clone 后不在盘上，
+    # 默认只能记警；strict_paths=True 时必须红（给配齐了的机器/发布前用）
     gone = {"lines": [{"id": "B", "subsidiaries": [{"name_cn": "G", "dirs": ["nogit"],
             "layers": [{"layer": "L0", "modules": [{"id": "x", "paths": ["nogit/missing"]}]},
                        {"layer": "L1", "modules": [{"id": "y", "paths": ["nogit/y"]}]},
                        {"layer": "L2", "modules": [{"id": "z", "paths": ["nogit/z"]}]}]}]}]}
     e2, w2 = check(gone, LINES, tmp)
-    expect("子仓未就位 → 不判路径不存在", not any("路径不存在" in x for x in e2))
-    expect("子仓未就位 → 必须留告警", any("未就位" in x for x in w2))
-    os.makedirs(os.path.join(tmp, "half"))
-    part = {"lines": [{"id": "B", "subsidiaries": [{"name_cn": "P", "dirs": ["half"],
-            "layers": [{"layer": "L0", "modules": [{"id": "x", "paths": ["half/nope"]}]},
-                       {"layer": "L1", "modules": [{"id": "y", "paths": ["half"]}]},
-                       {"layer": "L2", "modules": [{"id": "z", "paths": ["half/z"]}]}]}]}]}
-    e3, _ = check(part, LINES, tmp)
-    expect("子仓就位但路径缺 → 必须红", any("路径不存在" in x for x in e3))
+    expect("默认：路径不在盘上 → 记警不记错", not any("不在盘上" in x for x in e2))
+    expect("默认：路径不在盘上 → 必须留告警", any("不在盘上" in x for x in w2))
+    e3, _ = check(gone, LINES, tmp, strict_paths=True)
+    expect("--strict-paths：路径不在盘上必须红", any("不在盘上" in x for x in e3))
     print("SELFTEST " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 2
 
@@ -163,6 +150,8 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--strict-paths", action="store_true",
+                    help="路径不在盘上即判错（默认只记警：独立子仓/本地目录 clone 后不在）")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -170,7 +159,7 @@ def main():
         print("缺 ARCHITECTURE-v1.json", file=sys.stderr)
         return 2
     arch = load_json(ARCH)
-    errs, warns = check(arch, LINES, ROOT)
+    errs, warns = check(arch, LINES, ROOT, strict_paths=a.strict_paths)
     if a.json:
         print(json.dumps({"errors": errs, "warnings": warns}, ensure_ascii=False, indent=2))
     elif not a.check:

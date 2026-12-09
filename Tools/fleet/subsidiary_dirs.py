@@ -14,7 +14,10 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SPEC = os.path.join(ROOT, "cph4", "fleet", "SUBSIDIARY-DIRS-v1.json")
 
 
-def check(spec, root=None):
+def check(spec, root=None, strict_paths=False):
+    """strict_paths=False（默认）：槽位路径不在盘上 → 记警。金融/游戏的槽位落在独立子仓、
+    自媒体的 media/ 是本地目录，别的机器 clone 后本就不在；强判会让所有新机红。
+    strict_paths=True：不在盘上 → 记错（给配齐了的机器/发布前用）。"""
     root = root or ROOT
     errs, warns = [], []
     subs = spec.get("subsidiaries") or []
@@ -36,7 +39,8 @@ def check(spec, root=None):
             for p in paths:
                 full = os.path.join(root, p.replace("/", os.sep))
                 if not os.path.exists(full):
-                    errs.append("%s: %s 槽位声明路径不存在 %s" % (sid, slot, p))
+                    (errs if strict_paths else warns).append(
+                        "%s: %s 槽位路径不在盘上 %s" % (sid, slot, p))
         # 根上散落 .md 过多 → 只告警（不逼人搬存量）
         for r in roots:
             rp = os.path.join(root, r)
@@ -67,8 +71,11 @@ def selftest():
     e2, _ = check(spec, tmp)
     expect("补 README 后应通过", not e2)
     spec["subsidiaries"][0]["slots"]["work"] = ["sub/not-there"]
-    e3, _ = check(spec, tmp)
-    expect("声明不存在路径应报错", any("not-there" in x for x in e3))
+    e3, w3 = check(spec, tmp)
+    expect("默认：槽位路径不在盘上 → 记警不记错", not any("not-there" in x for x in e3))
+    expect("默认：槽位路径不在盘上 → 必须留告警", any("not-there" in x for x in w3))
+    e4, _ = check(spec, tmp, strict_paths=True)
+    expect("--strict-paths：槽位路径不在盘上必须红", any("not-there" in x for x in e4))
     print("SELFTEST " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 2
 
@@ -77,6 +84,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--strict-paths", action="store_true",
+                    help="槽位路径不在盘上即判错（默认只记警：独立子仓/本地目录 clone 后不在）")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -86,7 +95,7 @@ def main():
         return 2
     with open(SPEC, encoding="utf-8") as f:
         spec = json.load(f)
-    errs, warns = check(spec)
+    errs, warns = check(spec, strict_paths=a.strict_paths)
     if a.json:
         print(json.dumps({"errors": errs, "warnings": warns}, ensure_ascii=False, indent=2))
     elif not a.check:
