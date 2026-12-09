@@ -132,4 +132,16 @@ if [ -n "$newtop" ]; then
   echo "  -> 要么归位到既有目录, 要么先登记进 FILE-MANAGEMENT-v1.md §一 (只告警, 不拦)" >&2
 fi
 
+
+# ---- 2026-12-09 NAMING-GATE (cph4/fleet/NAMING-v1.md): 新增/修改文件不得使用退役名 ----
+# 只查暂存文件；历史记录面（orders-archive/decisions/archive 等）在检查器里豁免，不篡改事实。
+if command -v python >/dev/null 2>&1; then
+  if ! python "$(git rev-parse --show-toplevel)/Tools/fleet/naming_check.py" --staged >/dev/null 2>&1; then
+    echo "[NAMING-GATE] BLOCK: 退役命名命中（FluxVerse / City3D / 硅基世界 / 硅基地球 / Silicon World）" >&2
+    python "$(git rev-parse --show-toplevel)/Tools/fleet/naming_check.py" --staged >&2
+    echo "  -> 改成正名（见 cph4/fleet/NAMING-v1.md）。Override: --no-verify + 令注一行。" >&2
+    exit 1
+  fi
+fi
+
 exit 0
