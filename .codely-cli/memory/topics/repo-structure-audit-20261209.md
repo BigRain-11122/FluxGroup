@@ -43,7 +43,7 @@ git 跟踪分布：cph4 5,452 / silicon-earth 3,054 / Tools 1,168 / docs 151 / .
 1. **两套 codely 状态目录并存**：`.codely`（26 文件）vs `.codely-cli`（25,599 文件 2.5GB）——易让会话读错配置，需确认 `.codely` 归属。
 2. **根目录杂物**：6 个 `tblHEPBLD*.manifest.json/.ndjson`（飞书多维表格导出，含 base_token/table_id，2026-12-09 13:01 由某会话吐在根目录）。
 3. **README 覆盖不全**：缺 README 的顶层 = silicon-earth（主营 33GB）、gaming（14GB）、Tools、docs、media、fleet-inbox。（有 README 的：AI-KB/compute/cph4/domain/life/quant）
-4. **嵌套子仓 5 个**：compute/BigCompute、domain/BigDomain、life/BigLife、quant/bigmoney、gaming/MiniGame/09_吸嘟嘟_GimmeAll_CAR/GimmeAll。归属登记在 cph4/fleet/NESTED-REPOS-v1.md，需逐个核对推送状态与远程。
+4. **嵌套子仓 5 个**：compute/BigCompute、domain/BigDomain、life/BigLife、quant/bigmoney、gaming/work/GimmeAll。归属登记在 cph4/fleet/NESTED-REPOS-v1.md，需逐个核对推送状态与远程。
 5. **盘体量与 git 脱节**：silicon-earth 盘上 33GB / git 仅 3,054 文件（大量 Library/生成物，gitignore 正确但盘上未清）。
 
 ## 五、整理方案（CEO 已看，等批）
