@@ -32,7 +32,8 @@ namespace SiliconEarth.World
                   .Append(", \"a\": ").Append(n.a).Append(", \"b\": ").Append(n.b).Append(", \"c\": ").Append(n.c)
                   .Append(", \"mask\": ").Append(n.mask)
                   .Append(", \"p\": [").Append(F(n.p0)).Append(", ").Append(F(n.p1)).Append(", ")
-                  .Append(F(n.p2)).Append(", ").Append(F(n.p3)).Append("]}");
+                  .Append(F(n.p2)).Append(", ").Append(F(n.p3)).Append(", ")
+                  .Append(F(n.p4)).Append(", ").Append(F(n.p5)).Append("]}");
             }
             sb.Append("\n  ]\n}\n");
             return sb.ToString();
@@ -77,6 +78,8 @@ namespace SiliconEarth.World
                 n.p1 = ps.Length > 1 ? ps[1] : 0f;
                 n.p2 = ps.Length > 2 ? ps[2] : 0f;
                 n.p3 = ps.Length > 3 ? ps[3] : 0f;
+                n.p4 = ps.Length > 4 ? ps[4] : 0f;   // 旧图（4 个 p）读进来 p4/p5=0 → 取默认常量，向后兼容
+                n.p5 = ps.Length > 5 ? ps[5] : 0f;
                 nodes.Add(n);
                 p = e + 1;
             }

@@ -92,6 +92,7 @@ namespace SiliconEarth.EditorTools
             SiParallel.Enabled = true;
             var fields = graph.Evaluate(FullRes, SiMapLayout.MapMeters);
             CheckFlow(graph);
+            CheckErodeReal(graph, fields);
             CheckChannels(graph, fields);
             CheckVertexColors(graph, fields);
             CheckDeterminism(graph);
@@ -133,7 +134,8 @@ namespace SiliconEarth.EditorTools
                     var x = g.nodes[k]; var y = g1.nodes[k];
                     if (x.op != y.op || x.a != y.a || x.b != y.b || x.c != y.c || x.mask != y.mask
                         || Mathf.Abs(x.p0 - y.p0) > 1e-5f || Mathf.Abs(x.p1 - y.p1) > 1e-5f
-                        || Mathf.Abs(x.p2 - y.p2) > 1e-5f || Mathf.Abs(x.p3 - y.p3) > 1e-5f)
+                        || Mathf.Abs(x.p2 - y.p2) > 1e-5f || Mathf.Abs(x.p3 - y.p3) > 1e-5f
+                        || Mathf.Abs(x.p4 - y.p4) > 1e-5f || Mathf.Abs(x.p5 - y.p5) > 1e-5f)
                     { sem = false; diffNode = k; break; }
                 }
             string a2 = loaded ? SiTerrainGraphJson.Save(g1) : "";
@@ -167,7 +169,12 @@ namespace SiliconEarth.EditorTools
             var flow = new SiField(ProbeRes, ProbeMeters);
             var wear = new SiField(ProbeRes, ProbeMeters);
             var dep = new SiField(ProbeRes, ProbeMeters);
-            SiTerrainGraph.Erode(h, flow, wear, dep, 4000, 48, 6f, 0.4f, SiWorldSeed.DefaultSeed);
+            // 参数取生产默认常量（不写魔法数）：闸门测的就是生产跑的那一组。
+            SiTerrainGraph.Erode(h, flow, wear, dep,
+                                 SiTerrainGraph.DefaultDroplets, SiTerrainGraph.DefaultErodeSteps,
+                                 SiTerrainGraph.DefaultErodeRadius, SiTerrainGraph.DefaultDepositRate,
+                                 SiTerrainGraph.DefaultErodeRate, SiTerrainGraph.DefaultChannelAreaFrac,
+                                 SiWorldSeed.DefaultSeed);
 
             double s0 = Sum(h0), s1 = Sum(h), sw = Sum(wear), sd = Sum(dep);
             double moved = sw + sd;
@@ -176,7 +183,8 @@ namespace SiliconEarth.EditorTools
 
             double std0 = Std(h0), std1 = Std(h);
             float ratio = std0 > 1e-9 ? (float)(std1 / std0) : 0f;
-            bool keep = ratio >= 0.9f;
+            // 负控：侵蚀率调 0 时 std 比恒为 1、搬运量为 0 —— 只判比值就会假绿，必须同时要求真的搬动了物质。
+            bool keep = ratio >= 0.9f && moved > 1e-6;
 
             // 历史 bug：沉积按 3·rad² 归一（Σw≈1.047rad²）→ 每步多造 65% 沉积 → 地形被抬高/抹平。
             // 正确实现里 Δh 必 ≤ 0（出界水滴带走的泥沙是唯一净损失），一旦为正就是凭空造质量。
@@ -185,10 +193,50 @@ namespace SiliconEarth.EditorTools
             Add("ERODE-CONS", "侵蚀记账守恒", "Δh = Σ沉积 − Σ侵蚀，|残差| ≤ 1e-3·搬运量",
                 "Δh=" + E(s1 - s0) + " Σdep=" + E(sd) + " Σwear=" + E(sw) + " resid=" + E(resid)
                 + " rel=" + E(Math.Abs(resid) / (moved + 1e-6)), cons);
-            Add("ERODE-KEEP", "侵蚀不磨平", "侵蚀前后高度标准差比 ≥ 0.9",
-                "std0=" + F(std0) + " std1=" + F(std1) + " ratio=" + ratio.ToString("0.000", CultureInfo.InvariantCulture), keep);
+            Add("ERODE-KEEP", "侵蚀不磨平", "侵蚀前后高度标准差比 ≥ 0.9 且 搬运量 > 0（侵蚀率调 0 必须红）",
+                "std0=" + F(std0) + " std1=" + F(std1) + " ratio=" + ratio.ToString("0.000", CultureInfo.InvariantCulture)
+                + " moved=" + E(moved), keep);
             Add("ERODE-MASS", "侵蚀不净抬高", "Δh ≤ 1e-3·搬运量（凭空造质量＝旧归一化 bug 的指纹）",
                 "Δh=" + E(s1 - s0) + " moved=" + E(moved) + " rel=" + E((s1 - s0) / (moved + 1e-6)), noInflate);
+        }
+
+        /// <summary>③b 侵蚀（真实图）：拿图上真实高度 + 真实侵蚀节点参数跑一遍，量 std 比与搬运量。
+        /// 为什么必须有这条：ERODE-KEEP 量的是 129² 合成场，生产跑的是 257² 真实图 —— 两者不是一回事，
+        /// 只在合成场上绿过等于没验过生产。判据同合成场：std 比 ≥ 0.9 且 搬运量 > 0。</summary>
+        private static void CheckErodeReal(SiTerrainGraph g, SiField[] fields)
+        {
+            int en = -1;
+            for (int i = 0; i < g.nodes.Length; i++) if (g.nodes[i].op == SiNodeOp.Erosion) { en = i; break; }
+            int srcIdx = en >= 0 ? (g.nodes[en].a >= 0 ? g.nodes[en].a : 0) : -1;
+            if (en < 0 || srcIdx < 0 || srcIdx >= fields.Length)
+            {
+                Add("ERODE-REAL", "侵蚀不磨平（真实图）", "std 比 ≥ 0.9 且 搬运量 > 0",
+                    "图里没有 Erosion 节点或其输入越界", false);
+                return;
+            }
+            var n = g.nodes[en];
+            float p1 = n.p1 <= 0f ? SiTerrainGraph.DefaultDroplets : n.p1;
+            float p2 = n.p2 <= 0f ? SiTerrainGraph.DefaultErodeRadius : n.p2;
+            float p3 = n.p3 <= 0f ? SiTerrainGraph.DefaultDepositRate : n.p3;
+            float p4 = n.p4 <= 0f ? SiTerrainGraph.DefaultErodeRate : n.p4;
+            float p5 = n.p5 <= 0f ? SiTerrainGraph.DefaultChannelAreaFrac : n.p5;
+            var src = fields[srcIdx];
+            var h = new SiField(src.Res, src.Meters);
+            Array.Copy(src.Data, h.Data, h.Data.Length);
+            var flow = new SiField(src.Res, src.Meters);
+            var wear = new SiField(src.Res, src.Meters);
+            var dep = new SiField(src.Res, src.Meters);
+            SiTerrainGraph.Erode(h, flow, wear, dep, Mathf.Max(1000, (int)p1), SiTerrainGraph.DefaultErodeSteps,
+                                 p2, p3, p4, p5, g.seed);
+            double std0 = Std(src), std1 = Std(h);
+            float ratio = std0 > 1e-9 ? (float)(std1 / std0) : 0f;
+            double moved = Sum(wear) + Sum(dep);
+            bool ok = ratio >= 0.9f && moved > 1e-6;
+            Add("ERODE-REAL", "侵蚀不磨平（真实图）", "std 比 ≥ 0.9 且 搬运量 > 0",
+                "node#" + en + " src=#" + srcIdx + " p1=" + F(p1) + " p2=" + F(p2) + " p3=" + F(p3)
+                + " p4=" + F(p4) + " p5=" + F(p5)
+                + " std0=" + F(std0) + " std1=" + F(std1)
+                + " ratio=" + ratio.ToString("0.000", CultureInfo.InvariantCulture) + " moved=" + E(moved), ok);
         }
 
         /// <summary>④ Warp 越界：越界采样必须 clamp 到边缘值，不得外插、不得 NaN。</summary>

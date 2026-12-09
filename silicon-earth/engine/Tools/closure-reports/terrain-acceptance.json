@@ -1,6 +1,6 @@
 {
   "gate": "SiTerrainAcceptance",
-  "generatedAt": "2026-12-09T22:49:11+08:00",
+  "generatedAt": "2026-12-09T23:01:14+08:00",
   "unity": "2022.3.62t19",
   "graph": {"source": "json:Assets/Art/StylizedTerrain/Graphs/map01.graph.json", "nodes": 22, "seed": 1592594953, "amplitude": 1.8, "heightOut": 3, "grassOut": -1, "soilOut": 17, "rockOut": 11, "litterOut": 14},
   "items": [
@@ -8,12 +8,13 @@
     {"id": "JSON", "name": "图 JSON 往返语义相等", "criterion": "Save→TryLoad 成功 且 逐节点相等(1e-5)", "measured": "loaded=True nodes=22/22 semDiffNode=-1 byteDiffAt=-1", "pass": true},
     {"id": "JSON-NEG-VER", "name": "负控：错 schemaVersion 必须拒收", "criterion": "TryLoad=false", "measured": "patched=True rejected=True err=schemaVersion=999（期望 1）", "pass": true},
     {"id": "JSON-NEG-TOPO", "name": "负控：拓扑非法必须拒收", "criterion": "TryLoad=false", "measured": "node0.a=22 rejected=True err=图非法（节点引用越界 / 输出越界 / 未知算子）", "pass": true},
-    {"id": "ERODE-CONS", "name": "侵蚀记账守恒", "criterion": "Δh = Σ沉积 − Σ侵蚀，|残差| ≤ 1e-3·搬运量", "measured": "Δh=-6.727E+02 Σdep=3.832E+03 Σwear=4.505E+03 resid=-1.367E-06 rel=1.64E-10", "pass": true},
-    {"id": "ERODE-KEEP", "name": "侵蚀不磨平", "criterion": "侵蚀前后高度标准差比 ≥ 0.9", "measured": "std0=0.455246 std1=0.390942 ratio=0.859", "pass": false},
-    {"id": "ERODE-MASS", "name": "侵蚀不净抬高", "criterion": "Δh ≤ 1e-3·搬运量（凭空造质量＝旧归一化 bug 的指纹）", "measured": "Δh=-6.727E+02 moved=8.337E+03 rel=-8.069E-02", "pass": true},
+    {"id": "ERODE-CONS", "name": "侵蚀记账守恒", "criterion": "Δh = Σ沉积 − Σ侵蚀，|残差| ≤ 1e-3·搬运量", "measured": "Δh=-2.533E+02 Σdep=1.507E+03 Σwear=1.76E+03 resid=6.401E-06 rel=1.959E-09", "pass": true},
+    {"id": "ERODE-KEEP", "name": "侵蚀不磨平", "criterion": "侵蚀前后高度标准差比 ≥ 0.9 且 搬运量 > 0（侵蚀率调 0 必须红）", "measured": "std0=0.455246 std1=0.425684 ratio=0.935 moved=3.267E+03", "pass": true},
+    {"id": "ERODE-MASS", "name": "侵蚀不净抬高", "criterion": "Δh ≤ 1e-3·搬运量（凭空造质量＝旧归一化 bug 的指纹）", "measured": "Δh=-2.533E+02 moved=3.267E+03 rel=-7.753E-02", "pass": true},
     {"id": "WARP-CLAMP", "name": "越界采样必须 clamp", "criterion": "越界值 == 边缘值，且 Warp 输出不超出输入值域、无 NaN", "measured": "oL=-0.335624 eL=-0.335624 oR=-0.154893 eR=-0.154893 oC=0 eC=0 | warp=[-1.144607,1.147964] input=[-1.148949,1.149825] finite=True", "pass": true},
     {"id": "BLUR", "name": "Blur 算子不变量", "criterion": "delta 场均值守恒(|Δ|≤1e-3) 且 峰值下降(<0.5) 且 均匀场不变", "measured": "sum 1→1 peak=0.073269 uniform=[3,3]", "pass": true},
-    {"id": "FLOW", "name": "河网（Flow 通道）", "criterion": "coverage 1%–15% 且 topShare ≥ 0.5", "measured": "coverage=0.5164 topShare=0.0602", "pass": false},
+    {"id": "FLOW", "name": "河网（Flow 通道）", "criterion": "coverage 1%–15% 且 topShare ≥ 0.5", "measured": "coverage=0.0215 topShare=1.0000", "pass": true},
+    {"id": "ERODE-REAL", "name": "侵蚀不磨平（真实图）", "criterion": "std 比 ≥ 0.9 且 搬运量 > 0", "measured": "node#4 src=#3 p1=2000 p2=6 p3=0.4 p4=0.15 p5=0.01 std0=0.1283 std1=0.121244 ratio=0.945 moved=1.398E+03", "pass": true},
     {"id": "CH-VEG", "name": "植被通道占比", "criterion": "≥ 40%（= 1 − 土 − 路面 − 路缘，与图集同公式）", "measured": "44.67%", "pass": true},
     {"id": "CH-SOIL", "name": "土通道占比", "criterion": "3%–30%", "measured": "24.29%", "pass": true},
     {"id": "CH-ROAD", "name": "路面通道占比", "criterion": "8%–30%（64m 街距 / 7m 路宽解析值 ≈ 20.7%）且 必须派生自 RoadGrid", "measured": "29.07% src=#11:RoadGrid fromRoadGrid=True", "pass": true},
@@ -23,9 +24,9 @@
     {"id": "VC-H01", "name": "顶点色高度通道 h01", "criterion": "p1–p99 跨度 ≥ 0.60（占满量程才有混合信息）", "measured": "p1=0.172549 p99=0.831373 span=0.658824 | range=[-0.728116,0.762425] lapScale=0.040494 n=17424", "pass": true},
     {"id": "VC-AO", "name": "顶点色 AO", "criterion": "饱和像素(0 或 1) ≤ 20% 且 p1–p99 跨度 ≥ 0.40", "measured": "p1=0.172549 p99=0.843137 span=0.670588 saturated=0.25%", "pass": true},
     {"id": "VC-CURV", "name": "顶点色曲率", "criterion": "p1–p99 跨度 ≥ 0.60", "measured": "p1=0.152941 p99=0.823529 span=0.670588", "pass": true},
-    {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=D7AAD8B63B4816BA ser=D7AAD8B63B4816BA", "pass": true},
+    {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=92F4DA625A7B319E ser=92F4DA625A7B319E", "pass": true},
     {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=DD62FDA57ECC816C ser=DD62FDA57ECC816C", "pass": true}
   ],
-  "passCount": 19, "failCount": 2,
-  "verdict": "FAIL"
+  "passCount": 22, "failCount": 0,
+  "verdict": "PASS"
 }

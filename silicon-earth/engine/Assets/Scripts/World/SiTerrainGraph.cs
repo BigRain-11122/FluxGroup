@@ -24,6 +24,8 @@ namespace SiliconEarth.World
         public int a, b, c;      // 输入端口（必须 < 自身索引）
         public int mask;         // mask 输入（-1 = 无）
         public float p0, p1, p2, p3;
+        // Erosion 专用：p4 = 侵蚀率（0 = 取 DefaultErodeRate）、p5 = 河网起始汇水面积占比（0 = 取 DefaultChannelAreaFrac）
+        public float p4, p5;
     }
 
     /// <summary>等距采样场（R32）。mask 与 height 同型，便于统一 lerp。</summary>
@@ -54,6 +56,14 @@ namespace SiliconEarth.World
         public float amplitude = 1.8f;
         public int heightOut = -1;
         public int grassOut = -1, soilOut = -1, rockOut = -1, litterOut = -1;
+
+        // ---- 侵蚀/河网默认参数：节点 p 写 0 = 取这里。闸门与生产共用同一组常量，杜绝口径错位 ----
+        public const int DefaultDroplets = 2000;            // 水滴数：只驱动磨损/沉积装饰（flow 已改 D8）；4000 时 std 比 0.881 不达标
+        public const int DefaultErodeSteps = 48;            // 每滴最大步数
+        public const float DefaultErodeRadius = 6f;         // 侵蚀半径（米）
+        public const float DefaultDepositRate = 0.4f;       // 沉积率
+        public const float DefaultErodeRate = 0.15f;        // 侵蚀率：旧硬编码 0.3 把 1.8m 缓地形磨平 14%
+        public const float DefaultChannelAreaFrac = 0.01f;  // 河网起始汇水面积 = 全图 1%
 
         // 侵蚀参数（Erosion 节点 p0=水滴数(千) p1=最大步数 p2=侵蚀半径 p3=沉积率）
         public bool IsValid()
@@ -192,19 +202,22 @@ namespace SiliconEarth.World
         private SiField _eroH, _eroFlow, _eroWear, _eroDep;
         private int _eroA = int.MinValue;
         private int _eroRes; private float _eroMeters; private uint _eroSeed;
-        private float _eroP1, _eroP2, _eroP3;
+        private float _eroP1, _eroP2, _eroP3, _eroP4, _eroP5;
 
         private SiField EvalErosionNode(SiNode n, int res, float meters, SiField[] f)
         {
             int srcIdx = n.a >= 0 ? n.a : 0;
             var src = f[srcIdx];
-            float p1 = n.p1 <= 0f ? 12000f : n.p1;
-            float p2 = n.p2 <= 0f ? 6f : n.p2;
-            float p3 = n.p3 <= 0f ? 0.4f : n.p3;
+            float p1 = n.p1 <= 0f ? DefaultDroplets : n.p1;
+            float p2 = n.p2 <= 0f ? DefaultErodeRadius : n.p2;
+            float p3 = n.p3 <= 0f ? DefaultDepositRate : n.p3;
+            float p4 = n.p4 <= 0f ? DefaultErodeRate : n.p4;
+            float p5 = n.p5 <= 0f ? DefaultChannelAreaFrac : n.p5;
             bool hit = _eroH != null && _eroA == srcIdx && _eroRes == res
                        && Mathf.Approximately(_eroMeters, meters) && _eroSeed == seed
                        && Mathf.Approximately(_eroP1, p1) && Mathf.Approximately(_eroP2, p2)
-                       && Mathf.Approximately(_eroP3, p3);
+                       && Mathf.Approximately(_eroP3, p3) && Mathf.Approximately(_eroP4, p4)
+                       && Mathf.Approximately(_eroP5, p5);
             if (!hit)
             {
                 var h = new SiField(res, meters);
@@ -212,16 +225,11 @@ namespace SiliconEarth.World
                 var flow = new SiField(res, meters);
                 var wear = new SiField(res, meters);
                 var dep = new SiField(res, meters);
-                Erode(h, flow, wear, dep, Mathf.Max(1000, (int)p1), 48, p2, p3, seed);
-                // 归一化 + 硬化：只有主河道留下（未归一化时 97% 像素都"有流量"，那不是河网）
-                float maxF = 0f;
-                for (int i = 0; i < flow.Data.Length; i++) if (flow.Data[i] > maxF) maxF = flow.Data[i];
-                if (maxF > 1e-6f)
-                    for (int i = 0; i < flow.Data.Length; i++)
-                        flow.Data[i] = Mathf.SmoothStep(0.55f, 0.85f, flow.Data[i] / maxF);
+                Erode(h, flow, wear, dep, Mathf.Max(1000, (int)p1), DefaultErodeSteps, p2, p3, p4, p5, seed);
+                // 不再做 maxF/SmoothStep 二次归一：flow 现在是 D8 汇流累积，本身已是河网掩膜。
                 _eroH = h; _eroFlow = flow; _eroWear = wear; _eroDep = dep;
                 _eroA = srcIdx; _eroRes = res; _eroMeters = meters; _eroSeed = seed;
-                _eroP1 = p1; _eroP2 = p2; _eroP3 = p3;
+                _eroP1 = p1; _eroP2 = p2; _eroP3 = p3; _eroP4 = p4; _eroP5 = p5;
             }
             LastFlow = _eroFlow; LastWear = _eroWear; LastDeposit = _eroDep; LastErodedHeight = _eroH;
             // p0 选通道：0=高度 1=流量 2=磨损 3=沉积
@@ -384,10 +392,148 @@ namespace SiliconEarth.World
             return Mathf.Clamp01(Mathf.Sqrt(best));
         }
 
-        /// <summary>水滴侵蚀：一次通过，输出 Height/Flow/Wear/Deposit 四路（对应四个节点索引）。</summary>
+        /// <summary>确定性最小堆：键 (float, int) 字典序，平局按索引 → 出堆顺序与入堆顺序无关。</summary>
+        private sealed class SiMinHeap
+        {
+            private float[] _k; private int[] _v; public int Count;
+            public SiMinHeap(int cap) { _k = new float[Mathf.Max(16, cap)]; _v = new int[Mathf.Max(16, cap)]; }
+            public void Push(float k, int v)
+            {
+                int i = Count++;
+                if (i >= _k.Length) { Array.Resize(ref _k, _k.Length * 2); Array.Resize(ref _v, _v.Length * 2); }
+                while (i > 0)
+                {
+                    int p = (i - 1) >> 1;
+                    if (!Less(k, v, _k[p], _v[p])) break;
+                    _k[i] = _k[p]; _v[i] = _v[p]; i = p;
+                }
+                _k[i] = k; _v[i] = v;
+            }
+            public int Pop(out float k)
+            {
+                k = _k[0]; int top = _v[0];
+                int last = --Count;
+                if (last > 0)
+                {
+                    float lk = _k[last]; int lv = _v[last];
+                    int i = 0;
+                    while (true)
+                    {
+                        int l = 2 * i + 1, r = l + 1, m = i;
+                        float mk = lk; int mv = lv;
+                        if (l < Count && Less(_k[l], _v[l], mk, mv)) { m = l; mk = _k[l]; mv = _v[l]; }
+                        if (r < Count && Less(_k[r], _v[r], mk, mv)) { m = r; }
+                        if (m == i) break;
+                        _k[i] = _k[m]; _v[i] = _v[m]; i = m;
+                    }
+                    _k[i] = lk; _v[i] = lv;
+                }
+                return top;
+            }
+            private static bool Less(float ak, int av, float bk, int bv) => ak < bk || (ak == bk && av < bv);
+        }
+
+        /// <summary>D8 汇流累积（河网）：priority-flood 填洼 → 最陡下降路由 → 上游面积累加。
+        /// 为什么换掉水滴 flow：1.8m 缓地形上水滴近似均匀游走（实测 coverage 51.6% / topShare 0.06），
+        /// 而噪声场本身有谷线，D8 才能把它收敛成树枝状河网，且不改高度。
+        /// 确定性：堆键 (filled, index)、排序比较器带索引平局 → 结果与线程/遍历顺序无关（DET-GRAPH 覆盖）。
+        /// flow 输出 = 河网掩膜：acc/areaRef 经手写 smoothstep01（0.5→1）映射；
+        /// areaRef = areaFrac × 全图格数（河网起始汇水面积：汇水面积超过全图 areaFrac 的格点才成河）。</summary>
+        public static void FlowAccumulate(SiField height, SiField flow, float areaFrac)
+        {
+            int res = height.Res, n = res * res;
+            if (flow.Res != res) throw new ArgumentException("flow 与 height 分辨率必须一致");
+            var filled = (float[])height.Data.Clone();
+            var seen = new bool[n];
+            var heap = new SiMinHeap(n);
+            for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                    if (x == 0 || z == 0 || x == res - 1 || z == res - 1)
+                    {
+                        int i = z * res + x;
+                        if (seen[i]) continue;
+                        seen[i] = true; heap.Push(filled[i], i);
+                    }
+            // 填洼：每格取 max(原高, 父格高 + eps) → 除边界外每格都有严格更低的邻格（无内流洼地）
+            const float eps = 1e-5f;
+            while (heap.Count > 0)
+            {
+                int c = heap.Pop(out float k);
+                int cx = c % res, cz = c / res;
+                for (int dz = -1; dz <= 1; dz++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        if (dx == 0 && dz == 0) continue;
+                        int nx = cx + dx, nz = cz + dz;
+                        if (nx < 0 || nz < 0 || nx >= res || nz >= res) continue;
+                        int ni = nz * res + nx;
+                        if (seen[ni]) continue;
+                        seen[ni] = true;
+                        float fv = Mathf.Max(filled[ni], k + eps);
+                        filled[ni] = fv;
+                        heap.Push(fv, ni);
+                    }
+            }
+            // D8：每格路由到坡降最大的邻格（对角按 √2 折算）；边界格 = 出流口（recv = -1）
+            var recv = new int[n];
+            for (int i = 0; i < n; i++) recv[i] = -1;
+            for (int z = 1; z < res - 1; z++)
+                for (int x = 1; x < res - 1; x++)
+                {
+                    int i = z * res + x;
+                    float best = 0f; int bi = -1;
+                    for (int dz = -1; dz <= 1; dz++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            if (dx == 0 && dz == 0) continue;
+                            int ni = (z + dz) * res + (x + dx);
+                            float drop = filled[i] - filled[ni];
+                            if (drop <= 0f) continue;
+                            float s = drop / ((dx != 0 && dz != 0) ? 1.41421356f : 1f);
+                            if (s > best) { best = s; bi = ni; }
+                        }
+                    recv[i] = bi;
+                }
+            // 累加：按 filled 降序处理（接收方必然更早收齐上游）；平局按索引 → 结果唯一
+            var order = new int[n];
+            for (int i = 0; i < n; i++) order[i] = i;
+            Array.Sort(order, (p, q) =>
+            {
+                float d = filled[q] - filled[p];
+                return d != 0f ? (d > 0f ? 1 : -1) : p.CompareTo(q);
+            });
+            var acc = new float[n];
+            for (int i = 0; i < n; i++) acc[i] = 1f;
+            for (int k = 0; k < n; k++)
+            {
+                int i = order[k], r = recv[i];
+                if (r >= 0) acc[r] += acc[i];
+            }
+            // 注意：Unity 的 Mathf.SmoothStep(from,to,t) 是【插值器】（输出恒落在 [from,to]），
+            // 不是阈值掩膜 —— 拿它做「低于阈值=0」会让全图都 ≥from（实测 topShare 只有 0.078）。
+            // 这里手写 smoothstep01：acc < 0.5·areaRef → 0，acc ≥ areaRef → 1。
+            float areaRef = Mathf.Max(1f, areaFrac * n);
+            for (int i = 0; i < n; i++)
+            {
+                float t = Mathf.Clamp01((acc[i] / areaRef - 0.5f) / 0.5f);
+                flow.Data[i] = t * t * (3f - 2f * t);
+            }
+        }
+
+        /// <summary>侵蚀（默认参数版）：flow = D8 汇流累积，侵蚀率/河网阈值取默认常量。</summary>
         public static void Erode(SiField height, SiField flow, SiField wear, SiField deposit,
                                  int droplets, int maxSteps, float radiusMeters, float depositRate, uint seed)
+            => Erode(height, flow, wear, deposit, droplets, maxSteps, radiusMeters, depositRate,
+                     DefaultErodeRate, DefaultChannelAreaFrac, seed);
+
+        /// <summary>侵蚀：flow = D8 汇流累积（取侵蚀前高度），Height/Wear/Deposit = 水滴侵蚀。
+        /// erodeRate 取代旧硬编码 0.3（0.3 会把 1.8m 缓地形磨平 14%）。</summary>
+        public static void Erode(SiField height, SiField flow, SiField wear, SiField deposit,
+                                 int droplets, int maxSteps, float radiusMeters, float depositRate,
+                                 float erodeRate, float channelAreaFrac, uint seed)
         {
+            // 河网必须从【侵蚀前】高度算：水滴会改高度，用侵蚀后高度就成了"侵蚀改河网"的循环。
+            FlowAccumulate(height, flow, channelAreaFrac);
             int res = height.Res; float cell = height.Cell;
             int rad = Mathf.Max(1, Mathf.RoundToInt(radiusMeters / Mathf.Max(0.01f, cell)));
             for (int d = 0; d < droplets; d++)
@@ -425,7 +571,7 @@ namespace SiliconEarth.World
                     }
                     else
                     {
-                        float amount = Mathf.Min((capacity - sediment) * 0.3f, -dh);
+                        float amount = Mathf.Min((capacity - sediment) * erodeRate, -dh);
                         // 守恒：先求邻域权重和，再按归一权重分配；sediment 只加真实挖走的量。
                         // 旧实现按 rad*rad*3 除（Σw≈1.047rad²）→ 每步多算 65% 沉积，地形被抬高/抹平。
                         float sumW = 0f;
@@ -453,11 +599,6 @@ namespace SiliconEarth.World
                     }
                     speed = Mathf.Sqrt(Mathf.Max(0.01f, speed * speed + dh * -9.8f));
                     water *= 0.99f;
-                    // flow 必须是【累积量】而不是"最大瞬时水位"：
-                    // 取 max 会让 97% 的格子都有 1.0（遍地下水），累积才有长尾=河网。
-                    float fl = Mathf.Clamp01(water);
-                    int fx = Mathf.Clamp((int)hx, 0, res - 1), fz = Mathf.Clamp((int)hz, 0, res - 1);
-                    flow.Data[fz * res + fx] += fl;
                 }
             }
         }
@@ -500,16 +641,19 @@ namespace SiliconEarth.World
             var g = new SiTerrainGraph();
             var L = new System.Collections.Generic.List<SiNode>();
             int N(SiNodeOp op, int a = -1, int b = -1, int c = -1, int mask = -1,
-                  float p0 = 0, float p1 = 0, float p2 = 0, float p3 = 0)
-            { L.Add(new SiNode { op = op, a = a, b = b, c = c, mask = mask, p0 = p0, p1 = p1, p2 = p2, p3 = p3 }); return L.Count - 1; }
+                  float p0 = 0, float p1 = 0, float p2 = 0, float p3 = 0, float p4 = 0, float p5 = 0)
+            { L.Add(new SiNode { op = op, a = a, b = b, c = c, mask = mask, p0 = p0, p1 = p1, p2 = p2, p3 = p3, p4 = p4, p5 = p5 }); return L.Count - 1; }
 
             int baseH = N(SiNodeOp.Fbm, p0: 0.035f, p1: 4);
             int half = N(SiNodeOp.Remap, baseH, p0: 0f, p1: 1f, p2: -0.5f, p3: 0.5f);
             int wsrc = N(SiNodeOp.Fbm, p0: 0.011f, p1: 2);
             int warped = N(SiNodeOp.Warp, a: half, b: wsrc, p0: 26f);
-            // 侵蚀：一次水滴模拟出 Height/Flow/Wear/Deposit，高度回灌地形（Flow 供 splat 与调试验收）
-            int eroded = N(SiNodeOp.Erosion, a: warped, p0: 0f, p1: 12000f, p2: 6f, p3: 0.4f);
-            int flowN = N(SiNodeOp.Erosion, a: warped, p0: 1f, p1: 12000f, p2: 6f, p3: 0.4f);
+            // 侵蚀：Flow = D8 汇流累积（河网），Height/Wear/Deposit = 水滴侵蚀；侵蚀高度不回灌 heightOut。
+            // 参数写进 JSON（不靠「0=默认」），保证盘上图自解释、可复跑。
+            int eroded = N(SiNodeOp.Erosion, a: warped, p0: 0f, p1: DefaultDroplets, p2: DefaultErodeRadius,
+                           p3: DefaultDepositRate, p4: DefaultErodeRate, p5: DefaultChannelAreaFrac);
+            int flowN = N(SiNodeOp.Erosion, a: warped, p0: 1f, p1: DefaultDroplets, p2: DefaultErodeRadius,
+                          p3: DefaultDepositRate, p4: DefaultErodeRate, p5: DefaultChannelAreaFrac);
             // 对照实验：侵蚀链路暂时绕过（守恒未修前它会把地形磨平），
             // 先用原始高度验岩层占比是否落进 2%–8%。
             int slope = N(SiNodeOp.Slope, c: warped, p0: 2f);
