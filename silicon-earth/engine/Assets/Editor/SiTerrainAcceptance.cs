@@ -93,6 +93,7 @@ namespace SiliconEarth.EditorTools
             var fields = graph.Evaluate(FullRes, SiMapLayout.MapMeters);
             CheckFlow(graph);
             CheckChannels(graph, fields);
+            CheckVertexColors(graph, fields);
             CheckDeterminism(graph);
 
             int pass = 0, fail = 0;
@@ -298,6 +299,62 @@ namespace SiliconEarth.EditorTools
                 "node#" + t + " " + n0.op + " p0=" + F(n0.p0) + "→" + F(g2.nodes[t].p0)
                 + " soil=" + P(baseShares.Soil) + "→" + P(movedShares.Soil) + " Δ=" + P(delta),
                 delta > 0.01f);
+        }
+
+        /// <summary>⑨ 顶点色归一：跨图取 16 块（bx,bz ∈ {0,5,10,15}，覆盖四角与内部），
+        /// 量 h01 / AO / 曲率 的 p1–p99 跨度与 AO 饱和占比。
+        /// 跨度太窄 = 着色器拿到的顶点色没有信息（通道被压成一条带）。</summary>
+        private static void CheckVertexColors(SiTerrainGraph g, SiField[] fields)
+        {
+            var keepH = SiTerrainBlockData.HeightSource;
+            var keepG = SiTerrainBlockData.GraphSource;
+            var keepF = SiTerrainBlockData.GraphFields;
+            float keepA = SiTerrainBlockData.HeightAmplitude;
+            var ao = new List<float>(); var h01 = new List<float>(); var cv = new List<float>();
+            try
+            {
+                SiTerrainBlockData.HeightSource = fields[g.heightOut];
+                SiTerrainBlockData.GraphSource = g;
+                SiTerrainBlockData.GraphFields = fields;
+                SiTerrainBlockData.HeightAmplitude = g.amplitude;
+                var hf = SiHeightField.Create(SiWorldSeed.DefaultSeed, 1.8f, 0.035f);
+                int[] picks = { 0, 5, 10, 15 };
+                foreach (int bz in picks)
+                    foreach (int bx in picks)
+                    {
+                        var d = SiTerrainBlockData.Compute(bx, bz, hf);
+                        for (int i = 0; i < d.colors.Length; i++)
+                        {
+                            ao.Add(d.colors[i].r / 255f);
+                            h01.Add(d.colors[i].g / 255f);
+                            cv.Add(d.colors[i].b / 255f);
+                        }
+                    }
+            }
+            finally
+            {
+                SiTerrainBlockData.HeightSource = keepH;
+                SiTerrainBlockData.GraphSource = keepG;
+                SiTerrainBlockData.GraphFields = keepF;
+                SiTerrainBlockData.HeightAmplitude = keepA;
+            }
+
+            float hSpan = Span(h01, out float hLo, out float hHi);
+            float aSpan = Span(ao, out float aLo, out float aHi);
+            float cSpan = Span(cv, out float cLo, out float cHi);
+            int sat = 0;
+            for (int i = 0; i < ao.Count; i++) if (ao[i] <= 0.004f || ao[i] >= 0.996f) sat++;
+            float satFrac = ao.Count > 0 ? (float)sat / ao.Count : 1f;
+
+            string stats = "range=[" + F(SiTerrainBlockData.HeightMin) + "," + F(SiTerrainBlockData.HeightMax)
+                         + "] lapScale=" + F(SiTerrainBlockData.LapScale) + " n=" + ao.Count;
+            Add("VC-H01", "顶点色高度通道 h01", "p1–p99 跨度 ≥ 0.60（占满量程才有混合信息）",
+                "p1=" + F(hLo) + " p99=" + F(hHi) + " span=" + F(hSpan) + " | " + stats, hSpan >= 0.60f);
+            Add("VC-AO", "顶点色 AO", "饱和像素(0 或 1) ≤ 20% 且 p1–p99 跨度 ≥ 0.40",
+                "p1=" + F(aLo) + " p99=" + F(aHi) + " span=" + F(aSpan) + " saturated=" + P(satFrac),
+                satFrac <= 0.20f && aSpan >= 0.40f);
+            Add("VC-CURV", "顶点色曲率", "p1–p99 跨度 ≥ 0.60",
+                "p1=" + F(cLo) + " p99=" + F(cHi) + " span=" + F(cSpan), cSpan >= 0.60f);
         }
 
         /// <summary>⑧ 确定性：图求值与块生成的并行哈希必须与串行逐位相同。</summary>
@@ -513,6 +570,17 @@ namespace SiliconEarth.EditorTools
             int lim = Mathf.Min(a.Length, b.Length);
             for (int i = 0; i < lim; i++) if (a[i] != b[i]) return i;
             return a.Length == b.Length ? -1 : lim;
+        }
+
+        /// <summary>p1–p99 跨度（排序后取分位）。用分位而不是 min/max：极值会被单个尖峰决定。</summary>
+        private static float Span(List<float> v, out float lo, out float hi)
+        {
+            if (v == null || v.Count == 0) { lo = 0f; hi = 0f; return 0f; }
+            var a = v.ToArray();
+            Array.Sort(a);
+            lo = a[Mathf.Clamp((int)(a.Length * 0.01f), 0, a.Length - 1)];
+            hi = a[Mathf.Clamp((int)(a.Length * 0.99f), 0, a.Length - 1)];
+            return hi - lo;
         }
 
         private static string F(double v) => v.ToString("0.######", CultureInfo.InvariantCulture);

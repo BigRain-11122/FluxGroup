@@ -234,7 +234,8 @@ Shader "SiliconToon/Terrain"
                 // 大尺度明暗漂移（宏噪声已在顶点色里，频率 0.0045/m ≈ 220m 一拍）
                 albedo *= lerp(0.86h, 1.12h, macroN);
 
-                albedo *= lerp(0.75h, 1.0h, i.vcol.r);   // 原来 0.35 会在层界造 12–16px 假暗边
+                // 顶点色 AO 已改为满量程归一（平地 0.5 / 最凹 0 / 最凸 1），×2 还原"平地=1、只压凹处"
+                albedo *= lerp(0.75h, 1.0h, saturate(i.vcol.r * 2.0h));   // 原来 0.35 会在层界造 12–16px 假暗边
                 half damp = 1.0h - smoothstep(-0.30h, 0.90h, i.positionWS.y);
                 albedo *= lerp(1.0h, 0.78h, damp * 0.85h);
 

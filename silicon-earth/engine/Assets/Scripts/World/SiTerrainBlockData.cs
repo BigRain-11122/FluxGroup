@@ -48,9 +48,64 @@ namespace SiliconEarth.World
         public static SiField[] GraphFields;
         public static float HeightAmplitude = 1.8f;
 
+        // ---- 全局归一统计（整张图算一次，跨块共用 → 顶点色不产生接缝）----
+        // 为什么需要：h01/AO/曲率 原来按"高程 [-2,6]m + 米制拉普拉斯硬系数"拍常量，
+        // 1.8m 起伏的实际上只有约 ±0.9m → 通道被压成一条窄带，着色器等于拿不到信息。
+        // 统计必须【全局】（不能按块各算各的），否则相邻块归一化基准不同 = 接缝。
+        public static float HeightMin, HeightMax, LapScale;
+        private static SiField _statsSource;
+        private static float _statsAmp = float.NaN;
+        private static readonly object _statsLock = new object();
+
+        /// <summary>按当前 HeightSource + 幅度算全局量程；源或幅度变了自动重算。
+        /// 必须在进入并行区之前调用（Compute 顶部已调）。HeightSource==null 时退回幅度对称量程。</summary>
+        public static void EnsureStats()
+        {
+            var src = HeightSource;
+            float amp = HeightAmplitude;
+            if (ReferenceEquals(_statsSource, src) && Mathf.Approximately(_statsAmp, amp)) return;
+            lock (_statsLock)
+            {
+                if (ReferenceEquals(_statsSource, src) && Mathf.Approximately(_statsAmp, amp)) return;
+                if (src == null)
+                {
+                    HeightMin = -amp; HeightMax = amp; LapScale = 0.05f;
+                }
+                else
+                {
+                    float mn = float.MaxValue, mx = float.MinValue;
+                    for (int i = 0; i < src.Data.Length; i++)
+                    {
+                        float v = src.Data[i] * amp;
+                        if (v < mn) mn = v;
+                        if (v > mx) mx = v;
+                    }
+                    HeightMin = mn; HeightMax = mx;
+                    // p99|lap|：与顶点色同一套中心差分（dd=2m），量纲 1/m。
+                    // 用 p99 而不是 max：max 会被单个高频尖峰拉爆，导致整片地形被压成一条带。
+                    const float dd = 2.0f;
+                    int res = src.Res;
+                    var laps = new float[res * res];
+                    for (int z = 0; z < res; z++)
+                        for (int x = 0; x < res; x++)
+                        {
+                            float wx = x * src.Cell, wz = z * src.Cell;
+                            float hl = src.Sample(wx - dd, wz) * amp, hr = src.Sample(wx + dd, wz) * amp;
+                            float hd = src.Sample(wx, wz - dd) * amp, hu = src.Sample(wx, wz + dd) * amp;
+                            float c = src.Sample(wx, wz) * amp;
+                            laps[z * res + x] = Mathf.Abs((hl + hr + hd + hu - 4f * c) / (dd * dd));
+                        }
+                    Array.Sort(laps);
+                    LapScale = Mathf.Max(1e-5f, laps[Mathf.Clamp((int)(laps.Length * 0.99f), 0, laps.Length - 1)]);
+                }
+                _statsSource = src; _statsAmp = amp;
+            }
+        }
+
         /// <summary>纯函数：同一 (bx,bz,field) 永远产出相同数据，与执行顺序/线程数无关。</summary>
         public static SiTerrainBlockData Compute(int bx, int bz, SiHeightField field)
         {
+            EnsureStats();   // 必须在并行区之前（全局量程只算一次）
             var d = new SiTerrainBlockData { blockX = bx, blockZ = bz };
             d.cell = CellFor(bx, bz);
             float originX = bx * TileMeters;
@@ -140,9 +195,26 @@ namespace SiliconEarth.World
                 float hd = H(p.x, p.z - dd);
                 float hu = H(p.x, p.z + dd);
                 float lap = (hl + hr + hd + hu - 4f * p.y) / (dd * dd);
-                float ao = Mathf.Clamp01(1f + lap * 9f);
-                float curv = Mathf.Clamp01(0.5f + lap * 4f);
-                float h01 = Mathf.Clamp01((p.y + 2f) / 8f);
+                float ao, curv, h01;
+                if (HeightSource != null)
+                {
+                    // 图驱动：按全局量程归一（EnsureStats 给的 HeightMin/HeightMax/LapScale）。
+                    // l = 归一化拉普拉斯：|lap| 达到全场 p99 时 |l| = 1，只有约 1% 顶点被夹 → 通道不裁剪。
+                    // 通道约定：curv = 0.5 + 0.5·l（1=最凹 0=最凸）；ao = 1 - curv（1=不受遮蔽 0=最凹）。
+                    // 语义纠正：旧常量 ao = 1 + lap*9 是反 AO（峰顶变暗、凹处不变），这里一并改成正 AO；
+                    // 着色器侧按 ao*2 还原"平地=1、只压凹处"，见 SiliconToon_Terrain.shader。
+                    float l = Mathf.Clamp(lap / LapScale, -1f, 1f);
+                    curv = 0.5f + 0.5f * l;
+                    ao = 1f - curv;
+                    h01 = Mathf.Clamp01((p.y - HeightMin) / Mathf.Max(1e-4f, HeightMax - HeightMin));
+                }
+                else
+                {
+                    // 旧解析场路径（无图源）：没有全局统计可归一，保留旧常量（量程由 SiHeightField 决定）。
+                    ao = Mathf.Clamp01(1f + lap * 9f);
+                    curv = Mathf.Clamp01(0.5f + lap * 4f);
+                    h01 = Mathf.Clamp01((p.y + 2f) / 8f);
+                }
                 float macro = SiWorldSeed.Fbm(p.x * 0.0045f + 11.7f, p.z * 0.0045f + 5.3f,
                                               SiWorldSeed.DefaultSeed, 3);
                 cols[idx] = new Color32((byte)(ao * 255f), (byte)(h01 * 255f),

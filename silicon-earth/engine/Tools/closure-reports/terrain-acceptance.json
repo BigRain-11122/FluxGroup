@@ -1,6 +1,6 @@
 {
   "gate": "SiTerrainAcceptance",
-  "generatedAt": "2026-12-09T22:41:07+08:00",
+  "generatedAt": "2026-12-09T22:49:11+08:00",
   "unity": "2022.3.62t19",
   "graph": {"source": "json:Assets/Art/StylizedTerrain/Graphs/map01.graph.json", "nodes": 22, "seed": 1592594953, "amplitude": 1.8, "heightOut": 3, "grassOut": -1, "soilOut": 17, "rockOut": 11, "litterOut": 14},
   "items": [
@@ -20,9 +20,12 @@
     {"id": "CH-CURB", "name": "路缘通道占比", "criterion": "0.5%–10%（13m/7m 双路网环带解析值 ≈ 1.2%）且 必须派生自 RoadGrid（不得用自然噪声撒点）", "measured": "1.97% src=#14:Mul fromRoadGrid=True", "pass": true},
     {"id": "CH-OVERLAP", "name": "通道互斥", "criterion": "土×路面 均值 < 0.005 且 路缘×路面 均值 < 0.005（硬质不得互相压盖）", "measured": "soilOnRoad=0.00% curbOnRoad=0.00%", "pass": true},
     {"id": "CH-SENS", "name": "splat 由节点图驱动（灵敏度）", "criterion": "同一分辨率下阈值窗口 −0.1 → 土占比上升 > 1%", "measured": "node#16 SelectHeight p0=0.55→0.45 soil=25.00%→36.84% Δ=11.84%", "pass": true},
+    {"id": "VC-H01", "name": "顶点色高度通道 h01", "criterion": "p1–p99 跨度 ≥ 0.60（占满量程才有混合信息）", "measured": "p1=0.172549 p99=0.831373 span=0.658824 | range=[-0.728116,0.762425] lapScale=0.040494 n=17424", "pass": true},
+    {"id": "VC-AO", "name": "顶点色 AO", "criterion": "饱和像素(0 或 1) ≤ 20% 且 p1–p99 跨度 ≥ 0.40", "measured": "p1=0.172549 p99=0.843137 span=0.670588 saturated=0.25%", "pass": true},
+    {"id": "VC-CURV", "name": "顶点色曲率", "criterion": "p1–p99 跨度 ≥ 0.60", "measured": "p1=0.152941 p99=0.823529 span=0.670588", "pass": true},
     {"id": "DET-GRAPH", "name": "图求值确定性", "criterion": "并行全字段哈希 == 串行全字段哈希", "measured": "par=D7AAD8B63B4816BA ser=D7AAD8B63B4816BA", "pass": true},
-    {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=E969F2041335F034 ser=E969F2041335F034", "pass": true}
+    {"id": "DET-BLOCK", "name": "块生成确定性", "criterion": "3×3 块并行内容哈希 == 串行内容哈希", "measured": "par=DD62FDA57ECC816C ser=DD62FDA57ECC816C", "pass": true}
   ],
-  "passCount": 16, "failCount": 2,
+  "passCount": 19, "failCount": 2,
   "verdict": "FAIL"
 }
