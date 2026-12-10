@@ -52,6 +52,10 @@ Shader "SiliconToon/WaterSimple"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
+            // 2026-12-10 夜班：材质 float4 颜色属性实测进不到 shader（float 能进），
+            // 改用全局通道并在脚本里 SetGlobalColor；alpha>0.5 表示"全局已设置"。
+            float4 _SiGBase; float4 _SiGShallow; float4 _SiGHorizon; float4 _SiGFoam;
+
             CBUFFER_START(UnityPerMaterial)
                 half4 _SiShallowCol; half4 _SiBaseCol; half4 _SiHorizonCol;
                 float _HorizonDistance; half _HorizonWeight;
@@ -121,8 +125,14 @@ Shader "SiliconToon/WaterSimple"
                 float heightAtten = saturate(verticalDepth * _DepthVertical);   // _DepthExp=0 分支
                 float density = saturate(max(depthAtten, heightAtten));
 
-                float3 albedo = lerp(_SiShallowCol.rgb, _SiBaseCol.rgb, density);
-                float alpha = _SiBaseCol.a;
+                float3 cShallow = _SiGShallow.a > 0.5 ? _SiGShallow.rgb : _SiShallowCol.rgb;
+                float3 cBase    = _SiGBase.a    > 0.5 ? _SiGBase.rgb    : _SiBaseCol.rgb;
+                float  aBase    = _SiGBase.a    > 0.5 ? _SiGBase.a      : _SiBaseCol.a;
+                float3 cHorizon = _SiGHorizon.a > 0.5 ? _SiGHorizon.rgb : _SiHorizonCol.rgb;
+                float3 cFoam    = _SiGFoam.a    > 0.5 ? _SiGFoam.rgb    : _SiFoamCol.rgb;
+
+                float3 albedo = lerp(cShallow, cBase, density);
+                float alpha = aBase;
 
                 if (_DebugDepth > 0.5h && _DebugDepth < 1.5h)
                     return half4(density, saturate(vDepth / 20.0), saturate(verticalDepth), 1);
@@ -143,14 +153,14 @@ Shader "SiliconToon/WaterSimple"
                 float2 fu2 = p * _FoamScale * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed);
                 float foamTex = saturate(ValueNoise(fu1) * 0.7 + ValueNoise(fu2) * 0.55);
                 float foam = smoothstep(shore, shore + 0.35, foamTex) * _SiFoamCol.a;
-                albedo = lerp(albedo, _SiFoamCol.rgb, foam);
+                albedo = lerp(albedo, cFoam, foam);
 
                 if (_DebugDepth > 1.5h && _DebugDepth < 2.5h) return half4(albedo, 1);
                 if (_DebugDepth > 2.5h && _DebugDepth < 3.5h) return half4(foam, foam, foam, 1);
 
                 // 地平线色带
                 float hz = saturate((camDist - _HorizonDistance) / max(0.01, _HorizonDistance));
-                albedo = lerp(albedo, _SiHorizonCol.rgb, hz * _HorizonWeight);
+                albedo = lerp(albedo, cHorizon, hz * _HorizonWeight);
 
                 // 环境反射 + 对标菲涅尔
                 float3 V = normalize(toCam);
