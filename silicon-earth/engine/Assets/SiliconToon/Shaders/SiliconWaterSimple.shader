@@ -11,9 +11,9 @@ Shader "SiliconToon/WaterSimple"
 {
     Properties
     {
-        [HDR] _ShallowColor("Shallow", Color) = (0, 1, 0.98, 1)
-        [HDR] _BaseColor("Base", Color) = (0, 0.165, 0.34, 1)
-        [HDR] _HorizonColor("Horizon", Color) = (0.68, 1, 0.99, 1)
+        [HDR] _SiShallowCol("Shallow", Color) = (0, 1, 0.98, 1)
+        [HDR] _SiBaseCol("Base", Color) = (0, 0.165, 0.34, 1)
+        [HDR] _SiHorizonCol("Horizon", Color) = (0.68, 1, 0.99, 1)
         _HorizonDistance("Horizon Distance (m)", Float) = 8
         _HorizonWeight("Horizon Weight", Range(0,1)) = 0.15
         _DepthVertical("Depth Vertical (m)", Float) = 8
@@ -23,7 +23,7 @@ Shader "SiliconToon/WaterSimple"
         _ReflectionStrength("Reflection Strength", Range(0,2)) = 1
         _ReflectionFresnel("Reflection Fresnel", Float) = 6
         _ReflectionDistortion("Reflection Distortion", Range(0,1)) = 0.146
-        _FoamColor("Foam Color", Color) = (1,1,1,0.93)
+        _SiFoamCol("Foam Color", Color) = (1,1,1,0.93)
         _FoamWidth("Foam Width (m)", Float) = 0.35
         _FoamScale("Foam Tiling", Float) = 0.1
         _FoamSpeed("Foam Speed", Float) = 0.06
@@ -53,12 +53,12 @@ Shader "SiliconToon/WaterSimple"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _ShallowColor; half4 _BaseColor; half4 _HorizonColor;
+                half4 _SiShallowCol; half4 _SiBaseCol; half4 _SiHorizonCol;
                 float _HorizonDistance; half _HorizonWeight;
                 float _DepthVertical; float _DepthHorizontal;
                 half _NormalStrength; float _NormalScale;
                 half _ReflectionStrength; half _ReflectionFresnel; half _ReflectionDistortion;
-                half4 _FoamColor; float _FoamWidth; float _FoamScale; float _FoamSpeed;
+                half4 _SiFoamCol; float _FoamWidth; float _FoamScale; float _FoamSpeed;
                 half _Opacity; half _Cull; half _DebugDepth;
             CBUFFER_END
 
@@ -119,8 +119,8 @@ Shader "SiliconToon/WaterSimple"
                 float heightAtten = saturate(verticalDepth * _DepthVertical);   // _DepthExp=0 分支
                 float density = saturate(max(depthAtten, heightAtten));
 
-                float3 albedo = lerp(_ShallowColor.rgb, _BaseColor.rgb, density);
-                float alpha = _BaseColor.a;
+                float3 albedo = lerp(_SiShallowCol.rgb, _SiBaseCol.rgb, density);
+                float alpha = _SiBaseCol.a;
 
                 if (_DebugDepth > 0.5h && _DebugDepth < 1.5h)
                     return half4(density, saturate(vDepth / 20.0), saturate(verticalDepth), 1);
@@ -140,15 +140,15 @@ Shader "SiliconToon/WaterSimple"
                 float2 fu1 = p * _FoamScale + float2(t * _FoamSpeed, -t * _FoamSpeed * 0.6);
                 float2 fu2 = p * _FoamScale * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed);
                 float foamTex = saturate(ValueNoise(fu1) * 0.7 + ValueNoise(fu2) * 0.55);
-                float foam = smoothstep(shore, shore + 0.35, foamTex) * _FoamColor.a;
-                albedo = lerp(albedo, _FoamColor.rgb, foam);
+                float foam = smoothstep(shore, shore + 0.35, foamTex) * _SiFoamCol.a;
+                albedo = lerp(albedo, _SiFoamCol.rgb, foam);
 
                 if (_DebugDepth > 1.5h && _DebugDepth < 2.5h) return half4(albedo, 1);
                 if (_DebugDepth > 2.5h && _DebugDepth < 3.5h) return half4(foam, foam, foam, 1);
 
                 // 地平线色带
                 float hz = saturate((camDist - _HorizonDistance) / max(0.01, _HorizonDistance));
-                albedo = lerp(albedo, _HorizonColor.rgb, hz * _HorizonWeight);
+                albedo = lerp(albedo, _SiHorizonCol.rgb, hz * _HorizonWeight);
 
                 // 环境反射 + 对标菲涅尔
                 float3 V = normalize(toCam);

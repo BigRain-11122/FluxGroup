@@ -158,9 +158,9 @@ public static class SiWaterCompare
         m.SetFloat("_SiSurfHorizonAlpha", 0.15f);                       // _HorizonColor.a（对齐对标，不再自己拍权重）
         m.SetFloat("_SiSurfOpacity", 0.95f);
         // ==== WaterSimple 参数（逐项抄 StylizedWater2_Desktop.mat）====
-        m.SetColor("_ShallowColor", new Color(0f, 1f, 0.98f, 1f));        // _ShallowColor
-        m.SetColor("_BaseColor", new Color(0f, 0.165f, 0.34f, 1f));       // _BaseColor
-        m.SetColor("_HorizonColor", new Color(0.68f, 1f, 0.99f, 1f));     // _HorizonColor
+        m.SetColor("_SiShallowCol", new Color(0f, 1f, 0.98f, 1f));        // _ShallowColor
+        m.SetColor("_SiBaseCol", new Color(0f, 0.165f, 0.34f, 1f));       // _BaseColor
+        m.SetColor("_SiHorizonCol", new Color(0.68f, 1f, 0.99f, 1f));     // _HorizonColor
         m.SetFloat("_HorizonDistance", 8f);                                // _HorizonDistance
         m.SetFloat("_HorizonWeight", 0.15f);                               // _HorizonColor.a
         m.SetFloat("_DepthVertical", 8f);                                  // _DepthVertical
@@ -172,7 +172,7 @@ public static class SiWaterCompare
         m.SetFloat("_ReflectionStrength", reflStr);
         m.SetFloat("_ReflectionFresnel", 6f);                               // _ReflectionFresnel
         m.SetFloat("_ReflectionDistortion", 0.146f);                        // _ReflectionDistortion
-        m.SetColor("_FoamColor", new Color(1f, 1f, 1f, 0.93f));            // _FoamColor
+        m.SetColor("_SiFoamCol", new Color(1f, 1f, 1f, 0.93f));            // _FoamColor
         m.SetFloat("_FoamWidth", 0.35f);
         m.SetFloat("_FoamScale", 0.1f);                                     // _FoamTiling
         m.SetFloat("_FoamSpeed", 0.06f);                                    // _FoamSpeed
@@ -183,7 +183,7 @@ public static class SiWaterCompare
 
         EditorUtility.SetDirty(m);
         Debug.Log("[" + TAG + "] MAT-CHECK shader=" + m.shader.name
-            + " shallow=" + m.GetColor("_ShallowColor") + " base=" + m.GetColor("_BaseColor")
+            + " shallow=" + m.GetColor("_SiShallowCol") + " base=" + m.GetColor("_SiBaseCol")
             + " depthV=" + m.GetFloat("_DepthVertical") + " reflStr=" + m.GetFloat("_ReflectionStrength")
             + " dbg=" + m.GetFloat("_DebugDepth"));
         return m;
