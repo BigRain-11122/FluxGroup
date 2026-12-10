@@ -23,7 +23,7 @@ namespace SiliconEarth.Ugc.Tests
         const string SourceDir = "Assets/UGC/Samples/Packages/test-pkg-001";
         const string PrefabPath = SourceDir + "/payload.prefab";
         const string ManifestPath = SourceDir + "/manifest.json";
-        const string SampleEvidence = "silicon-earth/ugc-samples/ugc-tool-wrench-001/sandbox.txt";
+        const string SampleEvidence = "silicon-earth/world/ugc/samples/ugc-tool-wrench-001/sandbox.txt";
         const string SampleBundleDir = "Assets/UGC/Samples/Bundles/ugc/" + SampleId + "/" + SampleVersion;
         const string SampleBundlePath = SampleBundleDir + "/" + SampleId;
         const string StreamingRoot = "Assets/StreamingAssets";
@@ -428,7 +428,7 @@ namespace SiliconEarth.Ugc.Tests
         static string ManifestJson(string id, string version)
         {
             return "{\n"
-                   + "  \"api\": \"silicon-earth/ugc/1\",\n"
+                   + "  \"api\": \"silicon-earth/world/ugc/1\",\n"
                    + "  \"id\": \"" + id + "\",\n"
                    + "  \"version\": \"" + version + "\",\n"
                    + "  \"type\": \"prop\",\n"

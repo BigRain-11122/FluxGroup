@@ -15,7 +15,7 @@
 
 ## 一 现状根因与现成底座（实测）
 
-- 当前工程 `silicon-earth/ugc/tuanjie/FluxStreet`：团结 2022.3.62t15（=Unity 2022.3.62f1）+ URP 14.2.0-t1。
+- 当前工程 `silicon-earth/world/ugc/tuanjie/FluxStreet`：团结 2022.3.62t15（=Unity 2022.3.62f1）+ URP 14.2.0-t1。
 - **伪 3D 是密度上不去的根因**：`render-voxel.mjs` 把 3D 体素模型正交 56° 投影烘焙成 384px PNG，运行时 Light2D + SpriteRelight 伪光照，深度在投影步丢失。
 - **但底层已有一半**：①`voxel-models.mjs` 有真 3D 体素 `Map<"x,y,z",[r,g,b]>`（8 件 2056 体素）；②`VOXEL-ART-PIPELINE-v1.md` 有 44 色板 + 六类尺度 + 贪心合并 + 顶点 AO 工艺，P0 沙盒实测 238 draw / 75.4k 三角 / 129.8k 体素全绿；③`m-w2-clock → events.jsonl → m-w3-settle → state.json` 单写者权威链已做到逐字节确定性重放；④D18 `ugc-package.schema.json` v1.1 + 7/7 EditMode 测试已落地。
 - **不是从零开始**：要改的是「投影成图」这一环，不是重建世界。

@@ -200,7 +200,7 @@ def selftest():
         return path
 
     def pkg(pid, passed, status):
-        return {"api": "silicon-earth/ugc/1", "id": pid, "version": "1.0.0", "type": "tool", "title": "自测包",
+        return {"api": "silicon-earth/world/ugc/1", "id": pid, "version": "1.0.0", "type": "tool", "title": "自测包",
                 "author": "selftest", "entry": "Assets/UGC/Packages/%s/x.prefab" % pid, "deps": [], "affects": {},
                 "sandbox": {"passed": passed, "evidence": "selftest"}, "moderation": {"status": status}}
 

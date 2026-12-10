@@ -1,9 +1,0 @@
-﻿✅ C# script executed successfully. Result is in data.result.
-{
-  "result": "applied dusk sunDir=(-0.840, 0.242, -0.485) global=0.75 lamp=1.6 sign=1.4 saved=True\r\n  shop-repair-p60-x96.albedo sunDir=(-0.840, 0.242, -0.485, 0.000) sunCol=RGBA(1.60, 0.72, 0.32, 1.00) amb=RGBA(0.38, 0.30, 0.46, 1.00) emis=RGBA(1.40, 1.40, 1.40, 1.00)\r\n  lamp-street-p60-x96.albedo sunDir=(-0.840, 0.242, -0.485, 0.000) sunCol=RGBA(1.60, 0.72, 0.32, 1.00) amb=RGBA(0.38, 0.30, 0.46, 1.00) emis=RGBA(1.40, 1.40, 1.40, 1.00)\r\n  tree-street-p60-x96.albedo sunDir=(-0.840, 0.242, -0.485, 0.000) sunCol=RGBA(1.60, 0.72, 0.32, 1.00) amb=RGBA(0.38, 0.30, 0.46, 1.00) emis=RGBA(1.40, 1.40, 1.40, 1.00)\r\n  Ground sunDir=(-0.840, 0.242, -0.485, 0.000) sunCol=RGBA(1.60, 0.72, 0.32, 1.00) amb=RGBA(0.38, 0.30, 0.46, 1.00) emis=RGBA(1.40, 1.40, 1.40, 1.00)\r\n  shop-repair-shadow az=240 el=14 len=0.32 alpha=0.6\r\n  bloom=0.6/0.9\r\n",
-  "elapsed_ms": 749,
-  "logs": [],
-  "log_count": 0,
-  "play_mode": "stopped",
-  "mode_switched": false
-}

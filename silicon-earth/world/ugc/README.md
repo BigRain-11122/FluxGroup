@@ -5,7 +5,7 @@
 ## 这是什么
 
 UGC（用户生成内容）**内容侧**的规格与产出：艺术方向、资产规格、决策议事、测试与 `tuanjie/FluxStreet` 原型工程。
-与小写同名目录 `silicon-earth/ugc/`（**引擎侧**管线：schema / cli / gen / contracts）是分工，不是副本。
+与小写同名目录 `silicon-earth/world/ugc/`（**引擎侧**管线：schema / cli / gen / contracts）是分工，不是副本。
 
 ## 正典入口（按顺序）
 

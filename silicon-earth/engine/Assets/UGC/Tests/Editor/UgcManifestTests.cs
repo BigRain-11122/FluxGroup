@@ -31,7 +31,7 @@ namespace SiliconEarth.Ugc.Tests
         public void WrongApi_IsRejected()
         {
             UgcManifest m; string err;
-            Assert.IsFalse(UgcManifest.TryParse(SampleJson().Replace("silicon-earth/ugc/1", "other/1"), out m, out err));
+            Assert.IsFalse(UgcManifest.TryParse(SampleJson().Replace("silicon-earth/world/ugc/1", "other/1"), out m, out err));
             StringAssert.Contains("api", err);
         }
 
@@ -39,7 +39,7 @@ namespace SiliconEarth.Ugc.Tests
         public void MissingId_IsRejected()
         {
             UgcManifest m; string err;
-            Assert.IsFalse(UgcManifest.TryParse("{\"api\":\"silicon-earth/ugc/1\",\"version\":\"1.0.0\"}", out m, out err));
+            Assert.IsFalse(UgcManifest.TryParse("{\"api\":\"silicon-earth/world/ugc/1\",\"version\":\"1.0.0\"}", out m, out err));
             StringAssert.Contains("id", err);
         }
 

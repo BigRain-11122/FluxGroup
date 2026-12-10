@@ -128,7 +128,7 @@ python tools/lanes.py --check         # 车道撞车/信息新鲜度（两车道
 | 车道 | 名称 | 模块 | 跨车道的交接物 |
 |---|---|---|---|
 | A | 世界构建 | m-w1-regions / m-w2-clock / m-w3-settle / m-w4-history / m-p1-resident / m-v3-interact / m-b1-output / m-r2-translate | `world.schema.json`、`snapshot.schema.json` |
-| B | UGC | m-a1-tile / m-r1-intake（+ `silicon-earth/ugc/**` 镜像） | `ugc-package.schema.json`、块契约 |
+| B | UGC | m-a1-tile / m-r1-intake（+ `silicon-earth/world/ugc/**` 镜像） | `ugc-package.schema.json`、块契约 |
 | C | 商业化 | m-b4-billing / m-b3-archive（+ `CONTRACTS/order.schema.json`） | `order.schema.json`（账本，不写事件流） |
 | D | 表现引擎 | m-a2-bake / m-a3-scene / m-a4-engine | 只读快照（`m-f2-service` 导出） |
 | E | 平台 | m-f1-contracts / m-f2-service / m-f4-qa / m-f5-onboard | 契约与门禁脚本 |

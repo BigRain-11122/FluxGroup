@@ -30,7 +30,7 @@ namespace SiliconEarth.Ugc
         [Serializable] public sealed class Sandbox { public bool passed; public string evidence; }
         [Serializable] public sealed class Moderation { public string status; public string note; }
 
-        public const string ApiConst = "silicon-earth/ugc/1";
+        public const string ApiConst = "silicon-earth/world/ugc/1";
         public static readonly string[] Types = { "tool", "prop", "sign", "scene-kit", "character-kit", "institution" };
         public static readonly string[] ModerationStates = { "pending", "approved", "rejected" };
         static readonly Regex IdPattern = new Regex("^[a-z0-9][a-z0-9-]{2,47}$");

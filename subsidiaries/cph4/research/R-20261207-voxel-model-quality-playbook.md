@@ -72,7 +72,7 @@
 
 ## 6. 证据来源
 
-- 本地正典：`silicon-earth/ugc/upstream/research-silicon-city/VOXEL-ART-PIPELINE-v1.md`、`VOXEL-ART-GROUP-REVIEW-20261130.md`
+- 本地正典：`silicon-earth/world/ugc/upstream/research-silicon-city/VOXEL-ART-PIPELINE-v1.md`、`VOXEL-ART-GROUP-REVIEW-20261130.md`
 - MagicaVoxel 官方/规范：`D:\FluxGroup-store\magica-voxel-spec-notes.md`、`D:\FluxGroup-store\magica-source\voxel-model\MagicaVoxel-file-format-vox*.txt`
 - 作品拆解：`D:\FluxGroup-store\ephtracy-shots\`（sample0–7 / MagicaCSG / Aerialod）
 - Froxel 实测：`D:\FluxGroup-store\magica-source\Froxel\`

@@ -1,9 +1,0 @@
-﻿✅ C# script executed successfully. Result is in data.result.
-{
-  "result": "scene=FluxStreet path=Assets/Scenes/FluxStreet.unity\r\ntextures: normal/ao/emissive=Default,linear,uncompressed,clamp; mask=Sprite 96\r\nmaterials: shop=shop-repair-p60-x96.relight lamp=lamp-street-p60-x96.relight tree=tree-street-p60-x96.relight AO=0.6\r\n  shop-repair-p60-x96.relight main=True nrm=True ao=True emi=True\r\n  lamp-street-p60-x96.relight main=True nrm=True ao=True emi=True\r\n  tree-street-p60-x96.relight main=True nrm=True ao=True emi=True\r\nground relit: ground.relight\r\nLight2D fields: m_BlendStyleIndex=0; m_NormalMapDistance=3; m_NormalMapQuality; m_UseNormalMap; m_PointLightInnerAngle=360; m_PointLightOuterAngle=360; m_PointLightInnerRadius=0; m_PointLightOuterRadius=1; m_ShapeLightParametricAngleOffset=0; m_ShapeLightParametricRadius=1; \r\nLamp Light pos=(5.18, -1.49, 0.00) eul=(90.00, 0.00, 0.00) outer=6 inner=2.5 blend=1 nmq=1 nmd=3 mesh=v9 layers=1\r\nSign Light pos=(1.50, 4.00, -0.20) eul=(0.00, 0.00, 0.00) outer=3.5 inner=1.2 blend=1 nmq=1 nmd=3 mesh=v9 layers=1\r\nGlobal Light blend=0 (Multiply)\r\nblend styles: [0]Multiply=1 [1]Additive=0 [2]Multiply with Mask=1 [3]Additive with Mask=0 \r\nshadow: sprite=shop-repair-p60-x96.mask order=1 baseY=-3.383 size=(12,12)\r\npost profile rebuilt: subassets=4 components=3 (Bloom 0.6/0.95, ColorAdjustments, Vignette 0.3)\r\nFluxTimeOfDay on 'TimeOfDay': relit=4 shadow=1 preset=dusk sunDir=(-0.840, 0.242, -0.485)\r\nscene saved=True -> Assets/Scenes/FluxStreet.unity\r\n",
-  "elapsed_ms": 4751,
-  "logs": [],
-  "log_count": 0,
-  "play_mode": "stopped",
-  "mode_switched": false
-}
