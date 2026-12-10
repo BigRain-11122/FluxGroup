@@ -1,7 +1,15 @@
 {
-  "version": "1.0",
-  "updated": "2026-12-09",
+  "version": "1.1",
+  "updated": "2026-12-10",
   "authority": "subsidiaries/cph4/fleet/GIT-GOVERNANCE-v1.md",
+  "engine": {
+    "path": "silicon-earth/engine",
+    "independent_repo": false,
+    "tracked_by": "main",
+    "single_instance": true,
+    "holder": "bm-c",
+    "note": "2026-12-10 裁定（ADR-20261210 ADR-1）：engine 属主仓子目录，不建独立仓、不得出现 .git；团结编辑器物理单实例。"
+  },
   "repos": [
     {
       "id": "main",
@@ -81,7 +89,8 @@
         "bm-d",
         "bm-m-1"
       ],
-      "archived": false
+      "archived": false,
+      "note": "写者 bm-b 处于 PAUSED-BY-CEO：该仓当前无人可推，恢复需 CEO 放行。"
     },
     {
       "id": "biggame",
@@ -107,7 +116,7 @@
       "writers": [],
       "readonly": [],
       "archived": true,
-      "note": "旧 8 小游戏 monorepo，已归档"
+      "note": "原 48 小游戏 monorepo，已归档。"
     },
     {
       "id": "bigmoney-data",
@@ -117,23 +126,17 @@
       "writers": [],
       "readonly": [],
       "archived": true,
-      "note": "旧数据通道，已归档"
+      "note": "旧数据通道，已归档。"
     },
     {
       "id": "siliconverse",
       "path": null,
       "remote": "git@github.com:BigRain-11122/SILICONVERSE.git",
       "branch": "main",
-      "writers": [
-        "bm-c"
-      ],
-      "readonly": [
-        "bm-a",
-        "bm-b",
-        "bm-d"
-      ],
-      "archived": false,
-      "note": "引擎独立仓，本机不驻留；主仓 silicon-earth/engine 是其工作副本面"
+      "writers": [],
+      "readonly": [],
+      "archived": true,
+      "note": "2026-12-10 归档：engine 已裁定为主仓子目录（ADR-1），该仓不再在役，保留只读。"
     }
   ],
   "nested_ignored": [
@@ -175,6 +178,18 @@
       "release"
     ]
   },
+  "forbidden_in_git": [
+    "*.mp4",
+    "*.mov",
+    "*.wav",
+    "*.mp3",
+    "*.m4a",
+    "git.exe",
+    "silicon-earth/engine/Assets/_External/**",
+    "silicon-earth/engine/Library/**",
+    "silicon-earth/engine/Temp/**",
+    "silicon-earth/engine/Logs/**"
+  ],
   "single_instance": [
     {
       "resource": "团结编辑器",
@@ -195,6 +210,7 @@
     "silicon-earth/tools/slices.py --check",
     "silicon-earth/tools/plan_check.py",
     "silicon-earth/tools/world_health.py --check",
+    "silicon-earth/tools/engine_state_check.py --check",
     "subsidiaries/cph4/tools/fleet/arch_check.py --check",
     "subsidiaries/cph4/tools/fleet/doc_map.py --check",
     "subsidiaries/cph4/tools/fleet/subsidiary_dirs.py",

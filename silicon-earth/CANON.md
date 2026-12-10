@@ -38,7 +38,11 @@
 
 ## 六、当前状态（截至 2026-12-09）
 
-engine 1975 件由主仓跟踪（无独立 .git）；`Art/CharacterPipeline/Hero_Toon.prefab` 与 191 个材质引用了被 gitignore 的 POLYGON/Cozy 资产（新机 clone 会丢引用）；UGC 契约齐全但 `StreamingAssets` 零个包，`world/ugc` 1498 件素材到不了屏幕。详见 `subsidiaries/cph4/fleet/REVIEW-20261209-SILICON-EARTH.md`。
+engine 1975 件由主仓跟踪（无独立 .git）——**2026-12-10 已定性为主仓子目录**（`subsidiaries/cph4/docs/decisions/ADR-20261210-P0-TRIAGE.md` ADR-1），不得再出现 `.git`，机检 `silicon-earth/tools/engine_state_check.py`。
+
+**新发现（2026-12-10 实测，比原报告更硬）**：`engine/Assets` 下 912 个 tracked `.meta` 全部是团结 1.11 的 60 字加密 GUID，而 432 个 tracked YAML 的 3608 处引用**全是 hex32**，两套格式零交集——所以「191 材质 + 1 prefab + 2 场景引用外部资产」这条 P0 的静态依据不成立：静态扫描分不清「资产在忽略区」与「格式不同」。真判据只剩编辑器 Reimport 回执（`engine/Logs/import-check-*.log`）；`stub_external_refs.py` 在 `--apply` 前强制 `--force`，不许盲改。
+
+UGC 契约齐全但 `StreamingAssets` 无包；`world/ugc` 1498 件素材的产线工具链见 `silicon-earth/docs/UGC-PIPELINE-v1.md`。问题全表见 `subsidiaries/cph4/fleet/REVIEW-20261209-SILICON-EARTH.md`。
 
 ## 七、禁做
 
@@ -49,9 +53,10 @@ engine 1975 件由主仓跟踪（无独立 .git）；`Art/CharacterPipeline/Hero
 
 ## 八、下一步
 
-1. 焊死 UGC 产线：prefab 源 → AssetBundle → `StreamingAssets/ugc/<id>/<version>/` → 回执
-2. 让新机 clone 能编译：把 Cozy Runtime 与 POLYGON 的"进构建子集"移出忽略区
-3. 给 engine 定性：独立仓 or 主仓子目录，二选一写进正典
+1. ~~给 engine 定性~~ → **已裁定：主仓子目录**（ADR-1，2026-12-10）
+2. ~~vendor 入库~~ → **已裁定：付费资产零入库、Cozy 适配层移入 `Assets/_External` 可选区**（ADR-2）
+3. 跑一次编辑器 Reimport 取回执，用它判定 GUID 格式不一致是否真丢引用（唯一真判据）
+4. UGC 产线实跑首包：`world/ugc` → manifest → AssetBundle → `StreamingAssets/ugc/<id>/<version>/` + `receipt.json`
 
 ## 九、开工三步
 

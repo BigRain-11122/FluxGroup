@@ -480,3 +480,20 @@ silicon-earth/engine/Assets/Art/StylizedTerrain/Generated/Blocks/Map_Mesh.asset.
 
 # 2026-12-09 大件退出 git：人脸模型（37MB）留本机，工具按路径读取
 subsidiaries/cph4/tools/models/
+
+# === 2026-12-10 入库卫生（ADR-20261210 ADR-2/ADR-3；CEO「干净」令）===
+# 判据：媒体成品/音源一律不入库（绝对路径交付）；工具仓里的二进制不入库；付费资产零入库。
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+subsidiaries/cph4/tools/gitsilent/git.exe
+silicon-earth/engine/Tools/MK_Toon_ReadMe.pdf
+silicon-earth/engine/Assets/_External.meta
+# 12-02 那条 subsidiaries/media/ 会连 cangku 台账一起吞（整条线 0 件入库的复因）——此处用后置否定纠正
+!subsidiaries/media/README.md
+!subsidiaries/media/cangku/**
+# 另一会话的临时 worktree（uid 同 main，属scratch，不入库）
+/_wt-fleet-design/
+

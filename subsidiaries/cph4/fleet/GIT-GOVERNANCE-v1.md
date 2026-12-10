@@ -18,7 +18,8 @@
 | 6 | BigGame | `subsidiaries\gaming\work\GimmeAll` | `BigRain-11122/BigGame` | main | 游戏线（吸嘟嘟车机 Unity 工程） |
 | — | MiniGame | — | `BigRain-11122/MiniGame` | master | **已归档**（旧 8 小游戏 monorepo，2.7 GB） |
 | — | BigMoney-data | — | `BigRain-11122/BigMoney-data` | main | **已归档**（旧数据通道） |
-| — | SILICONVERSE | 本机不驻留 | `BigRain-11122/SILICONVERSE` | main | 引擎独立仓（归传家宝，主仓 `silicon-earth/engine` 是它的工作副本面） |
+| — | SILICONVERSE | 本机不驻留 | `BigRain-11122/SILICONVERSE` | main | **已归档（2026-12-10）**：engine 裁定为主仓子目录（ADR-20261210 ADR-1），只读保留 |
+| — | engine（非仓） | `silicon-earth/engine` | — | — | 主仓跟踪 1975 件、无 `.git`；团结编辑器物理单实例（持有者 bm-c）；机检 `engine_state_check.py` |
 
 **铁律 1（主仓不看子仓）**：5 个子仓路径在 `.gitignore` 里整条忽略，主仓 `git ls-files` 对它们必须是 **0 件**。
 **铁律 2（子仓路径写死）**：上表本地路径不许改——几十个脚本里有绝对路径，改名等于全机队断链。

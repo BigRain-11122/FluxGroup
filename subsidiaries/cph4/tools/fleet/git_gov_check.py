@@ -83,10 +83,20 @@ def check(root, spec):
             errs.append("主仓在跟踪子仓文件：%s（%d 件）" % (rel, n))
     # 根结构闸（CEO 2026-12-09 令：根下只许两条线）：白名单外多一项即报错，
     # 让「整洁」变成机检而不是自觉。隐藏项（.codely-cli 等）不参与判定。
+    # 根结构白名单：linked worktree 是同一仓的合法工作面（git worktree list 注册过），
+    # 不算"根下多出"；否则并行会话开一个 worktree 就天天判红（2026-12-10 实测 _wt-fleet-design）。
+    worktrees = set()
+    rc_wt, wt = git(root, "worktree", "list", "--porcelain")
+    if rc_wt == 0:
+        for line in wt.splitlines():
+            if line.startswith("worktree "):
+                p = os.path.normcase(os.path.abspath(line[len("worktree "):]))
+                if os.path.dirname(p) == os.path.normcase(os.path.abspath(root)):
+                    worktrees.add(os.path.basename(p))
     allowed = set(spec.get("root_allow") or [])
     if allowed:
         for e in sorted(os.listdir(root)):
-            if e.startswith("."):
+            if e.startswith(".") or e in worktrees:
                 continue
             if e not in allowed:
                 errs.append("根下多出：%s（只许 %s）" % (e, " / ".join(sorted(allowed))))
