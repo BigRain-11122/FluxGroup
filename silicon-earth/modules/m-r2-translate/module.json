@@ -25,8 +25,11 @@
     "modules/m-r2-translate/module.json"
   ],
   "reads": [
-    "modules/m-r1-intake/data/raw.jsonl"
+    "?modules/m-r1-intake/data/raw.jsonl"
   ],
   "layer": "L3",
-  "layer_name": "内容生产"
+  "layer_name": "内容生产",
+  "reads_notes": {
+    "?modules/m-r1-intake/data/raw.jsonl": "r1-intake 目前 status=empty，raw.jsonl 属运行时产出；补齐前本模块只能空跑"
+  }
 }

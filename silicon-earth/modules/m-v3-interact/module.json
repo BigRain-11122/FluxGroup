@@ -34,8 +34,11 @@
     "modules/m-w1-regions/data/regions.json",
     "modules/m-w2-clock/data/events.jsonl",
     "modules/m-w3-settle/data/state.json",
-    "modules/m-b4-billing/data/ledger-state.json"
+    "?modules/m-b4-billing/data/ledger-state.json"
   ],
   "layer": "L2",
-  "layer_name": "居民与交互"
+  "layer_name": "居民与交互",
+  "reads_notes": {
+    "?modules/m-b4-billing/data/ledger-state.json": "ledger-state.json 由 billing.py 运行时生成（gitignored），非入库件"
+  }
 }

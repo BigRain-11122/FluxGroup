@@ -55,7 +55,8 @@ def check(doc, mac, root):
             errs.append("%s: 路径不存在 %s" % (eid, path))
     owner = {}
     for m in mac.get("machines") or []:
-        for mid in m.get("modules") or []:
+        # 2026-12-10：MACHINES 的 modules 改名 can_take_modules（能力面）；两字段都认
+        for mid in (m.get("can_take_modules") or m.get("modules") or []):
             owner.setdefault(mid, []).append(m.get("id"))
     if os.path.isdir(MOD):
         on_disk = {d for d in os.listdir(MOD) if os.path.isfile(os.path.join(MOD, d, "module.json"))}

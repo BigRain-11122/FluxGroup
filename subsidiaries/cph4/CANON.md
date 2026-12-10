@@ -50,7 +50,7 @@
 
 ## 八、下一步
 
-1. 把 canon_check 接进 pre-commit（本轮已建，待接电）
+1. 把 canon_check 接进 pre-commit（已接电，2026-12-09）
 2. 补 compute/domain 的登记与 README
 3. 把 writers 做成机检（pre-push 校验推送者）
 

@@ -23,7 +23,7 @@
 
 ## 三、我读谁的
 
-- `modules/m-r1-intake/data/raw.jsonl`
+- `?modules/m-r1-intake/data/raw.jsonl`
 
 ## 四、产出与验收
 

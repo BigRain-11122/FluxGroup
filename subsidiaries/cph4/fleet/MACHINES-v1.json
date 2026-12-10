@@ -27,7 +27,8 @@
       "locks": [
         "无独立锁；engine 需排队"
       ],
-      "modules": [
+      "node": "bm-a",
+      "can_take_modules": [
         "m-p1-resident",
         "m-w3-settle",
         "m-f5-onboard",
@@ -53,7 +54,8 @@
         "engine 单实例锁（唯一持有者）",
         "GPU 单卡"
       ],
-      "modules": [
+      "node": "bm-c",
+      "can_take_modules": [
         "m-a2-bake",
         "m-a3-scene",
         "m-a4-engine",
@@ -76,7 +78,8 @@
       "locks": [
         "无（8G 显存，仅轻量）"
       ],
-      "modules": [
+      "node": "bm-b",
+      "can_take_modules": [
         "m-w1-regions",
         "m-w2-clock",
         "m-w4-history"
@@ -100,7 +103,8 @@
       "locks": [
         "合并串行（唯一合并者）"
       ],
-      "modules": [
+      "node": "bm-m-1",
+      "can_take_modules": [
         "m-f1-contracts",
         "m-f2-service",
         "m-f4-qa",
@@ -124,11 +128,13 @@
       "locks": [
         "模型驻留（GPU 显存）"
       ],
-      "modules": [
+      "node": "bm-d",
+      "can_take_modules": [
         "m-r2-translate",
         "m-r1-intake",
         "m-b3-archive"
       ]
     }
-  ]
+  ],
+  "note_modules_semantics": "can_take_modules = 能力面（这台机能不能做这类模块）；当前派单以 silicon-earth/PLAN.json 的 machine 字段为唯一真源。两者语义不同，不比对。"
 }

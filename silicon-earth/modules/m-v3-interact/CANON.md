@@ -32,7 +32,7 @@
 - `modules/m-w1-regions/data/regions.json`
 - `modules/m-w2-clock/data/events.jsonl`
 - `modules/m-w3-settle/data/state.json`
-- `modules/m-b4-billing/data/ledger-state.json`
+- `?modules/m-b4-billing/data/ledger-state.json`
 
 ## 四、产出与验收
 

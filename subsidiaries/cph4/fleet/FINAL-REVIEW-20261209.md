@@ -13,7 +13,7 @@
 | 2 | BigCompute | 113 MB | main | 11-17 | **0/0** | 0 | GO-WITH-DEBT（11-17 后再无推进） |
 | 3 | BigDomain | 89 MB | main | 11-29 | **0/0** | 0 | GO |
 | 4 | Biglife | 250 MB | main | 12-10 | **0/0** | 29 | GO-WITH-DEBT（29 件在飞） |
-| 5 | BigMoney | 1.11 GB | main | 12-10 | **0/0** | 0 | GO-WITH-DEBT（写者 PAUSED） |
+| 5 | BigMoney | **1.09 GB** | main | 12-10 | 原报 0/0 是**假绿**（追踪引用过期）；实为本地落后 **87** 提交 → 已 `merge --ff-only` 到 `e66a8a2d`，现 0/0 | 0 | **GO-WITH-DEBT**（写者 PAUSED；**600 条远端分支**） |
 | 6 | BigGame | 1.52 GB | main | 12-10 | **0/0**（本次补推 4 提交） | 248 | GO-WITH-DEBT（248 件在飞） |
 | — | SILICONVERSE | 350 MB | main | 12-08 | 已归档 | — | 归档，不参评 |
 
@@ -79,3 +79,41 @@
 - 编辑器内表现：只做静态与 GUID 比对，未开引擎、未构建、未跑测试。
 - 第三方许可：`_External/SOURCES.md` 中 GUI/Shader/VFX/Water/MK-Toon 五项仍待补。
 - 其余 4 台机器的接电状态：只在本机实测。
+
+---
+
+## 七、两路独立终审并入（2026-12-10 实测）
+
+### 7.1 云端终审（关键数字）
+
+| 发现 | 实测 | 影响 |
+|---|---|---|
+| **BigMoney 假绿** | 本地 `8890139f` / 云端 `e66a8a2d`，落后 **87** 提交；`git rev-parse origin/main` 停在旧值，`status` 报 0/0 | 已在本次 `merge --ff-only` 修正并复核 0/0 |
+| 7 仓**全部无分支保护** | 4 公开仓 `404 Branch not protected`；BigGame/SILICONVERSE `403 Upgrade to GitHub Pro`（免费账号私有仓无法开保护） | main 可被强推，红线只能靠人 |
+| 2 仓超 1 GB | BigGame **1483 MB**、BigMoney **1086 MB**；7 仓合计 3.70 GB；归档 SILICONVERSE 342 MB 仍占配额 | 逼近 GitHub 建议上限 |
+| BigMoney 分支爆炸 | **600 条远端分支**（machine/* 590 + transfer/* 8 + main） | 每次 fetch 极慢（本次实测） |
+| 不该入库的件 | 主仓：`ARCHIVE-LEDGER.jsonl` 19.3 MB、`INTAKE-PENDING.jsonl` 5.7 MB、`MK_Toon_ReadMe.pdf` 6.4 MB、15 个 `.mp4`、784 `.png`、1 个 6 KB **git.exe**；BigGame：152 `.wav`、`Temp/` 15、`Logs/` 9 | 体积与红线 |
+| 云端树 | FluxGroup 根 = `silicon-earth` + `subsidiaries` + `.codely-cli` + 9 根文件，旧顶层目录**已清零** | ✓ 结构已落云 |
+
+### 7.2 正典体系终审（关键发现）
+
+| 发现 | 证据 | 处置 |
+|---|---|---|
+| **机器口径 14/19 冲突** | `MACHINES-v1.json` 给 5 台各派模块；`PLAN.json` 把 19 个全派公司生产力机，另 4 台 available=false | 语义分离：MACHINES 的 `modules` 改名 `can_take_modules`（能力面），并给 5 台加 `node` crosswalk（bm-a/b/c/d/m-1）；派单真源=PLAN.json |
+| **canon_check 有个洞**（我自己的） | 根目录被算成 `silicon-earth/`，导致**六本子公司条线正典从未被检查** | 已修：根改仓库级；新增判据「`reads` 必须实存」；selftest 加两条负控 |
+| 新判据立刻抓到 2 条真缺口 | `m-r2-translate` 读 `m-r1-intake/data/raw.jsonl`（该目录为空）、`m-v3-interact` 读 `m-b4-billing/data/ledger-state.json`（运行时才生成） | 约定 `?` 前缀 = 运行时依赖，显式标注并写入 `reads_notes`，不让闸静默变绿 |
+| 契约版本面不全 | world 1.6 ✓ / module 1.1 ✓ / **ugc 无机器可读 version**（只在 title 写 v1.1）；11 份契约里 **6 份零模块引用** | ugc 已补 `"version":"1.1"`；零引用契约单列待归属 |
+| 模块正典 4 本抽样各有硬伤 | `m-f1-contracts` 只列 2 份契约（实有 11）；`m-w2-clock` 产出名张冠李戴、两个活文件不在写集；`m-a4-engine` verify 命令混中文、engine 版本 t19 与 PLAN 的 t17 冲突；`m-b1-output` 产出无文件名、`out/` 不存在 | 已登记为待修项（见 §四 增补） |
+
+### 7.3 裁定更新
+
+- 云端：**BigMoney 由「假绿的 0/0」改为「已拉齐 0/0，但有 600 分支与 1 GB 体积债」**；7 仓无保护是终版前必须写明的已知风险。
+- 正典体系：**GO-WITH-DEBT** —— 结构与防漂移闸成立，但模块契约的「产出/写集」与真实文件仍有 4 处不一致（抽样 4/19 命中）。
+- 结论不变：**结构可定版，引擎与内容产线留 v1.1**。
+
+### 7.4 §四 清单增补（本轮新增 4 条）
+
+9. **BigMoney 分支清理**：删已合并的 `machine/*` 590 条与 `transfer/*` 8 条，只留 main（需 CEO 点头，属共享状态）。
+10. **入库卫生**：`git.exe`(6 KB)、15 个 `.mp4`、152 个 `.wav`、`Temp/`、`Logs/`、19.3 MB `ARCHIVE-LEDGER.jsonl` 移出或 LFS；`.gitattributes` 加禁止规则。
+11. **分支保护**：4 个公开仓开 main 保护（禁强推 + 要求 PR）；两个私有仓需 GitHub Pro 或把「可强推」写入风险台账。
+12. **模块契约补齐**（4 处）：`m-f1-contracts` 契约列全 11 份；`m-w2-clock` 写集补 `faction-trace.jsonl`/`intent-conversions.jsonl`；`m-a4-engine` verify 纯命令化 + 版本对齐 t19；`m-b1-output` 产出定文件名并实现 `--out`。
