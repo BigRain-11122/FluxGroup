@@ -29,6 +29,7 @@ Shader "SiliconToon/WaterSimple"
         _FoamSpeed("Foam Speed", Float) = 0.06
         _Opacity("Opacity", Range(0,1)) = 0.95
         _EdgeFade("Edge Fade (m)", Float) = 18.7
+        _EdgeFadeUV("Edge Fade (UV)", Range(0.001,0.5)) = 0.06
         _DebugDepth("Debug Depth", Float) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
     }
@@ -65,10 +66,10 @@ Shader "SiliconToon/WaterSimple"
                 half _NormalStrength; float _NormalScale;
                 half _ReflectionStrength; half _ReflectionFresnel; half _ReflectionDistortion;
                 half4 _SiFoamCol; float _FoamWidth; float _FoamScale; float _FoamSpeed;
-                half _Opacity; half _Cull; half _DebugDepth; float _EdgeFade;
+                half _Opacity; half _Cull; half _DebugDepth; float _EdgeFade; half _EdgeFadeUV;
             CBUFFER_END
 
-            struct Attributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
@@ -103,7 +104,7 @@ Shader "SiliconToon/WaterSimple"
                 o.screenPos = ComputeScreenPos(o.positionCS);
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
                 o.normalWS = float3(0,1,0);
-                o.meshUV = v.positionOS.xz;   // 自定义水面网格是 XZ 平面坐标，用它算到边界距离
+                o.meshUV = v.uv;
                 return o;
             }
 
@@ -187,10 +188,9 @@ Shader "SiliconToon/WaterSimple"
 
                 col = MixFog(col, i.fogFactor * 0.35);
                 // W5 边缘淡出（对标 _EdgeFade 18.7m）：网格是 44m 见方的水面，到边距离 < fade 时淡出
-                float2 half2D = abs(i.meshUV);
-                float edgeDist = min(_WaterSize.x * 0.5 - half2D.x, _WaterSize.y * 0.5 - half2D.y);
-                float edge = (_WaterSize.x < 0.01 || _WaterSize.y < 0.01)
-                           ? 1.0 : saturate(edgeDist / max(0.01, _EdgeFade));
+                float2 u = saturate(i.meshUV);
+                float edgeDist01 = min(min(u.x, u.y), min(1.0 - u.x, 1.0 - u.y));
+                float edge = saturate(edgeDist01 / max(0.001, _EdgeFadeUV));
                 return half4(col, lerp(alpha, 1.0, foam) * edge);
             }
 
@@ -208,9 +208,9 @@ Shader "SiliconToon/WaterSimple"
             #pragma vertex DepthVert
             #pragma fragment DepthFrag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            struct A { float4 positionOS : POSITION; };
-            struct V { float4 positionCS : SV_POSITION; };
-            V DepthVert(A v) { V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }
+            struct A { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
+            struct V { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
+            V DepthVert(A v) { V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); o.uv = v.uv; return o; }
             half DepthFrag(V i) : SV_Target { return 0; }
             ENDHLSL
         }
