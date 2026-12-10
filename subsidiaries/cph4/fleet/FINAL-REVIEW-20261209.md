@@ -139,10 +139,19 @@
 
 ### 8.3 编辑器实跑回执（唯一真判据，首次取得）
 
-- 命令：`Tuanjie.exe -batchmode -quit -projectPath silicon-earth/engine -logFile .../import-check-20261210.log`（t19，206 秒）
-- 结果：**`error CS` 0 条 · Tundra build success 1 条 · Missing 0 条 · `Exiting batchmode successfully` rc=0**
-- 限制：这次是普通批处理（Library 已有缓存），**不是 Reimport All**；「GUID 是否真丢引用」仍需一次完整 Reimport 才能定论。
-- 顺带：编辑器自动生成了 `UgcBundleBuilder.cs.meta` 与 `Assets/_External.meta`（后者按本机本地层忽略）。
+- 主树批处理（t19，206 秒）：`error CS` 0 条 · Tundra success · rc=0 —— **但这条不能证明 clone 能编**：主树有 Library 缓存，且归档/外部件都在盘上。
+- **8.3.1 干净检出冷启动（唯一真判据，2026-12-10 补做）**：用 `git worktree` 检出 HEAD（只含 tracked 文件、无 Library）跑同一编辑器：
+
+| 轮次 | 检出 | error CS | Missing Prefab Variant | rc |
+|---|---|---|---|---|
+| 冷启动 #1（`00f503d`） | worktree，无 Library | **39** | 1（`Hero_Toon`） | 1 |
+| 冷启动 #2（`e6b41e4`） | 全新 worktree，无 Library | **0** | **0** | **0** |
+
+- 两个真因与处置：
+  1. `Assets/Editor/VoxelForgeCompileProbe.cs` 引用 `Assets/_Archive/VoxelForge`（被 gitignore）→ clone 必 CS0103×36。探针移入 `_Archive/VoxelForge/Editor` 并出跟踪。
+  2. `Assets/Art/CharacterPipeline/Hero_Toon.prefab` 是 Prefab Variant，父预制体只在 `_External`（POLYGON AD-011，整包 262.7MB）→ 变体缺父。只入库父预制体本体（1.8MB，保留原 GUID）到 `Assets/Art/CharacterPipeline/Base/`。
+- 隐性坑：**`Assets/_Archive` 被 gitignore 但仍参与编译**——本地绿、clone 红，属本仓一类结构性问题。
+- 固化：`silicon-earth/tools/clone_compile_check.ps1`（临时 worktree → 删 Library → 冷启动 → 抓 error CS / Missing Prefab → 写 receipt，rc=0 才算过）。
 
 ### 8.4 闸与入库卫生
 
@@ -166,4 +175,6 @@
 
 ### 8.7 裁定更新
 
-硅基宇宙由 **NO-GO** 调整为 **GO-WITH-DEBT**：①engine 定性 ②vendor 许可风险 两条 P0 已闭环；③降级为「待 Reimport All 判定」；④产线可用但无素材。v1.1 解锁条件收窄为：**Reimport All 回执 + UGC 首包**。
+硅基宇宙由 **NO-GO** 调整为 **GO-WITH-DEBT**：①engine 定性闭环；②vendor 边界闭环（可入库暂存 / 出货面机检）；③**干净 clone 冷启动 0 error CS、0 Missing Prefab 已实测**（`e6b41e4`）；④UGC 产线可用但无素材。
+
+v1.1 剩余解锁条件收窄为：**UGC 首包 + 一次 Reimport All 的美术引用抽查（GUID 格式混用是否真丢引用）**。
