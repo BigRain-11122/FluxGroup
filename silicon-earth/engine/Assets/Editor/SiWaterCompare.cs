@@ -119,7 +119,7 @@ public static class SiWaterCompare
         string suffix = Environment.GetEnvironmentVariable("SI_WATER_BARE") == "1" ? "_bare" : "";
         bool ok = Shot(DST_SW2, OUT + "/compare_sw2" + suffix + ".png", false)
                && Shot(DST_SI, OUT + "/compare_si" + suffix + ".png", true);
-        ShotEdge(DST_SI, OUT + "/compare_edge" + suffix + ".png", mat);
+        Shot(DST_SI, OUT + "/compare_edge" + suffix + ".png", false, true);
         Debug.Log("[" + TAG + "] SUMMARY " + (ok ? "PASS" : "FAIL"));
         return ok;
     }
@@ -203,40 +203,7 @@ public static class SiWaterCompare
         return m;
     }
 
-    // 边缘机位（W5 验收）：把相机拉到水面外侧，让网格边界进画面
-    static bool ShotEdge(string scenePath, string png, Material mat)
-    {
-        EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-        if (Environment.GetEnvironmentVariable("SI_WATER_BARE") == "1")
-        {
-            foreach (var v in UnityEngine.Object.FindObjectsOfType<Volume>(true)) v.enabled = false;
-            RenderSettings.fog = false;
-        }
-        Renderer water = null;
-        foreach (var r in UnityEngine.Object.FindObjectsOfType<Renderer>(true))
-            if (r.sharedMaterial == mat) { water = r; break; }
-        if (water == null) { Debug.LogError("[" + TAG + "] 找不到水面渲染器"); return false; }
-        var b = water.bounds;
-        var cam = Camera.main != null ? Camera.main : UnityEngine.Object.FindObjectsOfType<Camera>(true)[0];
-        Vector3 pos = b.center + new Vector3(b.extents.x * 1.35f, b.extents.y + 14f, -b.extents.z * 1.35f);
-        cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation((b.center - pos).normalized, Vector3.up));
-        cam.fieldOfView = 55f;
-        cam.clearFlags = CameraClearFlags.Skybox;
-        const int W = 1280, H = 720;
-        var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
-        cam.targetTexture = rt; cam.aspect = (float)W / H; cam.Render();
-        RenderTexture.active = rt;
-        var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
-        tex.ReadPixels(new Rect(0, 0, W, H), 0, 0); tex.Apply();
-        RenderTexture.active = null; cam.targetTexture = null;
-        File.WriteAllBytes(Path.Combine(Directory.GetCurrentDirectory(), png), tex.EncodeToPNG());
-        UnityEngine.Object.DestroyImmediate(tex); UnityEngine.Object.DestroyImmediate(rt);
-        Debug.Log("[" + TAG + "] edge shot bounds=" + b.size.x.ToString("F0") + "x" + b.size.z.ToString("F0") + " -> " + png);
-        return true;
-    }
-
-    static bool Shot(string scenePath, string png, bool withReflection)
+    static bool Shot(string scenePath, string png, bool withReflection, bool edgeView = false)
     {
         EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -256,6 +223,19 @@ public static class SiWaterCompare
             if (cams.Length > 0) cam = cams[0];
         }
         if (cam == null) { Debug.LogError("[" + TAG + "] 场景无相机：" + scenePath); return false; }
+
+        if (edgeView)
+        {
+            Renderer water = null;
+            foreach (var rr in UnityEngine.Object.FindObjectsOfType<Renderer>(true))
+                if (rr.gameObject.layer == 4) { water = rr; break; }
+            if (water == null) { Debug.LogError("[" + TAG + "] 边缘机位：layer 4 上找不到水面"); return false; }
+            var b = water.bounds;
+            Vector3 pos = b.center + new Vector3(b.extents.x * 1.25f, b.extents.y + 12f, -b.extents.z * 1.25f);
+            cam.transform.SetPositionAndRotation(pos, Quaternion.LookRotation((b.center - pos).normalized, Vector3.up));
+            cam.fieldOfView = 55f;
+            Debug.Log("[" + TAG + "] EDGE bounds=" + b.size.x.ToString("F0") + "x" + b.size.z.ToString("F0") + " camAt=" + pos);
+        }
 
         const int W = 1280, H = 720;
         var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
