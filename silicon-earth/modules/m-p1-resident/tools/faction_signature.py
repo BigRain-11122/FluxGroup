@@ -103,7 +103,10 @@ def build_report(real, sig, day, before=None):
     weakest = min(FACTIONS, key=lambda f: (sig[f][0], FACTIONS.index(f)))
     lines.append("最弱势力：**%s**（S=%.4f）。" % (weakest, sig[weakest][0]))
     lines.append("")
-    lines.append("## 三、最弱势力调参前后数值对比")
+    lines.append("## 三、最弱势力调参前后数值对比（FAC-04 资本方 goal 调参快照）")
+    lines.append("")
+    lines.append("> 注：下表「调参后」列为 FAC-04 当时的实测快照；其后 FAC-07 又调了边境帮派 goal，")
+    lines.append("> 故当前全量适应率以本报告第一节为准，可能不同于下表历史值。第二节 S 表恒为当前剖面复算值。")
     lines.append("")
     if before:
         lines.append("| 量 | 调参前 | 调参后 |")
