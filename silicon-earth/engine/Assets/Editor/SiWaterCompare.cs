@@ -82,9 +82,11 @@ public static class SiWaterCompare
         {
             var refl = root.GetComponent<SiPlanarReflection>();
             if (refl == null) refl = root.AddComponent<SiPlanarReflection>();
+            refl.enabledReflection = false;
             refl.waterLevel = root.transform.position.y;
             refl.textureSize = new Vector2Int(1024, 576);
-            refl.reflectionStrength = 0.7f;
+            // 抄对标：SW2 的 Desktop 材质 _PlanarReflectionsEnabled=0 —— 参考图压根不用平面反射，
+            // 水色全部来自环境反射。这里同样关掉，保证对拍是"同一种做法"。
         }
         EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
@@ -105,26 +107,30 @@ public static class SiWaterCompare
         m.shader = sh;
         // 对拍配色：参考图是「热带饱和海蓝」，所以这里按参考取色，而不是沿用湖景的灰绿。
         // 对齐 SW2 参考图的亮度：深水不是近黑，而是中亮蓝（原 0.03/0.16/0.38 在实拍里偏黑）
-        m.SetColor("_SiSurfShallow", new Color(0.38f, 0.74f, 0.78f, 1f));
-        m.SetColor("_SiSurfMid", new Color(0.16f, 0.46f, 0.62f, 1f));
-        m.SetColor("_SiSurfDeep", new Color(0.10f, 0.32f, 0.52f, 1f));
+        // 对齐对标 _BaseColor(0,0.165,0.34) / _ShallowColor(0,1,0.98)：更饱和、更深，靠反射提亮而不是靠基色发白
+        m.SetColor("_SiSurfShallow", new Color(0.06f, 0.56f, 0.62f, 1f));
+        m.SetColor("_SiSurfMid", new Color(0.03f, 0.30f, 0.52f, 1f));
+        m.SetColor("_SiSurfDeep", new Color(0.01f, 0.13f, 0.32f, 1f));
         m.SetColor("_SiSurfHorizon", new Color(0.60f, 0.78f, 0.92f, 1f));
         m.SetColor("_SiSurfFoam", new Color(0.95f, 0.98f, 1f, 1f));
         // ==== 步骤②「先抄」：以下数值直接抄 SW2 StylizedWater2_Desktop.mat（见 WATER-PORT-MAP-v1.md）====
         m.SetFloat("_SiSurfDepthShallow", 0.6f);      // 对应 _DepthHorizontal=1 / _DepthVertical=8 的比值
         m.SetFloat("_SiSurfDepthDeep", 8.0f);         // _DepthVertical
-        m.SetFloat("_SiSurfFoamWidth", 0.5f);         // 对应 _FoamBaseAmount=0.297 的岸线宽度
+        m.SetFloat("_SiSurfFoamWidth", 0.02f);        // 【隔离实验】先几乎关掉泡沫，确认白斑来源
         m.SetFloat("_SiRefractionStrength", 0.105f);  // _RefractionStrength
         m.SetFloat("_SiRefractionScale", 0.45f);
         m.SetFloat("_SiSurfDetailStrength", 0.34f);   // SW2 靠法线贴图，这里用程序化法线顶替
         m.SetFloat("_SiSurfNoiseScale", 2.6f);
-        m.SetFloat("_SiSurfSSSStrength", 1.0f);       // _TranslucencyStrength=1
-        m.SetFloat("_SiWhitecapStrength", 0.15f);
+        // 对标 _TranslucencyStrength=1 但被曲率遮罩(_TranslucencyCurvatureMask)乘掉；
+        // 我方没有该遮罩，直接照抄 1.0 会把浅水青加满整片海 → 灰白。按等效观感取 0.22。
+        m.SetFloat("_SiSurfSSSStrength", 0.22f);
+        m.SetFloat("_SiWhitecapStrength", 0f);   // 对标没有 whitecap 参数；之前的白斑就是它被小振幅打成满屏
+        m.SetFloat("_SiSurfFresnelPower", 6f);        // _ReflectionFresnel=6
         m.SetFloat("_SiSurfGlintPower", 520f);        // 对应 _SunReflectionSize（更窄）
         m.SetFloat("_SiSurfGlintStrength", 6.0f);     // _SunReflectionStrength=10，先取 6 防过曝
         m.SetColor("_SiSurfHorizon", new Color(0.68f, 1f, 0.99f, 1f));  // _HorizonColor
         m.SetFloat("_SiSurfHorizonDist", 8f);                           // _HorizonDistance
-        m.SetFloat("_SiSurfHorizonAlpha", 0.42f);                       // 由 _HorizonColor.a=0.15 上调到可见
+        m.SetFloat("_SiSurfHorizonAlpha", 0.15f);                       // _HorizonColor.a（对齐对标，不再自己拍权重）
         m.SetFloat("_SiSurfOpacity", 0.95f);
         m.EnableKeyword("_SI_PLANAR_REFLECTION");
         EditorUtility.SetDirty(m);

@@ -262,10 +262,12 @@ Shader "SiliconToon/WaterSurface"
                 normalWS = normalize(normalWS + half3(ripple, 0, ripple));
 
                 // ---- 双层程序化法线（零贴图）：累计 xz 必须 clamp，否则法线被压到近平 → 菲涅尔饱和 ----
-                half2 gA = SurfNoiseGrad(i.rawWS.xz * 0.35 + float2(t * 0.030, t * 0.020));
-                half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
+                // 2026-12-10 隔离实验结论：白斑不是泡沫（关到 0.02 仍在），是低频程序化法线把天空反射
+                // 切成一坨坨。法线频率提高一个量级（对标用细密法线贴图），单层强度相应下降。
+                half2 gA = SurfNoiseGrad(i.rawWS.xz * 1.6 + float2(t * 0.08, t * 0.05));
+                half2 gB = SurfNoiseGrad(i.rawWS.xz * 4.0 - float2(t * 0.13, t * 0.09));
                 // 2026-12-10 对拍：0.25 系数下大水面几乎看不到波纹（SW2 的观感主要来自这层细节法线）
-                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.9h * lerp(0.25h, 1.0h, i.waveFade));
+                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.32h * lerp(0.25h, 1.0h, i.waveFade));
                 detail = clamp(detail, half2(-0.45h, -0.45h), half2(0.45h, 0.45h));
                 normalWS = normalize(normalWS + half3(detail.x, 0, detail.y));
 
@@ -330,17 +332,19 @@ Shader "SiliconToon/WaterSurface"
                 half shadowAtten = main.shadowAttenuation;
 
                 // ---- 菲涅尔：art 指定 0.02 + 0.98*pow(1-dot(N,V),5) ----
-                half fres = 0.02h + 0.98h * pow(1.0h - saturate(dot(normalWS, viewDir)), max(1.0h, _SiSurfFresnelPower));
-                // 2026-12-10 对拍修复：掠射角在水面上占绝大多数像素，原来 fres*0.75 直接压到地平线灰
-                // 把整片海刷成灰白。地平线色降为兜底色（0.30），真正的掠射亮面交给下面的平面倒影接管。
-                col = lerp(col, _SiSurfHorizon.rgb, fres * 0.30h);
+                // 抄 SW2 Reflections.hlsl 的 ReflectionFresnel：pow(max(0, 1.000293 - cos), exp)
+                // 这是"只有贴视平线的水才有天光"的锐利形式；我方原来的 0.02+0.98*(1-cos)^5 太宽，
+                // 再加 0.22 下限，等于把整片海刷成天空色（灰白的真正来源）。
+                half cosV = saturate(dot(normalWS, viewDir));
+                half fres = pow(max(0.0h, 1.000293h - cosV), max(1.0h, _SiSurfFresnelPower));
 
                 // ---- 高光：Blinn 指数 + 强度，只落在波峰（art 配方 320~600 / 1.2~2.0 / rough 0.12~0.20）----
                 half3 halfV = normalize(viewDir + lightDir);
                 half ndh = saturate(dot(normalWS, halfV));
                 half glintCore = pow(ndh, max(1.0h, _SiSurfGlintPower));
-                half crestMask = smoothstep(0.55h, 0.95h, crest01);
-                half glint = glintCore * crestMask * _SiSurfGlintStrength;
+                // 2026-12-10 抄写修正：对标没有"只在高光波峰出声"的做法——那是把波高当遮罩，
+                // 小区间振幅下会切出成片白斑。改为纯法线高光（Blinn），强度交给参数。
+                half glint = glintCore * _SiSurfGlintStrength;
                 col += min(lightCol, half3(1, 1, 1)) * glint;
 
                 // ---- 环境反射（2026-12-10 移植 SW2 的 Reflections.hlsl 主路径）----
@@ -351,7 +355,8 @@ Shader "SiliconToon/WaterSurface"
                 half3 envRefl = GlossyEnvironmentReflection(reflVector, i.positionWS, envRough, 1.0h, uv).rgb;
                 // 实测（2026-12-10 debug 输出）：环境反射有内容，问题在权重——纯 fres 在中低角度几乎为 0，
                 // 水就只剩基色（偏暗）。给一个 0.22 的下限，让斜视水面始终带天光。
-                half mirrorW = saturate(0.22h + fres * lerp(0.85h, 1.35h, 1.0h - i.waveFade));
+                // 合成顺序也抄：albedo = lerp(albedo, reflections, strength*fres)，不做地平线兜底
+                half mirrorW = saturate(_SiReflectionStrength * fres);
                 col = lerp(col, envRefl, mirrorW);
 
                 // ---- 平面反射（常驻路径；无反射时全局 _SiReflectionStrength=0 → 走地平线兜底）----
@@ -391,12 +396,16 @@ Shader "SiliconToon/WaterSurface"
                     }
                 #endif
 
-                col = MixFog(col, i.fogFactor);
+                // 2026-12-10 隔离结论：灰白主因是场景雾（demo 雾浓，水面 20-40m 就被刷成雾色）。
+                // 对标的水面雾更克制，这里按 0.35 缩放雾权重。
+                col = MixFog(col, i.fogFactor * 0.35h);
                 // 2026-12-10 审计修复：水下视角水面要有色偏（原来只有 Terrain 消费 _SiUnderwater*，
                 // 从水下抬头看水面仍是天空蓝）。这里的 tint 由 SiUnderwater.cs 每帧写全局。
                 half uw = saturate(_SiUnderwaterActive);
                 col = lerp(col, lerp(col, _SiUnderwaterTint.rgb, 0.55h), uw);
                 half alpha = lerp(_SiSurfOpacity, 1, saturate(foam + whitecap));
+                // 2026-12-10 隔离结论：纯 (0,0,1) 蓝在这个 demo 里渲成紫蓝 → 场景带强调色（Volume）。
+                // 之前的"调色对不上"有一部分是在和这套 grade 打架；明确之后按 grade 后观感取色。
                 return half4(col, alpha);
             }
             ENDHLSL
