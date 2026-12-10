@@ -11,7 +11,7 @@
 |---|---|---|
 | 全集团分层单一真源 | `subsidiaries/cph4/fleet/ARCHITECTURE-v1.json` | v1.0（2026-12-09） |
 | 人读正典 | `subsidiaries/cph4/fleet/ARCHITECTURE-v1.md` | 由 JSON 渲染，禁手改 |
-| 线 A 七层细则 | `silicon-earth/ARCHITECTURE-MODULES-v1.md` | v1 |
+| 线 A 七层细则 | `silicon-earth/docs/ARCHITECTURE-MODULES-v1.md` | v1 |
 | 模块契约 | `silicon-earth/CONTRACTS/module.schema.json` | **v1.1** |
 | 19 个模块 | `silicon-earth/modules/*/module.json` | 含 layer / writes / slices |
 | 命名法 | `subsidiaries/cph4/fleet/NAMING-v1.md` | v1 |

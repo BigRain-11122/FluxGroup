@@ -1,7 +1,7 @@
 # UGC 工具与硅基世界工程 · 群审裁决（2026-12-05）
 
 > 席位：game-designer / systems-designer / economy-designer（产品联合席）· technical-artist / unity-shader-specialist + 城市线渲染四专家（技术美术联合席）· unity-specialist / performance-analyst（引擎性能席）· qa-lead / asset-audit（QA 资产席）· scope-check / estimate（范围估时席）。
-> 库长席依据 `subsidiaries/cph4/subsidiaries/cph4/agents/AGENT-LIBRARY.md` §二/§三 拉齐；CCGS 11 席技能正典在 `subsidiaries/cph4/subsidiaries/cph4/skills/ccgs/`。
+> 库长席依据 `subsidiaries/cph4/agents/AGENT-LIBRARY.md` §二/§三 拉齐；CCGS 11 席技能正典在 `subsidiaries/cph4/skills/ccgs/`。
 
 ## 〇 最高判据（宏大目标，群审一致接受）
 
@@ -75,7 +75,7 @@ D17（UGC 冻结扩张、排产看 PLAN-v2）与 D18–D21（新底座三套样�
 
 ## 七 CEO 授权后的科学决策（2026-12-05）
 
-CEO 原话「你科学决策」。按 3 选项 × 4 标准 × 权重（守宏大目标 40% / 可验证性与止损读数 25% / 已投入一致性 15% / 时间与风险 20%）打分：A=8.4、B=5.8、**C=8.45**。取 C 并已落板 `silicon-earth/DECISIONS.md` **D22**：M1 验收主体=PLAN-v2 P0–P5 + D16 A1–A10；D18–D21 降级为可验件底座；`QUEUE.md` 的 M61–M85 共 21 条全部 `parked（D22）`，不得作为排产依据。
+CEO 原话「你科学决策」。按 3 选项 × 4 标准 × 权重（守宏大目标 40% / 可验证性与止损读数 25% / 已投入一致性 15% / 时间与风险 20%）打分：A=8.4、B=5.8、**C=8.45**。取 C 并已落板 `silicon-earth/docs/DECISIONS.md` **D22**：M1 验收主体=PLAN-v2 P0–P5 + D16 A1–A10；D18–D21 降级为可验件底座；`QUEUE.md` 的 M61–M85 共 21 条全部 `parked（D22）`，不得作为排产依据。
 
 **D23**：ortho13 与 48 m 域双定版都不改；一屏看不全由 pan 承担，不为消除裁切改相机/域/默认缩放。翻案需重算 `cameraDigest` 与重烘。
 

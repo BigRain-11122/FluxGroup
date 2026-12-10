@@ -28,7 +28,7 @@
 ## 二 集成席判断（D21，2026-12-04）——不是照单全收
 - **采纳**：地块工坊（编辑器/规则引擎/测试）、块契约 `flux.block/1`（引擎最小贴片单元）、12m 体素 tile、4K 变体载荷、"体素草模→固定机位多通道→AI 上皮"的资产管线技术、创作需求对接（世界告诉创作者缺什么，T23）。
 - **不采纳为产品方向**：其北极星的"3A 高清、世界会呼吸（实时重打光/天气/风）、每栋楼可打碎、真 3D 碎块"——与 D12（固定俯视 2D 预烘焙、不引第二渲染栈）和 CEO 美术定案（疯狂动物城质感，不是写实 3A）冲突；归入"资产研发实验"，不进首发范围。
-- **过期对接**：`INTEGRATION-SILICON-WORLD-v1.md` 仍指向已退役的 FluxVerse/CityWeb 与 subsidiaries/gaming/subsidiaries/quant/media 分区，以 `SILICON-EARTH-ALIGNMENT-v1.md` 与本页为准。
+- **过期对接**：`INTEGRATION-SILICON-WORLD-v1.md` 仍指向已退役的 FluxVerse/CityWeb 与 subsidiaries/quant/media 分区，以 `SILICON-EARTH-ALIGNMENT-v1.md` 与本页为准。
 
 ## 三 同步配方（集成席，2026-12-04 实测：45/45 全过）
 

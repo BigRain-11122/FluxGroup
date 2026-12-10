@@ -228,9 +228,9 @@ def main():
                  json.dumps(dict(sorted(dist.items())), ensure_ascii=False)))
         if not dist.get("unfinished"):
             print("    · 提示：真实数据里 unfinished 兜底 0 人（12661 人 needs 全部恰好 2 项）"
-                  "——规则结构可达，数据不可达；解法见 subsidiaries/cph4/subsidiaries/cph4/docs/T8-兜底可达方案.md"
+                  "——规则结构可达，数据不可达；解法见 subsidiaries/cph4/docs/T8-兜底可达方案.md"
                   "（cli.py migrate-needs 预演可看效果，写盘须人工批准），"
-                  "进度在 subsidiaries/cph4/subsidiaries/cph4/docs/AUTO-DRIVE.md（AD-006）")
+                  "进度在 subsidiaries/cph4/docs/AUTO-DRIVE.md（AD-006）")
     except Exception as e:  # noqa: BLE001
         s.check("真实数据全量推演", False, "%s: %s" % (type(e).__name__, e))
 

@@ -2,7 +2,7 @@
 """
 agent_core · 居民认知核心 v1.3：状态化驱力 + 势力剖面 + 硬约束 + 效用评估 + 关系/群体项（确定性、可解释、无全知、不依赖算力）
 
-架构=modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md；剖面=spec/faction-profiles.json；关系与群体=src/cognition/social.py。
+架构=modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md；剖面=spec/faction-profiles.json；关系与群体=src/cognition/social.py。
 智能来自结构：近 7 天本区事件 × 势力显著性 → 驱力强度（缺口/被满足）→ 效用 → 决策 → 理由码。
 只用"我的记忆/我的关系/本区公开事件/区状态/公共日"；纯函数无随机。
 

@@ -43,7 +43,7 @@ def load_json(p):
 
 
 def check(arch, lines, root, strict_paths=False):
-    """strict_paths=False（默认）：路径不在盘上 → 记警。独立子仓（subsidiaries/quant/subsidiaries/gaming/）
+    """strict_paths=False（默认）：路径不在盘上 → 记警。独立子仓（subsidiaries/gaming/）
     与本地目录（subsidiaries/media/）在别的机器 clone 后本来就不在，强判等于让所有新机红。
     strict_paths=True：路径不在盘上 → 记错（给已完整配置的机器/发布前用）。"""
     errs, warns = [], []

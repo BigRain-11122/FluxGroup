@@ -6,7 +6,7 @@
   2. owner 单一真源：module.json 的 owner 必须与 PLAN.json 一致，且模块必须在 PLAN 里
      （不在 PLAN = 没有 lane/machine = 不可派单）
   3. 共享段：SHARED 只用于覆盖统计（模块 writes 优先于 shared），不作硬闸
-正身：silicon-earth/ARCHITECTURE-MODULES-v1.md
+正身：silicon-earth/docs/ARCHITECTURE-MODULES-v1.md
 
 用法：
   python tools/module_map.py             # 一屏：层 → 模块
@@ -53,7 +53,7 @@ SHARED = [
     "README.md",
     "STATUS.md",
     "HANDOFF.md",
-    "subsidiaries/cph4/subsidiaries/cph4/docs/",
+    "subsidiaries/cph4/docs/",
     ".gitignore",
     "weekend.cmd",
     "weekend-hidden.vbs",

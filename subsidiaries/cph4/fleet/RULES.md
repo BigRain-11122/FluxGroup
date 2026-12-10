@@ -107,7 +107,7 @@ sh subsidiaries/cph4/tools/git-setup.sh                                         
 
 - 四层：集团 / 主营（硅基未来世界）/ 子公司（内容·量化·游戏）/ 中枢 + 机队。
 - 引擎定案：团结 2022.3 系；现役基座 2022.3.62t19（2026-12-03 CEO 令「最新版本」，D16），公司生产力机为引擎块主责机器。
-- 正身：`ORG-V3-20261202.md`、`silicon-earth/CHARTER.md`、`silicon-earth/PLAN.json`
+- 正身：`ORG-V3-20261202.md`、`silicon-earth/docs/CHARTER.md`、`silicon-earth/PLAN.json`
 
 ## 十、增长怎么办（增量）
 

@@ -25,7 +25,7 @@ def _fg_root():
         pass
     return os.path.dirname(os.path.abspath(__file__))
 ROOT = _fg_root()
-# HQ governance surface only. Sub-repos (subsidiaries/gaming/subsidiaries/quant/subsidiaries/media/silicon-earth/life/subsidiaries/domain/subsidiaries/compute/
+# HQ governance surface only. Sub-repos (subsidiaries/quant/subsidiaries/media/silicon-earth/life/subsidiaries/compute/
 # house) are separate git repos with their own cleanup; counting them here just
 # inflates the numbers and risks deleting into someone else's tree.
 SCAN = ["cph4", "docs", "Tools"]

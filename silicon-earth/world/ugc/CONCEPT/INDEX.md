@@ -1,7 +1,7 @@
 # 硅基世界全案概念设定索引 v1（2026-12-06）
 
 > 用户令：拉齐 2D 美术、世界观、策划、系统等专家，基于正典做完整前期概念设定，使用 seedream_pro 生成关键图，**不无中生有**。
-> 本页只做索引与边界声明；正典冲突以 `silicon-earth/CHARTER.md`、`DECISIONS.md`、`SILICON-WORLD-PLAY-v0.2.md`、`modules/m-w1-regions/data/regions.json`、`modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/world/ugc/style.json` 为准。
+> 本页只做索引与边界声明；正典冲突以 `silicon-earth/docs/CHARTER.md`、`DECISIONS.md`、`SILICON-WORLD-PLAY-v0.2.md`、`modules/m-w1-regions/data/regions.json`、`modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/world/ugc/style.json` 为准。
 > 本轮所有产物是**前期概念设定与候选图**，不是已验收资产、不是 Work 包、不是热更素材；CF/I 判定见各文档标签。
 
 ## 1. 设定文档

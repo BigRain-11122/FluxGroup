@@ -12,7 +12,7 @@
 
 | 线 | 名称 | 目录 | 仓库 | 正典 |
 |---|---|---|---|---|
-| A | 硅基宇宙 / Silicon Universe | `silicon-earth` | 主仓 | `silicon-earth/ARCHITECTURE-MODULES-v1.md` |
+| A | 硅基宇宙 / Silicon Universe | `silicon-earth` | 主仓 | `silicon-earth/docs/ARCHITECTURE-MODULES-v1.md` |
 | B | 子公司条线 / Subsidiary Lines | 见下表 | 见下表 | 本文件 |
 
 ---

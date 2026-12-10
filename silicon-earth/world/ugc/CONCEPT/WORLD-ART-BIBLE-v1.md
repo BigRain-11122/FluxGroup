@@ -1,7 +1,7 @@
 # 硅基世界 · 视觉总纲 v1（AAA 级 2D / 2.5D）
 
 > 日期：2026-12-06 · 席位：硅基世界美术总监 · 性质：**上位视觉约束**。只写本件，不改契约、代码、门禁、style.json。
-> 权威顺序：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `silicon-earth/DECISIONS.md`（D10/D12/D15/D18–D25）> `silicon-earth/world/ugc/DESIGN/*` > 本件。凡冲突，以高者优先，本件不自行调停。
+> 权威顺序：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `silicon-earth/docs/DECISIONS.md`（D10/D12/D15/D18–D25）> `silicon-earth/world/ugc/DESIGN/*` > 本件。凡冲突，以高者优先，本件不自行调停。
 > 数值口径：本件**不发明新阈值**。出现的区间若来自 `[M*]`/`[B*]` 建议初值，一律标 `[INFERRED]`，未经 gate-rigor 六问与 A/B 前不是阻断门。
 > 范围：约束**新出图、新样件、呈图评审**；不宣称 16 套件或旧 60/0 资产已统一（D24 §5、D22 R5 deferred）。
 
@@ -344,6 +344,6 @@
 
 ## 14. 正典索引（本件全部事实来源）
 
-`silicon-earth/CHARTER.md` · `silicon-earth/DECISIONS.md` · `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` · `silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md` · `silicon-earth/CONTRACTS/art-world-v1.json` · `silicon-earth/modules/m-w1-regions/data/regions.json` · `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` · `silicon-earth/world/ugc/style.json` · `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` · `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md` · `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`
+`silicon-earth/docs/CHARTER.md` · `silicon-earth/docs/DECISIONS.md` · `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` · `silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md` · `silicon-earth/CONTRACTS/art-world-v1.json` · `silicon-earth/modules/m-w1-regions/data/regions.json` · `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` · `silicon-earth/world/ugc/style.json` · `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` · `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md` · `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`
 
 > 本件不新增世界事实、不新增门禁、不修改任何其他文件。所有 `[INFERRED]` 项是出图指导，不是正典；所有 `[NEEDS CEO]` 项保持待裁决状态。

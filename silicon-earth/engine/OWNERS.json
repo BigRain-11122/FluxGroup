@@ -13,7 +13,7 @@
     {"path": "engine/ProjectSettings/", "owner": "公司生产力机", "why": "项目设置只由集成席改"},
     {"path": "engine/OWNERS.json", "owner": "公司生产力机", "why": "所有权表只由集成席改"},
     {"path": "engine/subsidiaries/cph4/tools/", "owner": "公司生产力机", "why": "引擎侧工具与闸（2026-12-09 收编，原无主 177 件）：check_ip_originality / verify_clean_build / engine_module_health / gameplay_gate / trace_gate 等只集成席改"},
-    {"path": "engine/subsidiaries/cph4/subsidiaries/cph4/docs/", "owner": "公司生产力机", "why": "引擎侧文档（2026-12-09 收编，原无主 149 件）：正典与交付说明只集成席改"},
+    {"path": "engine/subsidiaries/cph4/docs/", "owner": "公司生产力机", "why": "引擎侧文档（2026-12-09 收编，原无主 149 件）：正典与交付说明只集成席改"},
     {"path": "engine/run_checks.ps1", "owner": "公司生产力机", "why": "一键自检总闸（2026-12-09 收编）"},
     {"path": "engine/DIRECTORY-CANON-v1.md", "owner": "公司生产力机", "why": "目录正典（2026-12-09 收编）"},
     {"path": "engine/DIRECTORY-CANON-v2.md", "owner": "公司生产力机", "why": "目录正典（2026-12-09 收编）"},

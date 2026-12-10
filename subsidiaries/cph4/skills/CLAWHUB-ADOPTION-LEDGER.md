@@ -9,11 +9,11 @@
 
 | # | 技能 | 版本 | 许可 | 安全面 | 契合（替谁省什么） | 落点 |
 |---|---|---|---|---|---|---|
-| 1 | `llmxray-diagnose-ollama-calls`（@lognebudo） | 0.8.6 | MIT-0 | clean/benign（2×MEDIUM 提示：npx 未锁版→使用时锁 `llmxray@0.8.6`；本地流量留痕→只路由非涉密提示词） | Ollama 调用慢/截断/缓存丢失/CPU 混跑/num_ctx 选择——正是 10-19 网关排障全手工踩的问题类，替网关运维省逐案盲查 | subsidiaries/cph4/subsidiaries/cph4/skills/ 入册+管家工作区已装；源=github.com/LogneBudo/llmxray |
-| 2 | `llama-params-optimizer`（@hoperealize） | 3.1.0 | MIT-0 | clean/benign·LOW 13 | llama.cpp/llama-server 参数调优四阶段控制变量法（context×VRAM 甜点）——卡内明示「对齐 OpenClaw contextWindow 与 llama-server 上下文」=10-19 上下文定谳同问题类；BigCompute 夜窗 35B 调参与网关模型卡维护的 methodology 底座 | subsidiaries/cph4/subsidiaries/cph4/skills/ 入册+管家工作区已装 |
-| 3 | `fleet-doctrine`（@jarvis-drakon） | 1.2.0 | MIT-0 | clean/benign（纯 markdown 零执行件） | 多模型机队「哪类活派哪个模型档」策略——dispatcher L1 本地分类/网关昼夜模型档（4b/27b/35B）选型的 advisory 层；与 resource-chain §十路由律互补（律=政策·此=可激活技能面） | subsidiaries/cph4/subsidiaries/cph4/skills/ 入册+管家工作区已装 |
-| 4 | `model-routing`（@sam-k-migz） | 1.0.1 | MIT-0 | clean/benign·LOW 0 | 请求路径路由纪律：显式模型锁优先/预算帽/重试只降不升（retry fallback 禁升档）——token-economy 路由律的可激活技能化（重试只降不升=我方法典未成文的净新增纪律） | subsidiaries/cph4/subsidiaries/cph4/skills/ 入册+管家工作区已装 |
-| 5 | `github-repo-ops`（@blalf） | 1.0.0 | MIT-0 | clean/benign·LOW 0（无执行件·无持久化） | **免 token GitHub 公共仓操作**（代码分析/issues/PR/repo 结构/搜索）——GitHub MCP 401 凭据故障期（WorkBuddy Phase 4 同项）的降级通道；公共仓只读面零凭据即可用 | subsidiaries/cph4/subsidiaries/cph4/skills/ 入册+管家工作区已装；Phase 4 直接消费 |
+| 1 | `llmxray-diagnose-ollama-calls`（@lognebudo） | 0.8.6 | MIT-0 | clean/benign（2×MEDIUM 提示：npx 未锁版→使用时锁 `llmxray@0.8.6`；本地流量留痕→只路由非涉密提示词） | Ollama 调用慢/截断/缓存丢失/CPU 混跑/num_ctx 选择——正是 10-19 网关排障全手工踩的问题类，替网关运维省逐案盲查 | subsidiaries/cph4/skills/ 入册+管家工作区已装；源=github.com/LogneBudo/llmxray |
+| 2 | `llama-params-optimizer`（@hoperealize） | 3.1.0 | MIT-0 | clean/benign·LOW 13 | llama.cpp/llama-server 参数调优四阶段控制变量法（context×VRAM 甜点）——卡内明示「对齐 OpenClaw contextWindow 与 llama-server 上下文」=10-19 上下文定谳同问题类；BigCompute 夜窗 35B 调参与网关模型卡维护的 methodology 底座 | subsidiaries/cph4/skills/ 入册+管家工作区已装 |
+| 3 | `fleet-doctrine`（@jarvis-drakon） | 1.2.0 | MIT-0 | clean/benign（纯 markdown 零执行件） | 多模型机队「哪类活派哪个模型档」策略——dispatcher L1 本地分类/网关昼夜模型档（4b/27b/35B）选型的 advisory 层；与 resource-chain §十路由律互补（律=政策·此=可激活技能面） | subsidiaries/cph4/skills/ 入册+管家工作区已装 |
+| 4 | `model-routing`（@sam-k-migz） | 1.0.1 | MIT-0 | clean/benign·LOW 0 | 请求路径路由纪律：显式模型锁优先/预算帽/重试只降不升（retry fallback 禁升档）——token-economy 路由律的可激活技能化（重试只降不升=我方法典未成文的净新增纪律） | subsidiaries/cph4/skills/ 入册+管家工作区已装 |
+| 5 | `github-repo-ops`（@blalf） | 1.0.0 | MIT-0 | clean/benign·LOW 0（无执行件·无持久化） | **免 token GitHub 公共仓操作**（代码分析/issues/PR/repo 结构/搜索）——GitHub MCP 401 凭据故障期（WorkBuddy Phase 4 同项）的降级通道；公共仓只读面零凭据即可用 | subsidiaries/cph4/skills/ 入册+管家工作区已装；Phase 4 直接消费 |
 
 ## 二 parked（评估过不采·理由留痕）
 

@@ -32,7 +32,7 @@ FLUX 集团
 │       内部按七层拆（19 模块，可并行单元 19）：
 │       L0 契约 → L1 世界内核(4) → L2 居民与交互(2) → L3 内容生产(4)
 │       → L4 世界装配(2) → L5 服务与验收(3) → L6 商业(3)
-│       正身 silicon-earth/ARCHITECTURE-MODULES-v1.md；机检 tools/module_map.py
+│       正身 silicon-earth/docs/ARCHITECTURE-MODULES-v1.md；机检 tools/module_map.py
 └─ 线 2  子公司条线
    ├─ 金融              subsidiaries/quant/（BigMoney，独立 git）
    ├─ 自媒体            subsidiaries/cph4/fleet/{STONE, social, mv-album-001-jay…} + subsidiaries/media/ + subsidiaries/media/cangku/

@@ -20,7 +20,7 @@ CEO 说：**昨晚让你们（小钢炮）开始做硅基未来世界下面的 U
 | `origin/silicon-earth` 最新 | 2026-11-27 23:01 `444dcf79a` |
 | 全仓搜 `UGC / 共创 / 用户生成` | **0 命中** |
 | `silicon-earth/modules/` | 22 个模块，11 可执行，**无 UGC 模块** |
-| `silicon-earth/STATUS.md` | 生成于 2026-11-27 23:29，之后未更新 |
+| `silicon-earth/docs/STATUS.md` | 生成于 2026-11-27 23:29，之后未更新 |
 
 ### 交付要求
 

@@ -3,7 +3,7 @@
 
 查：编辑器版本钉死 · 包清单只含已登记依赖 · packages-lock 在 · .gitignore 拦生成物 ·
    运行时脚本零磁盘写（不得写世界数据）· 上次构建产物存在且区域视图与导出同日 · verify 脚本可运行。
-用法：python modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/engine_base_check.py
+用法：python modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py
 """
 import json
 import os

@@ -153,7 +153,7 @@
 
 ## 5. 证据来源
 
-- 本地：`silicon-earth/DECISIONS.md`（D3/D7/D8/D10/D12/D18/D21/D22/D25/D26）、`WORLD-CLASS-BARS-v1.md`、`CONTRACTS/art-world-v1.json`、`CONTRACTS/world.schema.json`（event 定义 L290–L370、state_bands L376+）、`MODULES.md`、`DOMAINS.md`、`STATUS.md`、`modules/m-w2-clock/engine.py`、`modules/m-w3-settle/settle.py`、`silicon-earth/world/ugc/REVISION-20261205/W1-WORLD-CORE.md`。
+- 本地：`silicon-earth/docs/DECISIONS.md`（D3/D7/D8/D10/D12/D18/D21/D22/D25/D26）、`WORLD-CLASS-BARS-v1.md`、`CONTRACTS/art-world-v1.json`、`CONTRACTS/world.schema.json`（event 定义 L290–L370、state_bands L376+）、`MODULES.md`、`DOMAINS.md`、`STATUS.md`、`modules/m-w2-clock/engine.py`、`modules/m-w3-settle/settle.py`、`silicon-earth/world/ugc/REVISION-20261205/W1-WORLD-CORE.md`。
 - 在线：GitHub REST API 各仓库 `api.github.com/repos/{owner}/{repo}`（2026-12-06）；Kleppmann《How to do distributed locking》（fencing token 单调性论证）；Redis 8 许可（AGPLv3 三许可）；CockroachDB Software License；HashiCorp BUSL 1.1（2023-08）；KurrentDB ESLv2（24.10 起，26.2 集群授权）。
 - 报告自身：`silicon-earth/REVISION-20261205/SCALE/S1-SHARDED-ARCH.md`（本文件，唯一新增）。
 

@@ -404,7 +404,7 @@ candy colours, no plastic toy look.
 - `silicon-earth/world/ugc/CONCEPT/RESIDENT-VISUAL-SYSTEM-v1.md`：§1.4 八职能；§5.2–§5.3 阵营层级与势力色位；§6.1 四种记忆跨度载体。
 - `silicon-earth/world/ugc/CONCEPT/CANON-AUDIT-v1.md`：§0 标记；§1 C07/C09/C15/C17/C18/C20；§2 T01/T02/T07/T08/T09。
 - `silicon-earth/world/ugc/style.json` L42–L49：九个色角色 hex 唯一来源。
-- `silicon-earth/modules/m-w1-regions/data/regions.json`、`silicon-earth/modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/CHARTER.md`、`silicon-earth/DECISIONS.md`（D10/D15/D18/D24/D25）：正身与裁决。
+- `silicon-earth/modules/m-w1-regions/data/regions.json`、`silicon-earth/modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/docs/CHARTER.md`、`silicon-earth/docs/DECISIONS.md`（D10/D15/D18/D24/D25）：正身与裁决。
 
 **【NEEDS CEO】待裁决，本件不选边**：R03 被找回者与找回判定；R05「搬走 / 等待」判定；R06「最没根基 / 无主」判定；39 vs 34 组织计数分歧；v5 替代色板是否升格。
 

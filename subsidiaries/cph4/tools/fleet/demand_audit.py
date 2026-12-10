@@ -158,7 +158,7 @@ def p_false_green(_d):
         if re.match(r"^([A-Za-z]:[\\/]|\\\\|/)", d):
             remote_unchecked += 1
             continue
-        # 子仓产物（subsidiaries/quant/subsidiaries/gaming/subsidiaries/media/...）本仓看不见，一律标待查，不许判"缺失"；
+        # 子仓产物（subsidiaries/gaming/subsidiaries/media/...）本仓看不见，一律标待查，不许判"缺失"；
         # state/ 下是运行时产物不是交付物。实测三次误报都出在这两类。
         if d.startswith(("subsidiaries/quant/", "subsidiaries/gaming/", "subsidiaries/media/", "silicon-earth/life/", "subsidiaries/compute/",
                          "subsidiaries/domain/", "house/", "subsidiaries/cph4/fleet/state/")):

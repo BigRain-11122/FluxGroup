@@ -41,7 +41,7 @@ written_by: template
 | `subsidiaries/cph4/tools/fleet/root_cause_audit.py` | root_cause_audit.py - 六条根因的复验器（判「已治」只认这台机器）。 为什么要有它：这段时间修了几十处，但每次都是"修完自己说修好了"。根因账不靠声明， 靠每天复验——治好了是 PASS，没治好就点名是哪条根因复发、证据是什么。 R1 单一真相源 R2 生成态进 git R3 假绿判据 R4 修复未 |
 | `subsidiaries/cph4/tools/fleet/security_ledger.py` | security_ledger.py - 安全与供应链台账：把写在文档里的红线变成每天可算的数字。 四类检查（都能在本地算，不联网）： 1. 凭据泄漏：git 跟踪文件里出现 sk-/ghp_/AKIA/xoxb/私钥块 -> 高危 2. 越权动作：队列卡的命令触碰受保护路径（凭据目录、.git 内部、系统目录） 3. |
 | `subsidiaries/cph4/tools/fleet/self_improve.py` | self_improve.py - 机队自改（runs ON THE WORKER BOX, by the lane agent). CEO 2026-11-06: "你不仅要自己改进，主要是拉着机队一起改。" Each box fixes its own three chronic defects instead o |
-| `subsidiaries/cph4/tools/fleet/skill_rollout.py` | skill_rollout.py - 一台机上的技能对齐（质检 → 安装 → 回执）。 为什么要有它：技能源在 subsidiaries/cph4/subsidiaries/cph4/skills/（随 git 分发），但只有装进本机激活面 （~/.codely-cli/subsidiaries/cph4/skills/）才会被真正激活——"仓里写得再好，没装=不存在"。 机队每台机都要能自己跑这一步，并且留下** |
+| `subsidiaries/cph4/tools/fleet/skill_rollout.py` | skill_rollout.py - 一台机上的技能对齐（质检 → 安装 → 回执）。 为什么要有它：技能源在 subsidiaries/cph4/skills/（随 git 分发），但只有装进本机激活面 （~/.codely-cli/subsidiaries/cph4/skills/）才会被真正激活——"仓里写得再好，没装=不存在"。 机队每台机都要能自己跑这一步，并且留下** |
 | `subsidiaries/cph4/tools/fleet/tts_batch_check.py` | tts_batch_check.py - prove a TTS batch actually produced audio, from any box. Why: on 2026-10-31 a claim (Q-TTS-1202R) sat in RUNNING for two hours with no lane |
 
 ## 怎么用这份清单

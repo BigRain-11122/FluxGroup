@@ -12,7 +12,7 @@ CEO 2026-11-03 令：实际生产完成的东西和形成的底层技术（音�
 
 为什么归集必须是"索引+指针"而不是"搬文件"：
   二进制（母版/LoRA/音频）在 subsidiaries/media/ 与外置盘，入 git 会撑爆仓；能进 git 的是
-  sha256+路径+血缘。git 备份由主控脉的 git_publish 负责（只跳过 subsidiaries/media/subsidiaries/gaming/quant），
+  sha256+路径+血缘。git 备份由主控脉的 git_publish 负责（只跳过 subsidiaries/gaming/quant），
   所以索引放 subsidiaries/cph4/ 就等于自动进备份。
 
 用法：

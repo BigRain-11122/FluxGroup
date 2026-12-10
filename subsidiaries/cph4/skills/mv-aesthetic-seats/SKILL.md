@@ -9,7 +9,7 @@ description: MV 美学十席（导演/编剧/分镜逻辑/剪辑/摄影/调色/�
 **先机检，再回归闸，最后人判**。能测的先测（镜长/切点/黑帧/冻结/清晰度/响度/边界跳变），测不了的才交给席位用眼睛和判断力。
 
 ## 正典五件（git 权威·本 skill 只是指针）
-1. **席位登记册**：`subsidiaries/cph4/subsidiaries/cph4/agents/seats/mv-aesthetic-seats.json`
+1. **席位登记册**：`subsidiaries/cph4/agents/seats/mv-aesthetic-seats.json`
    —— 十席的视角、判据、检查单、辩论点、机检规则。**改判据改这里，不要改提示词。**
 2. **执行器**：`subsidiaries/cph4/tools/selfsubsidiaries/media/aesthetic_panel.py`
    —— `python subsidiaries/cph4/tools/selfsubsidiaries/media/aesthetic_panel.py --film <mp4> [--edl <EDIT-PLAN.json>]`

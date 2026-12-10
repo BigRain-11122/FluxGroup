@@ -208,7 +208,7 @@
     {
       "id": "se-arch",
       "title": "线 A 七层细则",
-      "path": "silicon-earth/ARCHITECTURE-MODULES-v1.md",
+      "path": "silicon-earth/docs/ARCHITECTURE-MODULES-v1.md",
       "category": "line",
       "line": "L1",
       "machine": "传家宝",
@@ -217,7 +217,7 @@
     {
       "id": "se-start",
       "title": "硅基宇宙开工必读",
-      "path": "silicon-earth/START-HERE.md",
+      "path": "silicon-earth/docs/START-HERE.md",
       "category": "line",
       "line": "L1",
       "machine": "传家宝",
@@ -226,7 +226,7 @@
     {
       "id": "se-charter",
       "title": "硅基宇宙章程",
-      "path": "silicon-earth/CHARTER.md",
+      "path": "silicon-earth/docs/CHARTER.md",
       "category": "line",
       "line": "L1",
       "machine": "传家宝",
@@ -280,7 +280,7 @@
     {
       "id": "concurrency",
       "title": "多机并行规划（切片/合并门）",
-      "path": "silicon-earth/CONCURRENCY.md",
+      "path": "silicon-earth/docs/CONCURRENCY.md",
       "category": "sop",
       "line": "L1",
       "machine": "传家宝",
@@ -289,7 +289,7 @@
     {
       "id": "parallel",
       "title": "并行开发协议 v2",
-      "path": "silicon-earth/PARALLEL.md",
+      "path": "silicon-earth/docs/PARALLEL.md",
       "category": "sop",
       "line": "L1",
       "machine": "传家宝",

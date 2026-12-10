@@ -50,12 +50,12 @@
 
 | 席位 | 触发任务 | 载体（skill/正典） |
 |---|---|---|
-| 导演席（MV 总控终审） | 一切 MV 剧本/分镜/成片审查定稿 | skill `tw-mv-director`（canon=subsidiaries/cph4/subsidiaries/cph4/skills/tw-mv-director/） |
-| 十三席评审团（两波） | BigStream 内容创意生产全段评审 | skill `bigstream-expert-panel`（canon=subsidiaries/cph4/subsidiaries/cph4/skills/ 同批收编） |
+| 导演席（MV 总控终审） | 一切 MV 剧本/分镜/成片审查定稿 | skill `tw-mv-director`（canon=subsidiaries/cph4/skills/tw-mv-director/） |
+| 十三席评审团（两波） | BigStream 内容创意生产全段评审 | skill `bigstream-expert-panel`（canon=subsidiaries/cph4/skills/ 同批收编） |
 | 红队席 | 大案攻击性评审（采购/架构类） | 先例=V100-EXPANSION-SPEC §10（subsidiaries/cph4/fleet/hardware/） |
 | 盲评席 | 成片闸盲评（≥9 才呈 CEO） | 各产线成片闸协议（meme/mv/drama LEDGER） |
 | 调研员席 | R- 档调研派工（九司应用表强制） | skill `cph4-research-dispatch` |
-| 游戏专家 11 席 | 游戏开发全链（设计/系统/经济/技术美术/性能/QA/审计/估时/范围/Unity×2） | skill 族=subsidiaries/cph4/subsidiaries/cph4/skills/ccgs/（INDEX.md 分拨面） |
+| 游戏专家 11 席 | 游戏开发全链（设计/系统/经济/技术美术/性能/QA/审计/估时/范围/Unity×2） | skill 族=subsidiaries/cph4/skills/ccgs/（INDEX.md 分拨面） |
 | **库长席**（本批新增） | 智能体发现/登记/审计/周审 | skill `agent-librarian` |
 | **机队运维席**（本批新增） | 机队一切故障与调度 | skill `fleet-ops` |
 | **合规席**（本批新增·阶段门控） | 肖像版权/平台红线知识库（**现役=轻量顾问·商业化触发转全检**·CEO 令 2026-10-16） | skill `compliance-guard` |
@@ -66,14 +66,14 @@
 
 ## §三 Skill 总库索引（按域·含位置注记）
 
-**级别律**：`canon`=subsidiaries/cph4/subsidiaries/cph4/skills/（git 分发·本册正源）；`项目级`=.codely-cli/subsidiaries/cph4/skills/（本机安装副本·gitignored）；`用户级`=~\.codely-cli\subsidiaries\cph4\skills\（bm-a 本机·跨机需移植 canon）。安装/更新一键=`subsidiaries\cph4\tools\agent-library-sync.ps1`（装后次会话生效）。
+**级别律**：`canon`=subsidiaries/cph4/skills/（git 分发·本册正源）；`项目级`=.codely-cli/subsidiaries/cph4/skills/（本机安装副本·gitignored）；`用户级`=~\.codely-cli\subsidiaries\cph4\skills\（bm-a 本机·跨机需移植 canon）。安装/更新一键=`subsidiaries\cph4\tools\agent-library-sync.ps1`（装后次会话生效）。
 
 | 域 | skill 件 | 级别 |
 |---|---|---|
 | 游戏开发 | ccgs 11 件（game-designer/systems-designer/economy-designer/technical-artist/performance-analyst/qa-lead/asset-audit/estimate/scope-check/unity-specialist/unity-shader-specialist）+ create-game-assets · game-ai · game-ui-ux · level-design · procedural-gen · shader-programming · pixel-art-studio · algorithmic-art | canon+用户级 |
 | 城市线 | lowpoly-city-3d（总控）· city-3d-assembly · city-3d-lighting · city-3d-procedural · city-3d-terrain · **silicon-city-ops**（新） | canon（本批收编 5+新 1） |
 | 内容/媒体 | bigstream-expert-panel · tw-mv-director · capcut-edit · avoid-ai-writing · ai-writing-detector · voice-preserving-rewriter · canvas-design · theme-factory · doc-coauthoring · internal-comms · **ffmpeg-skill**（2026-12-08 收编·本地剪辑执行器 41 工具） | canon+项目+用户级 |
-| **MV 条线席位（2026-10-20 新立）** | **mv-intent-to-prompt**（立意→关键词转译+执行契约卡）· **mv-performance**（AI 演员表演：意图/反应延迟/情绪弧）· **mv-lighting**（2000 台式布光五槽光句）· **mv-colorist**（telecine 底+ffmpeg 带位与暗角实测）· **mv-edit-rhythm**（剪在词上/持在乐句里+BPM 镜长+重吸附）· **mv-props-era**（2000 台湾物件谱+三痕链）· **mv-casting**（四锚点+反向测试+跨曲向量门） | canon（subsidiaries/cph4/subsidiaries/cph4/skills/）· 正身=各 skill 头部 research 指针 |
+| **MV 条线席位（2026-10-20 新立）** | **mv-intent-to-prompt**（立意→关键词转译+执行契约卡）· **mv-performance**（AI 演员表演：意图/反应延迟/情绪弧）· **mv-lighting**（2000 台式布光五槽光句）· **mv-colorist**（telecine 底+ffmpeg 带位与暗角实测）· **mv-edit-rhythm**（剪在词上/持在乐句里+BPM 镜长+重吸附）· **mv-props-era**（2000 台湾物件谱+三痕链）· **mv-casting**（四锚点+反向测试+跨曲向量门） | canon（subsidiaries/cph4/skills/）· 正身=各 skill 头部 research 指针 |
 | 量化 | backtest-expert · position-sizer · drawdown-circuit-breaker · signal-postmortem · trade-hypothesis-ideator · data-quality-checker | 用户级（bm-a） |
 | 机队/基建 | **fleet-ops**（新）· **agent-librarian**（新）· dispatching-parallel-agents · mcp-builder | canon+用户级 |
 | 合规/增长 | **compliance-guard**（新）· **growth-ops**（新） | canon |
@@ -109,19 +109,19 @@
 
 | 日期 | 席位/机构 ID | 域 | 职责一句话 | 调用面 | 状态 |
 |---|---|---|---|---|---|
-| 2026-10-16 | agent-librarian | 机队/基建 | 库长：发现/登记/审计总册 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/agent-librarian） | ACTIVE |
-| 2026-10-16 | fleet-ops | 机队/基建 | 机队运维：任务/静默/同步/车道/派单 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/fleet-ops） | ACTIVE |
-| 2026-10-16 | compliance-guard | 合规/增长 | 合规知识库（阶段门控：现役轻量顾问·商业化触发转全检·CEO 令 2026-10-16） | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/compliance-guard） | ACTIVE |
-| 2026-10-16 | growth-ops | 合规/增长 | 增长运营：粉丝/评论区/节奏/看板 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/growth-ops） | ACTIVE |
-| 2026-10-16 | silicon-city-ops | 城市线 | 城市生态：居民/安家/商业化/可视化 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/silicon-city-ops） | ACTIVE |
+| 2026-10-16 | agent-librarian | 机队/基建 | 库长：发现/登记/审计总册 | skill（canon=subsidiaries/cph4/skills/agent-librarian） | ACTIVE |
+| 2026-10-16 | fleet-ops | 机队/基建 | 机队运维：任务/静默/同步/车道/派单 | skill（canon=subsidiaries/cph4/skills/fleet-ops） | ACTIVE |
+| 2026-10-16 | compliance-guard | 合规/增长 | 合规知识库（阶段门控：现役轻量顾问·商业化触发转全检·CEO 令 2026-10-16） | skill（canon=subsidiaries/cph4/skills/compliance-guard） | ACTIVE |
+| 2026-10-16 | growth-ops | 合规/增长 | 增长运营：粉丝/评论区/节奏/看板 | skill（canon=subsidiaries/cph4/skills/growth-ops） | ACTIVE |
+| 2026-10-16 | silicon-city-ops | 城市线 | 城市生态：居民/安家/商业化/可视化 | skill（canon=subsidiaries/cph4/skills/silicon-city-ops） | ACTIVE |
 | 2026-10-16 | city-seat-ops / city-seat-content / city-seat-data | 城市线 | 城市运营/内容/数据席位（增长槽） | 待 canon 落地建卡 | PLAN |
-| 2026-10-23 | content-recon | 内容/竞品 | 短剧/漫剧竞品拆解：钩子/集结构/节奏/字幕/AI痕迹→配方卡 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/content-recon） | ACTIVE |
-| 2026-10-23 | game-recon | 游戏/竞品 | 小游戏拆解：包体/引擎/UI/循环/数值/商业化→规格表 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/game-recon） | ACTIVE |
-| 2026-11-25 | mv-aesthetic-seats | 内容/MV | MV 美学九席（导演/编剧/剪辑/摄影/调色/表演/美术考据/受众/文字）：判据+检查单+辩论点固化，机检先行再由席位判读 | 登记册=subsidiaries/cph4/subsidiaries/cph4/agents/seats/mv-aesthetic-seats.json·执行器=subsidiaries/cph4/tools/selfsubsidiaries/media/aesthetic_panel.py·宿主=bm-c | ACTIVE |
-| 2026-12-08 | verification-before-completion | 研究/质量 | 完成前验证闸：无新证据不得宣称完成（Iron Law），commit/PR 前先跑验证命令读全输出 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/verification-before-completion）·源=obra/superpowers MIT | ACTIVE |
-| 2026-12-08 | requesting-code-review | 研究/质量 | 请求评审闸：派评审时给足上下文+具体问题，评审者只按证据判 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/requesting-code-review）·源=obra/superpowers MIT | ACTIVE |
-| 2026-12-08 | receiving-code-review | 研究/质量 | 接收评审闸：对评审意见逐条核验、禁情绪化辩护、改后复验 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/receiving-code-review）·源=obra/superpowers MIT | ACTIVE |
-| 2026-12-08 | ffmpeg-skill | 内容/媒体 | 本地 FFmpeg 剪辑执行器：41 工具（切片/拼接/字幕/混音/HDR/平台导出），纯本地零云端 | skill（canon=subsidiaries/cph4/subsidiaries/cph4/skills/ffmpeg-skill·含 scripts68+references12）·源=kajisho5/ffmpeg-skill MIT | ACTIVE |
+| 2026-10-23 | content-recon | 内容/竞品 | 短剧/漫剧竞品拆解：钩子/集结构/节奏/字幕/AI痕迹→配方卡 | skill（canon=subsidiaries/cph4/skills/content-recon） | ACTIVE |
+| 2026-10-23 | game-recon | 游戏/竞品 | 小游戏拆解：包体/引擎/UI/循环/数值/商业化→规格表 | skill（canon=subsidiaries/cph4/skills/game-recon） | ACTIVE |
+| 2026-11-25 | mv-aesthetic-seats | 内容/MV | MV 美学九席（导演/编剧/剪辑/摄影/调色/表演/美术考据/受众/文字）：判据+检查单+辩论点固化，机检先行再由席位判读 | 登记册=subsidiaries/cph4/agents/seats/mv-aesthetic-seats.json·执行器=subsidiaries/cph4/tools/selfsubsidiaries/media/aesthetic_panel.py·宿主=bm-c | ACTIVE |
+| 2026-12-08 | verification-before-completion | 研究/质量 | 完成前验证闸：无新证据不得宣称完成（Iron Law），commit/PR 前先跑验证命令读全输出 | skill（canon=subsidiaries/cph4/skills/verification-before-completion）·源=obra/superpowers MIT | ACTIVE |
+| 2026-12-08 | requesting-code-review | 研究/质量 | 请求评审闸：派评审时给足上下文+具体问题，评审者只按证据判 | skill（canon=subsidiaries/cph4/skills/requesting-code-review）·源=obra/superpowers MIT | ACTIVE |
+| 2026-12-08 | receiving-code-review | 研究/质量 | 接收评审闸：对评审意见逐条核验、禁情绪化辩护、改后复验 | skill（canon=subsidiaries/cph4/skills/receiving-code-review）·源=obra/superpowers MIT | ACTIVE |
+| 2026-12-08 | ffmpeg-skill | 内容/媒体 | 本地 FFmpeg 剪辑执行器：41 工具（切片/拼接/字幕/混音/HDR/平台导出），纯本地零云端 | skill（canon=subsidiaries/cph4/skills/ffmpeg-skill·含 scripts68+references12）·源=kajisho5/ffmpeg-skill MIT | ACTIVE |
 
 | 2026-10-29 | subsidiary-coo | 子公司运营 | 席位本体：七司条线判读/归因/升级（bm-m 总控承载·不新建注册表与调度器） | canon=subsidiaries/cph4/fleet/subsidiary-coo/BLUEPRINT.md | ACTIVE |
 | 2026-10-29 | ops-bigmoney | 子公司运营 | 金融公司：数据/回测/审计闸三段判读 | canon=AGENTS.md §ops-bigmoney·条线=bigmoney | ACTIVE |
@@ -143,7 +143,7 @@
 **已有席位（盘清·全部可调用）**：视觉定义 `art-bible`／单件规格 `asset-spec`／画面构成 `canvas-design`／主题配色 `theme-factory`／设计审查 `design-review`／设计系统 `design-system`／交互与视觉 `ux-design`+`ux-review`／游戏界面 `game-ui-ux`／游戏美术 `create-game-assets`／关卡 `level-design`／像素 `pixel-art-studio`／MV 导演 `tw-mv-director`／专家群 `bigstream-expert-panel`／MV 色彩 `mv-colorist`／MV 灯光 `mv-lighting`／MV 表演 `mv-performance`／MV 年代道具 `mv-props-era`／MV 选角 `mv-casting`／MV 剪辑节奏 `mv-edit-rhythm`／短剧导演 `drama-director`／技术美术 `technical-artist`／着色器 `unity-shader-specialist`。
 
 **新增（本次落地）**：
-- `subsidiaries/cph4/subsidiaries/cph4/skills/art-critique/SKILL.md` — 审美批判席：构图/光/色/材质/表演/叙事六面打分 + 可执行修改指令。用于"机器全绿但人一眼看出问题"。
+- `subsidiaries/cph4/skills/art-critique/SKILL.md` — 审美批判席：构图/光/色/材质/表演/叙事六面打分 + 可执行修改指令。用于"机器全绿但人一眼看出问题"。
 - `subsidiaries/cph4/tools/mv_aesthetic_gate.py` — 把审美变成数字：逐镜 luma/sat/edge/色温/同色连段；判 DARK(<35/255)、BLOWN(>190)、FLAT(edge<0.02)、同色连段≥6。
 
 **执法位**：任何成片/关键帧/界面交付前，除技术闸外必须跑 `mv_aesthetic_gate` 并附 art-critique 六面表；两者任一判负不得交付。

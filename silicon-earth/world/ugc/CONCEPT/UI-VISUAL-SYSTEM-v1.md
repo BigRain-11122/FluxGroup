@@ -2,7 +2,7 @@
 
 > 日期：2026-12-06 · 席位：游戏 UI/UX 与信息设计总监 · 性质：**概念件**。不改代码、不改契约、不改门禁、不改 `style.json`。
 > 范围：游戏内 HUD、世界层叠痕、图标与信息设计。`UGC-UI-CANON-v1.md` 作用于 UGC 工具界面（`silicon-earth/world/ugc/demo/`），两者互不覆盖；只有共用令牌（字号下限、间距节奏、结论先行、破坏性动作配色、主按钮唯一）互相借用，借用处标 `[INFERRED]`。
-> 依据：`silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md`、`silicon-earth/CHARTER.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md`、`silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`、`silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md`；辅助：`UGC-UI-CANON-v1.md`、`PROMPT-SPEC-v1.md`、`REVISION-20261205/ART-OPT-REPAIR-SHOP-20261205.md`。
+> 依据：`silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md`、`silicon-earth/docs/CHARTER.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md`、`silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`、`silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md`；辅助：`UGC-UI-CANON-v1.md`、`PROMPT-SPEC-v1.md`、`REVISION-20261205/ART-OPT-REPAIR-SHOP-20261205.md`。
 > 权威顺序：`CHARTER.md` / `DECISIONS.md` > `SILICON-WORLD-PLAY-v0.2.md` > `style.json` > `AESTHETIC-DEFINITION-v1.md` > `COLOR-DIRECTION-v2.md` / `PROFESSIONAL-ART-STUDY-v1.md`（概念图口径）> 本件。`WORLD-UNDERSTANDING-v1.md` 自述为理解件、非新正典，本件引用其代码映射与反推时逐项标注。
 
 | 标签 | 含义 |

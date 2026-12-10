@@ -8,7 +8,7 @@
   换成真实通道——把等待时间从"整条链路"压到"一步替换"。
 
 产出（都进 git）：
-  subsidiaries/media/subsidiaries/domain/index.html      一页商品页（商品/价格/支付占位/退款说明）
+  subsidiaries/domain/index.html      一页商品页（商品/价格/支付占位/退款说明）
   subsidiaries/cph4/fleet/subsidiaries/domain/PRICING.json 三档定价（含成本与毛利假设，来源标注）
   subsidiaries/cph4/fleet/subsidiaries/domain/PAY-INTEGRATION.md 支付接入清单（资质到位后照单执行）
 用法：python3 subsidiaries/cph4/tools/fleet/domain_prep.py
@@ -110,7 +110,7 @@ def main():
         f.write(page())
     with open(os.path.join(CFG_DIR, "PAY-INTEGRATION.md"), "w", encoding="utf-8") as f:
         f.write(integration())
-    print("[domain-prep] wrote subsidiaries/media/subsidiaries/domain/index.html, subsidiaries/cph4/fleet/subsidiaries/domain/{PRICING.json,PAY-INTEGRATION.md}")
+    print("[domain-prep] wrote subsidiaries/domain/index.html, subsidiaries/cph4/fleet/subsidiaries/domain/{PRICING.json,PAY-INTEGRATION.md}")
     return 0
 
 

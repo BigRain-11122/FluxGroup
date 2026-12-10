@@ -38,7 +38,7 @@
 ## Relationships
 - FLUX = the flow (top level).
 - CPH4 Labs = the engine that powers the flow.
-- The lines run on the engine: subsidiaries/gaming/subsidiaries/quant/media produce; BigDomain runs the co-creation platform; BigCompute commercializes compute through real-world channels (store/livestream) and digests group compute costs; BigLife supplies population and minds.
+- The lines run on the engine: subsidiaries/quant/media produce; BigDomain runs the co-creation platform; BigCompute commercializes compute through real-world channels (store/livestream) and digests group compute costs; BigLife supplies population and minds.
 - Philosophy is guarded by Qiqi, owned by the family.
 
 ## System architecture（系统三层结构 · 2026-09-23 立）

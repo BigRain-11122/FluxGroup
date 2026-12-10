@@ -3,7 +3,7 @@
 > 立：2026-12-04（bm-b / 车道 codex/ugc-import）
 > 取代：`PLAN-v1.md`（其"资产管线 → 引擎美化"骨架继续有效，但**关键路径换靶**）
 > 依据：CEO 2026-12-04 指令（UGC 让玩家参与决定硅基社会怎么活；版本/落位/采用三分；评审≠采用；作者提参数、世界算结果；首街验收=单机可持续世界）
-> 上位：`silicon-earth/CHARTER.md` v2.0、`DECISIONS.md` D1–D14（**D15–D19 尚未入仓，本文件是把 CEO 口头令落成可执行验收的第一份载体**）
+> 上位：`silicon-earth/docs/CHARTER.md` v2.0、`DECISIONS.md` D1–D14（**D15–D19 尚未入仓，本文件是把 CEO 口头令落成可执行验收的第一份载体**）
 
 ---
 
@@ -12,7 +12,7 @@
 | 我此前的认知 | 盘上实况（2026-12-04 12:4x 核） | 处置 |
 |---|---|---|
 | canon 在 `D:\FluxGroup\silicon-earth` | 本机无 D:\FluxGroup；canon 在 **`E:\Flux` 仓库的 `silicon-earth/` 子树**（稀疏未检出，从 `origin/silicon-earth` 读） | 一律 `git show origin/silicon-earth:<path>` 读，不猜路径 |
-| DECISIONS 有 D19 | `origin/silicon-earth:silicon-earth/DECISIONS.md` 只到 **D14**（89 行） | D15+ 由总控落；本计划以 CEO 原话为准，不假装已有裁决 |
+| DECISIONS 有 D19 | `origin/silicon-earth:silicon-earth/docs/DECISIONS.md` 只到 **D14**（89 行） | D15+ 由总控落；本计划以 CEO 原话为准，不假装已有裁决 |
 | 引擎工程 = `silicon-earth/engine` | 实为 **`silicon-earth/modules/m-a4-engine/project`**（团结工程，含 FirstStreet.unity / FirstStreetBuild.cs / RegionView.cs） | 引擎侧一律对准该工程 |
 | 已有 `UgcPackageLoader.cs`、`adoption.schema.json`、`ugc-package.schema.json`、`tools/adoption_check.py` | **全部不存在**（四个分支全查过） | 属本计划 P0 新建，不引用不存在的件 |
 

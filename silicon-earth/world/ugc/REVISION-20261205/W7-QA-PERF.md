@@ -1,6 +1,6 @@
 # W7 QA / 性能席报告（2026-12-06）
 
-> 授权：job 19。写集仅 `silicon-earth/world/ugc/test/integration/**` 与本报告。未改 `tools/verify-pin.mjs`、`tools/judge.mjs`、`silicon-earth/DECISIONS.md`、`m-a4-engine`。
+> 授权：job 19。写集仅 `silicon-earth/world/ugc/test/integration/**` 与本报告。未改 `tools/verify-pin.mjs`、`tools/judge.mjs`、`silicon-earth/docs/DECISIONS.md`、`m-a4-engine`。
 > 证据原则：机器输出优先；`NOT ASSESSED`/`MISSING` 不算通过；不用功能数量汇报进度；性能不编数字。
 
 ## 一、落地的 integration 入口（8 个，均已实跑）

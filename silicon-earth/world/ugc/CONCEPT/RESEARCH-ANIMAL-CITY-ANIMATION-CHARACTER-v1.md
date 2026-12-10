@@ -3,7 +3,7 @@
 > 日期：2026-12-06 · 范围：Animal City Animation (2016) / Animal City Animation+ (2022) / Animal City Animation 2 (2025) 的角色与表演设计。
 > 本件是**只读网络研究的唯一写入产物**；不修改任何既有文档、契约、资产或设定。
 > 用途：从美式动画公司/主创/动画行业来源提炼**可迁移的设计规则**，服务于 `silicon-earth` 硅基世界居民视觉系统；**不是**角色借鉴清单。
-> 权威顺序：`silicon-earth/CONTRACTS/*` > `silicon-earth/world/ugc/style.json` > `silicon-earth/DECISIONS.md` > 既有概念件 > 本件。冲突时改本件，不改上游。
+> 权威顺序：`silicon-earth/CONTRACTS/*` > `silicon-earth/world/ugc/style.json` > `silicon-earth/docs/DECISIONS.md` > 既有概念件 > 本件。冲突时改本件，不改上游。
 
 ---
 

@@ -1,6 +1,6 @@
 # 决策日志索引（7×24 巡查用）
 
-> 只存指针，不复制长文。裁决正身=`silicon-earth/DECISIONS.md`（冲突以它为准）；门槛正身=`silicon-earth/docs/WORLD-CLASS-BARS-v1.md`；制度正身=`silicon-earth/GOVERNANCE-7X24-v1.md`。
+> 只存指针，不复制长文。裁决正身=`silicon-earth/docs/DECISIONS.md`（冲突以它为准）；门槛正身=`silicon-earth/docs/WORLD-CLASS-BARS-v1.md`；制度正身=`silicon-earth/docs/GOVERNANCE-7X24-v1.md`。
 > 路径根=`K:\Fluxgroup\FluxGroup\`。回执路径不存在 = `NOT_ASSESSED`，不等于 `PASS`。本件只加行，不改 DECISIONS.md 正文。
 
 ## 1 裁决指针
@@ -29,13 +29,13 @@
 
 | 车道 | job | 块面 | 回执/证据路径 | 状态源 |
 |---|---|---|---|---|
-| L1 翻案审查 | 7 | 机位/风格 | `world/ugc/REVISION-20261205/REVERSAL-D24-CAMERA-STYLE.md` | `silicon-earth/STATUS.md` |
-| L2 权威数据 | 8 | day573 | `world/ugc/REVISION-20261205/RUNTIME-DATA-RECOVERY.md` | `silicon-earth/STATUS.md` |
-| L3 体素主产线 | 9 | B4 通道 | `world/ugc/tools/palette.mjs`；`voxel-render2.mjs`；`tools/sd/align.py` | `silicon-earth/STATUS.md` §门禁快照 |
-| L4 引擎接口 | 10 | B5 | `world/ugc/REVISION-20261205/ENGINE-INTERFACE.md` | `silicon-earth/STATUS.md` |
-| L5 本地批产 | — | B7 | `world/ugc/tools/silicon_art_batch.py`；`silicon_art_post.py` | `silicon-earth/STATUS.md` §三条美术管线实测 |
-| L6 QA 判据 | 11 | B8 | `world/ugc/tools/verify-pin.mjs`；`mutation-test.mjs`；`judge.mjs`；`checkpoint.mjs` | `silicon-earth/STATUS.md` §门禁快照 |
-| L7 上线节奏 | 12 | 路线 | `world/ugc/REVISION-20261205/ROADMAP-7X24.md` | `silicon-earth/STATUS.md` |
+| L1 翻案审查 | 7 | 机位/风格 | `world/ugc/REVISION-20261205/REVERSAL-D24-CAMERA-STYLE.md` | `silicon-earth/docs/STATUS.md` |
+| L2 权威数据 | 8 | day573 | `world/ugc/REVISION-20261205/RUNTIME-DATA-RECOVERY.md` | `silicon-earth/docs/STATUS.md` |
+| L3 体素主产线 | 9 | B4 通道 | `world/ugc/tools/palette.mjs`；`voxel-render2.mjs`；`tools/sd/align.py` | `silicon-earth/docs/STATUS.md` §门禁快照 |
+| L4 引擎接口 | 10 | B5 | `world/ugc/REVISION-20261205/ENGINE-INTERFACE.md` | `silicon-earth/docs/STATUS.md` |
+| L5 本地批产 | — | B7 | `world/ugc/tools/silicon_art_batch.py`；`silicon_art_post.py` | `silicon-earth/docs/STATUS.md` §三条美术管线实测 |
+| L6 QA 判据 | 11 | B8 | `world/ugc/tools/verify-pin.mjs`；`mutation-test.mjs`；`judge.mjs`；`checkpoint.mjs` | `silicon-earth/docs/STATUS.md` §门禁快照 |
+| L7 上线节奏 | 12 | 路线 | `world/ugc/REVISION-20261205/ROADMAP-7X24.md` | `silicon-earth/docs/STATUS.md` |
 
 ## 4 W1–W8 回执指针
 
@@ -48,7 +48,7 @@
 | W5 PBR 归一 | 17 | B6 | `world/ugc/REVISION-20261205/W5-PBR-NORMALIZE.md` | 以文件实测为准 |
 | W6 通道链 | 18 | B7 | `world/ugc/REVISION-20261205/W6-CHANNELS.md` | 未落盘=`NOT_ASSESSED` |
 | W7 QA/性能 | 19 | B8 | `world/ugc/REVISION-20261205/W7-QA-PERF.md` | 未落盘=`NOT_ASSESSED` |
-| W8 治理 | 20 | 制度 | `silicon-earth/GOVERNANCE-7X24-v1.md`；`DECISION-LOG.md`；`REVIEW-TEMPLATE.md` | 本件=W8 回执 |
+| W8 治理 | 20 | 制度 | `silicon-earth/docs/GOVERNANCE-7X24-v1.md`；`DECISION-LOG.md`；`REVIEW-TEMPLATE.md` | 本件=W8 回执 |
 
 > 巡查先查文件存在与命令输出，再改状态列；只写指针，不在本件展开报告正文。
 

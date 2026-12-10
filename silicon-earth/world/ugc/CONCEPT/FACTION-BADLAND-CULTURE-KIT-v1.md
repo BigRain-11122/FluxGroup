@@ -357,8 +357,8 @@ Albedo / base-colour layer only: no baked light, no ambient occlusion, no contac
 1. `silicon-earth/modules/m-w1-regions/data/regions.json` — L50 / L57 / L64：R07 / R08 / R09 的 id、name、kind、population 与三条区注（经 FACTION-VISUAL-SYSTEM-v1 §1.1 与 §5 转录）。
 2. `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` — L16–L35 `MAP`、L37–L39 `CAMP`：三派组织与权重、烂地阵营（经 FACTION-VISUAL-SYSTEM-v1 §1.2 转录）。
 3. `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` — L10–L15 两公理、L17–L22 六入口与主轴、L86–L98 九系统、L110–L116 美术约束。
-4. `silicon-earth/CHARTER.md` — L9–L18 产品定义、六入口、主轴与"政治战乱占一成"；L21–L28 两公理。
-5. `silicon-earth/DECISIONS.md` — D10 L64–L71 外来玩家 `by:"player"`；D15 L134–L145 作品/落位/采用三分；D18 L173–L193 机位；D24 L264–L276 `style.json` 新风格正典；D25 L277–L288 仅 day573 快照为历史证据。
+4. `silicon-earth/docs/CHARTER.md` — L9–L18 产品定义、六入口、主轴与"政治战乱占一成"；L21–L28 两公理。
+5. `silicon-earth/docs/DECISIONS.md` — D10 L64–L71 外来玩家 `by:"player"`；D15 L134–L145 作品/落位/采用三分；D18 L173–L193 机位；D24 L264–L276 `style.json` 新风格正典；D25 L277–L288 仅 day573 快照为历史证据。
 6. `silicon-earth/world/ugc/CONCEPT/FACTION-VISUAL-SYSTEM-v1.md` — §0 标记与硬禁、§1.1/§1.2 底表、§2.2 建筑语言/材料/强调色/标识物、§2.3 玩家接口、§3 四阵营色脚本、§4.7–§4.9 逐派一页。
 7. `silicon-earth/world/ugc/CONCEPT/COLOR-DIRECTION-v4-SUNNY-WESTERN-3D-STUDIO.md` — §1 气质四支柱、§2 明度与色彩目标、§3 亮色板、§4 九区明亮基因、§5 Prompt 必写段、§6 硬禁（覆盖旧 v2/v3 灰暗口径）。
 8. `silicon-earth/world/ugc/CONCEPT/REALITY-ABOVE-REALITY-v1.md` — §2 硅基现实锚、§3 四道闸、§4 老少皆宜、§5 Steam 差异化、§7 一票否决。

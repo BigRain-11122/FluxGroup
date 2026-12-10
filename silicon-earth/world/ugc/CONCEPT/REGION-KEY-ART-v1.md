@@ -3,7 +3,7 @@
 > 席位：游戏环境概念设计总监 · 日期：2026-12-06 · 性质：**概念规格**。只写本文件；不改代码、不改契约、不改门禁、不烘资产、不出图。
 > 覆盖：R01–R09，每区一页。对象为**区域关键场景（region key art）**——一个自洽的地标 vignette，不是单栋可复用资产；单栋资产仍走 `DESIGN/BUILDINGS/` 既有规格与本件共用的硬锁。
 >
-> **权威链**：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `silicon-earth/DECISIONS.md` D24 > `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` 与 `SILICON-WORLD-PLAY-v0.2.md` > `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` > `COLOR-DIRECTION-v2.md` > `PROFESSIONAL-ART-STUDY-v1.md` > 本件。数值冲突一律向上让位。
+> **权威链**：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `silicon-earth/docs/DECISIONS.md` D24 > `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` 与 `SILICON-WORLD-PLAY-v0.2.md` > `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` > `COLOR-DIRECTION-v2.md` > `PROFESSIONAL-ART-STUDY-v1.md` > 本件。数值冲突一律向上让位。
 > **事实源**：`silicon-earth/modules/m-w1-regions/data/regions.json` v1.1（id / name / kind / population / note 为**区注正典**）；势力据点取自 `m-p1-resident/src/census/assign_powers.py` 的 `MAP`/`CAMP`（经 WORLD-UNDERSTANDING §5 转录）。
 >
 > **标记**

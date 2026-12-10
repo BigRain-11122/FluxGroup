@@ -460,8 +460,8 @@ D26 的几十万 CCU 与 95% 好评是**新北极星，不是当前承诺**；D2
 
 指定必读八件（相对 `K:\Fluxgroup\FluxGroup\`）：
 
-1. `silicon-earth/CHARTER.md` — §一 六入口与主轴；§二 两公理；§三 六层与团结引擎；§八 不做什么。
-2. `silicon-earth/DECISIONS.md` — D10 外来玩家 `by:"player"`；D12 引擎；D13 产品方向与首店；D15 UGC 三分；D16 A1–A10；D17 冻结扩张；D18–D23 坐标/机位/工坊/口径；D24 风格；D25 day573；D26/D27 北极星与质量门校准。
+1. `silicon-earth/docs/CHARTER.md` — §一 六入口与主轴；§二 两公理；§三 六层与团结引擎；§八 不做什么。
+2. `silicon-earth/docs/DECISIONS.md` — D10 外来玩家 `by:"player"`；D12 引擎；D13 产品方向与首店；D15 UGC 三分；D16 A1–A10；D17 冻结扩张；D18–D23 坐标/机位/工坊/口径；D24 风格；D25 day573；D26/D27 北极星与质量门校准。
 3. `silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md` — §一 大世界三判据与反判据；§二 盘上骨架；§三 九系统全文；§四 三档时间；§五 三样资源；§六 核心循环；§七 六入口降级；§八 一期三套；§九 现实对账；§十 版本阶梯；§十一 唯一输。
 4. `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` — §0–§1 一句话与两公理；§2 六入口主轴；§3 世界运行链；§4 九区；§5 九势力四阵营及反推声明；§6 七面模型；§7 九系统；§8 叙事母题；§9 对美术/UGC 约束；§10 数据矛盾；§11 工作口径。
 5. `silicon-earth/DESIGN/SILICON-WORLD-ENTRY-v1.md` — §二–§五 第一屏/一个人/三动作/回访；§六–§七 宏大三来源与五门槛；§八 验收；§九–§十 明确不做与 v0.2 关系；§十一 原型已实装三样。

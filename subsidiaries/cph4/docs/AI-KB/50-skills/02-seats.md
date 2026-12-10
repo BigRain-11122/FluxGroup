@@ -3,7 +3,7 @@ id: skills.seats
 title: 席位与工序分工
 layer: skills
 questions: ["谁负责哪道工序", "哪台机跑"]
-facts: ["LINE-REGISTRY.json(stages)", "subsidiaries/cph4/subsidiaries/cph4/agents/AGENT-LIBRARY.md"]
+facts: ["LINE-REGISTRY.json(stages)", "subsidiaries/cph4/agents/AGENT-LIBRARY.md"]
 generated_at: 2026-11-08T00:59:40
 generator: subsidiaries/cph4/tools/kb/build_kb.py
 written_by: template

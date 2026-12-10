@@ -1,6 +1,6 @@
 # W2 · UGC 采用链交付报告（2026-12-06）
 
-> 席位：W2 UGC 采用链（job 14，`silicon-earth/STATUS.md` L62）
+> 席位：W2 UGC 采用链（job 14，`silicon-earth/docs/STATUS.md` L62）
 > 授权：仅新增 `tools/{pkg-check.mjs,world-run.mjs,session.mjs}` 与 `rules/adopt.js`；
 >       产物只写 `subsidiaries/media/**/candidates/**`、`receipts/candidates/**` 与本文件。
 > 依据：`PLAN-v2.md` P0–P3、`DECISIONS.md` D15 / D16 / D25、`WORLD-CLASS-BARS-v1.md` §1–§3。

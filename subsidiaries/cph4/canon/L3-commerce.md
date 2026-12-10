@@ -15,7 +15,7 @@
 
 ## 三、规则与契约指针
 
-`silicon-earth/DOMAINS.md` §四 · BigDomain BLUEPRINT（三红线：禁炒地/禁包装溢价/共治权不出售）
+`silicon-earth/docs/DOMAINS.md` §四 · BigDomain BLUEPRINT（三红线：禁炒地/禁包装溢价/共治权不出售）
 
 ## 四、经验与教训（结论行，细节在 LESSONS.jsonl）
 

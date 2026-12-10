@@ -1,6 +1,6 @@
 # S5 · 运营/安全席：反作弊 · 账号安全 · 隐私/数据合规 · Steam 平台合规 · 社区治理 · 事故响应框架
 
-> 席位：S5 运营/安全席（`silicon-earth/GOVERNANCE-7X24-v1.md` §一 红队/QA 相邻域的运营安全面；D26 §4 S3–S5 安全依赖收口位）。
+> 席位：S5 运营/安全席（`silicon-earth/docs/GOVERNANCE-7X24-v1.md` §一 红队/QA 相邻域的运营安全面；D26 §4 S3–S5 安全依赖收口位）。
 > **性质：只做调研 + 写报告。未改任何代码、契约、配置、`STATUS.md`、`DECISIONS.md`；未跑压测；未调用付费资源；未提交。** 本报告是框架与门控规格，**不是验收回执、不是 build 授权**。
 > 授权链：`DECISIONS.md` D26（全球同时在线北极星）→ `GOVERNANCE-7X24-v1.md` §二/§五 → `subsidiaries/cph4/skills/compliance-guard/SKILL.md`（合规阶段门控 v1）→ `subsidiaries/cph4/registry/law-registry.md` 2026-10-16 八批 → `silicon-earth/world/ugc/UGC-THREAT-MODEL-v1.md`（安全正典）→ 同目录 S1–S4 报告。
 > 生成：2026-12-06（Asia/Shanghai）。GitHub 三查抓取日：**2026-12-06**（星数为当日快照，会漂移）。

@@ -81,6 +81,15 @@ def check(root, spec):
         n = len([x for x in tracked.splitlines() if x.strip()])
         if n:
             errs.append("主仓在跟踪子仓文件：%s（%d 件）" % (rel, n))
+    # 根结构闸（CEO 2026-12-09 令：根下只许两条线）：白名单外多一项即报错，
+    # 让「整洁」变成机检而不是自觉。隐藏项（.codely-cli 等）不参与判定。
+    allowed = set(spec.get("root_allow") or [])
+    if allowed:
+        for e in sorted(os.listdir(root)):
+            if e.startswith("."):
+                continue
+            if e not in allowed:
+                errs.append("根下多出：%s（只许 %s）" % (e, " / ".join(sorted(allowed))))
     hook = os.path.join(root, "subsidiaries", "cph4", "tools", "hooks", "pre-commit")
     if not os.path.isfile(hook):
         errs.append("缺 subsidiaries/cph4/tools/hooks/pre-commit（门禁未接电）")

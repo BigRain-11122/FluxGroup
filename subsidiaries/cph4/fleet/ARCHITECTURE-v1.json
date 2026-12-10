@@ -16,7 +16,7 @@
       "name_en": "Silicon Universe",
       "dir": "silicon-earth",
       "modules_dir": "silicon-earth/modules",
-      "canon": "silicon-earth/ARCHITECTURE-MODULES-v1.md",
+      "canon": "silicon-earth/docs/ARCHITECTURE-MODULES-v1.md",
       "checker": "silicon-earth/tools/module_map.py",
       "layer_count": 7,
       "module_count": 19,

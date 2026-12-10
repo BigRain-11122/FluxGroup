@@ -18,7 +18,7 @@
    "on_unlock": [
     {
      "step": "商品页 v1（商品+价格+支付入口占位+退款说明）",
-     "deliverable": "subsidiaries/media/subsidiaries/domain/index.html",
+     "deliverable": "subsidiaries/domain/index.html",
      "accept": "一页可直接打开；四要素齐；价格与退款条款与 PRICING 一致",
      "owner": "bm-a",
      "needs": "cpu",
@@ -63,7 +63,7 @@
     {
      "step": "商城前置件：商品页+定价表+支付接入清单",
      "cmd": "python subsidiaries/cph4/tools/fleet/domain_prep.py",
-     "deliverable": "subsidiaries/media/subsidiaries/domain/index.html",
+     "deliverable": "subsidiaries/domain/index.html",
      "accept": "页面可打开；三档价格+退款说明齐；未验证的成本/毛利标 unverified；支付按钮为占位",
      "owner": "bm-m",
      "needs": "cpu"

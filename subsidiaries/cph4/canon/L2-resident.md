@@ -23,7 +23,7 @@ OSLoop 在跑；2026-12-02 已完成历史归一（旧史存 `archive/pre-fork-2
 
 ## 三、规则与契约指针
 
-`silicon-earth/DOMAINS.md` §三（人口层职责）· `subsidiaries/cph4/fleet/NESTED-REPOS-v1.md` ·
+`silicon-earth/docs/DOMAINS.md` §三（人口层职责）· `subsidiaries/cph4/fleet/NESTED-REPOS-v1.md` ·
 `silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/AUTO-DRIVE.md`（任务队列与台账）·
 `CONTRACTS/snapshot.schema.json`（下发协议）· `CONTRACTS/factions.schema.json`（势力与 mod 纪律）
 

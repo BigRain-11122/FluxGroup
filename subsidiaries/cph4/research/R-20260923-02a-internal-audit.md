@@ -15,7 +15,7 @@
 | 2,862 | 2,003 | subsidiaries/cph4/docs/architecture.md | 2,508 | 1,756 | subsidiaries/gaming/README.md |
 | 2,446 | 1,712 | subsidiaries/cph4/fleet/onboarding.md | 2,208 | 1,546 | README.md |
 | 1,779 | 1,245 | subsidiaries/cph4/fleet/fleet-allocations.md | 1,690 | 1,183 | subsidiaries/cph4/fleet/scheduling.md |
-| 1,464 | 1,025 | subsidiaries/cph4/fleet/local-first.md | 其余 4 件 | ≈3,866 | subsidiaries/quant/subsidiaries/media/domain 线 README |
+| 1,464 | 1,025 | subsidiaries/cph4/fleet/local-first.md | 其余 4 件 | ≈3,866 | subsidiaries/media/domain 线 README |
 
 ## §2 记忆面 10 文件实测（178,887 chars ≈ **12.5 万 token**——比治理面更重）
 

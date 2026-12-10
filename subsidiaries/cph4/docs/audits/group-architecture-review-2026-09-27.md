@@ -93,7 +93,7 @@
 | 7 | **像素小镇族历史件**（美学档案/看板打磨清单/看板专家评审报告等） | 历史正典保留（U175 上位转向=停役非删除；像素小镇看板=唯一总控入口在役） | ✅ 无需动作 |
 | 8 | 撞号族/法熵加速/回执缺位/机制债等十条短板 | **已由 top-rules-review-2026-09-26 全量承接**（四环周期律+六柱 v2.0·立法到首环 <1 天）——本件不重复登记 | ✅ 承接确认 |
 
-| 9 | **governance.md §0 三层结构图滞后**：diagram 仍四线（subsidiaries/gaming/subsidiaries/quant/subsidiaries/media/cph4），09-23/24 开线的 subsidiaries/domain/silicon-earth/life/compute 三线未入图——与 architecture.md 系统三层结构（全七线）不一致，新机 AI 首读图=缺三司 | 收尾批补全三线+changelog 溯源（实况优先） | ✅ 收尾批 |
+| 9 | **governance.md §0 三层结构图滞后**：diagram 仍四线（subsidiaries/quant/subsidiaries/media/cph4），09-23/24 开线的 subsidiaries/domain/silicon-earth/life/compute 三线未入图——与 architecture.md 系统三层结构（全七线）不一致，新机 AI 首读图=缺三司 | 收尾批补全三线+changelog 溯源（实况优先） | ✅ 收尾批 |
 | 10 | **HQ README.md 目录树滞后**：directory layout 缺 silicon-earth/life/subsidiaries/compute/domain 三线；subsidiaries/cph4/docs/ 块缺 master-plan/orders/patrol/research-dept/audits | 收尾批同步六线+横切层+docs 扩容 | ✅ 收尾批 |
 | 11 | **AI.md §1 机队行滞后**：bm-c（09-24 入队·唯一 16GB 档+云端发射面）未入行·缺「CEO 笔记本=豁免位」 | 收尾批对齐 fleet-allocations §一/§八（BG-A/B·C 旧称一并归并） | ✅ 收尾批 |
 | 12 | **线 README 三件滞后**：life（美术载体仍记「1 号高清赛博像素世界风」——U227/228 载体终转后城市载体=日式手绘动画导演二次元·规划书 v2.0 明文「城市资产不再走像素化」）；media+domain（remote 仍记「待 CEO 建」——实况 Bigmedia 09-23 接通/BigDomain 09-24 建库首推毕·governance §2 登记簿在册） | 收尾批三件定向勘误（集团层文件·每处带勘误注记） | ✅ 收尾批 |

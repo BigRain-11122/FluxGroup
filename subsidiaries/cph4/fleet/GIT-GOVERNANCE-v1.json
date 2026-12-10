@@ -200,5 +200,17 @@
     "subsidiaries/cph4/tools/fleet/subsidiary_dirs.py",
     "subsidiaries/cph4/tools/fleet/naming_check.py --staged",
     "subsidiaries/cph4/tools/fleet/git_gov_check.py --check"
-  ]
+  ],
+  "root_allow": [
+    "silicon-earth",
+    "subsidiaries",
+    "AI.md",
+    "BRAND.md",
+    "CODELY.md",
+    "NOW.md",
+    "README.md",
+    "REPO-MAP.md",
+    "RULES.md"
+  ],
+  "root_note": "CEO 2026-12-09 令：根下只许两条线（silicon-earth 线 A / subsidiaries 线 B）+ 根文件；隐藏项不参判。"
 }

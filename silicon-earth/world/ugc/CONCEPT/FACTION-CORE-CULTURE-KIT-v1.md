@@ -2,7 +2,7 @@
 
 > 2026-12-06 · 用户令：只为**协议方 / 产能方 / 能量方**写文化、服化道、场景、道具规格；**只写本文件，不改其他文件**。
 > 性质：**接口设计件**，不是正典、不是新设定、不改任何契约、代码、`style.json` 或门禁。
-> 权威顺序：`silicon-earth/CHARTER.md`、`DECISIONS.md`、`DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`modules/m-w1-regions/data/regions.json`、`modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/world/ugc/style.json` ＞ `COLOR-DIRECTION-v4-SUNNY-PIXAR.md`、`REALITY-ABOVE-REALITY-v1.md` ＞ `FACTION-VISUAL-SYSTEM-v1.md`、`RESIDENT-VISUAL-SYSTEM-v1.md`、`REGION-KEY-ART-v1.md`、`ANIMAL-CITY-ANIMATION-TRANSFORM-COSTUME-MAKEUP-PROPS-DESIGN-v1.md`、`CANON-AUDIT-v1.md` ＞ 本件。冲突时改本件，不改上游。
+> 权威顺序：`silicon-earth/docs/CHARTER.md`、`DECISIONS.md`、`DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`modules/m-w1-regions/data/regions.json`、`modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/world/ugc/style.json` ＞ `COLOR-DIRECTION-v4-SUNNY-PIXAR.md`、`REALITY-ABOVE-REALITY-v1.md` ＞ `FACTION-VISUAL-SYSTEM-v1.md`、`RESIDENT-VISUAL-SYSTEM-v1.md`、`REGION-KEY-ART-v1.md`、`ANIMAL-CITY-ANIMATION-TRANSFORM-COSTUME-MAKEUP-PROPS-DESIGN-v1.md`、`CANON-AUDIT-v1.md` ＞ 本件。冲突时改本件，不改上游。
 > 范围：势力数严格 9、阵营数严格 4；本件只展开**核心阵营三家**，不新增势力、区、组织、数值或门禁。
 > 出处口径：区注逐字来自 `regions.json` 九区；组织与权重逐条来自 `assign_powers.py` 的 `MAP`；目标/冲突仍是【INFERRED】，不升格为"设定如此"。
 
@@ -435,6 +435,6 @@ person seated on the stool, no frame, no border, transparent background with rea
 
 支撑件（同目录）：`RESIDENT-VISUAL-SYSTEM-v1.md` §0 宿主三值、§1 七面、§3 八剪影族、§4 职能标识、§5 势力强调色、§6 记忆跨度载体；`ANIMAL-CITY-ANIMATION-TRANSFORM-COSTUME-MAKEUP-PROPS-DESIGN-v1.md` §1.1 四锚点公式、§2 表面处理五层、§3 道具四原则与三家道具清单、§4 设计感五条、§5 prompt 模板；`REGION-KEY-ART-v1.md` R01/R02/R04 §2 主剪影三件套、§3 价值结构、§5 接口、§8 prompt；`CANON-AUDIT-v1.md` §2 T01–T09 负控清单；`INDEX.md` §4 边界。
 
-上游正典（相对 `K:\Fluxgroup\FluxGroup\`）：`silicon-earth/modules/m-w1-regions/data/regions.json`、`silicon-earth/modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/CHARTER.md`、`silicon-earth/DECISIONS.md`（D10 / D12 / D15 / D18 / D24 / D25）、`silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/DESIGN/BUILDINGS/POWER-STATION-CONCEPT-v1.md`。
+上游正典（相对 `K:\Fluxgroup\FluxGroup\`）：`silicon-earth/modules/m-w1-regions/data/regions.json`、`silicon-earth/modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/docs/CHARTER.md`、`silicon-earth/docs/DECISIONS.md`（D10 / D12 / D15 / D18 / D24 / D25）、`silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/DESIGN/BUILDINGS/POWER-STATION-CONCEPT-v1.md`。
 
 > 本件所有【INFERRED】与【DESIGN】条目均不进入正典。若要升格，须逐条带上上述证据引用并获得明确裁决；【NEEDS CEO】项不得自行选边或补造。

@@ -5,7 +5,7 @@ description: 智能体库库长席（集团 Agent/Skill 总册管理）。Use wh
 
 # 库长席工作法
 
-总册=`subsidiaries/cph4/subsidiaries/cph4/agents/AGENT-LIBRARY.md`（一切答案在册·先读再动）；治理法=同目录 `GOVERNANCE.md`。
+总册=`subsidiaries/cph4/agents/AGENT-LIBRARY.md`（一切答案在册·先读再动）；治理法=同目录 `GOVERNANCE.md`。
 
 ## 发现（这事谁干）
 1. 读总册 §0 CEO 直达速查 → 命中即按行调用。
@@ -13,7 +13,7 @@ description: 智能体库库长席（集团 Agent/Skill 总册管理）。Use wh
 3. 仍无 → 子代理 explore 搜 cph4 正典与各司 README 技能行；真无 = 缺口 → 走登记。
 
 ## 登记（产出新专家·当窗登记律）
-- 重复出现的角色被第二次执行、或按技能三问（周频复现/步骤稳定/知识难自持）过三 → 建 skill（走 skill-creator；canon 落 `subsidiaries/cph4/subsidiaries/cph4/skills/<name>/`；命名=小写连字符）+ 总册 §六表 append 一行（格式在表头）→ pathspec 提交上链。
+- 重复出现的角色被第二次执行、或按技能三问（周频复现/步骤稳定/知识难自持）过三 → 建 skill（走 skill-creator；canon 落 `subsidiaries/cph4/skills/<name>/`；命名=小写连字符）+ 总册 §六表 append 一行（格式在表头）→ pathspec 提交上链。
 - 登记 SKU 必带调用面（skill 名/canonical 路径/宿主机）；状态如实（ACTIVE/PLAN/RETIRED）。
 - 装机面：canon 写毕跑 `subsidiaries\cph4\tools\agent-library-sync.ps1` 装本机（次会话生效）。
 

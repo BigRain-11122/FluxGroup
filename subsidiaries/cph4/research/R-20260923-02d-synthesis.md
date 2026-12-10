@@ -15,7 +15,7 @@
 ## 二、三评互证撞点（独立评审的收敛=最高置信发现）
 
 1. **行数水位单独失效**（③实测 BigMoney 163 行<200 帽）→ 水位一律 chars/bytes 双轴（②③①均触）。
-2. **线记忆是盲区**（①③撞点）：subsidiaries/gaming/subsidiaries/media/silicon-earth/life/quant 线 CODELY.md ≈9.8k tok 不在原方案任何批。
+2. **线记忆是盲区**（①③撞点）：subsidiaries/media/silicon-earth/life/quant 线 CODELY.md ≈9.8k tok 不在原方案任何批。
 3. **记忆写竞态**（②③撞点）：根记忆同晚 49→54 条增速下，批3/批5 拆分覆写会与并行窗 append 互吞——冻结窗+快照→拆→diff 补写。
 4. **编码律**（②③撞点）：PS5.1 处理中文一律显式 UTF-8（集团已两次实证吃亏）。
 

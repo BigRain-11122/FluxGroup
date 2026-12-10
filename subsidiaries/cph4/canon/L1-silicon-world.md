@@ -13,11 +13,11 @@
 
 19 个模块；第一块 12m tile 已交付（384×384，32px/m，verify 五项机检全绿）；团结首街样场已完成 Windows 构建；下一步验证团结读取 Python 区域视图。
 
-2026-12-03 现行方向见硅基地球 D13：团结引擎多平台发行、Steam 优先，真人与硅基居民共居，世界自主生长并接纳玩家共创。首验为共同经营、居民主动行动、离线后果和作品采用。指针 `silicon-earth/CHARTER.md`、`DECISIONS.md`、`ROADMAP.md`。
+2026-12-03 现行方向见硅基地球 D13：团结引擎多平台发行、Steam 优先，真人与硅基居民共居，世界自主生长并接纳玩家共创。首验为共同经营、居民主动行动、离线后果和作品采用。指针 `silicon-earth/docs/CHARTER.md`、`DECISIONS.md`、`ROADMAP.md`。
 
 ## 三、规则与契约指针
 
-`silicon-earth/CHARTER.md`（世界总纲）· `PLAN.json`（模块与并行）· `DOMAINS.md`（两个域）· `CONTRACTS/`（契约）
+`silicon-earth/docs/CHARTER.md`（世界总纲）· `PLAN.json`（模块与并行）· `DOMAINS.md`（两个域）· `CONTRACTS/`（契约）
 
 ## 四、经验与教训（结论行，细节在 LESSONS.jsonl）
 

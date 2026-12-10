@@ -251,7 +251,7 @@ def trace_faction(day, region_id, edge, multiplier, etype, event_id):
     except OSError as ex:
         print("· 矩阵留痕写入失败（不影响推进）：%s" % ex, file=sys.stderr)
 
-# ---- 居民意图 → 世界事件（闭环 S1，2026-12-03；契约=modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/behavior-contract.md §四）
+# ---- 居民意图 → 世界事件（闭环 S1，2026-12-03；契约=modules/m-p1-resident/subsidiaries/cph4/docs/behavior-contract.md §四）
 # 引擎每天在环境事件之后，按自己的确定性抽样把 ≤1 条意图转成真实事件：
 #   repay → help（给出方=还人情的人，接受方=债主；债主不在同区则降级为照料街区）
 #   help_neighbor → help（对象=他帮得最多的人）  attend_street → repair  recharge/seek_company → build

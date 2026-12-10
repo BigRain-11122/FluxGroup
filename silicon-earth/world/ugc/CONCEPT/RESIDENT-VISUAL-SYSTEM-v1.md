@@ -1,7 +1,7 @@
 # 居民视觉识别系统 v1（RESIDENT-VISUAL-SYSTEM-v1）
 
 > 性质：**2D 角色设计总监交给美术 / UGC / 叙事的接口设计件**。不是正典、不是新设定、不改任何既有契约与门禁。
-> 权威顺序：`silicon-earth/CONTRACTS/*` > `silicon-earth/world/ugc/style.json` > `silicon-earth/DECISIONS.md` > 八件必读来源 > 本件。冲突时改本件，不改上游。
+> 权威顺序：`silicon-earth/CONTRACTS/*` > `silicon-earth/world/ugc/style.json` > `silicon-earth/docs/DECISIONS.md` > 八件必读来源 > 本件。冲突时改本件，不改上游。
 > 范围：只针对 `silicon-earth` 九区硅基世界的居民上屏形象；**不覆盖** 32×32 高清像素小人线（`subsidiaries/cph4/research/R-20260924-resident-sprites.md`），两条线不混用、不互相借比例。
 > 用途：每一条视觉规则都必须能映射到九系统之一（在场 / 体征 / 建造 / 关系 / 记忆 / 产能 / 势力 / 传闻 / 纪年），否则视为装饰性浪费。
 

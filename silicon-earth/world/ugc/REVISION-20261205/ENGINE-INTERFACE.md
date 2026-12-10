@@ -17,7 +17,7 @@
 | 落位契约 | `silicon-earth/world/ugc/contracts/placement.schema.json` | `flux.placement/1`，采用即锁版 |
 | 采用契约 | `silicon-earth/world/ugc/contracts/adoption.schema.json` | 世界结算；本轮未实现运行时 |
 | 机位 digest 载体 | `silicon-earth/world/ugc/style.json`、`samples/*/sample.json` | `sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a` |
-| 裁决 | `silicon-earth/DECISIONS.md` D15 / D21 / D22 / D23 | 三分、四类占用、能力禁用、口径收敛、双定版 |
+| 裁决 | `silicon-earth/docs/DECISIONS.md` D15 / D21 / D22 / D23 | 三分、四类占用、能力禁用、口径收敛、双定版 |
 
 定版机位常量（`CameraContract`）：正交；Euler X=55° / Y=25° / Z=0°；`orthographicSize=13`；
 `distance=44`；`aspect=16/9`；视平面 26×46.2222 m；地面覆盖 46.2222×31.7424 m；

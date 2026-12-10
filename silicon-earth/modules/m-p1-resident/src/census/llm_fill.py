@@ -2,7 +2,7 @@
 """
 llm_fill · 本地大模型填"文本槽"（2026-12-03，CEO 令「居民智能体生成推进确立好准则和任务以后，用本机本地大模型接手开工」）
 
-准则（正身 modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md）：
+准则（正身 modules/m-p1-resident/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md）：
   结构与数字归规则，文本归模型。模型只填文本槽（组织一句话 / 居民"他说一句"），
   不碰 id、分布、势力归属、数值。固定 seed 可复算；机械闸门验收；不过就模板兜底并计数，
   兜底率 >20% 判该批不可用（rc=2）。模型输出只进本模块 data/voices/，不写事件与记忆。

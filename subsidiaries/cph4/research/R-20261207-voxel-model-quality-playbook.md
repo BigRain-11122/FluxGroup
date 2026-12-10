@@ -77,4 +77,4 @@
 - 作品拆解：`D:\FluxGroup-store\ephtracy-shots\`（sample0–7 / MagicaCSG / Aerialod）
 - Froxel 实测：`D:\FluxGroup-store\magica-source\Froxel\`
 - 当前验证件：`silicon-earth/engine/Assets/VoxelForge/Baked/frog_GI.png`、`frog_URP.png`
-- 方向裁决：`silicon-earth/DECISIONS.md` D22/D23、`subsidiaries/cph4/research/R-20261207-voxel-3a-master-plan.md`
+- 方向裁决：`silicon-earth/docs/DECISIONS.md` D22/D23、`subsidiaries/cph4/research/R-20261207-voxel-3a-master-plan.md`

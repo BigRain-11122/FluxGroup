@@ -1,7 +1,7 @@
 # 硅基世界 · 美学定义 v1（D0 上位约束）
 
 > 日期：2026-12-06 · 席位：D0 美学定义席 · 性质：**只做研究与上位约束，不改代码、不改契约、不改门禁**
-> 方向来源：`silicon-earth/DECISIONS.md` D24（CEO 原话：废土轻科幻 / 欧美 3A 工作室游戏固定俯视 / 带笔触的厚重贴图画法 / 卡通 PBR / 配色偏二次元；差异化：硅基世界 / 可生长 / 可参与 / 映射现实高于现实）。
+> 方向来源：`silicon-earth/docs/DECISIONS.md` D24（CEO 原话：废土轻科幻 / 欧美 3A 工作室游戏固定俯视 / 带笔触的厚重贴图画法 / 卡通 PBR / 配色偏二次元；差异化：硅基世界 / 可生长 / 可参与 / 映射现实高于现实）。
 > 数值权威顺序：`silicon-earth/CONTRACTS/art-world-v1.json` > `silicon-earth/world/ugc/style.json` > `DECISIONS.md` D24 > 本件。本件出现的任何新阈值都标 `[建议初值]`，**未经 gate-rigor 六问与 A/B 验证不得写进契约或阻断门禁**。
 
 ## 0. 阅读规则
@@ -374,7 +374,7 @@ node K:\Fluxgroup\FluxGroup\world\ugc\tools\verify-pin.mjs
 # 工艺依据
 K:\Fluxgroup\FluxGroup\world\ugc\REVISION-20261205\SCALE\Q1-CELSHADED-MATERIAL-BENCH.md
 K:\Fluxgroup\FluxGroup\silicon-earth\WORLD-CLASS-BARS-v1.md
-K:\Fluxgroup\FluxGroup\silicon-earth\DECISIONS.md D24
+K:\Fluxgroup\FluxGroup\silicon-earth\docs\DECISIONS.md D24
 ```
 
 ---

@@ -49,8 +49,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| `silicon-earth/CONCURRENCY.md` | 多机并行规划 v1（2026-12-09）：三层并行单位、机器能力分工表、开工五步、六条合并门、冲突处置 |
-| `silicon-earth/PARALLEL.md` | 并行协议 v2：一模块一 owner 一写集、在飞≤4、同机串行、lane 与分支命名 |
+| `silicon-earth/docs/CONCURRENCY.md` | 多机并行规划 v1（2026-12-09）：三层并行单位、机器能力分工表、开工五步、六条合并门、冲突处置 |
+| `silicon-earth/docs/PARALLEL.md` | 并行协议 v2：一模块一 owner 一写集、在飞≤4、同机串行、lane 与分支命名 |
 | `silicon-earth/PLAN.json` | 19 模块的 `lane/owner/machine/state/depends_on/acceptance`；`in_flight_max=4` |
 | `silicon-earth/engine/SiliconEarth/OWNERS-world.json` | 「哪个模块归哪台机器」现成登记表（建议分配，集成席可调） |
 | `silicon-earth/engine/OWNERS.json` | engine 工程文件夹→机器/模块所有权表 |

@@ -28,16 +28,16 @@
 | org | machines-doc | 机器分工人读件 | subsidiaries/cph4/fleet/MACHINES-v1.md | L0 | MacBook | live |
 | org | doc-map | 文档总表（本文件） | subsidiaries/cph4/fleet/DOC-MAP-v1.json | L0 | MacBook | live |
 | line | se-readme | 硅基宇宙入口 | silicon-earth/README.md | L1 | 传家宝 | live |
-| line | se-arch | 线 A 七层细则 | silicon-earth/ARCHITECTURE-MODULES-v1.md | L1 | 传家宝 | live |
-| line | se-start | 硅基宇宙开工必读 | silicon-earth/START-HERE.md | L1 | 传家宝 | live |
-| line | se-charter | 硅基宇宙章程 | silicon-earth/CHARTER.md | L1 | 传家宝 | live |
+| line | se-arch | 线 A 七层细则 | silicon-earth/docs/ARCHITECTURE-MODULES-v1.md | L1 | 传家宝 | live |
+| line | se-start | 硅基宇宙开工必读 | silicon-earth/docs/START-HERE.md | L1 | 传家宝 | live |
+| line | se-charter | 硅基宇宙章程 | silicon-earth/docs/CHARTER.md | L1 | 传家宝 | live |
 | line | quant-readme | 金融线入口 | subsidiaries/quant/README.md | 金融 | 小钢炮 | live |
 | line | media-readme | 自媒体线入口 | subsidiaries/media/README.md | 自媒体 | 公司生产力机 | live |
 | line | gaming-readme | 游戏线入口 | subsidiaries/gaming/README.md | 游戏 | 公司生产力机 | live |
 | line | cph4-readme | 实验室入口 | subsidiaries/cph4/README.md | CPH4 | MacBook | live |
 | line | cangku-readme | 自媒体仓管 | subsidiaries/media/cangku/README.md | 自媒体 | 公司生产力机 | live |
-| sop | concurrency | 多机并行规划（切片/合并门） | silicon-earth/CONCURRENCY.md | L1 | 传家宝 | live |
-| sop | parallel | 并行开发协议 v2 | silicon-earth/PARALLEL.md | L1 | 传家宝 | live |
+| sop | concurrency | 多机并行规划（切片/合并门） | silicon-earth/docs/CONCURRENCY.md | L1 | 传家宝 | live |
+| sop | parallel | 并行开发协议 v2 | silicon-earth/docs/PARALLEL.md | L1 | 传家宝 | live |
 | status | review | 架构定版审查包（三席） | subsidiaries/cph4/fleet/ARCHITECTURE-REVIEW-20261209.md | L0 | MacBook | live |
 | status | consolidation | UGC 并一处回执 | subsidiaries/cph4/fleet/CONSOLIDATION-20261209.md | L0 | MacBook | frozen |
 | status | rebuild | 仓库重建回执 | subsidiaries/cph4/fleet/REPO-REBUILD-20261209.md | L0 | MacBook | frozen |

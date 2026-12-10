@@ -1,8 +1,8 @@
 # L1 翻案审查包 · D24 机位与美术风格（2026-12-05）
 
 > 席位：创意方向（CEO + game-designer）· 技术美术（technical-artist + unity-shader-specialist）· 引擎（unity-specialist + performance-analyst）· QA/资产（qa-lead + asset-audit）· 范围估时（scope-check + estimate）· 红队（决策委员会功能席）。
-> 程序正身：`silicon-earth/GOVERNANCE-7X24-v1.md` §二「科学翻案」七步与 §四 L1 车道。
-> **本包边界**：只研究与出具翻案包。**未改** `silicon-earth/DECISIONS.md`、**未改**任何代码、**未改** `silicon-earth/world/ugc/style.json` 与契约。落板文本在 §七，供 CEO/集成席执行。
+> 程序正身：`silicon-earth/docs/GOVERNANCE-7X24-v1.md` §二「科学翻案」七步与 §四 L1 车道。
+> **本包边界**：只研究与出具翻案包。**未改** `silicon-earth/docs/DECISIONS.md`、**未改**任何代码、**未改** `silicon-earth/world/ugc/style.json` 与契约。落板文本在 §七，供 CEO/集成席执行。
 
 ---
 
@@ -23,9 +23,9 @@
 | E3 | 机位/坐标唯一参数源 | `K:\Fluxgroup\FluxGroup\silicon-earth\CONTRACTS\art-world-v1.json`：`eulerDeg{x:55,y:25,z:0}`、`orthographicSize=13`、`distanceM=44`、`viewM 46.2222×26`、`groundFootprintM.depth=31.7424`（26/sin55°）、`pxPerM=96/ppu=96/pxPerBlock=1152`、48 m=4×4×12 m、0.5/0.25/0.125 m 格、旋转仅 0/90/180/270、`preview` 恢复 55/25/ortho13 |
 | E4 | 新风格锁（刚改，未入库） | `K:\Fluxgroup\FluxGroup\world\ugc\style.json`：`digest=sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a`；`colorRoles 48–64/target56`、`pixelColors 96–256/target192`、明确注「旧版 56 色平涂已废止」；`edgeTreatment` = thick brush-painted / 3–5 value ramps per colour role / no baked cast shadow in base colour；`prompt.stylePrefix` 含 "Western AAA Studio-style fixed orthographic top-down view, brush-painted heavy impasto texture, cartoon PBR, anime-leaning colour palette"；`gates` minIoU 0.9 / maxBakedLightContrast 0.3 / alphaFeather≤2px / maxAssetBytes 4194304；色板 `rustEnamel #C65A2E`、`oxideTeal #4A7C82`、`animeCream #E8DCC4` 等 9 角色 |
 | E5 | 旧风格口径（与新风格直接冲突） | `K:\Fluxgroup\FluxGroup\world\ugc\REVISION-20261205\ART-OPT-REPAIR-SHOP-20261205.md`：概念图 sha256 `5a1860e3aaee09b48b0b2e9ddff90d969feb56d4083fdff0504e430e435744a2`、1536² / 3,252,860 B；实测 luma≈189.7、近白 63%、bay_core 58.7% 像素<35/255、约 23,678 色、RGB 无 alpha、G4 FAIL（9.00 MiB/通道 vs 4 MB）、G5 FAIL。其 §四提示词写 **"target 56 colours within 48–64 … no gradients, no airbrush, no dither"**，Reject Checklist 又禁「粉/紫/青/霓虹绿、色数>64、任意烘焙光」。§六实跑：Seedream 路由 `doubao-seedream-5-5-261028`、task `6b142831ce3dfcf98ec578f8`，第二版仍约 24,858 色、仍有喷笔渐变与烘焙光、机位未重测 |
-| E6 | 既有裁决 | `K:\Fluxgroup\FluxGroup\silicon-earth\DECISIONS.md` D18（55/25 定版、连带废止 60°/yaw0、PPU192、64 m 地块）、D22（C 方案 8.45 胜；D18–D21 降级为可验件底座；M61–M85 parked；翻案条件③「ortho/域规格按 D23 被改，全部样板 digest 需重算」）、D23（ortho13 与 48 m 双定版都不改；pan 承担裁切；翻案需 CEO 明确要求"一屏看全 48 m"并接受重算 digest 与重烘） |
+| E6 | 既有裁决 | `K:\Fluxgroup\FluxGroup\silicon-earth\docs\DECISIONS.md` D18（55/25 定版、连带废止 60°/yaw0、PPU192、64 m 地块）、D22（C 方案 8.45 胜；D18–D21 降级为可验件底座；M61–M85 parked；翻案条件③「ortho/域规格按 D23 被改，全部样板 digest 需重算」）、D23（ortho13 与 48 m 双定版都不改；pan 承担裁切；翻案需 CEO 明确要求"一屏看全 48 m"并接受重算 digest 与重烘） |
 | E7 | 上轮群审的已投入面 | `K:\Fluxgroup\FluxGroup\world\ugc\REVISION-20261205\PANEL-VERDICT.md`：R0 pin 从 77 项扩到 **93 项**、judge 增 pin 前置、变异测试已被拦；R2 demo 改正交 55/25/13/44；R4 `judge unit` 62 组、`art_world_check.py` **16/16 PASS（digest db601ffa…）**、`asset-check` **33/33 PASS**；deferred 明列 16 套件重烘与 cameraDigest 贯通、voxel-render2/camera-sheet 60°/56° 默认值、32px/m→96px/m 迁移 |
-| E8 | 证据缺口（必须披露，不掩盖） | ① 同一「参考图」两处数值互斥：E5 记 pitch≈31.33°/yaw≈44.18°，E2 记 63/26；须以 sha256 钉住图片后重跑并留存命令与输出。② `camera-check.json` 未记录本次 `--tol` 实际值（4° 还是 6°）；③ `invert()` 为整数网格，fitError 0.23/0.36 不是连续最优；④ git 状态：`silicon-earth/DECISIONS.md` = **M**（D22/D23 未提交）、`silicon-earth/world/ugc/style.json` = **??**（新文件未入库），风格变更尚未走 §二.7 落板；⑤ `silicon-earth/world/ugc/contracts/ugc-package.schema.json` L66–67 仍写 `pitchDeg const 60 / yawDeg const 0`，16 件 `assets/voxel/kits16/*-p60-x96.gb.json` 同为 60/0，"统一"目前**未完成**，不得宣称已统一 |
+| E8 | 证据缺口（必须披露，不掩盖） | ① 同一「参考图」两处数值互斥：E5 记 pitch≈31.33°/yaw≈44.18°，E2 记 63/26；须以 sha256 钉住图片后重跑并留存命令与输出。② `camera-check.json` 未记录本次 `--tol` 实际值（4° 还是 6°）；③ `invert()` 为整数网格，fitError 0.23/0.36 不是连续最优；④ git 状态：`silicon-earth/docs/DECISIONS.md` = **M**（D22/D23 未提交）、`silicon-earth/world/ugc/style.json` = **??**（新文件未入库），风格变更尚未走 §二.7 落板；⑤ `silicon-earth/world/ugc/contracts/ugc-package.schema.json` L66–67 仍写 `pitchDeg const 60 / yawDeg const 0`，16 件 `assets/voxel/kits16/*-p60-x96.gb.json` 同为 60/0，"统一"目前**未完成**，不得宣称已统一 |
 
 ---
 
@@ -129,7 +129,7 @@
 
 ### 落板状态（诚实披露）
 
-本次审查时 `git status`：`silicon-earth/DECISIONS.md` = **M**（D22/D23 未提交）、`silicon-earth/world/ugc/style.json` = **??**（新文件未入库）。风格已经改在文件里但**尚未走翻案程序**，属"悄悄改"的边沿；D24 落板 + 提交是补齐程序的最低要求。
+本次审查时 `git status`：`silicon-earth/docs/DECISIONS.md` = **M**（D22/D23 未提交）、`silicon-earth/world/ugc/style.json` = **??**（新文件未入库）。风格已经改在文件里但**尚未走翻案程序**，属"悄悄改"的边沿；D24 落板 + 提交是补齐程序的最低要求。
 
 ---
 
@@ -158,8 +158,8 @@ K:\Fluxgroup\FluxGroup\world\ugc\style.json
 # 旧风格口径（E5）
 K:\Fluxgroup\FluxGroup\world\ugc\REVISION-20261205\ART-OPT-REPAIR-SHOP-20261205.md
 # 翻案程序（E6/E7）
-K:\Fluxgroup\FluxGroup\silicon-earth\GOVERNANCE-7X24-v1.md §二
-K:\Fluxgroup\FluxGroup\silicon-earth\DECISIONS.md D18/D22/D23
+K:\Fluxgroup\FluxGroup\silicon-earth\docs\GOVERNANCE-7X24-v1.md §二
+K:\Fluxgroup\FluxGroup\silicon-earth\docs\DECISIONS.md D18/D22/D23
 ```
 
 生成：2026-12-05 · L1 翻案审查席 · 证据以文件路径与实测数值为准，不以 self-report 为准。

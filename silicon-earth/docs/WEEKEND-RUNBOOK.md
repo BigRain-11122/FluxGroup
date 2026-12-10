@@ -45,7 +45,7 @@ schtasks /change /tn "SiliconEarth-Weekend" /enable
 
 1. `silicon-earth/.state/supervisor.json` —— 最近一次体检结论
 2. `silicon-earth/REPORTS/SUPERVISOR-<日期>.md` —— 逐轮发现与处理
-3. `silicon-earth/ROADMAP.md` —— 哪些 done、哪些 blocked
+3. `silicon-earth/docs/ROADMAP.md` —— 哪些 done、哪些 blocked
 4. `git log --oneline -20` —— 它替你提交了什么
 
 ```powershell
