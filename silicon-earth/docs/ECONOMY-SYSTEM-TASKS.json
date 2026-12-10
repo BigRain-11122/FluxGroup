@@ -1,0 +1,153 @@
+{
+  "schema": "silicon-economy-tasks-v1",
+  "version": "1.0",
+  "created_at": "2026-12-10T22:10:33+08:00",
+  "updated_at": "2026-12-10T22:10:33+08:00",
+  "scope": "硅基宇宙经济系统条线：只做三经济守恒账、物理锚、稳定器与闭环；不改世界权威数据、不造第四经济、不碰真钱。",
+  "authority": "CEO 令：成立经济系统条线，先研读世界观，做好顶层设计，百万人在线常年不崩盘，底层自我循环闭环；7X24 科学自动化推进，不要撞车。",
+  "owner": "经济席",
+  "owner_module": "m-e-economy",
+  "note": "取任务按 layer 升序（L0 地基 > L1 契约 > L2 运行时 > L3 标定 > L4 叙事）再按 order 升序；每轮只取 1 项 status=pending 且 depends_on 全 done；状态只有 pending/doing/done/blocked，blocked 必写 blocked_on。写集只限 write_whitelist，只追加不删他人条目。",
+  "cadence_minutes": 30,
+  "worker_schedule_id": "4bd380a3-b502-4939-ad61-dbc16cfbbe34",
+  "state_machine": ["pending", "doing", "done", "blocked"],
+  "write_whitelist": [
+    "modules/m-e-economy/",
+    "docs/ECONOMY-SYSTEM-TASKS.json",
+    "docs/design/ECONOMY-",
+    "docs/reports/ECONOMY-AUTOLOG.md"
+  ],
+  "hard_redlines": [
+    "不改 CONTRACTS/、PLAN.json、OWNERS-world.json、其他模块目录、engine/、世界 data/",
+    "不新增第四种可积累可交换可定价资源；不造金币/代币/声望点/CP/等级",
+    "算力不可充值/提现/交易/兑真钱/购买档位；真钱只买 Steam 游戏与 DLC",
+    "不改 event.type 枚举、不改 settle.fold_state()、不手写派生数据",
+    "不 push、不改 git 配置、不删文件、不弹窗、不对外发布",
+    "回执必须带命令、退出码、产物绝对路径；不把静态绿写成真绿"
+  ],
+  "yield": "每轮动手前跑 git -c core.fsmonitor=false status --short；若 write_whitelist 之外有他人未提交改动，或 write_whitelist 内出现非本线写入，本轮让路，只在 ECONOMY-AUTOLOG.md 追加一行，不改任何文件。",
+  "gate": {
+    "three_gates": [
+      "python modules/m-e-economy/economy.py --self-test",
+      "python modules/m-e-economy/economy.py --stress --residents 1000000",
+      "python tools/module_map.py --check"
+    ],
+    "negative_control": "自测内每个不变式必须有故意破坏样本被打红；恒真断言不算负控。",
+    "external_not_assessed": "tools/world_ops.py validate 的 reads_notes 属 m-r2/m-v3 既有问题，标 NOT_ASSESSED，不为变绿改验收。",
+    "one_task_per_round": true,
+    "layer_rule": "layer 升序 × order 升序",
+    "no_push": true,
+    "always_on": "7x24，无夜窗；白天与夜里同规则，超时或撞车即让路"
+  },
+  "tasks": [
+    {
+      "id": "ECON-00", "layer": "L0", "order": 1, "priority": "P0", "status": "done",
+      "title": "研读正典与外部证据，列全 12 项领域清单",
+      "scope": "通读正典红线、代码地基、GitHub/学术/常青网游证据，产出顶层设计稿与来源分级表",
+      "accept": "12 项清单齐；每条外部结论带 URL 与等级；明确未裁决项；不写死真值",
+      "verify": "test -f docs/design/ECONOMY-SYSTEM-TOP-DESIGN-v1.md",
+      "evidence": "2026-12-10T22:09+08:00 · docs/design/ECONOMY-SYSTEM-TOP-DESIGN-v1.md · 来源表 12 行 · 四路调研",
+      "depends_on": []
+    },
+    {
+      "id": "ECON-01", "layer": "L0", "order": 2, "priority": "P0", "status": "done",
+      "title": "整数账内核：双分录、禁负余额、幂等、追加、冲正、守恒式",
+      "scope": "modules/m-e-economy/economy.py 纯函数，毫度整数；玩家零铸造；债务上限",
+      "accept": "五不变式 + I1-I4 守恒式齐；同输入同输出；不读世界数据",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "2026-12-10T22:14:50+08:00 · economy.py · py_compile rc=0 · self-test rc=0 VERDICT=PASS",
+      "depends_on": ["ECON-00"]
+    },
+    {
+      "id": "ECON-02", "layer": "L0", "order": 3, "priority": "P0", "status": "done",
+      "title": "负控与百万聚合压测",
+      "scope": "每个不变式一个坏样本必被打红；100 万居民聚合账走 O(9) 区路径",
+      "accept": "负控全打红、正控 PASS；百万规模不按人逐日 tick",
+      "verify": "python modules/m-e-economy/economy.py --self-test && python modules/m-e-economy/economy.py --stress --residents 1000000",
+      "evidence": "2026-12-10T22:14:50+08:00 · 11 条负控全打红 · STRESS=PASS residents=1000000 regions=9 days=3650 elapsed_ms=266.6（优化前 95062.7，已修 O(N²) 幂等集复制）",
+      "depends_on": ["ECON-01"]
+    },
+    {
+      "id": "ECON-03", "layer": "L1", "order": 4, "priority": "P0", "status": "pending",
+      "title": "物理锚接线设计（只读 supply.py）",
+      "scope": "把 supply(day,state,events) 的 quota/price 作为唯一发行上限与稳定器输入，不改 m-w3-settle",
+      "accept": "有函数级映射与拒绝条件；supply 缺 R04 时拒绝结算",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-02"]
+    },
+    {
+      "id": "ECON-04", "layer": "L1", "order": 5, "priority": "P1", "status": "pending",
+      "title": "稳定器阈值标定（B 升 A1）",
+      "scope": "价格连续天数、低档占比、累进回收档位用本地事件流回放标定，单区灰度留对照区",
+      "accept": "每个阈值有命令输出证据与失效条件；未标定前保持 B 不进契约",
+      "verify": "python modules/m-e-economy/economy.py --stress --residents 1000000",
+      "evidence": "",
+      "depends_on": ["ECON-03"]
+    },
+    {
+      "id": "ECON-05", "layer": "L1", "order": 6, "priority": "P1", "status": "pending",
+      "title": "承役闸门：有期、有上限、不可交易、不可继承",
+      "scope": "债服务不超过未来配额比例；死亡=记忆断裂时债务注销而非继承",
+      "accept": "四类坏样本被拒；无复利无限滚动；不涉及人身归属",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-02"]
+    },
+    {
+      "id": "ECON-06", "layer": "L2", "order": 7, "priority": "P1", "status": "pending",
+      "title": "事件锚与三处留痕适配",
+      "scope": "经济后果只挂现役事件 9 型；玩家动作保留 by:player + kept/given + 区数值",
+      "accept": "五类坏锚被拒；不新增第 10 型；不写玩家记忆",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-03"]
+    },
+    {
+      "id": "ECON-07", "layer": "L2", "order": 8, "priority": "P1", "status": "pending",
+      "title": "玩家零铸造转移通道",
+      "scope": "玩家所得只能来自居民池转移；无玩家钱包、无户籍、无可交易余额",
+      "accept": "任意回放 Σ玩家净发行 = 0；违约样本被打红",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-06"]
+    },
+    {
+      "id": "ECON-08", "layer": "L2", "order": 9, "priority": "P2", "status": "pending",
+      "title": "九区聚合账与近场派生",
+      "scope": "日常只算九区；居民明细只在命中/近场/债务到期时派生",
+      "accept": "百万规模压测落在 O(9)；不产生每日百万行事件",
+      "verify": "python modules/m-e-economy/economy.py --stress --residents 1000000",
+      "evidence": "",
+      "depends_on": ["ECON-07"]
+    },
+    {
+      "id": "ECON-09", "layer": "L3", "order": 10, "priority": "P2", "status": "pending",
+      "title": "观测指标与对账报告",
+      "scope": "净发行、存量、低档占比、集中度、储备天数、价格连续天数；全部由账派生",
+      "accept": "报表与账逐字段一致；不一致发 RECON_MISMATCH，不静默修账",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-08"]
+    },
+    {
+      "id": "ECON-10", "layer": "L3", "order": 11, "priority": "P2", "status": "pending",
+      "title": "单区灰度与对照区流程",
+      "scope": "任何参数变更先一区灰度，留一区对照，限幅回滚；照 EVE veldspar 教训",
+      "accept": "有灰度/对照/回滚三件套记录模板",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-09"]
+    },
+    {
+      "id": "ECON-11", "layer": "L4", "order": 12, "priority": "P2", "status": "blocked",
+      "title": "接世界权威运行时",
+      "scope": "需先裁决权威顺序四套说法、算力点/一度命名、承役人身归属，再动契约与单写者链路",
+      "accept": "契约裁决落地 + 运行时回执逐字节可重建",
+      "verify": "NOT_ASSESSED",
+      "evidence": "",
+      "blocked_on": "contract-ruling: 权威顺序/命名/承役未裁决；本线不自裁",
+      "depends_on": ["ECON-10"]
+    }
+  ]
+}

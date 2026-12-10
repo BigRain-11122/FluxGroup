@@ -6,6 +6,7 @@
 | 层 | 模块 | 名称 | owner | 状态 | 写集 | 正典 |
 |---|---|---|---|---|---|---|
 | L0 | `m-f1-contracts` | 契约与数据 | 集成席 | usable | 2 | `modules/m-f1-contracts/CANON.md` |
+| L1 | `m-e-economy` | 经济系统 | 经济席 | building | 4 | `modules/m-e-economy/CANON.md` |
 | L1 | `m-w1-regions` | 地理与区域 | 世界席 | usable | 2 | `modules/m-w1-regions/CANON.md` |
 | L1 | `m-w2-clock` | 时间与推进 | 世界席 | usable | 10 | `modules/m-w2-clock/CANON.md` |
 | L1 | `m-w3-settle` | 状态结算 | 世界席 | usable | 6 | `modules/m-w3-settle/CANON.md` |

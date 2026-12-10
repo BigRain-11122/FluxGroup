@@ -19,7 +19,7 @@
       "canon": "silicon-earth/docs/ARCHITECTURE-MODULES-v1.md",
       "checker": "silicon-earth/tools/module_map.py",
       "layer_count": 7,
-      "module_count": 19,
+      "module_count": 20,
       "note": "模块由各 module.json 的 layer 字段定义，本文件不重复列 id（以 module_map 为准）"
     },
     {

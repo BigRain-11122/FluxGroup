@@ -1,0 +1,33 @@
+{
+  "id": "m-e-economy",
+  "name": "经济系统",
+  "domain": "世界",
+  "status": "building",
+  "owner": "经济席",
+  "duty": "用一本整数守恒账承接三经济（记忆/关系/算力），以 R04 物理配额为唯一发行上限，用一条稳定器保证百万人规模常年闭环",
+  "inputs": "supply(day,state,events) 的 quota/price；事件流 event_id；九区聚合存量",
+  "outputs": "纯函数账本不变式回执、稳定器判定、百万聚合压测结果（不写世界 data/）",
+  "contracts": [
+    "CONTRACTS/world.schema.json",
+    "CONTRACTS/module.schema.json"
+  ],
+  "run": "python modules/m-e-economy/economy.py --self-test",
+  "verify": "python modules/m-e-economy/economy.py --self-test && python modules/m-e-economy/economy.py --stress --residents 1000000",
+  "forbidden": "不改 CONTRACTS/、不写世界 data/、不碰 engine/ 与他人模块、不新增第四经济、不接真钱、不 push",
+  "next": "契约裁决后接世界权威单写者链路；稳定器阈值由本地回放标定",
+  "writes": [
+    "modules/m-e-economy/",
+    "docs/ECONOMY-SYSTEM-TASKS.json",
+    "docs/design/ECONOMY-SYSTEM-TOP-DESIGN-v1.md",
+    "docs/reports/ECONOMY-AUTOLOG.md"
+  ],
+  "reads": [
+    "modules/m-w3-settle/supply.py",
+    "modules/m-w3-settle/data/state.json",
+    "modules/m-w2-clock/data/events.jsonl",
+    "CONTRACTS/world.schema.json",
+    "docs/design/WORLD-BIBLE-COMPUTE-ERA-v1.md"
+  ],
+  "layer": "L1",
+  "layer_name": "世界内核"
+}

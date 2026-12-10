@@ -1,7 +1,7 @@
 {
   "generated_by": "silicon-earth/tools/module_map.py --write",
   "source": "silicon-earth/modules/*/module.json",
-  "generated_at": "2026-12-09 20:01:23",
+  "generated_at": "2026-12-10 22:15:11",
   "note": "派生件，禁止手改：改 module.json 后重跑 --write。features=模块写集；shared=只集成席改的共享段（模块 writes 优先于 shared）。",
   "shared_owner": "集成席",
   "shared": [
@@ -165,7 +165,7 @@
         "engine/README.md",
         "engine/.gitignore",
         "engine/.gitattributes",
-        "modules/m-a4-engine/subsidiaries/cph4/docs/"
+        "modules/m-a4-engine/docs/"
       ]
     },
     {
@@ -202,6 +202,18 @@
       "writes": [
         "modules/m-b4-billing/",
         "modules/m-b4-billing/data/"
+      ]
+    },
+    {
+      "module": "m-e-economy",
+      "layer": "L1",
+      "layer_name": "世界内核",
+      "owner": "经济席",
+      "writes": [
+        "modules/m-e-economy/",
+        "docs/ECONOMY-SYSTEM-TASKS.json",
+        "docs/design/ECONOMY-SYSTEM-TOP-DESIGN-v1.md",
+        "docs/reports/ECONOMY-AUTOLOG.md"
       ]
     },
     {
@@ -268,7 +280,7 @@
         "modules/m-p1-resident/README.md",
         "modules/m-p1-resident/MODULE.md",
         "modules/m-p1-resident/AGENT-DESIGN.md",
-        "modules/m-p1-resident/subsidiaries/cph4/docs/",
+        "modules/m-p1-resident/docs/",
         "modules/m-p1-resident/module.json",
         "modules/m-p1-resident/.gitignore",
         "modules/m-p1-resident/STATE-CARD.md",
@@ -343,7 +355,7 @@
         "modules/m-w2-clock/tools/",
         "modules/m-w2-clock/MODULE.md",
         "modules/m-w2-clock/FACTION-MATRIX.md",
-        "modules/m-w2-clock/subsidiaries/cph4/docs/",
+        "modules/m-w2-clock/docs/",
         "modules/m-w2-clock/module.json",
         "modules/m-w2-clock/tests/"
       ]
