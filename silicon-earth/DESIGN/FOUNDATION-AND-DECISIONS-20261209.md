@@ -1,7 +1,7 @@
 # 底层定版与拍板清单（2026-12-09）
 
 > **性质**：①底层＝不可再动的地基，定版后下面所有工作都建在上面；②拍板＝需要 CEO 点头的范围/优先级/口径决策。
-> **依据**：`COUNCIL-VERDICT-v3`、`AUDIT-event-skeletons-20261209`、`SiliconEarth/ROADMAP.md`、`SiliconEarth/BACKLOG.md`（B1–B44）、`Tools/GAP-BACKLOG-PLAN.md`，以及 2026-12-09 对 `events.jsonl` / `regions.json` / `people.json` / `Tools/bonding.py` 的只读实测。
+> **依据**：`COUNCIL-VERDICT-v3`、`AUDIT-event-skeletons-20261209`、`SiliconEarth/ROADMAP.md`、`SiliconEarth/BACKLOG.md`（B1–B44）、`subsidiaries/cph4/tools/GAP-BACKLOG-PLAN.md`，以及 2026-12-09 对 `events.jsonl` / `regions.json` / `people.json` / `subsidiaries/cph4/tools/bonding.py` 的只读实测。
 > **纪律**：底层由制作人侧直接定版（附翻案条件）；拍板项给了推荐与默认——**CEO 不反对即按推荐执行**。
 
 ---
@@ -106,7 +106,7 @@
 ## 三、不需拍板、制作人侧自己做的（4 条）
 
 1. 相机两套实现只读比对：`Assets/Scripts/Camera/SiliconCameraRig.cs` vs `Assets/Scripts/CameraRig/TopDownCameraRig.cs`（渲染线 P0-2 修的是后者，裁决与事故清单提的是前者）。出结论后若需废弃其一再报。
-2. `Tools/bonding.py --self-test` 实跑，落六项自测结果（已复核：全类只有 `help()` / `tick()` / `_eval()`，`trust` 仅在 help 加、tick 衰减，「问」「记」不存在 → 关系单动词缺口成立）。
+2. `subsidiaries/cph4/tools/bonding.py --self-test` 实跑，落六项自测结果（已复核：全类只有 `help()` / `tick()` / `_eval()`，`trust` 仅在 help 加、tick 衰减，「问」「记」不存在 → 关系单动词缺口成立）。
 3. 提交 `COUNCIL-VERDICT-v3.md` 与 `AUDIT-event-skeletons-20261209.md`（路径已核不在 `stash@{0}` 清单内，不阻塞 pop）。
 4. ~~`stash@{0}` 保留 7 天后 drop~~ → **已失效（2026-12-09 17:34）**：历史被重建为单提交 `74205d2a2`，`git stash list` 为空、reflog 为空。隔离区 `stash-748bed8a9-FULL.zip`（45,150,866B）自此为该批字节的**唯一权威副本**，须长期保留，不再有 drop 动作。
 

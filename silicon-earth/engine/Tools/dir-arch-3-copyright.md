@@ -28,7 +28,7 @@
 
 ## 2. 干净工程的硬边界
 **绝不能进 git**：MK 全树（shader/Editor/asmdef）；StylizedWater2 全树（含 `_Demo` 5 场景、2 个 asmdef）；POLYGON 48 包（190916 文件、各包 `Demo_*.unity`）；Layer Lab 10 包（`DemoScene_*.unity`）；COZY core（`Windward Forest.unity` 79.8MB）。**这些目录的 .meta 也不能进**——GUID 是溯源指纹【实测：上述目录当前确实未跟踪】。
-**可以进**：`Assets/SiliconToon/Shaders/**`（6 shader + 3 hlsl，带"硅基世界原创"头）、`Assets/SiliconWeather/**`（3 .cs + asmdef + Tests）、`Tools/*.md` 正典文档、`SiliconToon/ThirdPartyLicenses/MIT-*.txt` 4 份 + NOTICE.md【实测】。
+**可以进**：`Assets/SiliconToon/Shaders/**`（6 shader + 3 hlsl，带"硅基世界原创"头）、`Assets/SiliconWeather/**`（3 .cs + asmdef + Tests）、`subsidiaries/cph4/tools/*.md` 正典文档、`SiliconToon/ThirdPartyLicenses/MIT-*.txt` 4 份 + NOTICE.md【实测】。
 **待定**：`SiliconToon/Showcase/Polygon/*.png` 是渲染 POLYGON 资产的截图，含第三方几何【推断】→ 建议移出仓或加 provenance 注记。
 
 `.gitignore`（engine 级）追加：
@@ -49,21 +49,21 @@
   1. `git ls-files | rg '^(Assets/(MK|StylizedWater2|ThirdParty)|Packages/com\.silicon\.reference)'` 输出为空；
   2. 构建期 Assets 下 `MK/`、`StylizedWater2/`、`ThirdParty/` 不存在或为空；
   3. 编译产物无 `MK.Toon*` / `sc.stylizedwater2.*` / `DistantLands.Cozy.*` 程序集，shader 名无 `MK/Toon`、`StylizedWater*`。
-- 建议新增 `Tools/verify_clean_build.py` 承载上述三条（本次只给口径，未创建文件）。
+- 建议新增 `subsidiaries/cph4/tools/verify_clean_build.py` 承载上述三条（本次只给口径，未创建文件）。
 
 ## 4. 与 `check_ip_originality.py` 的衔接（**最大反噬点**）
 现状【实测】：`THIRD_PARTY` 硬编码 `Assets/MK`、`ThirdParty/VFX/MISC-049`、`ThirdParty/Shader/MISC-060`、`Assets/StylizedWater2`；而 `collect_code()` 对不存在的 root 直接 `continue` **不报警**。
 → 资产一搬走，比对源静默缩水，闸门照样 `VERDICT=PASS`，是假绿。必须配套改脚本（只改脚本、不动工程）：
 1. 根变量化：`REF_ROOT = os.environ.get('SILICON_REF_ROOT', r'D:\FluxGroup-store\reference-assets')`，四源改为 `REF_ROOT/mk`、`/polygon`、`/cozy`、`/stylizedwater2`。
 2. 加硬失败：任一第三方 root 缺失 → 打印 `THIRD_PARTY_MISSING=<path>`、`VERDICT=NOT_ASSESSED`、rc=2，禁止静默 PASS。
-3. 加基线指纹：第三方文件数 + N-gram 总量写入 `Tools/.ip_baseline.json`，运行前比对，防"只比了一半也 PASS"。
+3. 加基线指纹：第三方文件数 + N-gram 总量写入 `subsidiaries/cph4/tools/.ip_baseline.json`，运行前比对，防"只比了一半也 PASS"。
 4. 符号链接场景：`os.walk` 需 `followlinks=True`，否则开发机上比对源为空【推断，取决于链接方向】。
 5. `THIRD_MARKERS` 扩到素材层：`PolygonCity`、`Layer Lab`、`Cozy` 等（现在只盯 shader/天气）。
 
 ## 5. GUID 风险与操作纪律
 - 必须走 Unity API（`AssetDatabase.MoveAsset` / Editor 拖拽）：**任何仍留在 Assets 树内的移动或改名**——`Assets/MK` → `Packages/...`、`StylizedWater2/**` 重排、`ThirdParty/AD-*` 改名。MoveAsset 会重写引用并刷 AssetDatabase 的 path→GUID 缓存【推断，Unity 标准行为】。
-- 可以安全 `git mv`：整目录搬出工程（本质=删除+外部留档，引用变 missing 属预期）；纯文档/脚本（`Tools/*.md`、`*.py`、NOTICE、MIT 全文）；`.gitignore`/`.gitattributes`/CI。
+- 可以安全 `git mv`：整目录搬出工程（本质=删除+外部留档，引用变 missing 属预期）；纯文档/脚本（`subsidiaries/cph4/tools/*.md`、`*.py`、NOTICE、MIT 全文）；`.gitignore`/`.gitattributes`/CI。
 - 裸文件系统 move 的真实危害不在 .meta（跟着走 GUID 通常保得住），而在 **path 型引用**：`AssetReference`、`Resources.Load` 路径、`Shader.Find("MK/Toon/...")`、材质名字符串——断了不报错，只在运行时变粉【推断】。
-- 双份 MK 是本次唯一硬雷：合并前必须核 GUID 映射表（`Tools/probe_cozy_guid_map.py` 有同款先例），不许裸 move。
+- 双份 MK 是本次唯一硬雷：合并前必须核 GUID 映射表（`subsidiaries/cph4/tools/probe_cozy_guid_map.py` 有同款先例），不许裸 move。
 - 执行顺序（爆炸半径由小到大）：① 上 `SILICON_REF_ROOT` + `.gitignore` 规则；② 搬资产（先归一 MK 双份，再 SW2，再 ThirdParty）；③ 跑 `check_ip_originality.py` 与 `rg 'guid: <third-guid>'`（应为 0）；④ 才动场景/构建脚本。
 - 依本次实测（零引用），②③ 预期不产生任何引用修复工作量。

@@ -1,0 +1,17 @@
+{
+ "_comment": "每条线真正的产出落点（相对仓库根的 glob）。有此项时不看 queue-receipts；判定=最新产物 mtime vs stale_after_h。",
+ "lines": {
+  "bigstream-mv": ["subsidiaries/cph4/fleet/mv0001-handover/canon/*.md", "subsidiaries/cph4/fleet/mv0001-handover/outbound/**/*.mp4", "subsidiaries/cph4/fleet/queue-receipts/biz-mv-promo-*.md", "subsidiaries/cph4/fleet/queue-receipts/mv-gate-latest.json"],
+  "bigstream-drama": ["subsidiaries/cph4/fleet/drama-dept-v1/**/*.md"],
+  "bigstream-duanju": ["subsidiaries/cph4/fleet/duanju-dept-v1/**/*.md"],
+  "recon": ["subsidiaries/cph4/fleet/recon-dept-v1/**/*.md", "subsidiaries/cph4/research/**/*.md"],
+  "car-gaming": ["subsidiaries/cph4/fleet/car-gaming-v1/**/*.md", "subsidiaries/cph4/fleet/queue-receipts/biz-car-gaming-*.md"],
+  "biggame": ["subsidiaries/gaming/work/Design/**/*", "subsidiaries/gaming/work/Builds/**/*"],
+  "fluxverse": ["subsidiaries/gaming/FluxVerse/world/**/*", "subsidiaries/gaming/FluxVerse/City3D/**/*"],
+  "bigmoney": ["subsidiaries/quant/bigmoney/results/**/*"],
+  "biglife": ["silicon-earth/life/BigLife/census/**/*"],
+  "bighouse": ["house/BigHouse/**/*"],
+  "bigdomain": ["subsidiaries/domain/BigDomain/**/*"],
+  "bigcompute": ["subsidiaries/compute/BigCompute/**/*"]
+ }
+}

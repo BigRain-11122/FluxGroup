@@ -1,0 +1,7 @@
+{
+ "ts": "2026-11-14T11:39:22",
+ "rc": 0,
+ "seconds": 0.1,
+ "cmd": "python subsidiaries/cph4/tools/mv_emit_prompts.py --script \"subsidiaries/cph4/fleet/mv-album-001-jay/星夜晴朗-shots-v2.py\" --out subsidiaries/cph4/fleet/mv0001-handover/plan/kf_prompts.json",
+ "station": "control"
+}

@@ -1,0 +1,55 @@
+{
+ "shot": "stone-C08",
+ "film": "stone",
+ "final": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-C08_768.mp4",
+  "clip_mtime": 1796354268.1241257,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-C08-final-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-C08_768.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 4184657,
+   "w": 1344,
+   "h": 768,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.251,
+     "contrast": 0.207,
+     "warmth": 0.222
+    },
+    {
+     "luma": 0.409,
+     "contrast": 0.217,
+     "warmth": 0.266
+    },
+    {
+     "luma": 0.405,
+     "contrast": 0.207,
+     "warmth": 0.266
+    }
+   ],
+   "warmth_mid": 0.266,
+   "ok": true
+  },
+  "round": 0,
+  "built_at": "2026-12-04 11:18:16",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director-reuse",
+   "at": "2026-12-04 11:18:16",
+   "round": 0,
+   "fails": [],
+   "note": "复用 v3 成片片段 v3-burn/clips/N11_N_hand_chisel_close.mp4（导演席目检：内容对位、时长够槽）"
+  }
+ },
+ "scene": "sc07-last-chisel",
+ "lyric": "用楔形文字刻下了永远（强调）"
+}

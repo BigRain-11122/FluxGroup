@@ -1,0 +1,325 @@
+{
+ "film": "stone",
+ "source": "资产先行（CEO 2026-12-03 令）：镜头只引用已签资产 id；世界词面由引擎从资产卡 look/wardrobe 拼接，镜头文本只写这一镜发生什么；每镜过 prompt_lexicon 三名单 + lint_shot_text。源=subsidiaries/cph4/tools/selfsubsidiaries/media/films/stone.py",
+ "scenes": [
+  {
+   "id": "sc01-stele-king-carving",
+   "name": "碑·王·刻痕",
+   "window": "0:00–0:46",
+   "locations": [
+    "loc-museum-hall",
+    "loc-relief-interior"
+   ],
+   "characters": [],
+   "props": [
+    "prop-stele-black",
+    "prop-glass-case",
+    "prop-chisel"
+   ],
+   "action": "全黑→单灯亮→缓推碑面→浮雕里王眼浮出→法典·凿·石屑→石面叠化为玻璃",
+   "purpose": "回环锚与「光=时间」规则（结构件）",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L2"
+   },
+   "light": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+   },
+   "takes": [
+    "S001",
+    "S003",
+    "S008",
+    "S009",
+    "S011",
+    "S012",
+    "S013"
+   ]
+  },
+  {
+   "id": "sc02-showcase-crowd-wish",
+   "name": "橱窗·人潮·许愿",
+   "window": "0:46–1:17 + 1:48–2:06",
+   "locations": [
+    "loc-museum-hall"
+   ],
+   "characters": [
+    "char-her",
+    "char-him"
+   ],
+   "props": [
+    "prop-glass-case",
+    "prop-stele-black",
+    "prop-silver-hoop-earring",
+    "prop-goddess-statue"
+   ],
+   "action": "她侧影读碑→抬眼→人群推散只剩她→经女神像、光渐暗（许愿留在画外）",
+   "purpose": "句8 峰、注视链起点、情感起点",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L2"
+   },
+   "light": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+   },
+   "takes": [
+    "S004",
+    "S005",
+    "S006",
+    "S014",
+    "S015",
+    "S016",
+    "S017",
+    "S019",
+    "S020",
+    "S046",
+    "S047",
+    "S049"
+   ]
+  },
+  {
+   "id": "sc03-river",
+   "name": "河",
+   "window": "2:00–2:06",
+   "locations": [
+    "loc-river-night",
+    "loc-relief-interior"
+   ],
+   "characters": [],
+   "props": [],
+   "action": "河纹浮雕→水波叠化，水面只有光斑石纹",
+   "purpose": "副歌前唯一的跨时空系带（时空桥）",
+   "light_key": {
+    "modern": "L5",
+    "ancient": "L5"
+   },
+   "light": {
+    "modern": "one narrow amber glint far across black water, the only light",
+    "ancient": "one narrow amber glint far across black water, the only light"
+   },
+   "takes": [
+    "S021",
+    "P05"
+   ]
+  },
+  {
+   "id": "sc04-cuneiform-wall",
+   "name": "文字墙",
+   "window": "1:02–1:17（首）/ 2:06–2:22（复）",
+   "locations": [
+    "loc-cuneiform-wall"
+   ],
+   "characters": [],
+   "props": [
+    "prop-oil-lamp"
+   ],
+   "action": "满墙楔形文字、射灯扫过→火光里文字发亮、尘埃浮游",
+   "purpose": "「文字活得比人久」的对立（立意前提）",
+   "light_key": {
+    "modern": "L2m",
+    "ancient": "L1"
+   },
+   "light": {
+    "modern": "a narrow beam of white light moving across the wall as the only light, the rest in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   },
+   "takes": [
+    "S022",
+    "S023",
+    "S055"
+   ]
+  },
+  {
+   "id": "sc05-carve-and-bury",
+   "name": "刻字与埋藏",
+   "window": "1:17–1:48",
+   "locations": [
+    "loc-scribe-desk",
+    "loc-scribe-shed"
+   ],
+   "characters": [
+    "char-him"
+   ],
+   "props": [
+    "prop-chisel",
+    "prop-stele-black",
+    "prop-tablet-clay",
+    "prop-oil-lamp"
+   ],
+   "action": "凿落「爱」第一笔、火光唯一光源→俯拍沙土盖过泥板",
+   "purpose": "副歌主体动作；「第一笔」与「最后一凿」对位",
+   "light_key": {
+    "modern": "L4",
+    "ancient": "L1"
+   },
+   "light": {
+    "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   },
+   "takes": [
+    "C01",
+    "C02",
+    "C05",
+    "C07",
+    "P04",
+    "D03",
+    "P07",
+    "R1",
+    "R3",
+    "R2"
+   ]
+  },
+  {
+   "id": "sc06-unearth",
+   "name": "出土",
+   "window": "2:22–2:32",
+   "locations": [
+    "loc-restoration-table"
+   ],
+   "characters": [],
+   "props": [
+    "prop-brush",
+    "prop-stele-black"
+   ],
+   "action": "刷子扫土、字迹浮现、最后一字停住",
+   "purpose": "刻痕的现代端接口（缝合件）：最浪漫的动作",
+   "light_key": {
+    "modern": "L4",
+    "ancient": "L1"
+   },
+   "light": {
+    "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   },
+   "takes": [
+    "C03",
+    "C04",
+    "D05"
+   ]
+  },
+  {
+   "id": "sc07-last-chisel",
+   "name": "最后一凿",
+   "window": "2:32–2:40",
+   "locations": [
+    "loc-scribe-desk"
+   ],
+   "characters": [
+    "char-him"
+   ],
+   "props": [
+    "prop-chisel",
+    "prop-stele-black"
+   ],
+   "action": "与场六同一处刻痕：最后一凿定住、火星落下",
+   "purpose": "「永远」被刻完的那一秒",
+   "light_key": {
+    "modern": "L4",
+    "ancient": "L1"
+   },
+   "light": {
+    "modern": "one cool-white desk lamp from the right as the only light, the room beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   },
+   "takes": [
+    "C06",
+    "C08",
+    "C09"
+   ]
+  },
+  {
+   "id": "sc08-weather-and-replay",
+   "name": "风化与重演",
+   "window": "2:40–3:40",
+   "locations": [
+    "loc-museum-hall",
+    "loc-scribe-desk"
+   ],
+   "characters": [
+    "char-him",
+    "char-her"
+   ],
+   "props": [
+    "prop-stele-black",
+    "prop-glass-case",
+    "prop-goddess-statue"
+   ],
+   "action": "风化颗粒→刻痕不动、光从火光换成柜灯→回 0:02 同构图灯亮→灯暗",
+   "purpose": "回环闭合：观众意识到一直是同一块石头（结构件）",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L2"
+   },
+   "light": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "warm raking light from off frame left as the only light, the carved edges catching it, the rest in pure black"
+   },
+   "takes": [
+    "D08",
+    "P08",
+    "E03a",
+    "E03b",
+    "P06"
+   ]
+  },
+  {
+   "id": "sc09-night-fatigue",
+   "name": "夜·疲倦",
+   "window": "2:52–3:07",
+   "locations": [
+    "loc-scribe-shed"
+   ],
+   "characters": [
+    "char-him"
+   ],
+   "props": [
+    "prop-oil-lamp",
+    "prop-fire-bowl"
+   ],
+   "action": "塌肩垂头、火将熄→抬眼望黑暗、眼里有火",
+   "purpose": "全片情感落点（回不去）",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L1"
+   },
+   "light": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   },
+   "takes": [
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  {
+   "id": "sc10-tail-words-remain",
+   "name": "尾·字存",
+   "window": "3:40–3:54",
+   "locations": [
+    "loc-museum-hall"
+   ],
+   "characters": [
+    "char-her"
+   ],
+   "props": [
+    "prop-glass-case"
+   ],
+   "action": "她走远、展厅熄灯、黑暗中一行金色字符留存",
+   "purpose": "「往后看」的收束（收束件）；金色字符=装配站用真实楔文字形渲染",
+   "light_key": {
+    "modern": "L3",
+    "ancient": "L1"
+   },
+   "light": {
+    "modern": "cool-white light from the case as the only light at 5400K, the hall beyond in pure black",
+    "ancient": "one small wick flame in a shallow clay dish of oil as the only light, warm amber at 2000K, most of the frame in pure black"
+   },
+   "takes": [
+    "Z02"
+   ]
+  }
+ ]
+}

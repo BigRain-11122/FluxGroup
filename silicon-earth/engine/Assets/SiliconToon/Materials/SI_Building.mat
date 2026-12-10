@@ -48,7 +48,7 @@ Material:
     - _SiAmbientMin: 0.26
     - _SiBandSoftness: 0.08
     - _SiBands: 4
-    - _SiOutlineWidth: 0.9
+    - _SiOutlineWidth: 1.6
     - _SiSpecBands: 2
     - _SiWindowIntensity: 2.5
     - _Smoothness: 0.3

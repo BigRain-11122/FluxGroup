@@ -25,14 +25,14 @@
 | 最终结构 | 结构 PASS 3/3；runtime MISSING | phaseD-final.json |
 | 桥接升级 | 静态/内容 PASS 3/3；runtime MISSING | phaseD-bridge-upgrade.json |
 
-> QA 审查纠正（2026-12-08）：以上五项均为**静态/结构 PASS**，不是闭环 CLOSED。详见 `Tools/closure-reports/review-qa.md`。
+> QA 审查纠正（2026-12-08）：以上五项均为**静态/结构 PASS**，不是闭环 CLOSED。详见 `subsidiaries/cph4/tools/closure-reports/review-qa.md`。
 >
-> **真实闭环（2026-12-08 晚）**：已在 Tuanjie 2022.3.62t19 batchmode 实跑 `-executeMethod SiliconBatchTest.Run`，shader 0 错、E2E 整链断言 3/3 PASS，回执 `Tools/closure-reports/batchmode-final.json`。此前 4 次失败（编译错、重复类、默认值、编号）均按闭环规则归零重跑后才通过。这是 editor+runtime-assert 闭环，不是纯静态；GUI Play 四时段/四季视觉仍待做。
+> **真实闭环（2026-12-08 晚）**：已在 Tuanjie 2022.3.62t19 batchmode 实跑 `-executeMethod SiliconBatchTest.Run`，shader 0 错、E2E 整链断言 3/3 PASS，回执 `subsidiaries/cph4/tools/closure-reports/batchmode-final.json`。此前 4 次失败（编译错、重复类、默认值、编号）均按闭环规则归零重跑后才通过。这是 editor+runtime-assert 闭环，不是纯静态；GUI Play 四时段/四季视觉仍待做。
 
 ## 待办（必须在编辑器内）
 
-1. `Tools/Closure/Run Phase 0` 连续 3 次（ShaderUtil 真验 + 编译）。
-2. `Tools/Silicon Earth/Build Main Scene` → Play 验证四时刻与天气切换，3 次。
+1. `subsidiaries/cph4/tools/Closure/Run Phase 0` 连续 3 次（ShaderUtil 真验 + 编译）。
+2. `subsidiaries/cph4/tools/Silicon Earth/Build Main Scene` → Play 验证四时刻与天气切换，3 次。
 3. 性能基线 1080p/1440p/4K 各 3 次。
 4. ~~归档自研重复件~~ 【2026-12-09 复核：撤销此待办】`SiliconToon_Water.shader` 与
    `SiliconWaterCore.hlsl` 经引用扫描确认是**活跃依赖**，非重复件：
@@ -40,4 +40,4 @@
    - `SiliconToon_Water.shader` 被 5 个 Editor 验收/出片工具引用（SiToonPlaySlices / SiToonWaterProof /
      SiToonLinearize / SiToonVerifyAll / SiliconClosureRunner）+ SiliconVisualCapture fallback。
    `WeatherDirector` / `WeatherParticles` 盘上已不存在（此前已清理）。按"有引用则保留"纪律不归档。
-   证据：`Tools/closure-reports/ARCHIVE-SCAN-20261209.md`。
+   证据：`subsidiaries/cph4/tools/closure-reports/ARCHIVE-SCAN-20261209.md`。

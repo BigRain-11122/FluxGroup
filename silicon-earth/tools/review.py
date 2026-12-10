@@ -3,7 +3,7 @@
 review.py · 世界健康卡 + 回归旗 + 复盘落账（2026-12-03，CEO 令「持续推进，并有复盘、反思、审查、创新、迭代、纠错」）
 
 只读世界数据；只写三处：.state/review-last.json（上一张卡，用于看趋势）、.state/review.log、
-cph4/canon/LESSONS.jsonl（旗响才落一行，`landed` 写「待落点」，canon_check 每天把待落点报出来，
+subsidiaries/cph4/canon/LESSONS.jsonl（旗响才落一行，`landed` 写「待落点」，canon_check 每天把待落点报出来，
 逼下一轮会话去纠错——这就是复盘→反思→纠错的闭环）。
 
 旗标只认正典里已有的阈值，不另立标准：

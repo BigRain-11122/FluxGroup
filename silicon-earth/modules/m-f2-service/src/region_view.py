@@ -9,6 +9,12 @@ MODULES = Path(__file__).resolve().parents[2]
 CLOCK = Path("m-w2-clock/data")
 SETTLEMENT = Path("m-w3-settle/data/state.json")
 
+# 天气是世界的规则而不是表现层的发明：模型只住在 m-w2-clock（时间域）一处，
+# 这里按路径引用同一份实现，避免出现第二套公式与第二套真相。
+if str(MODULES / "m-w2-clock") not in sys.path:
+    sys.path.insert(0, str(MODULES / "m-w2-clock"))
+import weather as silicon_weather  # noqa: E402
+
 
 def read_view(modules=MODULES):
     clock_path = modules / CLOCK / "time.json"
@@ -35,11 +41,14 @@ def read_view(modules=MODULES):
     ):
         raise ValueError("World clock, events and settlement disagree. Retry after settlement.")
 
+    # 加法式扩展：weather 只按 day+region 复算，不读、不写任何世界状态。
+    # 客户端缺这一块时照旧渲染（RegionView 用 JsonUtility，未知字段是容忍的）。
     return {
         "schema_version": 1,
         "day": clock["day"],
         "seq": clock["seq"],
         "regions": regions,
+        "weather": silicon_weather.weather_for(clock["day"], [region["id"] for region in regions]),
     }
 
 

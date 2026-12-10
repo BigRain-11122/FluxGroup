@@ -82,7 +82,7 @@
 | 2026-12-07 17:53 | `silicon-earth/REVIEW-20261207-1753.md` | 门禁全绿；B5 仍 BLOCK（G-E0 未判定/G-E1–G-E5 未跑）；B7 idle-empty 连续七轮（PID 18844 在跑但无活）；B1 CONCERNS；停线未触发 | 无 |
 | 2026-12-07 19:52 | `silicon-earth/REVIEW-20261207-1952.md` | 门禁全绿；B5 仍 BLOCK（G-E0 未判定/G-E1–G-E5 未跑）；B7 idle-empty 连续八轮；B1 CONCERNS；停线未触发 | 无 |
 | 2026-12-07 21:52 | `silicon-earth/REVIEW-20261207-2152.md` | 门禁全绿；B5 仍 BLOCK；B7 idle-empty 连续九轮；B1 CONCERNS；统计命令笔误当场修正；停线未触发 | 无 |
-| 2026-12-07 23:52 | `silicon-earth/REVIEW-20261207-2352.md` | 门禁全绿；B5 仍 BLOCK；B7 idle-empty 连续十轮；B1 CONCERNS；远端 5 个 skills/agents 提交已快进对齐、不碰硅基世界；停线未触发 | 无 |
+| 2026-12-07 23:52 | `silicon-earth/REVIEW-20261207-2352.md` | 门禁全绿；B5 仍 BLOCK；B7 idle-empty 连续十轮；B1 CONCERNS；远端 5 个 subsidiaries/cph4/skills/agents 提交已快进对齐、不碰硅基世界；停线未触发 | 无 |
 | 2026-12-08 01:53 | `silicon-earth/REVIEW-20261208-0153.md` | 门禁全绿；B5 仍 BLOCK；B7 idle-empty 连续十一轮；B1 CONCERNS；远端 1 个 skills 提交已快进对齐；停线未触发 | 无 |
 | 2026-12-08 03:52 | `silicon-earth/REVIEW-20261208-0352.md` | 门禁全绿；B5 仍 BLOCK；B7 idle-empty 连续十二轮；B1 CONCERNS；远端与本地一致；停线未触发 | 无 |
 | 2026-12-08 05:52 | `silicon-earth/REVIEW-20261208-0552.md` | 门禁全绿；B5 仍 BLOCK；B7 idle-empty 连续十三轮；B1 CONCERNS；远端与本地一致；停线未触发 | 无 |
@@ -134,8 +134,8 @@
 | 项 | 结论 | 证据/正身 |
 |---|---|---|
 | 旧判负根因 | SDXL 全链（Depth/Canny/img2img/DetailDaemon）v1–v3 判负的真因是**链路选型错**，不是提示词或节点 | `world/ugc/CONCEPT/LOCAL-QUALITY/EVALUATION-v1.json`、`EVALUATION-v2.json` |
-| 正路 | Qwen-Image-2512 + Turbo LoRA（2steps）+ AuraFlow shift=3 + cfg=1，出图质感远超本地 SDXL | `cph4/fleet/mv-album-001-original/kf-workflows/wf_qwen_image_2512_2steps.json`；`smoke_qwen2512_2steps_00001_.png`（01:21 落盘实证） |
-| 本轮产物 | v7 欧美 3A 工作室厚笔触+日式手绘动画导演配色 三单体（REPAIR/KIOSK/ENERGY），1024²，队列空后自动连烧 | `.codely-cli/tmp/qwen_v7_watchdog.py`；`world/ugc/media/silicon-art/local-quality-test/v4-qwen-turbo/manifest.json` |
+| 正路 | Qwen-Image-2512 + Turbo LoRA（2steps）+ AuraFlow shift=3 + cfg=1，出图质感远超本地 SDXL | `subsidiaries/cph4/fleet/mv-album-001-original/kf-workflows/wf_qwen_image_2512_2steps.json`；`smoke_qwen2512_2steps_00001_.png`（01:21 落盘实证） |
+| 本轮产物 | v7 欧美 3A 工作室厚笔触+日式手绘动画导演配色 三单体（REPAIR/KIOSK/ENERGY），1024²，队列空后自动连烧 | `.codely-cli/tmp/qwen_v7_watchdog.py`；`world/ugc/subsidiaries/media/silicon-art/local-quality-test/v4-qwen-turbo/manifest.json` |
 | 门禁纪律 | 图未出、未经 v7 六面 rubric 盲评前，标记 G-DESIGN 概念候选，不冒充 G-ART / 资产 | `world/ugc/CONCEPT/LOCAL-QUALITY/EVALUATION-Rubric-v1.md` |
 
 > 本条不翻 D24：机位 digest 不变。待三图落盘后另起 EVALUATION-v3 与 contact sheet 供 CEO 拍板；此前一律 NOT_ASSESSED。
@@ -144,9 +144,9 @@
 
 | 项 | 结论 | 证据/正身 |
 |---|---|---|
-| 算力根因 | 单卡 8188 被多产线直接 `/prompt`，无统一排队；实测 H3 批完空转 28 分钟、硅基美术 Qwen 被挤到队尾 | `cph4/fleet/COMFY-ARBITER-v1.md` §一 |
-| 总控 | 统一 backlog + 优先级 + 空闲补下一个 + 产物回收 + 让路合规；不新造 GPU 锁，复用 comfy_guard 让路旗标 | `Tools/fleet/comfy_arbiter.py`（自检 PASS）；`COMFY-ARBITER-v1.md` |
-| 落地 | 隐藏任务 `FluxGroup-ComfyArbiter` 每分钟一跳；v7 impasto 测试 2 seed 已入队 priority 95 | `cph4/fleet/state/comfy-arbiter.json`；`comfy-arbiter-events.jsonl` |
+| 算力根因 | 单卡 8188 被多产线直接 `/prompt`，无统一排队；实测 H3 批完空转 28 分钟、硅基美术 Qwen 被挤到队尾 | `subsidiaries/cph4/fleet/COMFY-ARBITER-v1.md` §一 |
+| 总控 | 统一 backlog + 优先级 + 空闲补下一个 + 产物回收 + 让路合规；不新造 GPU 锁，复用 comfy_guard 让路旗标 | `subsidiaries/cph4/tools/fleet/comfy_arbiter.py`（自检 PASS）；`COMFY-ARBITER-v1.md` |
+| 落地 | 隐藏任务 `FluxGroup-ComfyArbiter` 每分钟一跳；v7 impasto 测试 2 seed 已入队 priority 95 | `subsidiaries/cph4/fleet/state/comfy-arbiter.json`；`comfy-arbiter-events.jsonl` |
 | 多方面提升 | CEO 裁决「不仅模型」；七维按 ROI 排序，模型 DONE，提示词/控制信号 P0，风格 LoRA P1，后处理实测杠杆低 | `world/ugc/CONCEPT/LOCAL-QUALITY/MULTI-LEVER-PLAN-v1.md` |
 | 提示词 P0 | Qwen v7 六段式词表（厚涂 impasto/Japanese Hand-drawn Animation Studio 配色/材质分区/质感强化），2 seed 待验证假设 | `world/ugc/CONCEPT/LOCAL-QUALITY/QWEN-V7-PROMPT-SPEC-v1.md` |
 | 后处理诚实结论 | A/B/C 三档实测：A≈原图、B/C 分色放大原图高光至过曝；后处理救不了生成阶段工艺差距，默认 A 档 | `world/ugc/tools/v7_postprocess.py`；`post/V4Q-REPAIR-PP-*.png` |

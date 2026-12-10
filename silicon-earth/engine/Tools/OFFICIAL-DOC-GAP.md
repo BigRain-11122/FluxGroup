@@ -1,6 +1,6 @@
 # 官网文档对照缺口（2026-12-09）
 
-> 来源：Staggart 官网 https://staggart.xyz/unity/stylized-water-2/sws-2-docs/ 文档目录（2026-12-09 抓取）。
+> 来源：Staggart 官网 https://staggart.xyz/unity/stylized-water-2/sws-2-subsidiaries/cph4/docs/ 文档目录（2026-12-09 抓取）。
 > 目录条目：Overview / Shader / Vertex colors / Planar Reflections / Components & Utilities / Scripting / River mode / Third party integrations / Transparency Mask / Buoyancy / Troubleshooting / Performance guidelines。
 > 另：官网已有 Stylized Water 3 + River Modeler + Underwater Rendering + Stylized Grass Shader 文档（说明顶级同类已把“水面/河流/水下/植被”做成一整套）。
 

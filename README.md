@@ -50,29 +50,29 @@ FluxGroup/                     （2026-12-09 实测；完整总图见 REPO-MAP.m
 ├── README.md                  <- this file (entry point)
 ├── BRAND.md RULES.md NOW.md CODELY.md AI.md
 ├── REPO-MAP.md                <- 给机队的操作总图（东西在哪/谁说了算/怎么自查）
-├── cph4/                      <- CPH4 Labs 中枢：治理/调度/记忆/审计/正典（L0）
-├── docs/                      <- 令台账 orders.md / 决策 / 文档（L0）
-├── docs/AI-KB/                     <- 知识库（L0）
-├── Tools/                     <- 全集团共享脚本与 git 门禁 hooks/（L9）
-├── skills/  agents/           <- 技能库（321）/ 智能体库（121）（L9）
+├── subsidiaries/cph4/                      <- CPH4 Labs 中枢：治理/调度/记忆/审计/正典（L0）
+├── subsidiaries/cph4/docs/                      <- 令台账 orders.md / 决策 / 文档（L0）
+├── subsidiaries/cph4/docs/AI-KB/                     <- 知识库（L0）
+├── subsidiaries/cph4/tools/                     <- 全集团共享脚本与 git 门禁 hooks/（L9）
+├── subsidiaries/cph4/skills/  subsidiaries/cph4/agents/           <- 技能库（321）/ 智能体库（121）（L9）
 ├── silicon-earth/             <- 线1 硅基宇宙（L1）
 │   ├── engine/                <-   团结 URP 工程（世界本体）
 │   └── world/                 <-   UGC 内容侧：概念/资产/测试/tuanjie 原型
-├── media/                     <- 自媒体素材与产线（主体 gitignored，只跟踪清单）（L4）
-├── cangku/                    <- 自媒体仓管 + 仓库雷达（L4）
-├── quant/                     <- BigMoney 量化（独立 git，主仓只登记）（L5）
+├── subsidiaries/media/                     <- 自媒体素材与产线（主体 gitignored，只跟踪清单）（L4）
+├── subsidiaries/media/cangku/                    <- 自媒体仓管 + 仓库雷达（L4）
+├── subsidiaries/quant/                     <- BigMoney 量化（独立 git，主仓只登记）（L5）
 └── .codely-cli/               <- AI 工具状态（会话/记忆）
 
-仓内本地、不入 git：_attic/ _data/ build/ media/ 大件 .codely/ silicon-earth/engine/.codely-cli/
-独立 git 子仓（主仓只登记）：compute/BigCompute domain/BigDomain life/BigLife
-                              quant/bigmoney gaming/work/.../GimmeAll
+仓内本地、不入 git：_attic/ _data/ build/ subsidiaries/media/ 大件 .codely/ silicon-earth/engine/.codely-cli/
+独立 git 子仓（主仓只登记）：subsidiaries/compute/BigCompute subsidiaries/domain/BigDomain silicon-earth/life/BigLife
+                              subsidiaries/quant/bigmoney subsidiaries/gaming/work/.../GimmeAll
 ```
 
 When an AI or human joins, read in this order:
 1. `/README.md`
 2. `/BRAND.md`
-3. `/docs/philosophy.md`
+3. `/subsidiaries/cph4/docs/philosophy.md`
 4. `/RULES.md`
 5. The target line's `README.md`
 
-HQ-layer operators additionally read: `/docs/governance.md`.
+HQ-layer operators additionally read: `/subsidiaries/cph4/docs/governance.md`.

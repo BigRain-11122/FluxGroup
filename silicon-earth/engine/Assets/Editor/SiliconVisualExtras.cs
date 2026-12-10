@@ -16,7 +16,7 @@ namespace SiliconEarth.EditorTools
     public static class SiliconVisualExtras
     {
         private const string TAG = "SI-VIS-EXTRA";
-        private const string OUT = "Tools/closure-reports/visual-20261209";
+        private const string OUT = "subsidiaries/cph4/tools/closure-reports/visual-20261209";
         private const int W = 640, H = 360;
         private const string SH_WATER = "SiliconToon/WaterSurface";
 

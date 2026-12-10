@@ -1,7 +1,7 @@
 # 本地出图质量穷举测试评估 v5（进行中）
 
 > 2026-12-06 22:4x。用户全权授权「做所有测试，彻底解决本地出图质量，用图说话」。
-> 测试矩阵=`silicon-earth/world/ugc/tools/quality_matrix.py`，32 变体 6 组；产物=`media/silicon-art/quality-matrix/results/`；
+> 测试矩阵=`silicon-earth/world/ugc/tools/quality_matrix.py`，32 变体 6 组；产物=`subsidiaries/media/silicon-art/quality-matrix/results/`；
 > 机械预检=`harvest.jsonl`；接触表=`contact/CONTACT-*.jpg`。本文随收割进度更新，当前 A 组 9/10、C 1/4、E 1/2 已出。
 
 ## 一、已确认结论（机械+目视双证）

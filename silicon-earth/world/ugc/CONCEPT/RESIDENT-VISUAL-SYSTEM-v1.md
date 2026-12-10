@@ -2,7 +2,7 @@
 
 > 性质：**2D 角色设计总监交给美术 / UGC / 叙事的接口设计件**。不是正典、不是新设定、不改任何既有契约与门禁。
 > 权威顺序：`silicon-earth/CONTRACTS/*` > `silicon-earth/world/ugc/style.json` > `silicon-earth/DECISIONS.md` > 八件必读来源 > 本件。冲突时改本件，不改上游。
-> 范围：只针对 `silicon-earth` 九区硅基世界的居民上屏形象；**不覆盖** 32×32 高清像素小人线（`cph4/research/R-20260924-resident-sprites.md`），两条线不混用、不互相借比例。
+> 范围：只针对 `silicon-earth` 九区硅基世界的居民上屏形象；**不覆盖** 32×32 高清像素小人线（`subsidiaries/cph4/research/R-20260924-resident-sprites.md`），两条线不混用、不互相借比例。
 > 用途：每一条视觉规则都必须能映射到九系统之一（在场 / 体征 / 建造 / 关系 / 记忆 / 产能 / 势力 / 传闻 / 纪年），否则视为装饰性浪费。
 
 ---
@@ -437,6 +437,6 @@ EXCLUDE: text, letters, watermark, logo, signature, thought bubble, mind-reading
 7. `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md` §1 来源规则；§2 大形三件套 / 价值结构 / 细节层级；§4 验收增量。
 8. `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md` §1 六面批判；§3 新色脚本；§5 验收增量。
 
-补充引用（非必读，仅作口径支撑，均标 `[INFERRED]`）：`silicon-earth/modules/m-p1-resident/spec/agent-spec.json`（`host.enum` 三值、跨度天数、规则表）；`silicon-earth/world/ugc/CONCEPT/FACTION-VISUAL-SYSTEM-v1.md` §2.2 / §3（势力只给强调色角色名）；`silicon-earth/world/ugc/CONCEPT/WORLD-ART-BIBLE-v1.md` §4–§5；`cph4/research/R-20260924-resident-sprites.md` §四（人源白描边口径，仅作对照，不混线）。
+补充引用（非必读，仅作口径支撑，均标 `[INFERRED]`）：`silicon-earth/modules/m-p1-resident/spec/agent-spec.json`（`host.enum` 三值、跨度天数、规则表）；`silicon-earth/world/ugc/CONCEPT/FACTION-VISUAL-SYSTEM-v1.md` §2.2 / §3（势力只给强调色角色名）；`silicon-earth/world/ugc/CONCEPT/WORLD-ART-BIBLE-v1.md` §4–§5；`subsidiaries/cph4/research/R-20260924-resident-sprites.md` §四（人源白描边口径，仅作对照，不混线）。
 
 > 本件所有 `[INFERRED]` 条目均不进入正典；若要升格，需逐条带上上述证据引用并获得明确裁决。

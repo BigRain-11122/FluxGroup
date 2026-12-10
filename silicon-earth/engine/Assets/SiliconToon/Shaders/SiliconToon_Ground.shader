@@ -136,6 +136,8 @@ Shader "SiliconToon/Ground"
                 float4 shadowCoord : TEXCOORD3;
                 half fogFactor : TEXCOORD4;
                 half3 viewDirWS : TEXCOORD5;
+                half3 tangentWS : TEXCOORD6;
+                half3 bitangentWS : TEXCOORD7;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -156,6 +158,8 @@ Shader "SiliconToon/Ground"
                 o.shadowCoord = GetShadowCoord(posInputs);
                 o.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 o.viewDirWS = GetWorldSpaceViewDir(posInputs.positionWS);
+                o.tangentWS = normInputs.tangentWS;
+                o.bitangentWS = normInputs.bitangentWS;
                 return o;
             }
 
@@ -173,6 +177,14 @@ Shader "SiliconToon/Ground"
                 #endif
 
                 half3 n = normalize(i.normalWS);
+                // 法线贴图真正采样（此前只有 _NORMALMAP pragma 从不采样＝假功能）。
+                // 用手写 TBN 合成，避免依赖额外 helper；_BumpScale 复用 URP/Lit 同名字段。
+                #ifdef _NORMALMAP
+                    half3 normalTS = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uv).xyz * 2.0h - 1.0h;
+                    normalTS.xy *= _BumpScale;
+                    normalTS = normalize(normalTS);
+                    n = normalize(normalTS.x * i.tangentWS + normalTS.y * i.bitangentWS + normalTS.z * n);
+                #endif
 
                 Light mainLight = GetMainLight(i.shadowCoord);
                 #ifdef _RECEIVE_SHADOWS_OFF
@@ -240,13 +252,19 @@ Shader "SiliconToon/Ground"
                 half _Cutoff;
                 half _BumpScale;
                 half _OcclusionStrength;
-                half _Metallic; half _Smoothness; half4 _SiSpecTint;
                 half4 _EmissionColor;
                 half _Surface; half _Blend; half _SrcBlend; half _DstBlend; half _ZWrite; half _Cull;
                 half _ReceiveShadows;
-                half _SiBands; half _SiBandSoftness; half _SiSpecBands;
-                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
-                half _SiAmbientMin; half _SiWorldTile; half _SiUseWorldUV;
+                half _SiBands;
+                half _SiBandSoftness;
+                half _SiSpecBands;
+                half _Metallic; half _Smoothness; half4 _SiSpecTint;
+                half4 _SiShadowTint;
+                half4 _SiMidTint;
+                half4 _SiLightTint;
+                half _SiAmbientMin;
+                half _SiWorldTile;
+                half _SiUseWorldUV;
             CBUFFER_END
 
             float3 _LightDirection;
@@ -310,13 +328,19 @@ Shader "SiliconToon/Ground"
                 half _Cutoff;
                 half _BumpScale;
                 half _OcclusionStrength;
-                half _Metallic; half _Smoothness; half4 _SiSpecTint;
                 half4 _EmissionColor;
                 half _Surface; half _Blend; half _SrcBlend; half _DstBlend; half _ZWrite; half _Cull;
                 half _ReceiveShadows;
-                half _SiBands; half _SiBandSoftness; half _SiSpecBands;
-                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
-                half _SiAmbientMin; half _SiWorldTile; half _SiUseWorldUV;
+                half _SiBands;
+                half _SiBandSoftness;
+                half _SiSpecBands;
+                half _Metallic; half _Smoothness; half4 _SiSpecTint;
+                half4 _SiShadowTint;
+                half4 _SiMidTint;
+                half4 _SiLightTint;
+                half _SiAmbientMin;
+                half _SiWorldTile;
+                half _SiUseWorldUV;
             CBUFFER_END
             struct A { float4 posOS : POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 posCS : SV_POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };

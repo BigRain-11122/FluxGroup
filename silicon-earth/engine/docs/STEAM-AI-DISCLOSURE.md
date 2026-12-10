@@ -25,7 +25,7 @@
 
 - Steam 商店页 AI 披露问卷：照实勾选，与 `ship-ops` 的双标识分轨一致。
 - 隐式标识（元数据/哈希）机器写；显式"AI 生成"字样按 CEO 2026-10-30 令不加。
-- 儿童场景/家庭向内容另过 `Tools/family_compliance_check.py`。
+- 儿童场景/家庭向内容另过 `subsidiaries/cph4/tools/family_compliance_check.py`。
 
 ## 5. 留档
 

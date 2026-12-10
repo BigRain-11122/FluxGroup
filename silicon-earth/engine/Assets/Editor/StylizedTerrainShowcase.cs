@@ -110,7 +110,7 @@ public static class StylizedTerrainShowcase
         tex.Apply();
         RenderTexture.active = null;
         cam.targetTexture = null;
-        string outPath = @"D:\FluxGroup\media\StylizedTerrain\PBR\_engine_showcase.png";
+        string outPath = @"D:\FluxGroup\subsidiaries\media\StylizedTerrain\PBR\_engine_showcase.png";
         Directory.CreateDirectory(Path.GetDirectoryName(outPath));
         File.WriteAllBytes(outPath, tex.EncodeToPNG());
         Debug.Log("[Showcase] wrote bytes=" + new FileInfo(outPath).Length + " orthoSize=" + cam.orthographicSize

@@ -28,7 +28,7 @@
 ## 可验证判据
 1. 三态可由 `memory.json` 的 `kind`/`unrecognized` 复算（禁用颜色作唯一判据）。
 2. 密度计数追到 `events.jsonl` 当日条数，且有上限（非满屏）。
-3. 一次帮三处留痕 PASS（`Tools/trace_gate.py`）。
+3. 一次帮三处留痕 PASS（`subsidiaries/cph4/tools/trace_gate.py`）。
 4. 性能：同屏 30 人形 + 万级光点 30fps（T10 既有判据，运行时测）；本 ADR 不启动引擎，标记待引擎实测。
 
 ## 风险与翻案条件

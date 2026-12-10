@@ -21,14 +21,14 @@
 |---|---|---|
 | `silicon-earth/ugc/`（本体） | 上游 `silicon-earth/world/ugc/` 的完整镜像：`assets/ contracts/ test/ tools/ tuanjie/ work/ rules/ cli/ demo/ examples/ gen/ tmp/` + 根级 schema/工具脚本 | 上游说了算；集成席只覆盖不改写 |
 | `silicon-earth/ugc/INTAKE.md`（本页） | 集成席判断与同步配方 | **本目录唯一的本地文件**，同步时不被覆盖 |
-| `silicon-earth/ugc/upstream/` | 不落产线的参考件：`world-docs/`（6 篇世界层文档）、`research-silicon-city/`（20 篇调研）、`world-public/city-plots.json`、`BRANCH-README.md` + 索引 `README.md` | 只读参考，不作正典，不从这里 import |
+| `silicon-earth/ugc/upstream/` | 不落产线的参考件：`world-subsidiaries/cph4/docs/`（6 篇世界层文档）、`research-silicon-city/`（20 篇调研）、`world-public/city-plots.json`、`BRANCH-README.md` + 索引 `README.md` | 只读参考，不作正典，不从这里 import |
 | `modules/m-a1-tile/data/voxel/tile12m/` | 384px @ 32px/m 基线（19 件） | 装配基线（`SILICON-EARTH-ALIGNMENT-v1`） |
 | `modules/m-a1-tile/data/voxel/tile12m-hd/` | 1152px @ 96px/m 4K 变体（19 件，含 `SPEC-4K.json`/`atlas.json`） | **独立载荷**：近景/UI/出图用，不参与 12m 拼接装配 |
 
 ## 二 集成席判断（D21，2026-12-04）——不是照单全收
 - **采纳**：地块工坊（编辑器/规则引擎/测试）、块契约 `flux.block/1`（引擎最小贴片单元）、12m 体素 tile、4K 变体载荷、"体素草模→固定机位多通道→AI 上皮"的资产管线技术、创作需求对接（世界告诉创作者缺什么，T23）。
 - **不采纳为产品方向**：其北极星的"3A 高清、世界会呼吸（实时重打光/天气/风）、每栋楼可打碎、真 3D 碎块"——与 D12（固定俯视 2D 预烘焙、不引第二渲染栈）和 CEO 美术定案（疯狂动物城质感，不是写实 3A）冲突；归入"资产研发实验"，不进首发范围。
-- **过期对接**：`INTEGRATION-SILICON-WORLD-v1.md` 仍指向已退役的 FluxVerse/CityWeb 与 gaming/quant/media 分区，以 `SILICON-EARTH-ALIGNMENT-v1.md` 与本页为准。
+- **过期对接**：`INTEGRATION-SILICON-WORLD-v1.md` 仍指向已退役的 FluxVerse/CityWeb 与 subsidiaries/gaming/subsidiaries/quant/media 分区，以 `SILICON-EARTH-ALIGNMENT-v1.md` 与本页为准。
 
 ## 三 同步配方（集成席，2026-12-04 实测：45/45 全过）
 
@@ -47,7 +47,7 @@ cd silicon-earth\ugc && node test\run-tests.mjs
 ```
 
 - 4K 载荷单独同步：`git archive ... origin/codex/ugc-a1-hd` → 覆盖 `modules/m-a1-tile/data/voxel/tile12m-hd/`（同样 19 件、同目录名，勿改名）。
-- 参考件同步：`world/*.md` → `ugc/upstream/world-docs/`；`research/silicon-city/` → `ugc/upstream/research-silicon-city/`；`README.md` → `ugc/upstream/BRANCH-README.md`。
+- 参考件同步：`world/*.md` → `ugc/upstream/world-subsidiaries/cph4/docs/`；`research/silicon-city/` → `ugc/upstream/research-silicon-city/`；`README.md` → `ugc/upstream/BRANCH-README.md`。
 - 落库后跑一次 `python tools/world_ops.py validate`（含 `ugc_package_check`），再提交。
 
 ### 重复文件规矩（2026-12-04 清点结果）

@@ -1,6 +1,6 @@
 # 硅基世界原创
 """结缘原型 v1（ARK 驯化 DNA -> 硅基「被记住->常客」）。纯 Python3 stdlib。无战斗/无失败。
-用法：python Tools/bonding.py --self-test ; python Tools/bonding.py --demo
+用法：python subsidiaries/cph4/tools/bonding.py --self-test ; python subsidiaries/cph4/tools/bonding.py --demo
 """
 import argparse, sys
 

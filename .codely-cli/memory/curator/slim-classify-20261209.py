@@ -9,7 +9,7 @@ import os
 import sys
 import collections
 
-MBG = r"D:\FluxGroup\Tools\memory-budget-gate.py"
+MBG = r"D:\FluxGroup\subsidiaries\cph4\tools\memory-budget-gate.py"
 MEM = r"D:\FluxGroup\.codely-cli\memory.md"
 OUT = r"D:\FluxGroup\.codely-cli\memory\curator\slim-classify-20261209.txt"
 FRESH_DAYS = 30

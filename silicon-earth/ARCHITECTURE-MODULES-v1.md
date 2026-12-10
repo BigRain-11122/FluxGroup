@@ -109,9 +109,9 @@ python silicon-earth/tools/engine_guard.py --selftest # 负控 8 项（越界 / 
 | 树 | 表 | 段 | 谁写 |
 |---|---|---|---|
 | 世界树 `silicon-earth/` | `OWNERS-world.json`（`module_map.py --write` 派生，禁手改） | `features` | 各模块 owner（= `module.json` 的 `writes`） |
-| 同上 | 同上 | `shared` | 只集成席：`CONTRACTS/`、`tools/`、`docs/`、根级正典与 `.gitignore`/`.gitattributes` |
+| 同上 | 同上 | `shared` | 只集成席：`CONTRACTS/`、`tools/`、`subsidiaries/cph4/docs/`、根级正典与 `.gitignore`/`.gitattributes` |
 | 引擎树 `silicon-earth/engine/` | `engine/OWNERS.json` | `features` | 功能模块（RegionView / UGC / SiliconToon / SiliconWeather / Art / WorldScene / Interaction） |
-| 同上 | 同上 | `shared` | 只集成席：`Assets/{Scripts,Scenes,Editor,Settings,StreamingAssets,_TerrainAutoUpgrade}`、`Packages/`、`ProjectSettings/`、`OWNERS.json`、`Tools/`、`docs/`、根级正典与 `run_checks.ps1` |
+| 同上 | 同上 | `shared` | 只集成席：`Assets/{Scripts,Scenes,Editor,Settings,StreamingAssets,_TerrainAutoUpgrade}`、`Packages/`、`ProjectSettings/`、`OWNERS.json`、`subsidiaries/cph4/tools/`、`subsidiaries/cph4/docs/`、根级正典与 `run_checks.ps1` |
 | 同上 | 同上 | `frozen` | **谁都不许，含集成席**：`_Archive` / `_Reference` / `ThirdParty` / `Probe3D` |
 
 模块 `writes` 优先于 `shared`（例：`tools/world_ops.py` 属 `m-f4-qa`、`tools/deliver.py` 属 `m-f5-onboard`）。`X.meta` 随 `X` 走。

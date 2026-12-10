@@ -1,6 +1,6 @@
 # 硅基城市 · three.js 美术效果调研（v1 · 2026-11-27）
 
-> 定位：城市本体仍是 Unity URP（`gaming/FluxVerse/City3D`）。本件服务 **WebGL 参观端 / 网页投影端**，
+> 定位：城市本体仍是 Unity URP（`subsidiaries/gaming/FluxVerse/City3D`）。本件服务 **WebGL 参观端 / 网页投影端**，
 > 不替换 URP，不推翻 `lowpoly-city-3d` 与 `city-3d-lighting` 正典，只把三年社区工程里能直接用的部分提炼成施工项。
 > 证据口径：GitHub API 实查（2026-11-27，经 Clash 127.0.0.1:7897），星标/许可/最后推送日期均为当日实测。
 

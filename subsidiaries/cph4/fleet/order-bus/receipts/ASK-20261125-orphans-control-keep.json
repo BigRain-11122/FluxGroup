@@ -1,0 +1,62 @@
+{
+ "_id": "ASK-20261125-control-01",
+ "by": "control",
+ "machine": "MacBook",
+ "ts": "2026-11-25T18:06:54",
+ "verdict": "keep",
+ "count": 13,
+ "items": [
+  {
+   "file": "subsidiaries/cph4/tools/fleet/conflict_marker_scrub.py",
+   "note": "冲突标记清理件，随时可能用到，成本极低"
+  },
+  {
+   "file": "subsidiaries/cph4/tools/recon/ab_text.py",
+   "note": "拆包/反编译辅助件，属侦察能力，留着下次拆包直接用"
+  },
+  {
+   "file": "subsidiaries/cph4/tools/recon/cfg_decode.py",
+   "note": "拆包/反编译辅助件，属侦察能力，留着下次拆包直接用"
+  },
+  {
+   "file": "subsidiaries/cph4/tools/recon/disas.py",
+   "note": "拆包/反编译辅助件，属侦察能力，留着下次拆包直接用"
+  },
+  {
+   "file": "subsidiaries/cph4/tools/recon/il2cpp_intel.py",
+   "note": "拆包/反编译辅助件，属侦察能力，留着下次拆包直接用"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/grid_vs_hold.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/regime_freq_aggressive.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/regime_freq_defensive.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/regime_freq_mid.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/research_round2.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/retail_feasibility.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/retail_viability_check.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  },
+  {
+   "file": "subsidiaries/cph4/docs/audits/weekly_lowcorr_rotation.py",
+   "note": "量化研究的一次性证据脚本，结论的可复算依据，不删"
+  }
+ ]
+}

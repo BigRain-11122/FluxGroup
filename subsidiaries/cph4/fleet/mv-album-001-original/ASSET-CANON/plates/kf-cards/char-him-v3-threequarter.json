@@ -1,0 +1,39 @@
+{
+ "file": "char-him-v3-threequarter.jpg",
+ "path": "subsidiaries/cph4/fleet/mv-album-001-original/ASSET-CANON/plates/char-him-v3-threequarter.jpg",
+ "size": [
+  1344,
+  768
+ ],
+ "type": "face",
+ "line": "",
+ "ruler": "kf-gate-thresholds.stone.json",
+ "checks": {
+  "规格": {
+   "ok": true,
+   "detail": "1344x768"
+  },
+  "曝光": {
+   "ok": true,
+   "detail": "luma 0.218"
+  },
+  "对比": {
+   "ok": true,
+   "detail": "contrast 0.168"
+  },
+  "高光占比": {
+   "ok": true,
+   "detail": "hot 0.000/0.020"
+  },
+  "色温": {
+   "ok": true,
+   "detail": "warmth +0.090"
+  },
+  "亮点团": {
+   "ok": true,
+   "detail": "0/≤2 团"
+  }
+ },
+ "verdict": "PASS",
+ "fails": []
+}

@@ -146,6 +146,7 @@ namespace SiliconEarth.Ugc.Editor
                 {
                     moduleId = t.moduleId,
                     position = new Vector3(p.x, 0f, p.z),
+                    baseY = t.baseY,
                     yaw = ((t.yaw % 360) + 360) % 360,
                     scaleStep = Mathf.Clamp(t.scaleStep, 0, 2)
                 });

@@ -2,29 +2,60 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace SiliconEarth.Ugc.Editor
 {
-    /// <summary>夜班 B2：用真实目录模块自动拼一条 64m 街并出图（不依赖人手、不进 Play）。
-    /// 首轮实测暴露两个问题，这里都修掉：
-    ///   1) 有模块在 URP 下是洋红（材质不是 URP shader）→ 放置时做材质守卫并计数；
-    ///   2) 按全库轮转取样导致风格混乱、街不成形 → 只用同一批城市包，两排贴路连续排布。
-    /// 判据：placed >= 12、materialFixups 有记录、截图像一条街。
+    /// <summary>自动搭街出图（夜班 B2）。
+    /// 两席评审的硬结论已落进来：①必须透视相机（正交会把街压成色带，且无近大远小）；
+    /// ②地面要铺到看不见板缘（否则像漂浮沙盘）；③地面用 Lit 接阴影 + 雾做空气透视；
+    /// ④回执与成片绑定（相机参数、fill、placed、missing 全部入回执），出图断言必须透视。
     /// 无头入口：UgcStreetProof.RunBatch。</summary>
     public static class UgcStreetProof
     {
         const string CatalogPath = "Assets/UGC/Catalog/polygon-catalog.json";
         const string ShotRel = "Logs/ugc-street-proof.png";
-        const float Tile = 64f;
-        const float Grid = 2f;
+        const string ReceiptRel = "Logs/ugc-street-receipt.json";
+        const int Tile = 64;
+        const int Grid = 2;
         const float RoadHalf = 4f;
+        const float Fov = 50f;
 
-        static readonly string[] StreetPacks = { "AD-022", "AD-021", "AD-035", "AD-027", "AD-008", "AD-002" };
+        // 只用一个包：POLYGON 每包独立风格，混包会出现棕/绿/米色带。
+        static readonly string[] StreetPacks = { "AD-022" };
 
-        [MenuItem("Silicon Earth/UGC/4. Build Street Proof (auto)")]
+        [Serializable]
+        sealed class StreetReceipt
+        {
+            public string schema = "silicon-earth.ugc.street-receipt/1";
+            public string mode = "street";
+            public string generatedAt;
+            public int catalogModules;
+            public int placed;
+            public int missing;
+            public int buildingsLeft;
+            public int buildingsRight;
+            public float leftFill;
+            public float rightFill;
+            public int issues;
+            public int materialFixups;
+            public bool perspective;
+            public float fov;
+            public Vector3 camPos;
+            public Vector3 camLookAt;
+            public float fogStart;
+            public float fogEnd;
+            public float ambient;
+            public float sunIntensity;
+            public string[] issueLines = new string[0];
+            public string shot;
+            public string verdict;
+        }
+
+        [MenuItem("Silicon Earth/UGC/4. 一键生成街区（模板）")]
         public static void RunMenu() { if (!Run(out string r)) Debug.LogError("[UGC-PROOF] " + r); else Debug.Log("[UGC-PROOF] " + r); }
 
         public static void RunBatch()
@@ -44,214 +75,164 @@ namespace SiliconEarth.Ugc.Editor
             if (!PolygonModuleCatalog.TryParse(text.text, out PolygonModuleCatalog catalog, out string err))
             { report = "目录解析失败：" + err; return false; }
 
-            var buildings = PickStreetBuildings(catalog);
-            var props = PickProps(catalog);
-            if (buildings.Count < 12) { report = "街景候选不足：" + buildings.Count; return false; }
+            var plan = UgcStreetLayout.Build(catalog, Tile, Grid, RoadHalf, StreetPacks, 20261209);
+            if (plan.plot == null || plan.plot.placements.Length == 0)
+            { report = "布局为空"; return false; }
+            var issues = UgcPlotValidator.Validate(plan.plot, catalog);
 
-            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var root = new GameObject("UGC Street Proof").transform;
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = new GameObject("UGC Street").transform;
 
-            // 地面：URP Lit；shader 找不到就退回 Standard，绝不留下 null 材质
-            // 地面/路面用 Unlit 固色：Lit 在无后处理、强方向光下会过曝成白，Unlit 不吃光照、颜色稳定。
-            var groundShader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Color") ?? Shader.Find("Standard");
-            var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            ground.name = "Ground";
-            ground.transform.SetParent(root, false);
-            ground.transform.position = new Vector3(Tile / 2f, 0f, Tile / 2f);
-            ground.transform.localScale = new Vector3(Tile / 10f, 1f, Tile / 10f);
-            var groundMat = new Material(groundShader) { name = "ProofGround" };
-            SetColor(groundMat, new Color(0.26f, 0.27f, 0.29f));
-            ground.GetComponent<Renderer>().sharedMaterial = groundMat;
+            // 地面铺到板缘看不见（400m），Lit 才能接阴影；道路深色
+            var lit = Shader.Find("Universal Render Pipeline/Lit");
+            MakeQuad(root, "Ground", new Vector3(Tile / 2f, -0.02f, Tile / 2f),
+                     new Vector3(600f, 600f), lit, new Color(0.30f, 0.31f, 0.33f), 0.06f);
+            MakeQuad(root, "Road", new Vector3(Tile / 2f, 0.01f, Tile / 2f),
+                     new Vector3(RoadHalf * 2f, 600f), lit, new Color(0.13f, 0.14f, 0.16f), 0.25f);
 
-            // 路面：一条深色长条，给街道一个中心
-            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            road.name = "Road";
-            road.transform.SetParent(root, false);
-            road.transform.position = new Vector3(Tile / 2f, 0.02f, Tile / 2f);
-            road.transform.localScale = new Vector3(RoadHalf * 2f, 0.04f, Tile);
-            var roadMat = new Material(groundShader) { name = "ProofRoad" };
-            SetColor(roadMat, new Color(0.11f, 0.12f, 0.14f));
-            road.GetComponent<Renderer>().sharedMaterial = roadMat;
+            var inst = UgcPlotInstaller.Install(plan.plot, catalog,
+                p => AssetDatabase.LoadAssetAtPath<GameObject>(p), root, Vector3.zero);
 
-            // 两排贴路连续排布
-            int placed = 0, fixups = 0, bi = 0;
-            float z = 3f;
-            while (z < Tile - 6f && bi + 1 < buildings.Count && placed < 14)
-            {
-                var left = buildings[bi++];
-                var right = buildings[bi++];
-                float wL = left.CellsX(90) * Grid, dL = left.CellsZ(90) * Grid;
-                float wR = right.CellsX(270) * Grid, dR = right.CellsZ(270) * Grid;
-                float depth = Mathf.Max(dL, dR);
-                if (z + depth > Tile - 3f) break;
+            int fixups = 0;
+            for (int i = 0; i < inst.objects.Length; i++) fixups += UgcMaterialGuard.Fix(inst.objects[i]);
 
-                fixups += Place(left, new Vector3(Tile / 2f - RoadHalf - wL / 2f - 0.6f, 0f, z + depth / 2f), 90, root);
-                placed++;
-                fixups += Place(right, new Vector3(Tile / 2f + RoadHalf + wR / 2f + 0.6f, 0f, z + depth / 2f), 270, root);
-                placed++;
-                z += Mathf.Max(4f, depth * 0.85f);
-            }
+            // 尺度参照：路灯（每 12m 一盏），让人眼读出这是街道
+            int lamps = PlaceLamps(catalog, root);
 
-            // 沿街小件：路灯/长椅/垃圾桶
-            int propPlaced = 0;
-            for (int i = 0; i < props.Count && propPlaced < 12; i++)
-            {
-                float pz = 6f + propPlaced * 4.5f;
-                if (pz > Tile - 5f) break;
-                float px = Tile / 2f + (propPlaced % 2 == 0 ? -(RoadHalf + 1.2f) : (RoadHalf + 1.2f));
-                fixups += Place(props[i], new Vector3(px, 0f, pz), 0, root);
-                propPlaced++;
-            }
-
-            // 光与相机
+            // 光照 / 雾 / 天空
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.48f, 0.5f, 0.53f);
+            RenderSettings.ambientLight = new Color(0.18f, 0.19f, 0.21f);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogStartDistance = 25f;
+            RenderSettings.fogEndDistance = 150f;
+            var sky = new Color(0.62f, 0.72f, 0.82f);
+            RenderSettings.fogColor = sky;
+
             var sun = new GameObject("Sun").AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.shadows = LightShadows.Soft;
-            sun.intensity = 1.4f;
-            sun.color = new Color(1f, 0.95f, 0.88f);
-            sun.transform.rotation = Quaternion.Euler(50f, 208f, 0f);
+            sun.intensity = 2.6f;
+            sun.color = new Color(1f, 0.94f, 0.86f);
+            // 顺光：相机在街道南端（-z），太阳也要从南侧照，否则整条街是逆光黑墙（实测踩过）
+            sun.transform.rotation = Quaternion.Euler(46f, 25f, 0f);
 
+            // 透视：正交没有近大远小，沿街排列的楼会叠成色带（实测踩过）
             var camGo = new GameObject("Proof Camera");
             var cam = camGo.AddComponent<Camera>();
-            cam.orthographic = true;
-            cam.orthographicSize = 23f;          // 视野收进街段，别让 64m 地块全是空
+            cam.orthographic = false;
+            cam.fieldOfView = Fov;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.58f, 0.68f, 0.78f);
-            cam.nearClipPlane = 0.3f;
-            cam.farClipPlane = 500f;
-            float pitch = 60f * Mathf.Deg2Rad;    // 与旧资产机位一致
-            var focus = new Vector3(Tile / 2f, 3f, 32f);
-            var dir = new Vector3(0f, Mathf.Sin(pitch), -Mathf.Cos(pitch));
-            camGo.transform.position = focus + dir * 80f;
-            camGo.transform.LookAt(focus);
+            cam.backgroundColor = sky;
+            cam.nearClipPlane = 0.2f;
+            cam.farClipPlane = 800f;
+            // 抬高到 7m、后退到 z=-14、略偏左：让街道纵深展开，右楼不再贴脸挡视
+            var camPos = new Vector3(Tile / 2f, 9.0f, -26f);
+            var lookAt = new Vector3(Tile / 2f, 5.5f, 40f);
+            camGo.transform.position = camPos;
+            camGo.transform.LookAt(lookAt);
 
             Directory.CreateDirectory("Logs");
             string shot = Path.Combine(Directory.GetCurrentDirectory(), ShotRel);
             RenderTo(cam, shot);
 
-            report = "placed=" + placed + " props=" + propPlaced + " fixes=" + fixups +
-                     " shot=" + shot + " (pool=" + buildings.Count + ")";
-            return placed >= 12;
-        }
+            bool perspective = !cam.orthographic;
+            bool fovOk = Mathf.Abs(cam.fieldOfView - Fov) < 0.01f;
+            bool ok = perspective && fovOk
+                      && inst.placed == plan.plot.placements.Length
+                      && inst.missing == 0
+                      && issues.Length == 0
+                      && plan.leftCount + plan.rightCount >= 8;
 
-        /// <summary>放置并做材质守卫：非 URP shader 的材质替换为 URP Lit 克隆（保留贴图/颜色），返回修了几处。
-        /// 替换只发生在内存里，不写回 prefab；这份场景只用于出图，不入库。</summary>
-        static int Place(PolygonModule m, Vector3 xz, int yaw, Transform parent)
-        {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(m.prefabPath);
-            if (prefab == null) return 0;
-            var go = PrefabUtility.InstantiatePrefab(prefab, parent) as GameObject;
-            if (go == null) return 0;
-            go.transform.position = new Vector3(xz.x, m.size.y * 0.5f - m.center.y, xz.z);
-            go.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
-            return FixMaterials(go);
-        }
-
-        /// <summary>URP Lit / Unlit 用 _BaseColor，Standard 用 _Color，两边都设，避免"设了不生效"。</summary>
-        static void SetColor(Material m, Color c)
-        {
-            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", c);
-            if (m.HasProperty("_Color")) m.SetColor("_Color", c);
-            m.color = c;
-        }
-
-        static int FixMaterials(GameObject go)
-        {
-            var lit = Shader.Find("Universal Render Pipeline/Lit");
-            if (lit == null) return 0;
-            int fixedCount = 0;
-            var renderers = go.GetComponentsInChildren<Renderer>(true);
-            for (int r = 0; r < renderers.Length; r++)
+            var receipt = new StreetReceipt
             {
-                var mats = renderers[r].sharedMaterials;
-                if (mats == null || mats.Length == 0) continue;
-                bool changed = false;
-                for (int i = 0; i < mats.Length; i++)
-                {
-                    var src = mats[i];
-                    if (src == null) continue;
-                    if (src.shader != null && src.shader.name.StartsWith("Universal Render Pipeline/", StringComparison.Ordinal)) continue;
+                generatedAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+                catalogModules = catalog.Count,
+                placed = inst.placed,
+                missing = inst.missing,
+                buildingsLeft = plan.leftCount,
+                buildingsRight = plan.rightCount,
+                leftFill = plan.leftFill,
+                rightFill = plan.rightFill,
+                issues = issues.Length,
+                materialFixups = fixups,
+                perspective = perspective,
+                fov = cam.fieldOfView,
+                camPos = camPos,
+                camLookAt = lookAt,
+                fogStart = RenderSettings.fogStartDistance,
+                fogEnd = RenderSettings.fogEndDistance,
+                ambient = 0.18f,
+                sunIntensity = sun.intensity,
+                shot = shot,
+                verdict = ok ? "PASS" : "FAIL"
+            };
+            var issueLines = new string[issues.Length];
+            for (int i = 0; i < issues.Length; i++) issueLines[i] = issues[i].ToString();
+            receipt.issueLines = issueLines;
+            File.WriteAllText(Path.Combine(Directory.GetCurrentDirectory(), ReceiptRel),
+                              JsonUtility.ToJson(receipt, true), new UTF8Encoding(false));
 
-                    var clone = new Material(lit) { name = src.name + "_URPProof" };
-                    if (src.HasProperty("_MainTex")) clone.SetTexture("_BaseMap", src.GetTexture("_MainTex"));
-                    if (src.HasProperty("_BaseMap")) clone.SetTexture("_BaseMap", src.GetTexture("_BaseMap"));
-                    if (src.HasProperty("_Color")) clone.SetColor("_BaseColor", src.GetColor("_Color"));
-                    if (src.HasProperty("_BaseColor")) clone.SetColor("_BaseColor", src.GetColor("_BaseColor"));
-                    mats[i] = clone;
-                    changed = true;
-                    fixedCount++;
-                }
-                if (changed) renderers[r].sharedMaterials = mats;
-            }
-            return fixedCount;
+            report = "verdict=" + receipt.verdict + " placed=" + inst.placed + "/" + plan.plot.placements.Length +
+                     " missing=" + inst.missing + " left=" + plan.leftCount + "(" + plan.leftFill.ToString("F2") + ")" +
+                     " right=" + plan.rightCount + "(" + plan.rightFill.ToString("F2") + ")" +
+                     " issues=" + issues.Length + " fixes=" + fixups + " lamps=" + lamps +
+                     " perspective=" + perspective + " fov=" + cam.fieldOfView + " shot=" + shot;
+            return ok;
         }
 
-        /// <summary>只从城市包取"像楼"的模块：尺寸 6–22m、类别 building、按包顺序混合以保风格。</summary>
-        static List<PolygonModule> PickStreetBuildings(PolygonModuleCatalog catalog)
+        static void MakeQuad(Transform parent, string name, Vector3 pos, Vector2 size, Shader shader, Color color, float smoothness)
         {
-            var byPack = new Dictionary<string, List<PolygonModule>>();
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            var col = go.GetComponent<Collider>();
+            if (col != null) UnityEngine.Object.DestroyImmediate(col);   // 出图不需要碰撞体
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            go.transform.localScale = new Vector3(size.x, 0.02f, size.y);
+            var mat = new Material(shader) { name = "Proof_" + name };
+            if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
+            if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
+            mat.color = color;
+            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", smoothness);
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+
+        /// <summary>沿街摆路灯：既做尺度参照，也证明 prop 通道可用。</summary>
+        static int PlaceLamps(PolygonModuleCatalog catalog, Transform parent)
+        {
             var modules = catalog.modules ?? new PolygonModule[0];
-            for (int i = 0; i < modules.Length; i++)
-            {
-                var m = modules[i];
-                if (m == null || m.category != "building") continue;
-                if (Array.IndexOf(StreetPacks, m.pack) < 0) continue;
-                float mx = Mathf.Max(m.size.x, m.size.z);
-                if (mx < 5f || mx > 20f) continue;
-                if (m.size.y < 3f) continue;                 // 扁平的贴图/地面块不是楼
-                if (!LooksLikeWholeBuilding(m.id)) continue;
-                List<PolygonModule> list;
-                if (!byPack.TryGetValue(m.pack, out list)) { list = new List<PolygonModule>(); byPack[m.pack] = list; }
-                list.Add(m);
-            }
-            var result = new List<PolygonModule>();
-            for (int round = 0; round < 40 && result.Count < 40; round++)
-            {
-                for (int p = 0; p < StreetPacks.Length; p++)
-                {
-                    List<PolygonModule> list;
-                    if (!byPack.TryGetValue(StreetPacks[p], out list)) continue;
-                    if (round < list.Count) result.Add(list[round]);
-                }
-            }
-            return result;
-        }
-
-        static bool LooksLikeWholeBuilding(string id)
-        {
-            string[] parts = { "door", "window", "roof", "stairs", "awning", "sign", "poster", "decal",
-                               "fence", "cover", "stack", "base", "floor", "fireescape", "planter",
-                               "ladder", "railing", "aircon", "pipe", "vent", "balcony", "trim", "escalator",
-                               "ground", "road", "sidewalk", "tile", "plane", "background", "parking", "grass" };
-            for (int i = 0; i < parts.Length; i++)
-                if (id.IndexOf(parts[i], StringComparison.Ordinal) >= 0) return false;
-            return true;
-        }
-
-        static List<PolygonModule> PickProps(PolygonModuleCatalog catalog)
-        {
-            var list = new List<PolygonModule>();
-            var modules = catalog.modules ?? new PolygonModule[0];
+            PolygonModule lamp = null;
             for (int i = 0; i < modules.Length; i++)
             {
                 var m = modules[i];
                 if (m == null || m.category != "prop") continue;
+                if (m.id.IndexOf("lamp", StringComparison.Ordinal) < 0) continue;
                 if (Array.IndexOf(StreetPacks, m.pack) < 0) continue;
-                float mx = Mathf.Max(m.size.x, m.size.z);
-                if (mx < 0.6f || mx > 4f) continue;
-                string id = m.id;
-                if (id.IndexOf("lamp", StringComparison.Ordinal) >= 0
-                    || id.IndexOf("bench", StringComparison.Ordinal) >= 0
-                    || id.IndexOf("bin", StringComparison.Ordinal) >= 0
-                    || id.IndexOf("hydrant", StringComparison.Ordinal) >= 0
-                    || id.IndexOf("tree", StringComparison.Ordinal) >= 0
-                    || id.IndexOf("bollard", StringComparison.Ordinal) >= 0)
-                    list.Add(m);
+                lamp = m;
+                break;
             }
-            return list;
+            if (lamp == null) return 0;
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(lamp.prefabPath);
+            if (prefab == null) return 0;
+
+            int placed = 0;
+            for (float z = 8f; z < Tile - 4f; z += 12f)
+            {
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var go = PrefabUtility.InstantiatePrefab(prefab, parent) as GameObject;
+                    if (go == null) continue;
+                    go.transform.position = new Vector3(Tile / 2f + side * (RoadHalf + 0.8f), 0f, z);
+                    go.transform.rotation = Quaternion.identity;
+                    UgcMaterialGuard.Fix(go);
+                    placed++;
+                    if (placed >= 10) return placed;
+                }
+            }
+            return placed;
         }
 
         static void RenderTo(Camera cam, string path)

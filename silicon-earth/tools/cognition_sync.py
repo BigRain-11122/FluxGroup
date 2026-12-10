@@ -75,9 +75,9 @@ def main():
     f = facts()
     drift = []
     # 1 正本引用的路径是否还在（相对仓库根与 silicon-earth）
-    refs = set(re.findall(r"`((?:silicon-earth/|modules/|tools/|engine/|CONTRACTS/|cph4/|DESIGN/|docs/|ugc/)[^`\s*]+)`", text))
+    refs = set(re.findall(r"`((?:silicon-earth/|modules/|tools/|engine/|CONTRACTS/|subsidiaries/cph4/|DESIGN/|subsidiaries/cph4/subsidiaries/cph4/docs/|ugc/)[^`\s*]+)`", text))
     for r in sorted(refs):
-        p = os.path.join(REPO, r) if r.startswith(("silicon-earth/", "cph4/", "docs/")) else os.path.join(ROOT, r)
+        p = os.path.join(REPO, r) if r.startswith(("silicon-earth/", "subsidiaries/cph4/", "subsidiaries/cph4/subsidiaries/cph4/docs/")) else os.path.join(ROOT, r)
         if not os.path.exists(p):
             drift.append({"kind": "missing_path", "ref": r})
     # 2 新裁决未进正本（只看正文，排除同步记录自身；"D1–D13"这类范围按覆盖算）

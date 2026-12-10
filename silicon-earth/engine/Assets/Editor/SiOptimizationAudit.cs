@@ -26,7 +26,7 @@ namespace SiliconEarth.EditorTools
 {
     public static class SiOptimizationAudit
     {
-        private const string OutDir = "Tools/closure-reports";
+        private const string OutDir = "subsidiaries/cph4/tools/closure-reports";
         private const string JsonPath = OutDir + "/optimization-audit.json";
         private const string SceneDir = "Assets/Scenes";
 

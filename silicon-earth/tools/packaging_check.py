@@ -10,7 +10,7 @@
 
 公开面（扫描对象）= 会随快照/协议到达玩家眼前的东西：
   CONTRACTS/*.json、data/{people,memory,bonds,seed}.json、data/regions/*.json
-豁免（内部分析/映射层，允许直白）：DESIGN/**、docs/**、cph4/**、*.md、
+豁免（内部分析/映射层，允许直白）：DESIGN/**、subsidiaries/cph4/subsidiaries/cph4/docs/**、subsidiaries/cph4/**、*.md、
   代码与注释、origin-map.json（地球侧职业映射档案，不下发）、本扫描器自身。
 
 对应评审会 M0「内容预审」与 CEO 令「包装一下，别直白影射」。

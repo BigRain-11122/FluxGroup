@@ -1,6 +1,6 @@
 ########## PATH VERIFY 3
-OK       p1 LLM-RULES             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\docs\LLM-GENERATION-RULES-v1.md
-OK       p1 AGENT-ARCH            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\docs\AGENT-ARCHITECTURE-v1.md
+OK       p1 LLM-RULES             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\subsidiaries\cph4\docs\LLM-GENERATION-RULES-v1.md
+OK       p1 AGENT-ARCH            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\subsidiaries\cph4\docs\AGENT-ARCHITECTURE-v1.md
 OK       p1 opportunities         D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\cognition\opportunities.py
 OK       p1 agent_core            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\cognition\agent_core.py
 OK       p1 gen_wave3             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident\src\census\gen_wave3.py
@@ -16,23 +16,23 @@ OK       a1 tile12m-hd            D:\FluxGroup\silicon-earth\engine\SiliconEarth
 OK       b4 MODULE.md             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing\MODULE.md
 OK       b4 ledger.py             D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing\src\ledger.py
 MISSING  b4 order.schema          D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-b4-billing\CONTRACTS\order.schema.json
-OK       a4 engine_base_check     D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine\docs\engine_base_check.py
-OK       a4 verify_region_view    D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine\docs\verify_region_view.py
+OK       a4 engine_base_check     D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine\subsidiaries\cph4\docs\engine_base_check.py
+OK       a4 verify_region_view    D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-a4-engine\subsidiaries\cph4\docs\verify_region_view.py
 OK       eng OWNERS.json          D:\FluxGroup\silicon-earth\engine\OWNERS.json
 OK       eng ENGINE-BASE-v1       D:\FluxGroup\silicon-earth\engine\ENGINE-BASE-v1.md
 OK       eng DIRECTORY-CANON-v1   D:\FluxGroup\silicon-earth\engine\DIRECTORY-CANON-v1.md
 OK       eng SiliconToon ARCH     D:\FluxGroup\silicon-earth\engine\Assets\SiliconToon\ARCHITECTURE.md
-OK       eng REUSE-FIRST-PLAN     D:\FluxGroup\silicon-earth\engine\Tools\REUSE-FIRST-PLAN.md
-OK       eng CLOSURE-PLAN         D:\FluxGroup\silicon-earth\engine\Tools\CLOSURE-PLAN-20261208.md
-OK       eng FULL-MIGRATION       D:\FluxGroup\silicon-earth\engine\Tools\FULL-MIGRATION-PLAN.md
-OK       eng MIGRATION-STATUS     D:\FluxGroup\silicon-earth\engine\Tools\MIGRATION-STATUS.md
-OK       eng ITERATION-STATUS     D:\FluxGroup\silicon-earth\engine\Tools\ITERATION-STATUS.md
-OK       eng REVIEW-SUMMARY       D:\FluxGroup\silicon-earth\engine\Tools\REVIEW-SUMMARY.md
-OK       eng PROGRESS-1209        D:\FluxGroup\silicon-earth\engine\Tools\PROGRESS-20261209.md
-OK       eng closure-reports      D:\FluxGroup\silicon-earth\engine\Tools\closure-reports
-OK       eng genshin-gap          D:\FluxGroup\silicon-earth\engine\Tools\genshin-mmorpg-shader-gap.md
-OK       eng genshin-water        D:\FluxGroup\silicon-earth\engine\Tools\genshin-water-recipe.md
-OK       eng sw2-analysis         D:\FluxGroup\silicon-earth\engine\Tools\stylizedwater2-analysis.md
+OK       eng REUSE-FIRST-PLAN     D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\REUSE-FIRST-PLAN.md
+OK       eng CLOSURE-PLAN         D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\CLOSURE-PLAN-20261208.md
+OK       eng FULL-MIGRATION       D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\FULL-MIGRATION-PLAN.md
+OK       eng MIGRATION-STATUS     D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\MIGRATION-STATUS.md
+OK       eng ITERATION-STATUS     D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\ITERATION-STATUS.md
+OK       eng REVIEW-SUMMARY       D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\REVIEW-SUMMARY.md
+OK       eng PROGRESS-1209        D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\PROGRESS-20261209.md
+OK       eng closure-reports      D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\closure-reports
+OK       eng genshin-gap          D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\genshin-mmorpg-shader-gap.md
+OK       eng genshin-water        D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\genshin-water-recipe.md
+OK       eng sw2-analysis         D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\stylizedwater2-analysis.md
 OK       eng CozySiliconBridge    D:\FluxGroup\silicon-earth\engine\Assets\SiliconWeather\Runtime\CozySiliconBridge.cs
 OK       eng THIRD-NOTICES        D:\FluxGroup\silicon-earth\engine\THIRD-PARTY-NOTICES.md
 MISSING  eng Showcase Polygon     D:\FluxGroup\silicon-earth\engine\Assets\Showcase\Polygon
@@ -44,23 +44,23 @@ OK       se engine_guard.py       D:\FluxGroup\silicon-earth\tools\engine_guard.
 OK       se advance.py            D:\FluxGroup\silicon-earth\tools\advance.py
 OK       se ugc INTAKE            D:\FluxGroup\silicon-earth\ugc\INTAKE.md
 OK       se DECISIONS.md          D:\FluxGroup\silicon-earth\DECISIONS.md
-OK       GLASS LIQUID-GLASS-v1    D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\LIQUID-GLASS-v1.md
-OK       GLASS ART-BACKLOG        D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\ART-BACKLOG-v1.md
-OK       GLASS UI-LAYERS          D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\UI-LAYERS-v1.md
-OK       GLASS UI-AESTHETICS      D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs\architecture\UI-AESTHETICS-v1.md
-OK       GIM root docs            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs
-OK       GIM root                 D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll
+OK       GLASS LIQUID-GLASS-v1    D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\docs\architecture\LIQUID-GLASS-v1.md
+OK       GLASS ART-BACKLOG        D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\docs\architecture\ART-BACKLOG-v1.md
+OK       GLASS UI-LAYERS          D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\docs\architecture\UI-LAYERS-v1.md
+OK       GLASS UI-AESTHETICS      D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\docs\architecture\UI-AESTHETICS-v1.md
+OK       GIM root docs            D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\docs
+OK       GIM root                 D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll
 OK       curator report-1203      D:\FluxGroup\.codely-cli\memory\curator\manual-20261203-report.json
 OK       curator dir              D:\FluxGroup\.codely-cli\memory\curator
 MISSING  STARTUP-INV json         D:\FluxGroup\STARTUP-INVENTORY-20261111.json
 MISSING  STARTUP-INV md           D:\FluxGroup\STARTUP-INVENTORY-20261111.md
-MISSING  ART-IMPL-OWNER           D:\FluxGroup\cph4\fleet\ART-IMPL-OWNER-20261127.md
-OK       PV v39 reburn            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PROMPTS-KF-REBURN-20261208-v39.md
-OK       PV SCRIPT v3             D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\SCRIPT-PV-v3.md
-OK       PV STORYBOARD v2         D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\STORYBOARD-PV-v2.md
-OK       PV STORYBOARD v3         D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\STORYBOARD-PV-v3.md
-OK       PV CEO-ORDERS            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\CEO-ORDERS-PV-v1.md
-OK       PV ENABLE-UNATT          D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\ENABLE-UNATTENDED.cmd
+MISSING  ART-IMPL-OWNER           D:\FluxGroup\subsidiaries\cph4\fleet\ART-IMPL-OWNER-20261127.md
+OK       PV v39 reburn            D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\PROMPTS-KF-REBURN-20261208-v39.md
+OK       PV SCRIPT v3             D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\SCRIPT-PV-v3.md
+OK       PV STORYBOARD v2         D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\STORYBOARD-PV-v2.md
+OK       PV STORYBOARD v3         D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\STORYBOARD-PV-v3.md
+OK       PV CEO-ORDERS            D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\CEO-ORDERS-PV-v1.md
+OK       PV ENABLE-UNATT          D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\ENABLE-UNATTENDED.cmd
 OK       PV desktop pv10          C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10
 OK       PV desktop 吸嘟嘟           C:\Users\sjs20\Desktop\吸嘟嘟
 OK       PV desktop 首页            C:\Users\sjs20\Desktop\吸嘟嘟\首页
@@ -111,7 +111,7 @@ F  gimmeallcar.sln
 D  production
 F  美术资产索引.md
 
-########## LS GimmeAll docs/architecture
+########## LS GimmeAll subsidiaries/cph4/docs/architecture
 F  2D-OFFICIAL-RULES-v1.md
 F  2D-RESEARCH-v1.md
 F  ART-BACKLOG-v1.md

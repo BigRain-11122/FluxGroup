@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """m-p1-resident.census · 让 unfinished 兜底可达（迁移 needs；T8，默认不写盘）
 
-背景见 docs/T8-兜底可达方案.md：12,661 人 needs 全部恰好 2 项，导致兜底规则
+背景见 subsidiaries/cph4/subsidiaries/cph4/docs/T8-兜底可达方案.md：12,661 人 needs 全部恰好 2 项，导致兜底规则
 `unfinished` 数据上 0% 命中（结构可达、数据不可达，违反白皮书 §9.3 第 5 条）。
 
 这个脚本把一定比例居民的 needs 清空，让兜底重新可达。**默认只预演（dry-run），

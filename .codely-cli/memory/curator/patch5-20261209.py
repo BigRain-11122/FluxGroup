@@ -58,7 +58,7 @@ REPLS = [
      u"标定脚本必须 import 最终闸自身函数。诚信铁律：docstring 写 DEPRECATED 不算废弃，"
      u"须 import-time raise 实测 rc=1；代码与文档口径全场统一。"
      u"版本 v1 单向→v2 构造性一致→v3 分块+值域+有符号→v4 唯一闸 25 项。"
-     u"正身=media/StylizedTerrain/qc_align_v4.py + WORKFLOW v7。"),
+     u"正身=subsidiaries/media/StylizedTerrain/qc_align_v4.py + WORKFLOW v7。"),
 ]
 
 log = []

@@ -31,7 +31,7 @@ MIT License 全文见同目录 `MIT-<repo>.txt`。
 - 已接入工程的商业资产 **StylizedWater2**（`Assets/StylizedWater2/`）仅作功能对照：**未复制其任何 shader 代码、贴图、shader 名或 GUID**；自研水体头文件内不引用、不 include、不依赖该资产。属性命名沿用图形学通用水体术语（如 `_ShallowColor`/`_WaveHeight` 等为业界通用叫法），属公有术语、非复制其专有表达。`check_ip_originality.py` 已把 `Assets/StylizedWater2` 纳入第三方比对源，实测自研水体对其 0 段 ≥8 行雷同（DUP_WINDOWS=0）。
 - 水体算法基于公开数学原理（Gerstner 波色散、Schlick 菲涅尔、深度差泡沫、色阶量化），这些是公有领域数学公式，任何人可独立实现；本实现命名、参数、结构、注释均为我方自研。
 - 差异化能力（强于商业水体）：与 SiliconWeather `_SW_*` 昼夜天气联动、色阶化浪/泡沫/高光（与 SiliconToon 地表/天空同一视觉语言）、世界 UV 连续、深浅三色 ramp、浅水透明排序。
-- 依据钛金属律（算法不版权、表达版权）：本实现是"同原理的独立表达 + 自研命名/结构"，发布前由 `Tools/check_ip_originality.py` 硬闸复核。
+- 依据钛金属律（算法不版权、表达版权）：本实现是"同原理的独立表达 + 自研命名/结构"，发布前由 `subsidiaries/cph4/tools/check_ip_originality.py` 硬闸复核。
 
 ## 地形 PBR 贴图（待确认来源）
 
@@ -45,6 +45,6 @@ MIT License 全文见同目录 `MIT-<repo>.txt`。
 
 1. 学算法思路 + 自己实现 + 本署名 = 最安全（算法本身不受版权保护，署名规避归属争议）。
 2. 若将来直接复制上游代码片段，必须原样保留上游 MIT 头、放全文、改动处标 "modified"。
-3. `Tools/check_ip_originality.py` 是发布前硬闸，PASS 才允许发布。
+3. `subsidiaries/cph4/tools/check_ip_originality.py` 是发布前硬闸，PASS 才允许发布。
 
-调研证据索引见 `Tools/github-toon-research.md`（18 条 raw URL + 行号）。
+调研证据索引见 `subsidiaries/cph4/tools/github-toon-research.md`（18 条 raw URL + 行号）。

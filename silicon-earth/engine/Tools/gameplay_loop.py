@@ -9,12 +9,12 @@
 - 本工具只产出 upload-ready 清单，不调用 git、不上传、不 push。
 
 用法：
-  python Tools/gameplay_loop.py --help
-  python Tools/gameplay_loop.py discover
-  python Tools/gameplay_loop.py advance <id> --status <stage> --artifact <path> --rc <0|1> [--reason <text>]
-  python Tools/gameplay_loop.py status
-  python Tools/gameplay_loop.py upload-ready
-  python Tools/gameplay_loop.py --self-test
+  python subsidiaries/cph4/tools/gameplay_loop.py --help
+  python subsidiaries/cph4/tools/gameplay_loop.py discover
+  python subsidiaries/cph4/tools/gameplay_loop.py advance <id> --status <stage> --artifact <path> --rc <0|1> [--reason <text>]
+  python subsidiaries/cph4/tools/gameplay_loop.py status
+  python subsidiaries/cph4/tools/gameplay_loop.py upload-ready
+  python subsidiaries/cph4/tools/gameplay_loop.py --self-test
 
 正典来源：SiliconEarth/DESIGN/POLYGON-FACTIONS-PLAY-v1.md、SILICON-WORLD-PLAY-v0.2.md。
 Python 3 stdlib only, UTF-8.
@@ -389,12 +389,12 @@ def build_parser():
         description="玩法自循环：发现->论证->研发->测试->上传（append-only 台账，rc/artifact 真校验）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例:\n"
-               "  python Tools/gameplay_loop.py discover\n"
-               "  python Tools/gameplay_loop.py advance SLICE-A-REPAIR --status idea "
+               "  python subsidiaries/cph4/tools/gameplay_loop.py discover\n"
+               "  python subsidiaries/cph4/tools/gameplay_loop.py advance SLICE-A-REPAIR --status idea "
                "--artifact SiliconEarth/DESIGN/spec.md --rc 0\n"
-               "  python Tools/gameplay_loop.py status\n"
-               "  python Tools/gameplay_loop.py upload-ready\n"
-               "  python Tools/gameplay_loop.py --self-test")
+               "  python subsidiaries/cph4/tools/gameplay_loop.py status\n"
+               "  python subsidiaries/cph4/tools/gameplay_loop.py upload-ready\n"
+               "  python subsidiaries/cph4/tools/gameplay_loop.py --self-test")
     parser.add_argument("--self-test", action="store_true", help="运行负控自测（临时目录，不碰真实台账）")
     sub = parser.add_subparsers(dest="command")
     sub.add_parser("discover", help="打印 backlog 中 todo/blocked 的可开工项")

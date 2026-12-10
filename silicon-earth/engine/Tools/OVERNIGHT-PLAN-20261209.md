@@ -5,7 +5,7 @@
 
 ## 0. 当前基线（开工前实证）
 
-1. 开发项已全闭环：`Tools/closure-reports/batchmode-final.json` = `shaderErrors:0 / passRuns:3 / PASS`（01:13:14）。
+1. 开发项已全闭环：`subsidiaries/cph4/tools/closure-reports/batchmode-final.json` = `shaderErrors:0 / passRuns:3 / PASS`（01:13:14）。
 2. C1/C2/C3/C5、B1–B7、C7–C10 全部 batchmode 3/3 + 版权闸 PASS。
 3. 版权闸：`check_ip_originality.py` PASS（OWN 33 / THIRD 293 / 0 雷同 / 0 缺头）。
 4. **唯一红灯**：发布闸 FAIL——`build_release_filter.py --release` 命中 3 个排除目录仍在 Assets：

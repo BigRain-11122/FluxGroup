@@ -244,7 +244,7 @@ archive(glass_entries, GLASS_TOPIC,
         "吸嘟嘟液态玻璃 GUI 工艺归档（2026-12-09 自 memory.md 迁入）",
         "迁入原因：证据目录 `D:\\FluxGroup\\build\\qa\\glass\\` 已整目录删除，"
         "委员会决议/RECHECK/TOON_V3_SPEC/HANDOFF 等唯一正身随之灭失；"
-        "设计正身仍在 `GimmeAll/docs/architecture/LIQUID-GLASS-v1.md`。"
+        "设计正身仍在 `GimmeAll/subsidiaries/cph4/docs/architecture/LIQUID-GLASS-v1.md`。"
         "本文保留全部可复用工艺判例（背光来源验证、QaShot 取证坑、委员会机制）。")
 
 # ===================== 归档 2：Mac 自启白名单 =====================
@@ -290,12 +290,12 @@ for a, tag in GLASS_ANCHORS:
 # --- 改：L9 整行重写 ---
 say(" [重写·L9]")
 L9 = (u"- [2026-12-04 00:30:30] [2026-12-04 立·2026-12-09 勘正] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）："
-      u"工程根=D:\\FluxGroup\\gaming\\work\\GimmeAll\\Tools\\pv\\（glob 会把该工程当外仓忽略·目录须用 shell 列）。"
+      u"工程根=D:\\FluxGroup\\subsidiaries\gaming\\work\\GimmeAll\\subsidiaries\cph4\tools\\pv\\（glob 会把该工程当外仓忽略·目录须用 shell 列）。"
       u"现行正本全在 storyboard/：**PV-MASTER-PLAN-v3（死线模式·2026-12-04 覆盖 v2 §一 阶段表；v2 §〇 质量口径与 §四 铁律仍有效）**"
       u"→ SCRIPT-PV-v3（剧本·规则：肚窗认能量/天窗认方向/光两头透）→ STORYBOARD-PV-v3（v2 已被 v3 取代）"
       u"→ ERRORS-CANON-v1（错案正本·CEO 原话 23 条·十八类根因·十二门）→ PROMPT-TEMPLATE-KF-v1 / SELFCHECK-KF-v1（出图前后两道闸）"
       u"→ PROMPTS-KF-ACT3-v2（7 条整条可提交）→ I2V-ACT2-v3（5 条整条可提交）→ COORD-20261204.md（接管声明·另一会话资产照收、旧结构不用）；"
-      u"状态机=PV-STATE.json（含 quota 字段）。提示词闸：`py Tools/pv/pv_lint.py blocks --file <md> --mode kf|video`"
+      u"状态机=PV-STATE.json（含 quota 字段）。提示词闸：`py subsidiaries/cph4/tools/pv/pv_lint.py blocks --file <md> --mode kf|video`"
       u"（12-03 扩：降频词/弱效词/覆盖式/百分比/嘟嘟锁逐字/COLOUR LOCK/串项目/车厢结构/后视正脸；按 ``` 块逐条体检；旧提示词 6/6 块 FAIL 作负控）。"
       u"**额度事实（2026-12-09 实测勘正）**：现行额度=账户级 80,000 积分/滚动 24h，图像与视频两路同限；撞满后次日 00:05 实测仍未恢复，"
       u"**非零点重置**（12-04「每日 100 任务」的零点/UTC 推测已作废）。"
@@ -316,24 +316,24 @@ pm.sub_in_line("- [2026-12-03 17:55:02]",
 say(" [改·modules 现址 engine/SiliconEarth/modules]")
 MP = u"engine/SiliconEarth/modules/"
 pm.sub_in_line("- [2026-12-03 20:23:31]",
-               u"silicon-earth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md",
-               u"silicon-earth/" + MP + u"m-p1-resident/docs/LLM-GENERATION-RULES-v1.md",
+               u"silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md",
+               u"silicon-earth/" + MP + u"m-p1-resident/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md",
                "L90 modules 前缀")
 pm.sub_in_line("- [2026-12-03 22:46:09]",
-               u"python modules/m-a4-engine/docs/engine_base_check.py",
-               u"python " + MP + u"m-a4-engine/docs/engine_base_check.py",
+               u"python modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py",
+               u"python " + MP + u"m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py",
                "L92 engine_base_check 前缀")
 pm.sub_in_line("- [2026-12-03 22:46:09]",
-               u"`modules/m-a4-engine/docs/verify_region_view.py`",
-               u"`" + MP + u"m-a4-engine/docs/verify_region_view.py`",
+               u"`modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py`",
+               u"`" + MP + u"m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py`",
                "L92 verify_region_view 前缀")
 pm.sub_in_line("- [2026-12-03 23:10:10]",
-               u"silicon-earth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md",
-               u"silicon-earth/" + MP + u"m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md",
+               u"silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md",
+               u"silicon-earth/" + MP + u"m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md",
                "L95 AGENT-ARCHITECTURE 前缀")
 pm.sub_in_line("- [2026-12-03 23:19:55]",
-               u"`modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`",
-               u"`" + MP + u"m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`",
+               u"`modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`",
+               u"`" + MP + u"m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`",
                "L96 AGENT-ARCHITECTURE 前缀")
 pm.sub_in_line("- [2026-12-03 23:53:51]",
                u"`modules/m-p1-resident/data/behavior/agent-<day>.json`",
@@ -396,16 +396,16 @@ pm.sub_in_line("- [2026-12-08 23:05:17]",
 # --- 改：G 盘符 + 额度 ---
 say(" [改·错盘符 G: 与额度口径]")
 pm.sub_in_line("- [2026-12-08 19:13:53]",
-               u"在 G:\\Tools\\pv\\build\\02_clip\\v10",
-               u"在 Tools\\pv\\build\\02_clip\\v10（工程根下）",
+               u"在 G:\\subsidiaries\cph4\tools\\pv\\build\\02_clip\\v10",
+               u"在 subsidiaries\cph4\tools\\pv\\build\\02_clip\\v10（工程根下）",
                "L217 错盘符 G: 修正")
 pm.sub_in_line("- [2026-12-08 19:13:53]",
                u"**平台每日积分硬限 80,000 晚间撞满（TaskLimitExceeded，零点重置）**",
                u"**平台额度=账户级 80,000 积分/滚动 24h（晚间撞满 TaskLimitExceeded，次日 00:05 实测仍未恢复，非零点重置）**",
                "L217 额度口径勘正")
 pm.sub_in_line("- [2026-12-09 00:19:21]",
-               u"回执=G\\Tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
-               u"回执=D:\\FluxGroup\\gaming\\work\\GimmeAll\\Tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
+               u"回执=G\\subsidiaries\cph4\tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
+               u"回执=D:\\FluxGroup\\subsidiaries\gaming\\work\\GimmeAll\\subsidiaries\cph4\tools\\pv\\storyboard\\V10-RECEIPT-20261209.md",
                "L228 错盘符 G\\ 修正")
 
 # --- 改：L301 委员会证据路径 ---
@@ -422,7 +422,7 @@ NEW_ENTRY = (
     u"- [%s] 【记忆面现状与治理口径·2026-12-09 实测】四层：注入面=全局 CODELY.md（9.3KB/42 行）+ 项目 CODELY.md（39.5KB/128 行，git 跟踪）；"
     u"**memory.md 不进注入**（项目 275KB/382 行/298 条，超 L1 预算 7 倍，git 未跟踪），它只是平台工具面；"
     u"L2 topics=项目 97 份（git 跟踪 71，26 份未入库；本次治理再归档 2 份 → 99 份）+ 全局 35 份，导航一律走 `.codely-cli/memory/topics/_INDEX.md`。"
-    u"`Tools/memory-budget-gate.py` 在盘但 12-07 删 125 个计划任务后无人调度，4h 闸与日班均已停，治理改由会话接令手动执行。"
+    u"`subsidiaries/cph4/tools/memory-budget-gate.py` 在盘但 12-07 删 125 个计划任务后无人调度，4h 闸与日班均已停，治理改由会话接令手动执行。"
     u"三条铁律：①改 memory.md 前先快照到 `D:\\FluxGroup-store\\backups\\memory-snapshot-<date>\\`；"
     u"②删条目必先归档全文到 topics；③写任何指针前必先实测该路径存在（PowerShell Select-String 对反斜杠路径会零命中，须用 Python 兜底）。"
 ) % NOW
@@ -433,7 +433,7 @@ say(" [增·玻璃 GUI 指针条目]")
 GLASS_PTR = (
     u"- [%s] 吸嘟嘟液态玻璃 GUI 工艺已归 L2：全文（v1→v2→卡通液态→v3 批次、委员会五席决议/RECHECK/TOON_V3_SPEC/HANDOFF、"
     u"QaShot 取证工具链与四坑、登录页四层版规格）=`.codely-cli/memory/topics/xidudu-gui-glass-lessons.md`；"
-    u"设计正身仍在 `GimmeAll/docs/architecture/LIQUID-GLASS-v1.md`（配套 UI-LAYERS-v1 / UI-AESTHETICS-v1 / ART-BACKLOG-v1）。"
+    u"设计正身仍在 `GimmeAll/subsidiaries/cph4/docs/architecture/LIQUID-GLASS-v1.md`（配套 UI-LAYERS-v1 / UI-AESTHETICS-v1 / ART-BACKLOG-v1）。"
     u"证据帧目录 `D:\\FluxGroup\\build\\qa\\glass\\` 已整目录删除，勿再引用其下 committee\\ / r4\\ / r6\\ / t2_*.jpg 等路径。"
 ) % NOW
 pm.ins_before("### Feedback", [GLASS_PTR], "玻璃 GUI 指针条目（Project 区末尾）")
@@ -472,12 +472,12 @@ pc.sub_in_line("- [2026-12-08] 【卡通渲染 shader 定案】",
 
 say(" [改·失效 fleet 指针]")
 pc.sub_in_line("- [2026-11-07 00:26:02]",
-               u"cph4/fleet/AUTOMATION-MAX-v1.md",
-               u"cph4/fleet/AUTONOMY-SYSTEM-v1.md（**AUTOMATION-MAX-v1.md 2026-12-09 实测已不在盘**）",
+               u"subsidiaries/cph4/fleet/AUTOMATION-MAX-v1.md",
+               u"subsidiaries/cph4/fleet/AUTONOMY-SYSTEM-v1.md（**AUTOMATION-MAX-v1.md 2026-12-09 实测已不在盘**）",
                "L48 人读件指针")
 pc.sub_in_line("- [2026-11-07 00:26:02]",
                u"CEO-DEMAND-BOARD.md",
-               u"cph4/fleet/INDEX.md（**CEO-DEMAND-BOARD.md 2026-12-09 实测已不在盘**）",
+               u"subsidiaries/cph4/fleet/INDEX.md（**CEO-DEMAND-BOARD.md 2026-12-09 实测已不在盘**）",
                "L48 一屏看板指针")
 
 say(" [改·主题索引块 70 行 → 2 行指针]")

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "K01_stele_crown_A",
+  "prompt": "A low-angle view of the crown of a tall black basalt stele standing in a narrow mud-brick chamber, a carved winged sun disc at its top, one clay oil lamp burning on the floor at the left so warm light climbs the stone, the rest of the chamber falling into darkness, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+  "seed": 90000,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\kf-b01\\K01_stele_crown_A.png",
+  "width": 1344,
+  "height": 768
+ },
+ {
+  "id": "K01_stele_crown_B",
+  "prompt": "The same black basalt stele and the same chamber, now seen a little closer with the lamp flame on the left leaning away so the warm light slides down the carved crown and the upper rows of wedge marks catch it, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+  "seed": 90001,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\kf-b01\\K01_stele_crown_B.png",
+  "width": 1344,
+  "height": 768
+ },
+ {
+  "id": "K02_slab_full_A",
+  "prompt": "A tall rectangular black basalt slab standing upright, its whole face covered in rows of carved wedge-shaped cuneiform, one torch at its base throwing light upward, brick walls either side in shadow, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+  "seed": 90010,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\kf-b01\\K02_slab_full_A.png",
+  "width": 1344,
+  "height": 768
+ },
+ {
+  "id": "K02_slab_full_B",
+  "prompt": "The same rectangular black basalt slab, the torch flame now flaring higher so the light reaches the top rows and the lower ones fall back to dark, the carved rows reading as bands of light and shadow, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+  "seed": 90011,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\kf-b01\\K02_slab_full_B.png",
+  "width": 1344,
+  "height": 768
+ },
+ {
+  "id": "K03_first_strike_A",
+  "prompt": "Extreme close view of a bronze chisel tip resting on the surface of black basalt, a pale grey chip of fresh stone just beginning to lift at the cut, one warm lamp at frame left raking across the stone, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+  "seed": 90020,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\kf-b01\\K03_first_strike_A.png",
+  "width": 1344,
+  "height": 768
+ },
+ {
+  "id": "K03_first_strike_B",
+  "prompt": "The same chisel on the same black basalt, now lifted a few centimetres above a fresh pale incision, stone crumbs suspended in the air below the blade, the raking lamp light catching the new cut edge, cinematic film still, 16:9, early 2000s Taiwanese music video look, 35mm film grain, one motivated practical light with soft falloff, warm amber against deep black",
+  "seed": 90021,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\kf-b01\\K03_first_strike_B.png",
+  "width": 1344,
+  "height": 768
+ }
+]

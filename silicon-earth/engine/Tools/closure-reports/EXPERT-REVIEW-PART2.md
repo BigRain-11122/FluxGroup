@@ -32,7 +32,7 @@ RUN1 exit=0 cs=0 shaderErr=0
 [SIBATCH] FINAL verdict=PASS shaderErrors=0 passRuns=3
 ```
 
-Shader 进包回执（`Tools/closure-reports/shader-ship-gate.json`）：
+Shader 进包回执（`subsidiaries/cph4/tools/closure-reports/shader-ship-gate.json`）：
 `shaders=9, addedToAlwaysIncluded=9, materialsCreated=9, missing=0, verdict=PASS`
 
 ## 仍未做（诚实列出，不冒充）

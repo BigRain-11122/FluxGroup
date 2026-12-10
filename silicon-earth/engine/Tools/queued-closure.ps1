@@ -6,8 +6,8 @@
 
 $ErrorActionPreference = 'Continue'
 $deadline = (Get-Date).AddMinutes($MaxWaitMinutes)
-$report = Join-Path $Project 'Tools\closure-reports\queued-closure.log'
-$receipt = Join-Path $Project 'Tools\closure-reports\batchmode-final.json'
+$report = Join-Path $Project 'subsidiaries\cph4\tools\closure-reports\queued-closure.log'
+$receipt = Join-Path $Project 'subsidiaries\cph4\tools\closure-reports\batchmode-final.json'
 function Log([string]$m) { $line = "[$((Get-Date).ToString('HH:mm:ss'))] $m"; Write-Output $line; Add-Content -LiteralPath $report -Value $line }
 
 Log "QUEUED CLOSURE START (maxWait=$MaxWaitMinutes min)"
@@ -36,7 +36,7 @@ while ((Get-Date) -lt $deadline) {
   if ($p.ExitCode -eq 1073741845) { Log 'RUN lock conflict (race); requeue'; Start-Sleep -Seconds 5; continue }
   if ($p.ExitCode -ne 0) {
     Log "RUN FAILED exit=$($p.ExitCode) (compiler/editor error) -> NOT a pass; needs repair"
-    Copy-Item -LiteralPath $log -Destination (Join-Path $Project 'Tools\closure-reports\queued-failed.log') -Force
+    Copy-Item -LiteralPath $log -Destination (Join-Path $Project 'subsidiaries\cph4\tools\closure-reports\queued-failed.log') -Force
     exit 2
   }
 
@@ -56,7 +56,7 @@ while ((Get-Date) -lt $deadline) {
 
   # 4. Real code failure: write reason and stop for AI repair (do not blind retry).
   Log "RUN FAILED receipt=$txt (real failure; needs repair)"
-  Copy-Item -LiteralPath $log -Destination (Join-Path $Project 'Tools\closure-reports\queued-failed.log') -Force
+  Copy-Item -LiteralPath $log -Destination (Join-Path $Project 'subsidiaries\cph4\tools\closure-reports\queued-failed.log') -Force
   exit 2
 }
 

@@ -1,0 +1,103 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv0001-handover\\v2-reburn\\MO_05_HAND.mp4",
+ "probe": {
+  "dur": 4.458333,
+  "size": 1888708,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 24.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 1.75,
+   "target": 1.75,
+   "n": 42,
+   "yavg": 48.0,
+   "yavg_min": 46.16,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 0.953,
+   "sharp": 357.29,
+   "rb": 44.22,
+   "cx": 0.615,
+   "cy": 0.614,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [
+    "SHARP 断档 357.3 (YAVG档2中位 973.2)"
+   ],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 1.75
+  },
+  {
+   "desc": "seg2",
+   "dur": 1.792,
+   "target": 1.792,
+   "n": 43,
+   "yavg": 97.72,
+   "yavg_min": 78.71,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 7.571,
+   "sharp": 973.18,
+   "rb": 71.01,
+   "cx": 0.46,
+   "cy": 0.468,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 2,
+   "t0": 1.75,
+   "t1": 3.542
+  },
+  {
+   "desc": "seg3",
+   "dur": 0.917,
+   "target": 0.916,
+   "n": 22,
+   "yavg": 114.99,
+   "yavg_min": 86.0,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 9.609,
+   "sharp": 1230.26,
+   "rb": 70.86,
+   "cx": 0.481,
+   "cy": 0.508,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 3,
+   "t0": 3.542,
+   "t1": 4.458
+  }
+ ]
+}

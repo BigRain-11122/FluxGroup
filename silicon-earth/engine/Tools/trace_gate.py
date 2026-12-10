@@ -12,9 +12,9 @@ r"""三处留痕机器闸 v1（2026-12-09 · 夜间硬化）。
 真实数据路径先探测（在 SiliconEarth/ 下递归搜），缺失一律报 PATH-MISSING，不假绿。
 
 用法：
-  python Tools\trace_gate.py --self-test   # 负控：构造样本，删任一处必须判红；rc=0 全绿/1 有红
-  python Tools\trace_gate.py               # 真实数据探测 + 三处留痕核验；rc=0 PASS/1 FAIL/2 PATH-MISSING
-  python Tools\trace_gate.py --event E0001 # 只核验指定 help 事件
+  python subsidiaries\cph4\tools\trace_gate.py --self-test   # 负控：构造样本，删任一处必须判红；rc=0 全绿/1 有红
+  python subsidiaries\cph4\tools\trace_gate.py               # 真实数据探测 + 三处留痕核验；rc=0 PASS/1 FAIL/2 PATH-MISSING
+  python subsidiaries\cph4\tools\trace_gate.py --event E0001 # 只核验指定 help 事件
 """
 import os
 import sys
@@ -23,7 +23,7 @@ import glob
 import argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENGINE = os.path.dirname(HERE)                        # Tools/ 的上一级
+ENGINE = os.path.dirname(HERE)                        # subsidiaries/cph4/tools/ 的上一级
 SEARCH_ROOT = os.path.join(ENGINE, 'SiliconEarth')
 
 # 期望值（写死，独立真值）：现役动词只有「帮」，事件型白名单九型，help 为本次被验动作。

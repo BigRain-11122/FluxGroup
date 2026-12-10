@@ -97,6 +97,6 @@ Steam Deck：1280×800 / 30–40fps / Medium 档 / 1% low ≥25。
 1. 默认 URP 资产 = High 档：主光阴影 4096、阴影距离 120m、软阴影开、额外光 8/物件、MSAA 4x。
 2. 运行时可直接改：MSAA、RenderScale、阴影距离、级联数、HDR、调色模式。
 3. 资产级只读（运行时改不了）：主光阴影分辨率、额外光/物件上限、软阴影开关。
-   这三项必须用 Editor 菜单 Tools/PC Quality/Build Presets 生成 Low/Medium/Ultra 资产变体并绑定 QualitySettings。
+   这三项必须用 Editor 菜单 subsidiaries/cph4/tools/PC Quality/Build Presets 生成 Low/Medium/Ultra 资产变体并绑定 QualitySettings。
 4. 自动选档：按 GPU 型号表优先、显存兜底；RTX 3060/4060 → High；4K 屏且非旗舰卡降一档。
 5. 玩家覆盖：PlayerPrefs["pc_quality_override"]（0=Low,1=Medium,2=High,3=Ultra）；F1–F4 调试切换。

@@ -66,7 +66,7 @@ check_ledger(state, rules=None)  # [{"entry_id", "order_id", "action", "amount",
 | `billing.py` | CLI 壳（参数交给 `src/ledger.py`，实现只一份） |
 | `src/ledger.py` | 定价、授权、库存、钱包、明细、`verify_state` 四条不变量 |
 | `src/entry.py` | **唯一入口**：`place()` / `from_intent()` / `from_player()`（单号续号、写账本、锁内重读，逻辑仍交 ledger） |
-| `docs/order-entry.md` | 入口说明：三个函数签名、意图→候选表、跳过理由、不做的事 |
+| `subsidiaries/cph4/docs/order-entry.md` | 入口说明：三个函数签名、意图→候选表、跳过理由、不做的事 |
 | `data/seed.json` | 隔离样本：价目 4 项 / 2 家店 / 授权名单 / 期初钱包 |
 | `data/pricing.json` | **定价分界**：free 5 条 / charged 4 条 / `boundary_rule` 机读映射 / 三条红线与禁止项 |
 | `src/pricing.py` | 判定器：`classify(action)` → free/charged/unknown（unknown 默认 free 打标）；`check_ledger(state)` → free 动作被收费的违例；`audit_rules()` + CLI |

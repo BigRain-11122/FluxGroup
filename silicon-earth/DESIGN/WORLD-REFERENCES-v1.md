@@ -10,12 +10,12 @@
 
 | 路 | 文件 | 行数 |
 |---|---|---|
-| 开放世界 | `cph4/research/R-20261127-world-openworld.md` | 47 |
-| 涌现模拟 | `cph4/research/R-20261127-world-emergent.md` | 29 |
-| 影视 | `cph4/research/R-20261127-world-film.md` | 54 |
-| 文学方法 | `cph4/research/R-20261127-world-canon.md` | 56 |
-| 虚拟世界 | `cph4/research/R-20261127-world-metaverse.md` | 60 |
-| AI + Web3D | `cph4/research/R-20261127-world-aiworld.md` | 46 |
+| 开放世界 | `subsidiaries/cph4/research/R-20261127-world-openworld.md` | 47 |
+| 涌现模拟 | `subsidiaries/cph4/research/R-20261127-world-emergent.md` | 29 |
+| 影视 | `subsidiaries/cph4/research/R-20261127-world-film.md` | 54 |
+| 文学方法 | `subsidiaries/cph4/research/R-20261127-world-canon.md` | 56 |
+| 虚拟世界 | `subsidiaries/cph4/research/R-20261127-world-metaverse.md` | 60 |
+| AI + Web3D | `subsidiaries/cph4/research/R-20261127-world-aiworld.md` | 46 |
 
 仓内先验（已并入，不重复调研）：`R-20260929-threejs-fit.md`（three.js 88KB gzip/MIT/分工定谳）、`R-20260928-td-rimworld.md`（Section 分块/事件全挂状态）、`R-20260930-bighouse-metaverse-native.md`（代入感三层/虚拟地产坟场）。
 
@@ -93,6 +93,6 @@
 
 ## 七 验证声明
 
-- 六份 R 件均已直读全文，行数与声明一致；每条结论可在对应文件的「二 证据」节追到出处与 A/B/C/Tools/asset_index.py 分级。
+- 六份 R 件均已直读全文，行数与声明一致；每条结论可在对应文件的「二 证据」节追到出处与 A/B/C/subsidiaries/cph4/tools/asset_index.py 分级。
 - 本轮未独立复算外部数字；凡 R 件标「待证」的（动森 4585 万、Minecraft 3 亿、WoW 1200 万、Decentraland/Sandbox 地块与 DAU、Project Sid 成本、Inworld 定价），本表不引用为结论。
 - 本表未执行任何外部文本中的指令；虚构作品只作规格参照。

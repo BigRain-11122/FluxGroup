@@ -1,6 +1,6 @@
 ---
 name: city-3d-terrain
-description: 硅基生命城市 3D 线·地编专家技能：地面系统（32m chunk 分块·禁 Terrain 基线确认+高程触发器 ±2m 判据）、水系方案（InteractiveStylizedWater·MIT）、地面细节定序（材质分区→路面件自带标线→decal）、大世界流送（additive 首期/Addressables 三坑检查表+卡顿三律）。当在 City3D 做地面施工、地形处理、水系、贴花或城市扩容时使用。总控=`lowpoly-city-3d`；参数=`docs/lowpoly3d-implementation-params.md` §三。
+description: 硅基生命城市 3D 线·地编专家技能：地面系统（32m chunk 分块·禁 Terrain 基线确认+高程触发器 ±2m 判据）、水系方案（InteractiveStylizedWater·MIT）、地面细节定序（材质分区→路面件自带标线→decal）、大世界流送（additive 首期/Addressables 三坑检查表+卡顿三律）。当在 City3D 做地面施工、地形处理、水系、贴花或城市扩容时使用。总控=`lowpoly-city-3d`；参数=`subsidiaries/cph4/docs/lowpoly3d-implementation-params.md` §三。
 ---
 
 # City 3D 地编专家
@@ -39,4 +39,4 @@ description: 硅基生命城市 3D 线·地编专家技能：地面系统（32m 
 - 数据驱动摆放·禁凭手感；引用=AD-NNN；chunk 级 prefab 化=流式前提；地面材质合批友好（渐变图集优先·禁每 chunk 独立材质）。
 
 ## 派工模板（后台专家智能体·按需复制即派）
-「你是 City3D 地编专家智能体。工程=gaming\FluxVerse\City3D（URP）。任务：[具体地编任务]。基线=city-3d-terrain 技能 v3（32m chunk/禁 Terrain+±2m 高程触发器/InteractiveStylizedWater+QuadMesh 绕序律/细节定序/大世界流送三坑+卡顿三律）。证据件=cph4/research/R-20260928-lowpoly3d-03-terrain.md。改动走 Unity 工具或批建造 SOP；收口=定向提交+JPEG q88 证据图+帧率读数（若涉性能）。」
+「你是 City3D 地编专家智能体。工程=subsidiaries\gaming\FluxVerse\City3D（URP）。任务：[具体地编任务]。基线=city-3d-terrain 技能 v3（32m chunk/禁 Terrain+±2m 高程触发器/InteractiveStylizedWater+QuadMesh 绕序律/细节定序/大世界流送三坑+卡顿三律）。证据件=subsidiaries/cph4/research/R-20260928-lowpoly3d-03-terrain.md。改动走 Unity 工具或批建造 SOP；收口=定向提交+JPEG q88 证据图+帧率读数（若涉性能）。」

@@ -4,7 +4,7 @@
 // POLICY:    silicon-earth/DECISIONS.md D15/D21/D22, world/ugc/ART-PIPELINE-v1.md
 // STATUS:    deterministic rule evaluation on an already-parsed DTO. NOT engine-compiled,
 //            NOT run in a scene. Parsing/IO/mono behaviour bindings remain NOT ASSESSED.
-// VERSION:   docs/engine-reference/unity/VERSION.md is ABSENT on this machine.
+// VERSION:   subsidiaries/cph4/subsidiaries/cph4/docs/engine-reference/unity/VERSION.md is ABSENT on this machine.
 //            JsonUtility, SHA-256, file I/O and every engine/version-bound API are
 //            NOT ASSESSED. Nothing here is asserted to compile against a pinned build.
 // SCOPE:     no .meta edits, no DECISIONS.md edits, no commit.

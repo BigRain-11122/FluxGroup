@@ -1,5 +1,5 @@
 ﻿// Silicon Earth main scene builder (2026-12-08).
-// Menu Tools/Silicon Earth/Build Main Scene: wire COZY bridge + SW2 water + SiliconToon ground + camera + UI.
+// Menu subsidiaries/cph4/tools/Silicon Earth/Build Main Scene: wire COZY bridge + SW2 water + SiliconToon ground + camera + UI.
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,7 +17,7 @@ namespace SiliconEarth.EditorTools
         private const string WaterMatPath = "Assets/ThirdParty/Water/StylizedWater2/Materials/StylizedWater2_Toon.mat";
         private const string GroundShader = "SiliconToon/Ground";
 
-        [MenuItem("Tools/Silicon Earth/Build Main Scene")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Build Main Scene")]
         public static void Build()
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

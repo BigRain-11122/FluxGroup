@@ -13,7 +13,7 @@ namespace SiliconEarth.EditorTools
     public static class SiliconBatchTest
     {
         private const string ScenePath = "Assets/Scenes/SiliconEarth_Main.unity";
-        private const string ReportDir = "Tools/closure-reports";
+        private const string ReportDir = "subsidiaries/cph4/tools/closure-reports";
 
         public static void Run()
         {

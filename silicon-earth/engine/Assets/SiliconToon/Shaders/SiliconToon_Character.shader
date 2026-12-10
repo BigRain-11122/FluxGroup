@@ -38,7 +38,7 @@ Shader "SiliconToon/Character"
         _SiRimPower("Rim Power", Range(0.5, 8)) = 2.5
         _SiRimSize("Rim Size", Range(0, 1)) = 0.55
 
-        _SiOutlineWidth("Outline Width (px)", Range(0.2, 3)) = 1.4
+        _SiOutlineWidth("Outline Width (px)", Range(0.2, 6)) = 2.0
         _SiOutlineColor("Outline Color", Color) = (0.05, 0.07, 0.09, 1)
     }
 
@@ -119,6 +119,8 @@ Shader "SiliconToon/Character"
                 float4 shadowCoord : TEXCOORD3;
                 half fogFactor : TEXCOORD4;
                 half3 viewDirWS : TEXCOORD5;
+                half3 tangentWS : TEXCOORD6;
+                half3 bitangentWS : TEXCOORD7;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -138,6 +140,8 @@ Shader "SiliconToon/Character"
                 o.shadowCoord = GetShadowCoord(p);
                 o.fogFactor = ComputeFogFactor(p.positionCS.z);
                 o.viewDirWS = GetWorldSpaceViewDir(p.positionWS);
+                o.tangentWS = n.tangentWS;
+                o.bitangentWS = n.bitangentWS;
                 return o;
             }
 
@@ -150,6 +154,13 @@ Shader "SiliconToon/Character"
                 #endif
 
                 half3 n = normalize(i.normalWS);
+                // 法线贴图真正采样（此前只有 pragma 不采样）。蒙皮路径沿用已解算的 TBN。
+                #ifdef _NORMALMAP
+                    half3 normalTS = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, i.uv).xyz * 2.0h - 1.0h;
+                    normalTS.xy *= _BumpScale;
+                    normalTS = normalize(normalTS);
+                    n = normalize(normalTS.x * i.tangentWS + normalTS.y * i.bitangentWS + normalTS.z * n);
+                #endif
                 Light mainLight = GetMainLight(i.shadowCoord);
                 #ifdef _RECEIVE_SHADOWS_OFF
                     mainLight.shadowAttenuation = 1.0h;
@@ -221,8 +232,18 @@ Shader "SiliconToon/Character"
                 VertexPositionInputs p = GetVertexPositionInputs(input.posOS.xyz);
                 VertexNormalInputs n = GetVertexNormalInputs(input.normalOS);
                 float3 pWS = p.positionWS;
-                float dist = distance(pWS, _WorldSpaceCameraPos.xyz);
-                pWS += n.normalWS * (_SiOutlineWidth * 0.0015h * max(1.0h, dist));
+                // 屏幕像素等宽（与 Simple/Building 同一口径）：旧 0.0015*dist 在 1080p 仅 ~0.2px。
+                half screenH = max(1.0h, _ScreenParams.y);
+                half perPixel;
+                if (unity_OrthoParams.w > 0.5h)
+                    perPixel = (2.0h * abs(unity_OrthoParams.y)) / screenH;
+                else
+                {
+                    half depth = max(0.05h, abs(TransformWorldToView(pWS).z));
+                    half cot = max(0.01h, unity_CameraProjection[1][1]);
+                    perPixel = (2.0h * depth / cot) / screenH;
+                }
+                pWS += n.normalWS * (_SiOutlineWidth * perPixel);
                 o.posCS = TransformWorldToHClip(pWS);
                 return o;
             }

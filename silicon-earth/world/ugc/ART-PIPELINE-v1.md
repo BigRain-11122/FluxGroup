@@ -26,7 +26,7 @@
 |---|---|---|
 | G0 判据可信 | `cd silicon-earth/world/ugc && node tools/verify-pin.mjs && node tools/judge.mjs --json --level unit` | pinOk=true、62 组全绿；变异判据必须被 BLOCK |
 | G1 几何 | `node tools/voxel-render2.mjs --out tmp/sd/vox2 --pxm 96 --tile 12 --pitch 55 --ss 2`；`node test/unit/voxel-kits.mjs` | 占地与掩码一致、两次渲染逐字节一致、每块 ≤12 材质 |
-| G2 干净 | `python tools/sd/matt.py --dir <gen> --manifest <manifest>` 或 `D:\ComfyUI\python_embeded\python.exe Tools/fleet/rmbg_matte.py <图> --out-dir <目录>` | 单物体、最大连通域 ≥0.98、无白边黑边、真 alpha |
+| G2 干净 | `python tools/sd/matt.py --dir <gen> --manifest <manifest>` 或 `D:\ComfyUI\python_embeded\python.exe subsidiaries/cph4/tools/fleet/rmbg_matte.py <图> --out-dir <目录>` | 单物体、最大连通域 ≥0.98、无白边黑边、真 alpha |
 | G3 对齐+去光（go/no-go） | `python tools/sd/align.py --image <png> --gb <底图> --out <前缀> --pitch 55 --pxm 96 --min-iou 0.90 --max-baked 0.30` | IoU≥0.90 且 baked≤0.30；体素原生按构造为 1 |
 | G4 8 通道+预算 | `node tools/voxel-render2.mjs --passes beauty,albedo,normal,depth,mask,material,emissive,ao`；`node tools/export-block.mjs` | 8 通道矩形同源、1152²、PPU96、单件 ≤4MB（与 mip 冲突时须打包/压缩分档） |
 | G5 来源 | `python tools/deliver.py <任务号> <agent>` | provenance/digest/命名空间齐全；review pass ≠ adopted |
@@ -52,8 +52,8 @@ python tools\silicon_art_post.py --limit 1
 
 **实跑结果（2026-12-05）**：
 - dry-run：锁定字段核对通过，prompt digest `sha256:1ba1f55e…`，未调用 GPU。
-- 真跑：ComfyUI 0.47.0 / RTX3070 16GB / 空闲 15,273MB；checkpoint `DreamShaperXL_Lightning-SFW.safetensors`、8 步、1152²、30.2s、1,751KB，产物 `media\silicon-art\r1\bld-repair-01-p55-x96-s42.png`，manifest 1 行。
-- 后处理：RMBG 18.5s，量化 55 色，RGBA、alpha 0–255、371,894 B，候选闸 PASS：`media\silicon-art\r1\bld-repair-01-p55-x96-s42-q56.png` + `.qc.json`。
+- 真跑：ComfyUI 0.47.0 / RTX3070 16GB / 空闲 15,273MB；checkpoint `DreamShaperXL_Lightning-SFW.safetensors`、8 步、1152²、30.2s、1,751KB，产物 `subsidiaries\media\silicon-art\r1\bld-repair-01-p55-x96-s42.png`，manifest 1 行。
+- 后处理：RMBG 18.5s，量化 55 色，RGBA、alpha 0–255、371,894 B，候选闸 PASS：`subsidiaries\media\silicon-art\r1\bld-repair-01-p55-x96-s42-q56.png` + `.qc.json`。
 - 门禁回归：`judge unit` PASS（pinOk=true、62/62）、`art_world_check` 16/16、`asset-check` 33/33。
 
 **视觉 Reject Checklist 实跑判定：FAIL**。首张候选出现 4 层楼、三条雨棚、货车、乱码招牌 `COMFOR...`、小机器人丢失、齿轮徽章变成符号——所以它是候选，不是资产。结论：**自由 txt2img 的提示词约束不足以锁住模块化几何**；B 轨道要继续用必须加体素草模 depth/normal 做 ControlNet 条件，或退化为纯皮肤参考。
@@ -64,7 +64,7 @@ python tools\silicon_art_post.py --limit 1
 - 导入：PPU96、1152²、albedo sRGB / 数据通道线性、mip+Trilinear、目标 BC7/ASTC；2D 锚点 + cameraDigest；**禁止按 sprite alpha 自动生成 Collider**，用毫米盒与 0.5m 通行格。
 - 表现：`Flux/SpriteRelight` + `Flux/ShadowProjector` + `FluxTimeOfDay`；只烘 AO + Light Probes，窗灯走 emission。
 - 三入口共用：Work/Placement/Adoption 三份契约 + `UgcPackageLoader`/`PlacementComposer` + 同一份机检；权限/目录差异只在入口，不在运行时。
-- 当前缺件：两个团结工程都不在 D18 基线（A4 ortho8/PPU32；FS 60°/PPU192）、加载器零命中、版本钉 t17 与实装 t15 不符、`docs/engine-reference/unity/VERSION.md` 缺失 → 版本限定 API 全部 NOT ASSESSED。
+- 当前缺件：两个团结工程都不在 D18 基线（A4 ortho8/PPU32；FS 60°/PPU192）、加载器零命中、版本钉 t17 与实装 t15 不符、`subsidiaries/cph4/docs/engine-reference/unity/VERSION.md` 缺失 → 版本限定 API 全部 NOT ASSESSED。
 
 ## 五 边界与下一步
 

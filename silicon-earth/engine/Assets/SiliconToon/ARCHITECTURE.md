@@ -51,8 +51,8 @@
 11. [x] 风格化水体 `SiliconToon/Water`（T2-Trans）：`SiliconWaterCore.hlsl` 自研 Gerstner 波（深水色散）、色阶深浅 ramp、深度差硬边泡沫、色阶菲涅尔/太阳高光、`_SW_*` 昼夜联动。版权脱钩：不引用商业 StylizedWater2，NOTICE.md 声明 + 原创性闸新增其禁词（OWN_FILES=8→10，PASS）。
     - 真实编译诊断：`SiToonVerifyAll.Run` → 7 支（含水体）全部 `hasError=False msgCount=0`，`VERDICT=PASS`，`CS_ERRORS=0`。
     - 视觉验收：`SiToonWaterProof.Run` → 4 时刻截图 `Assets/SiliconToon/Showcase/Water/`，正午色阶蓝绿不过曝、夜间暗冷蓝不死黑（昼夜由 `_SW_LightColor` 强度判定，**非** `_SW_SunDir.w`——后者恒 1 是天气启用旗标）。
-    - 已知局限：合成 proof 场景的手建 RenderTexture 无可靠场景深度纹理，深浅渐变/岸线泡沫在此 harness 中不明显；shader 功能已实现，须在真实带 depth texture 的场景复验。深度调研件：`Tools/genshin-water-recipe.md`、`Tools/stylizedwater2-analysis.md`。
-12. [ ] 对标原神 MMO 级缺口已调研（`Tools/genshin-mmorpg-shader-gap.md`，14 能力面）。P0 待办：Gamma→Linear（`ProjectSettings.asset:53` 现为 1=Gamma）、Volume 空参数落盘、世界 UV helper 接线（`SiliconToonTriplanarUV` 零调用）、Building/Character 私算收敛回 Core、角色蒙皮 proof 复验。
+    - 已知局限：合成 proof 场景的手建 RenderTexture 无可靠场景深度纹理，深浅渐变/岸线泡沫在此 harness 中不明显；shader 功能已实现，须在真实带 depth texture 的场景复验。深度调研件：`subsidiaries/cph4/tools/genshin-water-recipe.md`、`subsidiaries/cph4/tools/stylizedwater2-analysis.md`。
+12. [ ] 对标原神 MMO 级缺口已调研（`subsidiaries/cph4/tools/genshin-mmorpg-shader-gap.md`，14 能力面）。P0 待办：Gamma→Linear（`ProjectSettings.asset:53` 现为 1=Gamma）、Volume 空参数落盘、世界 UV helper 接线（`SiliconToonTriplanarUV` 零调用）、Building/Character 私算收敛回 Core、角色蒙皮 proof 复验。
 13. [ ] 第三方 MK Toon/COZY/StylizedWater2 **暂不删**——保留为 `check_ip_originality.py` 的第三方比对基线（删则失去 N-gram 雷同核验的对照源），且呈审令要求发布前才收口。待全量迁移执行 + 呈审通过后再按"不用的就移除"删除。
 
 ## 4b. 关键坑（2026-12-08 实踩）
@@ -68,7 +68,7 @@
 - Delt06/urp-toon-shader 473★ MIT
 - simplestargame/SimpleURPToonLitOutlineExample 185★ MIT
 GPL（只读思路，不借鉴代码）：stalomeow/StarRailNPRShader 985★ GPL-3.0。
-深读报告见 `Tools/github-toon-research.md`。
+深读报告见 `subsidiaries/cph4/tools/github-toon-research.md`。
 
 ## 6. 验收总判据
 - 编译：`CS_ERRORS=0` / `SHADER_ERRORS=0`。
@@ -76,3 +76,32 @@ GPL（只读思路，不借鉴代码）：stalomeow/StarRailNPRShader 985★ GPL
 - 视觉：PBR/Simple 并排同机位，色调/明暗差异可解释（仅物理细节差异）。
 - 天气：24h 四时刻 `_SW_*` 数值变化 + 夜间不死黑 + 轮廓可读。
 - 性能：每 shader variant < 300，SRP Batcher 命中，描边 Feature 只绘制一次。
+
+## 7 后处理体系（2026-12-09 新增）
+
+一句话：**卡通化收口层，接在 URP 内置后处理之后**，单 pass 全屏，Volume 可调、无 Volume 也有 fallback。
+
+| 件 | 位置 | 说明 |
+|---|---|---|
+| 全屏 shader | `Shaders/SiliconToonPost.shader` | 亮度色阶量化（档中点，保色相）、冷暖分离、对比/饱和/抬暗部、径向色差、暗角、颗粒、高度雾 |
+| Volume 组件 | `Runtime/SiliconToonPostVolume.cs` | 18 项参数，集中 `Apply(material)`，避免参数散落 |
+| Renderer Feature | `Runtime/SiliconToonPostFeature.cs` | `AfterRenderingPostProcessing` 挂载；**自带 fallback 参数**（Volume 缺失仍出效果）；体积/预览相机早退 |
+| 落盘注册 | `Editor/SiToonPostSetup.cs` | Feature→所有 renderer、5 个 Profile（4 相位 + ToonBase）、URP 默认 Volume、AlwaysIncluded |
+| 像素对照 | `Editor/SiToonPostProof.cs` | off/day/dusk/night/ultra 五张 + MAD/亮度判据（机器判据） |
+| 契约闸 | `Editor/SiToonPostContract.cs` | 49 项：shader 真编译、CBUFFER 跨 pass 一致、法线真采样、描边像素口径、Feature 覆盖、Profile 非空壳、材质区间 |
+
+### 纪律（本轮踩出来的）
+1. **量化必须取档中点**：`base/bn` 等于 floor，全屏会平均压暗半档（实测 MAD 23.9、观感发灰）。`(base+0.5)/bn` 才保持曝光。
+2. **Tonemapping 用 Neutral 不用 ACES**：ACES 压高光并去饱和，与"干净色块"冲突。
+3. **Feature 必须自带 fallback**：Volume 因打包剥离/配置漏挂而缺失时，后处理不能静默失效。
+4. **注册 ≠ 生效**：必须同时验证 (a) renderer 上有 Feature (b) 其 shader 引用非空 (c) 像素 MAD>0。
+5. **VolumeProfile 的组件必须是持久化子资产**：否则 `SaveAssets` 写成 `{fileID:0}` 空壳（文件存在但无效）。
+6. **全屏 pas 只对 Game/SceneView 生效**：反射探针/预览相机早退，省一次全屏采样。
+
+### 质量档建议（待真机校准）
+| 档 | 色阶 | 冷暖 | 雾 | 色差 | 颗粒 | 暗角 |
+|---|---|---|---|---|---|---|
+| Low | 4 | 0.35 | 0.04 | 0 | 0 | 0.10 |
+| Medium | 5 | 0.45 | 0.06 | 0 | 0 | 0.14 |
+| High | 5 | 0.55 | 0.10 | 0.25 | 0 | 0.18 |
+| Ultra | 6 | 0.60 | 0.14 | 0.45 | 0.012 | 0.22 |

@@ -1,7 +1,7 @@
 # Clio Impasto 注入评估 v1（质量门负例）
 
 > 2026-12-07。对象 QUAL-IMPASTO（ClioStyleEncode style=Impasto strength=0.6 替换正向 conditioning + 六专家prompt + W1两阶段 + 2048²）。
-> 产物 `media/silicon-art/local-quality-test/quality-first/QUAL-IMPASTO.png`。
+> 产物 `subsidiaries/media/silicon-art/local-quality-test/quality-first/QUAL-IMPASTO.png`。
 
 ## 判定：FAIL —— Clio Impasto 0.6 是失败配方，不作为产线默认
 

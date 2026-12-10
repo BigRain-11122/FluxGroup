@@ -1,0 +1,36 @@
+{
+ "file": "char-him-v1.png",
+ "path": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\cph4\\fleet\\mv-album-001-jay\\ASSET-CANON\\plates\\char-him-v1.png",
+ "size": [
+  1344,
+  768
+ ],
+ "checks": {
+  "规格": {
+   "ok": true,
+   "detail": "1344x768"
+  },
+  "曝光": {
+   "ok": true,
+   "detail": "luma 0.160"
+  },
+  "对比": {
+   "ok": true,
+   "detail": "contrast 0.161"
+  },
+  "高光占比": {
+   "ok": true,
+   "detail": "hot 0.000/0.028"
+  },
+  "色温": {
+   "ok": true,
+   "detail": "warmth +0.081"
+  },
+  "亮点团": {
+   "ok": true,
+   "detail": "0/≤12 团"
+  }
+ },
+ "verdict": "PASS",
+ "fails": []
+}

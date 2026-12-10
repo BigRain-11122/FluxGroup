@@ -1,6 +1,6 @@
 ---
 name: city-3d-lighting
-description: 硅基生命城市 3D 线·灯光专家技能：URP 日夜色轮（真实北京时间驱动·旋转+曲线+环境光三件套）、五色律 emission 窗灯改造（AD-022 自带 Emissive_01~05 贴图直供）、bloom 后处理（官方默认值与性能序）、渲染判例（雾距判例族/夜黑场三连乘/光池埋没/夜材质可逆换装）、烘焙策略（只烘 AO+Light Probes）、shadowDistance 高机位坑、WebGL 灯预算（9 灯帽/16 保守）。当在 City3D 做灯光施工、窗灯/霓虹发光改造、昼夜循环、夜景调试或后处理时使用。总控=`lowpoly-city-3d`；参数=`docs/lowpoly3d-implementation-params.md`。
+description: 硅基生命城市 3D 线·灯光专家技能：URP 日夜色轮（真实北京时间驱动·旋转+曲线+环境光三件套）、五色律 emission 窗灯改造（AD-022 自带 Emissive_01~05 贴图直供）、bloom 后处理（官方默认值与性能序）、渲染判例（雾距判例族/夜黑场三连乘/光池埋没/夜材质可逆换装）、烘焙策略（只烘 AO+Light Probes）、shadowDistance 高机位坑、WebGL 灯预算（9 灯帽/16 保守）。当在 City3D 做灯光施工、窗灯/霓虹发光改造、昼夜循环、夜景调试或后处理时使用。总控=`lowpoly-city-3d`；参数=`subsidiaries/cph4/docs/lowpoly3d-implementation-params.md`。
 ---
 
 # City 3D 灯光专家
@@ -44,4 +44,4 @@ description: 硅基生命城市 3D 线·灯光专家技能：URP 日夜色轮（
 - **夜材质可逆换装律**：夜窗 emission=材质资产级批量换装+日帧可逆回原生（换装/回原双对账·159 渲染器实证）——禁逐楼改材质；Emissive_01~05 直供不变。
 
 ## 派工模板（后台专家智能体·按需复制即派）
-「你是 City3D 灯光专家智能体。工程=gaming\FluxVerse\City3D（URP）。任务：[灯光任务]。基线=city-3d-lighting 技能 v4（三件套日夜循环·只烘 AO+Probes·shadowDistance 高机位坑·bloom 官方默认值与性能序·渲染判例[雾距族/夜黑场三连乘/光池 y 律/夜换装]·9 灯帽/16 保守·AD-022 Emissive_01~05 贴图直供）。证据件=cph4/research/R-20260928-lowpoly3d-04-lighting.md。收口=日夜双档截图（远/近双轨·窗灯自发光可见）+定向提交+JPEG q88。」
+「你是 City3D 灯光专家智能体。工程=subsidiaries\gaming\FluxVerse\City3D（URP）。任务：[灯光任务]。基线=city-3d-lighting 技能 v4（三件套日夜循环·只烘 AO+Probes·shadowDistance 高机位坑·bloom 官方默认值与性能序·渲染判例[雾距族/夜黑场三连乘/光池 y 律/夜换装]·9 灯帽/16 保守·AD-022 Emissive_01~05 贴图直供）。证据件=subsidiaries/cph4/research/R-20260928-lowpoly3d-04-lighting.md。收口=日夜双档截图（远/近双轨·窗灯自发光可见）+定向提交+JPEG q88。」

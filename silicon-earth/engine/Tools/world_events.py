@@ -2,8 +2,8 @@
 """世界事件卡引擎 v1（2026-12-09）。纯 Python3 stdlib。
 规则：公开权重；落后方对 catchup 卡加权；strong 卡整局≤cap；无"直接判胜"卡；确定性可复算。
 用法：
-  python Tools/world_events.py --self-test
-  python Tools/world_events.py --demo --seed 7 [--days 12]
+  python subsidiaries/cph4/tools/world_events.py --self-test
+  python subsidiaries/cph4/tools/world_events.py --demo --seed 7 [--days 12]
 """
 import json, random, argparse, sys
 from pathlib import Path

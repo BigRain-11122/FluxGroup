@@ -235,17 +235,17 @@ photo artifacts, noise grain
 **公开资料**
 - Open-world Anime Game NPR 复刻与 A-SSS / 描边：https://www.bjayers.com/blog/9oOD/blender-npr-recreating-the-genshin-impact-shader
 - 开放世界二次元游戏角色着色器分解（Unity URP，含 smoothstep 0.1 / 面阴影通道 / 后处理描边）：https://juejin.cn/post/7206577654933569596
-- 开放世界二次元游戏打包阴影渐变图 256×20 / ramp 行：https://esposter.com/docs/genshin/characters/shading
+- 开放世界二次元游戏打包阴影渐变图 256×20 / ramp 行：https://esposter.com/subsidiaries/cph4/docs/genshin/characters/shading
 - GG Xrd GDC 演讲报道（480p→1080p、kill everything 3D）：https://www.polygon.com/2015/5/26/8663003/guilty-gear-xrd-cel-shading-making-of
 - Arc System Works 三要素 / 顶点属性存数据 / 手修法线（视频章节稿）：https://www.youtube.com/watch?v=c2xJRZxymCc
 - GG Strive 按部位强制控制明暗：https://www.unrealengine.com/developer-interviews/how-guilty-gear--strive--hits-an-ultra-combo-with-groundbreaking-visuals-and-gameplay
-- HSR UV / 顶点色 alpha 描边宽度 / Diffuse alpha 发光 / LightMap alpha 选材质：https://wiki.divineskins.gg/en/docs/honkai-star-rail/models/uvs-and-vertex-colors
+- HSR UV / 顶点色 alpha 描边宽度 / Diffuse alpha 发光 / LightMap alpha 选材质：https://wiki.divineskins.gg/en/subsidiaries/cph4/docs/honkai-star-rail/models/uvs-and-vertex-colors
 - HSR NPR Shader 文档（Z Offset / Depth Bias）：https://srshader.stalomeow.com/v2.10/character/material
 - BotW 9 材质类型 / AO 图里放卡通阴影：https://setsideb.com/breath-of-the-wild-cel-shading-break-glitch
 - Hi-Fi RUSH GDC 2024 延后式 toon / 面部阴影 threshold map / 美术调整步：https://gdcvault.com/play/1034251/3D-Toon-Rendering-in-Hi
 - TF2 Illustrative Rendering 论文（手绘笔触 / ramp / rim 遮罩 / 主动限制高频）：https://cdn.fastly.steamstatic.com/apps/valve/2007/NPAR07_IllustrativeRenderingInTeamFortress2.pdf
 - 通用 NPR 色阶 2–4 / ramp 256×1 / 描边 1–5px：https://pixune.com/blog/what-is-non-photorealistic-rendering-npr
-- HuggingFace 多 ControlNet（逐条件 scale + 遮罩重叠）：https://huggingface.co/docs/diffusers/en/using-diffusers/controlnet
+- HuggingFace 多 ControlNet（逐条件 scale + 遮罩重叠）：https://huggingface.co/subsidiaries/cph4/docs/diffusers/en/using-diffusers/controlnet
 - Qwen-Image 2.1 ControlNet Union 129 通道（control + keep-mask + masked-image）：https://comfyui-wiki.com/en/news/2026-09-24-qwen-image-2-1-fun-controlnet-union
 - Z-Image 区域门控（遮罩内 ControlNet / 遮罩外原图）：https://zimage.run/ar-EG/blog/zi-007-controlnet-inpainting-en-20260429
 - 负面词"精确打击、忌堆词"与"描述表面不描述光"：https://customuse.com/learn/ai-texture-generator-for-3d-assets 、https://www.virtuachat.com/blog/why-ai-images-look-plastic-and-how-to-fix-it-3944

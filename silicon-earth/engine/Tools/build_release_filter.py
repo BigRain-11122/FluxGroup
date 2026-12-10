@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """硅基世界发布前资产闸（2026-12-09）。
-读取 Tools/thirdparty.lock.json 的 release_exclude/release_allow，扫描工程 Assets，
+读取 subsidiaries/cph4/tools/thirdparty.lock.json 的 release_exclude/release_allow，扫描工程 Assets，
 命中排除项即 FAIL（非零退出），阻断构建。不删文件、只报告。
 """
 import json
@@ -34,8 +34,8 @@ def match(path: str, patterns):
 
 def main():
     # Dev mode allows excluded reference assets to remain mounted; release mode enforces.
-    # Usage: python Tools/build_release_filter.py --release   (hard gate)
-    #        python Tools/build_release_filter.py            (dev info, exit 0)
+    # Usage: python subsidiaries/cph4/tools/build_release_filter.py --release   (hard gate)
+    #        python subsidiaries/cph4/tools/build_release_filter.py            (dev info, exit 0)
     release = "--release" in sys.argv
     lock = load_lock()
     excludes = lock.get("release_exclude", [])

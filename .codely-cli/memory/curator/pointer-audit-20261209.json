@@ -45,8 +45,8 @@
     },
     {
      "line": 27,
-     "token": "GimmeAll/Tools/pv/storyboard/RESHOOT-PLAYBOOK-v1.md",
-     "head": "- [2026-12-03 23:32:46] [重拍手册·2026-12-03] `GimmeAll/Tools/pv/storyboar"
+     "token": "GimmeAll/subsidiaries/cph4/tools/pv/storyboard/RESHOOT-PLAYBOOK-v1.md",
+     "head": "- [2026-12-03 23:32:46] [重拍手册·2026-12-03] `GimmeAll/subsidiaries/cph4/tools/pv/storyboar"
     },
     {
      "line": 28,
@@ -70,7 +70,7 @@
     },
     {
      "line": 28,
-     "token": "py Tools/pv/pv_status.py",
+     "token": "py subsidiaries/cph4/tools/pv/pv_status.py",
      "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
      "line": 28,
-     "token": "py Tools/pv/pointer_check.py",
+     "token": "py subsidiaries/cph4/tools/pv/pointer_check.py",
      "head": "- [2026-12-04 11:07:15] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 版\"吸嘟嘟 PV 线接"
     },
     {
@@ -175,12 +175,12 @@
     },
     {
      "line": 57,
-     "token": "cph4/fleet/ART-IMPL-OWNER-20261127.md",
+     "token": "subsidiaries/cph4/fleet/ART-IMPL-OWNER-20261127.md",
      "head": "- [2026-12-02 11:39:20] [2026-12-02] 小钢炮职责口径（CEO 纠偏）与 UGC 工具现状：CEO 原话「"
     },
     {
      "line": 72,
-     "token": "cph4/fleet/NESTED-REPOS-v1.md §〇",
+     "token": "subsidiaries/cph4/fleet/NESTED-REPOS-v1.md §〇",
      "head": "- [2026-12-03 16:26:44] 2026-12-03 远程仓清理定案（CEO 令「以前的仓库都移除了，免得引起误解」）：**"
     },
     {
@@ -255,12 +255,12 @@
     },
     {
      "line": 86,
-     "token": "engine/SiliconEarth/modules/m-a4-engine/docs/verify_region_view.py",
+     "token": "engine/SiliconEarth/modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py",
      "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
     },
     {
      "line": 86,
-     "token": "python engine/SiliconEarth/modules/m-a4-engine/docs/engine_base_check.py",
+     "token": "python engine/SiliconEarth/modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py",
      "head": "- [2026-12-03 22:46:09] [2026-12-03 22:45 勘正·取代此前\"project-t19 为现役基座\"的记"
     },
     {
@@ -305,7 +305,7 @@
     },
     {
      "line": 90,
-     "token": "engine/SiliconEarth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md",
+     "token": "engine/SiliconEarth/modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md",
      "head": "- [2026-12-03 23:19:55] [2026-12-03 CEO 令「还远远不够…让他们能不依赖算力，靠系统什么的就能自己有智"
     },
     {
@@ -455,7 +455,7 @@
     },
     {
      "line": 175,
-     "token": "C:\\Tools\\blender-5.2.2-bak",
+     "token": "C:\\subsidiaries\cph4\tools\\blender-5.2.2-bak",
      "head": "- [2026-12-08 11:11:06] [2026-12-08] 本机 Blender 已双装升级到 5.3.0：①PATH 上的便"
     },
     {
@@ -505,7 +505,7 @@
     },
     {
      "line": 221,
-     "token": "engine\\Tools\\trace_gate.py",
+     "token": "engine\\subsidiaries\cph4\tools\\trace_gate.py",
      "head": "- [2026-12-09 01:24:25] [2026-12-09 01:2x] 硅基世界 ADR+三处留痕闸落地（夜间硬化，只文档+纯"
     },
     {
@@ -520,7 +520,7 @@
     },
     {
      "line": 226,
-     "token": "GimmeAll/docs/architecture/LIQUID-GLASS-v1.md",
+     "token": "GimmeAll/subsidiaries/cph4/docs/architecture/LIQUID-GLASS-v1.md",
      "head": "- [2026-12-09 11:20] 吸嘟嘟液态玻璃 GUI 工艺已归 L2：全文（v1→v2→卡通液态→v3 批次、委员会五席决议/R"
     },
     {
@@ -590,7 +590,7 @@
     },
     {
      "line": 296,
-     "token": "GimmeAll/Tools/pv/local_vision_check.py",
+     "token": "GimmeAll/subsidiaries/cph4/tools/pv/local_vision_check.py",
      "head": "- [2026-12-04 11:10:12] [2026-12-04] CEO 令（原话「看图什么的你可以下一个好用的本地多模态模型去识别"
     },
     {
@@ -600,7 +600,7 @@
     },
     {
      "line": 304,
-     "token": "python Tools/gate_run.py --all --run",
+     "token": "python subsidiaries/cph4/tools/gate_run.py --all --run",
      "head": "- [2026-12-04 12:40:58] [2026-12-04] 【文件搬家后必跑全闸差集】按路径写死判据的文本闸会随搬迁静默失效或"
     },
     {
@@ -670,7 +670,7 @@
     },
     {
      "line": 356,
-     "token": "Tools/pv/pv_lint.py shot",
+     "token": "subsidiaries/cph4/tools/pv/pv_lint.py shot",
      "head": "- [2026-12-08 18:21:55] [2026-12-09 吸嘟嘟 PV·CEO 复盘令] CEO「我以前给你说了很多命令和修改"
     }
    ],

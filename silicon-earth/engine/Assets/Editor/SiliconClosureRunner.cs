@@ -1,5 +1,5 @@
 // 硅基世界闭环测试执行器（2026-12-08）。
-// 菜单 Tools/Closure/Run Phase 0；连续 3 次全绿才算闭环。
+// 菜单 subsidiaries/cph4/tools/Closure/Run Phase 0；连续 3 次全绿才算闭环。
 using System;
 using System.IO;
 using UnityEditor;
@@ -10,7 +10,7 @@ namespace SiliconEarth.Closure
 {
     public static class SiliconClosureRunner
     {
-        private const string ReportDir = "Tools/closure-reports";
+        private const string ReportDir = "subsidiaries/cph4/tools/closure-reports";
         private const string StreakKey = "SiliconEarth.Closure.Phase0.Streak";
 
         private static readonly string[] ScriptPaths =
@@ -38,7 +38,7 @@ namespace SiliconEarth.Closure
             "Assets/SiliconToon/Shaders/SiliconToon_Water.shader"
         };
 
-        [MenuItem("Tools/Closure/Run Phase 0")]
+        [MenuItem("subsidiaries/cph4/tools/Closure/Run Phase 0")]
         public static void RunPhase0()
         {
             int pass = 0;

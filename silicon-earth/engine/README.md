@@ -4,7 +4,7 @@
 
 ## 一句话
 一个文件夹一个机器；我（公司生产力机·集成席）每隔一段时间拉取功能分支，过三闸后接入基线；红就退回，不进基线。
-**为什么存在、服从什么**（公理→工程约束、势力格局→画面读法、三次跃迁→要留的口子）见 `engine/ENGINE-BASE-v1.md`；地基体检 `python modules/m-a4-engine/docs/engine_base_check.py`。
+**为什么存在、服从什么**（公理→工程约束、势力格局→画面读法、三次跃迁→要留的口子）见 `engine/ENGINE-BASE-v1.md`；地基体检 `python modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py`。
 
 ## 目录与所有权（正身 `OWNERS.json`）
 ```
@@ -26,7 +26,7 @@ engine/
 4. push 分支，等集成席接入；不进基线就不算完成。
 
 ## 集成席怎么接入（每一段时间的节律）
-1. `git fetch` → 对每个 `feat/*`：`git merge --no-ff`，冲突用 Tuanjie YAML 合并器（`Editor/Data/Tools/UnityYAMLMerge.exe`）。
+1. `git fetch` → 对每个 `feat/*`：`git merge --no-ff`，冲突用 Tuanjie YAML 合并器（`Editor/Data/subsidiaries/cph4/tools/UnityYAMLMerge.exe`）。
 2. 三闸：`engine_guard`（所有权）→ 无头编译（`error CS` = 0）→ `-runTests` EditMode → `FirstStreetBuild.BuildWindows` 出包。
 3. 全绿才推进 `engine-baseline`；任一红=退回该分支并留一行到 `REPORTS/ENGINE-INTEGRATION-<日期>.md`。
 
@@ -41,4 +41,4 @@ engine/
 "C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t19\Editor\Tuanjie.exe" -batchmode -nographics -quit ^
   -projectPath D:\FluxGroup\silicon-earth\engine -executeMethod FirstStreetBuild.BuildWindows -logFile <log>
 ```
-产物 `Build/Windows/SiliconEarth.exe`；验收 `python modules/m-a4-engine/docs/verify_region_view.py`。
+产物 `Build/Windows/SiliconEarth.exe`；验收 `python modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py`。

@@ -8,7 +8,7 @@ spec(style.json + art-jobs-v1.json) -> 锁定机位/色板/负面词 -> ComfyUI 
 用法：
   python tools/silicon_art_batch.py --dry-run
   python tools/silicon_art_batch.py --only bld-repair-01 --limit 1
-  python tools/silicon_art_batch.py --jobs art-jobs-v1.json --out media/silicon-art/r1
+  python tools/silicon_art_batch.py --jobs art-jobs-v1.json --out subsidiaries/media/silicon-art/r1
 """
 import argparse
 import hashlib

@@ -2,7 +2,7 @@
 
 > 日期：2026-12-06（Asia/Shanghai） · 席位：W5 3D/PBR · 工具：本机 Blender 5.1.1（`C:\Program Files\Blender Foundation\Blender 5.1\blender.exe`）无头
 > 脚本：`silicon-earth/world/ugc/tools/blender_normalize.py`（本次唯一新增脚本；未改 m-a4-engine、DECISIONS 或 tools 内其他脚本）
-> 产物目录：`silicon-earth/world/ugc/media/silicon-art/hy3d-normalized/`
+> 产物目录：`silicon-earth/world/ugc/subsidiaries/media/silicon-art/hy3d-normalized/`
 
 ## 〇 授权与边界
 

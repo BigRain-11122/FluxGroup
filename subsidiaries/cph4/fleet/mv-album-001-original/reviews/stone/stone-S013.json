@@ -1,0 +1,55 @@
+{
+ "shot": "stone-S013",
+ "film": "stone",
+ "test": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-S013_480.mp4",
+  "clip_mtime": 1796348166.2751508,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-S013-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-S013_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 1520556,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.155,
+     "contrast": 0.152,
+     "warmth": 0.016
+    },
+    {
+     "luma": 0.15,
+     "contrast": 0.143,
+     "warmth": 0.017
+    },
+    {
+     "luma": 0.148,
+     "contrast": 0.144,
+     "warmth": 0.017
+    }
+   ],
+   "warmth_mid": 0.017,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 09:36:24",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director",
+   "at": "2026-12-04 11:02:49",
+   "round": 1,
+   "fails": [],
+   "note": "石→冷柜物质锚成立、石本色不跳；偏差=实现成罩上玻璃柜而非表面变玻璃（导演席接受）；构图略紧"
+  }
+ },
+ "scene": "sc01-stele-king-carving",
+ "lyric": "距今已经三千七百多年"
+}

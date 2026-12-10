@@ -5,7 +5,7 @@
   1) 给标杆图（MagicaVoxel 示例）建立量化锚点；
   2) 给自家样件打分，输出与标杆的客观差距。
 
-指标（全部来自 cph4/research/R-20261207 两份正本）：
+指标（全部来自 subsidiaries/cph4/research/R-20261207 两份正本）：
   - luma_p10/p50/p90, spread     明度结构与跨度（标杆 152-162，门槛 60）
   - dark_frac / bright_frac      暗部/亮部占比（避免死黑、避免全灰）
   - center_vs_side               中心比两侧亮多少（标杆 ≥40 灰阶）

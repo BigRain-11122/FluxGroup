@@ -3,7 +3,7 @@
 """silicon_art_post.py — 本地批产生图的后处理与候选闸。
 
 ComfyUI 直出 PNG 是 RGB、色数约 2.5 万，不能当资产。本脚本：
-  1) 调 Tools/fleet/rmbg_matte.py 生成真 alpha；
+  1) 调 subsidiaries/cph4/tools/fleet/rmbg_matte.py 生成真 alpha；
   2) 量化到 style.json 锁定的 48–64 色（默认 56）；
   3) 机器验收 1152² / RGBA / alpha / 色数 / 体积；
   4) 追加 post 记录到 manifest.jsonl。

@@ -3,8 +3,8 @@
 # FLUX 集团 · 常设记忆 L0（2026-12-09 重构）
 
 > 本页=每次会话注入的跨域常设事实，**预算 ≤12KB**。细节不在这里：
-> 规则唯一入口 `cph4/fleet/RULES.md` · 结构总图 `REPO-MAP.md` · 条线归口 `cph4/fleet/LINES-v1.json`
-> · 文件政策 `cph4/fleet/FILE-MANAGEMENT-v1.md` · 记忆索引 `.codely-cli/memory.md`（L1）→ `memory/topics/`（L2）。
+> 规则唯一入口 `subsidiaries/cph4/fleet/RULES.md` · 结构总图 `REPO-MAP.md` · 条线归口 `subsidiaries/cph4/fleet/LINES-v1.json`
+> · 文件政策 `subsidiaries/cph4/fleet/FILE-MANAGEMENT-v1.md` · 记忆索引 `.codely-cli/memory.md`（L1）→ `memory/topics/`（L2）。
 > 旧版（39KB）已归档：`memory/topics/codely-root-archive-20261209.md`。
 
 ### 一、组织（CEO 2026-12-09 定，两条线）
@@ -12,26 +12,26 @@
 1. **硅基宇宙** = `silicon-earth`
    - `engine/` 团结 2022.3.62t19 + URP，世界本体
    - `world/` UGC 内容侧（12-09 由顶层迁入，1460 文件）
-   - 硅基居民智能体 = `life/`（BigLife 独立仓）
+   - 硅基居民智能体 = `silicon-earth/life/`（BigLife 独立仓）
 2. **子公司条线**
-   - 金融 `quant/`（BigMoney 独立仓）
-   - 自媒体 `media/` + `cangku/`
-   - 游戏 `gaming/`（MiniGame · 吸嘟嘟车机）
-   - CPH4 实验室 `cph4/`（六面：AI 引擎与本地模型 / 服务器端与城市运行 / 研究部门 / 生产管线与 SOP / 角色与动作自动化 / 程序化工具赋能；知识资产=雷达·技能库·专家库）
-   - 章程：`cph4/LAB-CHARTER.md`
+   - 金融 `subsidiaries/quant/`（BigMoney 独立仓）
+   - 自媒体 `subsidiaries/media/` + `subsidiaries/media/cangku/`
+   - 游戏 `subsidiaries/gaming/`（MiniGame · 吸嘟嘟车机）
+   - CPH4 实验室 `subsidiaries/cph4/`（六面：AI 引擎与本地模型 / 服务器端与城市运行 / 研究部门 / 生产管线与 SOP / 角色与动作自动化 / 程序化工具赋能；知识资产=雷达·技能库·专家库）
+   - 章程：`subsidiaries/cph4/LAB-CHARTER.md`
 
 ### 二、仓库事实（2026-12-09 实测）
 
 - 顶层 **11 目录 + 9 根文件**；不入库：`_attic` `_data` `build` `media` 大件 `.codely` `silicon-earth/engine/.codely-cli`
-- 独立 git 子仓 5：`compute/BigCompute` `domain/BigDomain` `life/BigLife` `quant/bigmoney` `gaming/.../GimmeAll`
-- 子公司目录统一五槽位：`docs / work / out / tools / state`（`cph4/fleet/SUBSIDIARY-DIRS-v1.md`；机检 `Tools/fleet/subsidiary_dirs.py`）
+- 独立 git 子仓 5：`subsidiaries/compute/BigCompute` `subsidiaries/domain/BigDomain` `silicon-earth/life/BigLife` `subsidiaries/quant/bigmoney` `subsidiaries/gaming/.../GimmeAll`
+- 子公司目录统一五槽位：`docs / work / out / tools / state`（`subsidiaries/cph4/fleet/SUBSIDIARY-DIRS-v1.md`；机检 `subsidiaries/cph4/tools/fleet/subsidiary_dirs.py`）
 - 文档里的「已删除/已完成」必须能被 `git ls-files` 或磁盘复算，否则视为幻觉
 
 ### 三、并行与门禁
 
 - 三层并行：**模块**（`plan_check.py`，写集不相交）→ **切片**（`silicon-earth/tools/slices.py`，一片一 owner）→ **任务**（TASKS.json，2h 租约）
 - 物理限制：团结工程单实例（engine 只许一台机器）· 世界推进 `engine/settle/derive` 单机串行 · 一分支一推送者
-- git 门禁：`Tools/hooks/pre-commit`（体积 >20MB 拦 / 冲突标记 / Windows 非法路径 / `_attic·_data` / 顶层白名单）+ `pre-push`（TREE-SHRINK）
+- git 门禁：`subsidiaries/cph4/tools/hooks/pre-commit`（体积 >20MB 拦 / 冲突标记 / Windows 非法路径 / `_attic·_data` / 顶层白名单）+ `pre-push`（TREE-SHRINK）
 - 合并六门：plan_check / slices --check / world_ops validate / ready / lanes --check / deliver 退出码 0
 
 ### 四、CEO 常设要求（仍然有效）

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""按 Tools/asset_import_list.tsv 把 unitypackage 解包重建到 Assets/ThirdParty。
+"""按 subsidiaries/cph4/tools/asset_import_list.tsv 把 unitypackage 解包重建到 Assets/ThirdParty。
 幂等：目标已存在且非空则跳过（除非 --force）。支持分片并行。
 用法: python unpack_all.py [--start N] [--end N] [--shard K] [--of M] [--force]
   --shard K --of M : 只处理 idx % M == K 的行（多进程并行）

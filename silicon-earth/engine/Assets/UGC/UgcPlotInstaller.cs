@@ -45,7 +45,7 @@ namespace SiliconEarth.Ugc
                 go.name = m.id.Replace('/', '_');
                 go.transform.position = origin + new Vector3(
                     p.position.x,
-                    (m.size.y * 0.5f - m.center.y) * scale,
+                    p.baseY + (m.size.y * 0.5f - m.center.y) * scale,
                     p.position.z);
                 go.transform.rotation = Quaternion.Euler(0f, p.yaw, 0f);
                 go.transform.localScale = Vector3.one * scale;
@@ -53,6 +53,7 @@ namespace SiliconEarth.Ugc
                 var tag = go.GetComponent<UgcModuleInstance>();
                 if (tag == null) tag = go.AddComponent<UgcModuleInstance>();
                 tag.moduleId = m.id;
+                tag.baseY = p.baseY;
                 tag.yaw = p.yaw;
                 tag.scaleStep = p.scaleStep;
                 made.Add(go);

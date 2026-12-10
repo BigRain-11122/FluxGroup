@@ -13,7 +13,7 @@ namespace SiliconEarth.EditorTools
     {
         private const string OutDir = "Assets/Settings/Volumes";
 
-        [MenuItem("Tools/Silicon Earth/Build Four Phase Volumes")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Build Four Phase Volumes")]
         public static void Build()
         {
             if (!AssetDatabase.IsValidFolder("Assets/Settings")) AssetDatabase.CreateFolder("Assets", "Settings");

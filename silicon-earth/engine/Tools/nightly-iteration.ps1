@@ -6,7 +6,7 @@
 
 $ErrorActionPreference = 'Continue'
 $date = Get-Date -Format 'yyyyMMdd'
-$reportDir = Join-Path $Project "Tools\closure-reports\nightly-$date"
+$reportDir = Join-Path $Project "subsidiaries\cph4\tools\closure-reports\nightly-$date"
 if (-not (Test-Path -LiteralPath $reportDir)) { New-Item -ItemType Directory -Path $reportDir -Force | Out-Null }
 
 Write-Output "[NIGHTLY] START $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
@@ -37,7 +37,7 @@ for ($i = 1; $i -le $MaxRounds; $i++) {
     $fail++
     continue
   }
-  $final = Join-Path $Project 'Tools\closure-reports\batchmode-final.json'
+  $final = Join-Path $Project 'subsidiaries\cph4\tools\closure-reports\batchmode-final.json'
   if ((Test-Path -LiteralPath $final) -and ((Get-Content -LiteralPath $final -Raw) -match '"verdict":"PASS"')) {
     Write-Output "[NIGHTLY] ROUND $i PASS"
     $pass++
@@ -50,7 +50,7 @@ for ($i = 1; $i -le $MaxRounds; $i++) {
 # 3. Copyright gate
 $gate = Join-Path $reportDir 'copyright.txt'
 pushd $Project
-python Tools\check_ip_originality.py 2>&1 | Out-File -FilePath $gate -Encoding UTF8
+python subsidiaries\cph4\tools\check_ip_originality.py 2>&1 | Out-File -FilePath $gate -Encoding UTF8
 popd
 $copyright = if ((Get-Content -LiteralPath $gate -Raw) -match 'VERDICT=PASS') { 'PASS' } else { 'FAIL' }
 Write-Output "[NIGHTLY] COPYRIGHT $copyright"

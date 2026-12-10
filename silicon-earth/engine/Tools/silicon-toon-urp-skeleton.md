@@ -110,7 +110,7 @@ CBUFFER_END                                       // L33
 
 - 路径必须写全 `Packages/com.unity.render-pipelines.universal/...`（`Lit.shader:L181-182`），core 侧写 `Packages/com.unity.render-pipelines.core/...`（`Lit.shader:L156-157`）；相对 include 仅用于同目录 pass 文件。`#include_with_pragmas` **只能出现在 HLSLPROGRAM 块内**（`Lit.shader:L156-177`），放到 HLSL 文件或 ShaderLab 顶层会解析失败。
 - `#pragma target 2.0` 用于 Forward/Shadow/Depth/Meta（`Lit.shader:L114,202,787,832,883`）；`#pragma target 4.5` + `#pragma exclude_renderers gles3 glcore` 只用于 GBuffer 类 pass（`Lit.shader:L255-259`）。自研卡通 forward 用 2.0 即可。
-- **`1.0f` 后缀不是错误，别再按这个误判改**：`engine/Tools/cozy_decision.md:L10` 当时标注「需实测确认」；`engine/Assets/SiliconToon/README.md:L15` 已记录结论——COZY 22 shader 的 865 处 `1.0f` 在团结 2022.3.62t19 实测不报错。官方源码也大量使用 `1.0`（如 `LitForwardPass.hlsl`），两种写法均可用，**以本机无头编译为准**。
+- **`1.0f` 后缀不是错误，别再按这个误判改**：`engine/subsidiaries/cph4/tools/cozy_decision.md:L10` 当时标注「需实测确认」；`engine/Assets/SiliconToon/README.md:L15` 已记录结论——COZY 22 shader 的 865 处 `1.0f` 在团结 2022.3.62t19 实测不报错。官方源码也大量使用 `1.0`（如 `LitForwardPass.hlsl`），两种写法均可用，**以本机无头编译为准**。
 - 真正会报 `unexpected token` 的是**结构/保留字**，实测已修清单见 `engine/Assets/VoxelForge/README.md:L114-118`：① `point` 是 HLSL 保留字（结构体字段改名 `hitPoint`）；② WGSL 的 `select` 在 HLSL 不存在（改三元）；③ D3D11 不接受 `[loop]`（改 `while`）；④ 动态分量作左值 `cell[axis] += ...`（改整向量整体更新）。Surface shader 侧对应：HLSL 必须包在 `HLSLPROGRAM/ENDHLSL` 内；`CBUFFER_START` 必须配对 `CBUFFER_END`；`struct` 语义（`: POSITION`/`: TEXCOORD0`）不可写成 C# 风格。
 
 ## 6. 卡通光照 fragment 骨架（可直接贴进 URP Forward）

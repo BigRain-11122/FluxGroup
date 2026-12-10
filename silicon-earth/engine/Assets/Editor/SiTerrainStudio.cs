@@ -21,7 +21,7 @@ namespace SiliconEarth.EditorTools
         private float[] scratch;
         private string status = "就绪：在场景里按住左键雕刻，Shift 反向";
 
-        [MenuItem("Tools/Silicon Earth/Terrain Studio %#t")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Terrain Studio %#t")]
         [MenuItem("Silicon Earth/UGC/6. Terrain Studio")]
         public static void Open()
         {

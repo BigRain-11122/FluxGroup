@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-SRC = os.environ.get("SILICON_CENSUS") or r"D:\FluxGroup\life\BigLife\census\export\citizens-light.jsonl"
+SRC = os.environ.get("SILICON_CENSUS") or r"D:\FluxGroup\silicon-earth\life\BigLife\census\export\citizens-light.jsonl"
 DATA = os.path.join(ROOT, "modules", "m-p1-resident", "data")
 PEOPLE = os.path.join(DATA, "people.json")
 BACKUP = os.path.join(DATA, "people.seed27.json")

@@ -3,9 +3,9 @@
 ## 跑法
 
 ```powershell
-python 'D:\FluxGroup\silicon-earth\engine\Tools\gameplay_gate.py'
+python 'D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\gameplay_gate.py'
 # 只跑负控（1 秒自检）：
-python 'D:\FluxGroup\silicon-earth\engine\Tools\gameplay_gate.py' --self-test
+python 'D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\gameplay_gate.py' --self-test
 ```
 
 脚本自定位引擎根目录，与当前工作目录无关；纯只读，不写报告、不改资产。
@@ -15,7 +15,7 @@ python 'D:\FluxGroup\silicon-earth\engine\Tools\gameplay_gate.py' --self-test
 
 ```powershell
 Write-Host '== GAMEPLAY GATE =='
-python (Join-Path $e 'Tools\gameplay_gate.py')
+python (Join-Path $e 'subsidiaries\cph4\tools\gameplay_gate.py')
 $gg=$LASTEXITCODE
 if($gg -ne 0){ $bad=$true }
 ```

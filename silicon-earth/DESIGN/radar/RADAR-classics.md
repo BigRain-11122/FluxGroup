@@ -1,7 +1,7 @@
 # RADAR-classics — 老游戏与经典单机：机制至今仍锋利者（候选）
 
 > **头部声明**：本件是**只读候选报告**，未过委员会、未进 backlog、未改任何工程代码，不得直接落地。只做「可迁移机制 → 硅基验收条件」的映射，不做规格搬运。
-> 锚点分级：**A**=本轮 `web_fetch` 摘要/Wikipedia REST 直读；**B**=仓内已直读专件（`cph4/research/R-20260928-td-simcity-oss.md` 等）；**C**=公认常识，本轮未逐字复验。凡机制细节标 C 者，落地前须补勘。
+> 锚点分级：**A**=本轮 `web_fetch` 摘要/Wikipedia REST 直读；**B**=仓内已直读专件（`subsidiaries/cph4/research/R-20260928-td-simcity-oss.md` 等）；**C**=公认常识，本轮未逐字复验。凡机制细节标 C 者，落地前须补勘。
 > 排序依据：可迁移价值 = 命中「动词/三经济/九势力」条数 × 不触犯判负表（`WORLD-REFERENCES-v1.md` §四）的程度。
 
 ---

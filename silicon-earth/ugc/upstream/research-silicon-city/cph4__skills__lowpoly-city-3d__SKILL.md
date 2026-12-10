@@ -5,7 +5,7 @@ description: 硅基生命城市（FluxVerse/City3D）lowpoly 3D 美术线常备�
 
 # Lowpoly City 3D（硅基生命城市 3D 美术线）
 
-正典方案=`gaming/FluxVerse/docs/lowpoly3d-transition-plan.md` v2；**施工参数单=`gaming/FluxVerse/docs/lowpoly3d-implementation-params.md`（URP 落位/城市大小/地编/程序化/摄像机/在库实查/点火三步——开工先读）**；**城市活性正典=`gaming/FluxVerse/docs/lowpoly3d-aliveness-plan.md`（CEO 令「真正的活起来」·五面活性/真数据投影律/事件演出 3D 重锚/Phase 判据——活性面开工先读）**；**城市×资产联动正典=`gaming/FluxVerse/docs/lowpoly3d-city-asset-synergy-plan.md`（CEO 令「真正适配」·器官×资产联动定谳表+适配度判据五条+七步序列——选型/分区/活性接线面开工先读）**；**城市重构总案=`gaming/FluxVerse/docs/lowpoly3d-city-rebuild-plan.md`（CEO 令 09-29 最高定谳「角色能走进建筑·真城市生活·推翻重构·不计沉没成本」——模块壳拼装建筑法/三锚点生活空间/R0-R6 重构路线·**当前主线·旧城施工让位**）**；资产唯一索引=`gaming/work/_共享与总控/俯视角3D资产_POLYGON48包全景梳理.md`；资产中台=`gaming/work/projects/P3D_Spike`（内置管线·参照工程）；**3D 工程落位=`gaming/FluxVerse/City3D`（URP 原生·CEO 定谳）**。
+正典方案=`subsidiaries/gaming/FluxVerse/subsidiaries/cph4/docs/lowpoly3d-transition-plan.md` v2；**施工参数单=`subsidiaries/gaming/FluxVerse/subsidiaries/cph4/docs/lowpoly3d-implementation-params.md`（URP 落位/城市大小/地编/程序化/摄像机/在库实查/点火三步——开工先读）**；**城市活性正典=`subsidiaries/gaming/FluxVerse/subsidiaries/cph4/docs/lowpoly3d-aliveness-plan.md`（CEO 令「真正的活起来」·五面活性/真数据投影律/事件演出 3D 重锚/Phase 判据——活性面开工先读）**；**城市×资产联动正典=`subsidiaries/gaming/FluxVerse/subsidiaries/cph4/docs/lowpoly3d-city-asset-synergy-plan.md`（CEO 令「真正适配」·器官×资产联动定谳表+适配度判据五条+七步序列——选型/分区/活性接线面开工先读）**；**城市重构总案=`subsidiaries/gaming/FluxVerse/subsidiaries/cph4/docs/lowpoly3d-city-rebuild-plan.md`（CEO 令 09-29 最高定谳「角色能走进建筑·真城市生活·推翻重构·不计沉没成本」——模块壳拼装建筑法/三锚点生活空间/R0-R6 重构路线·**当前主线·旧城施工让位**）**；资产唯一索引=`subsidiaries/gaming/work/_共享与总控/俯视角3D资产_POLYGON48包全景梳理.md`；资产中台=`subsidiaries/gaming/work/projects/P3D_Spike`（内置管线·参照工程）；**3D 工程落位=`subsidiaries/gaming/FluxVerse/City3D`（URP 原生·CEO 定谳）**。
 
 ## 〇 专家技能分工表（四专家+本总控·每席带后台智能体派工模板）
 
@@ -29,8 +29,8 @@ description: 硅基生命城市（FluxVerse/City3D）lowpoly 3D 美术线常备�
 
 ## 二 装配 SOP（数据驱动律）
 
-0. **开工三查闸**（资产利用律 §一·正典=`docs/lowpoly3d-asset-law.md`）：查件（`City3D-staging/polygon48-item-catalog.tsv` 件名账）→查例（各专家技能判例节）→查用（`City3D-staging/asset-usage-ledger.md` 用量账）——三查不过禁动工：库里有=禁自制/禁生成，量过=禁重量，踩过=禁再踩。
-1. 版式数据源=`Tools/city/td-organic-data.txt`（路网/水系/桥/广场/树点位·与 2D 遗产同源）——3D 摆放脚本读同一数据，禁凭手感摆放；**1 格=8–16m（以 AD-022 路面件实测宽定标·Phase 0 锁定）**。
+0. **开工三查闸**（资产利用律 §一·正典=`subsidiaries/cph4/docs/lowpoly3d-asset-law.md`）：查件（`City3D-staging/polygon48-item-catalog.tsv` 件名账）→查例（各专家技能判例节）→查用（`City3D-staging/asset-usage-ledger.md` 用量账）——三查不过禁动工：库里有=禁自制/禁生成，量过=禁重量，踩过=禁再踩。
+1. 版式数据源=`subsidiaries/cph4/tools/city/td-organic-data.txt`（路网/水系/桥/广场/树点位·与 2D 遗产同源）——3D 摆放脚本读同一数据，禁凭手感摆放；**1 格=8–16m（以 AD-022 路面件实测宽定标·Phase 0 锁定）**。
 2. 城市结构锚（512×512m 初始城）：脑塔=原点·脑环 r≈40m·三城中心 r≈180m 120° 扇形·外环感知网 r≈240m；16×16 chunk（32m）。
 3. 起步组合=AD-048 白盒底座→AD-022 城市街区→AD-015 植被地形→AD-042 人物→AD-010 粒子→AD-039 图标；按区扩表见方案 §四映射表。
 4. 路网几何律：**8m 网格正交为骨**（Synty 路件=固定宽 90° 正交模块·SM_Env_Road_01/02/03/Arrow/Bare/Crossing/Lines/Median 实测在库）；曲线=短直段折线逼近（每 8m 转角 ≤15°）；立交/异形=Phase 2 RoadArchitect 评估。
@@ -62,7 +62,7 @@ description: 硅基生命城市（FluxVerse/City3D）lowpoly 3D 美术线常备�
 - **云端生成径永久停用**：3D 资源全族（generate_3d_model/generate_motion/tripo 族/decimate/天空盒生成中 3D 件等）一律禁；AI 生成件=冻结档案仅对照。**真缺口=缺口清单呈报 CEO**（CEO 填充资源库=唯一供给通道）——禁自行云端生成/外部采购。
 - **调用律**：选件一律 AD-NNN Prefab 实锚（v1 判例：抽 Model 无材质指配=假阴性品红）+运行时 Measure 实测分档（bounds 体高/占地判据）+确定性 seed；`CityAssembler.cs`=范式件（EnvPf/ScifiBldPf/SpacePropPf 常量实锚+FitLong 长轴归一）。
 - **标记律**：选件清单留痕=建批 report（`City3D-staging/assemble-report.md` 等·原始日志层）+收工登记 `City3D-staging/asset-usage-ledger.md`（跨城用量账·策展视图）；新增资源入 48 包索引（`MiniGame/_共享与总控/俯视角3D资产_POLYGON48包全景梳理.md`）；引用面全场景 AD-NNN 引用制（禁裸包名）。
-- **资产利用律**（CEO 令 09-29 追加「最大化利用好·不要重复干」·正典=`docs/lowpoly3d-asset-law.md` V1.0）：调用最大化+生产零重复——开工三查闸（件名账/判例/用量账）+收工三登记（用量账/判例/索引）+demo 按需开采+一次生产终身复用；两城利用率实况与未用高价值面=`City3D-staging/asset-usage-ledger.md`（AD-022 Apartment 模块套件 23 件/店面 16 件/AD-020 全矿=下批扩容查账即得）。
+- **资产利用律**（CEO 令 09-29 追加「最大化利用好·不要重复干」·正典=`subsidiaries/cph4/docs/lowpoly3d-asset-law.md` V1.0）：调用最大化+生产零重复——开工三查闸（件名账/判例/用量账）+收工三登记（用量账/判例/索引）+demo 按需开采+一次生产终身复用；两城利用率实况与未用高价值面=`City3D-staging/asset-usage-ledger.md`（AD-022 Apartment 模块套件 23 件/店面 16 件/AD-020 全矿=下批扩容查账即得）。
 - CC0 在库件（Kaykit 161 动画/Kenney/Quaternius）=库内资产可用；新 CC0 引入须先呈报（缺口判定→CEO 裁·非自行抓取）。
 
 ## 六 判据门禁（U288 五闸同构·2026-09-28 接入集团审查体系）

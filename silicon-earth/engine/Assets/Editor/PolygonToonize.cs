@@ -16,7 +16,7 @@ public static class PolygonToonize
     const string RefRoot = "Assets/_Reference/POLYGON";
     const string OutRoot = "Assets/Art/PolygonToon";
     const string ScenePath = "Assets/Scenes/PolygonToonShowcase.unity";
-    const string ShotPath = @"D:\FluxGroup\media\StylizedTerrain\_polygon_toon_showcase.png";
+    const string ShotPath = @"D:\FluxGroup\subsidiaries\media\StylizedTerrain\_polygon_toon_showcase.png";
 
     // 全8包现役候选: AD-022试点已验证, 铺开到剩余7包
     static readonly string[] Pkgs = { "AD-022","AD-021","AD-015","AD-042","AD-039","AD-010","AD-048","AD-001" };

@@ -28,3 +28,6 @@ Assets/StylizedWater2/
 Assets/ThirdParty/
 Assets/_Reference/
 Assets/_Archive/
+
+# 运行时快照（m-f2-service 导出；构建时拷到 exe 同级，工程根这份只给编辑器与取证用）
+/region-view.json

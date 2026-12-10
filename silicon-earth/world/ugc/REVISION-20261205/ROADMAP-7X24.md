@@ -34,9 +34,9 @@ Net change: **NOT ASSESSED** — 基线 P0–P5 可读，但同一分母下的�
 
 | 增项 | 来源 | 时间 | 是否必要 | 量级 | 判据 |
 |---|---|---|---|---|---|
-| D18–D21 参数源 / 单位表 / 两份样板 / `art_world_check.py` / `asset-check` 33 项 | D18–D21，D22 降级为「可验件底座」 | 2026-12-04 | 是（P2 落位前置） | Tools/asset_index.py | 16/16 PASS、33/33 PASS、digest `db601ffa…` 已记录 |
-| R0 判据可信 + R1–R4 机位/默认值/基线修复 | PANEL-VERDICT §六 | 2026-12-05 | 是（零假绿前置） | Tools/asset_index.py | `verify-pin` rc=0、`judge unit` PASS/pinOk=true/62 组、变异判据被 BLOCK |
-| L4 `UgcPackageLoader.cs` / `PlacementComposer.cs` / `SiliconCameraRig.cs` 接口骨架 | 当前工作树 | 2026-12-05 23:55 起 | 是（T 门必需） | Tools/asset_index.py | **未提交**；文件头自述「interfaces only, NOT compiled/verified」；C# 版本 API NOT ASSESSED |
+| D18–D21 参数源 / 单位表 / 两份样板 / `art_world_check.py` / `asset-check` 33 项 | D18–D21，D22 降级为「可验件底座」 | 2026-12-04 | 是（P2 落位前置） | subsidiaries/cph4/tools/asset_index.py | 16/16 PASS、33/33 PASS、digest `db601ffa…` 已记录 |
+| R0 判据可信 + R1–R4 机位/默认值/基线修复 | PANEL-VERDICT §六 | 2026-12-05 | 是（零假绿前置） | subsidiaries/cph4/tools/asset_index.py | `verify-pin` rc=0、`judge unit` PASS/pinOk=true/62 组、变异判据被 BLOCK |
+| L4 `UgcPackageLoader.cs` / `PlacementComposer.cs` / `SiliconCameraRig.cs` 接口骨架 | 当前工作树 | 2026-12-05 23:55 起 | 是（T 门必需） | subsidiaries/cph4/tools/asset_index.py | **未提交**；文件头自述「interfaces only, NOT compiled/verified」；C# 版本 API NOT ASSESSED |
 | 三条美术管线试验（HY3D 报价 / Blender PBR / ComfyUI 通道链） | STATUS §三条美术管线实测 | 2026-12-05 | 否（候选，不是 M1） | S–M | 均未过 G3/G4；HY3D >500 积分闸未确认 |
 | `GOVERNANCE-7X24-v1.md` 常设制度 | CEO 授权 | 2026-12-05 | 是（流程，不是产品范围） | S | 心跳/同步/日审/周省/停线已落文 |
 
@@ -126,7 +126,7 @@ Net change: **NOT ASSESSED** — 基线 P0–P5 可读，但同一分母下的�
 | 2 | **L2 权威世界恢复** | 跨机/备份恢复证明；`cli.py merge → engine.py → settle.py → region_view.py` 原序重建；`world_ops.py validate` rc=0 | 备份来源/时间/hash 记录、`events.jsonl` 天数连续性（历史约 day 685）、校验输出 | **BLOCK**：本机零备份；禁止造 day1 |
 | 3 | **P0 契约冻结** | `node tools/pkg-check.mjs examples/pkg/* --json` → 2/2 pass；`node test/run-all.mjs` 全绿；≥40 断言 | 三份 schema（已在盘）、`pkg-check.mjs`、`examples/pkg/memorial-ornament@1.0.0`、`low-power-tool@1.0.0`、digest 清单 | 校验器/样例/单测缺失 |
 | 4 | **P1 世界最小核** | `node tools/world-run.mjs --days 30 --seed 7` 两次逐字节相同；`grep -c offline events.jsonl ≥1` | 两次输出 sha256 相等记录、`events.jsonl`、`residents.json`、`works.json`、`reason.chain` 引用真实 worldId/需求 id | 未实现 |
-| 5 | **P2 引擎装载（T 门）** | 相机 55/25/ortho13/dist44/PPU96；`UgcPackageLoader`/`PlacementComposer` 编译；`loaded=2, fallback=0` | `docs/engine-reference/unity/VERSION.md`、版本钉证明、batchmode 编译日志、`LOADED-packages.png` 实机截图 | 仅**未提交接口骨架**，自述未编译；A4 ortho8/PPU32、FS 60°/PPU192 |
+| 5 | **P2 引擎装载（T 门）** | 相机 55/25/ortho13/dist44/PPU96；`UgcPackageLoader`/`PlacementComposer` 编译；`loaded=2, fallback=0` | `subsidiaries/cph4/docs/engine-reference/unity/VERSION.md`、版本钉证明、batchmode 编译日志、`LOADED-packages.png` 实机截图 | 仅**未提交接口骨架**，自述未编译；A4 ortho8/PPU32、FS 60°/PPU192 |
 | 6 | **P3 三进三出** | `node tools/session.mjs --script scripts/three-visits.json`；A5/A6/A7/A10 全绿 | `receipts/accept-first-street.json`、`events.jsonl` 摘录、`plan.json{who,next,why}` 派生证据（非手填） | 缺 `session.mjs` 与回执目录 |
 | 7 | **P4 Windows 包** | `build/win64/FluxStreet.exe --selftest` rc=0；`workshop.enabled=false`；`strings` 网络端点 0 命中 | exe、`meta.json.saveCount=1`、包内 `packages/` ≥2 件、构建日志 | `build/win64/` 不存在 |
 | 8 | **A1–A10 全链验收** | 一个动作三处留痕（事件流 / 某人记忆 / 区域数值）；居民自主处置 + `reason.chain`；`work.demanded→trialed→feedback` + 带 reason 的 `work.refused`；采用锁版 + 证据 digest | 完整回执 JSON + 事件摘录 + 三处留痕对照表 + 拒绝样本 + `adoption` 锁版记录 | 零回执 |

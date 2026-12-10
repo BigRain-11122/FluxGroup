@@ -16,7 +16,7 @@ public static class SiToonPolygonProof
     const string TAG = "SI-POLY-PROOF";
     const string OUT = "Assets/SiliconToon/Showcase/Polygon";
 
-    // 路径来自 Tools/silicon-toon-scene-audit.md §6，已逐一核实存在。
+    // 路径来自 subsidiaries/cph4/tools/silicon-toon-scene-audit.md §6，已逐一核实存在。
     static readonly string[] GROUND = {
         "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab",
         "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_Flat_01.prefab",

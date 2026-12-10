@@ -1,0 +1,47 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv0001-handover\\v6-fix\\KF1_fire_wake_real_sharp.mp4",
+ "probe": {
+  "dur": 5.208008,
+  "size": 10327109,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 12.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 5.167,
+   "target": 5.208,
+   "n": 62,
+   "yavg": 17.89,
+   "yavg_min": 12.07,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 6,
+   "dup_ratio": 0.246,
+   "motion": 2.15,
+   "sharp": 51.03,
+   "rb": 27.54,
+   "cx": 0.251,
+   "cy": 0.43,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [
+    "DUP 25%"
+   ],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 5.208
+  }
+ ]
+}

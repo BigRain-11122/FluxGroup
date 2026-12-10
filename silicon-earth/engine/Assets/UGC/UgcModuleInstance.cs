@@ -7,6 +7,7 @@ namespace SiliconEarth.Ugc
     public sealed class UgcModuleInstance : MonoBehaviour
     {
         public string moduleId;
+        public float baseY;
         public int yaw;
         public int scaleStep;
 

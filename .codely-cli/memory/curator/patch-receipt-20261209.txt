@@ -92,28 +92,28 @@ APPLY=False  NOW=2026-12-09 11:19
        | - [2026-12-05 00:26:39] 2026-12-04 登录页（图2 四层版·最新）：正身 `Assets/_Project/UIKit/LoginScreen.cs`，L0_Illustration /  ...[900]
  [重写·L9]
   REPL - [2026-12-04 00:30:30] [2026-12-0 PV 正本 v2→v3 + 额度口径勘正 + 夜班死机制
-       - - [2026-12-04 00:30:30] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）：工程根=D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_
-       + - [2026-12-04 00:30:30] [2026-12-04 立·2026-12-09 勘正] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）：工程根=D:\FluxGroup\gaming\
+       - - [2026-12-04 00:30:30] [2026-12-04] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）：工程根=D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_
+       + - [2026-12-04 00:30:30] [2026-12-04 立·2026-12-09 勘正] 吸嘟嘟 PV 线接管指针（覆盖 12-03 17:5x 旧条目）：工程根=D:\FluxGroup\subsidiaries\gaming\
  [改·L12]
   SUB  - [2026-12-03 17:55:02]            失效 topic 指针标注
        - 项目全景底稿=同目录 mem-20261130-xidudu-car.md（三版本拓扑/玩法/车机铁律/首屏坑/归档事故处置法）
        + 项目全景底稿=同目录 mem-20261130-xidudu-car.md（三版本拓扑/玩法/车机铁律/首屏坑/归档事故处置法）**——2026-12-09 实测该文件已不在 topics（97 份清
  [改·modules 现址 engine/SiliconEarth/modules]
   SUB  - [2026-12-03 20:23:31]            L90 modules 前缀
-       - silicon-earth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md
-       + silicon-earth/engine/SiliconEarth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md
+       - silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md
+       + silicon-earth/engine/SiliconEarth/modules/m-p1-resident/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md
   SUB  - [2026-12-03 22:46:09]            L92 engine_base_check 前缀
-       - python modules/m-a4-engine/docs/engine_base_check.py
-       + python engine/SiliconEarth/modules/m-a4-engine/docs/engine_base_check.py
+       - python modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py
+       + python engine/SiliconEarth/modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py
   SUB  - [2026-12-03 22:46:09]            L92 verify_region_view 前缀
-       - `modules/m-a4-engine/docs/verify_region_view.py`
-       + `engine/SiliconEarth/modules/m-a4-engine/docs/verify_region_view.py`
+       - `modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py`
+       + `engine/SiliconEarth/modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py`
   SUB  - [2026-12-03 23:10:10]            L95 AGENT-ARCHITECTURE 前缀
-       - silicon-earth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md
-       + silicon-earth/engine/SiliconEarth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md
+       - silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md
+       + silicon-earth/engine/SiliconEarth/modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md
   SUB  - [2026-12-03 23:19:55]            L96 AGENT-ARCHITECTURE 前缀
-       - `modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`
-       + `engine/SiliconEarth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`
+       - `modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`
+       + `engine/SiliconEarth/modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`
   SUB  - [2026-12-03 23:53:51]            L99 behavior 前缀
        - `modules/m-p1-resident/data/behavior/agent-<day>.json`
        + `engine/SiliconEarth/modules/m-p1-resident/data/behavior/agent-<day>.json`
@@ -153,14 +153,14 @@ APPLY=False  NOW=2026-12-09 11:19
        + 本地商业资产（**2026-12-09 实测现行位置**）：Stylized Water 2 v1.7.1→Assets/ThirdParty/Water/StylizedWater2（491 文件、
  [改·错盘符 G: 与额度口径]
   SUB  - [2026-12-08 19:13:53]            L217 错盘符 G: 修正
-       - 在 G:\Tools\pv\build\02_clip\v10
-       + 在 Tools\pv\build\02_clip\v10（工程根下）
+       - 在 G:\subsidiaries\cph4\tools\pv\build\02_clip\v10
+       + 在 subsidiaries\cph4\tools\pv\build\02_clip\v10（工程根下）
   SUB  - [2026-12-08 19:13:53]            L217 额度口径勘正
        - **平台每日积分硬限 80,000 晚间撞满（TaskLimitExceeded，零点重置）**
        + **平台额度=账户级 80,000 积分/滚动 24h（晚间撞满 TaskLimitExceeded，次日 00:05 实测仍未恢复，非零点重置）**
   SUB  - [2026-12-09 00:19:21]            L228 错盘符 G\ 修正
-       - 回执=G\Tools\pv\storyboard\V10-RECEIPT-20261209.md
-       + 回执=D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\V10-RECEIPT-2026120
+       - 回执=G\subsidiaries\cph4\tools\pv\storyboard\V10-RECEIPT-20261209.md
+       + 回执=D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\V10-RECEIPT-2026120
  [改·委员会证据路径]
   SUB  - [2026-12-04 00:31:02]            L301 证据路径失效
        - 报告与决议在 D:\FluxGroup\build\qa\glass\committee\。
@@ -185,11 +185,11 @@ APPLY=False  NOW=2026-12-09 11:19
        + engine\Assets\_Reference\MK-Toon\MKToon\Shader\Lib\
  [改·失效 fleet 指针]
   SUB  - [2026-11-07 00:26:02]            L48 人读件指针
-       - cph4/fleet/AUTOMATION-MAX-v1.md
-       + cph4/fleet/AUTONOMY-SYSTEM-v1.md（**AUTOMATION-MAX-v1.md 2026-12-09 实测已不在盘**）
+       - subsidiaries/cph4/fleet/AUTOMATION-MAX-v1.md
+       + subsidiaries/cph4/fleet/AUTONOMY-SYSTEM-v1.md（**AUTOMATION-MAX-v1.md 2026-12-09 实测已不在盘**）
   SUB  - [2026-11-07 00:26:02]            L48 一屏看板指针
        - CEO-DEMAND-BOARD.md
-       + cph4/fleet/INDEX.md（**CEO-DEMAND-BOARD.md 2026-12-09 实测已不在盘**）
+       + subsidiaries/cph4/fleet/INDEX.md（**CEO-DEMAND-BOARD.md 2026-12-09 实测已不在盘**）
  [改·主题索引块 70 行 → 2 行指针]
   索引块行数=70（L59..L128）
   REPL 索引块 70 行 -> 2 行
@@ -199,13 +199,13 @@ APPLY=False  NOW=2026-12-09 11:19
 === 后检 ===
   dry-run 模式：文件未改动，后检跳过（--apply 时执行）
   残留裸 `modules/`（未带 engine/SiliconEarth 前缀）:
-    ... 23:31] [2026-12-03] 硅基世界·居民本地模型生成已交本机模型接手：准则=`silicon-earth/modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md`（结构与数字 ...
+    ... 23:31] [2026-12-03] 硅基世界·居民本地模型生成已交本机模型接手：准则=`silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md`（结构与数字 ...
     ... engine/`**（独立单元，团结 2022.3.62t19 / 1.11.2；D16 接替 D12 的 t17，旧 modules/m-a4-engine/project 已退役）。机制（D17）：`engine/OWNERS.json ...
     ... /engine/`**（团结 2022.3.62t19 / 1.11.2；D16 立基、**D17** 独立为单元——`modules/m-a4-engine/project-t19` 与旧 t17 均已退役，另一会话 22:35 完成）。 ...
-    ... NGINE-BASE-v1.md`（六公理→做法/禁区、九势力画面读法、三次跃迁要留的口子）；地基体检 `python modules/m-a4-engine/docs/engine_base_check.py`（10 项全过）；构建 `F ...
-    ... d.BuildWindows`→`engine/Build/Windows/SiliconEarth.exe`，验收 `modules/m-a4-engine/docs/verify_region_view.py`。排查判例：工程"消失"先 ...
-    ... 定性认知核心覆盖全员（可复算/可解释/不许全知），模型只在居民"上台"时做表达。架构正身=`silicon-earth/modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`（八面：身份驱力 ...
-    ... 任互惠/群体影响）、B32（表达语料库/对话意图/上台预算）、B33（反思/习惯）、B34（第三波生成器）；架构正身 `modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`。注意：agen ...
+    ... NGINE-BASE-v1.md`（六公理→做法/禁区、九势力画面读法、三次跃迁要留的口子）；地基体检 `python modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py`（10 项全过）；构建 `F ...
+    ... d.BuildWindows`→`engine/Build/Windows/SiliconEarth.exe`，验收 `modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py`。排查判例：工程"消失"先 ...
+    ... 定性认知核心覆盖全员（可复算/可解释/不许全知），模型只在居民"上台"时做表达。架构正身=`silicon-earth/modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`（八面：身份驱力 ...
+    ... 任互惠/群体影响）、B32（表达语料库/对话意图/上台预算）、B33（反思/习惯）、B34（第三波生成器）；架构正身 `modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`。注意：agen ...
     ... T21 消费者，提交 fa0115095）：`tools/advance.py` 先用认知核心出全体居民当日意图清单 `modules/m-p1-resident/data/behavior/agent-<day>.json`（幂等、不写世 ...
     ... 没事可做"**）；多人可扩=一个权威多个玩家（身份契约→权威即服务动作排队→按玩家分配机会/反破坏，B37）。已落地 `modules/m-p1-resident/src/cognition/opportunities.py`：四层来源（居 ...
     ... -ALIGNMENT-v1`（已对齐 12m/384px/PPU32/Pivot 左下）把 19 件 tile 落到 `modules/m-a1-tile/data/voxel/tile12m/`，m-a1-tile 五项机检通过；③`to ...
@@ -215,5 +215,5 @@ APPLY=False  NOW=2026-12-09 11:19
     ... DBOOK，写自己模块会被 claim→deliver 判"零工作量"；新模块登记时先自检 `writes` 是否含 `modules/<id>/`，否则交付必假红。另：新工作树默认没有 gitignored 的运行时数据（people/e ...
     共 14 处
   残留 G 盘符:
-    ... 旧版＋片名；文件在 C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10\；回执=G\Tools\pv\storyboard\V10-RECEIPT-20261209.md。**平台额度是账户级 80, ...
+    ... 旧版＋片名；文件在 C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10\；回执=G\subsidiaries\cph4\tools\pv\storyboard\V10-RECEIPT-20261209.md。**平台额度是账户级 80, ...
     共 1 处

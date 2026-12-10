@@ -174,5 +174,5 @@
 
 - 团结安装：`C:\Program Files\Tuanjie\Hub\Editor\2022.3.62t15`
 - streamer-system：`...\BuiltInPackages\cn.tuanjie.streamer-system\`（含 `Editor\Baking\`、`Editor\HLOD\`）
-- 微信模块：`...\PlaybackEngines\WeixinMiniGameSupport\`（Bee/BuildTools/Documentation）
+- 微信模块：`...\PlaybackEngines\WeixinMiniGameSupport\`（Bee/Buildsubsidiaries/cph4/tools/Documentation）
 - URP：`...\BuiltInPackages\com.unity.render-pipelines.universal\package.json` → v14.2.0-t1

@@ -28,4 +28,4 @@
 - 产物 B（不作验收）：`D:\FluxGroup\silicon-earth\engine\Assets\SiliconToon\Showcase\Slices\slice_B.png`
 - 产物 C（不作验收）：`D:\FluxGroup\silicon-earth\engine\Assets\SiliconToon\Showcase\Slices\slice_C.png`
 - 客观验证器（临时）：`C:\Users\sjs20\.codely-cli\tmp\verify_slice_png.py`
-- 本报告：`D:\FluxGroup\silicon-earth\engine\Tools\closure-reports\night-20261209-slice\SUMMARY.md`
+- 本报告：`D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\closure-reports\night-20261209-slice\SUMMARY.md`

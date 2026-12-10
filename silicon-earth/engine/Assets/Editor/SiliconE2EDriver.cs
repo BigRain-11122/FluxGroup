@@ -1,5 +1,5 @@
 // 硅基世界端到端闭环驱动（2026-12-08）。
-// 菜单 Tools/Closure/Run E2E x3：连续进入 Play 3 次，每次由 SiliconE2EProbe 输出 runtime-e2e-runN.json。
+// 菜单 subsidiaries/cph4/tools/Closure/Run E2E x3：连续进入 Play 3 次，每次由 SiliconE2EProbe 输出 runtime-e2e-runN.json。
 // 任一次 FAIL 自动从 0 重计。静态检查不再冒充闭环。
 using System.IO;
 using UnityEditor;
@@ -10,10 +10,10 @@ namespace SiliconEarth.EditorTools
     public static class SiliconE2EDriver
     {
         private const string ScenePath = "Assets/Scenes/SiliconEarth_Main.unity";
-        private const string ReportDir = "Tools/closure-reports";
+        private const string ReportDir = "subsidiaries/cph4/tools/closure-reports";
         private const string StreakKey = "SiliconE2E.Streak";
 
-        [MenuItem("Tools/Closure/Run E2E x3")]
+        [MenuItem("subsidiaries/cph4/tools/Closure/Run E2E x3")]
         public static void RunThree()
         {
             if (!File.Exists(Path.Combine(Directory.GetCurrentDirectory(), ScenePath)))
@@ -28,7 +28,7 @@ namespace SiliconEarth.EditorTools
             Debug.Log("[SI-E2E-DRIVER] Started. Probe will run on scene load; repeat Play 3 times.");
         }
 
-        [MenuItem("Tools/Closure/Evaluate E2E Streak")]
+        [MenuItem("subsidiaries/cph4/tools/Closure/Evaluate E2E Streak")]
         public static void Evaluate()
         {
             string root = Directory.GetCurrentDirectory();

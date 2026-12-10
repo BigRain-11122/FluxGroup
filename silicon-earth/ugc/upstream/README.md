@@ -21,8 +21,8 @@
 | 目录/文件 | 来源 | 是什么 | 为什么放这 |
 |---|---|---|---|
 | `BRANCH-README.md` | 分支根 `README.md` | 上游自己写的世界建造说明 | 他们的导航，不是我们的；留档备查 |
-| `world-docs/`（6 篇） | `world/*.md` | 北极星、世界模型、宏大架构 v2、UGC 世界建造计划、2D 转型、参考研究、正典更新顺序 | 世界层文档与我们 `DESIGN/` 是两套正典，**不并入**，只作对照 |
-| `research-silicon-city/`（20 篇） | `research/silicon-city/` | 体素美术管线、Tuanjie 锁定视角、VFX 规格、各席技能快照 | 调研参考（其中部分技能与我们 `cph4/skills/` 同源） |
+| `world-subsidiaries/cph4/docs/`（6 篇） | `world/*.md` | 北极星、世界模型、宏大架构 v2、UGC 世界建造计划、2D 转型、参考研究、正典更新顺序 | 世界层文档与我们 `DESIGN/` 是两套正典，**不并入**，只作对照 |
+| `research-silicon-city/`（20 篇） | `research/silicon-city/` | 体素美术管线、Tuanjie 锁定视角、VFX 规格、各席技能快照 | 调研参考（其中部分技能与我们 `subsidiaries/cph4/skills/` 同源） |
 | `world-public/city-plots.json` | `world-public/` | 地块公开数据样本（他们的城区划分） | 我们的九区在 `m-w1-regions`，这个只作格式样本 |
 
 ## 三 读这些东西的规矩

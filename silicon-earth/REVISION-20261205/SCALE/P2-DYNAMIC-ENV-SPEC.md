@@ -14,7 +14,7 @@
 
 | 编号 | 件 | 关键事实 |
 |---|---|---|
-| E1 | `FluxGroup/cph4/skills/city-3d-lighting/SKILL.md` | 真实时钟驱动；**禁全城烘焙 GI**（与动态太阳冲突）；只烘 AO / 动态体接 Probes；`colorTemperature` 需开 `useColorTemperature`；WebGL 每物体 9 灯硬帽、每相机按 16 保守；雾距必须本机位标定，禁抄官方值；bloom 默认 Threshold 0.9、Intensity 0 须显式开、Scatter 0.7 |
+| E1 | `FluxGroup/subsidiaries/cph4/skills/city-3d-lighting/SKILL.md` | 真实时钟驱动；**禁全城烘焙 GI**（与动态太阳冲突）；只烘 AO / 动态体接 Probes；`colorTemperature` 需开 `useColorTemperature`；WebGL 每物体 9 灯硬帽、每相机按 16 保守；雾距必须本机位标定，禁抄官方值；bloom 默认 Threshold 0.9、Intensity 0 须显式开、Scatter 0.7 |
 | E2 | `silicon-earth/world/ugc/tuanjie/FluxStreet/Assets/Flux/Scripts/FluxTimeOfDay.cs` | 仅 `Dawn/Dusk/Night` 三预设；一个预设同时写 Light2D、`Flux/SpriteRelight` 的 `_SunDir/_SunColor/_AmbientColor/_EmissiveColor`、`Flux/ShadowProjector` 的 `_SunAzimuth/_SunElevation/_ShadowLength/_ShadowColor.a`、Volume 的 ColorAdjustments/Bloom/Vignette；`SunDirection(az,el) = (sin az·cos el, sin el, cos az·cos el)`，az 0=北(+Z)/90=东(+X)/180=南(−Z)/270=西(−X) |
 | E3 | 同目录 `Shaders/FluxShadowProjector.shader` | mask A 通道沿太阳方向斜切贴地；`LightMode=Universal2D`、`Transparent`、`ZWrite Off`；参数 `_BaseY/_SpriteSize/_Squash/_Softness/_FadeWithHeight/_ShadowLength`；**顶点里写死 `z × cos(60°)=0.866`** |
 | E4 | 同目录 `Shaders/FluxSpriteRelight.shader` | 三个 pass（Universal2D / NormalsRendering / UniversalForward）；法线 RG 重建、AO 乘色、emissive 在光照后加色；太阳项 = ambient + sunColor×NdotL |

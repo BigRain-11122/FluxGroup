@@ -1,6 +1,6 @@
 # 动物都市方法改造硅基世界：配色 / 场景 / 道具 / 灯光全表 v1
 
-> 日期：2026-12-06 · 性质：按用户令将 `RESEARCH-ANIREPO-REPO-Tools/BTools\BM-B-PERF-MAX.cmd-B-PERF-Tools\BM-B-PERF-MAX.cmdAX.cmdAP.mdAP.mdAL-CITY-ANIREPO-REPO-Tools/BTools\BM-B-PERF-MAX.cmd-B-PERF-Tools\BM-B-PERF-MAX.cmdAX.cmdAP.mdAP.mdATION-*` 的可迁移规则落到硅基世界具体美术元素。
+> 日期：2026-12-06 · 性质：按用户令将 `RESEARCH-ANIREPO-REPO-subsidiaries/cph4/tools/Bsubsidiaries\cph4\tools\BM-B-PERF-MAX.cmd-B-PERF-subsidiaries\cph4\tools\BM-B-PERF-MAX.cmdAX.cmdAP.mdAP.mdAL-CITY-ANIREPO-REPO-subsidiaries/cph4/tools/Bsubsidiaries\cph4\tools\BM-B-PERF-MAX.cmd-B-PERF-subsidiaries\cph4\tools\BM-B-PERF-MAX.cmdAX.cmdAP.mdAP.mdATION-*` 的可迁移规则落到硅基世界具体美术元素。
 > 边界：只迁移机制，不照搬角色、地名、配色、气候墙、微缩围栏、具体镜头语言或任何 IP 专属设定。
 > 本件不改正典；所有 [INFERRED] 需 CEO 裁决后才可升格。硬约束来自 `art-world-v1.json`、`style.json`、`COLOR-DIRECTION-v2.md`、`CANON-AUDIT-v1.md`。
 

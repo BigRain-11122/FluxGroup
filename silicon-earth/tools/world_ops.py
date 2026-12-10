@@ -154,7 +154,7 @@ MODULES = [
      "可运行团结工程 + Windows 包", "building",
      "先建空工程并定死相机与像素完美参数",
      ["modules/m-a4-engine/project/Assets/", "modules/m-a4-engine/project/ProjectSettings/",
-      "modules/m-a4-engine/docs/"],
+      "modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/"],
      ["modules/m-a1-tile/data/", "modules/m-w1-regions/data/regions.json"]),
 
     ("m-a2-bake", "3D→2D 烘焙管线", "表现",

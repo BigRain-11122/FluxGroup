@@ -5,8 +5,8 @@
 已打通 `--mode local` 的确定性通道链，绕开 ComfyUI 队列挂住的问题。
 
 - 工具：`K:\Fluxgroup\FluxGroup\world\ugc\tools\silicon_channels.py`（v2.0.0，agent 在失败前已落盘）
-- 输入：`media\silicon-art\r1\bld-repair-01-p55-x96-s42-q192.png`（1152² RGBA，190 色，sha256 `d32a8a33…`）
-- 命令：`python tools\silicon_channels.py --image <图> --out-dir media\silicon-art\r1 --mode local`
+- 输入：`subsidiaries\media\silicon-art\r1\bld-repair-01-p55-x96-s42-q192.png`（1152² RGBA，190 色，sha256 `d32a8a33…`）
+- 命令：`python tools\silicon_channels.py --image <图> --out-dir subsidiaries\media\silicon-art\r1 --mode local`
 - 输出（同目录）：
   - `*.mask.png` 28,055 B（L）
   - `*.depth.png` 303,791 B（L）

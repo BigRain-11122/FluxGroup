@@ -19,7 +19,7 @@ DESK = HOME / "Desktop"
 BASES = [
     ("ROOT", ROOT),
     ("GIM", GIM),
-    ("GIM/Tools/pv", GIM / "Tools" / "pv"),
+    ("GIM/subsidiaries/cph4/tools/pv", GIM / "Tools" / "pv"),
     ("ENG", ENG),
     ("MEMTOP", MEMTOP),
     ("HOME", HOME),

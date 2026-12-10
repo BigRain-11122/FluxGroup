@@ -128,6 +128,83 @@ Shader "SiliconToon/Foliage"
             }
             ENDHLSL
         }
+
+        // 深度/阴影 pass：植被此前只有 ForwardLit，导致**完全不投影**、也不进深度
+        // （软粒子、SSAO、雨湿、水面深度泡沫全部拿不到草树）。补两个最小 pass。
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On ZTest LEqual ColorMask 0
+            HLSLPROGRAM
+            #pragma target 2.5
+            #pragma vertex ShadowVert
+            #pragma fragment ShadowFrag
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+                half4 _BaseColor;
+                float _WindStrength; float _WindFrequency; float _WindHeightBias;
+                float _InteractRadius; float _InteractStrength;
+                half _SiBands; half _SiBandSoftness;
+                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
+            CBUFFER_END
+            float3 _LightDirection; float3 _LightPosition;
+            struct A { float4 posOS : POSITION; float3 normalOS : NORMAL; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 posCS : SV_POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            V ShadowVert(A input)
+            {
+                V o = (V)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, o);
+                float3 p = TransformObjectToWorld(input.posOS.xyz);
+                float3 n = TransformObjectToWorldNormal(input.normalOS);
+                float4 c = TransformWorldToHClip(ApplyShadowBias(p, n, _LightDirection));
+                #if UNITY_REVERSED_Z
+                    c.z = min(c.z, UNITY_NEAR_CLIP_VALUE);
+                #else
+                    c.z = max(c.z, UNITY_NEAR_CLIP_VALUE);
+                #endif
+                o.posCS = c;
+                return o;
+            }
+            half4 ShadowFrag(V i) : SV_Target { return 0; }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On ColorMask 0 Cull Off
+            HLSLPROGRAM
+            #pragma target 2.5
+            #pragma vertex DepthVert
+            #pragma fragment DepthFrag
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+                half4 _BaseColor;
+                float _WindStrength; float _WindFrequency; float _WindHeightBias;
+                float _InteractRadius; float _InteractStrength;
+                half _SiBands; half _SiBandSoftness;
+                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
+            CBUFFER_END
+            struct A { float4 posOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 posCS : SV_POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            V DepthVert(A input)
+            {
+                V o = (V)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, o);
+                o.posCS = TransformObjectToHClip(input.posOS.xyz);
+                return o;
+            }
+            half4 DepthFrag(V i) : SV_Target { return 0; }
+            ENDHLSL
+        }
     }
     FallBack "Universal Render Pipeline/Unlit"
 }

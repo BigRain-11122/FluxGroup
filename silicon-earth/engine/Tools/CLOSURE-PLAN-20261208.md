@@ -25,7 +25,7 @@
 ### Phase 0 · 编译与导入
 - 静态：Roslyn `/nostdlib` 语法检查无 CS1xxx；关键配置值回读正确；关键 shader 修改存在。
 - 编辑器：`MonoScript.GetClass()!=null`（编译成功）；`ShaderUtil.ShaderHasError=false` 真验；Editor.log 无 error CS。
-- 回执：`Tools/closure-reports/phase0-static.json`、`phase0-editor.json`。
+- 回执：`subsidiaries/cph4/tools/closure-reports/phase0-static.json`、`phase0-editor.json`。
 
 ### Phase 1 · 24h/状态机
 - 无头探针 `[SIWEATHER-PROBE] PASS=11 FAIL=0 VERDICT=PASS`。
@@ -46,13 +46,13 @@
 - 场景有天气宿主 + 水面材质；进 Play 后 `_SW_*` 全局非 0；退出再进无重复挂载。
 
 ### Phase 5/6 · 性能与发行
-- 性能：每档 3 次取中位，写回 `docs/STEAM-STORE-CONFIG.md`。
+- 性能：每档 3 次取中位，写回 `subsidiaries/cph4/docs/STEAM-STORE-CONFIG.md`。
 - 发行：3 次干净安装均成功，成就/云存档无丢失。
 
 ## 3. 当前进度
 
-- Phase 0 静态：**已闭环**（3/3 PASS，回执 `Tools/closure-reports/phase0-static.json`）。
-- Phase 0 编辑器：待在团结内执行 `Tools/Closure/Run Phase 0`（连续 3 次）；脚本 `Assets/Editor/SiliconClosureRunner.cs` 已写好，会自动累计连续次数并写回执。
+- Phase 0 静态：**已闭环**（3/3 PASS，回执 `subsidiaries/cph4/tools/closure-reports/phase0-static.json`）。
+- Phase 0 编辑器：待在团结内执行 `subsidiaries/cph4/tools/Closure/Run Phase 0`（连续 3 次）；脚本 `Assets/Editor/SiliconClosureRunner.cs` 已写好，会自动累计连续次数并写回执。
 - Phase 1–6：未开始。
 
 ## 4. 回执格式

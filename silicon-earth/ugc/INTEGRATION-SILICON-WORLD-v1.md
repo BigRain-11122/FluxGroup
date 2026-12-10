@@ -9,7 +9,7 @@
 
 | # | 接缝 | 我们的产物 | 世界的消费方 | 状态 |
 |---|---|---|---|---|
-| 1 | **分区** | `plot.schema.json` 新增可选 `zone`（gaming/quant/media/lab/core） | `world-state.json` 的 `zones[]` | ✅ 已加（只增不减，缺省不校验） |
+| 1 | **分区** | `plot.schema.json` 新增可选 `zone`（subsidiaries/gaming/subsidiaries/quant/subsidiaries/media/lab/core） | `world-state.json` 的 `zones[]` | ✅ 已加（只增不减，缺省不校验） |
 | 2 | **事件** | `tools/emit-world-events.mjs` | `world/world-events-YYYYMMDD.jsonl` → 事件路由器 | ✅ 已通 |
 | 3 | **参观面** | `tools/export-city-plots.mjs` | `world-public/city-plots.json`（同 `city-snapshot.json` 风格） | ✅ 已通 |
 

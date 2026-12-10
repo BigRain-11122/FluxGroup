@@ -19,7 +19,7 @@ namespace SiliconEarth.EditorTools
     {
         private const string TEMPLATE = "Assets/Settings/VoxelForgeURP.asset";
         private const string OUT_DIR = "Assets/Settings/URP";
-        private const string REPORT = "Tools/closure-reports/pc-quality-assets.json";
+        private const string REPORT = "subsidiaries/cph4/tools/closure-reports/pc-quality-assets.json";
 
         // tier name -> (msaa, renderScale, shadowDistance, cascades)
         private struct TierCfg { public string name; public int msaa; public float scale, shadow; public int cascades;
@@ -39,7 +39,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Closure/Split PC Quality Assets")]
+        [MenuItem("subsidiaries/cph4/tools/Closure/Split PC Quality Assets")]
         public static void RunFromMenu() { Run(); }
 
         private static bool DoRun()

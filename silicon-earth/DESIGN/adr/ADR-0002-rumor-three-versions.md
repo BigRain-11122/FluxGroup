@@ -28,7 +28,7 @@ era=1 势力专属事件只作叙事标签，不作每日入口。
 ## 可验证判据
 1. 任取一 help 事件，≥1 条记忆 `event_id` 指回它且 `causes` 可追（可复算）。
 2. 禁总览：任何输出不得一次列出全部人对同一事件的全版本（需人工/接口层核，工具闸只验留痕三处）。
-3. 三处留痕 PASS（`Tools/trace_gate.py --self-test` 负控）。
+3. 三处留痕 PASS（`subsidiaries/cph4/tools/trace_gate.py --self-test` 负控）。
 4. 版本差异若实现，须通过「非同义词替换」判据（【契约后】落地时补机检）。
 
 ## 风险与翻案条件

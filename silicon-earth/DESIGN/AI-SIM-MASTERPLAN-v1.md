@@ -1,8 +1,8 @@
 # AI 模拟总纲 · AI-SIM MASTERPLAN v1（2026-12-03，CEO 令「逐步实现迄今为止最强大的离线游戏人工智能模拟实现」）
 
 > 北极星：**离线、万人规模、可复算、可评测**的居民智能——智能来自结构（规则+记忆+关系+世界反馈），模型只在"上台"时做表达。
-> "最强"不是形容词，是**对标表**：每根能力柱对照业界最强做法（调研件 `cph4/research/R-20261203-offline-ai-sim-sota.md`），用可量化指标证明超越；未量化不许宣称。
-> 上位：`CHARTER.md`（公理）· `DECISIONS.md`（D13–D18）· 居民智能架构 `modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md`。
+> "最强"不是形容词，是**对标表**：每根能力柱对照业界最强做法（调研件 `subsidiaries/cph4/research/R-20261203-offline-ai-sim-sota.md`），用可量化指标证明超越；未量化不许宣称。
+> 上位：`CHARTER.md`（公理）· `DECISIONS.md`（D13–D18）· 居民智能架构 `modules/m-p1-resident/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md`。
 
 ## 一 八根能力柱与成熟度阶梯（L0 无 → L4 业界最强以上）
 
@@ -60,7 +60,7 @@
 1. 对标对象：Generative Agents（记忆流/反思/规划）、Shadows of Doubt（全市民模拟）、Dwarf Fortress/RimWorld（需求-情绪-涌现故事）、Prom Week/Versu（社会物理）、CK（角色驱动）、SOAR/ACT-R/BDI（认知架构）、Sugarscape/Axelrod（社会模拟）。
 2. 判定：在"离线、万人、可复算"约束下，逐柱对比**可量化指标**（如：记忆驱动率、适应率、势力签名强度、目标推进率、互惠网络密度、代际稳定天数、每万人日拍耗时）；超过对标值且第三方可复算，才写"最强"。
 3. 未对标前，对外口径一律用"离线居民模拟（评测可复算）"，不自称最强。
-4. **对标硬指标（调研件 `cph4/research/R-20261203-offline-ai-sim-sota.md`，2026-12-03，抽查两条来源属实）**：
+4. **对标硬指标（调研件 `subsidiaries/cph4/research/R-20261203-offline-ai-sim-sota.md`，2026-12-03，抽查两条来源属实）**：
    - Shadows of Doubt：数百市民全模拟，单机离线，最低配 i5 六代 + 8GB——我们要在万人规模上做到同等"每个居民有名字/工作/住处/日程/关系"且离线。
    - Generative Agents（arXiv 2304.03442）：25 人×2 天全栈 LLM 成本"数千美元+多日"；消融证明观察/规划/反思各贡献可信度——我们的反思层必须无 LLM。
    - GA-1000（arXiv 2411.10109）：1,052 个 agent，GSS 准确率 72.8%（人类重测信度 79.5%），并定义 8 项"统计失真"作验收——我们的行为电池要含统计失真项。

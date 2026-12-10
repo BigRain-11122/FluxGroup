@@ -118,7 +118,7 @@ public static class SiToonPlaySlices
         }
     };
 
-    [MenuItem("Tools/SiliconToon/Render Play Slices")]
+    [MenuItem("subsidiaries/cph4/tools/SiliconToon/Render Play Slices")]
     public static void Run()
     {
         int exit = 1;

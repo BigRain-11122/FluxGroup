@@ -5,14 +5,14 @@
 
 ## 1. 每晚固定流程（按序，不跳步）
 
-1. **快照**：记录当前 git 状态、测试基线、上一晚回执到 `Tools/closure-reports/nightly-<date>/`。
+1. **快照**：记录当前 git 状态、测试基线、上一晚回执到 `subsidiaries/cph4/tools/closure-reports/nightly-<date>/`。
 2. **编译真验**：`Tuanjie 2022.3.62t19 -batchmode -executeMethod SiliconBatchTest.Run`（已验证命令）。
 3. **E2E 整链断言**：batchmode 内跑 3 轮 `SiliconE2EProbe`（27 项：场景接线/桥接全局/相机 UI/水体/设置）。
-4. **版权闸**：`python Tools/check_ip_originality.py` 必须 PASS。
+4. **版权闸**：`python subsidiaries/cph4/tools/check_ip_originality.py` 必须 PASS。
 5. **差异审查**：对比今日与昨日回执，列出新 FAIL / 退化项。
 6. **修复循环**：每个 FAIL 生成一条修复记录（问题→修法→验收判据），修复后重跑 batchmode；连续 3 次 PASS 才算闭环。
 7. **模块迭代**：每晚只挑 1 个已有模块深化（不铺开），优先级见 §3。
-8. **报告**：写 `Tools/closure-reports/nightly-<date>/summary.md`，含通过/失败/修复/仍未决。
+8. **报告**：写 `subsidiaries/cph4/tools/closure-reports/nightly-<date>/summary.md`，含通过/失败/修复/仍未决。
 
 ## 2. 测试用例集（必须保留并扩展）
 
@@ -43,8 +43,8 @@
 
 ## 4. 自动化脚本
 
-- `Tools/nightly-iteration.ps1`：参数 `-Project`、`-MaxRounds`（默认 3）、`-ReportDir`。
-- 调用方式：由定时作业在晚上执行；也可手动 `powershell -File Tools/nightly-iteration.ps1`。
+- `subsidiaries/cph4/tools/nightly-iteration.ps1`：参数 `-Project`、`-MaxRounds`（默认 3）、`-ReportDir`。
+- 调用方式：由定时作业在晚上执行；也可手动 `powershell -File subsidiaries/cph4/tools/nightly-iteration.ps1`。
 - 脚本只跑测试与写回执；修复由 AI 会话在下一轮根据回执执行（不自动改代码，避免盲改）。
 
 ## 5. 边界

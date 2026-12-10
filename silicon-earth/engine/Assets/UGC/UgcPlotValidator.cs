@@ -45,6 +45,8 @@ namespace SiliconEarth.Ugc
                 Add(issues, "CATALOG_NULL", "没有模块目录，无法校验模块 id", -1);
 
             var placed = new List<Rect>();
+            var placedY = new List<Vector2>();   // 每个占地的 Y 区间，用于区分叠楼
+            var placedIndex = new List<int>();   // 原始 placements 下标（回执要能指回原条目）
             var placements = plot.placements ?? new UgcPlacement[0];
             for (int i = 0; i < placements.Length; i++)
             {
@@ -64,15 +66,20 @@ namespace SiliconEarth.Ugc
                         "占地 " + rect + " 超出 0.." + plot.tileMeters + " 的地块", i);
                     continue;
                 }
+                float y0 = p.baseY;
+                float y1 = p.baseY + module.size.y * scale;
                 for (int j = 0; j < placed.Count; j++)
                 {
-                    if (placed[j].Overlaps(rect))
-                    {
-                        Add(issues, "OVERLAP", "与 placements[" + j + "] 占地重叠", i);
-                        break;
-                    }
+                    if (!placed[j].Overlaps(rect)) continue;
+                    var oy = placedY[j];
+                    if (y1 <= oy.x + 0.001f || y0 >= oy.y - 0.001f) continue;   // 同 XZ、不同层：叠楼合法
+                    // j 是「已放置」列表下标，不是 placements 下标——回执必须指回原条目（实测误定位）
+                    Add(issues, "OVERLAP", "与 placements[" + placedIndex[j] + "] 占地重叠", i);
+                    break;
                 }
                 placed.Add(rect);
+                placedY.Add(new Vector2(y0, y1));
+                placedIndex.Add(i);
             }
             return issues.ToArray();
         }
@@ -84,8 +91,25 @@ namespace SiliconEarth.Ugc
             int cellsZ = module.CellsZ(placement.yaw);
             float w = cellsX * gridMeters * scale;
             float d = cellsZ * gridMeters * scale;
-            // 放置点按占地中心记录；与 UgcBuildWindow 的吸附口径一致
-            return new Rect(placement.position.x - w * 0.5f, placement.position.z - d * 0.5f, w, d);
+            // position 是 prefab **pivot**（窗口吸附的点），不是占地中心。
+            // 实测 34.6%（1,440/4,157）模块的包围盒中心在 XZ 偏离 pivot > 0.5m，最大 15m；
+            // 不把 center 旋到世界再加回去，越界/重叠判的就是错位的矩形。
+            Vector3 c = module.RotatedCenter(placement.yaw) * scale;
+            float cx = placement.position.x + c.x;
+            float cz = placement.position.z + c.z;
+            return new Rect(cx - w * 0.5f, cz - d * 0.5f, w, d);
+        }
+
+        /// <summary>把预制体局部偏移按 yaw 旋到世界 XZ（y 不变）。</summary>
+        static Vector3 RotateXZ(Vector3 v, int yaw)
+        {
+            switch (((yaw % 360) + 360) % 360)
+            {
+                case 90: return new Vector3(v.z, v.y, -v.x);
+                case 180: return new Vector3(-v.x, v.y, -v.z);
+                case 270: return new Vector3(-v.z, v.y, v.x);
+                default: return v;
+            }
         }
 
         static bool Inside(Rect r, float tile)

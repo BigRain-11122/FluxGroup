@@ -38,6 +38,21 @@ namespace SiliconEarth.Ugc
         {
             return (yaw / 90) % 2 == 0 ? cellsZ : cellsX;
         }
+
+        /// <summary>包围盒中心按 yaw 旋到世界 XZ（y 不变）。
+        /// 布局（position 是 pivot）与判据（footprint 按中心展开）必须共用这一份——
+        /// 一边按格宽推进、一边按中心展开，相邻楼就会互相压（实测踩过）。</summary>
+        public Vector3 RotatedCenter(int yaw)
+        {
+            var c = center;
+            switch (((yaw % 360) + 360) % 360)
+            {
+                case 90: return new Vector3(c.z, c.y, -c.x);
+                case 180: return new Vector3(-c.x, c.y, -c.z);
+                case 270: return new Vector3(-c.z, c.y, c.x);
+                default: return c;
+            }
+        }
     }
 
     /// <summary>目录索引里的一个包：tier 0=城市主线（默认开放），1=储备（不默认显示）。</summary>

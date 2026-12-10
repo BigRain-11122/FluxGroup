@@ -15,7 +15,8 @@ float4   _SW_SunDir;        // xyz=方向 w=天气启用旗标(恒1，非太阳�
 half4    _SW_LightColor;    // rgb=主光颜色 a=强度
 half     _SW_AmbientMin;    // 夜晚环境托底 [0.18,0.25]，白天更低
 half     _SW_FogDensity;
-half4    _SW_FogColor;
+half4   _SW_FogColor;
+half4   _SiSeasonTint;   // 季节色调（宿主 SetGlobalColor 写入；未接线时为 0 → 函数回退原色）
 #endif
 
 // 天气是否启用：宿主把 _SW_SunDir.w 置 1 表示正在驱动；否则用材质/引擎自身光照。
@@ -77,6 +78,17 @@ half3 SiliconToonRampColor(half t, half3 shadowTint, half3 midTint, half3 lightT
 {
     half3 lo = lerp(shadowTint, midTint, saturate(t * 2.0h));
     return lerp(lo, lightTint, saturate(t * 2.0h - 1.0h));
+}
+
+// ---------------------------------------------------------------------------
+// 季节色调：宿主用 Shader.SetGlobalColor("_SiSeasonTint", c) 驱动（春/夏/秋/冬各一色）。
+// 未接线时全局值为 0，此时返回原色而不是乘 0 —— 否则植被会整片变黑。
+// ---------------------------------------------------------------------------
+half3 SiliconSeasonTint(half3 albedo)
+{
+    half3 t = _SiSeasonTint.rgb;
+    half active = step(1e-3h, dot(t, half3(1.0h, 1.0h, 1.0h)));
+    return lerp(albedo, albedo * t, active);
 }
 
 // ---------------------------------------------------------------------------

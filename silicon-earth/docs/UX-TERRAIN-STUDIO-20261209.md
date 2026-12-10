@@ -28,7 +28,7 @@ B 类用户最容易卡在这里。
 ## 三、我们的落地（`Assets/Editor/SiTerrainStudio.cs`）
 
 入口（两个，任选）：
-- `Tools/Silicon Earth/Terrain Studio`（快捷键 **Ctrl+Shift+T**）
+- `subsidiaries/cph4/tools/Silicon Earth/Terrain Studio`（快捷键 **Ctrl+Shift+T**）
 - `Silicon Earth/UGC/6. Terrain Studio`（与 UGC 其他工具同一菜单组，便于外部作者找到）
 
 上手 3 步：

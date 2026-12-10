@@ -53,7 +53,7 @@ SHARED = [
     "README.md",
     "STATUS.md",
     "HANDOFF.md",
-    "docs/",
+    "subsidiaries/cph4/subsidiaries/cph4/docs/",
     ".gitignore",
     "weekend.cmd",
     "weekend-hidden.vbs",

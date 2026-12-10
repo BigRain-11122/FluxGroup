@@ -58,7 +58,7 @@ Assets/VoxelForge/（体素线已停）+ 相关 asmdef（VoxelForge.*）+ _Terra
 - 模块依赖图细节与新模块拆分边界 —— 席2。
 - 现状清点与『必须留/应移出/应归档』三清单 —— 席1。
 
-> 状态：草案。四席方案（Tools/dir-arch-1..4）到齐后合并定稿，再按 §六 分步执行（高风险步先备份）。
+> 状态：草案。四席方案（subsidiaries/cph4/tools/dir-arch-1..4）到齐后合并定稿，再按 §六 分步执行（高风险步先备份）。
 
 ## 八 专家席3/4 定稿修正（2026-12-08，覆盖前文草案的隔离形态与迁移顺序）
 - git 实况（席4）：engine 非独立仓，toplevel= D:\FluxGroup，分支 silicon-earth，对 origin/main 领先743/落后392；origin/main 中 silicon-earth/engine 跟踪=0；origin/engine-baseline 分支不存在。engine 仅跟踪 202 路径/27.6MB；磁盘 Assets 7560MB/192392 文件（ThirdParty 7250MB/190916 文件 0 跟踪）；.git 5.2GB、LFS 0MB 从未用。

@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-28T22:50:43",
+  "verdict": "ATTENTION",
+  "findings": [
+    {
+      "level": "warn",
+      "kind": "unowned-dirty",
+      "message": "主线有 2 项无人认领的未收口改动",
+      "evidence": [
+        " subsidiaries/cph4/tools/asset_index.py silicon-earth/ROADMAP.md  (1401.2min)",
+        "?? silicon-earth/weekend-hidden.vbs  (1402.4min)"
+      ]
+    },
+    {
+      "level": "info",
+      "kind": "main-ready",
+      "message": "主线可领 4 件，下一件=T01",
+      "evidence": []
+    },
+    {
+      "level": "warn",
+      "kind": "stale-biglife",
+      "message": "居民与户籍（BigLife） 已 940.4h 无产出（P2/produce）",
+      "evidence": []
+    },
+    {
+      "level": "info",
+      "kind": "not-a-station",
+      "message": "本克隆缺工位分片（queue-receipts/rt/out/lanes）→ 不是工位执行面，不代造卡",
+      "evidence": []
+    }
+  ],
+  "actions": [
+    {
+      "owner": "本机会话",
+      "action": "先收口或确认归属，再开新活",
+      "why": "无人认领的脏件会混账",
+      "verify": "git status -- silicon-earth"
+    },
+    {
+      "owner": "主线执行席",
+      "action": "收口后领 T01（P0）：坏数据负控 5 例全部拦住",
+      "why": "可领且无未完成前置；按 D-20261128-01 串行顺序（T01→T02→T03→T11）",
+      "command": "cd silicon-earth; python tools/world_ops.py claim T01 agent-<名字>",
+      "verify": "python tools/sim_test.py --only T3"
+    }
+  ],
+  "summary": {
+    "verdict": "ATTENTION",
+    "ready_rc": 0,
+    "dirty_unowned": 2,
+    "dirty_fresh": 0,
+    "ready_tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T11"
+    ],
+    "blocked": [
+      "T12"
+    ],
+    "autopilot": true,
+    "lines_stale": [
+      "biglife",
+      "soft-copyright"
+    ],
+    "world_day": 685
+  },
+  "opened": [],
+  "apply": true,
+  "board_verdict": "ATTENTION",
+  "problems": [
+    "主线工作树有 2 项无人认领的未收口改动"
+  ]
+}

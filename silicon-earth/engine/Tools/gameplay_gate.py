@@ -6,8 +6,8 @@ r"""玩法闭环闸 v1（2026-12-08）：证明「资产全覆盖 / 规格自洽
 被测规格尚未落盘时（另一席在写）对应闸优雅 SKIP 并标注，不伪装成 PASS。
 
 用法：
-  python Tools\gameplay_gate.py            # 全闸；rc=0 通过 / 1 有硬伤
-  python Tools\gameplay_gate.py --self-test # 只跑负控（假「金币」动词必须判红）
+  python subsidiaries\cph4\tools\gameplay_gate.py            # 全闸；rc=0 通过 / 1 有硬伤
+  python subsidiaries\cph4\tools\gameplay_gate.py --self-test # 只跑负控（假「金币」动词必须判红）
 """
 import os
 import re
@@ -15,7 +15,7 @@ import sys
 import json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENGINE = os.path.dirname(HERE)                       # Tools/ 的上一级
+ENGINE = os.path.dirname(HERE)                       # subsidiaries/cph4/tools/ 的上一级
 AD_ROOT = os.path.join(ENGINE, 'Assets', '_Reference', 'POLYGON')
 DESIGN = os.path.join(ENGINE, 'SiliconEarth', 'DESIGN',
                       'POLYGON-FACTIONS-PLAY-v1.md')

@@ -67,7 +67,7 @@
 - 场景：`Assets/Scenes/FirstStreet.unity`、`Assets/Scenes/StylizedTerrainShowcase.unity`
 - 自研体系：`Assets/SiliconToon/ARCHITECTURE.md`、`Assets/SiliconToon/README.md`
 - 天气：`Assets/SiliconWeather/Runtime/SiliconWeatherSystem.cs`
-- 材质盘点：`Tools/silicon-toon-scene-audit.md`
+- 材质盘点：`subsidiaries/cph4/tools/silicon-toon-scene-audit.md`
 - 美术基准：`ART-DIRECTION.md`
 - URP/Renderer：`Assets/Settings/VoxelForgeURP.asset`、`Assets/Settings/VoxelForgeRenderer.asset`
 - 后处理：`Assets/Art/StylizedTerrain/ShowcaseVolumeProfile.asset`

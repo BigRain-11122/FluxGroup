@@ -16,7 +16,7 @@
 | 5 | Ultra 档 `msaa=1` 低于 High 的 2 → 画质档非单调（Ultra 反而更差） | Ultra msaa=4 | 编译通过 + 闭环 PASS |
 | 6 | 变体预算工具自身算法错（按 2^N 计）→ 报出"Ground 10 亿变体"假数据 | 改为线性计（每 option 一个变体） | 修正后真实数据见下 |
 
-### 变体预算真实数据（`Tools/closure-reports/shader-variant-budget.json`）
+### 变体预算真实数据（`subsidiaries/cph4/tools/closure-reports/shader-variant-budget.json`）
 Ground 23,048（WARN）/ Character 5,784 / Building 1,928 / Simple 482 / Water 48 / WaterSurface 32 / Particle 16 / Foliage 4 / Sky 1 → 总判定 PASS（无 FAIL）。
 
 ## 二、P0 待修（按危害排序，均为审查实证）

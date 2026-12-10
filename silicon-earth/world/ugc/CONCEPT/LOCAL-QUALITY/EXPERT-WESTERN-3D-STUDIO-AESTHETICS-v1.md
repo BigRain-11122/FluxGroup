@@ -46,7 +46,7 @@ blocks following the form; outer silhouette and chamfer edges closed with confid
 pauses, subtle line-weight variation, interior structure carried by value changes not black contour; flat brush
 dry-texture for concrete grain, metal with strokes along structure direction, fabric with wrinkle-following weave
 strokes, plants as simple point clusters.
-[Tools/asset_index.py] distinct clean material zones: painted wall panel, bare concrete trim, dark metal fittings, fabric canopy,
+[subsidiaries/cph4/tools/asset_index.py] distinct clean material zones: painted wall panel, bare concrete trim, dark metal fittings, fabric canopy,
 rust accents; each zone keeps its own brush direction, boundaries hard-edged, materials never blend into each
 other, hand-painted clean colour transitions, minimal noise, stylized material truth over photographic detail.
 [AGE] wear, rust and moss only in logical places: bottom edges, corners, seams, friction points; two or three

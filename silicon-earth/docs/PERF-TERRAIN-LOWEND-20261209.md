@@ -66,7 +66,7 @@
 
 ## 七之二、美术眼见为实（2026-12-09 首张探针图）
 
-证据：`Tools/closure-reports/map-shots/verify/{wide,detail}.png`（1600×900），
+证据：`subsidiaries/cph4/tools/closure-reports/map-shots/verify/{wide,detail}.png`（1600×900），
 stat：wide mean=111.2 std=30.7 edge=0.103 / detail mean=103.0 std=18.0 edge=0.092。
 
 **看到的好**：草/土/路面三套材质有真实细节与层次，不是纯色板；街道网格与斑块边界比"只接 BaseColor"时期明显更有信息量。

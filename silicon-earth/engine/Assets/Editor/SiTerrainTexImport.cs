@@ -18,7 +18,7 @@ namespace SiliconEarth.EditorTools
         private const string PBR = "Assets/Art/StylizedTerrain/PBR";
         private const int MaxSize = 1024;
 
-        [MenuItem("Tools/Silicon Earth/Terrain Textures: Apply Import Settings")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Terrain Textures: Apply Import Settings")]
         public static void RunFromMenu()
         {
             int exit = 1;

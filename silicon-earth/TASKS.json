@@ -99,7 +99,7 @@
       "claimed_at": null,
       "lease_until": null,
       "depends_on": [],
-      "acceptance": "闸门自检 6 项全过；43 节点各含 org_line+voice，兜底率 ≤20%，模型/seed 入清单；准则文档落 docs/",
+      "acceptance": "闸门自检 6 项全过；43 节点各含 org_line+voice，兜底率 ≤20%，模型/seed 入清单；准则文档落 subsidiaries/cph4/subsidiaries/cph4/docs/",
       "verify": "python modules/m-p1-resident/src/census/llm_fill.py --selftest",
       "module_at_claim": "m-p1-resident",
       "base_sha": "36f9577ba2b5d898eda9fe5d46eeae70b29aa64f",
@@ -111,7 +111,7 @@
           "files": [
             "modules/m-p1-resident/data/voices/faction-nodes.jsonl",
             "modules/m-p1-resident/data/voices/manifest-latest.json",
-            "modules/m-p1-resident/docs/LLM-GENERATION-RULES-v1.md",
+            "modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/LLM-GENERATION-RULES-v1.md",
             "modules/m-p1-resident/src/census/llm_fill.py"
           ],
           "at": 1796300574
@@ -165,7 +165,7 @@
       "claimed_at": null,
       "lease_until": null,
       "depends_on": [],
-      "acceptance": "test_agent_core 六项 11 条全过（确定性/无全知/硬约束/多样性/目标推进/稀缺）；evaluate 500 人出分布与熵；架构文档落 docs/",
+      "acceptance": "test_agent_core 六项 11 条全过（确定性/无全知/硬约束/多样性/目标推进/稀缺）；evaluate 500 人出分布与熵；架构文档落 subsidiaries/cph4/subsidiaries/cph4/docs/",
       "verify": "python modules/m-p1-resident/tests/test_agent_core.py",
       "module_at_claim": "m-p1-resident",
       "base_sha": "7da1e1dc2347d91f7f2a6e56d4ec3f326292f90f",
@@ -175,7 +175,7 @@
           "verify": "python modules/m-p1-resident/tests/test_agent_core.py",
           "rc": 0,
           "files": [
-            "modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md",
+            "modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md",
             "modules/m-p1-resident/src/cognition/agent_core.py",
             "modules/m-p1-resident/tests/test_agent_core.py"
           ],
@@ -203,7 +203,7 @@
           "verify": "python modules/m-p1-resident/tests/test_agent_core.py",
           "rc": 0,
           "files": [
-            "modules/m-p1-resident/docs/AGENT-ARCHITECTURE-v1.md",
+            "modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/AGENT-ARCHITECTURE-v1.md",
             "modules/m-p1-resident/spec/faction-profiles.json",
             "modules/m-p1-resident/src/cognition/agent_core.py",
             "modules/m-p1-resident/tests/test_agent_core.py"
@@ -452,18 +452,18 @@
       "lease_until": null,
       "depends_on": [],
       "acceptance": "团结包读 m-f2-service 导出并显示第 N 天与 9 区名/状态；schema 不符或 JSON 损坏时提示且自检 rc=1",
-      "verify": "python modules/m-a4-engine/docs/verify_region_view.py",
+      "verify": "python modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/verify_region_view.py",
       "deliveries": [
         {
           "by": "总控",
-          "verify": "python modules/m-a4-engine/docs/verify_region_view.py",
+          "verify": "python modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/verify_region_view.py",
           "rc": 0,
           "files": [
             "modules/m-a4-engine/project/Assets/Scripts/RegionView.cs",
             "modules/m-a4-engine/project/Assets/Editor/FirstStreetBuild.cs",
             "modules/m-a4-engine/project/Assets/Scenes/FirstStreet.unity",
-            "modules/m-a4-engine/docs/verify_region_view.py",
-            "modules/m-a4-engine/docs/REGION-VIEW.md"
+            "modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/verify_region_view.py",
+            "modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/REGION-VIEW.md"
           ],
           "at": 1796281339,
           "note": "先并入交付基线 1e1f79674 再登记；deliver.py 要求领取后产生增量，本单合并早于登记，故以合并提交 + 基线复跑验收为凭（REGION-VIEW OK day=685 regions=9）"

@@ -40,7 +40,7 @@ Shader "SiliconToon/Building"
         _SiWindowIntensity("Window Intensity", Range(0, 8)) = 2.5
 
         // 描边（Render Objects Feature 驱动）
-        _SiOutlineWidth("Outline Width (px)", Range(0.2, 3)) = 0.9
+        _SiOutlineWidth("Outline Width (px)", Range(0.2, 6)) = 1.6
         _SiOutlineColor("Outline Color", Color) = (0.06, 0.08, 0.10, 1)
     }
 
@@ -119,6 +119,8 @@ Shader "SiliconToon/Building"
                 float4 shadowCoord : TEXCOORD3;
                 half fogFactor : TEXCOORD4;
                 half3 viewDirWS : TEXCOORD5;
+                half3 tangentWS : TEXCOORD6;
+                half3 bitangentWS : TEXCOORD7;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -138,6 +140,8 @@ Shader "SiliconToon/Building"
                 o.shadowCoord = GetShadowCoord(p);
                 o.fogFactor = ComputeFogFactor(p.positionCS.z);
                 o.viewDirWS = GetWorldSpaceViewDir(p.positionWS);
+                o.tangentWS = n.tangentWS;
+                o.bitangentWS = n.bitangentWS;
                 return o;
             }
 
@@ -153,16 +157,25 @@ Shader "SiliconToon/Building"
                 #ifdef _RECEIVE_SHADOWS_OFF
                     mainLight.shadowAttenuation = 1.0h;
                 #endif
+                half3 n = normalize(i.normalWS);
+                // 法线贴图真正采样（此前只有 pragma 不采样）。手写 TBN，零额外依赖。
+                #ifdef _NORMALMAP
+                    half3 normalTS = SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, i.uv).xyz * 2.0h - 1.0h;
+                    normalTS.xy *= _BumpScale;
+                    normalTS = normalize(normalTS);
+                    n = normalize(normalTS.x * i.tangentWS + normalTS.y * i.bitangentWS + normalTS.z * n);
+                #endif
+
                 // 卡通 PBR：招牌金属/高光靠 metallic/roughness，窗发光走独立 HDR 通道。
                 half3 lit = SiliconToonPBR(
                     albedo.rgb, _Metallic, 1.0h - _Smoothness,
-                    normalize(i.normalWS), normalize(i.viewDirWS), mainLight.direction, mainLight.color,
+                    n, normalize(i.viewDirWS), mainLight.direction, mainLight.color,
                     mainLight.shadowAttenuation,
                     _SiBands, _SiBandSoftness, _SiSpecBands,
                     _SiShadowTint.rgb, _SiMidTint.rgb, _SiLightTint.rgb,
                     _SiSpecTint.rgb, _SiAmbientMin);
 
-                lit += SampleSH(normalize(i.normalWS)) * albedo.rgb * _SiAmbientMin;
+                lit += SampleSH(n) * albedo.rgb * _SiAmbientMin;
 
                 #ifdef _EMISSION
                     half3 emission = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, i.uv).rgb
@@ -221,10 +234,20 @@ Shader "SiliconToon/Building"
                 UNITY_TRANSFER_INSTANCE_ID(input, o);
                 float3 nWS = TransformObjectToWorldNormal(input.normalOS);
                 float3 posWS = TransformObjectToWorld(input.posOS.xyz);
-                // 屏幕空间近似等宽：外扩量随相机距离缩放。
-                float dist = distance(posWS, _WorldSpaceCameraPos.xyz);
-                float expand = _SiOutlineWidth * 0.0015h * max(1.0h, dist);
-                posWS += nWS * expand;
+                // 屏幕像素等宽（与 SilimToonCore.SiliconToonOutlineExpand 同一口径）：
+                // 先算"一个像素在该深度对应的世界尺寸"，再乘 _SiOutlineWidth(px)。
+                // 旧写法 _SiOutlineWidth*0.0015*dist 在 1080p 下仅约 0.2px，等于没有描边。
+                half screenH = max(1.0h, _ScreenParams.y);
+                half perPixel;
+                if (unity_OrthoParams.w > 0.5h)
+                    perPixel = (2.0h * abs(unity_OrthoParams.y)) / screenH;
+                else
+                {
+                    half depth = max(0.05h, abs(TransformWorldToView(posWS).z));
+                    half cot = max(0.01h, unity_CameraProjection[1][1]);
+                    perPixel = (2.0h * depth / cot) / screenH;
+                }
+                posWS += nWS * (_SiOutlineWidth * perPixel);
                 o.posCS = TransformWorldToHClip(posWS);
                 return o;
             }

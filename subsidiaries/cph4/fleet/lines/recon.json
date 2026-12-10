@@ -1,0 +1,19 @@
+{
+ "id": "recon",
+ "name": "RECON·竞品拆解",
+ "owner": "拆解部",
+ "status": "ACTIVE",
+ "cadence_h": 72,
+ "inputs": [
+  "subsidiaries/cph4/fleet/recon-dept-v1",
+  "subsidiaries/cph4/fleet/recon-dept-v1"
+ ],
+ "outputs": [
+  "subsidiaries/cph4/fleet/recon-dept-v1/**/*.md",
+  "subsidiaries/cph4/research/**/*.md"
+ ],
+ "lanes": [
+  "bm-a"
+ ],
+ "needs": "cpu"
+}

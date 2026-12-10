@@ -28,7 +28,7 @@ Shader "SiliconToon/Simple"
         _SiLightTint("Light Tint", Color) = (1.0, 0.96, 0.88)
         _SiAmbientMin("Ambient Floor", Range(0, 1)) = 0.28
 
-        _SiOutlineWidth("Outline Width", Range(0, 3)) = 0.9
+        _SiOutlineWidth("Outline Width (px)", Range(0.2, 6)) = 1.4
         _SiOutlineColor("Outline Color", Color) = (0.06, 0.08, 0.10, 1)
         _SiUseOutline("Use Outline", Float) = 1
     }
@@ -184,6 +184,112 @@ Shader "SiliconToon/Simple"
             {
                 UNITY_SETUP_INSTANCE_ID(i);
                 return _SiOutlineColor;
+            }
+            ENDHLSL
+        }
+
+        // 深度/阴影 pass：小物件此前只有 ForwardLit，**不投影、不进深度**。补最小两 pass。
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On ZTest LEqual ColorMask 0 Cull[_Cull]
+            HLSLPROGRAM
+            #pragma target 2.5
+            #pragma vertex ShadowVert
+            #pragma fragment ShadowFrag
+            #pragma shader_feature_local_fragment _ALPHATEST_ON
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+            TEXTURE2D(_BaseMap);
+            SAMPLER(sampler_BaseMap);
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST;
+                half4 _BaseColor;
+                half _Cutoff;
+                half4 _EmissionColor;
+                half _Surface; half _Blend; half _SrcBlend; half _DstBlend; half _ZWrite; half _Cull;
+                half _SiBands; half _SiBandSoftness;
+                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
+                half _SiAmbientMin;
+                half _SiOutlineWidth; half4 _SiOutlineColor; half _SiUseOutline;
+            CBUFFER_END
+            float3 _LightDirection; float3 _LightPosition;
+            struct A { float4 posOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 posCS : SV_POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            V ShadowVert(A input)
+            {
+                V o = (V)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, o);
+                float3 p = TransformObjectToWorld(input.posOS.xyz);
+                float3 n = TransformObjectToWorldNormal(input.normalOS);
+                float4 c = TransformWorldToHClip(ApplyShadowBias(p, n, _LightDirection));
+                #if UNITY_REVERSED_Z
+                    c.z = min(c.z, UNITY_NEAR_CLIP_VALUE);
+                #else
+                    c.z = max(c.z, UNITY_NEAR_CLIP_VALUE);
+                #endif
+                o.posCS = c;
+                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                return o;
+            }
+            half4 ShadowFrag(V i) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(i);
+                #ifdef _ALPHATEST_ON
+                    clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a - _Cutoff);
+                #endif
+                return 0;
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On ColorMask 0 Cull[_Cull]
+            HLSLPROGRAM
+            #pragma target 2.5
+            #pragma vertex DepthVert
+            #pragma fragment DepthFrag
+            #pragma shader_feature_local_fragment _ALPHATEST_ON
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            TEXTURE2D(_BaseMap);
+            SAMPLER(sampler_BaseMap);
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST;
+                half4 _BaseColor;
+                half _Cutoff;
+                half4 _EmissionColor;
+                half _Surface; half _Blend; half _SrcBlend; half _DstBlend; half _ZWrite; half _Cull;
+                half _SiBands; half _SiBandSoftness;
+                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
+                half _SiAmbientMin;
+                half _SiOutlineWidth; half4 _SiOutlineColor; half _SiUseOutline;
+            CBUFFER_END
+            struct A { float4 posOS : POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 posCS : SV_POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            V DepthVert(A input)
+            {
+                V o = (V)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, o);
+                o.posCS = TransformObjectToHClip(input.posOS.xyz);
+                o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                return o;
+            }
+            half4 DepthFrag(V i) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(i);
+                #ifdef _ALPHATEST_ON
+                    clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).a - _Cutoff);
+                #endif
+                return 0;
             }
             ENDHLSL
         }

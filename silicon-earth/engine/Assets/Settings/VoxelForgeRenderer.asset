@@ -64,7 +64,8 @@ MonoBehaviour:
     blitPS: {fileID: 4800000, guid: c17132b1f77d20942aa75f8429c0f8bc, type: 3}
   m_RendererFeatures:
   - {fileID: -8319994166672442817}
-  m_RendererFeatureMap: 3fba2afa6271898c
+  - {fileID: 4374504913387804037}
+  m_RendererFeatureMap: 3fba2afa6271898c8555aea60a5db53c
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
@@ -123,3 +124,17 @@ MonoBehaviour:
   m_CopyDepthMode: 1
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
+--- !u!114 &4374504913387804037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de4f3f9da9ef814698f4aa366b20b55, type: 3}
+  m_Name: SiToonPost
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  postShader: {fileID: 4800000, guid: f91cf0047174f3c4ea65a0285f9e8a5b, type: 3}

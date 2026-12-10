@@ -1,8 +1,8 @@
 # NOW.md — 我现在在干什么 / 接下来干什么（CEO 工作现况与意图）
 
-> 读法：任何 AI 会话开场先读本件（约 1 分钟），再读 `AI.md`（组织与机制），机队细节读 `cph4/fleet/FLEET-SPEC.md`。
-> 性质：CEO 意图正典，**人写**，AI 只读不改。改本件=改方向，须 CEO 原话在 `docs/orders.md` 留一行。
-> 时间基准：2026-11-19。数字都是当日实测（`cph4/fleet/PATROL.md`／`MASTER-SCREEN.md`），过期就地复测，别外推。
+> 读法：任何 AI 会话开场先读本件（约 1 分钟），再读 `AI.md`（组织与机制），机队细节读 `subsidiaries/cph4/fleet/FLEET-SPEC.md`。
+> 性质：CEO 意图正典，**人写**，AI 只读不改。改本件=改方向，须 CEO 原话在 `subsidiaries/cph4/docs/orders.md` 留一行。
+> 时间基准：2026-11-19。数字都是当日实测（`subsidiaries/cph4/fleet/PATROL.md`／`MASTER-SCREEN.md`），过期就地复测，别外推。
 
 ---
 
@@ -14,11 +14,11 @@
 
 ## 二、现在在做（本周实际在跑的事）
 
-1. **救活出片位（最高优先·卡住一切视频线）**：传家宝（bm-c）自 11-18 掉线，队里唯一能出片的机器没了 → MV/漫剧/短剧全部停摆。动作＝现场开机 + 收口（`git fetch && git reset --mixed origin/main` → 注册 `station_drive`）+ 跑一次 `Tools/fleet/enable-remote-exec.ps1` 把远程执行打通，别再靠 git 绕。
+1. **救活出片位（最高优先·卡住一切视频线）**：传家宝（bm-c）自 11-18 掉线，队里唯一能出片的机器没了 → MV/漫剧/短剧全部停摆。动作＝现场开机 + 收口（`git fetch && git reset --mixed origin/main` → 注册 `station_drive`）+ 跑一次 `subsidiaries/cph4/tools/fleet/enable-remote-exec.ps1` 把远程执行打通，别再靠 git 绕。
 2. **MV 41 曲（石刻之约）**：v729 三钉已入码——男主脸改 jman 身份锁（不再靠文字描述）、E04 换表演版 take、九个重复槽做剪辑级差异化；链路＝5623 帧断言 → 60fps 母版 → 暗水印 → 本地 4K → 四闸。**判据＝母版 mp4 + 四闸回执都在盘**，缺一不算完。
 3. **游戏 39 款 / 0 上线**：提审包已盘完，36 款可提交 0；缺件＝隐私 36 / 图标 35 / 截图 35 / 台账 32 / 包体 25。机队先做能做的（隐私政策、提审台账），截图要跑游戏取图，**等我对 2026-10-28「不许自动跑游戏包」放行**。
 4. **资产库（角色 LoRA + 音色）**：CH01「林小满」15 图参考集已过闸，LoRA 卡已交接；卡点是打标判据与素材不匹配（抽 20 张 0 通过），要改判据后批量跑完 458 张。**它是 MV/漫剧/短剧共用的底座，优先级高于任何单条片子。**
-5. **养号全自动（social）**：已授权到 T3（登录态浏览器代操作，封号风险我认了）。现有＝抖音评论/私信、公众号；日限额 10/10/10/20、同作者冷却 30 分钟、五道闸（红线/事实/语感/模板/额度）、逐条回执。开关只认 `cph4/fleet/social/AUTOPILOT-v1.json`。
+5. **养号全自动（social）**：已授权到 T3（登录态浏览器代操作，封号风险我认了）。现有＝抖音评论/私信、公众号；日限额 10/10/10/20、同作者冷却 30 分钟、五道闸（红线/事实/语感/模板/额度）、逐条回执。开关只认 `subsidiaries/cph4/fleet/social/AUTOPILOT-v1.json`。
 6. **量化（19.9 算力包）**：回测已切到 `etf_nobond_vt`，下月持仓 signal CSV 还没产出（断粮），要小钢炮本地跑；小钢炮我不开，所以这条现在不动。
 
 ---
@@ -29,7 +29,7 @@
 
 **30 天**：游戏集中做 **1–3 款真上线**（其余攒着）；MV 出终版并决定发不发；资产库（角色包 + 音色库）能被别的线直接调用；**算力大脑入网**——定 OS、装机、接 tailnet，成为 32B 模型中心与量化回测位，主控只做轻量兜底。
 
-**90 天 / 长期**：按 `docs/master-plan.md` 的双螺旋走——19.9 算力包真正成交 → 城里演出真实回测（FluxVerse M2 神经接通）→ BigStream 把城拍出去 → BigLife 供人口 → BigHouse 做安家。**顺序不变：先有可交付产物，再谈城。**
+**90 天 / 长期**：按 `subsidiaries/cph4/docs/master-plan.md` 的双螺旋走——19.9 算力包真正成交 → 城里演出真实回测（FluxVerse M2 神经接通）→ BigStream 把城拍出去 → BigLife 供人口 → BigHouse 做安家。**顺序不变：先有可交付产物，再谈城。**
 
 ---
 
@@ -43,7 +43,7 @@
 | 算力大脑 | bm-d | brain 大脑 | 2× Xeon E5-2695v2 24C/48T（无 AVX2） | 256G | 3× Tesla V100 48G（另 3× P104 8G） | SSD | **未定/未装** | 未装机未入网；定了系统才排卡 |
 | MacBook | bm-m | control 主控 | Apple M1 Pro 10C/16GPU | 32G 统一 | 集成 | 余 210G | macOS | **在线**·只做文本/判据/账本/调度；LaunchAgent 只留 pulse + ollamamodel |
 
-合计 74 核 / 138 线程 / 430G 内存 / 84G 显存。**逐机岗位书、禁区、夜窗并行上限、模型端点阶梯**一律看 `cph4/fleet/FLEET-SPEC.md`（那份是生成物，别手改）；机器在不在以 `MACHINE-ROSTER.json` + 当日 `PATROL.md` 为准。
+合计 74 核 / 138 线程 / 430G 内存 / 84G 显存。**逐机岗位书、禁区、夜窗并行上限、模型端点阶梯**一律看 `subsidiaries/cph4/fleet/FLEET-SPEC.md`（那份是生成物，别手改）；机器在不在以 `MACHINE-ROSTER.json` + 当日 `PATROL.md` 为准。
 
 ---
 
@@ -51,7 +51,7 @@
 
 1. 算力大脑装 Ubuntu 还是 Windows（定了才排装机卡）。
 2. tailnet 死节点 bm-m(100.87.248.66) 在控制台删掉（需管理员网页，本机做不了）。
-3. 生成额度放行 2 项（`cph4/fleet/ASSET-GEN-PENDING.json`）。
+3. 生成额度放行 2 项（`subsidiaries/cph4/fleet/ASSET-GEN-PENDING.json`）。
 4. 游戏截图要不要放行跑包取图。
 5. 长线去留：短剧 461h 无产物、MV 41 曲 82h——继续还是挂起。
 

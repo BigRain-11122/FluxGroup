@@ -1,0 +1,55 @@
+{
+ "shot": "stone-P06",
+ "film": "stone",
+ "final": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-P06_768.mp4",
+  "clip_mtime": 1796354268.1765573,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-P06-final-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-P06_768.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 8174730,
+   "w": 1344,
+   "h": 768,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.156,
+     "contrast": 0.177,
+     "warmth": -0.005
+    },
+    {
+     "luma": 0.207,
+     "contrast": 0.24,
+     "warmth": -0.015
+    },
+    {
+     "luma": 0.259,
+     "contrast": 0.297,
+     "warmth": -0.013
+    }
+   ],
+   "warmth_mid": -0.015,
+   "ok": true
+  },
+  "round": 0,
+  "built_at": "2026-12-04 11:18:44",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director-reuse",
+   "at": "2026-12-04 11:18:44",
+   "round": 0,
+   "fails": [],
+   "note": "复用 v3 成片片段 v3-burn/clips/W5_incisions_in_dark.mp4（导演席目检：内容对位、时长够槽）"
+  }
+ },
+ "scene": "sc08-weather-and-replay",
+ "lyric": "那已风化千年的誓言"
+}

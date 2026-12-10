@@ -23,10 +23,10 @@ r"""玩法闭环 24h 自动化薄适配层（发现 -> 论证 -> 研发 -> 测�
   uploaded 永不自动推进（skip，交主控席）
 
 用法：
-  python Tools/gameplay_autodrive.py --once
-  python Tools/gameplay_autodrive.py --loop 900        # 默认 900 秒，Ctrl+C 停
-  python Tools/gameplay_autodrive.py --self-test       # 负控，临时目录，不碰真实台账
-  python Tools/gameplay_autodrive.py --help
+  python subsidiaries/cph4/tools/gameplay_autodrive.py --once
+  python subsidiaries/cph4/tools/gameplay_autodrive.py --loop 900        # 默认 900 秒，Ctrl+C 停
+  python subsidiaries/cph4/tools/gameplay_autodrive.py --self-test       # 负控，临时目录，不碰真实台账
+  python subsidiaries/cph4/tools/gameplay_autodrive.py --help
 """
 import argparse
 import contextlib
@@ -681,9 +681,9 @@ def build_parser():
         description="玩法闭环自动化薄适配层：证据真实才推进，uploaded 永不自动推进",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例:\n"
-               "  python Tools/gameplay_autodrive.py --once\n"
-               "  python Tools/gameplay_autodrive.py --loop 900\n"
-               "  python Tools/gameplay_autodrive.py --self-test")
+               "  python subsidiaries/cph4/tools/gameplay_autodrive.py --once\n"
+               "  python subsidiaries/cph4/tools/gameplay_autodrive.py --loop 900\n"
+               "  python subsidiaries/cph4/tools/gameplay_autodrive.py --self-test")
     parser.add_argument("--once", action="store_true", help="跑一轮并打印每项判定")
     parser.add_argument("--loop", type=int, nargs="?", const=900, default=None,
                         metavar="秒", help="常驻，每 N 秒一轮（默认 900），Ctrl+C 停")

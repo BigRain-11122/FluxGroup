@@ -16,7 +16,7 @@
 
 ## 二、缺口
 
-仓库内（含 `docs/`、`Tools/`、`cph4/`）**搜不到这 24 套贴图的来源/授权记录**；
+仓库内（含 `subsidiaries/cph4/docs/`、`subsidiaries/cph4/tools/`、`subsidiaries/cph4/`）**搜不到这 24 套贴图的来源/授权记录**；
 `NOTICE.md` 未提及；文件本身无 license 文本。
 
 ## 三、必须由 CEO 确认的三态（任一）

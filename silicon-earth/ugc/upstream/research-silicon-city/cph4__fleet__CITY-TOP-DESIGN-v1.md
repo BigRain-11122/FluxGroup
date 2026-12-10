@@ -2,21 +2,21 @@
 
 > 本件是**合成件**，不复制任何正典正文。定位、美术、人口、安家、商业化的正文各在自己仓里，
 > 本件只回答三件事：**怎么分层、怎么流转、什么不许做**。状态与证据在 `CITY-FACES-v1.json`（机读），
-> 用 `Tools/fleet/city_state.py` 每轮核对，不靠人记。
+> 用 `subsidiaries/cph4/tools/fleet/city_state.py` 每轮核对，不靠人记。
 
 ## 一、一句话定位（引用不复制）
 
 硅基城＝集团唯一战略主线；元宙（FluxVerse）＝集团直属独立载体（`AI.md`）。
-城的本体在 `gaming/FluxVerse`（独立仓），人口在 `life/BigLife`，安家在 `house/BigHouse`，
-商业化在 `domain/BigDomain`——**四仓都不在主控机上**，这条后果见第六节。
+城的本体在 `subsidiaries/gaming/FluxVerse`（独立仓），人口在 `silicon-earth/life/BigLife`，安家在 `house/BigHouse`，
+商业化在 `subsidiaries/domain/BigDomain`——**四仓都不在主控机上**，这条后果见第六节。
 
 ## 二、三层结构（城 = 超个体）
 
 | 层 | 是什么 | 正身 |
 |---|---|---|
-| 世界本体 | 空间、路网、建筑、时间与天气 | `gaming/FluxVerse/docs/lowpoly3d-*.md` |
-| 生命体 | 城的器官（12 条体征）与代谢（事件→消化→保留） | `cph4/city-lab.md` |
-| 居民 | 智能细胞：脑（人口/认知/进化）+ 身（3D 接入） | `life/BigLife` |
+| 世界本体 | 空间、路网、建筑、时间与天气 | `subsidiaries/gaming/FluxVerse/subsidiaries/cph4/docs/lowpoly3d-*.md` |
+| 生命体 | 城的器官（12 条体征）与代谢（事件→消化→保留） | `subsidiaries/cph4/city-lab.md` |
+| 居民 | 智能细胞：脑（人口/认知/进化）+ 身（3D 接入） | `silicon-earth/life/BigLife` |
 
 三底座（规划底座 / 智能底座 / 工程底座）由 CPH4 总装，BigLife 联合主理——**不另立实验室、不建新循环、不加新台账**。
 
@@ -53,7 +53,7 @@
 
 ## 五、面清单（12 面，机读）
 
-`cph4/fleet/CITY-FACES-v1.json` 登记每面的：claim（一句话主张）/ status / evidence（证据路径）/
+`subsidiaries/cph4/fleet/CITY-FACES-v1.json` 登记每面的：claim（一句话主张）/ status / evidence（证据路径）/
 trigger（什么条件下才会动）/ owner / next。
 
 工具每轮做两件机器判断：
@@ -64,7 +64,7 @@ trigger（什么条件下才会动）/ owner / next。
 
 | # | 面 | 实况 | 下一步 |
 |---|---|---|---|
-| 1 | space 空间与美术 | 本机看不到 `gaming/FluxVerse`，无法实测 | 48 包授权＝CEO 物理件；需一份可读投影 |
+| 1 | space 空间与美术 | 本机看不到 `subsidiaries/gaming/FluxVerse`，无法实测 | 48 包授权＝CEO 物理件；需一份可读投影 |
 | 2 | residents 居民 | 人口库不在本机；3D 接入长期 open | 先出 20 居民端到端回执 |
 | 3 | owners 主体责任 | BigHouse/BigDomain 的 BLUEPRINT 本机不可读 | 至少让摘要件进总控仓 |
 | 4 | product-gate 产品闸 | **四项全空白**——这是最薄的一环 | 先把四闸写成"一句话+一个命令" |

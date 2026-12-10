@@ -41,7 +41,7 @@
 **台账失真三处（须对齐）**：
 - `MACHINE-ROSTER.json` 记传家宝 `OFFLINE-FLAPPING`、小钢炮 `PAUSED-BY-CEO`（offline 7d）→ **实测两台 tailscale 均在线**（监听未起）。
 - `STATIONS.json` 记 visual/audio `status: offline` → 同上失真。
-- `Tools/fleet-nodes.json` 记 bm-a `root: C:/Users/sjs20/Desktop/FluxGroup` → **该路径不存在**，实际为 `D:\FluxGroup`。
+- `subsidiaries/cph4/tools/fleet-nodes.json` 记 bm-a `root: C:/Users/sjs20/Desktop/FluxGroup` → **该路径不存在**，实际为 `D:\FluxGroup`。
 
 ---
 
@@ -135,9 +135,9 @@
 | 2 | **机器分配单源**：以本件 §5.2 为准，回写 `PLAN.json` 的 `machine` 与 `module.json` 的 `owner`；`OWNERS-world.json` 标为「已被 PLAN 取代」或反向 | `plan_check.py` 无 owner/machine 冲突 |
 | 3 | **停用机/未装机模块改派**：w1/w2/w3/w4/p1/v3/b1/b3/b4/r1/r2 从「小钢炮/算力大脑」改派公司生产力机 | `PLAN.json` 无 `blocked`、无停用机 |
 | 4 | **PLAN 补 `done` 态**并回写 14 条已完成任务（现无 done 态可表达，条目全部仍 queued/in_flight） | TASKS 14 done 与 PLAN 一致 |
-| 5 | **台账对齐**：按 §三 修正 `MACHINE-ROSTER.json`、`STATIONS.json`、`Tools/fleet-nodes.json`（bm-a root 指向不存在的 Desktop 路径） | 三份与实测一致 |
+| 5 | **台账对齐**：按 §三 修正 `MACHINE-ROSTER.json`、`STATIONS.json`、`subsidiaries/cph4/tools/fleet-nodes.json`（bm-a root 指向不存在的 Desktop 路径） | 三份与实测一致 |
 | 6 | **本机计划任务**：本机只有 `FluxGroup-StructureCheck`（S4U）与 `HQ-MemoryBudgetGate`（**logon=Interactive，违反 S4U 律**）；**无 `HQ-ProductionClaim`** → 本机当前**无法认领卡** | 任务改 S4U；补认领任务 |
-| 7 | **车道文件过期**：`cph4/fleet/lanes/*.json` 5 份 mtime 停在 2026-12-02 10:55（7 天前），按 `lanes.py` STALE_MIN=120 全部应告警 | 车道看板可刷新 |
+| 7 | **车道文件过期**：`subsidiaries/cph4/fleet/lanes/*.json` 5 份 mtime 停在 2026-12-02 10:55（7 天前），按 `lanes.py` STALE_MIN=120 全部应告警 | 车道看板可刷新 |
 | 8 | **第二写者隔离**：在 B23 落地前，另一会话与本会话须走 worktree，不再同仓直写 | `git status` 无他人未提交改动 |
 
 ---

@@ -19,7 +19,7 @@
 | D6 崩溃重放写重同一天 | advance 前查该 day 是否已存在，存在则拒绝推进 | 断电重启不产生重复 day；validate 仍绿 | ✅ 定法，进 backlog |
 | D5/D9 交付门/守卫自报 | 交付只认 tools/deliver.py；guard 身份改由 pre-commit/pre-push 挂远端任务板校验 | 非持有者/无 verify 被拒；guard 不再自报可放行 | 🟡 定法，待落地钩子 |
 | D8 单写者租约/fencing | claim 推 `refs/leases/<task>` + `--force-with-lease`；事件带 (owner,lease_epoch) pre-push 校验 | 两副本同时 claim 只有一个成功；fencing 冲突被拦 | 🟡 定法，解禁前必须 |
-| 性能预算/画质档(PC) | 沿用 Tools/pc-quality-presets-20261208.md 六档；分档 URP asset、SteamDeck 走 40fps/1280×800 | 六档各自实测达标；非同一 asset 假降 | 🟡 有档待实测 |
+| 性能预算/画质档(PC) | 沿用 subsidiaries/cph4/tools/pc-quality-presets-20261208.md 六档；分档 URP asset、SteamDeck 走 40fps/1280×800 | 六档各自实测达标；非同一 asset 假降 | 🟡 有档待实测 |
 | 存档/快照口径 | world 状态 Python 权威、前端只读快照；snapshot.schema.json 版本协商 | 前端零写；快照可复算 | ✅ 沿用 |
 | UI 字号/安全区 | PC 正文≥18px@1080p、SteamDeck 放大档；安全区左右≥5%、上下≥4%；超宽保纵向 | 1080p 与 1280×800 可读；超宽不裁纵向 | 🟡 设默认 |
 | 音频策略 | 氛围/环境优先，音乐克制；不引入无授权曲库；TTS 配音仅可选 | 无版权风险曲目；无 AI 味配音硬塞 | ✅ 定策 |

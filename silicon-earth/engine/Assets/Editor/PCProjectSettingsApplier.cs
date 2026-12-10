@@ -11,7 +11,7 @@ namespace SiliconEarth.Quality.EditorTools
     {
         private const string AutoKey = "SiliconEarth.PCProjectSettings.Auto.v2";
 
-        [MenuItem("Tools/PC Quality/Apply Project Settings")]
+        [MenuItem("subsidiaries/cph4/tools/PC Quality/Apply Project Settings")]
         public static void ApplyAll()
         {
             ApplyCommon();

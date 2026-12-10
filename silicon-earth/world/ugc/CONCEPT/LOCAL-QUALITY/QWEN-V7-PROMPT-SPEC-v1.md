@@ -7,7 +7,7 @@
 ## 拼装公式
 
 ```
-[S] 主体 + [F] 形体 + [T] 科技 + [B] 笔触 + [L] 光色 + [Tools/asset_index.py] 材质 + [Q] 质感强化 + [N] 负面
+[S] 主体 + [F] 形体 + [T] 科技 + [B] 笔触 + [L] 光色 + [subsidiaries/cph4/tools/asset_index.py] 材质 + [Q] 质感强化 + [N] 负面
 ```
 
 顺序不可乱。Qwen 对前 60 个 token 权重最高，`[S]` 必须永远第一。
@@ -55,7 +55,7 @@ under 10 percent cool accent, clean resting areas, near-black zero
 > 2026-12-06 修正：暖调必须前置且重复，sky-teal 限定 `limited to recesses`。
 > 原版把 teal shadow 与 warm 并列写，Qwen 会平均用力导致整体偏冷偏灰。
 
-### [Tools/asset_index.py] 材质分区（互不糊）
+### [subsidiaries/cph4/tools/asset_index.py] 材质分区（互不糊）
 ```
 distinct hard-edged material zones: anodized alloy, ceramic composite panel, sealed concrete,
 technical fabric, thin resin, 1-3 brush clusters each, clean boundaries, materials never blend

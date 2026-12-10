@@ -48,7 +48,8 @@ namespace SiliconEarth.Ugc
     public sealed class UgcPlacement
     {
         public string moduleId;
-        public Vector3 position;   // 相对地块原点（地块左下角）的局部坐标，y=0 为地面
+        public Vector3 position;   // 相对地块原点（地块左下角）的局部坐标；层高看 baseY
+        public float baseY;        // 楼层偏移（米）：0=地面；单层模块叠楼时每层 += 模块高
         public int yaw;            // 0 / 90 / 180 / 270
         public int scaleStep;      // 0=原始尺寸；预留 1=1.5x，2=2x
     }

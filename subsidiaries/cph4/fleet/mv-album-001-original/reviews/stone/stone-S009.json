@@ -1,0 +1,55 @@
+{
+ "shot": "stone-S009",
+ "film": "stone",
+ "test": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-S009_480.mp4",
+  "clip_mtime": 1796359560.9509377,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-S009-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-S009_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 2208647,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 124,
+   "duration": 5.167,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.17,
+     "contrast": 0.153,
+     "warmth": 0.062
+    },
+    {
+     "luma": 0.111,
+     "contrast": 0.155,
+     "warmth": 0.036
+    },
+    {
+     "luma": 0.175,
+     "contrast": 0.152,
+     "warmth": 0.063
+    }
+   ],
+   "warmth_mid": 0.036,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 12:46:10",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director",
+   "at": "2026-12-04 13:47:25",
+   "round": 1,
+   "fails": [],
+   "note": "亚述王侧脸浮雕+前景暗柱扫过（设计调度）；角冠沿自已签浮雕板，按正典接受"
+  }
+ },
+ "scene": "sc01-stele-king-carving",
+ "lyric": "刻在黑色的玄武岩"
+}

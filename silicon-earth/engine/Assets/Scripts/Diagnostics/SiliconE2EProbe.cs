@@ -13,7 +13,7 @@ namespace SiliconEarth.Diagnostics
     {
         public bool autoRun = true;
         public float sampleDelay = 0.5f;
-        public string reportDir = "Tools/closure-reports";
+        public string reportDir = "subsidiaries/cph4/tools/closure-reports";
 
         private static readonly string[] GlobalNames =
         {

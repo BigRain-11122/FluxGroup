@@ -2,7 +2,7 @@
 
 > 2026-12-06 · 只读研究，不进机检门、不改机位/栅格/世界数据；本轮唯一写入 = 本件。
 > 参考图（用户指定）：`C:\Users\Dasheng\.codely\temp\0f997b51-4c1a-576f-9ec7-9bb47061a35c\image.png`
-> 当前本地图（对照对象）：`K:\Fluxgroup\FluxGroup\world\ugc\media\silicon-art\concept-v6\repair-restrained-6b14.png`
+> 当前本地图（对照对象）：`K:\Fluxgroup\FluxGroup\world\ugc\subsidiaries\media\silicon-art\concept-v6\repair-restrained-6b14.png`
 > 口径：参考图只用来提取**可迁移的语言**，不取像素、不取角色、不取构图版权元素（见 §3）。
 
 ---

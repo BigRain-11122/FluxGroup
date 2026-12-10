@@ -108,7 +108,7 @@ python modules/m-p1-resident/cli.py behavior --day 685
 ### 5.1 `tests/test_cli.py` 对消费契约的影响
 
 命令面在 T9 / AD-001 / AD-002 之后已扩到 18 个命令（show/next/list/stats/derive/behavior/bonds/
-merge/split/import/gen/wave2/life/powers/coverage/grow/migrate-needs/selftest），
+merge/split/import/gen/wave2/silicon-earth/life/powers/coverage/grow/migrate-needs/selftest），
 `test_cli.py` 是**整条命令面的冒烟闸**，
 与消费契约的关系有三点必须知道：
 

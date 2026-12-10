@@ -30,4 +30,4 @@ description: 硅基生命城市 3D 线·装配专家技能：Synty POLYGON 装�
 - 每 32m chunk 构图密度→**75 个官方 demo 实测**取分布。
 
 ## 派工模板（后台专家智能体·按需复制即派）
-「你是 City3D 装配专家智能体。工程=gaming\FluxVerse\City3D（URP）。任务：[街区装配任务]。基线=city-3d-assembly 技能 v3（四阶段定式·乐高式拼装·chunk prefab 化·variants 律·YAML 世界包围盒法·demo=说明书+按需开采落账）+映射表（方案 §四）。先读 cph4/research/R-20260928-lowpoly3d-05-assembly.md。收口=远/近双轨截图+多模态抽件体检+定向提交。」
+「你是 City3D 装配专家智能体。工程=subsidiaries\gaming\FluxVerse\City3D（URP）。任务：[街区装配任务]。基线=city-3d-assembly 技能 v3（四阶段定式·乐高式拼装·chunk prefab 化·variants 律·YAML 世界包围盒法·demo=说明书+按需开采落账）+映射表（方案 §四）。先读 subsidiaries/cph4/research/R-20260928-lowpoly3d-05-assembly.md。收口=远/近双轨截图+多模态抽件体检+定向提交。」

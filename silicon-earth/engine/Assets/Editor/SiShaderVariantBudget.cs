@@ -5,7 +5,7 @@
 // enforces a budget. It does NOT modify shaders (removing pragmas blindly breaks skinning
 // and shadow quality); it gives a measurable gate so stripping can be done deliberately.
 // Usage (batchmode): -executeMethod SiliconEarth.EditorTools.SiShaderVariantBudget.Run
-// Usage (menu): Tools/Closure/Shader Variant Budget
+// Usage (menu): subsidiaries/cph4/tools/Closure/Shader Variant Budget
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ namespace SiliconEarth.EditorTools
     public static class SiShaderVariantBudget
     {
         private const string SHADER_DIR = "Assets/SiliconToon/Shaders";
-        private const string REPORT = "Tools/closure-reports/shader-variant-budget.json";
+        private const string REPORT = "subsidiaries/cph4/tools/closure-reports/shader-variant-budget.json";
         // Budget per shader (theoretical variants). Character/Building legitimately carry URP
         // shadow+fog+instancing; the cap is set well above one quality tier but far below blowup.
         private const int PER_SHADER_WARN = 8192;
@@ -33,7 +33,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Closure/Shader Variant Budget")]
+        [MenuItem("subsidiaries/cph4/tools/Closure/Shader Variant Budget")]
         public static void RunFromMenu() { Run(); }
 
         private static bool DoRun()

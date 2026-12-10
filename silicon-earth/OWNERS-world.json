@@ -78,7 +78,7 @@
       "owner": "集成席"
     },
     {
-      "path": "docs/",
+      "path": "subsidiaries/cph4/subsidiaries/cph4/docs/",
       "owner": "集成席"
     },
     {
@@ -165,7 +165,7 @@
         "engine/README.md",
         "engine/.gitignore",
         "engine/.gitattributes",
-        "modules/m-a4-engine/docs/"
+        "modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/"
       ]
     },
     {
@@ -268,7 +268,7 @@
         "modules/m-p1-resident/README.md",
         "modules/m-p1-resident/MODULE.md",
         "modules/m-p1-resident/AGENT-DESIGN.md",
-        "modules/m-p1-resident/docs/",
+        "modules/m-p1-resident/subsidiaries/cph4/subsidiaries/cph4/docs/",
         "modules/m-p1-resident/module.json",
         "modules/m-p1-resident/.gitignore",
         "modules/m-p1-resident/STATE-CARD.md",
@@ -343,7 +343,7 @@
         "modules/m-w2-clock/tools/",
         "modules/m-w2-clock/MODULE.md",
         "modules/m-w2-clock/FACTION-MATRIX.md",
-        "modules/m-w2-clock/docs/",
+        "modules/m-w2-clock/subsidiaries/cph4/subsidiaries/cph4/docs/",
         "modules/m-w2-clock/module.json",
         "modules/m-w2-clock/tests/"
       ]

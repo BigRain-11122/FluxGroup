@@ -17,7 +17,7 @@ namespace SiliconEarth.EditorTools
     public static class SiFullDistrictShot
     {
         private const string TAG = "FULLDIST";
-        private const string OUT = "Tools/closure-reports/full-district";
+        private const string OUT = "subsidiaries/cph4/tools/closure-reports/full-district";
         private const int W = 1280, H = 720;
 
         private struct Mood { public string Id; public float Hour; public float Daylight; public bool Warm;

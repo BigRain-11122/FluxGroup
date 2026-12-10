@@ -130,7 +130,7 @@ python modules/m-w2-clock/tools/drift_1000.py --days 60 --seed 0 --report-out /t
 ```bash
 # 1000 天整跑（副本里跑，真树只读；JSON 到 stdout，报告落盘）
 python modules/m-w2-clock/tools/drift_1000.py --days 1000 --seed 0 \
-  --json-out drift-1000d.json --report-out modules/m-w2-clock/docs/DRIFT-1000D.md
+  --json-out drift-1000d.json --report-out modules/m-w2-clock/subsidiaries/cph4/docs/DRIFT-1000D.md
 ```
 
 怎么读这次 210 天的结果：210 天足够覆盖 **一个完整 200 天判据窗口**（塌缩判据成立），
@@ -143,5 +143,5 @@ python modules/m-w2-clock/tools/drift_1000.py --days 1000 --seed 0 \
 | 文件 | 作用 |
 | --- | --- |
 | `modules/m-w2-clock/tools/drift_1000.py` | 可复跑：副本里推进 N 天，六项指标 → JSON；`--report-out` 渲染本报告的表格部分 |
-| `modules/m-w2-clock/docs/DRIFT-1000D.md` | 本文件（结论 + 六项前后对照 + 建议 + 复跑） |
+| `modules/m-w2-clock/subsidiaries/cph4/docs/DRIFT-1000D.md` | 本文件（结论 + 六项前后对照 + 建议 + 复跑） |
 | `modules/m-w2-clock/tests/test_drift_1000.py` | 60 天小样本验收：真树零改动、六项齐全、无越界、报告与 JSON 一致 |

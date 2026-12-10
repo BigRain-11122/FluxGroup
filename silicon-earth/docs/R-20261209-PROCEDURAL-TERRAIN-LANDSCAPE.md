@@ -95,4 +95,4 @@ $p.ExitCode
 | FLOW-NODE | coverage=2.15% max=1 | [1%,15%] 且 ≥0.9 |
 | CARVE-DEPTH | inRiver=8.8（下切 1.2）outRiver=10（0） | 1.2±0.01 / =0 |
 
-复跑日志：`%TEMP%\si-terrain-prod2.log`；回执：`engine/Tools/closure-reports/terrain-acceptance.json`（37 条，verdict=PASS）。
+复跑日志：`%TEMP%\si-terrain-prod2.log`；回执：`engine/subsidiaries/cph4/tools/closure-reports/terrain-acceptance.json`（37 条，verdict=PASS）。

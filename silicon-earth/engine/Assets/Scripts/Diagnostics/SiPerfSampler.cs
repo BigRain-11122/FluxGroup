@@ -17,7 +17,7 @@ namespace SiliconEarth.Diagnostics
         [SerializeField] private bool autoStart = true;
         [SerializeField] private float sampleSeconds = 20f;
         [SerializeField] private int warmupFrames = 60;
-        [SerializeField] private string outDir = "Tools/closure-reports";
+        [SerializeField] private string outDir = "subsidiaries/cph4/tools/closure-reports";
 
         private readonly List<float> _frameMs = new List<float>(4096);
         private float _elapsed;

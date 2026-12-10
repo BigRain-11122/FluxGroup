@@ -1,0 +1,204 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-09",
+  "authority": "subsidiaries/cph4/fleet/GIT-GOVERNANCE-v1.md",
+  "repos": [
+    {
+      "id": "main",
+      "path": ".",
+      "remote": "git@github.com:BigRain-11122/FluxGroup.git",
+      "branch": "main",
+      "writers": [
+        "bm-a",
+        "bm-m-1"
+      ],
+      "readonly": [
+        "bm-b",
+        "bm-c",
+        "bm-d"
+      ],
+      "archived": false
+    },
+    {
+      "id": "bigcompute",
+      "path": "subsidiaries/compute/BigCompute",
+      "remote": "git@github.com:BigRain-11122/BigCompute.git",
+      "branch": "main",
+      "writers": [
+        "bm-d"
+      ],
+      "readonly": [
+        "bm-a",
+        "bm-b",
+        "bm-c",
+        "bm-m-1"
+      ],
+      "archived": false
+    },
+    {
+      "id": "bigdomain",
+      "path": "subsidiaries/domain/BigDomain",
+      "remote": "git@github.com:BigRain-11122/BigDomain.git",
+      "branch": "main",
+      "writers": [
+        "bm-a"
+      ],
+      "readonly": [
+        "bm-b",
+        "bm-c",
+        "bm-d",
+        "bm-m-1"
+      ],
+      "archived": false
+    },
+    {
+      "id": "biglife",
+      "path": "silicon-earth/life/BigLife",
+      "remote": "git@github.com:BigRain-11122/Biglife.git",
+      "branch": "main",
+      "writers": [
+        "bm-c"
+      ],
+      "readonly": [
+        "bm-a",
+        "bm-b",
+        "bm-d",
+        "bm-m-1"
+      ],
+      "archived": false
+    },
+    {
+      "id": "bigmoney",
+      "path": "subsidiaries/quant/bigmoney",
+      "remote": "git@github.com:BigRain-11122/BigMoney.git",
+      "branch": "main",
+      "writers": [
+        "bm-b"
+      ],
+      "readonly": [
+        "bm-a",
+        "bm-c",
+        "bm-d",
+        "bm-m-1"
+      ],
+      "archived": false
+    },
+    {
+      "id": "biggame",
+      "path": "subsidiaries/gaming/work/GimmeAll",
+      "remote": "git@github.com:BigRain-11122/BigGame.git",
+      "branch": "main",
+      "writers": [
+        "bm-a"
+      ],
+      "readonly": [
+        "bm-b",
+        "bm-c",
+        "bm-d",
+        "bm-m-1"
+      ],
+      "archived": false
+    },
+    {
+      "id": "minigame",
+      "path": null,
+      "remote": "git@github.com:BigRain-11122/MiniGame.git",
+      "branch": "master",
+      "writers": [],
+      "readonly": [],
+      "archived": true,
+      "note": "旧 8 小游戏 monorepo，已归档"
+    },
+    {
+      "id": "bigmoney-data",
+      "path": null,
+      "remote": "git@github.com:BigRain-11122/BigMoney-data.git",
+      "branch": "main",
+      "writers": [],
+      "readonly": [],
+      "archived": true,
+      "note": "旧数据通道，已归档"
+    },
+    {
+      "id": "siliconverse",
+      "path": null,
+      "remote": "git@github.com:BigRain-11122/SILICONVERSE.git",
+      "branch": "main",
+      "writers": [
+        "bm-c"
+      ],
+      "readonly": [
+        "bm-a",
+        "bm-b",
+        "bm-d"
+      ],
+      "archived": false,
+      "note": "引擎独立仓，本机不驻留；主仓 silicon-earth/engine 是其工作副本面"
+    }
+  ],
+  "nested_ignored": [
+    "subsidiaries/compute/BigCompute",
+    "subsidiaries/domain/BigDomain",
+    "silicon-earth/life/BigLife",
+    "subsidiaries/quant/bigmoney",
+    "subsidiaries/gaming/work/GimmeAll"
+  ],
+  "limits": {
+    "block_mb": 20,
+    "warn_mb": 5,
+    "forbid_mb": 95,
+    "batch_push_mb": 200
+  },
+  "commit_policy": {
+    "add_by_path_only": true,
+    "one_writer_per_branch": true,
+    "forbid_force_push": true,
+    "forbid_no_verify": true,
+    "history_immutable_globs": [
+      "subsidiaries/cph4/docs/orders*",
+      "subsidiaries/cph4/docs/decisions*",
+      "subsidiaries/cph4/docs/audits/*",
+      "subsidiaries/cph4/docs/fleet-notices/*",
+      "subsidiaries/cph4/fleet/evolution-ledger*",
+      "subsidiaries/cph4/fleet/reflection-journal.md",
+      "subsidiaries/cph4/research/*",
+      "subsidiaries/cph4/docs/AI-KB/*",
+      "subsidiaries/cph4/docs/_archive/*"
+    ],
+    "types": [
+      "feat",
+      "fix",
+      "refactor",
+      "docs",
+      "chore",
+      "test",
+      "release"
+    ]
+  },
+  "single_instance": [
+    {
+      "resource": "团结编辑器",
+      "rule": "silicon-earth/engine 只许一台机器开",
+      "holder": "bm-c"
+    },
+    {
+      "resource": "世界推进 settle/derive",
+      "rule": "同机不得并行两个推进"
+    },
+    {
+      "resource": "GPU 长批",
+      "rule": "用自愈循环 runner，禁裸 Start-Process 承载"
+    }
+  ],
+  "gates": [
+    "silicon-earth/tools/module_map.py --check",
+    "silicon-earth/tools/slices.py --check",
+    "silicon-earth/tools/plan_check.py",
+    "silicon-earth/tools/world_health.py --check",
+    "subsidiaries/cph4/tools/fleet/arch_check.py --check",
+    "subsidiaries/cph4/tools/fleet/doc_map.py --check",
+    "subsidiaries/cph4/tools/fleet/subsidiary_dirs.py",
+    "subsidiaries/cph4/tools/fleet/naming_check.py --staged",
+    "subsidiaries/cph4/tools/fleet/git_gov_check.py --check"
+  ]
+}

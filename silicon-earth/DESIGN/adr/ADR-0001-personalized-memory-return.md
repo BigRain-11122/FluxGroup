@@ -18,7 +18,7 @@ PLAY-v0.2 公理 5（记忆与名声）已定义 `kept → faded → unrecognize
 - `memory.json`（m-p1-resident/data）：`kind=kept`、`event_id`、`person_id`、`day`。示例 `M0028`(P0803,E0001,kept)。
 - `people.json`：记忆跨度字段（三年/三天/全部/记不住）——决定三结局走哪一支。
 - `state.json`（m-w3-settle/data）：`regions[].positivity/state/events`——区数值留痕位。
-- 现役数据源四件全部存在；三处留痕由 Tools/trace_gate.py 机验（见 ADR 工具闸）。
+- 现役数据源四件全部存在；三处留痕由 subsidiaries/cph4/tools/trace_gate.py 机验（见 ADR 工具闸）。
 
 ## 契约增量（【契约后】）
 - 【契约后】`return_visit` 首位排序契约：被帮者按 `by:player help` 的 causes 晋升，不接留存权重。
@@ -30,7 +30,7 @@ PLAY-v0.2 公理 5（记忆与名声）已定义 `kept → faded → unrecognize
 1. 任取一条 `type=help` 事件，其 `event_id` 至少命中一条 `person_id ∈ actors` 的 kept 记忆（可复算）。
 2. 同一事件的 `region_id` 在 `state.json` 有对应区条目（数值存在）。
 3. 三结局三选一按记忆跨度可达；记不住者同权可晋升（负控：不得因跨度短被排除）。
-4. `Tools/trace_gate.py --self-test` PASS，且删任一处留痕判红。
+4. `subsidiaries/cph4/tools/trace_gate.py --self-test` PASS，且删任一处留痕判红。
 
 ## 风险与翻案条件
 - 风险（红队总攻）：晋升接进推荐排序=系统替你挑牵挂；补红点/推送=回访打卡；1190 记不住者被隐性判「不值得帮」。

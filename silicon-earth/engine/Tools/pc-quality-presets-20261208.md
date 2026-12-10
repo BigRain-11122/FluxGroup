@@ -72,7 +72,7 @@ RTX 5070 3.68%、RTX 3060 3.57%、RTX 4060 Laptop 3.41%、RTX 4060 3.25%、RTX 3
 
 ## 5. 落地件
 
-1. Assets/Editor/PCQualityPresetBuilder.cs：菜单 Tools/PC Quality/Build Presets，复制 4 个 URP asset 变体并绑定 QualitySettings。
+1. Assets/Editor/PCQualityPresetBuilder.cs：菜单 subsidiaries/cph4/tools/PC Quality/Build Presets，复制 4 个 URP asset 变体并绑定 QualitySettings。
 2. Assets/Scripts/Quality/PCQualityAutoSelect.cs：按显存/GPU 自动选档，玩家可用 PlayerPrefs 覆盖。
 3. Assets/Scripts/CameraRig/TopDownCameraRig.cs：俯视三档 + 超宽适配。
 4. Assets/Scripts/UI/UIScaleAdapter.cs：4K/比例 UI 适配。

@@ -209,7 +209,7 @@
 1. 扩缩容事件日志（scale-out/in 时间戳、触发指标、冷却期）+ 一次真实峰值演练；扩容期间 p95 不破 120 ms。
 2. 容量闸测试：注入 110% 容量，记录排队 / 拒绝原因分布；无静默降级。
 3. 反作弊：误封率与申诉处理回执；审计链 digest 连续、篡改样本被拒。
-4. 成本报表：`$/CCU-月` 按 compute/egress/storage 分项，附云账单截图或导出；**无账单则 NOT ASSESSED，不得用估算替代**。
+4. 成本报表：`$/CCU-月` 按 subsidiaries/compute/egress/storage 分项，附云账单截图或导出；**无账单则 NOT ASSESSED，不得用估算替代**。
 
 **停线条件**：成本/玩家月超预算且无收敛路径（D26 §6 翻案条件）；容量闸失效导致雪崩；反作弊误封不可控；扩缩容触发 p95 破门连续两轮；审计链可篡改。
 
@@ -300,11 +300,11 @@
 | 5 | 带宽 / 影子 | 20 Hz/30 实体 30–50 Kbps/人；30 Hz 50–90 Kbps；60 Hz 100–180 Kbps；delta 压缩省 70–90%；CS:GO 10–15 KB/s；50 人@20 Hz@20 B/transform ≈ 960 KB/s 服务端出口 | [Godot/Unity 快照预算](https://gamineai.com/blog/snapshot-bandwidth-budgeting-co-op-sessions-godot-4-5-enet-vs-unity-netcode-for-gameobjects-2026)、[KinematicSoup 带宽](https://www.kinematicsoup.com/blog/why-is-my-multiplayer-bandwidth-cost-so-high)、[通用 netcode 指南](https://generalistprogrammer.com/tutorials/game-networking-complete-multiplayer-guide-2025) |
 | 6 | 事件总线吞吐 | Kafka 500k–1M+ msg/s（批量，4 vCPU/8 GB）；NATS JetStream 200k–400k/s（持久化）；NATS core 11–12M/s；RabbitMQ 50k–100k/s | [Onidel 2025 基准](https://www.onidel.com/blog/nats-jetstream-rabbitmq-kafka-2025-benchmarks)、[Broker 对比](https://petrolmuffin.github.io/BrokersPerformance) |
 | 7 | 出口单价 | AWS <10 TB $0.09/GB、10–50 TB $0.085、至 150 TB $0.07；CloudFront $0.085/GB 首 10 TB；Cloudflare R2 出口 $0；Bunny $0.005–0.01/GB | [Spendark 云出口指南](https://www.spendark.com/blog/cloud-egress-costs-guide)、[EgressCost 2026-11-21 核对](https://egresscost.com/cdn-pricing)、[CDN 供应商清单](https://github.com/network-infrastructure/cdn-providers) |
-| 8 | 可用性数学 | 99.9%/30 天 = 43 min 12 s；99.99% = 4 min 19 s；99.9% 需 LB + 多实例 + 托管 DB + on-call；≥3 区域探针、10–30 s 间隔，60 s 探针有 ~1 min 分辨率盲区 | [Uptimera](https://www.uptimera.com/blog/sla-99-9-vs-99-99-explained)、[PingThat](https://pingthat.dev/docs/uptime-sla-math)、[GoatHost SLA](https://goathost.gg/legal/sla) |
+| 8 | 可用性数学 | 99.9%/30 天 = 43 min 12 s；99.99% = 4 min 19 s；99.9% 需 LB + 多实例 + 托管 DB + on-call；≥3 区域探针、10–30 s 间隔，60 s 探针有 ~1 min 分辨率盲区 | [Uptimera](https://www.uptimera.com/blog/sla-99-9-vs-99-99-explained)、[PingThat](https://pingthat.dev/subsidiaries/cph4/docs/uptime-sla-math)、[GoatHost SLA](https://goathost.gg/legal/sla) |
 | 9 | CCU → 服务器量级 | 100=少量服、1k=50–200 服、10k=成本变材料、100k=多区必需、250k+=需已验证基础设施与多供应商故障转移；峰值/均值 2×–5× | [Gameye CCU 词条](https://gameye.com/glossary/ccu) |
 | 10 | 全成本锚点 | 5,000 CCU 月 $27,230（compute $6,480 / egress $3,750 / DevOps $17,000 = 61%）；峰值 2,000 均值 300 的账单差异可达 5× | [Calcix 2026 预算指南](https://calcix.net/guides/business-startup/cost-to-run-multiplayer-game-servers-2026)、[KinematicSoup 成本](https://www.kinematicsoup.com/blog/how-much-does-it-cost-to-build-and-run-a-multiplayer-game) |
 | 11 | 反作弊 / DDoS | EAC 经 EOS 无许可费、无按玩家费；BattlEye 许可费不公开。Cloudflare Spectrum 小服约 $100–500/月，10 Gbps×3 h 攻击附加 $5k–13k（第三方估算）；通用 TCP/UDP 游戏需 Spectrum Enterprise / Magic Transit | [EAC vs BattlEye](https://faun.dev/toolbox/battleye-vs-easy-anti-cheat)、[MineGuard](https://mineguard.pro/en/blog/cloudflare-vs-dedicated-ddos-protection-gaming)、[DDoS 防护对比](https://tech-insider.org/cloudflare-vs-akamai-prolexic-ddos-protection-gaming-2026) |
-| 12 | 持久化参考 | 4000 玩家时全量位置快照最快 2.67 s 一次；持久状态应存为对创作内容的 delta；快照/崩溃恢复需等价 | [McGill 持久化论文](https://www.cs.mcgill.ca/~adenau/pub/persistance.pdf)、[存档系统实践](https://andrewaltimit.github.io/Documentation/docs/gamedev/save-systems.html) |
+| 12 | 持久化参考 | 4000 玩家时全量位置快照最快 2.67 s 一次；持久状态应存为对创作内容的 delta；快照/崩溃恢复需等价 | [McGill 持久化论文](https://www.cs.mcgill.ca/~adenau/pub/persistance.pdf)、[存档系统实践](https://andrewaltimit.github.io/Documentation/subsidiaries/cph4/docs/gamedev/save-systems.html) |
 
 > **可靠性提示**：#4/#5/#7/#10/#11 含二手评测与厂商对比页，量级可信、精确值不可信；任何进入验收的数字必须替换为本项目实测（§4）。
 
@@ -318,7 +318,7 @@
 带宽/CCU-月  = bytes/s × 2,628,000 s ÷ 1e9
              ≈ 10–16 GB                     【内部估算，代入 30–50 Kbps 公开基准】
 writer 数    = CCU ÷ (250–400 CCU/writer)    【内部估算，公开 20 Hz 5,000/线程留 8–20× 余量】
-compute/月   = writer 数 × $106–423          【内部估算，公开单价派生】
+subsidiaries/compute/月   = writer 数 × $106–423          【内部估算，公开单价派生】
 egress/月    = GB/月 × $0.07–0.09            【内部估算，公开阶梯价；S4+ 需谈价】
 总带宽/月    = CCU × (10–16 GB/CCU-月)       【内部估算】
 ```
@@ -333,7 +333,7 @@ egress/月    = GB/月 × $0.07–0.09            【内部估算，公开阶梯
 | S4 | $32k–212k | $10k–80k（已谈价假设） | $58k–108k | $100k–400k | $1.0–4.0 |
 | S5 | $159k–1.06M | $50k–400k（已谈价假设） | $91k–140k | $300k–1.5M | $0.6–3.0 |
 
-- 含人力：以【公开基准】5k CCU $27,230/月（其中人力 $17,000）为锚外推；S3 全成本 $50k–100k/月【内部估算】。人力占比在小规模最大、大规模被 compute/egress 反超。
+- 含人力：以【公开基准】5k CCU $27,230/月（其中人力 $17,000）为锚外推；S3 全成本 $50k–100k/月【内部估算】。人力占比在小规模最大、大规模被 subsidiaries/compute/egress 反超。
 - **最大杠杆**：峰值/均值 2×–5×【公开基准】。按峰值常驻 vs 按均值弹性，成本可差 5×【公开基准】；S3 起自动扩缩容直接决定单位经济性。
 - **免费出口选项**：Cloudflare R2 $0/GB【公开基准】可显著改变 S4/S5 的 egress 行；但游戏 TCP/UDP 不走普通 CDN，需另测【内部估算】。
 - **禁止**：以上任何数字不得写成"实测成本"；S3 门要求的是**有账单的** `$/CCU-月`，不是本表。
@@ -354,10 +354,10 @@ egress/月    = GB/月 × $0.07–0.09            【内部估算，公开阶梯
 | 状态存储 | 快照历史 + 事件日志磁盘占用，按分片分列 | `du` 输出 + 保留策略 | `NOT ASSESSED` |
 | 带宽 | 服务端出口计数器 + 云账单双向核对 | 监控导出 + 账单 CSV | `NOT ASSESSED` |
 | 实例数 | 编排系统实例清单 + 每片 writer 归属 | 分片映射表 + lease 日志 | `NOT ASSESSED` |
-| 服务器成本 | 云账单按 CCU-月归集，分项 compute/egress/storage | 账单导出 + `$/CCU-月` 报表 | `NOT ASSESSED` |
+| 服务器成本 | 云账单按 CCU-月归集，分项 subsidiaries/compute/egress/storage | 账单导出 + `$/CCU-月` 报表 | `NOT ASSESSED` |
 | 可用性 99.9% | ≥3 区域探针、10–30 s 间隔、30 天窗口，排除项先定版 | 探针记录 + 43 min 12 s 预算消耗表 | `NOT ASSESSED` |
 
-**执行前置**：先补 `docs/engine-reference/unity/VERSION.md` 与构建钉（W7 §五第 1 步），否则任何采样不可比；引擎相关项在 T 门 PASS 前保持 `NOT ASSESSED`。
+**执行前置**：先补 `subsidiaries/cph4/docs/engine-reference/unity/VERSION.md` 与构建钉（W7 §五第 1 步），否则任何采样不可比；引擎相关项在 T 门 PASS 前保持 `NOT ASSESSED`。
 
 ---
 

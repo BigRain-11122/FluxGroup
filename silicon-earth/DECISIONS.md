@@ -124,10 +124,10 @@ D13 接替 2026-12-03 旧评审的首发定位、阶段范围与对应指标。�
 CEO 原话：「修改最高正典，没有所谓的总控电脑，都是机队的一份子，我可能在每个机器随机时间发布命令，ceo才是总控，但ceo不发布的时候，你们各司其职，自动化运作」。
 
 - **唯一总控 = CEO**。没有总控电脑、没有主控机；所有机器都是机队一份子，地位平等。
-- CEO 可能在**任意一台机器、任意时间**下令：每台机器自己盯 `docs/orders.md` 与本机会话，令一到即最高优先。
+- CEO 可能在**任意一台机器、任意时间**下令：每台机器自己盯 `subsidiaries/cph4/docs/orders.md` 与本机会话，令一到即最高优先。
 - CEO 不下令时，**各司其职、自动化运作**：不等、不问、不请示；对外 / 花钱 / 不可逆三类仍停下请示（承 CHARTER §八与 RULES §一.6）。
 - 本仓文档（CHARTER / HANDBOOK / PARALLEL / START-HERE / ROADMAP / BACKLOG）里的「总控」**一律读作集成职责**——改契约、登记任务板、`--no-ff` 合并这三件事，谁按 PLAN 领到谁承担，不是某台机器；`PLAN.json` 的 owner 字段同此（m-f1-contracts 已改「集成席」）。需要裁决的事只有 CEO 能定。
-- 正身：`cph4/fleet/RULES.md` §〇、`cph4/canon/MASTER.md` §三。
+- 正身：`subsidiaries/cph4/fleet/RULES.md` §〇、`subsidiaries/cph4/canon/MASTER.md` §三。
 
 ---
 
@@ -334,7 +334,7 @@ CEO 令「你在本机建立一个团结引擎最新版本的工程吧。然后�
 
 - **现役工程基座**：`modules/m-a4-engine/project-t19`，团结 2022.3.62t19（1.11.2，本机最新已装）。D12 的 t17 钉版自此由本条接替；t17 工程 `project/` 保留到 T13 验收全部切到新工程后再退役。
 - **依赖**：包＝2d.sprite / 2d.tilemap / feature.2d 2.0.1 / textmeshpro 3.0.9 / ugui 1.0.0 / test-framework 1.1.33（版本抄自同机已验证的 t19 工程）；编辑器模块＝Windows 构建支持 + HMI Android + QNX（t19 未装微信小游戏支持，硅基世界首发 Steam 不依赖）。
-- **实证**：无头编译 0 错误；`FirstStreetBuild.BuildWindows` 32 秒出包，包内区域视图 day=765 / 9 区；`docs/verify_region_view.py` 已指向新工程。
+- **实证**：无头编译 0 错误；`FirstStreetBuild.BuildWindows` 32 秒出包，包内区域视图 day=765 / 9 区；`subsidiaries/cph4/docs/verify_region_view.py` 已指向新工程。
 - **职责**：公司生产力机（bm-a）＝硅基世界引擎块（m-a4-engine 及表现链）主责机器；其余功能照旧一模块一 owner 分模块开发，集成职责统筹（D11/D14）。
 
 ---
@@ -441,7 +441,7 @@ CEO 原话锚点：「我不回去做无限大的世界，大概率还是分地�
 
 ## D24 体素美术 LookDev 基准：按 MagicaVoxel 示例图重建 URP 色彩/后处理（2026-12-07，CEO 令「细细拆解，要在团结引擎里面落地」）
 
-1. **拆解正本**：`cph4/research/R-20261207-magica-sample-breakdown.md`。三张示例图实测明度跨度 152–162、中心比两侧亮 40–60 灰阶；冷色站台 91% 冷、教堂 75% 暖、湖畔 church 低饱和暖冷对撞。
+1. **拆解正本**：`subsidiaries/cph4/research/R-20261207-magica-sample-breakdown.md`。三张示例图实测明度跨度 152–162、中心比两侧亮 40–60 灰阶；冷色站台 91% 冷、教堂 75% 暖、湖畔 church 低饱和暖冷对撞。
 2. **落地件**：`engine/Assets/VoxelForge/Art/` 下生成 `DesktopTheme.asset`（基准）与 `NeonNight/CathedralWarm/DawnCool` 三变体，外加 `DesktopThemeVolume.prefab`；`VoxelForgeLookDev.cs` 幂等生成，预览相机启用 URP 后处理。
 3. **硬参数**：ACES + contrast +18 / saturation +5 / exposure +0.10 / colorFilter (0.96,0.98,1.0) / bloom 0.85@0.75 / vignette 0.25。变体参数以拆解正本为准。
 4. **两个必踩坑**：`VolumeProfile.Add<T>()` 必须配 `AssetDatabase.AddObjectToAsset`，否则组件序列化为 fileID 0；`UniversalRendererData.postProcessData` 必须挂官方 PostProcessData，否则相机 post=True 也不生效。

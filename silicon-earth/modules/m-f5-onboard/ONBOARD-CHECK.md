@@ -14,7 +14,7 @@
 | 项 | Windows | macOS | Linux |
 |---|---|---|---|
 | Python 命令 | `python` | `python3` | `python3` |
-| 一次性 git 钩子配置 | `powershell -ExecutionPolicy Bypass -File Tools\git-setup.ps1` | `sh Tools/git-setup.sh` | `sh Tools/git-setup.sh` |
+| 一次性 git 钩子配置 | `powershell -ExecutionPolicy Bypass -File subsidiaries\cph4\tools\git-setup.ps1` | `sh subsidiaries/cph4/tools/git-setup.sh` | `sh subsidiaries/cph4/tools/git-setup.sh` |
 | 控制台编码 | 默认 **cp936/GBK**；先 `$env:PYTHONUTF8=1` | 默认 UTF-8 | 默认 UTF-8 |
 | 路径写法 | `D:\...`（脚本内部会自己推导，命令里少写死路径） | `/Users/...` | `/home/...` |
 | 运行 POSIX 钩子需要 | Git for Windows 自带的 `sh.exe` | 系统自带 | 系统自带 |
@@ -74,20 +74,20 @@ git clone git@github.com:BigRain-11122/FluxGroup.git
 cd FluxGroup
 ```
 
-期望：clone 完成；`ls`（Windows `dir`）能看到 `silicon-earth/`、`Tools/`、`cph4/` 等顶层目录。
+期望：clone 完成；`ls`（Windows `dir`）能看到 `silicon-earth/`、`subsidiaries/cph4/tools/`、`subsidiaries/cph4/` 等顶层目录。
 
 ### 2.2 装 git 钩子（新克隆必须做一次，幂等）
 
 Windows：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File Tools\git-setup.ps1
+powershell -ExecutionPolicy Bypass -File subsidiaries\cph4\tools\git-setup.ps1
 ```
 
 macOS / Linux：
 
 ```bash
-sh Tools/git-setup.sh
+sh subsidiaries/cph4/tools/git-setup.sh
 ```
 
 期望（末行）：
@@ -96,7 +96,7 @@ sh Tools/git-setup.sh
 结论：本克隆已按集团规则配好
 ```
 
-中间应出现 `OK core.hooksPath=Tools/hooks`。**不做这步 = 体积门禁/路径门禁全部失效。**
+中间应出现 `OK core.hooksPath=subsidiaries/cph4/tools/hooks`。**不做这步 = 体积门禁/路径门禁全部失效。**
 
 ### 2.3 建独立工作区（一任务一分支，别在主工作树直接改）
 

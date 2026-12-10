@@ -12,8 +12,8 @@
 4. D:\FluxGroup\silicon-earth\engine\SiliconEarth\DESIGN\adr\ADR-0004-side-quest-as-story.md（T15 支线即故事）
 5. D:\FluxGroup\silicon-earth\engine\SiliconEarth\DESIGN\adr\ADR-0005-systemic-humor-and-world-voice.md（T16 系统涌现幽默与世界口吻）
 6. D:\FluxGroup\silicon-earth\engine\SiliconEarth\DESIGN\adr\ADR-0006-lightpoint-three-state-readability.md（T20 光点三态分层可读性）
-7. D:\FluxGroup\silicon-earth\engine\Tools\trace_gate.py（三处留痕机器闸）
-8. D:\FluxGroup\silicon-earth\engine\Tools\closure-reports\night-20261209-doc\SUMMARY.md（本报告）
+7. D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\trace_gate.py（三处留痕机器闸）
+8. D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\closure-reports\night-20261209-doc\SUMMARY.md（本报告）
 
 改动 1 个：
 9. D:\FluxGroup\silicon-earth\engine\DIRECTORY-CANON-v2.md（§二 Tools 清单加 trace_gate.py；§六 验收判据表加三处留痕闸行）
@@ -42,7 +42,7 @@ ADR-0006-lightpoint-three-state-readability.md 38
 全部 ≤80 行。
 
 ### 步骤3 trace_gate.py 三处留痕闸 —— 完成，self-test PASS
-实跑命令：`cd D:\FluxGroup\silicon-earth\engine; python Tools\trace_gate.py --self-test`
+实跑命令：`cd D:\FluxGroup\silicon-earth\engine; python subsidiaries\cph4\tools\trace_gate.py --self-test`
 ```
 OK    正样本-全三处          expect=True got=True (1/2/3=True/True/True)
 OK    负控-删①事件流         expect=False got=False (1/2/3=False/True/True)
@@ -53,7 +53,7 @@ OK    负控-记忆kind非kept      expect=False got=False (1/2/3=True/False/Tru
 SELFTEST=PASS
 RC_SELFTEST=0
 ```
-实跑命令：`python Tools\trace_gate.py`（全量真实数据）
+实跑命令：`python subsidiaries\cph4\tools\trace_gate.py`（全量真实数据）
 ```
 PATHS: events=...m-w2-clock\data\events.jsonl / memory=...m-p1-resident\data\memory.json / state=...m-w3-settle\data\state.json
 COUNTS: events=958 memories=722 regions=9

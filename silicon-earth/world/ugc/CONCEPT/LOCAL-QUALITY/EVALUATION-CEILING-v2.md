@@ -2,7 +2,7 @@
 
 > 2026-12-06 23:4x。对象 CEIL2-S1/S2（seed 255101/255102），六专家融合 prompt（v2修正：黄黑降级+手绘锁死）
 > + ComfyUI 专家 W1 两阶段链（4步1024²→4x-UltraSharp→12步低降噪精修→2048²），DetailDaemon 二阶段。
-> 产物 `media/silicon-art/local-quality-test/ceiling-v2/CEIL2-S*.png`（2048²）。
+> 产物 `subsidiaries/media/silicon-art/local-quality-test/ceiling-v2/CEIL2-S*.png`（2048²）。
 
 ## 一、关键胜利：seed 漂移被两阶段链解决
 

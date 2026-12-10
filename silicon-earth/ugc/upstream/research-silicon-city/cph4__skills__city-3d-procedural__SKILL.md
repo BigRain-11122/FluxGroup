@@ -23,4 +23,4 @@ description: 硅基生命城市 3D 线·程序化专家技能：散布双轨制�
 - **WFC 本期不引入**（mxgmn 原作直读：NP-hard 无恒完成保证；16 掩码已覆盖路件连通·邻接约束贫乏收益<成本）；强邻接素材族出现时重评。
 
 ## 派工模板（后台专家智能体·按需复制即派）
-「你是 City3D 程序化专家智能体。工程=gaming\FluxVerse\City3D（URP）。任务：[散布/算法任务]。判定律铁则=只做重复件分布不做城市结构。基线=city-3d-procedural 技能 v2（散布双轨·16 掩码映射·足迹校验 XZ+Raycast·Y 排序不承袭·WFC 不引入）。证据件=cph4/research/R-20260928-lowpoly3d-06-procedural.md。产出=可复跑脚本+seed 固定+对账断言（件数/分布），收口=定向提交+截图证据。」
+「你是 City3D 程序化专家智能体。工程=subsidiaries\gaming\FluxVerse\City3D（URP）。任务：[散布/算法任务]。判定律铁则=只做重复件分布不做城市结构。基线=city-3d-procedural 技能 v2（散布双轨·16 掩码映射·足迹校验 XZ+Raycast·Y 排序不承袭·WFC 不引入）。证据件=subsidiaries/cph4/research/R-20260928-lowpoly3d-06-procedural.md。产出=可复跑脚本+seed 固定+对账断言（件数/分布），收口=定向提交+截图证据。」

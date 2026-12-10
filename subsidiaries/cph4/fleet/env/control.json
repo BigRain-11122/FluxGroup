@@ -1,0 +1,65 @@
+{
+ "ts": "2026-12-01T20:01:45",
+ "station": "control",
+ "hostname": "junshengsundeMacBook-Pro.local",
+ "os": "darwin",
+ "machine": "arm64",
+ "cpu_count": 10,
+ "python": {
+  "version": "3.9.6",
+  "implementation": "CPython",
+  "executable": "/Library/Developer/CommandLinesubsidiaries/cph4/tools/usr/bin/python3"
+ },
+ "packages": {
+  "pillow": "11.3.0"
+ },
+ "ollama": {
+  "url": "http://127.0.0.1:11434",
+  "version": "0.40.17",
+  "models": [
+   {
+    "name": "gemma4:26b",
+    "size_gb": 16.15,
+    "digest": "48eb98ec778c163d",
+    "quant": ""
+   },
+   {
+    "name": "gemma4:12b",
+    "size_gb": 7.71,
+    "digest": "c7597fc90b86aff6",
+    "quant": ""
+   },
+   {
+    "name": "gemma4:e4b",
+    "size_gb": 9.46,
+    "digest": "eb2177adf7646d15",
+    "quant": ""
+   },
+   {
+    "name": "qwen3-embedding:0.6b",
+    "size_gb": 0.64,
+    "digest": "ac6da0dfba84a81f",
+    "quant": "Q8_0"
+   }
+  ],
+  "err": null
+ },
+ "ffmpeg": {
+  "version": "7.1",
+  "present": true,
+  "path": "/Users/junsheng.sun/bin/ffmpeg",
+  "found_by": "PATH"
+ },
+ "gpu": {
+  "backend": "system_profiler",
+  "cards": [
+   "Apple M1 Pro"
+  ]
+ },
+ "env": {
+  "OLLAMA_KEEP_ALIVE": "10m",
+  "OLLAMA_NUM_PARALLEL": "2",
+  "OLLAMA_HOST": "127.0.0.1:11434",
+  "HF_HOME": "/Users/junsheng.sun/models/hf"
+ }
+}

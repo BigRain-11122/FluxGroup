@@ -73,7 +73,7 @@
 
 ## 五、性能：NOT ASSESSED + 捕获计划（不编数字）
 
-**结论：NOT ASSESSED。** 本机无 Unity/团结 Profiler 采样、无 `docs/engine-reference/unity/VERSION.md`、无 build、无实机会话。测试运行耗时不是帧时间/显存，禁止换算或充当性能结论。
+**结论：NOT ASSESSED。** 本机无 Unity/团结 Profiler 采样、无 `subsidiaries/cph4/docs/engine-reference/unity/VERSION.md`、无 build、无实机会话。测试运行耗时不是帧时间/显存，禁止换算或充当性能结论。
 
 捕获计划（需主代理/引擎席执行，本席不代跑）：
 1. 先补 `VERSION.md` 与版本钉证据，确定 t17 要求 / t15 实装差异；否则任何采样不可比。

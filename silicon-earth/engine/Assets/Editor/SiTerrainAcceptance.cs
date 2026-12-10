@@ -28,7 +28,7 @@ namespace SiliconEarth.EditorTools
 {
     public static class SiTerrainAcceptance
     {
-        public const string ReceiptRel = "Tools/closure-reports/terrain-acceptance.json";
+        public const string ReceiptRel = "subsidiaries/cph4/tools/closure-reports/terrain-acceptance.json";
         private const string Tag = "[TERRAIN]";
         private const string GraphAssetPath = "Assets/Art/StylizedTerrain/Graphs/map01.graph.json";
         private const int FullRes = 257;      // 与 Build() 一致：257² 覆盖 1km
@@ -56,7 +56,7 @@ namespace SiliconEarth.EditorTools
         private static readonly List<Item> Items = new List<Item>();
         private static readonly StringBuilder Log = new StringBuilder();
 
-        [MenuItem("Tools/Silicon Earth/Terrain Acceptance (Gate)")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Terrain Acceptance (Gate)")]
         public static void RunFromMenu()
         {
             bool ok = CheckAll(null, out string report, true);

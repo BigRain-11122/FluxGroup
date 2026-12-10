@@ -1,0 +1,73 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv0001-handover\\v4-long\\L01_ENTRY_DOLLY.mp4",
+ "probe": {
+  "dur": 8.0,
+  "size": 4497806,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 12.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 6.167,
+   "target": 6.167,
+   "n": 74,
+   "yavg": 51.07,
+   "yavg_min": 31.38,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 12.356,
+   "sharp": 448.2,
+   "rb": 39.81,
+   "cx": 0.434,
+   "cy": 0.419,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 6.167
+  },
+  {
+   "desc": "seg2",
+   "dur": 1.833,
+   "target": 1.833,
+   "n": 22,
+   "yavg": 81.76,
+   "yavg_min": 80.96,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 8.495,
+   "sharp": 722.31,
+   "rb": 71.34,
+   "cx": 0.359,
+   "cy": 0.442,
+   "bars": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "notes": [],
+   "flags": [],
+   "i": 2,
+   "t0": 6.167,
+   "t1": 8.0
+  }
+ ]
+}

@@ -10,7 +10,7 @@ public static class RealAnim
 {
     const string Fbx = "Assets/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters/Scenes/DemoFiles/CharacterPose.fbx";
     const string Out = "Assets/Art/CharacterPipeline";
-    const string Shot = @"D:\FluxGroup\media\StylizedTerrain\CharacterPipeline";
+    const string Shot = @"D:\FluxGroup\subsidiaries\media\StylizedTerrain\CharacterPipeline";
     static void Run()
     {
         try {

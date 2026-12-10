@@ -10,7 +10,7 @@
 | 项 | 规则 | 标签 |
 |---|---|---|
 | `[CANON]` | 可在明列正典中逐字指出：CHARTER、DECISIONS、WORLD-UNDERSTANDING、SILICON-WORLD-PLAY v0.2、`regions.json`、`assign_powers.py`、`style.json`、AESTHETIC-DEFINITION、PROFESSIONAL-ART-STUDY、COLOR-DIRECTION v2、`art-world-v1.json` | `[CANON]` |
-| `[INFERRED]` | 由正典推导的美术转译、`[Tools/asset_index.py]`/`[M*]`/`[B*]` 建议初值、本件的综合判断。可指导出图，不得冒充正典、不得直接进阻断门 | `[INFERRED]` |
+| `[INFERRED]` | 由正典推导的美术转译、`[subsidiaries/cph4/tools/asset_index.py]`/`[M*]`/`[B*]` 建议初值、本件的综合判断。可指导出图，不得冒充正典、不得直接进阻断门 | `[INFERRED]` |
 | `[NEEDS CEO]` | 正典互斥、数据缺失或超出美术席权限。必须写"待裁决"，不得自行选边 | `[NEEDS CEO]` |
 | 用词禁令 | 禁用「高级 / 更好看 / 电影感 / 氛围感 / 精致 / 质感拉满 / 炫酷 / 史诗 / 干净 / 脏 / 有味道 / 到位」。每个形容词必须绑定数值、工具或可指认的画内位置 | `[CANON]`（AESTHETIC §0） |
 | 证据规则 | 盲评结论必须带图路径与 sha256；不写「某一张」「大概」；技术 PASS 不覆盖审美判负，审美判负亦不得由技术 PASS 抵消 | `[CANON]`（AESTHETIC §9/§14） |
@@ -45,7 +45,7 @@
 | 主体量 | 切角长方体，切角为 0.25 m 整数倍；主体落 0.25 m 栅格，附属落 0.125 m 栅格；上窄下宽，不做纯方盒 | 栅格 `[CANON]`；上窄下宽 `[INFERRED]`（AESTHETIC §3.1 / §12.5） |
 | 三段剪影 | ①地面接触线（落 `groundRowPx`，0.05 m 吸附）②中段功能槽（门 1.6×2.2 m、路缘 0.15 m、台阶 ≤0.2 m）③顶部记忆钩（唯一，位于上半部）。任一段缩略消失即不交付 | 分段 `[INFERRED]`；门/路缘/台阶 `[CANON]` |
 | 负空间 | 洞口用 `charcoalOpenings #262A2C`，不得纯黑；开口深度按 0.25 m 倍数；净空用 `clearance` 占位声明，不靠 alpha 猜碰撞 | `[CANON]` AESTHETIC §3.1、D21 |
-| 支撑逻辑 | 外露斜撑/竖撑 ≥2 处，方向与切角同向；无无支撑悬空体块 | `[INFERRED]`（AESTHETIC §3.1 `[Tools/asset_index.py]`） |
+| 支撑逻辑 | 外露斜撑/竖撑 ≥2 处，方向与切角同向；无无支撑悬空体块 | `[INFERRED]`（AESTHETIC §3.1 `[subsidiaries/cph4/tools/asset_index.py]`） |
 | 朝向 | 世界旋转仅 0/90/180/270°；投影 yaw 25° 不进世界朝向 | `[CANON]` D18 |
 | 黑剪影测试 | 填黑后仍能逐段指认三段剪影；出现透视收敛、鱼眼、第二物体、新突起、双线即判负 | 测试法 `[INFERRED]`（PROFESSIONAL §1.5/§4）；判负项 `[CANON]` AESTHETIC §3.2 |
 
@@ -170,12 +170,12 @@
 |---|---|---|
 | 层分离 | albedo/base-colour 只含基色 + 笔触；光与 AO 由独立通道交付；beauty 仅人眼预览，禁止作为 AI 输入条件 | `[CANON]` D24 §3、style.json、AESTHETIC §7 |
 | 烘焙上限 | `p95 |L_albedo − L_beauty| / 255 ≤ 0.30`（不透明像素，L=0.299R+0.587G+0.114B） | `[CANON]` style.json gates |
-| 面明暗 | 仅 4 轴法线：top `(128,255,128)`、front `(128,128,0)`、left `(0,128,128)`、right `(255,128,128)`；多一类即几何漂移 | `[INFERRED]`（AESTHETIC §7 `[Tools/asset_index.py]`） |
-| AO | 4 档 `[1.0,0.78,0.60,0.46]`，只在引擎通道，不进 albedo | `[INFERRED]`（AESTHETIC §7 `[Tools/asset_index.py]`） |
+| 面明暗 | 仅 4 轴法线：top `(128,255,128)`、front `(128,128,0)`、left `(0,128,128)`、right `(255,128,128)`；多一类即几何漂移 | `[INFERRED]`（AESTHETIC §7 `[subsidiaries/cph4/tools/asset_index.py]`） |
+| AO | 4 档 `[1.0,0.78,0.60,0.46]`，只在引擎通道，不进 albedo | `[INFERRED]`（AESTHETIC §7 `[subsidiaries/cph4/tools/asset_index.py]`） |
 | 描边 | 1 px 连续；明度分离足够时不加；玻璃/开口按材质豁免；无双线断线、非纯黑 | `[CANON]` style.json edgeTreatment / `[INFERRED]` 1 px 细则 |
 | 高光 | 画进贴图的形状，按材质遮罩定位；只落在 `animeCream` 或 EMISSIVE `signalCyan` 区；镜面克制 | `[CANON]` style.json materials / `[INFERRED]` ≤8% 面积 |
 | 发光 | 仅 EMISSIVE 材质集合输出颜色；非 EMISSIVE 区发光像素 = 0；不做霓虹/窗光/辉光贴片 | `[CANON]` AESTHETIC §1/§7、COLOR v2 |
-| 轮廓亮边 | beauty 中 1 px ×1.14 亮边仅预览，不得进入 albedo/交付基色层 | `[INFERRED]`（AESTHETIC §7 `[Tools/asset_index.py]`） |
+| 轮廓亮边 | beauty 中 1 px ×1.14 亮边仅预览，不得进入 albedo/交付基色层 | `[INFERRED]`（AESTHETIC §7 `[subsidiaries/cph4/tools/asset_index.py]`） |
 | 光的方向 | 主光方向必须可指认且全家族一致；同一资产不得两套光向 | `[INFERRED]`（六面审查「光」面 + 家族一致性） |
 
 ---
@@ -242,7 +242,7 @@
 | 机位漂移 | digest 不一致或 `|pitch−55|>4` / `|yaw−25|>4` → 判负，重出图，不改契约 | `[CANON]` D24、AESTHETIC §9.2 |
 | 原点/占地漂移 | 原点行偏移 ≠0 px；占地变化 >1 体素 → 判负 | `[CANON]` AESTHETIC §3.2 |
 | 剪影漂移 | IoU <0.90；最大块 <0.98；第二物体/新突起 → 判负 | `[CANON]` style.json gates |
-| 法线漂移 | normal 轴数 ≠4；出现假斜面 → 判负，回写草模 normal | `[INFERRED]`（AESTHETIC §9.2 `[Tools/asset_index.py]`） |
+| 法线漂移 | normal 轴数 ≠4；出现假斜面 → 判负，回写草模 normal | `[INFERRED]`（AESTHETIC §9.2 `[subsidiaries/cph4/tools/asset_index.py]`） |
 | 材质语义漂移 | 材质族集合越界；ID 图被 AI 改写 → 判负，程序化回写 7 通道 | `[CANON]` AESTHETIC §9.2 |
 | 描边/旋转漂移 | 描边 ≠1 px、双线断线、纯黑；世界朝向不在 0/90/180/270° → 判负 | `[CANON]` AESTHETIC §9.2 |
 | 世界数据漂移 | 用 12361 / 371 天 / 39 vs 34 组织 / 伪造 day685 事件或记忆 → 判负，不得进入呈图 | `[CANON]` WORLD-UNDERSTANDING §10、D25 |

@@ -1,0 +1,16 @@
+{
+ "ts": "2026-11-06T03:13:14",
+ "sizes_bytes": {
+  "subsidiaries/cph4/docs/orders.md": 222359,
+  "subsidiaries/cph4/docs/decisions.md": 220388,
+  "subsidiaries/cph4/fleet/evolution-ledger.md": 143187,
+  "subsidiaries/gaming/MiniGame/CODELY.md": 32513
+ },
+ "thresholds_kb": {
+  "subsidiaries/cph4/docs/orders.md": 250,
+  "subsidiaries/cph4/docs/decisions.md": 200,
+  "subsidiaries/cph4/fleet/evolution-ledger.md": 400,
+  "subsidiaries/gaming/MiniGame/CODELY.md": 60
+ },
+ "note": "night-round baseline for 'daily growth >30KB x2 shifts' rule; compare by ts"
+}

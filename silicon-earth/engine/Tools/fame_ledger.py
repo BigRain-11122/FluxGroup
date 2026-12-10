@@ -1,8 +1,8 @@
 # 硅基世界原创
 """区名声周榜 + 互助欠账网 v1（2026-12-09）。纯 Python3 stdlib。只读现有数据，不改。
 名声=区间事件正向权重和 + 该区被记住(kept)数；欠账=help 事件 helper->helped 的净次数。
-用法：python Tools/fame_ledger.py --self-test
-      python Tools/fame_ledger.py --report --window 7
+用法：python subsidiaries/cph4/tools/fame_ledger.py --self-test
+      python subsidiaries/cph4/tools/fame_ledger.py --report --window 7
 """
 import json, argparse, sys, tempfile, shutil
 from pathlib import Path

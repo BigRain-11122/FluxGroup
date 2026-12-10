@@ -1,0 +1,182 @@
+{
+    "generated_utc":  "2026-10-21T03:06:01Z",
+    "probe":  "deliverable-probe.ps1 v1.1 (XL-7)",
+    "law_ref":  "D-20260930-06 XL-7 / subsidiaries/cph4/docs/audits/group-wide-audit-improvement-list-20260930.md",
+    "engine":  "5.1.26100.9444",
+    "units":  [
+                  {
+                      "unit":  "Biggame",
+                      "path":  "subsidiaries\gaming\\MiniGame",
+                      "status":  "OK",
+                      "accessible_fronts":  9,
+                      "front_samples":  [
+                                            "mg_daily.html",
+                                            "x1578_dom_dump.html",
+                                            "x1620_cityview_probe.html",
+                                            "x1621_dom_dump.html",
+                                            "x2019_dom.html",
+                                            "x2066_freshfind_probe1.html",
+                                            "x2066_freshfind_probe2.html",
+                                            "硅基生命元宇宙.html"
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  0,
+                      "evidence_scanned":  [
+                                               "subsidiaries\cph4\docs\\status-export.json"
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  6442,
+                                      "overhead_48h":  2902,
+                                      "overhead_pct":  45
+                                  }
+                  },
+                  {
+                      "unit":  "FluxVerse",
+                      "path":  "subsidiaries\gaming\\FluxVerse",
+                      "status":  "OK",
+                      "accessible_fronts":  17,
+                      "front_samples":  [
+                                            "p240_csisc_c100219.html",
+                                            "p256_sacinfo_1461.html",
+                                            "p256_samr_1461.html",
+                                            "p256_samr_1462.html",
+                                            "p256_samr_1463.html",
+                                            "p256_samr_1464.html",
+                                            "p256_samr_1465.html",
+                                            "p256_samr_1466.html"
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  0,
+                      "evidence_scanned":  [
+
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  527,
+                                      "overhead_48h":  9,
+                                      "overhead_pct":  1.7
+                                  }
+                  },
+                  {
+                      "unit":  "BigMoney",
+                      "path":  "subsidiaries\quant\\bigmoney",
+                      "status":  "OK",
+                      "accessible_fronts":  11,
+                      "front_samples":  [
+                                            "bigmoney.html",
+                                            "_r611bma_dom_dump.html",
+                                            "beat_market.html",
+                                            "daily_scorecard.html",
+                                            "guorn_home_raw.html",
+                                            "hibor_microns18_raw.html",
+                                            "jisilu_470708.html",
+                                            "jisilu_504636.html"
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  0,
+                      "evidence_scanned":  [
+
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  9456,
+                                      "overhead_48h":  5980,
+                                      "overhead_pct":  63.2
+                                  }
+                  },
+                  {
+                      "unit":  "BigStream",
+                      "path":  "subsidiaries\media\\BigStream",
+                      "status":  "OK",
+                      "accessible_fronts":  0,
+                      "front_samples":  [
+
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  6,
+                      "evidence_scanned":  [
+                                               "subsidiaries\cph4\docs\\accounts.md",
+                                               "output\\analytics.md",
+                                               "output\\schedule.md",
+                                               "output\\readiness.md",
+                                               "subsidiaries\cph4\docs\\status-export.json",
+                                               "output\\reports\\production-report-v1.md"
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  1504,
+                                      "overhead_48h":  767,
+                                      "overhead_pct":  51
+                                  }
+                  },
+                  {
+                      "unit":  "BigDomain",
+                      "path":  "subsidiaries\domain\\BigDomain",
+                      "status":  "OK",
+                      "accessible_fronts":  1,
+                      "front_samples":  [
+                                            "index.html"
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  1,
+                      "evidence_scanned":  [
+                                               "subsidiaries\cph4\docs\\status-export.json"
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  1538,
+                                      "overhead_48h":  1021,
+                                      "overhead_pct":  66.4
+                                  }
+                  },
+                  {
+                      "unit":  "BigLife",
+                      "path":  "silicon-earth\life\\BigLife",
+                      "status":  "OK",
+                      "accessible_fronts":  1,
+                      "front_samples":  [
+                                            "city-social-graph.html"
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  0,
+                      "evidence_scanned":  [
+                                               "subsidiaries\cph4\docs\\status-export.json"
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  2862,
+                                      "overhead_48h":  29,
+                                      "overhead_pct":  1
+                                  }
+                  },
+                  {
+                      "unit":  "BigCompute",
+                      "path":  "subsidiaries\compute\\BigCompute",
+                      "status":  "OK",
+                      "accessible_fronts":  2,
+                      "front_samples":  [
+                                            "openstd-C8DF1BC2-render-20261007-002352-domsnap.html",
+                                            "openstd-C8DF1BC2-render-20261007-002445-domsnap.html"
+                                        ],
+                      "published_items":  0,
+                      "real_receipts":  0,
+                      "negative_markers":  1,
+                      "evidence_scanned":  [
+                                               "subsidiaries\cph4\docs\\status-export.json",
+                                               "state\\month-end-202609.json"
+                                           ],
+                      "commits":  {
+                                      "commits_48h":  279,
+                                      "overhead_48h":  66,
+                                      "overhead_pct":  23.7
+                                  }
+                  }
+              ],
+    "totals":  {
+                   "accessible_fronts":  41,
+                   "published_items":  0,
+                   "real_receipts":  0
+               },
+    "note":  "published_items/real_receipts are EVIDENCE-HIT counts over declared files, not audited truths; 0 = not found (negative evidence, governance 10). accessible_fronts counts product HTML entry files only (report/snapshot/dashboard names excluded)."
+}

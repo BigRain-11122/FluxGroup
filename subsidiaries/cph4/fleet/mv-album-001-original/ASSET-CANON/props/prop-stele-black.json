@@ -1,0 +1,32 @@
+{
+ "id": "prop-stele-black",
+ "type": "prop",
+ "version": 3,
+ "name": "玄武岩碑（物质线主锚）",
+ "look": "a tall rectangular black basalt stele, dense fine-grained dark stone covered in rows of wedge-shaped cuneiform with pale grey cut edges",
+ "wardrobe": {},
+ "light": "",
+ "palette": "subsidiaries/media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "stone",
+ "line": "ancient",
+ "signed_by": "director",
+ "signed_at": "2026-12-04 08:50:07",
+ "sign_note": "同上目检合格；机器色温FAIL -0.002（古代线要求>=0.000，边界值）：黑玄武岩中性色+冷环境底光所致，暖由灯光键L1/L2在镜头层给，不调板凑数，保留此记录",
+ "plate": "plates/prop-stele-black-v3.jpg",
+ "gate": {
+  "verdict": "FAIL",
+  "fails": [
+   "色温"
+  ],
+  "ruler": "kf-gate-thresholds.stone.json",
+  "luma": "luma 0.152",
+  "warmth": "warmth -0.002",
+  "hot": "hot 0.019/0.065",
+  "blobs": "20/≤40 团"
+ },
+ "plate_sha": {
+  "main": "d4b249dac51ec423"
+ }
+}

@@ -130,7 +130,7 @@ lack = [s for s in sections if s not in text]
 check(not lack, "报告结构完整（结论 + 六项指标 + 复跑）" + ("" if not lack else " · 缺：" + ",".join(lack)))
 
 # 仓库里那份是 1000 天的正式报告：至少要能读、且声明了 1000 天
-check(os.path.exists(REPORT), "库里报告存在：modules/m-w2-clock/docs/DRIFT-1000D.md")
+check(os.path.exists(REPORT), "库里报告存在：modules/m-w2-clock/subsidiaries/cph4/subsidiaries/cph4/docs/DRIFT-1000D.md")
 if os.path.exists(REPORT):
     doc = open(REPORT, encoding="utf-8").read()
     check("1000" in doc and "## 结论" in doc and "### 2.6" in doc and "## 4 复跑" in doc,

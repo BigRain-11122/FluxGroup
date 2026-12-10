@@ -18,7 +18,7 @@ public static class CharacterPipeline
     const string MatDir = OutRoot + "/Materials";
     const string ControllerPath = OutRoot + "/Hero.controller";
     const string ScenePath = "Assets/Scenes/CharacterPipelineShowcase.unity";
-    const string ShotDir = @"D:\FluxGroup\media\StylizedTerrain\CharacterPipeline";
+    const string ShotDir = @"D:\FluxGroup\subsidiaries\media\StylizedTerrain\CharacterPipeline";
 
     static int Run()
     {

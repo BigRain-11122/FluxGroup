@@ -12,8 +12,8 @@
 - `time.json` → blob `f65edfcaf03a045c9b5b6a0ad478be1e252c3863`，46B，内容 `{"version":"1.0","day":573,"seq":573}`
 - `events.jsonl` → blob `03a6e6a6b14b3a5b806a55a1d130181d93adbf3d`，204,557B，**573 行**，E0001–E0573，末行 day=573，R01–R09、P0801/P12325 等真实人物，help/teach/weather/repair 事件，带 witnesses/causes/weights。
 - 读取：`git -C K:/Fluxgroup/FluxGroup cat-file blob <sha>`
-- 全量扫描 106,168 个 tree：含 `time.json`+`events.jsonl` 的仅上述 1 个；另 203 个 `events.jsonl`+`state.json` 抽样证实是 cph4/fleet/rt/control 调度日志，非世界数据；含 `people.json`+`memory.json`/`bonds.json` 的 tree = 0。
-- Git 可达历史（`git log --all --full-history`）、stash、reflog、D:/E: 全盘精确文件名扫描均无目标文件；`media/logs/converge-backup-*` 只含 cph4 fleet 文件。
+- 全量扫描 106,168 个 tree：含 `time.json`+`events.jsonl` 的仅上述 1 个；另 203 个 `events.jsonl`+`state.json` 抽样证实是 subsidiaries/cph4/fleet/rt/control 调度日志，非世界数据；含 `people.json`+`memory.json`/`bonds.json` 的 tree = 0。
+- Git 可达历史（`git log --all --full-history`）、stash、reflog、D:/E: 全盘精确文件名扫描均无目标文件；`subsidiaries/media/logs/converge-backup-*` 只含 cph4 fleet 文件。
 
 ## 已执行恢复（原始字节，不手写）
 

@@ -1,0 +1,47 @@
+{
+ "film": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv0001-handover\\v6-fix\\STELE_FACE_push_sharp.mp4",
+ "probe": {
+  "dur": 4.458333,
+  "size": 21457309,
+  "w": 1344,
+  "h": 768,
+  "fps": 24.0,
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "audio": null
+ },
+ "fps_used": 12.0,
+ "mode": "block",
+ "blocks": [
+  {
+   "desc": "seg1",
+   "dur": 4.417,
+   "target": 4.458,
+   "n": 53,
+   "yavg": 21.24,
+   "yavg_min": 17.0,
+   "dark_ratio": 0.0,
+   "hot_ratio": 0.0,
+   "freeze_max": 0,
+   "dup_ratio": 0.0,
+   "motion": 1.406,
+   "sharp": 58.37,
+   "rb": 12.97,
+   "cx": 0.258,
+   "cy": 0.435,
+   "bars": [
+    0.0,
+    0.2313,
+    0.0,
+    0.0
+   ],
+   "notes": [
+    "单侧暗区 23%（构图，非黑边）"
+   ],
+   "flags": [],
+   "i": 1,
+   "t0": 0.0,
+   "t1": 4.458
+  }
+ ]
+}

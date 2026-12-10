@@ -81,7 +81,7 @@ sidecar 实测：`cameraDigest=sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab810
 
 人工抽看：`E-00-clear-spring.png` 为夜间暗场，`E-12-snow-spring.png` 可见雪粒子与雾密度变化，昼夜与天气差异不是空字段。
 
-> `Build/` 与 `media/` 均被 `.gitignore` 排除；截图与 64 帧矩阵是本地证据，不进 git。代码、场景、本回执进 git。
+> `Build/` 与 `subsidiaries/media/` 均被 `.gitignore` 排除；截图与 64 帧矩阵是本地证据，不进 git。代码、场景、本回执进 git。
 
 ## 4 门状态（严禁冒充 PASS）
 
@@ -104,4 +104,4 @@ sidecar 实测：`cameraDigest=sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab810
 
 ## 6 同批提交
 
-本回执与上述新增脚本、场景、`.meta`、工程设置及当前工作区最新改动同批提交并推送 `origin/main`；主提交号 `5823b0ce1`。推送后运行态心跳文件 `cph4/fleet/production/supervisor.json` 又被后台任务更新，已随勘误提交单独跟上。
+本回执与上述新增脚本、场景、`.meta`、工程设置及当前工作区最新改动同批提交并推送 `origin/main`；主提交号 `5823b0ce1`。推送后运行态心跳文件 `subsidiaries/cph4/fleet/production/supervisor.json` 又被后台任务更新，已随勘误提交单独跟上。

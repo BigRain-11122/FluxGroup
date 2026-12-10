@@ -1,0 +1,97 @@
+{
+ "shot": "stone-P05",
+ "film": "stone",
+ "test": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-P05_480.mp4",
+  "clip_mtime": 1796352697.858063,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-P05-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-P05_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 1371313,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.131,
+     "contrast": 0.133,
+     "warmth": 0.013
+    },
+    {
+     "luma": 0.138,
+     "contrast": 0.137,
+     "warmth": 0.017
+    },
+    {
+     "luma": 0.133,
+     "contrast": 0.134,
+     "warmth": 0.015
+    }
+   ],
+   "warmth_mid": 0.017,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 10:51:59",
+  "verdict": null
+ },
+ "scene": "sc03-river",
+ "lyric": "思念像底格里斯河般的漫延",
+ "final": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-P05_768.mp4",
+  "clip_mtime": 1796354268.1665392,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-P05-final-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-P05_768.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 5715326,
+   "w": 1344,
+   "h": 768,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.171,
+     "contrast": 0.171,
+     "warmth": 0.121
+    },
+    {
+     "luma": 0.188,
+     "contrast": 0.177,
+     "warmth": 0.133
+    },
+    {
+     "luma": 0.193,
+     "contrast": 0.18,
+     "warmth": 0.137
+    }
+   ],
+   "warmth_mid": 0.133,
+   "ok": true
+  },
+  "round": 0,
+  "built_at": "2026-12-04 11:18:40",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director-reuse",
+   "at": "2026-12-04 11:18:40",
+   "round": 0,
+   "fails": [],
+   "note": "复用 v3 成片片段 v3-burn/clips/B2v2_N_river_wedges.mp4（导演席目检：内容对位、时长够槽）"
+  }
+ }
+}

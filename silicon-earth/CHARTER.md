@@ -53,8 +53,8 @@
 
 | 域 | 人从哪来 / 钱从哪来 | 生产端 | 消费端 |
 |---|---|---|---|
-| 居民域 | 人口、户籍、基因、年轮 | `life/BigLife`（独立仓，OSLoop 常开） | `m-p1-resident` |
-| 商业化域 | 归属感经济、共治、付费 | `domain/BigDomain`（蓝图正典） | `m-b1-output` / `m-b4-billing` |
+| 居民域 | 人口、户籍、基因、年轮 | `silicon-earth/life/BigLife`（独立仓，OSLoop 常开） | `m-p1-resident` |
+| 商业化域 | 归属感经济、共治、付费 | `subsidiaries/domain/BigDomain`（蓝图正典） | `m-b1-output` / `m-b4-billing` |
 
 **单向数据流**：`BigLife/genes → census 户籍 → m-p1-resident/data`。居民模块只读户籍，不改户籍。
 

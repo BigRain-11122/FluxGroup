@@ -18,7 +18,7 @@ namespace SiliconEarth.EditorTools
     public static class SiliconVisualCapture
     {
         private const string TAG = "SI-VISUAL";
-        private const string OUT = "Tools/closure-reports/visual-20261209";
+        private const string OUT = "subsidiaries/cph4/tools/closure-reports/visual-20261209";
         private const string SH_GROUND = "SiliconToon/Ground";
         private const string SH_WATER = "SiliconToon/WaterSurface";
         private const string SH_SKY = "SiliconToon/Sky";
@@ -59,7 +59,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Silicon Earth/Capture Visual Matrix")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Capture Visual Matrix")]
         public static void RunFromMenu() { Run(); }
 
         private static bool DoRun()

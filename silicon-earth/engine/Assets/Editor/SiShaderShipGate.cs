@@ -18,7 +18,7 @@ namespace SiliconEarth.EditorTools
     {
         private const string SHADER_DIR = "Assets/SiliconToon/Shaders";
         private const string MAT_DIR = "Assets/SiliconToon/Materials";
-        private const string REPORT = "Tools/closure-reports/shader-ship-gate.json";
+        private const string REPORT = "subsidiaries/cph4/tools/closure-reports/shader-ship-gate.json";
 
         public static void Run()
         {
@@ -28,7 +28,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Closure/Shader Ship Gate")]
+        [MenuItem("subsidiaries/cph4/tools/Closure/Shader Ship Gate")]
         public static void RunFromMenu() { Run(); }
 
         private static bool DoRun()

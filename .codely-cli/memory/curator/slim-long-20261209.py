@@ -3,7 +3,7 @@
 import importlib.util
 import io
 
-MBG = r"D:\FluxGroup\Tools\memory-budget-gate.py"
+MBG = r"D:\FluxGroup\subsidiaries\cph4\tools\memory-budget-gate.py"
 MEM = r"D:\FluxGroup\.codely-cli\memory.md"
 OUT = r"D:\FluxGroup\.codely-cli\memory\curator\slim-long-20261209.txt"
 FRESH_DAYS = 30

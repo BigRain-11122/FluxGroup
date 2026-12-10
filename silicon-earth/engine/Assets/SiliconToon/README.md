@@ -18,7 +18,7 @@
 ## 版权口径
 
 - 本套件为硅基世界原创实现；参考的是**公开技术思路与 URP 官方框架**，不复制任何第三方 shader 代码文本。
-- 授权事实与商用化清单见 `Tools/silicon-toon-IP.md`。
+- 授权事实与商用化清单见 `subsidiaries/cph4/tools/silicon-toon-IP.md`。
 - 第三方资产（POLYGON / MK Toon / COZY）仅作原型验证与测试素材，不进交付链。
 
 ## 目录
@@ -30,7 +30,7 @@
 
 ## 设计规格与验收
 
-- 设计规格：`Tools/silicon-toon-spec.md`
-- URP 技术骨架：`Tools/silicon-toon-urp-skeleton.md`
-- 场景/材质盘点：`Tools/silicon-toon-scene-audit.md`
+- 设计规格：`subsidiaries/cph4/tools/silicon-toon-spec.md`
+- URP 技术骨架：`subsidiaries/cph4/tools/silicon-toon-urp-skeleton.md`
+- 场景/材质盘点：`subsidiaries/cph4/tools/silicon-toon-scene-audit.md`
 - 验收：无头编译 `CS_ERRORS=0` / `SHADER_ERRORS=0`，测试场景材质抽查命中 SiliconToon shader。

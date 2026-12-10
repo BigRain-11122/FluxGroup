@@ -160,7 +160,7 @@ MonoBehaviour:
   autoStart: 1
   sampleSeconds: 20
   warmupFrames: 60
-  outDir: Tools/closure-reports
+  outDir: subsidiaries/cph4/tools/closure-reports
 --- !u!114 &411521386
 MonoBehaviour:
   m_ObjectHideFlags: 0

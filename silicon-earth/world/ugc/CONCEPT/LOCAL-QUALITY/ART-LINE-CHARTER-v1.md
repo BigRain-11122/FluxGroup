@@ -1,11 +1,11 @@
 # 本地美术产线章程 v1（AI 游戏工作室·美术工位）
 
 > 2026-12-07 用户令「人工不干预的本地美术产线，24小时连续推进生产，AI游戏工作室搭建起来」。
-> 本件=单机自治产线的正身。运行时 `Tools/fleet/art_line.py`，看门狗 `art_line_watchdog.py`。
+> 本件=单机自治产线的正身。运行时 `subsidiaries/cph4/tools/fleet/art_line.py`，看门狗 `art_line_watchdog.py`。
 > 设计原则：**质量门内建、不过门不入库、人工零干预**；不改主控共享 fleet 代码（station/lane 体系），单机自治。
 
 ## 一、为什么不接主控工位体系
-调研（`cph4/fleet/stations/` + `agent.py/lane_agent.py/fleet_lane.py`）确认主控工位是**跨机生态**：要 git pull origin/main、NATS 心跳、KV 回报、每机唯一 agent.py、改 STATION_IDS/LANES 共享代码。
+调研（`subsidiaries/cph4/fleet/stations/` + `agent.py/lane_agent.py/fleet_lane.py`）确认主控工位是**跨机生态**：要 git pull origin/main、NATS 心跳、KV 回报、每机唯一 agent.py、改 STATION_IDS/LANES 共享代码。
 用户要的是**本机 7×24 美术自转**，接主控会引入跨机依赖和共享代码改动风险。故采用单机自治（同 comfy_guard 范式），只复用：让路旗标、任务注册正门、隐藏链、显存闸、单实例锁语义。
 
 ## 二、闭环（每 30s 一跳）
@@ -17,7 +17,7 @@
    - 尺寸 2048² / dark_ratio<0.15 / mean_sat∈[12,42] / 抽样色数>8000 / 底部std<55(纯底) / 中心边缘密度>1.5
    - 标定：CEIL2 好图 PASS(sat33)、QUAL-IMPASTO 负例 FAIL(sat55) — `--self-test` PASS
 6. **不过门**：换参数重试（variant 1=shift2.5, variant 2=DetailDaemon加强），最多3次，仍不过标 rejected。
-7. **过门入库**：图 → `silicon-earth/world/ugc/media/silicon-art/art-line-out/`，参数/评分/路径写 manifest.jsonl，事件写 events.jsonl。
+7. **过门入库**：图 → `silicon-earth/world/ugc/subsidiaries/media/silicon-art/art-line-out/`，参数/评分/路径写 manifest.jsonl，事件写 events.jsonl。
 8. **自动下一个**：回到 2，24 小时不停。
 
 ## 三、无人值守保障
@@ -31,15 +31,15 @@
 
 ## 五、入活
 ```
-python Tools/fleet/art_line.py --enqueue --kind repair|kiosk|energy|shelter --seed N --priority P
+python subsidiaries/cph4/tools/fleet/art_line.py --enqueue --kind repair|kiosk|energy|shelter --seed N --priority P
 ```
 kind 池在 art_line.py KINDS，扩新单体加一行即可。
 
 ## 六、状态查询
 ```
-python Tools/fleet/art_line.py --status        # 队列/状态
-Get-Content media/logs/art-line.log -Tail      # 运行日志
-Get-Content cph4/fleet/state/art-line/events.jsonl -Tail   # 事件流
+python subsidiaries/cph4/tools/fleet/art_line.py --status        # 队列/状态
+Get-Content subsidiaries/media/logs/art-line.log -Tail      # 运行日志
+Get-Content subsidiaries/cph4/fleet/state/art-line/events.jsonl -Tail   # 事件流
 ```
 
 ## 七、验收

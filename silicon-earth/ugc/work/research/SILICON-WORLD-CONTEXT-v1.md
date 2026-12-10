@@ -1,9 +1,9 @@
 # 硅基世界（FluxVerse）ctx：仓库理解 v1
 
 > 2026-12-03 · 读自 `BigRain-11122/FluxVerse` main@`5550037`（1413 文件 / 191.8MB）
-> **读了什么**：README、DESIGN.md 全文、CityWeb/README.md、docs/design/fluxverse-protocol-draft.md、
+> **读了什么**：README、DESIGN.md 全文、CityWeb/README.md、subsidiaries/cph4/docs/design/fluxverse-protocol-draft.md、
 > schema/events-registry.json（结构），以及整棵目录树。
-> **没读什么**：`TECH.md`（2.3MB，日志型白皮书，需分段精读）、`docs/` 545 个文件（64MB）、
+> **没读什么**：`TECH.md`（2.3MB，日志型白皮书，需分段精读）、`subsidiaries/cph4/docs/` 545 个文件（64MB）、
 > `archive/`（44MB 封存件）。上述未读部分不含"UGC 接缝"的新事实，但 TECH §九 backlog 是
 > 任务唯一权威——要排产时必须精读。
 > 网络说明：git 协议与 codeload 直连都会挂（5 分钟无输出），改用 GitHub contents/trees API 取件。

@@ -2,7 +2,7 @@
 
 > 席位：S5 运营/安全席（`silicon-earth/GOVERNANCE-7X24-v1.md` §一 红队/QA 相邻域的运营安全面；D26 §4 S3–S5 安全依赖收口位）。
 > **性质：只做调研 + 写报告。未改任何代码、契约、配置、`STATUS.md`、`DECISIONS.md`；未跑压测；未调用付费资源；未提交。** 本报告是框架与门控规格，**不是验收回执、不是 build 授权**。
-> 授权链：`DECISIONS.md` D26（全球同时在线北极星）→ `GOVERNANCE-7X24-v1.md` §二/§五 → `cph4/skills/compliance-guard/SKILL.md`（合规阶段门控 v1）→ `cph4/registry/law-registry.md` 2026-10-16 八批 → `silicon-earth/world/ugc/UGC-THREAT-MODEL-v1.md`（安全正典）→ 同目录 S1–S4 报告。
+> 授权链：`DECISIONS.md` D26（全球同时在线北极星）→ `GOVERNANCE-7X24-v1.md` §二/§五 → `subsidiaries/cph4/skills/compliance-guard/SKILL.md`（合规阶段门控 v1）→ `subsidiaries/cph4/registry/law-registry.md` 2026-10-16 八批 → `silicon-earth/world/ugc/UGC-THREAT-MODEL-v1.md`（安全正典）→ 同目录 S1–S4 报告。
 > 生成：2026-12-06（Asia/Shanghai）。GitHub 三查抓取日：**2026-12-06**（星数为当日快照，会漂移）。
 
 ---
@@ -15,7 +15,7 @@ CEO 令 2026-10-16 23:2x「首先都要去 GitHub 和一些开源社区去找对
 
 - 数据源：`GET https://api.github.com/repos/{owner}/{repo}`，字段 `stargazers_count` / `pushed_at` / `archived` / `license.spdx_id`；少量候选来自 `GET /search/repositories`。本轮全部经 shell `Invoke-RestMethod` 实读，**非记忆、非二手转述**。
 - 活跃标签（描述性口径，非质量门）：`pushed_at` ≤30 天=活跃；31–180 天=慢；>180 天或 `archived=true`=停滞/归档。
-- 许可口径（承 `cph4/fleet/oss-harvest.md` §28、`github-radar.md` §三.4、`cangku/README.md` §32）：`MIT`/`Apache-2.0`/`BSD`/`MPL`=候选；`GPL`/`AGPL`=**禁入产品交付链**（工具环境例外需注记）；`NOASSERTION`/`null`=**查 LICENSE 原文前不用**；「源码可见」≠「可自由商用」。
+- 许可口径（承 `subsidiaries/cph4/fleet/oss-harvest.md` §28、`github-radar.md` §三.4、`subsidiaries/media/cangku/README.md` §32）：`MIT`/`Apache-2.0`/`BSD`/`MPL`=候选；`GPL`/`AGPL`=**禁入产品交付链**（工具环境例外需注记）；`NOASSERTION`/`null`=**查 LICENSE 原文前不用**；「源码可见」≠「可自由商用」。
 - 分三类：**可直接用 / 需适配 / 禁用**。本轮不安装任何轮子，只出结论。
 
 ### 0.2 数字与状态标签（强制）
@@ -35,7 +35,7 @@ CEO 令 2026-10-16 23:3x「合规不要这么严格，只有我开始商业化�
 - **现役＝预商业化·轻量顾问模式**：风险留痕一行，**不拦创意、不拦产线、不拦呈报、不预检**。本报告的 MVP（§3）因此全部是「规格 + 台账 + runbook」，**不得**被拿去卡任何在飞车道。
 - **全检硬门触发锚＝CEO 令 / orders 行宣布商业化、上线、变现、提审、接广告、带货（任一）**。触发后 §4 清单全量生效，缺签即禁呈。
 - **恒定两件（与阶段无关）**：
-  1. **真金与法定红线**——犯法零容忍；>500 积分先报价、CEO 确认；充值/支付/发布/账号写操作＝CEO 物理件，不代决（`CEO-DIRECTION-BRIEF.md` §四、`cph4/fleet/STONE/00-CANON.md` §28）。
+  1. **真金与法定红线**——犯法零容忍；>500 积分先报价、CEO 确认；充值/支付/发布/账号写操作＝CEO 物理件，不代决（`CEO-DIRECTION-BRIEF.md` §四、`subsidiaries/cph4/fleet/STONE/00-CANON.md` §28）。
   2. **账号安全事件律**——CEO 2026-10-14 令「你不要瞎搞导致我封号，毁号！…」：任何账号写操作出问题**第一动作＝停任务停进程，绝不带病运行，宁可慢不可险**；**清理/变更方案先呈 CEO 点头**（点名制＝CEO 保留面，零卡点律不适用）。此条是**事故止损**，不是合规审查，预商业化期同样生效。
 
 ### 0.4 当前世界状态（承接 D25/D26/S1–S4）
@@ -82,7 +82,7 @@ D26 明写：T 门 BLOCK、A1–A10 无正式回执、世界权威缺 day685/peo
 | `mastodon/mastodon` | 50,683★ / **AGPL-3.0** / 2026-12-05 活跃 | AGPL 禁入产品交付链；平台件即便活跃也不改判 |
 | `discourse/discourse` | 48,163★ / **GPL-2.0** / 2026-12-05 活跃 | GPL 禁入产品交付链；社区版型只学「举报/申诉/版主分级」机制 |
 | `matrix-org/synapse` | 12,086★ / Apache-2.0 / **archived=true**，2024-04-26 | 归档停摆；当前 API 口径下不作为新增依赖 |
-| `compdemocracy/polis` | 1,229★ / **AGPL-3.0** / 2026-12-05 活跃 | 大规模意见聚类**机制参照**，AGPL 禁入交付链（承 `cph4/research/R-20260929-gov-1-civic-co-governance.md`） |
+| `compdemocracy/polis` | 1,229★ / **AGPL-3.0** / 2026-12-05 活跃 | 大规模意见聚类**机制参照**，AGPL 禁入交付链（承 `subsidiaries/cph4/research/R-20260929-gov-1-civic-co-governance.md`） |
 | `decidim/decidim` | 1,861★ / **AGPL-3.0** / 2026-12-05 活跃 | 参与式治理流程参照，不接码 |
 | `NoCheatPlus/NoCheatPlus` | 401★ / **GPL-3.0** / 2021-06-04 停摆 | GPL + 停摆 + 仅 Minecraft 域；零引入 |
 | `J-Tanzanite/Little-Anti-Cheat` | 302★ / **license=null** / **archived=true**，2024-09-02 | 无许可 + 归档，双重判负 |
@@ -115,7 +115,7 @@ D26 明写：T 门 BLOCK、A1–A10 无正式回执、世界权威缺 day685/peo
 ### L1 身份与账号安全
 
 - **目标**：玩家身份、AI 居民、受托代理、运营账号四类**分别识别**（ROADMAP「跨阶段接口」）；真实账号写操作零代决。
-- **最小件**：①玩家主身份＝Steam 票据/ID 服务端校验（封装用 §1.1 Steamworks.NET，官方 SDK 条款走 §4）；②**内部/运营账号强制 2FA + 恢复码离线保存**（承 `docs/orders.md` G2「GitHub 账号安全：开启 2FA+恢复码离线保存，唯一账号单点」，CEO 物理件，本席只登记不催办）；③凭据零入库（cookie/token 仓外，承 B站护栏先例）；④权限用 `apache/casbin` 模型，服务端鉴权。
+- **最小件**：①玩家主身份＝Steam 票据/ID 服务端校验（封装用 §1.1 Steamworks.NET，官方 SDK 条款走 §4）；②**内部/运营账号强制 2FA + 恢复码离线保存**（承 `subsidiaries/cph4/docs/orders.md` G2「GitHub 账号安全：开启 2FA+恢复码离线保存，唯一账号单点」，CEO 物理件，本席只登记不催办）；③凭据零入库（cookie/token 仓外，承 B站护栏先例）；④权限用 `apache/casbin` 模型，服务端鉴权。
 - **证据**：2FA 开启截图（脱敏）、凭据扫描 0 命中、写操作授权清单。
 - **门**：写操作出问题＝立即触发 §5 事故止损（账号安全事件律，恒定）。
 - **状态**：2FA 实际开启状态 `NOT ASSESSED`（物理件属 CEO）；凭据扫描历史有 0 命中记录，但**本轮未复跑**。

@@ -10,7 +10,7 @@
   python voxel_highprec_gate.py <reference.png> <render.png> [--out json]
   python voxel_highprec_gate.py --self-test
 
-设计依据: cph4/research/R-20261207-voxel-highprec-modeling-sop.md v2 §3/§4.4
+设计依据: subsidiaries/cph4/research/R-20261207-voxel-highprec-modeling-sop.md v2 §3/§4.4
 """
 import argparse
 import json

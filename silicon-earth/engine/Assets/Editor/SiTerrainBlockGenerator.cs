@@ -32,7 +32,7 @@ namespace SiliconEarth.EditorTools
         public static void RunMap1km() => Exec(() => Build(0, 0, SiMapLayout.BlocksPerSide, SiMapLayout.BlocksPerSide));
         public static void Run() => Exec(() => Build(-1, -1, 3, 3));
 
-        [MenuItem("Tools/Silicon Earth/Generate Map Terrain (16x16 = 1km)")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Generate Map Terrain (16x16 = 1km)")]
         public static void RunMapFromMenu() => RunMap1km();
 
         /// <summary>把默认图重写到盘上（JSON 可复跑重生）。

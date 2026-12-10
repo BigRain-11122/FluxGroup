@@ -1,6 +1,6 @@
 # 硅基世界 · 今晚自动化推进汇总（2026-12-09）
 
-> 计划：`Tools/OVERNIGHT-PLAN-20261209.md`（01:17 → 08:00）。
+> 计划：`subsidiaries/cph4/tools/OVERNIGHT-PLAN-20261209.md`（01:17 → 08:00）。
 > 实际开工：01:17，完成汇总：01:30。**5 项任务全部提前完成**（非等 CEO，自主决策推进）。
 > 纪律：静态不算闭环、失败归零、不杀外部进程、不删用户资产、不冒充实测。
 
@@ -37,7 +37,7 @@
 
 ## 4. 需 CEO 白天眼判的清单（机器已出图，审美不冒充）
 
-截图目录：`D:\FluxGroup\silicon-earth\engine\Tools\closure-reports\visual-20261209\`
+截图目录：`D:\FluxGroup\silicon-earth\engine\subsidiaries\cph4\tools\closure-reports\visual-20261209\`
 
 1. 四时段：`t00_night`(夜) / `t06_dawn`(晨) / `t12_noon`(午) / `t18_dusk`(昏) — 看色温/明暗是否符合卡通预期。
 2. 四季：`season_summer` / `season_winter` — 看冬季冷白积雪是否够明显（当前偏弱，权重 0.85×0.7）。

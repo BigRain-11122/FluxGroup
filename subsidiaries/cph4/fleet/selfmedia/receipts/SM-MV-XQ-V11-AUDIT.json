@@ -1,0 +1,11 @@
+{
+ "id": "SM-MV-XQ-V11-AUDIT",
+ "rc": 0,
+ "seconds": 52.2,
+ "ok": true,
+ "deliverable": "subsidiaries/cph4/fleet/out/mv/xq-v11-audit.json",
+ "deliverable_found": true,
+ "finished_at": "2026-11-28T00:03:03",
+ "log": "subsidiaries\cph4\\fleet\\selfsubsidiaries\media\\logs\\SM-MV-XQ-V11-AUDIT.log",
+ "tail": "D05_words_warm            155.40  159.66   0.87    0.111    0.050    0.020    0.03 14998.81\nE04a_words_warm@reuse     200.80  205.10   0.88    0.298    0.019    0.028    0.02 9999.82\nR06_museum_verse          131.72  138.56   0.92    0.262    0.024    0.021    0.01 5999.25\nS2_sweep@reuse             21.90   25.90   0.95    0.232    0.047    0.025    0.01 5500.13\nS1_fire_wake@reuse         17.50   21.90   0.85    0.231    0.083    0.059    0.01 5003.63\nE04_replay_faces          212.66  219.84   0.87    0.256    0.035    0.044    0.01 3001.04\nN02_crowd_her              50.52   54.22   0.92    0.902    0.136    0.834    0.00  59.54\nN01_war_relief             47.50   50.52   1.05    1.056    0.257    0.529    0.00  47.08\nS10_walk@reuse             45.22   47.50   0.96    1.254    0.206    0.404    0.00  39.25\nZ03_lights_out            227.50  230.50   0.90    2.344    0.191    0.143    0.00  32.86 T\nZ04_glyph_remains         230.50  234.25   0.96    1.971    0.277    0.083    0.00  29.10 T\njson -> subsidiaries/cph4/fleet/out/mv/xq-v11-audit.json"
+}

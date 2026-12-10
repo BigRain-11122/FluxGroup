@@ -27,7 +27,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Silicon Earth/Build Map Scene (1km, Map_01)")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Build Map Scene (1km, Map_01)")]
         public static void BuildFromMenu() => BuildMap01();
 
         private static bool DoBuild()

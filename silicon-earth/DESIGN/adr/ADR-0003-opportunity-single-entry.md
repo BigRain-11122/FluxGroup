@@ -27,7 +27,7 @@ PLAY-v0.2 核心循环「看见→走过去→付代价→只准改一点→后�
 ## 可验证判据
 1. 每条机会可追到一个真实 event_id 或区 state band（不接手写表）。
 2. `dead_regions=[]`，每区 kinds≥3（运行时查询，不写死）。
-3. 一次帮 → 三处留痕 PASS（`Tools/trace_gate.py`）。
+3. 一次帮 → 三处留痕 PASS（`subsidiaries/cph4/tools/trace_gate.py`）。
 4. 零 LLM：离线路径不出现模型调用（可由代码路径核；本 ADR 不改代码）。
 
 ## 风险与翻案条件

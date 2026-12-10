@@ -18,7 +18,7 @@
 | `project/Assets/Scripts/RegionView.cs` | 运行时读取、校验、OnGUI 显示；`-selfcheck` 无头自检 |
 | `project/Assets/Editor/FirstStreetBuild.cs` | 构建前导出并校验快照；场景加 Region View；构建后把快照放到 exe 同级 |
 | `project/Assets/Scenes/FirstStreet.unity` | 由构建脚本重建（含 Region View 对象） |
-| `docs/verify_region_view.py` | 一条命令验收（含坏 schema 负控） |
+| `subsidiaries/cph4/docs/verify_region_view.py` | 一条命令验收（含坏 schema 负控） |
 
 ## 三 复跑
 
@@ -31,7 +31,7 @@
 # （在 silicon-earth 目录下运行；工程自 D17 起独立为 engine/，路径相对，搬家不坏）
 
 # 验收
-python modules/m-a4-engine/docs/verify_region_view.py
+python modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py
 ```
 
 ## 四 实测证据（2026-12-03 14:48–14:52）

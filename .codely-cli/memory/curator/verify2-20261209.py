@@ -22,11 +22,11 @@ def lsdir(tag, d, exts=None, depth=0):
             buf.append("F  %s" % n)
     buf.append("")
 
-lsdir("FLEET", r"D:\FluxGroup\cph4\fleet")
-lsdir("TOOLS-FLEET", r"D:\FluxGroup\Tools\fleet")
+lsdir("FLEET", r"D:\FluxGroup\subsidiaries\cph4\fleet")
+lsdir("TOOLS-FLEET", r"D:\FluxGroup\subsidiaries\cph4\tools\fleet")
 lsdir("MK-TOON", r"D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon")
 lsdir("MK-TOON-MKToon", r"D:\FluxGroup\silicon-earth\engine\Assets\_Reference\MK-Toon\MKToon")
-lsdir("PV-STORYBOARD", r"D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard")
+lsdir("PV-STORYBOARD", r"D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard")
 lsdir("BACKUPS", r"D:\FluxGroup-store\backups")
 
 # MK-Toon 下所有 Lib 目录
@@ -43,8 +43,8 @@ if os.path.isdir(root):
 buf.append("")
 
 # PV-MASTER-PLAN v2 / v3 头部
-for tag, p in [("PV-MASTER-PLAN-v2", r"D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PV-MASTER-PLAN-v2.md"),
-               ("PV-MASTER-PLAN-v3", r"D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PV-MASTER-PLAN-v3.md")]:
+for tag, p in [("PV-MASTER-PLAN-v2", r"D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\PV-MASTER-PLAN-v2.md"),
+               ("PV-MASTER-PLAN-v3", r"D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\PV-MASTER-PLAN-v3.md")]:
     buf.append("########## HEAD %s" % tag)
     if os.path.isfile(p):
         with io.open(p, encoding="utf-8", errors="replace") as f:

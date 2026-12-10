@@ -4,7 +4,7 @@
 
 ## 一 双树结构（一套工程，两棵树）
 - **Unity 树** engine/Assets/ ：渲染与交互（C#/shader/场景）。
-- **世界树** engine/SiliconEarth/ ：世界权威与业务（Python）。含 modules/(模拟+业务模块)、tools/、ugc/、CONTRACTS/、DESIGN/、docs/ 及治理正典 md。
+- **世界树** engine/SiliconEarth/ ：世界权威与业务（Python）。含 modules/(模拟+业务模块)、tools/、ugc/、CONTRACTS/、DESIGN/、subsidiaries/cph4/docs/ 及治理正典 md。
 - 世界树是『事实源』：Simulation 由 Python 结算，Unity 只读快照呈现（ENGINE-BASE 已定）。
 
 ## 二 模块单元（并行最小粒度）

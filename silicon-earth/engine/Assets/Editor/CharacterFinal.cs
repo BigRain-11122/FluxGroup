@@ -13,7 +13,7 @@ public static class CharacterFinal
     const string Pf="Assets/Art/CharacterPipeline/Hero_Toon.prefab";
     const string CtlPath="Assets/Art/CharacterPipeline/HeroFinal.controller";
     const string ScenePath="Assets/Scenes/CharacterFinalShowcase.unity";
-    const string Shot=@"D:\FluxGroup\media\StylizedTerrain\CharacterPipeline";
+    const string Shot=@"D:\FluxGroup\subsidiaries\media\StylizedTerrain\CharacterPipeline";
     static readonly string[] ACTS={"V2_Idle","V2_Walk","V2_Run","V2_Jump","V2_Attack","V2_Cast","V2_Wave","V2_Crouch"};
     // 正确骨骼路径(从CharacterProbe的BONE输出)
     static readonly string[] BONES={

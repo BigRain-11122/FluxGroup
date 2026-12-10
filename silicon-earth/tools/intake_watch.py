@@ -45,7 +45,7 @@ def main():
         rng = "%s..%s" % (old, tip) if old else ""
         if key == "main-domain":
             log = git("log", "--format=%h %ad %an %s", "--date=format:%m-%d %H:%M", "--since=7 days ago", ref, "--",
-                      "domain/BigDomain", "domain/BigDomain-docs", "life/BigLife", "gaming", "cph4/fleet/memory/inbox").stdout
+                      "subsidiaries/domain/BigDomain", "subsidiaries/domain/BigDomain-docs", "silicon-earth/life/BigLife", "gaming", "subsidiaries/cph4/fleet/memory/inbox").stdout
         else:
             log = git("log", "--format=%h %ad %an %s", "--date=format:%m-%d %H:%M", "-n", "8", *( [rng] if rng else [tip] )).stdout
         lines = [l for l in log.splitlines() if l.strip()]

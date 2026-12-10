@@ -17,7 +17,7 @@
     "T25": "python modules/m-p1-resident/tests/test_action_entry.py",
     "T11": "python tools/sim_test.py --only T8",
     "T24": "python modules/m-p1-resident/tests/test_playable_slice.py",
-    "T13": "python modules/m-a4-engine/docs/verify_region_view.py",
+    "T13": "python modules/m-a4-engine/subsidiaries/cph4/subsidiaries/cph4/docs/verify_region_view.py",
     "T12": "python tools/sim_test.py --only T12",
     "T06": "python modules/m-r2-translate/check.py",
     "T05": "python modules/m-v3-interact/check.py",

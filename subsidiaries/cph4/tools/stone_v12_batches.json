@@ -1,0 +1,19 @@
+{
+  "note": "STONE v12 i2v batch registry - watchdog consumes this file. Append a batch to sustain production.",
+  "batches": [
+    {
+      "name": "cloudkf",
+      "manifest": "subsidiaries/media/mv-album-001-jay/v12/manifest-cloudkf-v1.json",
+      "out": "subsidiaries/media/mv-album-001-jay/v12/clips-cloudkf",
+      "ids": ["V12_S1_SING", "V12_S2_SING", "V12_S3_SING", "V12_S4_SING", "V12_GAZE_HIM", "V12_GAZE_STELE", "V12_TOUCH", "V12_WIDE"],
+      "status": "done"
+    },
+    {
+      "name": "p0",
+      "manifest": "subsidiaries/media/mv-album-001-jay/v12/manifest-p0-v1.json",
+      "out": "subsidiaries/media/mv-album-001-jay/v12/clips-p0",
+      "ids": ["V12P_BRIDGE_HER_LEAVES", "V12P_REPRISE_HER_RETURNS", "V12P_ENDING_HER_GAZE", "V12P_HER_REACTION"],
+      "status": "active"
+    }
+  ]
+}

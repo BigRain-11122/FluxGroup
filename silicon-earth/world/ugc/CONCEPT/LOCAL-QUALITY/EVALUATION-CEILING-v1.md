@@ -1,7 +1,7 @@
 # 天花板融合提示词首测评估 v1
 
 > 2026-12-06 23:2x。对象：CEIL-S1/S2（seed 254101/254102），`CEILING-PROMPT-v1.md` 三专家融合 prompt，
-> qwen2512 + Wuli-Turbo-2steps + 1536² + s4/cfg1/euler/shift3 + 纯米白底。产物 `media/silicon-art/.../output/CEIL-S*.png`。
+> qwen2512 + Wuli-Turbo-2steps + 1536² + s4/cfg1/euler/shift3 + 纯米白底。产物 `subsidiaries/media/silicon-art/.../output/CEIL-S*.png`。
 
 ## 一、质的飞跃（对比此前 HP/QM 批）
 

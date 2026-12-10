@@ -1,6 +1,6 @@
 // 硅基世界 PC 画质预设构建器（2026-12-08）。
 // 作用：复制 URP asset 为 4 档变体，并绑定到 QualitySettings。
-// 用法：菜单 Tools/PC Quality/Build Presets；幂等，可重复执行。
+// 用法：菜单 subsidiaries/cph4/tools/PC Quality/Build Presets；幂等，可重复执行。
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -62,7 +62,7 @@ namespace SiliconEarth.Quality.EditorTools
             skinWeights = SkinWeights.Unlimited
         };
 
-        [MenuItem("Tools/PC Quality/Build Presets")]
+        [MenuItem("subsidiaries/cph4/tools/PC Quality/Build Presets")]
         public static void Build()
         {
             if (!AssetDatabase.IsValidFolder(OutputFolder))

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "W6_she_at_glass",
+  "prompt": "ljher young woman with long dark hair in a cream knit sweater standing close to a museum glass case, looking at a black basalt stele with cut cuneiform, her faint reflection in the glass, one warm case light, quiet composed expression, 2000s Taiwanese film look, 35mm grain, deep blacks, cinematic 16:9",
+  "char": "ljher",
+  "seed": 74105,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\v3-burn\\kf\\W6_she_at_glass.png"
+ },
+ {
+  "id": "W7_he_looks_up",
+  "prompt": "jman young East Asian man in a denim jacket over a white tee standing on the other side of a museum glass case, lifting his eyes, calm surprised recognition, warm case light on one side of his face, 2000s Taiwanese film look, 35mm grain, deep blacks, cinematic 16:9",
+  "char": "jman",
+  "seed": 74106,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\v3-burn\\kf\\W7_he_looks_up.png"
+ },
+ {
+  "id": "W8_gaze_through_glass",
+  "prompt": "A young East Asian man in a denim jacket on the left and a young woman with long dark hair in a cream sweater on the right, both facing each other through a museum glass case, a black basalt stele caught between them inside the case, warm case light, quiet tension, 2000s Taiwanese film look, 35mm grain",
+  "char": "both",
+  "seed": 74107,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\v3-burn\\kf\\W8_gaze_through_glass.png"
+ },
+ {
+  "id": "W9_she_turns_soft",
+  "prompt": "ljher young woman in a cream knit sweater turning her head back over her shoulder inside a dim museum, a faint smile that has not reached the mouth yet, warm case light on her cheek, 2000s Taiwanese film look, 35mm grain, cinematic 16:9",
+  "char": "ljher",
+  "seed": 74108,
+  "out": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\v3-burn\\kf\\W9_she_turns_soft.png"
+ }
+]

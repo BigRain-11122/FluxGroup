@@ -1,0 +1,39 @@
+{
+ "file": "loc-museum-hall-v2.jpg",
+ "path": "subsidiaries/cph4/fleet/mv-album-001-original/ASSET-CANON/plates/loc-museum-hall-v2.jpg",
+ "size": [
+  1344,
+  768
+ ],
+ "type": "place",
+ "line": "",
+ "ruler": "kf-gate-thresholds.stone.json",
+ "checks": {
+  "规格": {
+   "ok": true,
+   "detail": "1344x768"
+  },
+  "曝光": {
+   "ok": true,
+   "detail": "luma 0.182"
+  },
+  "对比": {
+   "ok": true,
+   "detail": "contrast 0.230"
+  },
+  "高光占比": {
+   "ok": true,
+   "detail": "hot 0.030/0.040"
+  },
+  "色温": {
+   "ok": true,
+   "detail": "warmth -0.104"
+  },
+  "亮点团": {
+   "ok": true,
+   "detail": "11/≤40 团"
+  }
+ },
+ "verdict": "PASS",
+ "fails": []
+}

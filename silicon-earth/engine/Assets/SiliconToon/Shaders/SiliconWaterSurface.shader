@@ -1,28 +1,42 @@
-// 硅基世界原创风格化水面渲染层（2026-12-09，C3 clean-room）。
+// 硅基世界原创风格化水面渲染层（2026-12-09，C3 clean-room；2026-12-09 链路修复）。
 // 版权：silicon earth 原创实现。算法为公开 Gerstner/深度差/菲涅尔原理的独立表达；
 // 只依赖我方 SiliconToonCore / SiliconWaterCore 与 URP 官方库；不引用任何商业资产。
-// 差异化：色阶化深浅/泡沫/高光（与 SiliconToon 同语言）+ 吃 _SW_* 天气 + CPU/GPU 单一波场真值。
+//
+// 2026-12-09 修复要点（均有实测依据）：
+//  1) 深度档从"6m 量程 + 3 档硬量化"改成"两段连续 smoothstep(米)"：
+//     原实现下本图池塘最深处仅 0.378m（实测 p99=0.276m），depth01 恒 ≈0.06 → 恒落第 0 档 → 整片单色。
+//  2) 函数体移出 CBUFFER（原 SurfNoise 前向声明 + SurfNoiseGrad 定义写在 CBUFFER_START/END 之间）。
+//  3) Properties ↔ UnityPerMaterial 双边齐全（见文件头属性表）。
+//  4) 菲涅尔从"色阶化"改成 art 指定的 0.02+0.98*pow(1-dot(N,V),5)。
+//  5) 高光改成 Blinn 指数 + 强度 + 波峰遮罩（原 GGX+色阶化在本相机/太阳几何下恒 0）。
+//  6) 法线细节累计量 clamp，避免把法线压到近平导致菲涅尔饱和。
+//  7) 折射软衰减（原单点硬切会在轮廓上跳变），正交相机禁用折射。
+//  8) 反射 keyword 改 multi_compile_local（原 shader_feature_local 只在 Editor 临时材质开启 → 出包被剥离）。
+//  9) 删除 3 个从未使用的阴影变体（Frag 从不采样 shadowCoord）；补 _ADDITIONAL_LIGHT_SHADOWS。
 Shader "SiliconToon/WaterSurface"
 {
     Properties
     {
-        [HDR] _SiSurfShallow("Shallow", Color) = (0.42, 0.78, 0.78, 1)
-        [HDR] _SiSurfMid("Mid", Color) = (0.18, 0.52, 0.62, 1)
-        [HDR] _SiSurfDeep("Deep", Color) = (0.05, 0.22, 0.38, 1)
+        [HDR] _SiSurfShallow("Shallow", Color) = (0.498, 0.659, 0.596, 1)
+        [HDR] _SiSurfMid("Mid", Color) = (0.208, 0.435, 0.420, 1)
+        [HDR] _SiSurfDeep("Deep", Color) = (0.090, 0.196, 0.184, 1)
+        [HDR] _SiSurfHorizon("Fresnel Horizon", Color) = (0.560, 0.660, 0.640, 1)
         [HDR] _SiSurfFoam("Foam", Color) = (0.92, 0.97, 1, 1)
-        _SiSurfDepthRange("Depth Range (m)", Float) = 6
-        _SiSurfFoamWidth("Foam Width (m)", Float) = 0.6
+        _SiSurfDepthShallow("Shallow to Mid Depth (m)", Float) = 0.08
+        _SiSurfDepthDeep("Mid to Deep Depth (m)", Float) = 0.30
+        _SiSurfFoamWidth("Foam Width (m)", Float) = 0.10
         _SiSurfFoamBands("Foam Bands", Range(1,4)) = 2
-        _SiRefractionStrength("Refraction Strength", Range(0,1)) = 0.12
+        _SiRefractionStrength("Refraction Strength", Range(0,1)) = 0.20
         _SiRefractionScale("Refraction Scale", Float) = 0.35
         _SiSurfDetailStrength("Detail Normal Strength", Range(0,0.6)) = 0.14
         _SiSurfSSSStrength("Subsurface Strength", Range(0,1)) = 0.35
-        _SiWhitecapStrength("Whitecap Strength", Range(0,1)) = 0.8
+        _SiWhitecapStrength("Whitecap Strength", Range(0,1)) = 0.15
         _SiSurfNoiseScale("Foam Noise Scale", Float) = 2
-        _SiSurfFresnelPower("Fresnel Power", Float) = 3
-        _SiSurfFresnelBands("Fresnel Bands", Range(1,4)) = 2
-        _SiSurfGlintBands("Glint Bands", Range(1,4)) = 2
-        _SiSurfOpacity("Opacity", Range(0,1)) = 0.82
+        _SiSurfFresnelPower("Fresnel Power", Float) = 5
+        _SiSurfGlintPower("Glint Exponent", Float) = 420
+        _SiSurfGlintStrength("Glint Strength", Float) = 1.5
+        _SiSurfRoughness("Roughness", Range(0.02,0.6)) = 0.16
+        _SiSurfOpacity("Opacity", Range(0,1)) = 0.92
         _SiSurfRippleStrength("Ripple Strength", Range(0,1)) = 1
         [Toggle] _SiUseVertexMask("Use Vertex Mask (RGBA=depth/foam/wave/emissive)", Float) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
@@ -38,6 +52,7 @@ Shader "SiliconToon/WaterSurface"
             Tags { "LightMode"="UniversalForward" }
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
+            ZTest LEqual
             Cull[_Cull]
 
             HLSLPROGRAM
@@ -47,8 +62,9 @@ Shader "SiliconToon/WaterSurface"
             #pragma multi_compile_instancing
             #pragma multi_compile_fog
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
-            #pragma shader_feature_local _SI_PLANAR_REFLECTION
+            #pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
+            // 反射变体必须常驻：原先 shader_feature_local 只在 Editor 的临时材质里 EnableKeyword，构建期被剥离。
+            #pragma multi_compile_local _ _SI_PLANAR_REFLECTION
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
@@ -57,46 +73,49 @@ Shader "SiliconToon/WaterSurface"
             #include "Includes/SiliconToonCore.hlsl"
             #include "Includes/SiliconWaterCore.hlsl"
 
+            // ---- 每材质常量：必须与 Properties 一一对应（2026-12-09 已核对无差集）----
             CBUFFER_START(UnityPerMaterial)
-                half4 _SiSurfShallow; half4 _SiSurfMid; half4 _SiSurfDeep; half4 _SiSurfFoam;
-                float _SiSurfDepthRange; float _SiSurfFoamWidth; half _SiSurfFoamBands;
-                float _SiSurfNoiseScale; float _SiSurfFresnelPower; half _SiSurfFresnelBands;
-                half _SiSurfGlintBands; half _SiSurfOpacity; half _SiSurfRippleStrength;
-            half _SiRefractionStrength; float _SiRefractionScale;
-            half _SiSurfDetailStrength;
-            half _SiSurfSSSStrength;
-            half _SiWhitecapStrength;
-
-            half SurfNoise(float2 p);   // 前向声明（定义在 frag 之前，此处先引用）
-
-            // 程序化噪声梯度（无贴图）：给"双层法线滚动"提供方向，不需要外部法线资产
-            half2 SurfNoiseGrad(float2 p)
-            {
-                const float e = 0.15;
-                half c = SurfNoise(p);
-                return half2(SurfNoise(p + float2(e, 0)) - c,
-                             SurfNoise(p + float2(0, e)) - c) / e;
-            }
-                half _SiUseVertexMask;
-                half _Cull;
+                half4 _SiSurfShallow;
+                half4 _SiSurfMid;
+                half4 _SiSurfDeep;
+                half4 _SiSurfHorizon;
+                half4 _SiSurfFoam;
+                float _SiSurfDepthShallow;
+                float _SiSurfDepthDeep;
+                float _SiSurfFoamWidth;
+                half  _SiSurfFoamBands;
+                half  _SiRefractionStrength;
+                float _SiRefractionScale;
+                half  _SiSurfDetailStrength;
+                half  _SiSurfSSSStrength;
+                half  _SiWhitecapStrength;
+                float _SiSurfNoiseScale;
+                half  _SiSurfFresnelPower;
+                half  _SiSurfGlintPower;
+                half  _SiSurfGlintStrength;
+                half  _SiSurfRoughness;
+                half  _SiSurfOpacity;
+                half  _SiSurfRippleStrength;
+                half  _SiUseVertexMask;
+                half  _Cull;
             CBUFFER_END
 
-            // Shared wave field from SiliconWaveState globals (_SiWave*).
+            // ---- 全局量（Shader.SetGlobal*，不能在 UnityPerMaterial 里）----
             float4 _SiWaveDirs;
-            float _SiWaveHeight;
-            float _SiWaveSpan;
-            float _SiWaveSteep;
-            float _SiWaveSpeed;
-            float _SW_WeatherRain;
-            float _SW_WeatherWind;
-            float _SW_WeatherStorm;
+            float  _SiWaveHeight;
+            float  _SiWaveSpan;
+            float  _SiWaveSteep;
+            float  _SiWaveSpeed;
+            float  _SW_WeatherRain;
+            float  _SW_WeatherWind;
+            float  _SW_WeatherStorm;
             float4 _SiRiverFlow;   // xy=dir, z=speed, w=enabled
-            float _SiRiverHeight;
-            #if _SI_PLANAR_REFLECTION
+            float  _SiRiverHeight;
+            #ifdef _SI_PLANAR_REFLECTION
                 sampler2D _SiReflectionTex;
                 float _SiReflectionStrength;
             #endif
-            // _SW_FogDensity / _SW_FogColor are declared in SiliconToonCore.hlsl; do not redeclare.
+            // _SW_FogDensity / _SW_FogColor / _SW_SunDir / _SW_LightColor 在 SiliconToonCore.hlsl 内声明。
 
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings
@@ -106,32 +125,51 @@ Shader "SiliconToon/WaterSurface"
                 float3 rawWS : TEXCOORD1;
                 float4 screenPos : TEXCOORD2;
                 half fogFactor : TEXCOORD3;
-                float4 vertexMask : TEXCOORD4;  // SiVertexMask: r=depth bias, g=foam, b=wave, a=emissive
+                float4 vertexMask : TEXCOORD4;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
+
+            // ---- 前向声明（定义在本块之后，任何使用点之前）----
+            half SurfNoise(float2 p);
+            half2 SurfNoiseGrad(float2 p);
+            SiWave SurfWave(int i, float height);
+            half SiWaterTotalAmplitude();
+
+            // 波向展开表（CPU 侧 SiliconWaveState.ReadDir 必须与此逐项一致，见 2026-12-09 波向镜像修复）
+            float2 SiWaveDirAt(int i)
+            {
+                if (i == 0) return _SiWaveDirs.xy;
+                if (i == 1) return _SiWaveDirs.zw;
+                if (i == 2) return float2(-_SiWaveDirs.y, -_SiWaveDirs.x);
+                return float2(_SiWaveDirs.w, _SiWaveDirs.z);
+            }
+
+            half SiWeatherBoost()
+            {
+                return 1.0h + saturate((half)_SW_WeatherWind) * 0.35h + saturate((half)_SW_WeatherStorm) * 0.9h;
+            }
+
+            half SiWaterTotalAmplitude()
+            {
+                if (_SiRiverFlow.w > 0.5) return max(0.01h, (half)_SiRiverHeight);
+                // 4 波几何衰减 0.62：1 + 0.62 + 0.3844 + 0.2383 = 2.2427
+                return max(0.01h, (half)(_SiWaveHeight * SiWeatherBoost() * 2.2427));
+            }
 
             SiWave SurfWave(int i, float height)
             {
                 SiWave w;
-                float2 d0 = _SiWaveDirs.xy;
-                float2 d1 = _SiWaveDirs.zw;
-                float2 d2 = -_SiWaveDirs.yx;
-                float2 d3 = _SiWaveDirs.wz;
-                float2 dir = d0;
-                if ((i & 3) == 1) dir = d1;
-                else if ((i & 3) == 2) dir = d2;
-                else if ((i & 3) == 3) dir = d3;
-                // River mode: single direction flow (matches SiliconWaveState.SampleHeight).
+                // 河道模式：单方向流，4 个波槽共用同一组参数，振幅按 1/4 归一（原实现累加 4 次 = 4 倍振幅）。
                 if (_SiRiverFlow.w > 0.5)
                 {
                     w.dir = normalize(_SiRiverFlow.xy + float2(1e-5, 0));
                     w.wavelength = max(0.5, _SiWaveSpan);
-                    w.amplitude = _SiRiverHeight;
+                    w.amplitude = max(0.001, _SiRiverHeight) * 0.25;
                     w.steep = saturate(_SiWaveSteep * 0.5);
                     w.speed = _SiRiverFlow.z;
                     return w;
                 }
-                w.dir = normalize(dir + float2(1e-5, 0));
+                w.dir = normalize(SiWaveDirAt(i) + float2(1e-5, 0));
                 w.wavelength = max(0.5, _SiWaveSpan * pow(0.6, i));
                 w.amplitude = height * pow(0.62, i);
                 w.steep = saturate(_SiWaveSteep);
@@ -145,16 +183,15 @@ Shader "SiliconToon/WaterSurface"
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_TRANSFER_INSTANCE_ID(input, o);
                 float3 raw = TransformObjectToWorld(input.positionOS.xyz);
-                float boost = 1 + saturate(_SW_WeatherWind) * 0.35 + saturate(_SW_WeatherStorm) * 0.9;
                 float t = _Time.y;
+                float h = _SiWaveHeight * SiWeatherBoost();
                 float3 disp; float3 tangentWS; float3 binormalWS;
                 SiliconGerstnerWaves(raw, t,
-                    SurfWave(0, _SiWaveHeight * boost), SurfWave(1, _SiWaveHeight * boost),
-                    SurfWave(2, _SiWaveHeight * boost), SurfWave(3, _SiWaveHeight * boost),
+                    SurfWave(0, h), SurfWave(1, h), SurfWave(2, h), SurfWave(3, h),
                     disp, tangentWS, binormalWS);
                 o.positionWS = disp;
                 o.rawWS = raw;
-                o.vertexMask = input.color;  // propagated from mesh vertex colors
+                o.vertexMask = input.color;
                 o.positionCS = TransformWorldToHClip(disp);
                 o.screenPos = ComputeScreenPos(o.positionCS);
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
@@ -172,94 +209,130 @@ Shader "SiliconToon/WaterSurface"
                 return lerp(lerp(a,b,f.x), lerp(c,d,f.x), f.y);
             }
 
+            // 程序化噪声梯度（零法线资产：工程内没有水面法线贴图，双层法线全部走程序化）
+            half2 SurfNoiseGrad(float2 p)
+            {
+                const float e = 0.15;
+                half c = SurfNoise(p);
+                half2 g = half2(SurfNoise(p + float2(e, 0)) - c,
+                                SurfNoise(p + float2(0, e)) - c) / e;
+                return g;
+            }
+
+            // 两段连续深度色阶（art 配方：浅→中 / 中→深 各一段 smoothstep，按米标定）
+            half3 SiWaterDepthColor(half d)
+            {
+                half dS = max(0.01h, (half)_SiSurfDepthShallow);
+                half dD = max(dS + 0.02h, (half)_SiSurfDepthDeep);
+                half tS = smoothstep(0.0h, dS, d);
+                half tD = smoothstep(dS, dD, d);
+                half3 c = lerp(_SiSurfShallow.rgb, _SiSurfMid.rgb, tS);
+                return lerp(c, _SiSurfDeep.rgb, tD);
+            }
+
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
-                float boost = 1 + saturate(_SW_WeatherWind) * 0.35 + saturate(_SW_WeatherStorm) * 0.9;
                 float t = _Time.y;
+                float h = _SiWaveHeight * SiWeatherBoost();
                 float3 disp; float3 tangentWS; float3 binormalWS;
                 SiliconGerstnerWaves(i.rawWS, t,
-                    SurfWave(0, _SiWaveHeight * boost), SurfWave(1, _SiWaveHeight * boost),
-                    SurfWave(2, _SiWaveHeight * boost), SurfWave(3, _SiWaveHeight * boost),
+                    SurfWave(0, h), SurfWave(1, h), SurfWave(2, h), SurfWave(3, h),
                     disp, tangentWS, binormalWS);
                 half3 normalWS = SiliconWaterNormal(tangentWS, binormalWS);
 
-                // Rain ripple: high-frequency normal perturbation from our own weather global.
-                half rain = saturate(_SW_WeatherRain) * _SiSurfRippleStrength;
+                // 雨滴涟漪（吃天气全局；天气未接入时为 0，行为不变）
+                half rain = saturate((half)_SW_WeatherRain) * _SiSurfRippleStrength;
                 float2 rp = i.rawWS.xz * 1.6 + t * 0.35;
-                half ripple = sin(rp.x * 11.0 + sin(rp.y * 7.0)) * 0.012 * rain;
+                half ripple = (half)(sin(rp.x * 11.0 + sin(rp.y * 7.0)) * 0.012) * rain;
                 normalWS = normalize(normalWS + half3(ripple, 0, ripple));
+
+                // ---- 双层程序化法线（零贴图）：累计 xz 必须 clamp，否则法线被压到近平 → 菲涅尔饱和 ----
+                half2 gA = SurfNoiseGrad(i.rawWS.xz * 0.35 + float2(t * 0.030, t * 0.020));
+                half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
+                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.25h);
+                detail = clamp(detail, half2(-0.35h, -0.35h), half2(0.35h, 0.35h));
+                normalWS = normalize(normalWS + half3(detail.x, 0, detail.y));
 
                 half3 viewDir = SafeNormalize(_WorldSpaceCameraPos.xyz - i.positionWS);
                 float2 uv = i.screenPos.xy / max(1e-5, i.screenPos.w);
+
+                // ---- 深度链路 ----
                 float sceneRaw = SampleSceneDepth(uv);
                 float sceneLinear = LinearEyeDepth(sceneRaw, _ZBufferParams);
                 float surfaceLinear = max(0.01, -TransformWorldToView(i.positionWS).z);
-                half depthDiff = max(0, sceneLinear - surfaceLinear);
-                // Vertex mask (optional): r biases shoreline depth, g scales foam, b scales wave.
+                half depthDiff = (half)max(0.0, sceneLinear - surfaceLinear);
                 float depthBias = lerp(1.0, lerp(0.4, 1.8, i.vertexMask.r), _SiUseVertexMask);
-                half depth01 = saturate(depthDiff * depthBias / max(0.1, _SiSurfDepthRange));
-                half3 col = SiliconWaterDepthRamp(depth01, 3, _SiSurfShallow.rgb, _SiSurfMid.rgb, _SiSurfDeep.rgb);
+                depthDiff = (half)(depthDiff * depthBias);
 
+                half3 col = SiWaterDepthColor(depthDiff);
+                half depth01 = saturate(depthDiff / max(0.02h, (half)_SiSurfDepthDeep));
+
+                // ---- 岸线泡沫：直接用米宽做连续带（原色阶化实现要 shore>0.95 才出泡沫，等于没有）----
                 half noise = SurfNoise(i.rawWS.xz * _SiSurfNoiseScale);
-                half maskFoam = lerp(1.0, saturate(i.vertexMask.g + 0.01) * 2.0, _SiUseVertexMask);
-                half foamWidth = _SiSurfFoamWidth * (1 + rain * 0.6) * maskFoam;
-                half foam = SiliconWaterFoam(depthDiff, noise, foamWidth, _SiSurfFoamBands);
-                col = lerp(col, _SiSurfFoam.rgb, foam * 0.75);
+                half maskFoam = (half)lerp(1.0, saturate(i.vertexMask.g + 0.01) * 2.0, _SiUseVertexMask);
+                half foamWidth = max(0.01h, (half)_SiSurfFoamWidth * (1 + rain * 0.6h) * maskFoam);
+                half shore = saturate(1.0h - depthDiff / foamWidth);
+                shore = saturate(shore + (noise - 0.5h) * 0.35h);
+                half foam = smoothstep(0.35h, 0.75h, shore);
+                col = lerp(col, _SiSurfFoam.rgb, foam * 0.75h);
 
-                // ---- 折射（净室实现）：屏幕 UV 用波形法线 xz 偏移；浅水强、深水弱、泡沫处不折 ----
-                // 走 URP 的 _CameraOpaqueTexture（PC_Medium.asset 已 m_RequireOpaqueTexture=1），不用 GrabPass。
+                // ---- 折射（软衰减；正交相机禁用，LinearEyeDepth 无正交分支）----
                 half refrW = _SiRefractionStrength * (1.0h - depth01) * (1.0h - foam);
-                if (refrW > 0.002h)
+                if (unity_OrthoParams.w < 0.5h && refrW > 0.002h)
                 {
                     float2 refrUV = uv + normalWS.xz * (refrW * _SiRefractionScale);
-                    // 前景拒绝：偏移后若采到比水面更近的深度，说明偏移穿到水上物体，退回原 UV
                     float refrDepth = LinearEyeDepth(SampleSceneDepth(saturate(refrUV)), _ZBufferParams);
-                    if (refrDepth < surfaceLinear) refrUV = uv;
+                    // 前景拒绝改成软权重：单点硬切会在水上物体轮廓处跳变出黑/彩描边
+                    refrW *= saturate((half)((refrDepth - surfaceLinear) / 0.05));
                     col = lerp(col, SampleSceneColor(saturate(refrUV)), refrW);
                 }
 
-                // ---- 双层法线滚动（净室：程序化梯度，不用 SW2 的法线贴图） ----
-                // 两层不同频率/速度反向滚动，叠加到解析波法线上；远距自然衰减（梯度按世界尺度算）。
-                half2 gA = SurfNoiseGrad(i.rawWS.xz * 0.35 + float2(t * 0.030, t * 0.020));
-                half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
-                normalWS = normalize(normalWS + half3((gA.x + gB.x) * _SiSurfDetailStrength, 0,
-                                                       (gA.y + gB.y) * _SiSurfDetailStrength));
-
-                // ---- 冠泡（whitecaps）：只在波峰出现，噪声撕裂边缘 ----
-                // 判据：泡沫应集中在水位高处（disp.y 占波高比例），而不是均匀铺开。
-                half crest = saturate((disp.y / max(0.01h, max(0.05h, _SiWaveHeight)) - 0.55h) * 2.2h);
-                half capNoise = SurfNoise(i.rawWS.xz * 1.7 + _Time.y * 0.2h);
-                half whitecap = smoothstep(0.45h, 0.75h, crest * (0.6h + capNoise * 0.6h));
+                // ---- 冠泡：分母改用"当前波组总振幅"（原来写死 _SiWaveHeight，河道 4x 振幅下分母失义）----
+                half amp = SiWaterTotalAmplitude();
+                half crest01 = saturate((half)(disp.y / amp) * 0.5h + 0.5h);
+                half capNoise = SurfNoise(i.rawWS.xz * 1.7 + t * 0.2);
+                half whitecap = smoothstep(0.55h, 0.95h, crest01 * (0.7h + capNoise * 0.5h));
                 col = lerp(col, _SiSurfFoam.rgb, whitecap * _SiWhitecapStrength);
 
-                half fres = SiliconWaterFresnel(normalWS, viewDir, max(0.1, _SiSurfFresnelPower), _SiSurfFresnelBands);
-                col = lerp(col, lerp(_SiSurfMid.rgb, half3(0.45,0.62,0.72), 0.5), fres * 0.35);
-
+                // ---- 光照 ----
                 Light main = GetMainLight();
-                half glint = SiliconWaterSunGlint(normalWS, viewDir, main.direction, 0.8, _SiSurfGlintBands);
-                col += min(main.color, half3(1,1,1)) * glint * 0.18;
+                half active = SiliconWeatherActive();
+                half3 lightDir = normalize(lerp(main.direction, normalize(_SW_SunDir.xyz + 1e-5), active));
+                half3 lightCol = lerp(main.color, _SW_LightColor.rgb * _SW_LightColor.a, active);
+                half shadowAtten = main.shadowAttenuation;
 
-                #if _SI_PLANAR_REFLECTION
-                    float2 reflUV = uv;
-                    reflUV.y = 1.0 - reflUV.y;
-                    half3 refl = tex2D(_SiReflectionTex, reflUV).rgb;
-                    col = lerp(col, lerp(col, refl, 0.6), saturate(_SiReflectionStrength) * fres * 0.5);
+                // ---- 菲涅尔：art 指定 0.02 + 0.98*pow(1-dot(N,V),5) ----
+                half fres = 0.02h + 0.98h * pow(1.0h - saturate(dot(normalWS, viewDir)), max(1.0h, _SiSurfFresnelPower));
+                col = lerp(col, _SiSurfHorizon.rgb, fres * 0.75h);
+
+                // ---- 高光：Blinn 指数 + 强度，只落在波峰（art 配方 320~600 / 1.2~2.0 / rough 0.12~0.20）----
+                half3 halfV = normalize(viewDir + lightDir);
+                half ndh = saturate(dot(normalWS, halfV));
+                half glintCore = pow(ndh, max(1.0h, _SiSurfGlintPower));
+                half crestMask = smoothstep(0.55h, 0.95h, crest01);
+                half glint = glintCore * crestMask * _SiSurfGlintStrength;
+                col += min(lightCol, half3(1, 1, 1)) * glint;
+
+                // ---- 平面反射（keyword 常驻；无反射 RT 时 _SiReflectionStrength=0 → 该项为 0）----
+                #ifdef _SI_PLANAR_REFLECTION
+                    if (_SiReflectionStrength > 0.001)
+                    {
+                        float2 reflUV = uv + normalWS.xz * 0.02;
+                        reflUV.y = 1.0 - reflUV.y;
+                        half3 refl = tex2D(_SiReflectionTex, saturate(reflUV)).rgb;
+                        half rw = saturate((half)_SiReflectionStrength) * fres * 0.85h;
+                        col = lerp(col, refl, rw);
+                    }
                 #endif
-                // ---- 次表面散射近似（净室）：逆光时浪背透出浅水色 ----
-                // pow(dot(-V,L),k) × 波面朝向（法线越斜越透）× 低太阳角增强
-                half3 sssL = main.direction;
-                half backLit = pow(saturate(dot(-viewDir, sssL)), 4.0h);
+
+                // ---- 次表面散射：必须乘主光颜色与阴影衰减，否则夜里泛白过曝 ----
+                half backLit = pow(saturate(dot(-viewDir, lightDir)), 4.0h);
                 half slopeMask = saturate(1.0h - abs(normalWS.y) * 1.2h);
-                half lowSun = saturate(1.0h - sssL.y * 2.2h);
-                col += _SiSurfShallow.rgb * backLit * slopeMask * (0.35h + lowSun * 0.65h)
-                     * _SiSurfSSSStrength;
+                half lowSun = saturate(1.0h - lightDir.y * 2.2h);
+                col += _SiSurfShallow.rgb * lightCol * shadowAtten * backLit * slopeMask * lowSun * _SiSurfSSSStrength;
 
-                col = SiliconWaterDayNightTint(col);
-                // Seasons also tint water slightly (winter colder, autumn deeper).
-                col = (col);
-
-                // Additional lights (lamps/neon reflecting on water), distance+shadow attenuated.
+                // ---- 附加光（路灯/霓虹在水面拖影）----
                 #ifdef _ADDITIONAL_LIGHTS
                     uint addCount = GetAdditionalLightsCount();
                     for (uint li = 0u; li < addCount; li++)
@@ -271,10 +344,8 @@ Shader "SiliconToon/WaterSurface"
                     }
                 #endif
 
-                // Single fog path (URP MixFog only). The extra _SW_FogColor lerp double-fogged
-                // water vs land, making it darker/more colour-shifted in fog weather.
                 col = MixFog(col, i.fogFactor);
-                half alpha = lerp(_SiSurfOpacity, 1, saturate(foam + fres * 0.5));
+                half alpha = lerp(_SiSurfOpacity, 1, saturate(foam + whitecap));
                 return half4(col, alpha);
             }
             ENDHLSL

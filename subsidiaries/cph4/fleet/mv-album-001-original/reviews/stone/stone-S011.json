@@ -1,0 +1,104 @@
+{
+ "shot": "stone-S011",
+ "film": "stone",
+ "test": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-S011_480.mp4",
+  "clip_mtime": 1796347617.845197,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-S011-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-S011_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 1297971,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 90,
+   "duration": 3.75,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.146,
+     "contrast": 0.173,
+     "warmth": 0.029
+    },
+    {
+     "luma": 0.222,
+     "contrast": 0.261,
+     "warmth": 0.033
+    },
+    {
+     "luma": 0.147,
+     "contrast": 0.17,
+     "warmth": 0.029
+    }
+   ],
+   "warmth_mid": 0.033,
+   "ok": true
+  },
+  "round": 1,
+  "built_at": "2026-12-04 09:27:27",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director",
+   "at": "2026-12-04 11:02:49",
+   "round": 1,
+   "fails": [],
+   "note": "凿尖特写可用；剪切只用0~1.0s（1.2s起有白色碎屑爆发，不进片）"
+  }
+ },
+ "scene": "sc01-stele-king-carving",
+ "lyric": "刻在黑色的玄武岩",
+ "final": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-S011_768.mp4",
+  "clip_mtime": 1796354268.2081637,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-S011-final-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-S011_768.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 5100102,
+   "w": 1344,
+   "h": 768,
+   "fps": 24.0,
+   "frames": 141,
+   "duration": 5.875,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.204,
+     "contrast": 0.193,
+     "warmth": 0.074
+    },
+    {
+     "luma": 0.217,
+     "contrast": 0.207,
+     "warmth": 0.069
+    },
+    {
+     "luma": 0.236,
+     "contrast": 0.224,
+     "warmth": 0.059
+    }
+   ],
+   "warmth_mid": 0.069,
+   "ok": true
+  },
+  "round": 0,
+  "built_at": "2026-12-04 11:19:01",
+  "verdict": {
+   "decision": "PASS",
+   "by": "director-reuse",
+   "at": "2026-12-04 11:19:01",
+   "round": 0,
+   "fails": [],
+   "note": "复用 v3 成片片段 v3-burn/clips/W1_first_strike.mp4（导演席目检：内容对位、时长够槽）"
+  }
+ }
+}

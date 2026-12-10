@@ -12,7 +12,7 @@
 | `tools/supervisor.py` | 监督智能体：体检、自愈、补队列、记录他线活动 | 每轮 |
 | `tools/autoloop.py --once` | 从 `ROADMAP.md` 取一条 todo，跑 run → verify → 提交 | 每轮 |
 | `tools/supervisor.py` 维护池 | 队列快空时自动补 3 条可执行的活 | 需要时 |
-| `tools/review.py` | **复盘/纠错**：世界健康卡 + 回归旗（只认正典阈值：D15 在长>6、T6 代价占比<10%、validate rc、3 小时未推进）；旗响即往 `cph4/canon/LESSONS.jsonl` 落一行「待落点」，次晨 `canon_check` 逐条报出 | 每轮 |
+| `tools/review.py` | **复盘/纠错**：世界健康卡 + 回归旗（只认正典阈值：D15 在长>6、T6 代价占比<10%、validate rc、3 小时未推进）；旗响即往 `subsidiaries/cph4/canon/LESSONS.jsonl` 落一行「待落点」，次晨 `canon_check` 逐条报出 | 每轮 |
 
 **队列永不见底**：维护池里有推进、刷新人物页、刷新地球页、仓库体检、日报瘦身、每日一轮。
 

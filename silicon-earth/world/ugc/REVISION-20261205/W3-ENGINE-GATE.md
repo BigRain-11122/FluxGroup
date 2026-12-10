@@ -107,7 +107,7 @@ T 门解锁后应执行的实机命令（**现在不可执行，NOT ASSESSED**�
 
 ## 六 缺件 / NOT ASSESSED 清单
 
-1. `docs/engine-reference/unity/VERSION.md` 缺失 → 引擎版本、SHA-256 运行时、JSON 解析器、Prefab/碰撞/导航 API 全部 **NOT ASSESSED**；不得声称在 2022.3.62t17 或团结 t15/t17 可编译。
+1. `subsidiaries/cph4/docs/engine-reference/unity/VERSION.md` 缺失 → 引擎版本、SHA-256 运行时、JSON 解析器、Prefab/碰撞/导航 API 全部 **NOT ASSESSED**；不得声称在 2022.3.62t17 或团结 t15/t17 可编译。
 2. L2 权威运行时数据（`time.json`/`events.jsonl`/`state.json`/`people.json`）本机零备份 → R5 仍 BLOCK；禁止手搓 day-1。
 3. schema 冲突：`ugc-package.schema.json` 钉 `pitchDeg=60/yawDeg=0`，art-world-v1 钉 55/25；每份合 schema 的包都会被相机闸拒绝，这是正确行为，不得放宽；R5 重烘并重钉。
 4. `cameraDigest` 在 `ugc-package.schema.json` 无字段位，现由调用方从 `style.json` 传入；正式归属待 R5 裁决。

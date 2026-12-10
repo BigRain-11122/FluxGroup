@@ -8,7 +8,7 @@
 1. **只读功能契约，不复制表达**：可以读商业资产的公开字段/API/行为/观感目标；禁止复制其源码文本、Shader 代码、变量名、常量、GUID、文件结构、目录布局、注释措辞。
 2. **自研命名**：所有我方类型、字段、方法、shader 属性、全局符号用 `Si`/`Silicon` 前缀或我方命名；不出现 `CZY_`（COZY）、SW2 的 `_Wave*`/`_Direction` 等商业符号作为我方底层依赖。
 3. **算法可用、表达原创**：公开数学（Gerstner、菲涅尔、色阶量化、状态机原理、天文正弦）属公有领域；实现必须是我方独立写出。
-4. **版权闸常驻**：每批改动后 `python Tools/check_ip_originality.py` 必须 PASS（MARKER_HITS=0 / DUP_WINDOWS=0）。
+4. **版权闸常驻**：每批改动后 `python subsidiaries/cph4/tools/check_ip_originality.py` 必须 PASS（MARKER_HITS=0 / DUP_WINDOWS=0）。
 5. **桥接例外**：`CozySiliconBridge` 只读商业资产运行时写入的 `CZY_*` 全局做兼容适配，属“接口读取”，不算复制表达；C6 完全脱离后该桥可禁用。
 6. **NOTICE 永久保留**：商业资产 EULA 声明在 `THIRD-PARTY-NOTICES.md`；自研文件头写明 clean-room 声明。
 

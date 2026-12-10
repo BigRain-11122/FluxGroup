@@ -36,7 +36,7 @@
 ## 今晚动作
 
 - 保留 dev 工程现状，不动外部会话任何文件。
-- 落 `Tools/prepare_release_project.py`：生成干净发布工程清单（复制/链接 allow 资产 + 自研代码 + 配置，
+- 落 `subsidiaries/cph4/tools/prepare_release_project.py`：生成干净发布工程清单（复制/链接 allow 资产 + 自研代码 + 配置，
   排除 exclude 目录），支持 `--dry-run` 只出清单不落盘。
 - 发布工程真实构建留到外部会话结束后执行（J4 窗口），届时如实记录。
 

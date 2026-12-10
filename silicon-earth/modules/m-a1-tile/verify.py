@@ -24,7 +24,7 @@ GEN = os.path.join(HERE, 'src', 'make_tile.py')
 
 M = 32
 N = 12
-S = Tools/asset_index.py * N
+S = subsidiaries/cph4/tools/asset_index.py * N
 
 GROUND = [
     (56, 59, 64),    # 沥青
@@ -78,7 +78,7 @@ def main():
     check('四边 1px 全为地面色', edge_bad == 0, '越界像素=%d' % edge_bad)
 
     # 车道虚线：y=9m 一行里应出现 4 段（3m 周期，12/3=4）
-    y = int(9.0 * Tools/asset_index.py)
+    y = int(9.0 * subsidiaries/cph4/tools/asset_index.py)
     lane = (196, 183, 146)
     runs, prev = 0, False
     for x in range(w):

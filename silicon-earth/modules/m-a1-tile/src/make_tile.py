@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 M = 32
 N = 12
-S = Tools/asset_index.py * N
+S = subsidiaries/cph4/tools/asset_index.py * N
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..', 'data'))
 
@@ -42,7 +42,7 @@ PLANTER = (120, 112, 98)
 
 
 def px(m):
-    return int(round(m * Tools/asset_index.py))
+    return int(round(m * subsidiaries/cph4/tools/asset_index.py))
 
 
 def mix(base, tint, t):

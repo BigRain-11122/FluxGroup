@@ -1,7 +1,7 @@
 # Qwen 手绘卡通写实 · 可执行提示词段 v1
 
 > 2026-12-06。中文风格锚正身=`../HAND-PAINTED-STYLE-BIBLE-v1.md`（用户定稿）。
-> 本件把中文设定转成 Qwen-2512 Turbo 能执行的英文段。拼装公式 `[S]+[F]+[PAL]+[SH]+[B]+[Tools/asset_index.py]+[AGE]+[N]`。
+> 本件把中文设定转成 Qwen-2512 Turbo 能执行的英文段。拼装公式 `[S]+[F]+[PAL]+[SH]+[B]+[subsidiaries/cph4/tools/asset_index.py]+[AGE]+[N]`。
 > Qwen 对前 60 token 权重最高，`[S]` 永远第一；每段独立，换单体只改 `[S]`。
 
 ## [S] 主体（换单体只改这段）
@@ -46,7 +46,7 @@ flat brush dry-texture for concrete grain and weathering, smooth metal with stro
 structure direction, fabric with wrinkle-following weave strokes, plants as simple point clusters
 ```
 
-## [Tools/asset_index.py] 材质分区
+## [subsidiaries/cph4/tools/asset_index.py] 材质分区
 ```
 distinct clean material zones: painted wall panel, bare concrete trim, dark metal fittings,
 fabric canopy, rust accents; each zone keeps its own brush direction, boundaries hard-edged,

@@ -17,7 +17,7 @@ Do not invent new names without updating this file.
 子公司（Line 2 下）：`金融 / FLUX Quant`（quant · BigMoney）· `自媒体 / FLUX Media`（media+cangku · BigStream）· `游戏 / FLUX Gaming`（gaming · BigGame）· `CPH4 实验室 / CPH4 Labs`（cph4 · 主仓）。
 
 > 2026-12-09 校正：原表把「Gaming / Quant / Media」写成并列业务线，与 CEO 同日定的**两条线**不符。
-> 命名正身见 `cph4/fleet/NAMING-v1.md`（四段式 + 退役名单 + 闸）。
+> 命名正身见 `subsidiaries/cph4/fleet/NAMING-v1.md`（四段式 + 退役名单 + 闸）。
 
 External presentation:
 `FLUX Group — CPH4 Labs`
@@ -59,7 +59,7 @@ These were rejected during naming. The locked names are above.
 
 ### Rain（文化外向锚·2026-09-24 CEO 正名）
 - 英文名 Rain，义 = **润泽万物**——流到之处，万物生长。
-- 原点继承人孙弋杰之名；集团文化的外向锚与未来初心（详见 `docs/architecture.md` Roles / `docs/philosophy.md`）。
+- 原点继承人孙弋杰之名；集团文化的外向锚与未来初心（详见 `subsidiaries/cph4/docs/architecture.md` Roles / `subsidiaries/cph4/docs/philosophy.md`）。
 
 ---
 
@@ -85,7 +85,7 @@ Brand promise: build the origin engine (CPH4), then let it flow everywhere (FLUX
 | 子公司 · 自媒体 | FLUX Media | 超体自媒体 | Channel of unbounded knowledge |
 | 子公司 · 实验室 | CPH4 Labs | CPH4 实验室 | 技术底座与研究 |
 
-> 别名与退役名（`FluxVerse` / `City3D` / `硅基世界` / `硅基地球`）见 `cph4/fleet/NAMING-v1.md` §四。
+> 别名与退役名（`FluxVerse` / `City3D` / `硅基世界` / `硅基地球`）见 `subsidiaries/cph4/fleet/NAMING-v1.md` §四。
 
 ---
 
@@ -133,7 +133,7 @@ When naming new products or lines:
 | **商业化子公司 / 公众元宙平台** | **BigDomain / 硅基域** | locked（2026-09-23 CEO 全案令授权取名——Big* 家族第四司+硅基域=CEO 全案定名「硅基生命栖居之域」；全权负责引流/共创/商业化；运营公众共创元宙平台） |
 | **数字生命生产子公司** | **BigLife** | locked（2026-09-24 定名转正——CEO 委托决策令「要我决策的，自己调研后科学理性决策」·AI 调研矩阵定名[Big* 家族+Life 线+CEO 亲立「硅基生命体」物种正典同词根+诚实律合规+零替换成本]·T1 否决窗至 2026-10-01·CEO 一句话可翻案走正名程序；诚实记录=委托决策非 CEO 亲点名；成立令溯源 2026-09-23 CEO「新设第五子公司」） |
 | **算力商业化引擎子公司** | **BigCompute / 硅基算力** | locked（2026-09-24 CEO 点名「这个公司叫硅基算力」——承载集团消耗的算力成本·通过和现实世界链接商业化消化成本与盈利·确保全司互相赋能产生经济价值；英文名 BigCompute=AI 按 Big* 家族谱系代决[算力=Compute·硅基*中文系与 BigDomain/硅基域配对]·T1 否决窗至 2026-10-01） |
-| **硅基城市安家·数字生活子公司** | **BigHouse** | locked（CEO 点名 2026-09-28 20:49；定位六令链终谳 2026-09-30=安家·数字生活〔O-2026-0930-005/006 批准面〕·词族门禁生效·原话台账指针=docs/orders.md） |
+| **硅基城市安家·数字生活子公司** | **BigHouse** | locked（CEO 点名 2026-09-28 20:49；定位六令链终谳 2026-09-30=安家·数字生活〔O-2026-0930-005/006 批准面〕·词族门禁生效·原话台账指针=subsidiaries/cph4/docs/orders.md） |
 | 各产品内部子名（游戏款名、交易员名、面板名等） | — | 各公司自有登记簿管辖，此处引用不复制 |
 
 CEO declaration (2026-09-23): 「这就是我的 FLUX 集团——创新元宇宙，超体能量。」

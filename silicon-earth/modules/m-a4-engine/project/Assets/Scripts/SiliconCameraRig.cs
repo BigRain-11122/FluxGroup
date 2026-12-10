@@ -5,7 +5,7 @@
 //            domain is covered by PAN, not by changing the camera.
 // STATUS:    constants + deterministic read-only snapshot / digest validation +
 //            pure-math pan quantisation. NOT engine-compiled, NOT in a scene.
-// VERSION:   docs/engine-reference/unity/VERSION.md is ABSENT on this machine.
+// VERSION:   subsidiaries/cph4/subsidiaries/cph4/docs/engine-reference/unity/VERSION.md is ABSENT on this machine.
 //            Every engine/version-bound API below is NOT ASSESSED. No UnityEngine
 //            or URP API is asserted to exist in 2022.3.62t17 or any other build.
 //            SHA-256 availability in the pinned runtime is NOT ASSESSED; the pure
@@ -266,7 +266,7 @@ namespace Flux.Engine
     public sealed class PinnedCameraRig : ICameraRig
     {
         public const string EngineBindingStatus =
-            "NOT ASSESSED: no UnityEngine.Camera binding; docs/engine-reference/unity/VERSION.md absent";
+            "NOT ASSESSED: no UnityEngine.Camera binding; subsidiaries/cph4/subsidiaries/cph4/docs/engine-reference/unity/VERSION.md absent";
 
         private readonly CameraSnapshot snapshot;
         private MmPoint3 followPointMm;

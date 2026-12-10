@@ -2,7 +2,7 @@
 
 > 状态：**接口与数据结构骨架，不是可编译实现**。三份 `.cs` 只落接口、DTO、不可变定义与 TODO；
 > 所有 `NotImplementedException` 均为显式占位，未做 Unity/团结编译、未进场景、未出实机截图。
-> 本机 **`docs/engine-reference/unity/VERSION.md` 不存在**（已全盘确认），因此凡涉及引擎版本、
+> 本机 **`subsidiaries/cph4/docs/engine-reference/unity/VERSION.md` 不存在**（已全盘确认），因此凡涉及引擎版本、
 > 相机 API、JSON 解析、Prefab/碰撞/导航、SHA-256 运行时可用性的地方一律标 **NOT ASSESSED**。
 > 权限边界：只写 `.cs` 与本文件；未改任何 `.meta`，未改 `DECISIONS.md`，未提交。
 
@@ -120,5 +120,5 @@ A1–A10 回执。任何机位/域改动都需重算 `cameraDigest` 并重跑 W/
 - 未做：引擎编译、运行、提交（`git commit`/`git add` 均未执行）。
 - 未验证：所有引擎/版本限定 API、digest 重算实现、JSON 解析行为、坐标舍入、Prefab/碰撞/导航、
   实机截图与 T 门；全部保持 NOT ASSESSED 或 BLOCK 状态。
-- 既有改动（非本任务）：`DECISIONS.md` 的工作区 `Tools/asset_index.py` 状态来自 2026-12-05 22:49 写入的 D22 段落，
+- 既有改动（非本任务）：`DECISIONS.md` 的工作区 `subsidiaries/cph4/tools/asset_index.py` 状态来自 2026-12-05 22:49 写入的 D22 段落，
   本任务未触碰；`verify-pin` 的漂移亦先于本任务存在。

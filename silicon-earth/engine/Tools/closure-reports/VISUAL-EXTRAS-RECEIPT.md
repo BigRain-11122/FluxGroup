@@ -2,7 +2,7 @@
 
 脚本：`Assets/Editor/SiliconVisualExtras.cs`，入口 `SiliconVisualExtras.Run`，
 带图形设备 batchmode 真跑，`written=5/5 verdict=PASS`，CS_ERRORS=0。
-图在 `Tools/closure-reports/visual-20261209/extra_*.png`。
+图在 `subsidiaries/cph4/tools/closure-reports/visual-20261209/extra_*.png`。
 
 ## 功能验证（机器可判）
 

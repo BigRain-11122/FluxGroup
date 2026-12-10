@@ -9,7 +9,7 @@
 | 标签 | 含义 |
 |---|---|
 | `[M-Lock]` | 已生效的机检判据，来自契约 / style.json / D24，不得降 |
-| `[Tools/asset_index.py]` | 本件推导的机检判据，可由现有工具复算，但未入 pin |
+| `[subsidiaries/cph4/tools/asset_index.py]` | 本件推导的机检判据，可由现有工具复算，但未入 pin |
 | `[M*]` | 本件提出的候选机检阈值 `[建议初值]`，需标定后才可作为门禁 |
 | `[B]` | 盲评判据：按 §14 协议执行，结论必须带图路径 / sha256 |
 | `[B*]` | 候选盲评阈值 `[建议初值]` |
@@ -22,7 +22,7 @@
 
 | 方向词（仅溯源） | 可执行定义 | 判据 | 标签 |
 |---|---|---|---|
-| 废土轻科幻 | 材质族限定为 §5 的 6 族；结构件有 0.25 m 倍数的切角与外露支撑；发光只允许 `signalCyan` 且落在 `EMISSIVE` 材质区；不出现霓虹、全息、纯黑阴影 | 材质族集合 ⊆ 6 族；非 EMISSIVE 发光像素 = 0；阴影主色 = `oxideTeal #4A7C82` 而非 `#000000` | `[Tools/asset_index.py]` |
+| 废土轻科幻 | 材质族限定为 §5 的 6 族；结构件有 0.25 m 倍数的切角与外露支撑；发光只允许 `signalCyan` 且落在 `EMISSIVE` 材质区；不出现霓虹、全息、纯黑阴影 | 材质族集合 ⊆ 6 族；非 EMISSIVE 发光像素 = 0；阴影主色 = `oxideTeal #4A7C82` 而非 `#000000` | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 欧美 3A 工作室游戏固定俯视 | 正交投影、euler(55,25,0)、orthoSize 13、distance 44 m、cameraDigest `sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a`；只允许 pan，不允许 zoom / yaw 变化；世界朝向只允许 0/90/180/270° | `art_world_check.py` 16/16；每张交付图记录 pitch/yaw/fitError/tol/图片 sha256，`|pitch−55|≤4`、`|yaw−25|≤4` | `[M-Lock]` |
 | 带笔触的厚重贴图画法 | 每个颜色角色 3–5 档明度；主笔触宽 8–24 px、次笔触 3–8 px（96 px·m⁻¹ 下即 0.08–0.25 m / 0.03–0.08 m）；笔触方向按材质族绑定（§6）；albedo 只含基色 + 笔触 | 单材质区亮度直方图主平台数 3–5；50% 缩略边缘能量保留 ≥0.7；每资产笔触簇 ≤8 | `[M-Lock]` + `[M*]` |
 | 卡通 PBR | albedo 不带光；面明暗只允许 4 轴法线对应的 4 个朝向；AO 4 档 `[1.0, 0.78, 0.60, 0.46]` 只在引擎通道；镜面由材质族遮罩定位，不做全图统一 gloss | `p95 |L_albedo − L_beauty| / 255 ≤ 0.3`（不透明像素，L=0.299R+0.587G+0.114B）；normal 轴数 = 4；AO 通道值只允许 4 档 | `[M-Lock]` |
@@ -36,10 +36,10 @@
 
 | 轴 | 每栋建筑必须出现的视觉证据 | 判据 | 标签 |
 |---|---|---|---|
-| 硅基世界 | ≥1 个 `install` 或 `anchor` 类接口体块；≥1 个氧化金属 / 铸树脂材质族；接口在 50% 缩略图仍可指认 | 五几何与四占位字段齐全；盲评三席中 ≥2 席能指出接口位置 | `[Tools/asset_index.py]` + `[B*]` |
-| 可生长 | ≥3 个状态（intact / damaged / grown 或 adopted），状态间 `originPx`、`fourOccupancy`、门 1.6×2.2 m 不变；几何变化限于 0.125 m 附属或 0.25 m 结构格且有 `voxelRef` | 逐状态字段比对：原点行偏移 0 px、占位变化 ≤1 体素、门尺寸不变 | `[Tools/asset_index.py]` |
-| 可参与 | ≥1 个 `eventHooks[]`；玩家动作在事件流 / 记忆 / 区域数值三处留痕；接口处有 0.25 m 网格的可见安装槽 | `tools/act.py --verify` 三处留痕；接口槽位机检存在 | `[Tools/asset_index.py]` |
-| 映射现实高于现实 | `realityMap{source, abstraction, exaggeration}` 三字段齐全；门维持 1.6×2.2 m 的可信尺度；夸张只加在顶部记忆钩与色角色面积，不加在通行尺度上 | 三字段非空；门尺寸 = 契约值；盲评三席中 ≥2 席能说出原型与改写点 | `[Tools/asset_index.py]` + `[B*]` |
+| 硅基世界 | ≥1 个 `install` 或 `anchor` 类接口体块；≥1 个氧化金属 / 铸树脂材质族；接口在 50% 缩略图仍可指认 | 五几何与四占位字段齐全；盲评三席中 ≥2 席能指出接口位置 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
+| 可生长 | ≥3 个状态（intact / damaged / grown 或 adopted），状态间 `originPx`、`fourOccupancy`、门 1.6×2.2 m 不变；几何变化限于 0.125 m 附属或 0.25 m 结构格且有 `voxelRef` | 逐状态字段比对：原点行偏移 0 px、占位变化 ≤1 体素、门尺寸不变 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 可参与 | ≥1 个 `eventHooks[]`；玩家动作在事件流 / 记忆 / 区域数值三处留痕；接口处有 0.25 m 网格的可见安装槽 | `tools/act.py --verify` 三处留痕；接口槽位机检存在 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 映射现实高于现实 | `realityMap{source, abstraction, exaggeration}` 三字段齐全；门维持 1.6×2.2 m 的可信尺度；夸张只加在顶部记忆钩与色角色面积，不加在通行尺度上 | 三字段非空；门尺寸 = 契约值；盲评三席中 ≥2 席能说出原型与改写点 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 
 ---
 
@@ -60,8 +60,8 @@
 | AI albedo 的 alpha 与草模 `mask` IoU ≥0.90；原点行偏移 = 0 px；占地变化 ≤1 体素 | `asset-check.mjs` / G3 同款公式 | `[M-Lock]` |
 | 只出现一个物体；最大连通块 ≥0.98；边界洁净 ≥0.995 | G2 口径 | `[M-Lock]` |
 | 96 px 高缩略与 50% 缩略下，三段剪影可逐段指认；记忆钩仍在 | 盲评，按 §14 | `[B*]` |
-| 切角量为 0.25 m 整数倍；外露支撑数 ≥2；门宽高 = 1.6×2.2 m | 草模体素数 / 字段比对 | `[Tools/asset_index.py]` |
-| 出现透视收敛、鱼眼、第二个物体、新增突起、描边断裂或双线 | 命中即判负，不进入盲评 | `[Tools/asset_index.py]` |
+| 切角量为 0.25 m 整数倍；外露支撑数 ≥2；门宽高 = 1.6×2.2 m | 草模体素数 / 字段比对 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 出现透视收敛、鱼眼、第二个物体、新增突起、描边断裂或双线 | 命中即判负，不进入盲评 | `[subsidiaries/cph4/tools/asset_index.py]` |
 
 ---
 
@@ -116,13 +116,13 @@
 | 项 | 定义 | 判据 | 标签 |
 |---|---|---|---|
 | albedo | 只含基色 + 笔触；无 AO、无面明暗、无时刻光 | `p95 |L_albedo − L_beauty| / 255 ≤ 0.3` | `[M-Lock]` |
-| beauty | 仅人眼预览，禁止作为 AI 输入条件 | 输入清单中不得出现 beauty 路径 | `[Tools/asset_index.py]` |
-| 面明暗 | 仅 4 轴法线：top `(128,255,128)`、front `(128,128,0)`、left `(0,128,128)`、right `(255,128,128)` | normal 轴数 = 4，多一类即几何漂移 | `[Tools/asset_index.py]` |
-| AO | 4 档 `[1.0,0.78,0.60,0.46]`，只在引擎通道 | AO 值集合 ⊆ 4 档；不进 albedo | `[Tools/asset_index.py]` |
-| 描边 | 1 px 连续；明度分离足够时不加；玻璃 / 开口按材质豁免 | 无双线、无断线；描边色非纯黑 | `[Tools/asset_index.py]` + `[B*]` |
+| beauty | 仅人眼预览，禁止作为 AI 输入条件 | 输入清单中不得出现 beauty 路径 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 面明暗 | 仅 4 轴法线：top `(128,255,128)`、front `(128,128,0)`、left `(0,128,128)`、right `(255,128,128)` | normal 轴数 = 4，多一类即几何漂移 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| AO | 4 档 `[1.0,0.78,0.60,0.46]`，只在引擎通道 | AO 值集合 ⊆ 4 档；不进 albedo | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 描边 | 1 px 连续；明度分离足够时不加；玻璃 / 开口按材质豁免 | 无双线、无断线；描边色非纯黑 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 | 高光 | 画进贴图的形状，按材质遮罩定位；镜面克制 | 高光像素只落在 `animeCream` 或 EMISSIVE `signalCyan` 区，面积 ≤8% 不透明像素 `[M*]` | `[M*]` |
-| 发光 | 仅 `EMISSIVE` 材质集合输出颜色 | 非 EMISSIVE 区发光像素 = 0 | `[Tools/asset_index.py]` |
-| 轮廓亮边 | beauty 中 1 px ×1.14 亮边仅预览 | 不得出现在 albedo / 交付基色层 | `[Tools/asset_index.py]` |
+| 发光 | 仅 `EMISSIVE` 材质集合输出颜色 | 非 EMISSIVE 区发光像素 = 0 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 轮廓亮边 | beauty 中 1 px ×1.14 亮边仅预览 | 不得出现在 albedo / 交付基色层 | `[subsidiaries/cph4/tools/asset_index.py]` |
 
 ---
 
@@ -171,15 +171,15 @@
 
 | 步 | 输入 | 输出 | 出口判据 |
 |---|---|---|---|
-| S0 读锁 | `art-world-v1.json`、`style.json`、D24、本件 | 一页参数卡：机位 digest、96 px·m⁻¹、9 角色 hex、格 0.5/0.25/0.125 m | 参数卡与契约逐字段一致 `[Tools/asset_index.py]` |
+| S0 读锁 | `art-world-v1.json`、`style.json`、D24、本件 | 一页参数卡：机位 digest、96 px·m⁻¹、9 角色 hex、格 0.5/0.25/0.125 m | 参数卡与契约逐字段一致 `[subsidiaries/cph4/tools/asset_index.py]` |
 | S1 参考拆解 | 参考图（sha256 钉住）+ 公开工艺资料 | 属性表：剪影段、色角色占比、笔触宽、材质族、高光形状；不写作者姓名 | 每个属性可指认到图上坐标或数值 `[B]` |
 | S2 形状候选 | 属性表 + 0.25 m 栅格 | 3 个剪影候选（同机位、同占地） | 三段剪影齐全；缩略可逐段指认 `[B*]` |
 | S3 色角色绑定 | 选中剪影 + 9 角色 | 每栋 5–7 个角色及面积带；阴影角色 = `oxideTeal` | 面积带在 §4 区间；色板成员检查 `[M*]` |
-| S4 材质分区 | 剪影 + 角色 | ≤12 族分区图、伪彩语义图、逐族 region mask | 族间色相 ≥30°；内缩 2 px；ID 图不变 `[Tools/asset_index.py]` |
+| S4 材质分区 | 剪影 + 角色 | ≤12 族分区图、伪彩语义图、逐族 region mask | 族间色相 ≥30°；内缩 2 px；ID 图不变 `[subsidiaries/cph4/tools/asset_index.py]` |
 | S5 笔触标定板 | 分区图 | 一材质一板；主/次笔宽、方向、3–5 档明度样张 | 50% 缩略边缘能量 ≥0.7 `[M*]`；方向可指认 `[B*]` |
 | S6 去光与通道分离 | 标定板 + 草模 8 通道 | albedo（无光）+ 7 个原草模通道回写 | G3：IoU ≥0.90、baked ≤0.30、羽化 ≤2 px `[M-Lock]` |
 | S7 样件盲评 | 一栋完整样件，三距离 | 六面分卡 + 「改成什么→怎么验」清单 | 每面 ≥4 且无红线 `[B*]`；风格在此之后才冻结 |
-| S8 家族批量 | 冻结 seed + 参数卡 | 同族变体，一次只换一个变量 | 家族漂移项全部为零 `[Tools/asset_index.py]` |
+| S8 家族批量 | 冻结 seed + 参数卡 | 同族变体，一次只换一个变量 | 家族漂移项全部为零 `[subsidiaries/cph4/tools/asset_index.py]` |
 | S9 交付登记 | 样件 + 全部字段 | §11 字段清单、`flux.sd-manifest/1` 记录、pin 条目 + 变异测试结果 | `asset-check` / `art_world_check` / `verify-pin.mjs` 全绿 `[M-Lock]` |
 
 **制度点**：风格定稿必须在 G3 之后；G3 是整个路线的 go/no-go；未过 G3 不得因外观好看而放行。
@@ -192,45 +192,45 @@
 
 | 组 | 字段 | 值域 / 来源 | 检查 |
 |---|---|---|---|
-| 身份 | `id` | `^[a-z][a-z0-9-]{2,47}$` | `[Tools/asset_index.py]` |
-| 身份 | `namespace` | `official:` 或 `u:<user>:<id>` | `[Tools/asset_index.py]` |
-| 身份 | `lineage` / `supersedes` | 派生自谁、取代谁；无则空数组 | `[Tools/asset_index.py]` |
-| 身份 | `contentHash` / `recipeHash` / `modelHash` / `seed` / `generatorVersion` / `license` | 不可变；禁「最新版」指针 | `[Tools/asset_index.py]` |
-| 身份 | `realityMap{source, abstraction, exaggeration}` | 三项非空字符串；`exaggeration` 只作用在顶部钩与色面积 | `[Tools/asset_index.py]` + `[B*]` |
+| 身份 | `id` | `^[a-z][a-z0-9-]{2,47}$` | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 身份 | `namespace` | `official:` 或 `u:<user>:<id>` | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 身份 | `lineage` / `supersedes` | 派生自谁、取代谁；无则空数组 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 身份 | `contentHash` / `recipeHash` / `modelHash` / `seed` / `generatorVersion` / `license` | 不可变；禁「最新版」指针 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 身份 | `realityMap{source, abstraction, exaggeration}` | 三项非空字符串；`exaggeration` 只作用在顶部钩与色面积 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 | 机位 | `cameraDigest` | `sha256:db601ffa…` | `[M-Lock]` |
 | 机位 | `projection` / `eulerDeg` / `orthographicSize` / `distanceM` | orthographic / (55,25,0) / 13 / 44 | `[M-Lock]` |
 | 机位 | `cameraCheck{pitchDeg,yawDeg,fitError,tol,imageSha256}` | `|pitch−55|≤4`、`|yaw−25|≤4`；记录实际 tol | `[M-Lock]` |
 | 定位 | `anchor.groundRowPx` / `originPx` / `spriteRect` / `boundsPx` | 整数像素；原点行偏移 0 | `[M-Lock]` |
-| 定位 | `footprintM` / `heightM` | 0.25 m 栅格整数倍 | `[Tools/asset_index.py]` |
-| 定位 | `fiveGeometries[]` / `fourOccupancy[]` | 五几何 = solid/walkable/install/clearance/anchor；四占位 = solid/walkable/install/clearance | `[Tools/asset_index.py]` |
+| 定位 | `footprintM` / `heightM` | 0.25 m 栅格整数倍 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 定位 | `fiveGeometries[]` / `fourOccupancy[]` | 五几何 = solid/walkable/install/clearance/anchor；四占位 = solid/walkable/install/clearance | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 定位 | `rotationsAllowed` | ⊆ [0,90,180,270] | `[M-Lock]` |
-| 层级 | `parts[]{name,role,sortKey}` | 每 part 有唯一 sortKey；跨块实例用 oneInstanceId | `[Tools/asset_index.py]` |
+| 层级 | `parts[]{name,role,sortKey}` | 每 part 有唯一 sortKey；跨块实例用 oneInstanceId | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 通道 | `channels{beauty,albedo,normal,depth,mask,material,emissive,ao}` | 每通道 path / 分辨率 / 格式 / 色彩空间 / digest；矩形同源 | `[M-Lock]` |
-| 通道 | `normalSpace` / `normalAxes` | `view` / 4 轴 | `[Tools/asset_index.py]` |
-| 通道 | `aoLevels` | `[1.0,0.78,0.60,0.46]` | `[Tools/asset_index.py]` |
-| 通道 | `emissiveSet` | ⊆ 允许 EMISSIVE 材质集合 | `[Tools/asset_index.py]` |
-| 通道 | `semsegPath` / `regionMasks[]` | 伪彩色相 ≥30°、最近邻；内缩 2 px 安全区 | `[Tools/asset_index.py]` |
+| 通道 | `normalSpace` / `normalAxes` | `view` / 4 轴 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 通道 | `aoLevels` | `[1.0,0.78,0.60,0.46]` | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 通道 | `emissiveSet` | ⊆ 允许 EMISSIVE 材质集合 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 通道 | `semsegPath` / `regionMasks[]` | 伪彩色相 ≥30°、最近邻；内缩 2 px 安全区 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 通道 | `paletteDigest` / `albedoColorCount` | digest 可复算；16 ≤ count ≤ 96 | `[M-Lock]` |
 | 美学 | `paletteRolesUsed[]` | ⊆ 9 角色 hex；每项带面积百分比 | `[M*]` |
 | 美学 | `colorRoleCount` / `valueRampsPerRole` | 48–64 / 3–5 | `[M-Lock]` |
 | 美学 | `pixelColorsGlobal` | 96–256（target 192） | `[M-Lock]` |
-| 美学 | `materialFamilies[]` | ⊆ 6 族，长度 ≤12 | `[Tools/asset_index.py]` |
+| 美学 | `materialFamilies[]` | ⊆ 6 族，长度 ≤12 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 美学 | `brushLevels` | `[0.84,0.95,1.06,1.17]` 或等价 3–5 档 | `[M-Lock]` |
 | 美学 | `strokeWidthPx{primary,secondary}` | 8–24 / 3–8 | `[M*]` |
 | 美学 | `memoryHook{id,positionPx,areaPct}` | 恰好 1 个；3–12% 不透明像素；上半部 | `[M*]` + `[B*]` |
-| 美学 | `shadowColorRole` / `specularMaskSource` | `oxideTeal` / 材质族遮罩 | `[Tools/asset_index.py]` |
+| 美学 | `shadowColorRole` / `specularMaskSource` | `oxideTeal` / 材质族遮罩 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 尺度 | `doorWidthM` / `doorHeightM` / `stepUpToleranceM` / `curbHeightM` | 1.6 / 2.2 / ≤0.2 / 0.15 | `[M-Lock]` |
-| 差异化 | `growthStates[]{name,voxelRef,originPx,occupancy}` | ≥3 态；原点与门尺寸跨态不变 | `[Tools/asset_index.py]` |
-| 差异化 | `installSlots[]{type,clearanceM,positionPx}` | ≥1；净空被占时禁用能力并给原因 | `[Tools/asset_index.py]` |
-| 差异化 | `eventHooks[]` / `participationTrace` | ≥1 hook；事件 / 记忆 / 区域数值三处留痕 | `[Tools/asset_index.py]` |
-| 变体 | `seasons{}` / `damage{states,chunkCount,debrisMat}` / `wind{swayMask,stiffness,freq}` | 变体不改 cameraDigest、originPx、门尺寸 | `[Tools/asset_index.py]` |
-| 变体 | `materialProps{wet,snow,flammable,rough}` / `lighting{emissiveCurve,lampRadius}` | 属性位与材质族一致 | `[Tools/asset_index.py]` |
-| 表现 | `lod[]` / `streamingTier` | 绑缩放档；district-overview / area-edit / local-detail | `[Tools/asset_index.py]` |
+| 差异化 | `growthStates[]{name,voxelRef,originPx,occupancy}` | ≥3 态；原点与门尺寸跨态不变 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 差异化 | `installSlots[]{type,clearanceM,positionPx}` | ≥1；净空被占时禁用能力并给原因 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 差异化 | `eventHooks[]` / `participationTrace` | ≥1 hook；事件 / 记忆 / 区域数值三处留痕 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 变体 | `seasons{}` / `damage{states,chunkCount,debrisMat}` / `wind{swayMask,stiffness,freq}` | 变体不改 cameraDigest、originPx、门尺寸 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 变体 | `materialProps{wet,snow,flammable,rough}` / `lighting{emissiveCurve,lampRadius}` | 属性位与材质族一致 | `[subsidiaries/cph4/tools/asset_index.py]` |
+| 表现 | `lod[]` / `streamingTier` | 绑缩放档；district-overview / area-edit / local-detail | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 验收 | `gates{minIoU,bakedLightContrastP95,alphaFeatherPx,assetBytes}` | ≥0.90 / ≤0.30 / ≤2 / ≤4,194,304 B | `[M-Lock]` |
 | 验收 | `brushEdgeRetention50` | ≥0.7 `[建议初值]` | `[M*]` |
 | 验收 | `blindScorecard{sixFaces,reviewerIds,imageSha256,verdict}` | 六面独立分；结论为通过 / 按指令改 / 重做 | `[B]` |
 | 验收 | `pinEntry` / `mutationTestResult` | 新增风格门须入 `verify-pin.mjs` 且变异测试被拦 | `[M-Lock]` |
-| 验收 | `status` | `candidate` 或 `approved`；未过 S7/S9 不得写 `approved` | `[Tools/asset_index.py]` |
+| 验收 | `status` | `candidate` 或 `approved`；未过 S7/S9 不得写 `approved` | `[subsidiaries/cph4/tools/asset_index.py]` |
 
 ---
 
@@ -248,11 +248,11 @@
 
 | 轴 | 可量化规则 | 标签 |
 |---|---|---|
-| 形状语言 | 每个附属件必须能说出功能；切角为 0.25 m 整数倍；外露支撑 ≥2 处 | `[Tools/asset_index.py]` |
+| 形状语言 | 每个附属件必须能说出功能；切角为 0.25 m 整数倍；外露支撑 ≥2 处 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 色板 | 废土不做全灰：9 角色中至少 5 个实际出现；亮暗 3–5 档 | `[M-Lock]` + `[M*]` |
-| 材质分区 | 锈蚀金属与拼接按 `rustEnamel` / `oxideTeal` 分区；≤12 族/件；跨材质渐变 ≤1% | `[Tools/asset_index.py]` + `[M*]` |
+| 材质分区 | 锈蚀金属与拼接按 `rustEnamel` / `oxideTeal` 分区；≤12 族/件；跨材质渐变 ≤1% | `[subsidiaries/cph4/tools/asset_index.py]` + `[M*]` |
 | 笔触 | 磨损、破旧表现为 3–8 px 次笔触与主笔拖拽，不新增明度档 | `[M*]` |
-| 光与阴影 | 软阈值 + 贴图高光遮罩；暗部 `oxideTeal`，不出现纯黑 | `[Tools/asset_index.py]` |
+| 光与阴影 | 软阈值 + 贴图高光遮罩；暗部 `oxideTeal`，不出现纯黑 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 细节密度 | 旧时代功能只给 1 个记忆钩（3–12% 不透明像素），不堆第二钩 | `[M*]` + `[B*]` |
 
 ### 12.2 未来科学
@@ -265,9 +265,9 @@
 
 | 轴 | 可量化规则 | 标签 |
 |---|---|---|
-| 形状语言 | 工业骨架 + 单一装饰母题；中轴对齐；主体量上窄下宽；不得纯方盒 | `[Tools/asset_index.py]` + `[B*]` |
+| 形状语言 | 工业骨架 + 单一装饰母题；中轴对齐；主体量上窄下宽；不得纯方盒 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 | 色板 | 功能色编码：每区只用 1 个 `signalCyan` 或 `hazardOchre`；面积带见 §4 | `[M*]` |
-| 材质分区 | 6 族固定；材质号是着色开关而非颜色；PBR 通道来自程序化回写 | `[Tools/asset_index.py]` |
+| 材质分区 | 6 族固定；材质号是着色开关而非颜色；PBR 通道来自程序化回写 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 笔触 | 工业面仍保留 8–24 px 主笔；高光形状贴图定位 | `[M*]` |
 | 光与阴影 | albedo 无光；最终帧由独立光 / AO 通道控制；不做全图统一 gloss | `[M-Lock]` |
 | 细节密度 | 过度建造只放到顶部钩；笔触簇 ≤8，留白 ≥20% | `[M*]` |
@@ -281,11 +281,11 @@
 
 | 轴 | 可量化规则 | 标签 |
 |---|---|---|
-| 形状语言 | 功能外露但体量统一；外露支撑 ≥2；每附属件有功能；不堆全身管线 | `[Tools/asset_index.py]` + `[B*]` |
+| 形状语言 | 功能外露但体量统一；外露支撑 ≥2；每附属件有功能；不堆全身管线 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 | 色板 | 分区色编码，不靠发光密度；`signalCyan` ≤5% 且仅 EMISSIVE；`hazardOchre` ≤5% | `[M*]` |
-| 材质分区 | 机体接缝按 0.125 m 边界；铸树脂 / 镀锌板族；不跨材质渐变 | `[Tools/asset_index.py]` |
+| 材质分区 | 机体接缝按 0.125 m 边界；铸树脂 / 镀锌板族；不跨材质渐变 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 笔触 | 高光为画出的形状且可被遮罩定位；不用镜面反光替代笔触 | `[M*]` |
-| 光与阴影 | 按部位控制明暗；normal 仅 4 轴；描边 1 px、按材质豁免 | `[Tools/asset_index.py]` |
+| 光与阴影 | 按部位控制明暗；normal 仅 4 轴；描边 1 px、按材质豁免 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 细节密度 | 留白 ≥20%；出现 reading group 不可读即判负 | `[M*]` + `[B*]` |
 
 ### 12.4 美式三维动画工作室
@@ -298,11 +298,11 @@
 
 | 轴 | 可量化规则 | 标签 |
 |---|---|---|
-| 形状语言 | 圆 / 方 / 三角只作功能语义：主体切角长方体 = 稳定，顶部钩 = 指向，开口圆角 ≤0.25 m；禁止全圆润与幼态比例 | `[Tools/asset_index.py]` + `[B*]` |
+| 形状语言 | 圆 / 方 / 三角只作功能语义：主体切角长方体 = 稳定，顶部钩 = 指向，开口圆角 ≤0.25 m；禁止全圆润与幼态比例 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 | 色板 | 每栋 1 个主导角色 + 1 个对比角色，面积带见 §4；全家族色 hex 不许漂移 | `[M*]` |
-| 材质分区 | 每族对应一个功能叙事；族数 ≤12；分区边界对齐体素 | `[Tools/asset_index.py]` |
+| 材质分区 | 每族对应一个功能叙事；族数 ≤12；分区边界对齐体素 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 笔触 | 从剪影到线稿：笔触方向跟随剪影，不覆盖功能槽 | `[B*]` |
-| 光与阴影 | 影子颜色与形状可美术指定：`oxideTeal` 系，不许纯黑 | `[Tools/asset_index.py]` |
+| 光与阴影 | 影子颜色与形状可美术指定：`oxideTeal` 系，不许纯黑 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 细节密度 | 记忆钩 3–12%；不得用幼态附属补细节 | `[M*]` + `[B*]` |
 
 ### 12.5 欧美 3A 工作室
@@ -315,11 +315,11 @@
 
 | 轴 | 可量化规则 | 标签 |
 |---|---|---|
-| 形状语言 | 主体量上窄下宽、切角 0.25 m；正交不收敛；三段剪影在 96 px 高可读 | `[Tools/asset_index.py]` + `[B*]` |
+| 形状语言 | 主体量上窄下宽、切角 0.25 m；正交不收敛；三段剪影在 96 px 高可读 | `[subsidiaries/cph4/tools/asset_index.py]` + `[B*]` |
 | 色板 | 每角色面积带见 §4；饱和对比只给 `signalCyan` / `hazardOchre` | `[M*]` |
-| 材质分区 | Painterly 靠 6 族分区 + 笔触，不靠真实微纹理 | `[Tools/asset_index.py]` |
+| 材质分区 | Painterly 靠 6 族分区 + 笔触，不靠真实微纹理 | `[subsidiaries/cph4/tools/asset_index.py]` |
 | 笔触 | 主笔 8–24 px；50% 缩略边缘能量 ≥0.7 | `[M*]` |
-| 光与阴影 | 1 px 暗线只在明度分离失败处；暗青阴影块；albedo 不带光 | `[M-Lock]` + `[Tools/asset_index.py]` |
+| 光与阴影 | 1 px 暗线只在明度分离失败处；暗青阴影块；albedo 不带光 | `[M-Lock]` + `[subsidiaries/cph4/tools/asset_index.py]` |
 | 细节密度 | 笔触簇 ≤8、留白 ≥20%；细节不进入功能槽 | `[M*]` + `[B*]` |
 
 ---

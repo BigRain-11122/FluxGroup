@@ -1,5 +1,5 @@
 // 硅基宇宙原创实现，2026-12-09。地形美术验收出图探针（Editor，需真实 GPU，不能 -nographics）。
-// 为什么单开一个：既有 SiMapShot 直接写 Tools/closure-reports/map-shots/*.png，
+// 为什么单开一个：既有 SiMapShot 直接写 subsidiaries/cph4/tools/closure-reports/map-shots/*.png，
 // 那条路径还有别的线在用；本探针写入 verify/ 子目录，互不覆盖。
 // 判据不是"文件存在"，而是图像统计：非纯色（std 阈值）、四层材质确有差异、边缘密度达标。
 #if UNITY_EDITOR
@@ -16,7 +16,7 @@ namespace SiliconEarth.EditorTools
     public static class SiTerrainArtVerify
     {
         private const string ScenePath = "Assets/Scenes/Map_01.unity";
-        private const string OutDir = "Tools/closure-reports/map-shots/verify";
+        private const string OutDir = "subsidiaries/cph4/tools/closure-reports/map-shots/verify";
         private const int W = 1600, H = 900;
 
         public static void Run()
@@ -27,7 +27,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Silicon Earth/Terrain Art Verify (shots)")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Terrain Art Verify (shots)")]
         public static void RunFromMenu() => Run();
 
         private static bool DoRun()
@@ -124,8 +124,8 @@ namespace SiliconEarth.EditorTools
                 ok++;
             }
             receipt.Append("]}");
-            Directory.CreateDirectory("Tools/closure-reports");
-            File.WriteAllText("Tools/closure-reports/terrain-art-verify.json", receipt.ToString());
+            Directory.CreateDirectory("subsidiaries/cph4/tools/closure-reports");
+            File.WriteAllText("subsidiaries/cph4/tools/closure-reports/terrain-art-verify.json", receipt.ToString());
 
             cam.targetTexture = null;
             UnityEngine.Object.DestroyImmediate(tex);

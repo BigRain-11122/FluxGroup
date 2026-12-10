@@ -39,6 +39,6 @@ python modules/m-p1-resident/cli.py behavior --day <公共日>   # 全量行为�
 - 铁律：不手写派生；种子不回写；玩家不是居民（动作记 `by:"player"`）；一人一件未了的事。
 
 ## 六 待办
-- `docs/AUTO-DRIVE.md` 挂起项：AD-010（势力账本 v0.2）、AD-011（协议分裂防身份断层）、AD-012（势力叙事节点居民）。
+- `subsidiaries/cph4/docs/AUTO-DRIVE.md` 挂起项：AD-010（势力账本 v0.2）、AD-011（协议分裂防身份断层）、AD-012（势力叙事节点居民）。
 - engine 侧 `time.json` 加 seed/hash 指纹为提案（`DESIGN/PROPOSAL-engine-fingerprint-v1.md`），待 m-w2-clock owner 采纳。
 - LLM 只做「点开一个人，他说一句」；规则版先行，别上万人上模型。

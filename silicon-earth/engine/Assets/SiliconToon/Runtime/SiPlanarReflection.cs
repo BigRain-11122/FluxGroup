@@ -1,8 +1,15 @@
-// 硅基世界原创平面反射（2026-12-09，C7 clean-room）。
+// 硅基世界原创平面反射（2026-12-09，C7 clean-room；2026-12-09 链路修复）。
 // 版权：silicon earth 原创。功能对标官网 Planar Reflections；实现为我方自研：
 // 镜像相机 + 独立 RT + 全局纹理/矩阵契约；不复制任何商业资产代码。
+//
+// 2026-12-09 修复：
+//  1) CopyFrom 会把源相机的 cullingMask/clearFlags 整体覆盖回来，导致 :71 设的自排除失效、
+//     水面倒映自己（镜中镜）。现在 CopyFrom 之后重新落 cullingMask / clearFlags / 背景色。
+//  2) 补 UniversalAdditionalCameraData：显式关后处理与阴影，避免与主相机档位不一致 + 双份开销。
+//  3) 暴露 RenderForCapture(cam)：编辑器出图（cam.Render）不走 LateUpdate，原实现只在 Play 模式才有反射。
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace SiliconEarth.Water
 {
@@ -16,9 +23,11 @@ namespace SiliconEarth.Water
         [Range(0f, 1f)] public float reflectionStrength = 0.5f;
         [Tooltip("是否启用；低画质关")]
         public bool enabledReflection = true;
+        [Tooltip("镜像相机剔除的层（默认 Water=4 / UI=5）")]
+        public int excludeLayers = (1 << 4) | (1 << 5);
 
         private Camera _mirrorCamera;
-        private Camera _srcCam; // cached Camera.main (tag lookup if fetched every frame)
+        private Camera _srcCam;
         private RenderTexture _rt;
         private static readonly int SID_Tex = Shader.PropertyToID("_SiReflectionTex");
         private static readonly int SID_Strength = Shader.PropertyToID("_SiReflectionStrength");
@@ -30,8 +39,6 @@ namespace SiliconEarth.Water
 
         private void OnDisable()
         {
-            // DestroyImmediate is illegal at runtime; pick the right call per mode and null
-            // the references so a later enable recreates cleanly instead of leaking.
             if (_mirrorCamera != null) DestroyObj(_mirrorCamera.gameObject);
             if (_rt != null) { _rt.Release(); DestroyObj(_rt); }
             _mirrorCamera = null;
@@ -49,8 +56,6 @@ namespace SiliconEarth.Water
         private void Setup()
         {
             if (!enabledReflection) return;
-            // Setup used to spawn a NEW mirror camera on every call (OnEnable/SetPhase etc.),
-            // leaking cameras and RTs. Bail out when both already exist.
             if (_mirrorCamera != null && _rt != null) return;
             if (_rt == null)
             {
@@ -67,8 +72,21 @@ namespace SiliconEarth.Water
             go.hideFlags = HideFlags.HideAndDontSave;
             _mirrorCamera = go.AddComponent<Camera>();
             _mirrorCamera.enabled = false;
-            // Exclude Water/UI so the water surface and HUD are not reflected into themselves.
-            _mirrorCamera.cullingMask = ~((1 << 4) | (1 << 5));
+            ApplyMirrorState();
+            // URP 需要每相机数据；显式建出来，后处理/阴影按"倒影不需要"配置，避免与主相机档位不一致。
+            var data = go.GetComponent<UniversalAdditionalCameraData>();
+            if (data == null) data = go.AddComponent<UniversalAdditionalCameraData>();
+            data.renderPostProcessing = false;
+            data.renderShadows = false;
+            data.requiresDepthTexture = false;
+            data.requiresColorTexture = false;
+        }
+
+        // 镜像相机的渲染状态：必须在 CopyFrom 之后重设，否则被源相机覆盖。
+        private void ApplyMirrorState()
+        {
+            if (_mirrorCamera == null) return;
+            _mirrorCamera.cullingMask = ~excludeLayers;
             _mirrorCamera.clearFlags = CameraClearFlags.SolidColor;
             _mirrorCamera.backgroundColor = new Color(0.2f, 0.4f, 0.5f, 1f);
         }
@@ -83,18 +101,19 @@ namespace SiliconEarth.Water
             return new Vector4(cnormal.x, cnormal.y, cnormal.z, -Vector3.Dot(cpos, cnormal));
         }
 
-        private void LateUpdate()
+        /// <summary>
+        /// 用给定源相机渲染一次倒影并写全局。编辑器出图探针也要调这个（cam.Render 不会触发 LateUpdate）。
+        /// </summary>
+        public void RenderForCapture(Camera src)
         {
-            // Lazy setup: toggling enabledReflection on at runtime (or enabling while off)
-            // used to leave reflection dead forever. Build it on first need.
-            if (enabledReflection && (_mirrorCamera == null || _rt == null)) Setup();
-            if (!enabledReflection || _mirrorCamera == null || _rt == null) return;
-            if (_srcCam == null) _srcCam = Camera.main;
-            var src = _srcCam;
+            if (!enabledReflection) return;
             if (src == null) return;
+            if (_mirrorCamera == null || _rt == null) Setup();
+            if (_mirrorCamera == null || _rt == null) return;
 
-            // CopyFrom first (it overwrites transform), then apply mirrored pose.
             _mirrorCamera.CopyFrom(src);
+            ApplyMirrorState();
+
             Vector3 p = src.transform.position;
             Vector3 mirroredP = new Vector3(p.x, 2f * waterLevel - p.y, p.z);
             Vector3 f = src.transform.forward;
@@ -102,9 +121,8 @@ namespace SiliconEarth.Water
             Vector3 u = src.transform.up;
             Vector3 mirroredU = new Vector3(u.x, -u.y, u.z);
             _mirrorCamera.transform.SetPositionAndRotation(mirroredP, Quaternion.LookRotation(mirroredF, mirroredU));
-            // ---- oblique 斜裁剪近平面（净室实现，标准推导）： ----
-            // 把近平面压到水面，水面以下的几何就不会被镜像进倒影。
-            // 没有这一步时，水下物体（河床/桥墩）会以"倒影"形式出现在水面上方。
+
+            // 把近平面压到水面（oblique clip），水面以下几何不会被镜像进倒影。
             Vector4 camPlane = CameraSpacePlane(_mirrorCamera, new Vector3(0f, waterLevel, 0f), Vector3.up, 1f);
             _mirrorCamera.projectionMatrix = _mirrorCamera.CalculateObliqueMatrix(camPlane);
 
@@ -115,6 +133,15 @@ namespace SiliconEarth.Water
 
             Shader.SetGlobalTexture(SID_Tex, _rt);
             Shader.SetGlobalFloat(SID_Strength, reflectionStrength);
+        }
+
+        private void LateUpdate()
+        {
+            if (enabledReflection && (_mirrorCamera == null || _rt == null)) Setup();
+            if (!enabledReflection || _mirrorCamera == null || _rt == null) return;
+            if (_srcCam == null) _srcCam = Camera.main;
+            if (_srcCam == null) return;
+            RenderForCapture(_srcCam);
         }
     }
 }

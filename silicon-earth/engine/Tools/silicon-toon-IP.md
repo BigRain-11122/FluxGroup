@@ -18,13 +18,13 @@
 
 | 项 | 事实 | 证据 |
 |---|---|---|
-| 包 | `MK Toon - Stylized Shader 3.4.2B`，130,912,504 B，源包在 staging | `Tools/asset_import_list.tsv:62` |
-| 结构 | 220 members；无 license/eula/copyright/terms 路径成员；`Assets/MK/MKToon/Read Me.pdf`（抽取本 36 PAGE）；末页邮箱 `support@michaelkremmel.de` | 只读 scan；`Tools/MK_Toon_ReadMe.txt:10562` |
+| 包 | `MK Toon - Stylized Shader 3.4.2B`，130,912,504 B，源包在 staging | `subsidiaries/cph4/tools/asset_import_list.tsv:62` |
+| 结构 | 220 members；无 license/eula/copyright/terms 路径成员；`Assets/MK/MKToon/Read Me.pdf`（抽取本 36 PAGE）；末页邮箱 `support@michaelkremmel.de` | 只读 scan；`subsidiaries/cph4/tools/MK_Toon_ReadMe.txt:10562` |
 | 授权 | 包内无独立 LICENSE；渠道按 Asset Store EULA（背景说明）；范围／席位／再分发权 → **待 CEO 确认购买凭证** | 只读扫描 |
 | 作者姓名 | 仅邮箱可核；姓名 → **待 CEO 确认购买凭证** | 同上 |
 | 网络页面 | 抓取页 ID 与包对不上 → 不作依据、不引用 | 用户给定 |
 | 工程内 | `Assets/MK/MKToon/Shader/URP` 15 shader、`Shader/Lib` 37 HLSL；`Assets/ThirdParty/Shader/MISC-060/MK/` 残留 | 目录只读计数 |
-| 判例 | MISC-061（Toony Colors Pro 2 v2.9.21）2026-12-08 删除工程内文件、源包留 staging、目录留痕 | `Tools/asset_catalog.md:70` |
+| 判例 | MISC-061（Toony Colors Pro 2 v2.9.21）2026-12-08 删除工程内文件、源包留 staging、目录留痕 | `subsidiaries/cph4/tools/asset_catalog.md:70` |
 
 ### COZY Stylized Weather 3（MISC-049）
 
@@ -77,7 +77,7 @@
 
 - **时机**：自研对应能力落地并验收通过后才移除——SiliconToon 需 URP 编译通过、材质替换后视觉验收通过、MK 引用扫描为 0；SiliconWeather 需 24h／状态机／云雨雪雾全部接管、COZY 引用扫描为 0。验收前不删，避免无实现可用。
 - **原则**：「不用的就移除」，照 MISC-061 判例：删工程内文件、源包留 staging、目录留痕；不销毁购买凭证。
-- **步骤**：①扫 `MK/Toon|MKToon|MK_Toon|MISC-060` 与 `Cozy|cozy|MISC-049`，含材质、renderer feature、asmdef、脚本与 `.meta` GUID；②确认自研已接管（含 outline／天气表现）；③先删 MISC-060/MISC-049 第三方目录，再删 `Assets/MK/MKToon/`；④在 `Tools/asset_catalog.md`、`asset_import_list.tsv` 记「已移除：自研替代，日期，源包留 staging」；⑤复跑编译与引用扫描，commit 写明判据；⑥源包／抽取文档留 staging 作证据，不随构建分发，最终处置 **待 CEO 确认购买凭证**。
+- **步骤**：①扫 `MK/Toon|MKToon|MK_Toon|MISC-060` 与 `Cozy|cozy|MISC-049`，含材质、renderer feature、asmdef、脚本与 `.meta` GUID；②确认自研已接管（含 outline／天气表现）；③先删 MISC-060/MISC-049 第三方目录，再删 `Assets/MK/MKToon/`；④在 `subsidiaries/cph4/tools/asset_catalog.md`、`asset_import_list.tsv` 记「已移除：自研替代，日期，源包留 staging」；⑤复跑编译与引用扫描，commit 写明判据；⑥源包／抽取文档留 staging 作证据，不随构建分发，最终处置 **待 CEO 确认购买凭证**。
 
 ## 七、商用化触发点前检查项
 

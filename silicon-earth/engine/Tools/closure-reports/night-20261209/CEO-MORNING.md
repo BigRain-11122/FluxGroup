@@ -4,7 +4,7 @@
 
 ## 一 昨夜 24h 自循环真实产出（已核验）
 1. **6 份 ADR 实存**：`SiliconEarth/DESIGN/adr/ADR-0001..0006`（个人化记忆回访/传闻三版/机会唯一入口/支线即故事/系统涌现幽默/光点三态）。抽检 ADR-0001 达标：挂真实数据文件、契约后如实标、判据可复算、红队风险+翻案齐全。
-2. **三处留痕机器闸**：`Tools/trace_gate.py` 存在，`--self-test` = PASS（删事件/记忆/区数值/person/kind 五条负控均判红，SELFTEST_RC=0）。
+2. **三处留痕机器闸**：`subsidiaries/cph4/tools/trace_gate.py` 存在，`--self-test` = PASS（删事件/记忆/区数值/person/kind 五条负控均判红，SELFTEST_RC=0）。
 3. **缺口（真发现）**：原定 07:00 晨报 once 任务**过期未跑**——调度器规则「once 错过多于 5 分钟即过期不补跑」。本报告即为补出。教训：夜里要可靠跑，用 interval 或保证机器不休眠。
 
 ## 二 摄像机主线（本轮推进）

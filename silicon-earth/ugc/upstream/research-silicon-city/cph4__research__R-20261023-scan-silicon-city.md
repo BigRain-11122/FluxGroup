@@ -30,7 +30,7 @@
 
 ## 四、本周可落地（≤3，带机械判据）
 
-1. **事件流改造（BigLife）**：新增 `life/events/*.jsonl`（ts, household_id, type, payload），12 体征改为派生视图。判据：抽 100 户 `replay(events)==vitals` 误差 0；行数=事件数；schema 校验 0 错。
+1. **事件流改造（BigLife）**：新增 `silicon-earth/life/events/*.jsonl`（ts, household_id, type, payload），12 体征改为派生视图。判据：抽 100 户 `replay(events)==vitals` 误差 0；行数=事件数；schema 校验 0 错。
 2. **可视化探针（FluxVerse）**：`viz-probe/` 用 deck.gl 9.4 渲染 10,000 点 + 1,000 栋楼。判据：Chrome 120+ WebGPU，10s 均值 ≥30fps，console error=0，首屏 <3s，留 1 张截图。
 3. **结算对账层（BigDomain）**：MOCK 旁加 `settlement_ledger`（gross/platform_fee/creator_payout/refund/tax），跑 100 笔。判据：gross−fees−payouts−refunds=0（分）；CSV 100 行；抽 10 笔手算一致。
 
@@ -38,7 +38,7 @@
 
 | 结论 | 落点 | 状态 |
 |---|---|---|
-| 事件流+回放架构 | 任务单：BigLife 数据层 | **已接线 2026-10-24**：`Tools/events_refresh.py`（derive+replay 一键）入轮流程；实测 cards=10091 / events=35723 / schema 0 / mismatch 700→0 PASS，证据 `life/BigLife/qa/EVENTS-REPLAY-REPORT.md`，commit 5272030d |
+| 事件流+回放架构 | 任务单：BigLife 数据层 | **已接线 2026-10-24**：`subsidiaries/cph4/tools/events_refresh.py`（derive+replay 一键）入轮流程；实测 cards=10091 / events=35723 / schema 0 / mismatch 700→0 PASS，证据 `silicon-earth/life/BigLife/qa/EVENTS-REPLAY-REPORT.md`，commit 5272030d |
 | deck.gl/Cesium 探针 | 任务单：FluxVerse 可视化 | 待接线 |
 | 结算对账层 | 任务单：BigDomain MOCK 记账 | 待接线 |
 | ELECT 身份锚包 | 任务单：BigLife 头像一致性 | **已立单 2026-10-24**：BigLife TASKS 单（4 视角 anchor 包 + 跨帧一致性判据待写），未开工 |

@@ -3,7 +3,7 @@
 > 只读产物：仅读官方包缓存与工程配置，本轮未改任何 shader/asset。行号均为 1-based 实读。
 > 缩写 `URP` = `Library/PackageCache/com.unity.render-pipelines.universal@14.2.0-t1`；
 > `CORE` = 同级 `com.unity.render-pipelines.core@14.2.0-t1`；工程根 = `D:\FluxGroup\silicon-earth\engine`。
-> 版本实证见 `Tools/silicon-toon-urp-skeleton.md` 抬头（`URP/package.json:L5-6`）。
+> 版本实证见 `subsidiaries/cph4/tools/silicon-toon-urp-skeleton.md` 抬头（`URP/package.json:L5-6`）。
 
 **结论**：本版本走「自研 `_SW_*` 全局参数 + 真实 Directional Light + 程序化卡通天空穹顶 + 现有 Volume 后处理微调」这一条路；不要指望 Volume 的 Skybox/Fog override（包内不存在），也不要试图覆盖 `_MainLightPosition`（URP 每帧重写）。
 
@@ -46,7 +46,7 @@
 
 ## ④ 昼夜光照与阴影稳定性
 
-- 配置结构沿用 `Tools/silicon-weather-spec.md:34-38`：`AtmosphereProfileSW : ScriptableObject` 内自研 `CurveProperty{mode=constant|curve|gradient}`；**标量/角度用 `AnimationCurve.Evaluate(t)`，颜色用 `Gradient.Evaluate(t)`**（均为 UnityEngine 内建类型，源码不在 URP 包内 → **待验证**）。t∈[0,1]，`alt = sin(2π(t-0.25)) * maxAlt`，dawn/dusk 用 `smoothstep` 带（spec `:38`）。
+- 配置结构沿用 `subsidiaries/cph4/tools/silicon-weather-spec.md:34-38`：`AtmosphereProfileSW : ScriptableObject` 内自研 `CurveProperty{mode=constant|curve|gradient}`；**标量/角度用 `AnimationCurve.Evaluate(t)`，颜色用 `Gradient.Evaluate(t)`**（均为 UnityEngine 内建类型，源码不在 URP 包内 → **待验证**）。t∈[0,1]，`alt = sin(2π(t-0.25)) * maxAlt`，dawn/dusk 用 `smoothstep` 带（spec `:38`）。
 - 主光**唯一真源**是场景 Directional Light：`light.transform.rotation = Quaternion.Euler(alt, azimuth, 0)`、`light.color`、`light.intensity`。URP 每帧据此写 `_MainLightPosition/_MainLightColor`（`ForwardLights.cs:540-546`），shader 经 `GetMainLight()` 读取（`RealtimeLights.hlsl:100,111`，带阴影版 `:118-123`）。同一帧把 `dir/color/intensity` 镜像进 `_SW_SunDir/_SW_LightColor` 供天空与卡通 ramp 使用；禁止直接 `Shader.SetGlobalVector("_MainLightPosition", ...)`。
 - 阴影：工程 asset `m_ShadowDistance:50`（`:91`）与 4 级级联（`:92-96` split/border），bias `:97-98`。包内 `UniversalRenderPipelineAsset.cs:674` 默认值也是 50，setter `:1867-1870` 只有 `Mathf.Max(0, value)`，Editor 抽屉 `UniversalRenderPipelineAssetUI.Drawers.cs:846` 同样只钳下限 → **「引擎钳制为 50」的上限在本包源码中未见，标待验证**（可能是团结引擎侧/旧项目已知事实）。工程上按「距离绝不超过 50、24h 内不逐帧动画 shadowDistance」处理。
 - 稳定性建议（工程判断，需截图验收）：固定正交相机视锥与 split；太阳角连续变化但 `m_ShadowDepthBias/m_ShadowNormalBias` 不变；若观察到级联跳变，优先把 `m_ShadowCascadeCount` 降到 1–2 而非拉大 distance；夜间保留 `_SW_AmbientMin` 0.18–0.25 托底（spec `:41`），不动发光材质。
@@ -60,7 +60,7 @@
 
 ## ⑥ 团结 2022.3 HLSL 避坑（以本机无头编译为准）
 
-- **`1.0f` 后缀不是错误**：`Assets/SiliconToon/README.md:15` 记录 COZY 22 shader 的 865 处 `1.0f` 在 62t19 实测不报错；`Tools/silicon-toon-urp-skeleton.md` §5 同结论。不预设该写法会失败，也不据此改代码。
+- **`1.0f` 后缀不是错误**：`Assets/SiliconToon/README.md:15` 记录 COZY 22 shader 的 865 处 `1.0f` 在 62t19 实测不报错；`subsidiaries/cph4/tools/silicon-toon-urp-skeleton.md` §5 同结论。不预设该写法会失败，也不据此改代码。
 - 实测会报 `unexpected token` 的是结构/保留字：`point` 是 HLSL 保留字、`select` 不存在、`[loop]` 被 D3D11 拒绝（改 `while`）——`Assets/VoxelForge/README.md:116-118`。
 - `#include_with_pragmas` 只能放在 HLSLPROGRAM 内（`Lit.shader:L156-177`，见 skeleton §5）；`CBUFFER_START` 必须配对 `CBUFFER_END` 且内部不写 `#if`（`LitInput.hlsl:L15`）。
 - 天空 shader 当前 `#pragma target 2.5`（`SiliconToon_Sky.shader:38`），官方 forward 用 2.0（`Lit.shader:L114`）；2.5 在本机是否全平台通过 **待验证**，验收仍以无头编译 `CS_ERRORS=0 / SHADER_ERRORS=0` + 四时刻截图为准（spec `:77-90`）。本轮未执行编译，不宣称编译通过。

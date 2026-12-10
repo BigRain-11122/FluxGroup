@@ -10,8 +10,8 @@
 |---|---|
 | C-G | https://catlikecoding.com/unity/tutorials/flow/waves/ |
 | S-Core | `Assets/SiliconToon/Shaders/Includes/SiliconToonCore.hlsl` |
-| S-Wx | `Assets/SiliconWeather/Runtime/SiliconWeatherSystem.cs`、`Tools/silicon-weather-rendering.md` |
-| S-IP | `Tools/github-toon-research.md`、`Tools/silicon-toon-IP.md` |
+| S-Wx | `Assets/SiliconWeather/Runtime/SiliconWeatherSystem.cs`、`subsidiaries/cph4/tools/silicon-weather-rendering.md` |
+| S-IP | `subsidiaries/cph4/tools/github-toon-research.md`、`subsidiaries/cph4/tools/silicon-toon-IP.md` |
 | GH-1 | https://github.com/ColinLeung-NiloCat/UnityURPToonLitShaderExample |
 | GH-2 | https://github.com/ChiliMilk/URP_Toon |
 | GH-3 | https://github.com/Delt06/urp-toon-shader |
@@ -96,7 +96,7 @@
 | 带宽 | 深度 R16/R32 1 张 + 噪声 256–512² 单通道 | 同左 + 噪声 512–1024²；可选 1/2 分辨率反射 RT | IP |
 | 水体帧时预算 | ≤2–3 ms | ≤1.5–2.5 ms（GTX1060/RX580 级） | IP |
 
-PC 首发既有约束（阴影 100–150m、后处理全栈）会挤压水体预算，验收按整帧 60fps 而非水体单独达标。[工程推断 + `Tools/silicon-world-style-gap-20261208.md`]
+PC 首发既有约束（阴影 100–150m、后处理全栈）会挤压水体预算，验收按整帧 60fps 而非水体单独达标。[工程推断 + `subsidiaries/cph4/tools/silicon-world-style-gap-20261208.md`]
 
 ## 5. 验收判据（"更强且原创"）
 

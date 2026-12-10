@@ -32,7 +32,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Silicon Earth/Generate Procedural Terrain")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Generate Procedural Terrain")]
         public static void RunFromMenu() { Run(); }
 
         private static bool DoRun()

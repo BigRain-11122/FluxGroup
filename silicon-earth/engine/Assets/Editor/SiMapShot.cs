@@ -14,7 +14,7 @@ namespace SiliconEarth.EditorTools
     public static class SiMapShot
     {
         private const string ScenePath = "Assets/Scenes/Map_01.unity";
-        private const string OutDir = "Tools/closure-reports/map-shots";
+        private const string OutDir = "subsidiaries/cph4/tools/closure-reports/map-shots";
         private const int W = 1920, H = 1080;
 
         public static void Run()
@@ -25,7 +25,7 @@ namespace SiliconEarth.EditorTools
             finally { if (Application.isBatchMode) EditorApplication.Exit(exit); }
         }
 
-        [MenuItem("Tools/Silicon Earth/Shot Map 01")]
+        [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Shot Map 01")]
         public static void RunFromMenu() => Run();
 
         private static bool DoRun()

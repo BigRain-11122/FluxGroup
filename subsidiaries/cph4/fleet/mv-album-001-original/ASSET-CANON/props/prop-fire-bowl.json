@@ -1,0 +1,30 @@
+{
+ "id": "prop-fire-bowl",
+ "type": "prop",
+ "version": 3,
+ "name": "火盆",
+ "look": "a shallow terracotta fire bowl with one small quiet flame and a half-burnt reed stick",
+ "wardrobe": {},
+ "light": "",
+ "palette": "subsidiaries/media/mv-album-001-jay/asset-build-p2/PALETTE-stone-v1.json",
+ "gen": {},
+ "notes": [],
+ "film": "stone",
+ "line": "ancient",
+ "signed_by": "director",
+ "signed_at": "2026-12-04 08:50:07",
+ "sign_note": "12-03 22:10-23:1x 导演席目检：逐板原生目视 + SET-BIBLE 三张拼板（角色8格/场景7格/道具10格），判据=同一世界（古代暖火光/现代冷柜灯/黑底crushed blacks）、身份与主板一致、服装与服装卡一致（本色亚麻短袍+细腰带）、碑/泥板/楔文墙真字层可读；已知遗留=男主3/4采样约3/4带细项链（未决）、书吏内室v3碑面字偏低反差但可读；机器尺未拦的语义问题已入SOP自错清单",
+ "plate": "plates/prop-fire-bowl-v3.jpg",
+ "gate": {
+  "verdict": "PASS",
+  "fails": [],
+  "ruler": "kf-gate-thresholds.stone.json",
+  "luma": "luma 0.228",
+  "warmth": "warmth +0.211",
+  "hot": "hot 0.004/0.065",
+  "blobs": "4/≤40 团"
+ },
+ "plate_sha": {
+  "main": "780371f5fc57bf41"
+ }
+}

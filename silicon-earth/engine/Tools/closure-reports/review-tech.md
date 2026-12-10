@@ -13,5 +13,5 @@
 ## 已修（本轮）
 - 桥接改读 CZY_SunColor；强度按 day 推导；雾乘 0.003；太阳大小接 CZY_SunSize。
 - Builder 改用 StylizedWater2_Toon.mat 确定性加载；补 COZY 缺失警告、RenderSettings.sun、EventSystem；纯 ASCII 重写修复 PowerShell 造成的中文乱码。
-- 新增 SiliconE2EProbe（Play 整链断言）+ SiliconE2EDriver（菜单 Tools/Closure/Run E2E x3），静态检查不再冒充闭环。
+- 新增 SiliconE2EProbe（Play 整链断言）+ SiliconE2EDriver（菜单 subsidiaries/cph4/tools/Closure/Run E2E x3），静态检查不再冒充闭环。
 - 4 个修正文件 Roslyn 语法 0 CS1xxx。

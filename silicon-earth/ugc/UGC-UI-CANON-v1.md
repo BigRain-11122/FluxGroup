@@ -129,5 +129,5 @@
 
 ## 8. 与远端的对应关系
 
-远端 `BigRain-11122/FluxVerse` 的 `main` 目前是 CityWeb 体系（`CityWeb/`、`docs/design/`、`world/` 事件流、`Tools/city/`），**尚无 UGC 目录**。
-本工具（契约 / 规则 / 编辑器 / 测试 / 本正典）应落在仓库根的新目录 `ugc/`，发布会话把 `silicon-earth/world/ugc/` 整树对位过去，并把本文件索引进 `docs/`。
+远端 `BigRain-11122/FluxVerse` 的 `main` 目前是 CityWeb 体系（`CityWeb/`、`subsidiaries/cph4/docs/design/`、`world/` 事件流、`subsidiaries/cph4/tools/city/`），**尚无 UGC 目录**。
+本工具（契约 / 规则 / 编辑器 / 测试 / 本正典）应落在仓库根的新目录 `ugc/`，发布会话把 `silicon-earth/world/ugc/` 整树对位过去，并把本文件索引进 `subsidiaries/cph4/docs/`。

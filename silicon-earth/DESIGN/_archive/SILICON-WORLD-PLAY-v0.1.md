@@ -5,7 +5,7 @@
 
 > 定位：**这是设计，不是实施**。不含排期、不含技术方案、不含成本。
 > 依据：盘上正在跑的世界（第 371 天）+ `START-HERE.md` 的六个入口 + `DECISIONS.md` 的硬边界。
-> 注意：专家团技能里引用的 `docs/SILICON-WORLD-TOP-DESIGN-v0.1.md` 在盘上**不存在**（唯一同名件在 `tmp/fg-wt2/` 的旧工作区）。所以本文不引用它，只引用跑得起来的东西。
+> 注意：专家团技能里引用的 `subsidiaries/cph4/docs/SILICON-WORLD-TOP-DESIGN-v0.1.md` 在盘上**不存在**（唯一同名件在 `tmp/fg-wt2/` 的旧工作区）。所以本文不引用它，只引用跑得起来的东西。
 
 ---
 

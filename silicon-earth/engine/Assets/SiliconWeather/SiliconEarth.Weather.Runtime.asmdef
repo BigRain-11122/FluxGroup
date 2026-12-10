@@ -2,7 +2,8 @@
     "name": "SiliconEarth.Weather.Runtime",
     "rootNamespace": "SiliconEarth.Weather",
     "references": [
-        "Unity.RenderPipelines.Universal.Runtime"
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

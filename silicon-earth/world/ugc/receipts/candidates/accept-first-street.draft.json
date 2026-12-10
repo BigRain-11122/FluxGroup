@@ -224,7 +224,7 @@
         ],
         "evidence": {
           "dryrun": {
-            "path": "media/w2-adoption/candidates/dryrun/memorial-ornament.json",
+            "path": "subsidiaries/media/w2-adoption/candidates/dryrun/memorial-ornament.json",
             "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a"
           },
           "review": {
@@ -282,7 +282,7 @@
         ],
         "evidence": {
           "dryrun": {
-            "path": "media/w2-adoption/candidates/dryrun/low-power-tool.json",
+            "path": "subsidiaries/media/w2-adoption/candidates/dryrun/low-power-tool.json",
             "digest": "sha256:a8e5bf23b07f3c3f0c714436637918cd646eac3107f7221ced95c1b39143b5a0"
           },
           "review": {
@@ -341,7 +341,7 @@
         ],
         "evidence": {
           "dryrun": {
-            "path": "media/w2-adoption/candidates/dryrun/review-only.json",
+            "path": "subsidiaries/media/w2-adoption/candidates/dryrun/review-only.json",
             "digest": "sha256:f5aeb912c5ca074ec43d08ed1bcadbb802640da3f237f57c6e502d664ea9737a"
           },
           "review": {
@@ -358,9 +358,9 @@
     }
   },
   "artifacts": {
-    "eventsExcerpt": "silicon-earth/world/ugc/media/w2-adoption/candidates/events-excerpt.jsonl",
-    "planDraft": "silicon-earth/world/ugc/media/w2-adoption/candidates/plan.draft.json",
-    "scriptUsed": "silicon-earth/world/ugc/media/w2-adoption/candidates/three-visits.used.json",
+    "eventsExcerpt": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/events-excerpt.jsonl",
+    "planDraft": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/plan.draft.json",
+    "scriptUsed": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/three-visits.used.json",
     "receiptDraft": "silicon-earth/world/ugc/receipts/candidates/accept-first-street.draft.json"
   },
   "events": [

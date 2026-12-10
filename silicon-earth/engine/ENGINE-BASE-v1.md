@@ -55,7 +55,7 @@
 2. **依赖**：只用 `manifest.json` 里的包；新增包必须同机已验证过版本（抄 `GimmeAll/Packages/manifest.json`），并一次无头编译 0 错误。
 3. **生成物不入库**：`Library/ Temp/ Logs/ obj/ UserSettings/ Build/` 由工程内 `.gitignore` 拦；一个工程几十 GB 不进仓（D12）。
 4. **数据只读**：运行时只读 `CONTRACTS/snapshot.schema.json` 约定的快照（现役过渡件＝`m-f2-service/src/region_view.py` 导出）；版本不符/JSON 损坏→拒绝渲染并提示（T13 验收项）。
-5. **构建与验收**：`FirstStreetBuild.BuildWindows`（Editor 菜单 Silicon Earth/Build First Street for Windows 或 `-executeMethod`）→ `python modules/m-a4-engine/docs/verify_region_view.py` rc=0。地基体检：`python modules/m-a4-engine/docs/engine_base_check.py`（版本钉/包清单/锁文件/忽略规则/运行时不写盘/包与世界同日/验收）。
+5. **构建与验收**：`FirstStreetBuild.BuildWindows`（Editor 菜单 Silicon Earth/Build First Street for Windows 或 `-executeMethod`）→ `python modules/m-a4-engine/subsidiaries/cph4/docs/verify_region_view.py` rc=0。地基体检：`python modules/m-a4-engine/subsidiaries/cph4/docs/engine_base_check.py`（版本钉/包清单/锁文件/忽略规则/运行时不写盘/包与世界同日/验收）。
 6. **.meta 纪律**：不手改 .meta；同目录禁同名不同扩展名；资源换扩展名必须同时处理 meta（吸嘟嘟 12-02 实锚）。
 7. **目录与所有权**（D17）：`engine/Assets/_Core|Scenes|Editor`、`Packages/`、`ProjectSettings/`、`OWNERS.json` 归集成席（公司生产力机）；`Assets/<功能>/` 一个文件夹一个机器，必须带 `.asmdef` 与 `Tests/`；越界由 `tools/engine_guard.py` 机械判。
 8. **接入节律**（D17）：功能机器从 `engine-baseline` 建 `feat/<文件夹>`；集成席定期 fetch → `--no-ff` 合并 → 三闸（守卫→无头编译→EditMode 测试→出包）→ 全绿才进基线；世界推进仍只在权威单写者。

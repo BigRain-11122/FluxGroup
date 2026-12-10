@@ -1,0 +1,29 @@
+{
+ "line": "bigmoney",
+ "priority": "P1",
+ "evidence": [
+  "subsidiaries/quant/bigmoney/results",
+  "subsidiaries/quant/bigmoney/data"
+ ],
+ "checks": [
+  {
+   "name": "有回测结论",
+   "type": "glob",
+   "path": "subsidiaries/quant/bigmoney/results",
+   "pattern": "*.json",
+   "min": 1
+  },
+  {
+   "name": "结论五数齐全",
+   "type": "json_keys",
+   "path": "subsidiaries/quant/bigmoney/results",
+   "required": [
+    "annual_return",
+    "max_drawdown",
+    "sharpe",
+    "sample_period",
+    "trades"
+   ]
+  }
+ ]
+}

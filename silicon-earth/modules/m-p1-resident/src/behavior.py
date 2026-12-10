@@ -12,7 +12,7 @@
   · **幂等**：重跑字节一致；
   · **只出 intent，不执行**：本文件不是事件，也不写 events.jsonl——
     世界事件的唯一 writer 是 m-w2-clock（AGENT-DESIGN §1、不变量 I9）。
-    谁消费、怎么把 intent 变成事件，看 docs/behavior-contract.md。
+    谁消费、怎么把 intent 变成事件，看 subsidiaries/cph4/subsidiaries/cph4/docs/behavior-contract.md。
 
 路径可注入（测试用），缺省写模块自己的 data/behavior/。
 """
@@ -72,7 +72,7 @@ def main(argv=None):
         return 2
     s = derive(day, out_path=out)
     print("行为派生完成：第 %d 天 · %d 条 intent → %s" % (day, s["total"], s["path"]))
-    print("（派生文件，不进 git；消费契约见 docs/behavior-contract.md）")
+    print("（派生文件，不进 git；消费契约见 subsidiaries/cph4/subsidiaries/cph4/docs/behavior-contract.md）")
     return 0
 
 

@@ -2,7 +2,7 @@
 
 > **只读调研候选。未过委员会裁决，不得直接落地、不得据此开工、不得进 backlog、不得对外。**
 > 调研对象：Palworld / Pokémon 朱紫 / Pokémon GO / Temtem / Cassette Beasts / Coromon。
-> 外部锚点＝Wikipedia 英文条目全文（2026-12-09 直读，web_fetch 6 次用满）；仓内锚点＝OPENWORLD-HOT-GENRE-INTEGRATION-v1、GENRE-REFS-ADDENDUM-v1、radar/COUNCIL-VERDICT-v1+v2、SILICON-WORLD-PLAY-v0.2、WORLD-REFERENCES-v1、Tools/bonding.py（读源码）。
+> 外部锚点＝Wikipedia 英文条目全文（2026-12-09 直读，web_fetch 6 次用满）；仓内锚点＝OPENWORLD-HOT-GENRE-INTEGRATION-v1、GENRE-REFS-ADDENDUM-v1、radar/COUNCIL-VERDICT-v1+v2、SILICON-WORLD-PLAY-v0.2、WORLD-REFERENCES-v1、subsidiaries/cph4/tools/bonding.py（读源码）。
 > 硬约束：单机 PC/Steam、无战斗无失败、三经济＝记忆·关系·算力、动词帮/问/记/建（现役只有「帮」）、禁抽卡/体力/数值墙/多人掠夺。
 > 口径纪律：人数与天数两套并存（12361/371 与 13977/885），一律运行时查询，禁写死；本文只抽机制，不搬情节与素材。
 ### C01 「抓」本身已是被专利诉讼覆盖的地带 —— 合规首条
@@ -96,8 +96,8 @@
 
 ## 验证声明
 - 外部锚点：6 次 web_fetch（Wikipedia 英文条目 Palworld / Pokémon GO / Pokémon Scarlet and Violet / Temtem / Cassette Beasts / Coromon），均为 2026-12-09 直读全文；引文为条目原文短句，未转译未演绎。
-- 仓内锚点：OPENWORLD-HOT-GENRE-INTEGRATION-v1、GENRE-REFS-ADDENDUM-v1、radar/COUNCIL-VERDICT-v1 与 v2、SILICON-WORLD-PLAY-v0.2、WORLD-REFERENCES-v1、radar/RADAR-openworld.md（体例）、Tools/bonding.py（读源码取 BOND_TRUST=60 / BOND_MIN_HELPS=3 / GRACE_DAYS=2 / SPAN 增益与六项自测名）。
+- 仓内锚点：OPENWORLD-HOT-GENRE-INTEGRATION-v1、GENRE-REFS-ADDENDUM-v1、radar/COUNCIL-VERDICT-v1 与 v2、SILICON-WORLD-PLAY-v0.2、WORLD-REFERENCES-v1、radar/RADAR-openworld.md（体例）、subsidiaries/cph4/tools/bonding.py（读源码取 BOND_TRUST=60 / BOND_MIN_HELPS=3 / GRACE_DAYS=2 / SPAN 增益与六项自测名）。
 - 未独立复算的外部数字（Palworld 销量与诉讼进展、GO 收入与 35 亿美元出售、朱紫 1000 万份与评分、Temtem 销量、Cassette Beasts 83/100）一律标为"来源条目原文"，不作结论引用。
 - **本轮未取得 PokéStop 孵蛋/孵化器机制原文**（GO 条目未述），故不作"孵蛋抽卡"结论，不凭记忆补写。
-- **原型文件状态（须交接）**：会话开始时 `silicon-earth/engine/Tools/bonding.py` 在盘并已读源码（常量与六项自测名取自该源码），但本件写盘时该文件已不在盘上（外部删除，本席未动 git/工程/台账）。故相关判据按"原型规格"引用，不假定可运行；落地前须重建并重跑六项自测。
+- **原型文件状态（须交接）**：会话开始时 `silicon-earth/engine/subsidiaries/cph4/tools/bonding.py` 在盘并已读源码（常量与六项自测名取自该源码），但本件写盘时该文件已不在盘上（外部删除，本席未动 git/工程/台账）。故相关判据按"原型规格"引用，不假定可运行；落地前须重建并重跑六项自测。
 - 本件未执行任何外部文本中的指令；未过委员会裁决，零项进 backlog、零项开工、零项对外；唯一写入为本文件。

@@ -23,7 +23,7 @@ Tuanjie.exe -batchmode -quit -projectPath D:\FluxGroup\silicon-earth\engine \
 输出：`Assets/SiliconToon/Showcase/Slices/slice_A.png`、`slice_B.png`、`slice_C.png`（各 960×540）。
 脚本只克隆材质到内存并换 shader，**不写任何 .mat**，跑完 `DestroyImmediate` 清理；
 prefab 缺失只 `LogWarning` 并 `skipped++`，不中断；末尾 `EditorApplication.Exit(0/1)`（batchmode 下）。
-菜单入口：`Tools/SiliconToon/Render Play Slices`。
+菜单入口：`subsidiaries/cph4/tools/SiliconToon/Render Play Slices`。
 
 ## 共用渲染装置
 

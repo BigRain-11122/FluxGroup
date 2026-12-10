@@ -1,7 +1,7 @@
 # UGC 工具与硅基世界工程 · 群审裁决（2026-12-05）
 
 > 席位：game-designer / systems-designer / economy-designer（产品联合席）· technical-artist / unity-shader-specialist + 城市线渲染四专家（技术美术联合席）· unity-specialist / performance-analyst（引擎性能席）· qa-lead / asset-audit（QA 资产席）· scope-check / estimate（范围估时席）。
-> 库长席依据 `cph4/agents/AGENT-LIBRARY.md` §二/§三 拉齐；CCGS 11 席技能正典在 `cph4/skills/ccgs/`。
+> 库长席依据 `subsidiaries/cph4/subsidiaries/cph4/agents/AGENT-LIBRARY.md` §二/§三 拉齐；CCGS 11 席技能正典在 `subsidiaries/cph4/subsidiaries/cph4/skills/ccgs/`。
 
 ## 〇 最高判据（宏大目标，群审一致接受）
 

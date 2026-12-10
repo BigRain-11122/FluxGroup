@@ -2,7 +2,7 @@
 
 > 席位：W2 UGC 采用链（job 14，`silicon-earth/STATUS.md` L62）
 > 授权：仅新增 `tools/{pkg-check.mjs,world-run.mjs,session.mjs}` 与 `rules/adopt.js`；
->       产物只写 `media/**/candidates/**`、`receipts/candidates/**` 与本文件。
+>       产物只写 `subsidiaries/media/**/candidates/**`、`receipts/candidates/**` 与本文件。
 > 依据：`PLAN-v2.md` P0–P3、`DECISIONS.md` D15 / D16 / D25、`WORLD-CLASS-BARS-v1.md` §1–§3。
 > 状态：**候选可复算，不是验收通过**。没有 exe、没有引擎实机、没有真人试玩；A1–A4 = NOT_ASSESSED。
 
@@ -34,17 +34,17 @@ silicon-earth/world/ugc/rules/adopt.js          # 世界侧采用规则（Common
 候选产物（均非验收位）：
 
 ```
-silicon-earth/world/ugc/media/w2-adoption/candidates/packages/memorial-ornament@1.0.0/{package.json,*.png}
-silicon-earth/world/ugc/media/w2-adoption/candidates/packages/low-power-tool@1.0.0/{package.json,*.png}
-silicon-earth/world/ugc/media/w2-adoption/candidates/negative/{bad-effects,bad-affects,bad-digest,bad-review-binding,bad-adoption.json}
-silicon-earth/world/ugc/media/w2-adoption/candidates/{three-visits.json,three-visits.used.json,plan.draft.json,events-excerpt.jsonl}
-silicon-earth/world/ugc/media/w2-adoption/candidates/world-run/{replay-a.json,replay-b.json}
+silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/packages/memorial-ornament@1.0.0/{package.json,*.png}
+silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/packages/low-power-tool@1.0.0/{package.json,*.png}
+silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/negative/{bad-effects,bad-affects,bad-digest,bad-review-binding,bad-adoption.json}
+silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/{three-visits.json,three-visits.used.json,plan.draft.json,events-excerpt.jsonl}
+silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/world-run/{replay-a.json,replay-b.json}
 silicon-earth/world/ugc/receipts/candidates/accept-first-street.draft.json
 silicon-earth/world/ugc/receipts/candidates/world-run.replay.json
 ```
 
 **`receipts/accept-first-street.json` 不存在**（已机检 `Test-Path = False`），不冒充已验收。
-`media/` 被 `.gitignore:424` 忽略；候选包通道是 1×1 占位 PNG，只为 digest/机检链路，不是美术资产。
+`subsidiaries/media/` 被 `.gitignore:424` 忽略；候选包通道是 1×1 占位 PNG，只为 digest/机检链路，不是美术资产。
 
 ---
 
@@ -134,7 +134,7 @@ offlineTickBatches= 30    windowEvents = 30（day 544–573）
 `437154EC98A3D2CB8E1B1A810232A6E059E8458DC396BAD65C52517C7CB85986`，
 与 `replay-b.json` 相同 → **两次逐字节相同**。
 
-### 3.4 P3：`node tools/session.mjs --script media/w2-adoption/candidates/three-visits.json --json`（rc=0）
+### 3.4 P3：`node tools/session.mjs --script subsidiaries/media/w2-adoption/candidates/three-visits.json --json`（rc=0）
 
 ```
 ok=true  deterministicTwice=true
@@ -173,7 +173,7 @@ adopted effects = [{needs.memorial.comfort, 9.17, score}, {needs.memorial.served
 - **P4 / P5 NOT ASSESSED**：无 `build/win64/FluxStreet.exe`、无真人存档、无真人试玩。
 - **A1–A4 NOT_ASSESSED**：回执草案只覆盖 A5–A10（另含 A8/A9 草案），不冒领 A1–A4。
 - **G0 未复跑**：新文件均 untracked，`verify-pin`/`judge`/变异测试由判据席收口；工作树既有漂移
-  （`style.json`、`tools/*` 等 Tools/asset_index.py 状态，D22/D24 的 DECISIONS 改动）先于本任务存在，本任务未触碰。
+  （`style.json`、`tools/*` 等 subsidiaries/cph4/tools/asset_index.py 状态，D22/D24 的 DECISIONS 改动）先于本任务存在，本任务未触碰。
 - **候选通道为占位 PNG**：只验证机检/digest 链，不构成美术验收或 A4 的"随包内容可用"。
 - **回放时间非墙钟**：session 时间戳来自确定性脚本；A7 用脚本墙钟差与 tick 数对齐证明，
   不冒充真实世界当前时间。day685 仍缺，`cli.py merge` 未推进。
@@ -182,7 +182,7 @@ adopted effects = [{needs.memorial.comfort, 9.17, score}, {needs.memorial.served
 
 ## 5 写集合规声明
 
-- 已写：4 个授权代码文件 + 本文件 + `media/w2-adoption/candidates/**` + `receipts/candidates/**`。
+- 已写：4 个授权代码文件 + 本文件 + `subsidiaries/media/w2-adoption/candidates/**` + `receipts/candidates/**`。
 - **未写**：`contracts/**`、`DECISIONS.md`、`m-a4-engine/**`、任何 `tools/**` 既有文件、
   `receipts/accept-first-street.json`、`examples/**`、`scripts/**`、`test/**`。
 - `git diff --stat -- contracts DECISIONS.md m-a4-engine` 中显示的改动均为**任务开始前既有**；
@@ -195,8 +195,8 @@ adopted effects = [{needs.memorial.comfort, 9.17, score}, {needs.memorial.served
 
 ```bash
 cd K:/Fluxgroup/FluxGroup/silicon-earth/world/ugc
-node tools/pkg-check.mjs media/w2-adoption/candidates/packages/* --json
+node tools/pkg-check.mjs subsidiaries/media/w2-adoption/candidates/packages/* --json
 node tools/world-run.mjs --days 30 --seed 7 --json     # 连跑两次比 sha256a/b
-node tools/session.mjs --script media/w2-adoption/candidates/three-visits.json --json
-# 反例：node tools/pkg-check.mjs media/w2-adoption/candidates/negative/bad-effects --json（应 rc=1）
+node tools/session.mjs --script subsidiaries/media/w2-adoption/candidates/three-visits.json --json
+# 反例：node tools/pkg-check.mjs subsidiaries/media/w2-adoption/candidates/negative/bad-effects --json（应 rc=1）
 ```

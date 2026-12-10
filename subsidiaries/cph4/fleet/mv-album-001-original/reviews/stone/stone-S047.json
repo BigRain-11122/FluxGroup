@@ -1,0 +1,48 @@
+{
+ "shot": "stone-S047",
+ "film": "stone",
+ "test": {
+  "clip": "subsidiaries/media/mv-album-001-jay/clips-loop/stone-S047_480.mp4",
+  "clip_mtime": 1796362069.9265597,
+  "strip": "subsidiaries/media/mv-album-001-jay/review/stone/stone-S047-test-0.jpg",
+  "machine": {
+   "clip": "K:\\Fluxgroup\\FluxGroup\\subsidiaries\media\\mv-album-001-jay\\clips-loop\\stone-S047_480.mp4",
+   "exists": true,
+   "fails": [],
+   "bytes": 899784,
+   "w": 832,
+   "h": 480,
+   "fps": 24.0,
+   "frames": 158,
+   "duration": 6.583,
+   "frames_hashed": 0,
+   "dup_ratio": 0.0,
+   "freeze_frames": 1,
+   "black_segments": [],
+   "frame_stats": [
+    {
+     "luma": 0.244,
+     "contrast": 0.201,
+     "warmth": 0.061
+    },
+    {
+     "luma": 0.245,
+     "contrast": 0.204,
+     "warmth": 0.058
+    },
+    {
+     "luma": 0.243,
+     "contrast": 0.198,
+     "warmth": 0.069
+    }
+   ],
+   "warmth_mid": 0.058,
+   "ok": true
+  },
+  "round": 2,
+  "built_at": "2026-12-04 13:27:59",
+  "verdict": null
+ },
+ "scene": "sc02-showcase-crowd-wish",
+ "lyric": "你只属于我的那画面"
+}

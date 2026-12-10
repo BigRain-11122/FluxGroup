@@ -24,7 +24,7 @@ NEW = (
     u"导航一律走 `.codely-cli/memory/topics/_INDEX.md`。"
     u"**记忆面在多会话并发写入下持续变化，瞬时行数/条数一律不记入本条**——"
     u"精确值跑 `py .codely-cli/memory/curator/pointer-audit-20261209.py` 取。"
-    u"`Tools/memory-budget-gate.py` 在盘但 12-07 删 125 个计划任务后无人调度，"
+    u"`subsidiaries/cph4/tools/memory-budget-gate.py` 在盘但 12-07 删 125 个计划任务后无人调度，"
     u"4h 闸与日班均已停，治理改由会话接令手动执行。"
     u"四条铁律：①改 memory.md 前先快照到 `D:\\FluxGroup-store\\backups\\memory-snapshot-<date>\\`；"
     u"②删条目必先归档全文到 topics；"

@@ -1,0 +1,17 @@
+{
+    "name": "SiliconEarth.Weather.Cozy",
+    "rootNamespace": "SiliconEarth.Weather.Cozy",
+    "references": [
+        "SiliconEarth.Weather.Runtime",
+        "DistantLands.Cozy.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

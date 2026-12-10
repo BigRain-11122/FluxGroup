@@ -31,7 +31,7 @@
 - **P2 取景稳健性**：`:111` orthoSize=max(6,radius*1.25)、`:113` 机位 center+dir*3r，未按 960×540 的宽高比扩边，横向主体易出框；`:104` 用 Renderer.bounds 累加且未剔背景体。修法：按 aspect 取 max(w, h/aspect) + 渲染体白名单；判据：3 条街区内无出框、主体占画面 40~70%。
 - 正确项：材质 `new Material(src)` 只克隆不写盘（:165）✅；`InstantiatePrefab` 且不存场景 ✅；`SetHour` 内部 `EnsureInitialized`（`SiliconWeatherSystem.cs:186`）绕开 EditMode 无 Awake 坑 ✅。
 
-## 4 MMO 14 能力面（对照 `Tools/genshin-mmorpg-shader-gap.md`）
+## 4 MMO 14 能力面（对照 `subsidiaries/cph4/tools/genshin-mmorpg-shader-gap.md`）
 | # | 能力面 | 当前实测状态 | 结论 |
 |---|---|---|---|
 | 1 | 世界 UV/无缝 | `SiliconToonTriplanarUV` 零调用；Ground 仅 XZ worldUV 且 `_SiUseWorldUV=0`(Ground:40,167) | **P0 缺** |
@@ -53,7 +53,7 @@
 
 ## 5 版权链 —— P1×3 / P2×1
 - **P1 NOTICE 的绝对声明可被证伪**：`NOTICE.md:31` 称"未复制其任何代码、**变量名**、常量、贴图、shader 名或 GUID"，但同名属性实存：SW2 `Shaders/Libraries/Input.hlsl:11 _ShallowColor / :46 _WaveSpeed / :66 _FoamColor / :92 _WaveHeight` ↔ `SiliconToon_Water.shader:11/20/13/19`（`_BaseColor` 属 Unity 约定不计）。这些是水体通用词，法律风险低，但表述绝对化即自设把柄。修法：改为"命名取通用水体术语，未复制其结构/函数/常量/贴图/GUID"；判据：NOTICE 内不再出现可被逐个字段反证的全称否定句。
-- **P1 原创闸有盲区**：`Tools/check_ip_originality.py:27-31` THIRD_PARTY 只含 MK/MISC-049/MISC-060，**不含 `Assets/StylizedWater2`**（水体最近源）；`OWN`(:22) 仅 `Assets/SiliconToon`，`Assets/SiliconWeather` 5 个 .cs 完全不扫（COZY 比对源其实在库内）。今日实跑 `OWN_FILES=10 THIRD_FILES=252 DUP_WINDOWS=0 VERDICT=PASS`，故该 PASS 对"水体↔SW2""天气↔COZY"两组关系**不可证**。修法：SW2 入 THIRD_PARTY、OWN 扩到 SiliconWeather；判据：注入 8 行 SW2/COZY 片段做负控必须判红。
+- **P1 原创闸有盲区**：`subsidiaries/cph4/tools/check_ip_originality.py:27-31` THIRD_PARTY 只含 MK/MISC-049/MISC-060，**不含 `Assets/StylizedWater2`**（水体最近源）；`OWN`(:22) 仅 `Assets/SiliconToon`，`Assets/SiliconWeather` 5 个 .cs 完全不扫（COZY 比对源其实在库内）。今日实跑 `OWN_FILES=10 THIRD_FILES=252 DUP_WINDOWS=0 VERDICT=PASS`，故该 PASS 对"水体↔SW2""天气↔COZY"两组关系**不可证**。修法：SW2 入 THIRD_PARTY、OWN 扩到 SiliconWeather；判据：注入 8 行 SW2/COZY 片段做负控必须判红。
 - **P1 MIT 全文缺失**：`NOTICE.md:21` 写"MIT License 全文见同目录 `MIT-<repo>.txt`"，而 `ThirdPartyLicenses/` 实际只有 NOTICE.md（+meta），4 份 `MIT-*.txt` 全部不存在 → 不满足 MIT"保留版权声明与许可全文"的条件。修法：补 4 份原文；判据：目录内文件数=5 且逐份含 Copyright+许可正文。
 - **P2 研究件齐全** ✅：`genshin-mmorpg-shader-gap.md`(10.9K/16:00)、`genshin-water-recipe.md`(8.8K/16:03)、`stylizedwater2-analysis.md`(17.4K/16:07) 三份均落盘。
 

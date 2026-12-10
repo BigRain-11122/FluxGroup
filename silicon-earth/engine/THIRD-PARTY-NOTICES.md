@@ -33,15 +33,15 @@
 
 1. `Assets/SiliconToon/`：原创卡通 PBR shader 套件（Ground/Building/Character/Simple/Sky/Particle + Core/Input）。
 2. `Assets/SiliconWeather/Runtime/SiliconClock.cs`、`SiliconWeatherState.cs`、`SiliconWeatherSystem.cs`：原创时钟/状态机/全局写入器。
-3. `Tools/*.py` 与 `Tools/*.md`：原创工具与文档。
+3. `subsidiaries/cph4/tools/*.py` 与 `subsidiaries/cph4/tools/*.md`：原创工具与文档。
 
 ## 4. Steam AI 内容披露
 
-- 见 `docs/STEAM-AI-DISCLOSURE.md`：预生成/实时生成分轨勾选，与 `ship-ops` 双标识一致。
+- 见 `subsidiaries/cph4/docs/STEAM-AI-DISCLOSURE.md`：预生成/实时生成分轨勾选，与 `ship-ops` 双标识一致。
 - 若自研 shader 有 AI 辅助生成，按披露模板勾选预生成；商业资产不混入 AI 披露（来源为人工资产）。
 
 ## 5. 发布前硬闸
 
-1. `python Tools/check_ip_originality.py` → PASS（0 段 ≥8 行雷同）。
+1. `python subsidiaries/cph4/tools/check_ip_originality.py` → PASS（0 段 ≥8 行雷同）。
 2. 本 NOTICE 文件在发布包内可访问。
 3. POLYGON 目录不在发布包内。

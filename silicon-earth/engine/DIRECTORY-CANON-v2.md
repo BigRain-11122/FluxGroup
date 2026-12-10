@@ -18,10 +18,10 @@
         RegionView / UGC           各自 asmdef + Tests（已真拆）
         Editor / Scripts / Scenes / Art / Settings / StreamingAssets
       （SiliconEarth/ 已于 2026-12-09 整体删除：世界树权威位置是 D:\FluxGroup\silicon-earth\ 根——
-        modules/ ×19 · CONTRACTS/ · tools/ · docs/ · OWNERS-world.json · PLAN.json 都在那里；
+        modules/ ×19 · CONTRACTS/ · tools/ · subsidiaries/cph4/docs/ · OWNERS-world.json · PLAN.json 都在那里；
         任何仍引用 engine/SiliconEarth/ 旧路径的工具与文档一律按根树改写）
       Docs/external/               全仓精选 145 份硅基世界文档（4.6MB，带 _INDEX.md）
-      Tools/                       check_ip_originality.py / engine_module_health.py / verify_clean_build.py(干净构建闸) / gameplay_gate.py(玩法闭环闸) / trace_gate.py(三处留痕闸) / gameplay_loop.py(玩法状态机) / gameplay_autodrive.py(24h自驱适配) / 调研件
+      subsidiaries/cph4/tools/                       check_ip_originality.py / engine_module_health.py / verify_clean_build.py(干净构建闸) / gameplay_gate.py(玩法闭环闸) / trace_gate.py(三处留痕闸) / gameplay_loop.py(玩法状态机) / gameplay_autodrive.py(24h自驱适配) / 调研件
       run_checks.ps1               一键自检（IP + 干净构建 + 模块 + 居民全量闸）
       SiliconEarth/DESIGN/radar/   雷达调研候选报告（开放世界/手游小游戏/老游戏/影视动画，未过委员会裁决不得落地）
       DIRECTORY-CANON-v2.md / MULTI-MODULE-PARALLEL-DESIGN.md / STATUS.md / README.md
@@ -57,7 +57,7 @@
 | 玩法闭环闸 | `gameplay_gate.py` → PASS=13 FAIL=0（48 套全覆盖/规格自洽/负控 7/7） |
 | 三处留痕闸 | `trace_gate.py` → `--self-test`=PASS（正样本1+负控5，删任一处判红）；真实数据 `283/283` help 事件三处齐全（事件流+memory.json kept+state.json 区数值），PATH-MISSING 负控 rc=2 拒假绿（2026-12-09 夜间硬化实测） |
 | 一键总闸 | `run_checks.ps1` → **CHECKS=FAIL**（MODULE_RC=1，见上一行）；IP / CLEAN / RESIDENT 三闸本轮未复跑 |
-| 三切片渲染 | 链路 PASS（实例化35/换材质143/蒙皮80），但**取景缺陷 PNG 9-12KB 肉眼空背景→标 blocked，非验收 artifact**（见 Tools/slice-asset-manifest.md 顶部） |
+| 三切片渲染 | 链路 PASS（实例化35/换材质143/蒙皮80），但**取景缺陷 PNG 9-12KB 肉眼空背景→标 blocked，非验收 artifact**（见 subsidiaries/cph4/tools/slice-asset-manifest.md 顶部） |
 - 环境限制（非工程问题）：本机 `-runTests` 因 licensing abort 无 XML，测试代码在仓需 licensed CI runner；batchmode 必须带 `-quit`；RenderTexture 出图**禁 `-nographics`**（全灰假绿）；PowerShell `& GUI.exe` 不等待，用 `Start-Process -Wait`；清编辑器进程前必验归属（误杀过 CEO 会话）。
 
 ## 七 真值口径（禁写死快照）
@@ -75,7 +75,7 @@
 
 `engine/OWNERS.json` 三段：**features**（功能模块）/ **shared**（只集成席）/ **frozen**（谁都不许，含集成席）。
 
-- 2026-12-09 收编进 shared（此前无主）：`engine/Tools/`（177 件）、`engine/docs/`（149 件）、`engine/run_checks.ps1`、根级正典（`DIRECTORY-CANON-v1/v2`、`MULTI-MODULE-PARALLEL-DESIGN`、`ENGINE-BASE-v1`、`ART-DIRECTION`、`STATUS`、`THIRD-PARTY-NOTICES`）、`engine/Assets/UniversalRenderPipelineGlobalSettings.asset`。
+- 2026-12-09 收编进 shared（此前无主）：`engine/subsidiaries/cph4/tools/`（177 件）、`engine/subsidiaries/cph4/docs/`（149 件）、`engine/run_checks.ps1`、根级正典（`DIRECTORY-CANON-v1/v2`、`MULTI-MODULE-PARALLEL-DESIGN`、`ENGINE-BASE-v1`、`ART-DIRECTION`、`STATUS`、`THIRD-PARTY-NOTICES`）、`engine/Assets/UniversalRenderPipelineGlobalSettings.asset`。
 - 2026-12-09 收编进 shared（Assets 内，原无主）：`Settings/`、`StreamingAssets/`、`_TerrainAutoUpgrade/`；`Scripts/` 取代原写的 `_Core/`（盘上不存在）。
 - frozen：`_Archive` / `_Reference` / `ThirdParty` / `Probe3D`——`engine_guard.py` 优先拦截，集成席也拦。
 - 世界树归属看 `../OWNERS-world.json`（`python tools/module_map.py --write` 派生，禁手改）与 `python tools/module_map.py --coverage`（无主入库路径报告）。

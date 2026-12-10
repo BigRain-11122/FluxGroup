@@ -31,7 +31,7 @@
 - 官方模板 `image_qwen_Image_2512_controlnet.json` = ControlNetLoader + ControlNetApplyAdvanced + Canny，权重放 `models/controlnet/`。
 - IPAdapter 全系（cubiq 6204★ / Shakker 478★）**0处qwen**，Qwen 链用不上——#1 判定确认。
 - **权重已下载成功**（2026-12-07 00:2x）：`models/model_patches/qwen_image_canny_diffsynth_controlnet.safetensors`(2161.8MB) + `depth`(2161.8MB) + `models/loras/qwen_image_union_diffsynth_lora.safetensors`(900.2MB)，全来自 hf-mirror Comfy-Org 官方仓库，Apache-2.0，字节校验通过。
-- **实测 #2 完成 ✅**：`ctrl_canny_test.json` = CEIL2 W1 两阶段链 + LoadImage(CEIL2-S1) → CannyEdgePreprocessor(100/200/1024) → ModelPatchLoader(canny) → QwenImageDiffsynthControlnet(strength 0.7)，两个 SamplerCustom 都改接 controlnet 输出。冒烟 node_errors=0，**真跑 status=success**（约20min，19GB模型offload慢），产物 `media/silicon-art/local-quality-test/controlnet-test/CTRL-CANNY-TEST.png`（2048²）+ 缩略。
+- **实测 #2 完成 ✅**：`ctrl_canny_test.json` = CEIL2 W1 两阶段链 + LoadImage(CEIL2-S1) → CannyEdgePreprocessor(100/200/1024) → ModelPatchLoader(canny) → QwenImageDiffsynthControlnet(strength 0.7)，两个 SamplerCustom 都改接 controlnet 输出。冒烟 node_errors=0，**真跑 status=success**（约20min，19GB模型offload慢），产物 `subsidiaries/media/silicon-art/local-quality-test/controlnet-test/CTRL-CANNY-TEST.png`（2048²）+ 缩略。
 - **实测结论**：结构锁成立——对比参考图 CEIL2-S1，折线屋顶/圆窗/管线走向/门护栏/基座分块全部精确对齐，Canny hint 控图有效。副作用=strength 0.7 偏强导致更"线稿化"（黑边重、笔触少），建议降到 0.4-0.5 换回笔触自由度。用法：需要"锁死结构只改风格/材质"时用此链；不需要锁结构时用普通 CEIL2 W1。
 - 坑：官方口径的 `alibaba-pai/Qwen-Image-2512-Fun-Controlnet-Union-2602` 仓库 404（专家文件行需核实）；hf-mirror search API 403 但 model API 可用；DiffSynth 走 model_patches 而非 controlnet 目录。
 

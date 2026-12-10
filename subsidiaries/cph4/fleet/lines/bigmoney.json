@@ -1,0 +1,20 @@
+{
+ "id": "bigmoney",
+ "name": "BigMoney·量化",
+ "owner": "量化席",
+ "status": "ACTIVE",
+ "cadence_h": 24,
+ "inputs": [
+  "subsidiaries/quant/bigmoney/data",
+  "subsidiaries/quant/bigmoney/results",
+  "subsidiaries/quant/bigmoney/results/automation_line_audit.json"
+ ],
+ "outputs": [
+  "subsidiaries/quant/bigmoney/results/**/*"
+ ],
+ "lanes": [
+  "bm-b",
+  "bm-d"
+ ],
+ "needs": "cpu"
+}

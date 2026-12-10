@@ -2,7 +2,7 @@
 
 - 日期 2026-12-08 · 大世界渲染架构专家席 · 只读调研，未改任何工程文件。
 - 工程：`D:\FluxGroup\silicon-earth\engine`；团结 2022.3.62t19 / URP 14.2.0-t1（`Packages/manifest.json:11`）。
-- 证据记号（除注明外均相对工程根）：`A`=Assets/SiliconToon/ARCHITECTURE.md；`C`=Assets/SiliconToon/Shaders/Includes/SiliconToonCore.hlsl；`I`=同目录 SiliconToonInput.hlsl；`G/B/Ch/S/Sk/P`=Assets/SiliconToon/Shaders/SiliconToon_{Ground,Building,Character,Simple,Sky,Particle}.shader；`W/WS`=Assets/SiliconWeather/Runtime/{SiliconWeatherSystem,SiliconWeatherState}.cs；`U/R`=Assets/Settings/{VoxelForgeURP,VoxelForgeRenderer}.asset；`V`=Assets/Art/StylizedTerrain/ShowcaseVolumeProfile.asset；`SG`=Tools/silicon-world-style-gap-20261208.md；`GH`=Tools/github-toon-research.md；`PS`=ProjectSettings/ProjectSettings.asset。
+- 证据记号（除注明外均相对工程根）：`A`=Assets/SiliconToon/ARCHITECTURE.md；`C`=Assets/SiliconToon/Shaders/Includes/SiliconToonCore.hlsl；`I`=同目录 SiliconToonInput.hlsl；`G/B/Ch/S/Sk/P`=Assets/SiliconToon/Shaders/SiliconToon_{Ground,Building,Character,Simple,Sky,Particle}.shader；`W/WS`=Assets/SiliconWeather/Runtime/{SiliconWeatherSystem,SiliconWeatherState}.cs；`U/R`=Assets/Settings/{VoxelForgeURP,VoxelForgeRenderer}.asset；`V`=Assets/Art/StylizedTerrain/ShowcaseVolumeProfile.asset；`SG`=subsidiaries/cph4/tools/silicon-world-style-gap-20261208.md；`GH`=subsidiaries/cph4/tools/github-toon-research.md；`PS`=ProjectSettings/ProjectSettings.asset。
 - 口径：**【实】**=本地文件实证；**【公】**=公开 NPR/开放世界常识（本次离线，未核一手官方论文）；**【推】**=基于【实】的工程推断，**不是**原神官方做法。只引用已实测数字，未标定处一律写"待测"。
 
 ## 0 现状能力边界

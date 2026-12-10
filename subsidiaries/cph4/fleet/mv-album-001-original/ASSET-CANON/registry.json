@@ -1,0 +1,279 @@
+{
+ "policy": "资产先行：未签名的资产不得进镜头表；镜头只引用资产 id（CEO 2026-12-03 令）",
+ "film": "stone",
+ "updated": "2026-12-04 08:50:07",
+ "spec": "subsidiaries/cph4/fleet/mv-album-001-original/ASSET-SPECS-v2.json",
+ "assets": [
+  {
+   "id": "char-him",
+   "type": "character",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/char-him-v3.jpg"
+  },
+  {
+   "id": "char-her",
+   "type": "character",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/char-her-v3.jpg"
+  },
+  {
+   "id": "loc-museum-hall",
+   "type": "location",
+   "version": 2,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-museum-hall-v2.jpg"
+  },
+  {
+   "id": "loc-restoration-table",
+   "type": "location",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-restoration-table-v1.jpg"
+  },
+  {
+   "id": "loc-scribe-desk",
+   "type": "location",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-scribe-desk-v3.jpg"
+  },
+  {
+   "id": "loc-scribe-shed",
+   "type": "location",
+   "version": 2,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-scribe-shed-v2.jpg"
+  },
+  {
+   "id": "loc-cuneiform-wall",
+   "type": "location",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-cuneiform-wall-v3.jpg"
+  },
+  {
+   "id": "loc-relief-interior",
+   "type": "location",
+   "version": 2,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-relief-interior-v2.jpg"
+  },
+  {
+   "id": "loc-river-night",
+   "type": "location",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/loc-river-night-v1.jpg"
+  },
+  {
+   "id": "prop-stele-black",
+   "type": "prop",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-stele-black-v3.jpg"
+  },
+  {
+   "id": "prop-stele-face",
+   "type": "prop",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-stele-face-v1.jpg"
+  },
+  {
+   "id": "prop-tablet-clay",
+   "type": "prop",
+   "version": 4,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-tablet-clay-v4.jpg"
+  },
+  {
+   "id": "prop-chisel",
+   "type": "prop",
+   "version": 4,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-chisel-v4.jpg"
+  },
+  {
+   "id": "prop-oil-lamp",
+   "type": "prop",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-oil-lamp-v1.jpg"
+  },
+  {
+   "id": "prop-glass-case",
+   "type": "prop",
+   "version": 2,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-glass-case-v2.jpg"
+  },
+  {
+   "id": "prop-fire-bowl",
+   "type": "prop",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-fire-bowl-v3.jpg"
+  },
+  {
+   "id": "prop-brush",
+   "type": "prop",
+   "version": 2,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-brush-v2.jpg"
+  },
+  {
+   "id": "prop-silver-hoop-earring",
+   "type": "prop",
+   "version": 2,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-silver-hoop-earring-v2.jpg"
+  },
+  {
+   "id": "prop-goddess-statue",
+   "type": "prop",
+   "version": 3,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": "plates/prop-goddess-statue-v3.jpg"
+  },
+  {
+   "id": "sc01-stele-king-carving",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc02-showcase-crowd-wish",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc03-river",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc04-cuneiform-wall",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc05-carve-and-bury",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc06-unearth",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc07-last-chisel",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc08-weather-and-replay",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc09-night-fatigue",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  },
+  {
+   "id": "sc10-tail-words-remain",
+   "type": "scene",
+   "version": 1,
+   "signed_by": "director",
+   "signed_at": "2026-12-04 08:50:07",
+   "plate": ""
+  }
+ ],
+ "slots": {
+  "characters": [
+   "char-him",
+   "char-her"
+  ],
+  "locations": [
+   "loc-museum-hall",
+   "loc-restoration-table",
+   "loc-scribe-desk",
+   "loc-scribe-shed",
+   "loc-cuneiform-wall",
+   "loc-relief-interior",
+   "loc-river-night"
+  ],
+  "props": [
+   "prop-stele-black",
+   "prop-stele-face",
+   "prop-tablet-clay",
+   "prop-chisel",
+   "prop-oil-lamp",
+   "prop-glass-case",
+   "prop-fire-bowl",
+   "prop-brush",
+   "prop-silver-hoop-earring",
+   "prop-goddess-statue"
+  ],
+  "scenes": [
+   "sc01-stele-king-carving",
+   "sc02-showcase-crowd-wish",
+   "sc03-river",
+   "sc04-cuneiform-wall",
+   "sc05-carve-and-bury",
+   "sc06-unearth",
+   "sc07-last-chisel",
+   "sc08-weather-and-replay",
+   "sc09-night-fatigue",
+   "sc10-tail-words-remain"
+  ]
+ }
+}

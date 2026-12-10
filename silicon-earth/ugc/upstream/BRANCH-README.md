@@ -10,7 +10,7 @@
 | `silicon-earth/world/ugc/` | **地块工坊**（UGC 编辑器、规则引擎、测试） |
 | `research/` | 调研（团结引擎、暴雪编辑器、非 Unity 方案） |
 | `commerce/` | 商业化（交换层） |
-| `cph4/` | 机队与治理 |
+| `subsidiaries/cph4/` | 机队与治理 |
 | `hardware/` | 硬件档案 |
 
 ## 快速开始：地块工坊

@@ -1,16 +1,16 @@
 ########## PATH VERIFY
-OK       PV根                    D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv
-OK       PV v10clip             D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build\02_clip\v10
-OK       PV 09_pv               D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build\09_pv
-OK       PV V10RECEIPT          D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\V10-RECEIPT-20261209.md
-OK       PV build_v10           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build_v10.py
-OK       PV up60_v10            D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\up60_v10.py
-OK       PV cuts_json           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\build\09_pv\PV_v10_cuts.json
-OK       PV pv_lint             D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\pv_lint.py
-OK       PV STATE               D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\PV-STATE.json
-OK       PV MASTER v2           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PV-MASTER-PLAN-v2.md
-OK       PV MASTER v3           D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\storyboard\PV-MASTER-PLAN-v3.md
-OK       PV night_produce       D:\FluxGroup\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\Tools\pv\night_produce.md
+OK       PV根                    D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv
+OK       PV v10clip             D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\build\02_clip\v10
+OK       PV 09_pv               D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\build\09_pv
+OK       PV V10RECEIPT          D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\V10-RECEIPT-20261209.md
+OK       PV build_v10           D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\build_v10.py
+OK       PV up60_v10            D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\up60_v10.py
+OK       PV cuts_json           D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\build\09_pv\PV_v10_cuts.json
+OK       PV pv_lint             D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\pv_lint.py
+OK       PV STATE               D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\PV-STATE.json
+OK       PV MASTER v2           D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\PV-MASTER-PLAN-v2.md
+OK       PV MASTER v3           D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\storyboard\PV-MASTER-PLAN-v3.md
+OK       PV night_produce       D:\FluxGroup\subsidiaries\gaming\MiniGame\09_吸嘟嘟_GimmeAll_CAR\GimmeAll\subsidiaries\cph4\tools\pv\night_produce.md
 MISSING  OLD modules            D:\FluxGroup\silicon-earth\modules
 OK       NEW modules            D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules
 OK       m-p1-resident          D:\FluxGroup\silicon-earth\engine\SiliconEarth\modules\m-p1-resident
@@ -39,27 +39,27 @@ OK       SiliconWeather         D:\FluxGroup\silicon-earth\engine\Assets\Silicon
 OK       _Archive VoxelForge    D:\FluxGroup\silicon-earth\engine\Assets\_Archive\VoxelForge
 OK       engine Tools           D:\FluxGroup\silicon-earth\engine\Tools
 OK       ProjectVersion         D:\FluxGroup\silicon-earth\engine\ProjectSettings\ProjectVersion.txt
-OK       fleet dir              D:\FluxGroup\cph4\fleet
-MISSING  AUTOMATION-MAX-v1      D:\FluxGroup\cph4\fleet\AUTOMATION-MAX-v1.md
-OK       AUTONOMY-SYSTEM-v1     D:\FluxGroup\cph4\fleet\AUTONOMY-SYSTEM-v1.md
-OK       AUTONOMY-V3            D:\FluxGroup\cph4\fleet\AUTONOMY-V3.md
-MISSING  CEO-DEMAND-BOARD       D:\FluxGroup\cph4\fleet\CEO-DEMAND-BOARD.md
-OK       CEO-DEMAND-LEDGER      D:\FluxGroup\cph4\fleet\CEO-DEMAND-LEDGER-v1.json
-OK       BLOCKER-LOOP           D:\FluxGroup\cph4\fleet\BLOCKER-LOOP.md
-OK       BLOCKER-TAXONOMY       D:\FluxGroup\cph4\fleet\BLOCKER-TAXONOMY-v1.json
-OK       TAXONOMY-v1            D:\FluxGroup\cph4\fleet\TAXONOMY-v1.json
-OK       MODEL-COMPUTE          D:\FluxGroup\cph4\fleet\MODEL-COMPUTE.json
-OK       OS-MATRIX              D:\FluxGroup\cph4\fleet\OS-MATRIX-v1.json
-OK       LINES-v1               D:\FluxGroup\cph4\fleet\LINES-v1.json
-OK       DELETED-20261202       D:\FluxGroup\cph4\fleet\DELETED-20261202.md
-OK       demand_audit           D:\FluxGroup\Tools\fleet\demand_audit.py
-OK       blocker_loop           D:\FluxGroup\Tools\fleet\blocker_loop.py
-OK       work_matrix            D:\FluxGroup\Tools\fleet\work_matrix.py
-OK       station_drive          D:\FluxGroup\Tools\fleet\station_drive.py
-OK       os_matrix              D:\FluxGroup\Tools\fleet\os_matrix.py
-OK       vault                  D:\FluxGroup\Tools\fleet\vault.py
-OK       budget-gate            D:\FluxGroup\Tools\memory-budget-gate.py
-OK       restore-startup        D:\FluxGroup\Tools\restore-startup.sh
+OK       fleet dir              D:\FluxGroup\subsidiaries\cph4\fleet
+MISSING  AUTOMATION-MAX-v1      D:\FluxGroup\subsidiaries\cph4\fleet\AUTOMATION-MAX-v1.md
+OK       AUTONOMY-SYSTEM-v1     D:\FluxGroup\subsidiaries\cph4\fleet\AUTONOMY-SYSTEM-v1.md
+OK       AUTONOMY-V3            D:\FluxGroup\subsidiaries\cph4\fleet\AUTONOMY-V3.md
+MISSING  CEO-DEMAND-BOARD       D:\FluxGroup\subsidiaries\cph4\fleet\CEO-DEMAND-BOARD.md
+OK       CEO-DEMAND-LEDGER      D:\FluxGroup\subsidiaries\cph4\fleet\CEO-DEMAND-LEDGER-v1.json
+OK       BLOCKER-LOOP           D:\FluxGroup\subsidiaries\cph4\fleet\BLOCKER-LOOP.md
+OK       BLOCKER-TAXONOMY       D:\FluxGroup\subsidiaries\cph4\fleet\BLOCKER-TAXONOMY-v1.json
+OK       TAXONOMY-v1            D:\FluxGroup\subsidiaries\cph4\fleet\TAXONOMY-v1.json
+OK       MODEL-COMPUTE          D:\FluxGroup\subsidiaries\cph4\fleet\MODEL-COMPUTE.json
+OK       OS-MATRIX              D:\FluxGroup\subsidiaries\cph4\fleet\OS-MATRIX-v1.json
+OK       LINES-v1               D:\FluxGroup\subsidiaries\cph4\fleet\LINES-v1.json
+OK       DELETED-20261202       D:\FluxGroup\subsidiaries\cph4\fleet\DELETED-20261202.md
+OK       demand_audit           D:\FluxGroup\subsidiaries\cph4\tools\fleet\demand_audit.py
+OK       blocker_loop           D:\FluxGroup\subsidiaries\cph4\tools\fleet\blocker_loop.py
+OK       work_matrix            D:\FluxGroup\subsidiaries\cph4\tools\fleet\work_matrix.py
+OK       station_drive          D:\FluxGroup\subsidiaries\cph4\tools\fleet\station_drive.py
+OK       os_matrix              D:\FluxGroup\subsidiaries\cph4\tools\fleet\os_matrix.py
+OK       vault                  D:\FluxGroup\subsidiaries\cph4\tools\fleet\vault.py
+OK       budget-gate            D:\FluxGroup\subsidiaries\cph4\tools\memory-budget-gate.py
+OK       restore-startup        D:\FluxGroup\subsidiaries\cph4\tools\restore-startup.sh
 OK       machine-state          D:\FluxGroup\.codely-cli\machine-state.ps1
 OK       T voxel3a              D:\FluxGroup\.codely-cli\memory\topics\silicon-voxel-3a-direction-20261207.md
 OK       T fleet-repo-gov       D:\FluxGroup\.codely-cli\memory\topics\fleet-repo-governance-20261130-1203.md
@@ -84,10 +84,10 @@ OK       Desktop 吸嘟嘟            C:\Users\sjs20\Desktop\吸嘟嘟
 
 ########## EXTRA LINES (proj-memory)
 === L228 ===
-- [2026-12-09 00:19:21] [2026-12-09 00:3x 吸嘟嘟 PV v10a 已交付] 38 秒主版 720p24+1080p60（1920×1080/60/2231 帧/37.44s，AAC 48k；loudnorm −14）：A1 定稿＋第二幕长镜头＋第三幕 6 镜全新（C1p/D1/C4p/D2/C9a/C9b，旗舰 2.5、带原生音轨）＋C6/C10/C14a/C14 暂用 v9f 旧版＋片名；文件在 C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10\；回执=G\Tools\pv\storyboard\V10-RECEIPT-20261209.md。**平台额度是账户级 80,000/滚动 24h（00:05 实测仍未恢复，图像与视频两路同限）**；已排 08:05 与 13:05 两次自主续跑（先探额度、未恢复只回一行；恢复则换新 4 镜重剪 v10b）。**换新前必须先解决嘟嘟一致性**：老嘟嘟（第二幕与 v9f 版 C6/C10/C14）头顶有粉色小蝴蝶结，2026-12-08 新 KF（DUDU-BOY-LOCKED 参考）没有——推荐带蝴蝶结重出屏幕侧三条 KF，否则串脸。
+- [2026-12-09 00:19:21] [2026-12-09 00:3x 吸嘟嘟 PV v10a 已交付] 38 秒主版 720p24+1080p60（1920×1080/60/2231 帧/37.44s，AAC 48k；loudnorm −14）：A1 定稿＋第二幕长镜头＋第三幕 6 镜全新（C1p/D1/C4p/D2/C9a/C9b，旗舰 2.5、带原生音轨）＋C6/C10/C14a/C14 暂用 v9f 旧版＋片名；文件在 C:\Users\sjs20\Desktop\吸嘟嘟\PV验收_20261207\pv10\；回执=G\subsidiaries\cph4\tools\pv\storyboard\V10-RECEIPT-20261209.md。**平台额度是账户级 80,000/滚动 24h（00:05 实测仍未恢复，图像与视频两路同限）**；已排 08:05 与 13:05 两次自主续跑（先探额度、未恢复只回一行；恢复则换新 4 镜重剪 v10b）。**换新前必须先解决嘟嘟一致性**：老嘟嘟（第二幕与 v9f 版 C6/C10/C14）头顶有粉色小蝴蝶结，2026-12-08 新 KF（DUDU-BOY-LOCKED 参考）没有——推荐带蝴蝶结重出屏幕侧三条 KF，否则串脸。
 
 === L229 ===
-- [2026-12-09 00:25:00] 【连续推进·2026-12-09】用户令「完成一个马上开始下一个，闭环测试才算通过」。已闭环（batchmode 3/3 + 版权闸）：C1 SiliconChronos+10单测、显示设置页P0修复、相机P0修复（tween/超宽clamp/停写全局阴影）、Sky吃雾+删重复SampleSH。已写待闭环：描边统一（补 SiliconToonCore.hlsl include，首跑抓到shaderErrors=2）、C2 SiliconAtmosphere+7单测（xorshift forecast/通道过渡/气候链）。进度=engine/Tools/PROGRESS-20261209.md，阻塞=closure-reports/external-blocker-20261209.md。
+- [2026-12-09 00:25:00] 【连续推进·2026-12-09】用户令「完成一个马上开始下一个，闭环测试才算通过」。已闭环（batchmode 3/3 + 版权闸）：C1 SiliconChronos+10单测、显示设置页P0修复、相机P0修复（tween/超宽clamp/停写全局阴影）、Sky吃雾+删重复SampleSH。已写待闭环：描边统一（补 SiliconToonCore.hlsl include，首跑抓到shaderErrors=2）、C2 SiliconAtmosphere+7单测（xorshift forecast/通道过渡/气候链）。进度=engine/subsidiaries/cph4/tools/PROGRESS-20261209.md，阻塞=closure-reports/external-blocker-20261209.md。
 
 === L230 ===
 - [2026-12-09 00:25:34] [2026-12-09 00:3x 吸嘟嘟 PV 勘误·嘟嘟两版] 全片正版嘟嘟＝`DUDU-GIRL-LOCKED`（厚齐刘海＋呆毛根部粉色小蝴蝶结＋椭圆玻璃肚窗）；2026-12-08 的屏幕侧关键帧 C10/C14a/C14 误用 `DUDU-BOY-LOCKED`（没刘海没蝴蝶结），直接换新会与第二幕串脸。已备 `PROMPTS-KF-REBURN-20261208-v39.md`（正版版三条提示词）＋新参考 `DUDU-GIRL-head-ref.jpg`（act2 长镜头 4.0s 抽帧裁头，URL …/6952967b…/DUDU-GIRL-head-ref.jpg），08:05 与 13:05 两次续跑已改指向 v39。平台额度仍是账户级 80,000/滚动 24h，00:2x 实测图像与视频都仍被挡。判例：同一角色有 BOY/GIRL 两版定版文件时，先确认本片一直用哪一只再写 REF。

@@ -49,7 +49,7 @@
 |---|---|---|
 | Stardew Valley | 历史峰值 236,614（2024-03-24，1.6 更新后）；近 30 日月度峰值 91,255 | [Steam Charts](https://steamcharts.com/app/413150)；月度表同源 |
 | Terraria | 历史峰值 489,886（2020-05-16，SteamDB）/ 486,918（Steam Charts）——两家数值不同，各自保留 | [SteamDB 引用](https://icon-era.com/statistics/terraria)、[Steam Charts](https://steamcharts.com/app/105600) |
-| Palworld | EA 期 2,010,117（2024-01-24）；1.0 发售期峰值 855,525 | [Windows Central](https://www.windowscentral.com/gaming/palworld-rockets-onto-steams-top-10-most-played-games-list)、[GosuGamers](https://www.gosugamers.net/entertainment/news/78781-palworld-celebrates-850-000-concurrent-steam-players-after-1-0-launch) |
+| Palworld | EA 期 2,010,117（2024-01-24）；1.0 发售期峰值 855,525 | [Windows Central](https://www.windowscentral.com/subsidiaries/gaming/palworld-rockets-onto-steams-top-10-most-played-games-list)、[GosuGamers](https://www.gosugamers.net/entertainment/news/78781-palworld-celebrates-850-000-concurrent-steam-players-after-1-0-launch) |
 | Valheim | 1.0 发售数小时内 115,362（SteamDB 引述）；2026-09 月度峰值 307,757（SteamCharts）——窗口不同，不可互代 | [vgkami 汇总](https://vgkami.com/valheim-1-0-crossed-100000-steam-players-within-hours-what-the-numbers-mean) |
 
 > D26 的“全球几十万玩家同时在线”是愿景口径；上表说明 95% 好评的同类产品确实存在 20 万–200 万 CCU 量级，但**首发即达到**与**长尾维持**是两件事，本件不为其设时间承诺。
@@ -109,7 +109,7 @@
 
 - **目标**：60 fps 预算有 Profiler 实测，不靠估算 `[内部 WORLD-CLASS-BARS §5]`；外部参照为 Steam Deck Verified 的默认配置 800p 30 fps 底线 `[公开，非本作目标]`（[说明](https://steamgamer.com/articles/deck/steam-deck-fps-charts-explained)）。
 - **标定依据**：W7 §五给出捕获方案（预热 60 s、连续 300 s、三次取中位数、16:9、ortho13/55°/25°/PPU96），但**尚无样本与分位** → 阈值/分位未标定；30.2 s/1152² 是生图耗时，不是帧时间，禁止换算。
-- **当前状态**：**NOT ASSESSED**。W7 §五原文结论“NOT ASSESSED”；缺 `docs/engine-reference/unity/VERSION.md`、缺采样、缺构建；STATUS.md 亦记“性能 NOT ASSESSED”。
+- **当前状态**：**NOT ASSESSED**。W7 §五原文结论“NOT ASSESSED”；缺 `subsidiaries/cph4/docs/engine-reference/unity/VERSION.md`、缺采样、缺构建；STATUS.md 亦记“性能 NOT ASSESSED”。
 - **证据命令或数据渠道**：按 W7 §五导出的 `.data` + 截图 + 构建 SHA + 采样时间窗；记录平均/P95/P99 帧时间、GPU 时间、draw calls、GC 峰值；两侧场景（32 块全载 / 12 m 块卸载重载）分开陈列。
 - **负控**：已知超预算场景（32 块全载）必须在同一采集脚本下判 FAIL；当前无。
 - **能力边界**：判不了未编译工程的帧时间；不判美术审美（归 W4）。

@@ -5,17 +5,17 @@ $e=$PSScriptRoot
 $bad=$false
 
 Write-Host '== IP ORIGINALITY =='
-python (Join-Path $e 'Tools\check_ip_originality.py')
+python (Join-Path $e 'subsidiaries\cph4\tools\check_ip_originality.py')
 $ip=$LASTEXITCODE
 if($ip -ne 0){ $bad=$true }
 
 Write-Host '== CLEAN BUILD (POLYGON/commercial isolation) =='
-python (Join-Path $e 'Tools\verify_clean_build.py')
+python (Join-Path $e 'subsidiaries\cph4\tools\verify_clean_build.py')
 $cb=$LASTEXITCODE
 if($cb -ne 0){ $bad=$true }
 
 Write-Host '== MODULE HEALTH =='
-python (Join-Path $e 'Tools\engine_module_health.py')
+python (Join-Path $e 'subsidiaries\cph4\tools\engine_module_health.py')
 $mh=$LASTEXITCODE
 if($mh -ne 0){ $bad=$true }
 
