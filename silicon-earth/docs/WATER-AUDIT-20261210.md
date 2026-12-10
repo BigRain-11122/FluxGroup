@@ -106,4 +106,4 @@ Tuanjie.exe -batchmode -executeMethod SiWaterShowcaseShots.Run ...
 |---|---|---|---|
 | 20:57 | W1 白水根因 | **已定位并修复**：不是材质绑定，是泡沫公式——深海 shore→0 时 smoothstep(0,0.35,noise) 仍对半屏出白，整片被泡沫盖住。改为 foamGate=saturate(shore*2) 只在浅水出沫 | 观察岸线泡沫是否过强 |
 | 21:05 | W2 首轮量化 | 裸渲染均值 SW2=57,125,166 vs 自研=85,126,150（Δ +28R / +1G / −16B）；红偏高来自 horizon 色带权重 0.15 | 下调 horizon 权重、压红提蓝，目标单通道 ≤10 |
-| 21:10 | 附：渲染器普查 | SI 场景 345 个渲染器，只有 1 个用 SiliconToon/WaterSimple（obj=StylizedWater2, layer 4），**无白色覆盖层** | — |
+| 21:10 | 附：渲染器普查 | SI 场景 345 个渲染器，只有 1 个用 SiliconToon/WaterSimple（obj=StylizedWater2, layer 4），**无白色覆盖层** | — || 21:20 | W2 二轮 | horizon 权重 0.08→0.05、色 (0.42,0.74,0.98)、base 补蓝 → SW2=57,125,166 vs 自研=68,118,163，Δ 10/−7/−3，全部 ≤10 **达标** | 进 W3（深度 pass） |
