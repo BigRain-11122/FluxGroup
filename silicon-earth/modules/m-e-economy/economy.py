@@ -140,6 +140,43 @@ def concentration_top_share(values):
     return vals[0] / total if total > 0 and vals else 0.0
 
 
+# 冲突/革命/天灾人祸：只做经济冲击映射，不造战斗系统、不新增事件型。
+# 五战沿用 WORLD-BIBLE §六之四；天灾人祸沿用现役 weather/blackout/slip/breach。
+SHOCK_KINDS = {
+    "断供战": ("blackout", 0.70, 1.00, False),
+    "协议战": ("slip", 1.00, 1.00, True),
+    "籍战": ("breach", 1.00, 1.00, False),
+    "债务战": ("slip", 1.00, 0.50, False),
+    "电台战": ("gather", 1.00, 1.00, False),
+    "天灾": ("weather", 0.80, 1.10, True),
+    "人祸": ("blackout", 0.60, 1.10, True),
+    "革命": ("build", 0.95, 0.90, True),
+}
+BANNED_COMBAT_WORDS = ("战斗", "热战", "pvp", "battle", "combat", "hotwar", "击杀", "kill")
+EVENT_TYPES = frozenset(("build", "help", "teach", "repair", "gather",
+                         "weather", "blackout", "slip", "breach"))
+
+
+def shock_effect(kind, severity):
+    """把冲突/革命/灾害折算成配额与回收乘数；只走现役事件型，不新增第 10 型。
+    包装归包装：禁战斗化，现实机构名不进世界文本；severity ∈ (0,1]。"""
+    if not isinstance(kind, str) or not kind:
+        raise LedgerError("冲击类型必须是非空字符串")
+    low = kind.lower()
+    if any(w in low for w in BANNED_COMBAT_WORDS):
+        raise LedgerError("禁战斗化包装：%s" % kind)
+    if kind not in SHOCK_KINDS:
+        raise LedgerError("未知冲击类型：%s" % kind)
+    if (isinstance(severity, bool) or not isinstance(severity, (int, float))
+            or not 0 < severity <= 1):
+        raise LedgerError("severity 必须落在 (0,1]：%r" % (severity,))
+    etype, qmult, smult, reserve = SHOCK_KINDS[kind]
+    return {"event_type": etype,
+            "quota_mult": round(1.0 + (qmult - 1.0) * severity, 4),
+            "sink_mult": round(1.0 + (smult - 1.0) * severity, 4),
+            "reserve_release": reserve, "severity": severity}
+
+
 def _expect_fail(label, fn):
     try:
         fn()
@@ -149,7 +186,7 @@ def _expect_fail(label, fn):
 
 
 def self_test():
-    """正控 + 八类负控；每条断言必须能被故意破坏打红。"""
+    """正控 + 多类负控（含冲突/灾害映射）；每条断言必须能被故意破坏打红。"""
     lines = []
     base = {"W:供给": 10000, "R:R04": 0, "P:P0001": 500, "S:回收": 0,
             "S:物理": 0, "X:玩家池": 0}
@@ -181,6 +218,14 @@ def self_test():
     lines.append("G12 稳定器开关=PASS")
     assert concentration_top_share([1, 2, 3]) == 0.5
     lines.append("G13 集中度观测=PASS")
+    cut = shock_effect("断供战", 1.0)
+    assert cut["quota_mult"] == 0.7 and cut["event_type"] == "blackout"
+    assert all(shock_effect(k, 0.5)["event_type"] in EVENT_TYPES for k in SHOCK_KINDS)
+    lines.append("G14 冲突/灾害映射=PASS")
+    lines.append(_expect_fail("G15 未知冲击", lambda: shock_effect("魔法战争", 0.5)))
+    lines.append(_expect_fail("G16 战斗化包装", lambda: shock_effect("热战", 0.5)))
+    lines.append(_expect_fail("G17 冲击强度0", lambda: shock_effect("天灾", 0)))
+    lines.append(_expect_fail("G18 冲击强度越界", lambda: shock_effect("天灾", 1.5)))
     lines.append("VERDICT=PASS")
     return lines
 

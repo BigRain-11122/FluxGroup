@@ -2,7 +2,7 @@
   "schema": "silicon-economy-tasks-v1",
   "version": "1.0",
   "created_at": "2026-12-10T22:10:33+08:00",
-  "updated_at": "2026-12-10T22:10:33+08:00",
+  "updated_at": "2026-12-10T22:21:27+08:00",
   "scope": "硅基宇宙经济系统条线：只做三经济守恒账、物理锚、稳定器与闭环；不改世界权威数据、不造第四经济、不碰真钱。",
   "authority": "CEO 令：成立经济系统条线，先研读世界观，做好顶层设计，百万人在线常年不崩盘，底层自我循环闭环；7X24 科学自动化推进，不要撞车。",
   "owner": "经济席",
@@ -148,6 +148,33 @@
       "evidence": "",
       "blocked_on": "contract-ruling: 权威顺序/命名/承役未裁决；本线不自裁",
       "depends_on": ["ECON-10"]
+    },
+    {
+      "id": "ECON-12", "layer": "L1", "order": 13, "priority": "P1", "status": "done",
+      "title": "冲突/革命/天灾人祸冲击映射（不造战斗系统）",
+      "scope": "五战+天灾+人祸+革命折算为配额/回收乘数，只走现役 9 型事件；禁战斗化包装",
+      "accept": "未知类型/战斗词/强度越界三类坏样本全拒；零新增事件型",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "2026-12-10T22:21:27+08:00 · economy.py · G14-G18 全 PASS · 事件型白名单 9 类",
+      "depends_on": ["ECON-02"]
+    },
+    {
+      "id": "ECON-13", "layer": "L4", "order": 14, "priority": "P1", "status": "done",
+      "title": "冲突与革命的叙事包装口径",
+      "scope": "世界内名字→玩家可感→包装句；四件套硬门与禁区；自然调配由稳定器承担",
+      "accept": "每条冲突有包装句；无战斗场面/现实机构名/AI 反派；不新增 era1 每日入口",
+      "verify": "test -f docs/design/ECONOMY-SYSTEM-TOP-DESIGN-v1.md",
+      "evidence": "2026-12-10T22:21:27+08:00 · 顶层设计 §6 · 8 行映射表 · 包装硬门",
+      "depends_on": ["ECON-12"]
+    },
+    {
+      "id": "ECON-14", "layer": "L2", "order": 15, "priority": "P2", "status": "pending",
+      "title": "冲击事件回归：只由世界权威写入",
+      "scope": "天灾人祸走 weather/blackout/slip/breach，客户端只读；死亡=记忆断裂不继承债务",
+      "accept": "坏锚全拒；冲击不改变三处留痕；单区灰度留对照区",
+      "verify": "python modules/m-e-economy/economy.py --self-test",
+      "evidence": "",
+      "depends_on": ["ECON-13"]
     }
   ]
 }
