@@ -189,7 +189,8 @@ Shader "SiliconToon/WaterSimple"
                 // W5 边缘淡出（对标 _EdgeFade 18.7m）：网格是 44m 见方的水面，到边距离 < fade 时淡出
                 float2 half2D = abs(i.meshUV);
                 float edgeDist = min(_WaterSize.x * 0.5 - half2D.x, _WaterSize.y * 0.5 - half2D.y);
-                float edge = saturate(edgeDist / max(0.01, _EdgeFade));
+                float edge = (_WaterSize.x < 0.01 || _WaterSize.y < 0.01)
+                           ? 1.0 : saturate(edgeDist / max(0.01, _EdgeFade));
                 return half4(col, lerp(alpha, 1.0, foam) * edge);
             }
 

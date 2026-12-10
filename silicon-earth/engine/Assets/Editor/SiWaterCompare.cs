@@ -94,7 +94,8 @@ public static class SiWaterCompare
             var refl = root.GetComponent<SiPlanarReflection>();
             if (refl == null) refl = root.AddComponent<SiPlanarReflection>();
             refl.enabledReflection = false;
-            var mf = root.GetComponentInChildren<MeshFilter>();
+            var r0 = root.GetComponentInChildren<Renderer>();
+            var mf = r0 != null ? r0.GetComponent<MeshFilter>() : null;
             if (mf != null && mf.sharedMesh != null)
             {
                 var sz = mf.sharedMesh.bounds.size;
