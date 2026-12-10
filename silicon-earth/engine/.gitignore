@@ -23,8 +23,6 @@ crashlytics-build.properties
 
 # 参考/商业资产（版权干净工程不入库；席3 2026-12-08：自研对 MK+SW2 337 GUID 零引用，搬家安全）
 # 注意：Assets/SiliconToon 与 Assets/SiliconWeather 是自研，不得忽略、须入库保护。
-Assets/MK/
-Assets/StylizedWater2/
 # 2026-12-09 外部素材统一入口（第三方面/参考面/探针面）：资产本体不入库，只留规则与来源清单
 Assets/_External/*
 !Assets/_External/README.md

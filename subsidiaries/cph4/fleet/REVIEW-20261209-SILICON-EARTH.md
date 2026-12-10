@@ -117,3 +117,38 @@
 | P1 | pre-commit 缺 python 时 fail-open（两道闸静默消失） | 读脚本文本确认 `else echo SKIP` | 待改 `exit 1` |
 | P1 | hooksPath 未纳入机检；大件闸只看 HEAD 一提交 | `git_gov_check.py` 仅 `isfile(pre-commit)`；大件判据 `diff-tree HEAD` | 待补 |
 | P2 | `--check` 吞掉 warns；分支不符即 continue 跳过其余判据；doc_map 里 `cph4` 死代码 | 读源码确认 | 待修 |
+
+---
+
+## 九、引擎侧审查并入（第三路，已回）
+
+### 9.1 P0（新发现 2 条，比原 P0-2 更严重）
+
+| 档 | 问题 | 证据 | 修法 |
+|---|---|---|---|
+| **P0-7** | **已入库的场景/预制体/材质引用着被忽略的资产** → 新机 clone 后丢引用、粉材质 | 逐 GUID 比对：`Assets/Scenes/UgcStreetProof.unity` → 20 个 POLYGON prefab；`SiliconEarth_Main.unity` → `_External/Vendor/ThirdParty/VFX/COZY/…/Cozy Weather Sphere.prefab`；`Art/CharacterPipeline/Hero_Toon.prefab` → 732 处 POLYGON；**191 个 tracked `.mat`** 共 243 处引用 POLYGON 贴图 | 三选一：①把进构建的 POLYGON/Cozy 最小子集拷进 `Assets/` 入库；②场景改用自研 SiliconToon 资产；③把 `_External` 从忽略区放回（体积不允许） |
+| **P0-8** | **`Assets/UGC/Catalog/polygon-catalog.json` 4130 条路径全指向 Reference（被忽略）**，与自家「Reference 禁引用」规则直接冲突；消费方是 UGC Editor 五个脚本 | 见 `polygon-catalog.json:2` 起；`PolygonModuleCatalog.cs:12`、`Editor/PolygonCatalogueBuilder.cs` 等 | catalog 改指向入库资产，或明确标「仅本机探针数据」并从 git 移除 |
+| P0-2 补充 | COZY 是**编译期硬依赖**：`SiliconEarth.Weather.Cozy.asmdef` 引 `DistantLands.Cozy.Runtime`，该程序集只在 `_External/Vendor/ThirdParty/VFX/COZY/…/Runtime`（133 .cs 全被忽略）；`SiCozyDriver.cs`、`SiAtmosphereSetup.cs`、`SiAtmosphereShots.cs` 直接引用其类型、无 `#if` 包裹 | 同上 | 最少可编译集（.cs+asmdef+必需 .meta）入库，或改条件编译 |
+
+### 9.2 P1（引擎侧）
+
+| # | 问题 | 证据 |
+|---|---|---|
+| 9-1 | 工程自带干净构建闸**现在就是红的** | `python Tools/verify_clean_build.py` → `G1_TRACKED=1975 FORBIDDEN_HITS=14`（`SiliconToon/Showcase/Polygon/polygon_*.png` 等）、`G2_BUILD_PATH_HITS=116`，退出码 1 |
+| 9-2 | `Assets/_External` = **7.45 GB / 191,672 文件**塞在 Assets 里（POLYGON 4.19 GB、GUI 2.46 GB），Library 已 18.61 GB | 实测体积；每次全量重导入成本不可控 |
+| 9-3 | 搬迁后无「tracked asmdef 不得引用 `_External` 程序集」的闸；除 Cozy 外 currently 无引用（MK 8 个 asmdef、SW2 2 个 tracked 侧零引用） | 建议加 CI 检查 |
+
+### 9.3 P2（引擎侧，可顺手清）
+
+- `Assets/Editor/ProjectReorgPlanner.cs` 搬迁映射表过时，且 `CreateFolder("Assets","_Reference")` 兜底会在 Apply 时**重建旧目录**。
+- `UrpQualitySetup.cs` / `VoxelForgeCompileProbe.cs` 指向 `Assets/VoxelForge/…`（实际在 `_Archive`，也被忽略）。
+- Build Settings 只登记 2 个场景（Map_01 / FirstStreet），主场景 `SiliconEarth_Main.unity` 未登记。
+- `_External.meta` 与四个子目录 meta 缺失（无害但每次 clone 会变）。
+- `.gitignore` 残留 3 条旧路径：`Assets/MK/`、`Assets/StylizedWater2/`、根 `silicon-earth/engine/Assets/Probe3D/`。
+- `MK.Toon` 8 个 asmdef 对应 **0 个活动 .cs**（34 个 `.cs.bak`）、GUI 包 23 个 `.cs.bak` → 只能当参考，须写进 SOURCES.md 用途栏。
+
+### 9.4 引擎侧未验证（重要）
+
+- **团结的 GUID 是加密 base64**（912 个 tracked `.meta` 全是 64 字符），场景体里是 hex32，两套不可比；所以「引用断链」只验了「tracked → `_External` 明文 hex」这一个方向。
+- 未开编辑器、未构建、未跑测试：**Missing Script 计数、场景加载丢引用数、Shader 编译结果**都拿不到。
+- 结论：搬迁后必须做一次「打开引擎 → Reimport All → Console 零红 + 逐场景 MissingScript 计数回执」，否则 P0-7/P0-8 是否真断只有那一步能定。

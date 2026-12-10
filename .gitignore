@@ -457,7 +457,6 @@ subsidiaries/media/subsidiaries/media/subsidiaries/media/cangku/logs/
 
 
 # 3D 生成探针资产（2026-12-04）：只留在本机，产物已在 subsidiaries/media/3d-probe-20261204
-silicon-earth/engine/Assets/Probe3D/
 
 # === 2026-12-09 工具态缓存永不入库（UnityInsight 索引 db / TJGenerators 扩展安装体）===
 # 判据：engine 下的 .codely-cli 全是本机工具运行时件，单件 5.5GB，GitHub 单文件上限 100MB 推不上去
