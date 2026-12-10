@@ -87,7 +87,10 @@ namespace SiliconEarth.Water
         private void ApplyMirrorState()
         {
             if (_mirrorCamera == null) return;
-            _mirrorCamera.cullingMask = ~excludeLayers;
+            // 2026-12-10 审计修复：原来写死排除 4(Water)|5(UI)。水面若不在 4 层，倒影会把水面自己渲进去
+            // （镜中镜/黑条）。改为「排除自身所在层 ∩ 具名排除层」，不再依赖场景层级编号约定。
+            int selfLayer = gameObject.layer;
+            _mirrorCamera.cullingMask = ~(excludeLayers | (1 << selfLayer));
             _mirrorCamera.clearFlags = CameraClearFlags.SolidColor;
             _mirrorCamera.backgroundColor = new Color(0.2f, 0.4f, 0.5f, 1f);
         }

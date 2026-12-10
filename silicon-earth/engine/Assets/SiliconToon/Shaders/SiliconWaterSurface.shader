@@ -25,7 +25,7 @@ Shader "SiliconToon/WaterSurface"
         _SiSurfDepthShallow("Shallow to Mid Depth (m)", Float) = 0.08
         _SiSurfDepthDeep("Mid to Deep Depth (m)", Float) = 0.30
         _SiSurfFoamWidth("Foam Width (m)", Float) = 0.10
-        _SiSurfFoamBands("Foam Bands", Range(1,4)) = 2
+
         _SiRefractionStrength("Refraction Strength", Range(0,1)) = 0.20
         _SiRefractionScale("Refraction Scale", Float) = 0.35
         _SiSurfDetailStrength("Detail Normal Strength", Range(0,0.6)) = 0.14
@@ -35,7 +35,7 @@ Shader "SiliconToon/WaterSurface"
         _SiSurfFresnelPower("Fresnel Power", Float) = 5
         _SiSurfGlintPower("Glint Exponent", Float) = 420
         _SiSurfGlintStrength("Glint Strength", Float) = 1.5
-        _SiSurfRoughness("Roughness", Range(0.02,0.6)) = 0.16
+
         _SiSurfOpacity("Opacity", Range(0,1)) = 0.92
         _SiSurfRippleStrength("Ripple Strength", Range(0,1)) = 1
         [Toggle] _SiUseVertexMask("Use Vertex Mask (RGBA=depth/foam/wave/emissive)", Float) = 0
@@ -82,7 +82,7 @@ Shader "SiliconToon/WaterSurface"
                 float _SiSurfDepthShallow;
                 float _SiSurfDepthDeep;
                 float _SiSurfFoamWidth;
-                half  _SiSurfFoamBands;
+
                 half  _SiRefractionStrength;
                 float _SiRefractionScale;
                 half  _SiSurfDetailStrength;
@@ -92,7 +92,7 @@ Shader "SiliconToon/WaterSurface"
                 half  _SiSurfFresnelPower;
                 half  _SiSurfGlintPower;
                 half  _SiSurfGlintStrength;
-                half  _SiSurfRoughness;
+
                 half  _SiSurfOpacity;
                 half  _SiSurfRippleStrength;
                 half  _SiUseVertexMask;
@@ -109,12 +109,17 @@ Shader "SiliconToon/WaterSurface"
             float  _SW_WeatherWind;
             float  _SW_WeatherStorm;
             float4 _SiRiverFlow;   // xy=dir, z=speed, w=enabled
-            float  _SiRiverHeight;
+            float _SiRiverHeight;
+            // SiliconWaveState.ApplyToGlobal 写入的缓流（泡沫/细节法线顺流平移用；此前 shader 未声明）
+            float4 _SiWaterFlowDir;
+            float  _SiWaterFlowSpeed;
             // 2026-12-10：反射不再挂 keyword（keyword 在材质/变体剥离上反复踩坑），
             // 常驻声明，用 _SiReflectionStrength==0 关闭；调用方只需 SetGlobalTexture/Matrix/Float。
             sampler2D _SiReflectionTex;
             float _SiReflectionStrength;
             float4x4 _SiReflVP;   // 镜面相机 VP：斜切投影下必须重投影，屏幕 UV 直接采样会错位
+            float _SiUnderwaterActive;   // SiUnderwater.cs 每帧写
+            half4 _SiUnderwaterTint;
             // _SW_FogDensity / _SW_FogColor / _SW_SunDir / _SW_LightColor 在 SiliconToonCore.hlsl 内声明。
 
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -126,6 +131,7 @@ Shader "SiliconToon/WaterSurface"
                 float4 screenPos : TEXCOORD2;
                 half fogFactor : TEXCOORD3;
                 float4 vertexMask : TEXCOORD4;
+                half waveFade : TEXCOORD5;   // 1=近处满强度，0=远处只留低频（移植 SW2 的距离衰减）
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -195,6 +201,9 @@ Shader "SiliconToon/WaterSurface"
                 o.positionCS = TransformWorldToHClip(disp);
                 o.screenPos = ComputeScreenPos(o.positionCS);
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
+                // 距离衰减（SW2 Waves.hlsl 的 fadeFactor）：远处不留高频细节，避免摩尔纹与"糊成一片"。
+                float camDist = distance(_WorldSpaceCameraPos.xz, raw.xz);
+                o.waveFade = (half)saturate((90.0 - camDist) / (90.0 - 25.0));
                 return o;
             }
 
@@ -251,7 +260,7 @@ Shader "SiliconToon/WaterSurface"
                 half2 gA = SurfNoiseGrad(i.rawWS.xz * 0.35 + float2(t * 0.030, t * 0.020));
                 half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
                 // 2026-12-10 对拍：0.25 系数下大水面几乎看不到波纹（SW2 的观感主要来自这层细节法线）
-                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.9h);
+                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.9h * lerp(0.25h, 1.0h, i.waveFade));
                 detail = clamp(detail, half2(-0.45h, -0.45h), half2(0.45h, 0.45h));
                 normalWS = normalize(normalWS + half3(detail.x, 0, detail.y));
 
@@ -261,6 +270,8 @@ Shader "SiliconToon/WaterSurface"
                 // ---- 深度链路 ----
                 float sceneRaw = SampleSceneDepth(uv);
                 float sceneLinear = LinearEyeDepth(sceneRaw, _ZBufferParams);
+                // 2026-12-10 审计勘正：视图空间 -z 在透视与正交下都等于眼距（与 LinearEyeDepth 同基准），
+                // 原写法本来是对的；上一版改成 LinearEyeDepth(clip.zw) 把 depthDiff 打成 0、泡沫铺满整片水（已撤回）。
                 float surfaceLinear = max(0.01, -TransformWorldToView(i.positionWS).z);
                 half depthDiff = (half)max(0.0, sceneLinear - surfaceLinear);
                 float depthBias = lerp(1.0, lerp(0.4, 1.8, i.vertexMask.r), _SiUseVertexMask);
@@ -270,7 +281,11 @@ Shader "SiliconToon/WaterSurface"
                 half depth01 = saturate(depthDiff / max(0.02h, (half)_SiSurfDepthDeep));
 
                 // ---- 岸线泡沫：直接用米宽做连续带（原色阶化实现要 shore>0.95 才出泡沫，等于没有）----
-                half noise = SurfNoise(i.rawWS.xz * _SiSurfNoiseScale);
+                // 2026-12-10 审计修复：泡沫原来不随时间/流向动，浪在走、泡沫钉死 → 加流速平移
+                float2 foamAdvect = i.rawWS.xz * _SiSurfNoiseScale
+                                  + _SiWaterFlowDir.xy * (_SiWaterFlowSpeed * t) * 0.6
+                                  + float2(t * 0.05, -t * 0.03);
+                half noise = SurfNoise(foamAdvect);
                 half maskFoam = (half)lerp(1.0, saturate(i.vertexMask.g + 0.01) * 2.0, _SiUseVertexMask);
                 half foamWidth = max(0.01h, (half)_SiSurfFoamWidth * (1 + rain * 0.6h) * maskFoam);
                 half shore = saturate(1.0h - depthDiff / foamWidth);
@@ -280,7 +295,7 @@ Shader "SiliconToon/WaterSurface"
 
                 // ---- 折射（软衰减；正交相机禁用，LinearEyeDepth 无正交分支）----
                 half refrW = _SiRefractionStrength * (1.0h - depth01) * (1.0h - foam);
-                if (unity_OrthoParams.w < 0.5h && refrW > 0.002h)
+                if (refrW > 0.002h)
                 {
                     float2 refrUV = uv + normalWS.xz * (refrW * _SiRefractionScale);
                     float refrDepth = LinearEyeDepth(SampleSceneDepth(saturate(refrUV)), _ZBufferParams);
@@ -316,6 +331,17 @@ Shader "SiliconToon/WaterSurface"
                 half crestMask = smoothstep(0.55h, 0.95h, crest01);
                 half glint = glintCore * crestMask * _SiSurfGlintStrength;
                 col += min(lightCol, half3(1, 1, 1)) * glint;
+
+                // ---- 环境反射（2026-12-10 移植 SW2 的 Reflections.hlsl 主路径）----
+                // SW2 的水色亮度主要来自 GlossyEnvironmentReflection（天空盒/反射探针），
+                // 不是平面反射；缺少这一项时无论怎么调色都是"死蓝"。远处更接近镜面。
+                half3 reflVector = reflect(-viewDir, normalWS);
+                half envRough = lerp(0.02h, 0.35h, 1.0h - i.waveFade);
+                half3 envRefl = GlossyEnvironmentReflection(reflVector, i.positionWS, envRough, 1.0h, uv).rgb;
+                // 实测（2026-12-10 debug 输出）：环境反射有内容，问题在权重——纯 fres 在中低角度几乎为 0，
+                // 水就只剩基色（偏暗）。给一个 0.22 的下限，让斜视水面始终带天光。
+                half mirrorW = saturate(0.22h + fres * lerp(0.85h, 1.35h, 1.0h - i.waveFade));
+                col = lerp(col, envRefl, mirrorW);
 
                 // ---- 平面反射（常驻路径；无反射时全局 _SiReflectionStrength=0 → 走地平线兜底）----
                 if (_SiReflectionStrength > 0.001)
@@ -355,6 +381,10 @@ Shader "SiliconToon/WaterSurface"
                 #endif
 
                 col = MixFog(col, i.fogFactor);
+                // 2026-12-10 审计修复：水下视角水面要有色偏（原来只有 Terrain 消费 _SiUnderwater*，
+                // 从水下抬头看水面仍是天空蓝）。这里的 tint 由 SiUnderwater.cs 每帧写全局。
+                half uw = saturate(_SiUnderwaterActive);
+                col = lerp(col, lerp(col, _SiUnderwaterTint.rgb, 0.55h), uw);
                 half alpha = lerp(_SiSurfOpacity, 1, saturate(foam + whitecap));
                 return half4(col, alpha);
             }

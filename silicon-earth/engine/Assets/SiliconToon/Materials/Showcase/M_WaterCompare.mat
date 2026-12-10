@@ -45,9 +45,9 @@ Material:
     - _SiUseVertexMask: 0
     - _SiWhitecapStrength: 0.25
     m_Colors:
-    - _SiSurfDeep: {r: 0.03, g: 0.16, b: 0.38, a: 1}
+    - _SiSurfDeep: {r: 0.1, g: 0.32, b: 0.52, a: 1}
     - _SiSurfFoam: {r: 0.95, g: 0.98, b: 1, a: 1}
     - _SiSurfHorizon: {r: 0.6, g: 0.78, b: 0.92, a: 1}
-    - _SiSurfMid: {r: 0.1, g: 0.42, b: 0.62, a: 1}
-    - _SiSurfShallow: {r: 0.3, g: 0.72, b: 0.78, a: 1}
+    - _SiSurfMid: {r: 0.16, g: 0.46, b: 0.62, a: 1}
+    - _SiSurfShallow: {r: 0.38, g: 0.74, b: 0.78, a: 1}
   m_BuildTextureStacks: []

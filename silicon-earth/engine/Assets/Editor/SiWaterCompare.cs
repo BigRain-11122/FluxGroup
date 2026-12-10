@@ -102,9 +102,10 @@ public static class SiWaterCompare
         if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, MAT); }
         m.shader = sh;
         // 对拍配色：参考图是「热带饱和海蓝」，所以这里按参考取色，而不是沿用湖景的灰绿。
-        m.SetColor("_SiSurfShallow", new Color(0.30f, 0.72f, 0.78f, 1f));
-        m.SetColor("_SiSurfMid", new Color(0.10f, 0.42f, 0.62f, 1f));
-        m.SetColor("_SiSurfDeep", new Color(0.03f, 0.16f, 0.38f, 1f));
+        // 对齐 SW2 参考图的亮度：深水不是近黑，而是中亮蓝（原 0.03/0.16/0.38 在实拍里偏黑）
+        m.SetColor("_SiSurfShallow", new Color(0.38f, 0.74f, 0.78f, 1f));
+        m.SetColor("_SiSurfMid", new Color(0.16f, 0.46f, 0.62f, 1f));
+        m.SetColor("_SiSurfDeep", new Color(0.10f, 0.32f, 0.52f, 1f));
         m.SetColor("_SiSurfHorizon", new Color(0.60f, 0.78f, 0.92f, 1f));
         m.SetColor("_SiSurfFoam", new Color(0.95f, 0.98f, 1f, 1f));
         m.SetFloat("_SiSurfDepthShallow", 0.25f);
