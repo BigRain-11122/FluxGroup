@@ -16,7 +16,7 @@
 
 ### 顶层白名单（2026-12-09 校订，pre-commit 只告警不拦）
 
-**目录（17，2026-12-09 实测）**：`cph4`（中枢：治理/调度/正典）、`docs`（令台账/决策，知识库在 `subsidiaries/cph4/docs/AI-KB`）、`Tools`（共享脚本与门禁，含 hooks/）、`skills`（技能库）、`agents`（智能体库）、`silicon-earth`（**线1 硅基宇宙**：`engine/` 团结 URP 工程 + `world/` UGC 内容侧）、`media`（媒体产物，主体 gitignored）、`cangku`（自媒体仓管+雷达；仅 README/RADAR/INDEX/RADAR-LOG 跟踪）、`quant`（BigMoney 金融线，独立 git）、`compute`/`domain`/`life`/`gaming`（各线子仓壳，主仓不跟踪其内容）、`_attic`/`_data`/`build`（仓内本地，不入库）、`.codely-cli`（AI 状态）
+**目录（2，2026-12-09 CEO 令：根下只两条线，一层层再细分）**：`silicon-earth`（线 A 硅基世界：`engine/` 团结 URP 工程、`world/` UGC、`life/` 居民、`CONTRACTS/`、`modules/`）、`subsidiaries`（线 B 子公司：`cph4/` 实验室〔含 tools/ docs/ skills/ agents/〕、`quant/`、`media/`〔含 cangku/〕、`gaming/`、`compute/`、`domain/`）。隐藏项 `.codely-cli/` 为 AI 状态（CLI 必需，不入白名单判定）。
 
 > 2026-12-09 校订：上一版（12-05）写「收口为两条线、silicon-earth 已删除」——**与 CEO 2026-12-08 令相反**（切 3D 管线·URP·团结最新引擎，`silicon-earth/engine` 为现役工程）。本节按 `git ls-files` 实测恢复，并登记 `world` `skills` `agents` 三个此前无主的顶层目录。
 > 仓内但不入库（B 区）：`_attic` `_data` `build` `media` 大件 `silicon-earth/engine/.codely-cli`（UnityInsight 索引单件曾 5.5GB）。

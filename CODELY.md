@@ -22,8 +22,9 @@
 
 ### 二、仓库事实（2026-12-09 实测）
 
-- 顶层 **11 目录 + 9 根文件**；不入库：`_attic` `_data` `build` `media` 大件 `.codely` `silicon-earth/engine/.codely-cli`
-- 独立 git 子仓 5：`subsidiaries/compute/BigCompute` `subsidiaries/domain/BigDomain` `silicon-earth/life/BigLife` `subsidiaries/quant/bigmoney` `subsidiaries/gaming/.../GimmeAll`
+- 顶层 **只有 2 个目录**（CEO 2026-12-09 令）：`silicon-earth/`（线 A 硅基世界）、`subsidiaries/`（线 B 子公司）+ 9 个根文件；隐藏 `.codely-cli/` 是 AI 状态
+- 仓内本地面已移出仓：`D:\FluxGroup-store\local\{_attic,_data,build}`；`media/` 大件与 `silicon-earth/engine/.codely-cli` 仍仓内本地
+- 独立 git 子仓 5：`subsidiaries/compute/BigCompute` `subsidiaries/domain/BigDomain` `silicon-earth/life/BigLife` `subsidiaries/quant/bigmoney` `subsidiaries/gaming/work/GimmeAll`（远端 `BigGame`）
 - 子公司目录统一五槽位：`docs / work / out / tools / state`（`subsidiaries/cph4/fleet/SUBSIDIARY-DIRS-v1.md`；机检 `subsidiaries/cph4/tools/fleet/subsidiary_dirs.py`）
 - 文档里的「已删除/已完成」必须能被 `git ls-files` 或磁盘复算，否则视为幻觉
 

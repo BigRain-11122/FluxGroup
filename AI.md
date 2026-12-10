@@ -34,6 +34,7 @@
 | `subsidiaries/media/` | 媒体素材与模型（不进 git） | 自媒体 |
 | `subsidiaries/media/cangku/` | 自媒体仓管 + 仓库雷达（索引随 git；克隆体/inbox/logs 忽略） | 自媒体 |
 | `subsidiaries/quant/` | BigMoney 量化仓 | 金融 |
+| `silicon-earth/` | 线 A 硅基世界（engine / world / life / CONTRACTS / modules） | 线 A |
 | `.codely-cli/` | AI 工具状态（会话/记忆） | L0 |
 
 根文件：`AI.md` `CODELY.md` `NOW.md` `README.md` `REPO-MAP.md` `RULES.md` `BRAND.md`。
