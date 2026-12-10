@@ -18,7 +18,7 @@ public static class CharacterProbe
 
     static bool Do()
     {
-        string root = "Assets/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters";
+        string root = "Assets/_External/Reference/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters";
         Debug.Log("[Probe] === PREFABS ===");
         foreach (var f in Directory.GetFiles(root, "*.prefab", SearchOption.AllDirectories))
         {

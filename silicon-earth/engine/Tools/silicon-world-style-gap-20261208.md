@@ -15,7 +15,7 @@
 2. `Assets/SiliconWeather/Runtime/`：SiliconClock（24h）+ SiliconWeatherStateMachine（Clear/Cloudy/Rain/Snow/Fog/Storm 六态权重）+ 写 `_SW_*` 全局。
 3. `Assets/Settings/VoxelForgeRenderer.asset`：已注册 `SiToonOutline` Render Objects Feature（唯一一个 feature）。
 4. `Assets/Settings/VoxelForgeURP.asset`：HDR=on、MSAA=4x、RenderScale=1、Additional Lights=8/物件、ShadowDistance=50m。
-5. `Assets/ThirdParty/`：POLYGON 48 套、MK Toon、COZY Weather 3、Layer Lab GUI 6 套。
+5. `Assets/_External/Vendor/ThirdParty/`：POLYGON 48 套、MK Toon、COZY Weather 3、Layer Lab GUI 6 套。
 6. `Assets/SiliconToon/Showcase/`：四时段对照截图（silicontoon_* / polygon_*）。
 7. 材质迁移器 `Assets/Editor/SiToonMaterialMigrator.cs`：DRY-RUN 实测 materials=2545 / urpLit=2021 / changed=0。
 
@@ -23,7 +23,7 @@
 
 | 说法 | 工程内实际 | 证据 |
 |---|---|---|
-| 水体 | 只有 POLYGON 静态水材质 + `07_cyan_water` PBR 贴图；**无波浪/泡沫/折射/岸线/涟漪/浮力**；Tidework 未导入 | `glob **/*Tidework*` 零文件；`Assets/ThirdParty/POLYGON/**/Water*.mat` |
+| 水体 | 只有 POLYGON 静态水材质 + `07_cyan_water` PBR 贴图；**无波浪/泡沫/折射/岸线/涟漪/浮力**；Tidework 未导入 | `glob **/*Tidework*` 零文件；`Assets/_External/Vendor/ThirdParty/POLYGON/**/Water*.mat` |
 | 天气 | SiliconWeather 只写 `_SW_*` 全局变量，**不产生任何可见天气**；场景里零 COZY 引用 | `SiliconWeatherSystem.cs`；`search Cozy in Assets/Scenes` 零命中 |
 | 四季 | **不存在**：天气代码零 season/spring/autumn 关键词；COZY 的 Snow and Seasons 只是 demo | `search season in Assets/SiliconWeather` 零命中 |
 

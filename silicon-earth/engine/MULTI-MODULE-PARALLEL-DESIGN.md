@@ -28,7 +28,7 @@
 - 合并：Unity 场景/prefab 用团结 YAML 合并器(merge=union 兜底)；Python/数据按文件级冲突，解不了退回分支不污染基线。
 
 ## 六 隔离与红线
-- 参考/商业资产（POLYGON/MK/SW2/COZY）不入干净 git：置 Assets/_Reference、Assets/_Archive 并 .gitignore。
+- 参考/商业资产（POLYGON/MK/SW2/COZY）不入干净 git：置 Assets/_External/Reference/_Reference、Assets/_Archive 并 .gitignore。
 - 大文件：>20MB 单件不入库(管线产物+manifest)；>95MB 绝对禁入；LFS 需 CEO 批。
 - 生成物不入库：Library/Temp/Logs/obj/Build/.codely-cli/__pycache__/*.pyc/*.log。
 - 自研代码(Assets/SiliconToon、Assets/SiliconWeather、SiliconEarth/modules)必须入库保护。

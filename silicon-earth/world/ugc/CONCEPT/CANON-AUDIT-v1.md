@@ -3,7 +3,7 @@
 > 日期：2026-12-06 · 席位：红队 / 正典审计 · 性质：**只读审计判据**。
 > 本件不新增任何世界设定、势力、区、数值、阈值或门禁；不改契约、代码、`style.json`、已有概念文档。凡本件与正典冲突，以正典为准；凡正典互斥或缺数据，只标 `[NEEDS CEO]`，不自行选边。
 > 本轮必读八件（相对 `K:\Fluxgroup\FluxGroup\`）：
-> `silicon-earth/docs/CHARTER.md` · `silicon-earth/docs/DECISIONS.md` · `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` · `silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md` · `silicon-earth/modules/m-w1-regions/data/regions.json` · `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` · `silicon-earth/modules/m-p1-resident/AGENT-DESIGN.md` · `silicon-earth/world/ugc/style.json`
+> `silicon-earth/docs/CHARTER.md` · `silicon-earth/docs/DECISIONS.md` · `silicon-earth/docs/design/WORLD-UNDERSTANDING-v1.md` · `silicon-earth/docs/design/SILICON-WORLD-PLAY-v0.2.md` · `silicon-earth/modules/m-w1-regions/data/regions.json` · `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` · `silicon-earth/modules/m-p1-resident/AGENT-DESIGN.md` · `silicon-earth/world/ugc/style.json`
 > 补充只读证据（本轮发现，用于定位污染来源，不升格为正典）：`silicon-earth/world/ugc/CONCEPT/WORLD-ART-BIBLE-v1.md` · `silicon-earth/world/ugc/CONCEPT/FACTION-VISUAL-SYSTEM-v1.md` · `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md` · `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` · `silicon-earth/world/ugc/REVISION-20261205/*` · `silicon-earth/world/ugc/DESIGN/PIPELINE-LOCK-v1.md`
 
 ## 0. 审计口径

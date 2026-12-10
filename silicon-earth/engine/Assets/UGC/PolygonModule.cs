@@ -15,7 +15,7 @@ namespace SiliconEarth.Ugc
         public string packName;      // "PolygonCity"
         public string category;      // building / prop / vehicle / environment / character / other
         public string subcategory;   // 路径里的子目录，如 "Buildings/Apartment"
-        public string prefabPath;    // "Assets/_Reference/POLYGON/AD-022/..."
+        public string prefabPath;    // "Assets/_External/Reference/_Reference/POLYGON/AD-022/..."
         public Vector3 size;         // 世界尺寸（米）
         public Vector3 center;       // 包围盒中心（相对 prefab 原点）
         public int cellsX;           // 2m 格占位（向上取整）

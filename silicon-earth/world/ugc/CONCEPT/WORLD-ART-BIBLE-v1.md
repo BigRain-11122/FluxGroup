@@ -344,6 +344,6 @@
 
 ## 14. 正典索引（本件全部事实来源）
 
-`silicon-earth/docs/CHARTER.md` · `silicon-earth/docs/DECISIONS.md` · `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` · `silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md` · `silicon-earth/CONTRACTS/art-world-v1.json` · `silicon-earth/modules/m-w1-regions/data/regions.json` · `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` · `silicon-earth/world/ugc/style.json` · `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` · `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md` · `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`
+`silicon-earth/docs/CHARTER.md` · `silicon-earth/docs/DECISIONS.md` · `silicon-earth/docs/design/WORLD-UNDERSTANDING-v1.md` · `silicon-earth/docs/design/SILICON-WORLD-PLAY-v0.2.md` · `silicon-earth/CONTRACTS/art-world-v1.json` · `silicon-earth/modules/m-w1-regions/data/regions.json` · `silicon-earth/modules/m-p1-resident/src/census/assign_powers.py` · `silicon-earth/world/ugc/style.json` · `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` · `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md` · `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`
 
 > 本件不新增世界事实、不新增门禁、不修改任何其他文件。所有 `[INFERRED]` 项是出图指导，不是正典；所有 `[NEEDS CEO]` 项保持待裁决状态。

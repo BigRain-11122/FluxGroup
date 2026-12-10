@@ -9,7 +9,7 @@
 1. **不参考、不迁移旧 `Assets\VoxelForge\Shaders\VoxelLit.shader`**：实测该文件存在，但 2217 个 `.mat` 中 0 个引用它；本规格不复用其任何结构或命名。
 2. **一切"最新管线特性"以本机 URP 14.2.0-t1 源码为准**，每条带行号；不按 Unity 官方新版文档凭记忆列 API。
 3. MK Toon 只作**参数语义/结构参考**，不复制其 HLSL；6 个 `.cs.bak` inspector 已禁用，`MK.Toon.*` 枚举定义不可依赖（源码内只剩 `[Enum(MK.Toon.Light)]` 等声明，见 `MK\Standard\StandardSimple.shader:44`）。
-4. **测试素材固定用 `Assets\ThirdParty\POLYGON`（实测 48 套：AD-001…AD-048）**，不新造测试资产。
+4. **测试素材固定用 `Assets\_External\Vendor\ThirdParty\POLYGON`（实测 48 套：AD-001…AD-048）**，不新造测试资产。
 5. 实测迁移基线：`.mat` 共 **2217**（与口述 2453 不符，以磁盘为准），其中 URP/Lit **924**、MK Toon **0**；`Assets\Settings\VoxelForgeURP.asset`：MSAA=4(L28)、HDR+FP16(L26-27)、主光 2048 阴影(L47-48)、4 级级联(L92)、软阴影质量 2(L103)、SRP Batcher=1(L106)、LUT 64(L118)、每物体附加光 8(L50)。
 6. 美术基准取自 `Assets\ART-DIRECTION.md`：固定正交俯视、12m 装配块/48m 域、无硬烘焙日光、发光独立、大轮廓优先、材质分区与接缝可见性为退件条件。
 
@@ -130,4 +130,4 @@ include 使用本机存在的 `CORE/ShaderLibrary/Core.hlsl`、`URP/ShaderLibrar
 
 **场景/材质抽查**：打开 `Assets\Scenes\FirstStreet.unity`、`StylizedTerrainShowcase.unity`，枚举 Renderer 统计 `sharedMaterial.shader.name`，断言 5 支目标 shader 均出现、无 `Hidden/InternalErrorShader`；抽样 30 个已迁移材质逐属性比对快照；Frame Debugger 检查 SRP Batcher 命中率、描边 Feature 只绘制一次、4 级联软阴影生效。
 
-**POLYGON 测试方案（48 套）**：从 `Assets\ThirdParty\POLYGON` 选 AD-001（末日街景）、AD-006（科幻）、AD-015（自然）等，搭一块 12m×12m 混合块，固定同一正交机位做：白天/夜间两档、地表/建筑/角色各两种配色、12m 块相邻拼接；验收看接缝不跳、轮廓可读、发光不吞边、同材质同光照响应一致（对齐 ART-DIRECTION 验收条款）。再跑 `voxel_silhouette_iou.py` 比对轮廓 IoU，作为退件负控。
+**POLYGON 测试方案（48 套）**：从 `Assets\_External\Vendor\ThirdParty\POLYGON` 选 AD-001（末日街景）、AD-006（科幻）、AD-015（自然）等，搭一块 12m×12m 混合块，固定同一正交机位做：白天/夜间两档、地表/建筑/角色各两种配色、12m 块相邻拼接；验收看接缝不跳、轮廓可读、发光不吞边、同材质同光照响应一致（对齐 ART-DIRECTION 验收条款）。再跑 `voxel_silhouette_iou.py` 比对轮廓 IoU，作为退件负控。

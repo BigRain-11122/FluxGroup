@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""按 subsidiaries/cph4/tools/asset_import_list.tsv 把 unitypackage 解包重建到 Assets/ThirdParty。
+"""按 subsidiaries/cph4/tools/asset_import_list.tsv 把 unitypackage 解包重建到 Assets/_External/Vendor/ThirdParty。
 幂等：目标已存在且非空则跳过（除非 --force）。支持分片并行。
 用法: python unpack_all.py [--start N] [--end N] [--shard K] [--of M] [--force]
   --shard K --of M : 只处理 idx % M == K 的行（多进程并行）
@@ -37,7 +37,7 @@ def main():
         if idx < start or idx >= end: continue
         if idx % of != shard: continue
         rid, category, name, pkg = c[0], c[1], c[2], c[3]
-        prefix = 'Assets/ThirdParty/' + category + '/' + rid
+        prefix = 'Assets/_External/Vendor/ThirdParty/' + category + '/' + rid
         target = os.path.join(ROOT, prefix.replace('/', os.sep))
         if os.path.isdir(target) and any(os.scandir(target)) and not force:
             skipped += 1

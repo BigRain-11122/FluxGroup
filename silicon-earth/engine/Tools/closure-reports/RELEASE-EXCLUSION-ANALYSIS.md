@@ -17,7 +17,7 @@
 | `Assets/Art/PolygonToon` | 236 | 190 | 12 分钟前 |
 | `Assets/_Archive/PolygonToon-proto-20261209` | 41 | 20 | 116 分钟前 |
 | `Assets/Scenes/UgcStreetProof.unity` | 20 | 1 | 36 分钟前 |
-| `Assets/_Reference/MK-Toon` | 15 | 15 | 660 分钟前 |
+| `Assets/_External/Reference/_Reference/MK-Toon` | 15 | 15 | 660 分钟前 |
 | `Assets/Art/CharacterPipeline` | 8 | 3 | 33 分钟前 |
 
 - 外部会话实证：Tuanjie.exe PID 6532 正在跑 `CharacterFinal.Run`（`_char_retry_4.log`），

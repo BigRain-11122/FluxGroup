@@ -102,11 +102,11 @@ def commit(rid, title):
 
 # 2026-12-04 复盘：循环停摆的头号原因=循环自己产出的文件把工作区弄脏（监督器补的 ROADMAP 行、各日报），
 # 下一轮 dirty() 判"有别人的在制件"拒动 → 没人恢复。这些文件是循环自己的，先自己收拾再开工。
-HOUSEKEEPING = ["silicon-earth/docs/ROADMAP.md", "silicon-earth/docs/HANDOFF.md", "silicon-earth/REPORTS/AGENT-EVAL.json",
-                "silicon-earth/REPORTS/OPPORTUNITIES.json", "silicon-earth/REPORTS/CREATIVE-OPPORTUNITIES.json",
-                "silicon-earth/REPORTS/INTAKE.json", "silicon-earth/REPORTS/ENGINE-INTEGRATION.md",
-                "silicon-earth/REPORTS/NEXT-FOR-SESSION.md", "silicon-earth/REPORTS/COGNITION-DRIFT.json",
-                "silicon-earth/REPORTS/CHRONICLE-WEEKLY.md", "silicon-earth/REPORTS/AGENT-EVAL.json"]
+HOUSEKEEPING = ["silicon-earth/docs/ROADMAP.md", "silicon-earth/docs/HANDOFF.md", "silicon-earth/docs/reports/AGENT-EVAL.json",
+                "silicon-earth/docs/reports/OPPORTUNITIES.json", "silicon-earth/docs/reports/CREATIVE-OPPORTUNITIES.json",
+                "silicon-earth/docs/reports/INTAKE.json", "silicon-earth/docs/reports/ENGINE-INTEGRATION.md",
+                "silicon-earth/docs/reports/NEXT-FOR-SESSION.md", "silicon-earth/docs/reports/COGNITION-DRIFT.json",
+                "silicon-earth/docs/reports/CHRONICLE-WEEKLY.md", "silicon-earth/docs/reports/AGENT-EVAL.json"]
 
 
 def housekeeping():

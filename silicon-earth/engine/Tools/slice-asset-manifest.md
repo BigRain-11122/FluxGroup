@@ -11,7 +11,7 @@
 
 > 2026-12-08。对应 `Assets/Editor/SiToonPlaySlices.cs`。
 > 设计源：`SiliconEarth/DESIGN/POLYGON-FACTIONS-PLAY-v1.md` §四；分级源：`Assets/SiliconToon/ARCHITECTURE.md` §2。
-> 所有 prefab 路径已在 `Assets/_Reference/POLYGON/` 下用 glob + Test-Path 逐一核实存在。
+> 所有 prefab 路径已在 `Assets/_External/Reference/_Reference/POLYGON/` 下用 glob + Test-Path 逐一核实存在。
 
 ## 运行方式（单次 batchmode 出三张）
 

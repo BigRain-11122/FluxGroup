@@ -30,7 +30,7 @@ ENGINE = Path(r'D:\FluxGroup\silicon-earth\engine')
 FORBIDDEN_TRACKED = [
     re.compile(r'Assets/SiliconToon/Showcase/Polygon/', re.I),
     re.compile(r'Assets/SiliconToon/Showcase/Slices/', re.I),
-    re.compile(r'Assets/_Reference/', re.I),
+    re.compile(r'Assets/_External/Reference/_Reference/', re.I),
     re.compile(r'Assets/_Archive/', re.I),
     re.compile(r'[.]PROTO[.]png$', re.I),
 ]
@@ -142,7 +142,7 @@ def self_test():
     """负控：把违规样本喂给三个检测器，必须全部判红；干净样本必须放行。"""
     print('SELFTEST: 违规样本必须判红，干净样本必须放行')
     bad_tracked = ['Assets/SiliconToon/Showcase/Polygon/polygon_night.png',
-                   'Assets/_Reference/POLYGON/AD-001/x.prefab']
+                   'Assets/_External/Reference/_Reference/POLYGON/AD-001/x.prefab']
     good_tracked = ['Assets/SiliconToon/Shader/Ground.shader',
                     'THIRD-PARTY-NOTICES.md']
     g1 = check_g1(bad_tracked)

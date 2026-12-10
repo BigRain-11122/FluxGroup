@@ -24,7 +24,7 @@ if($gg -ne 0){ $bad=$true }
 
 | 闸 | 判据 |
 |---|---|
-| G1_AD_ON_DISK | AD-001…AD-048 共 48 个目录都在 `Assets/_Reference/POLYGON`，且每个目录至少有一个非 `.meta` 文件（防空壳）。 |
+| G1_AD_ON_DISK | AD-001…AD-048 共 48 个目录都在 `Assets/_External/Reference/_Reference/POLYGON`，且每个目录至少有一个非 `.meta` 文件（防空壳）。 |
 | G2_AD_MAPPING | 设计稿 `## 二` 章节内，48 个 AD 号逐一出现，且所在行归属九势力之一或「通用/事件资产」池；未点名即 FAIL。 |
 | G3_SLICES_DESIGN | 设计稿 `## 四` 的切片 A/B/C 各有 ≥1 个已知 AD 号，且该目录真实存在。 |
 | G4_SPEC_JSON | `DESIGN/spec/gameplay-systems-spec-v1.json` 可被 `json.load`；文件不存在则 SKIP 并标注，不判绿。 |

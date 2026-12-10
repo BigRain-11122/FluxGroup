@@ -14,9 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "Assets"
 EXCLUDED = [
-    "Assets/_Reference/POLYGON",
-    "Assets/ThirdParty/Shader/MISC-060",
-    "Assets/ThirdParty/GUI",
+    "Assets/_External/Reference/_Reference/POLYGON",
+    "Assets/_External/Vendor/ThirdParty/Shader/MISC-060",
+    "Assets/_External/Vendor/ThirdParty/GUI",
 ]
 GUID_RE = re.compile(r"\b[0-9a-fA-F]{32}\b")
 # 可能含 GUID 引用的文本类扩展名（序列化资产 / 代码 / 配置）

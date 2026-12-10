@@ -14,7 +14,7 @@ namespace SiliconEarth.EditorTools
     // Shared data + placement helpers. Used by SiFullDistrictShot (the renderer).
     public static class SiFullDistrictBuilder
     {
-        public const string P = "Assets/_Reference/POLYGON/";
+        public const string P = "Assets/_External/Reference/_Reference/POLYGON/";
 
         // A placement record: prefab path, world pos, yaw, scale, shader family key.
         public struct Item

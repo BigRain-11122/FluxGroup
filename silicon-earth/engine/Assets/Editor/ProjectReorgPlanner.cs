@@ -1,6 +1,6 @@
 #if UNITY_EDITOR
 // 硅基世界原创编辑器工具，2026-12-08。工程重组规划器：默认 DRY-RUN 只盘点不移动，显式 Apply 才用
-// AssetDatabase.MoveAsset（保 GUID）把参考资产移入 Assets/_Reference、体素遗留移入 Assets/_Archive。
+// AssetDatabase.MoveAsset（保 GUID）把参考资产移入 Assets/_External/Reference/_Reference、体素遗留移入 Assets/_Archive。
 // 目标目录 _Reference / _Archive 应加入 .gitignore，使干净 git 不含商业资产/遗留。
 using System;
 using System.IO;
@@ -12,10 +12,10 @@ public static class ProjectReorgPlanner
     const string TAG = "SI-REORG";
     // src(Assets 相对) -> dst(Assets 相对) / label
     static readonly (string src, string dst, string label)[] Groups = new (string,string,string)[] {
-        ("Assets/MK",                "Assets/_Reference/MK-Toon",       "MK Toon(商业)"),
-        ("Assets/StylizedWater2",    "Assets/_Reference/StylizedWater2", "StylizedWater2(商业)"),
-        ("Assets/ThirdParty/POLYGON","Assets/_Reference/POLYGON",       "POLYGON(商业)"),
-        ("Assets/ThirdParty/VFX/MISC-049","Assets/_Reference/COZY",     "COZY 天气(商业)"),
+        ("Assets/MK",                "Assets/_External/Reference/_Reference/MK-Toon",       "MK Toon(商业)"),
+        ("Assets/StylizedWater2",    "Assets/_External/Reference/_Reference/StylizedWater2", "StylizedWater2(商业)"),
+        ("Assets/_External/Vendor/ThirdParty/POLYGON","Assets/_External/Reference/_Reference/POLYGON",       "POLYGON(商业)"),
+        ("Assets/_External/Vendor/ThirdParty/VFX/MISC-049","Assets/_External/Reference/_Reference/COZY",     "COZY 天气(商业)"),
         ("Assets/VoxelForge",        "Assets/_Archive/VoxelForge",      "体素线(已停)"),
     };
     public static void Run()   { Exec(false); }
@@ -27,7 +27,7 @@ public static class ProjectReorgPlanner
         string proj = Directory.GetCurrentDirectory();
         if (apply)
         {
-            if (!AssetDatabase.IsValidFolder("Assets/_Reference")) AssetDatabase.CreateFolder("Assets", "_Reference");
+            if (!AssetDatabase.IsValidFolder("Assets/_External/Reference/_Reference")) AssetDatabase.CreateFolder("Assets", "_Reference");
             if (!AssetDatabase.IsValidFolder("Assets/_Archive")) AssetDatabase.CreateFolder("Assets", "_Archive");
         }
         var sb = new StringBuilder();

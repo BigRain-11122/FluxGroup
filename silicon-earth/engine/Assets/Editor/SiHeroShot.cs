@@ -17,7 +17,7 @@ namespace SiliconEarth.EditorTools
         private const string TAG = "SI-HERO";
         private const string OUT = "subsidiaries/cph4/tools/closure-reports/hero-shots";
         private const int W = 1280, H = 720;
-        private const string P = "Assets/_Reference/POLYGON/";
+        private const string P = "Assets/_External/Reference/_Reference/POLYGON/";
         private const string SH_GROUND = "SiliconToon/Ground";
         private const string SH_BUILDING = "SiliconToon/Building";
         private const string SH_CHAR = "SiliconToon/Character";

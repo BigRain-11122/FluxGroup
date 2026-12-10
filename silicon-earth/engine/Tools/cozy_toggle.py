@@ -10,7 +10,7 @@
 import os
 import sys
 
-COZY = r'D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\VFX\MISC-049\Packages\com.distantlands.cozy.core'
+COZY = r'D:\FluxGroup\silicon-earth\engine\Assets\_External\Vendor\ThirdParty\VFX\MISC-049\Packages\com.distantlands.cozy.core'
 
 
 def counts():

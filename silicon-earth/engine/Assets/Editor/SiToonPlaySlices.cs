@@ -37,7 +37,7 @@ public static class SiToonPlaySlices
         public string[] Water;
     }
 
-    // 所有路径均已用 glob / Test-Path 在 Assets/_Reference/POLYGON 下逐一核实。
+    // 所有路径均已用 glob / Test-Path 在 Assets/_External/Reference/_Reference/POLYGON 下逐一核实。
     // 三个切片共用同一世界原点，靠 root.SetActive 互斥显隐，避免镜头取景跨越百米。
     static readonly SliceDef[] SLICES = new SliceDef[]
     {
@@ -45,24 +45,24 @@ public static class SiToonPlaySlices
         new SliceDef {
             Id = "A", Name = "首街维修店", Hour = 12f,
             Ground = new string[] {
-                "Assets/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Generic/SM_Generic_Ground_01.prefab",
-                "Assets/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Environments/SM_Env_Sidewalk_Straight_02.prefab",
-                "Assets/_Reference/POLYGON/AD-021/PolygonTown/Prefabs/Generic/SM_Generic_Ground_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Generic/SM_Generic_Ground_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Environments/SM_Env_Sidewalk_Straight_02.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-021/PolygonTown/Prefabs/Generic/SM_Generic_Ground_01.prefab"
             },
             Building = new string[] {
-                "Assets/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Buildings/SM_Bld_House_Wall_Door_01.prefab",
-                "Assets/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Buildings/SM_Bld_Shop_05.prefab",
-                "Assets/_Reference/POLYGON/AD-021/PolygonTown/Prefabs/Buildings/SM_Bld_House_ExteriorWall_GarageDoor_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Buildings/SM_Bld_House_Wall_Door_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Buildings/SM_Bld_Shop_05.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-021/PolygonTown/Prefabs/Buildings/SM_Bld_House_ExteriorWall_GarageDoor_01.prefab"
             },
             Prop = new string[] {
-                "Assets/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Props/SM_Prop_Trestle_Table_01.prefab",
-                "Assets/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Props/SM_Prop_Crate_01.prefab",
-                "Assets/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Props/SM_Prop_Roadblock_01.prefab",
-                "Assets/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Props/SM_Prop_Cone_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Props/SM_Prop_Trestle_Table_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Props/SM_Prop_Crate_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Props/SM_Prop_Roadblock_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Props/SM_Prop_Cone_01.prefab"
             },
             Character = new string[] {
-                "Assets/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Characters/SM_Chr_Builder_Singlet_01.prefab",
-                "Assets/_Reference/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Roadworker_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-027/PolygonConstruction/Prefabs/Characters/SM_Chr_Builder_Singlet_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Roadworker_01.prefab"
             },
             Water = null
         },
@@ -70,49 +70,49 @@ public static class SiToonPlaySlices
         new SliceDef {
             Id = "B", Name = "能量方断供日", Hour = 18f,
             Ground = new string[] {
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Generic/SM_Generic_Ground_01.prefab",
-                "Assets/_Reference/POLYGON/AD-019/PolygonWarMap/Prefabs/Environment/SM_Env_Trench_Deep_Straight_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Generic/SM_Generic_Ground_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-019/PolygonWarMap/Prefabs/Environment/SM_Env_Trench_Deep_Straight_01.prefab"
             },
             Building = new string[] {
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Buildings/SM_Bld_WaterTank_01.prefab",
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Buildings/SM_Bld_AutoRepair_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Buildings/SM_Bld_WaterTank_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Buildings/SM_Bld_AutoRepair_01.prefab"
             },
             Prop = new string[] {
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Props/SM_Prop_Generator_01.prefab",
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Props/SM_Prop_Transformer_01.prefab",
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Props/SM_Prop_Powerpole_Broken_01.prefab",
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Environment/SM_Env_StormCanal_Pipe_01.prefab",
-                "Assets/_Reference/POLYGON/AD-047/PolygonSnow/Prefabs/Props/SM_Prop_SnowMaker_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Props/SM_Prop_Generator_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Props/SM_Prop_Transformer_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Props/SM_Prop_Powerpole_Broken_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Environment/SM_Env_StormCanal_Pipe_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-047/PolygonSnow/Prefabs/Props/SM_Prop_SnowMaker_01.prefab"
             },
             Character = new string[] {
-                "Assets/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Characters/SM_Chr_Hazmat_Male_01.prefab",
-                "Assets/_Reference/POLYGON/AD-047/PolygonSnow/Prefabs/Characters/Character_Snowboarder_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-001/PolygonApocalypse/Prefabs/Characters/SM_Chr_Hazmat_Male_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-047/PolygonSnow/Prefabs/Characters/Character_Snowboarder_01.prefab"
             },
             Water = new string[] {
-                "Assets/_Reference/POLYGON/AD-019/PolygonWarMap/Prefabs/Environment/SM_Env_Crater_Water_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-019/PolygonWarMap/Prefabs/Environment/SM_Env_Crater_Water_01.prefab"
             }
         },
         // 切片 C · 边境记忆黑市（帮派棚屋 + 浪人暗巷 + 人格交易摊，午夜霓虹时刻）
         new SliceDef {
             Id = "C", Name = "边境记忆黑市", Hour = 0f,
             Ground = new string[] {
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Generic/SM_Generic_Ground_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Generic/SM_Generic_Ground_01.prefab"
             },
             Building = new string[] {
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Buildings/SM_Bld_Exterior_Shade_01.prefab",
-                "Assets/_Reference/POLYGON/AD-038/PolygonSamurai/Prefabs/Buildings/SM_Bld_House_Base_01.prefab",
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Buildings/SM_Bld_Fence_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Buildings/SM_Bld_Exterior_Shade_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-038/PolygonSamurai/Prefabs/Buildings/SM_Bld_House_Base_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Buildings/SM_Bld_Fence_01.prefab"
             },
             Prop = new string[] {
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Container_01.prefab",
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Table_Metal_Preset_01.prefab",
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Billboard_Sign_01.prefab",
-                "Assets/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Light_Wall_01.prefab",
-                "Assets/_Reference/POLYGON/AD-038/PolygonSamurai/Prefabs/Props/SM_Prop_Bell_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Container_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Table_Metal_Preset_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Billboard_Sign_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-029/PolygonGangWarfare/Prefabs/Props/SM_Prop_Light_Wall_01.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-038/PolygonSamurai/Prefabs/Props/SM_Prop_Bell_01.prefab"
             },
             Character = new string[] {
-                "Assets/_Reference/POLYGON/AD-038/PolygonSamurai/Prefabs/Characters/Character_Ninja_Black.prefab",
-                "Assets/_Reference/POLYGON/AD-036/PolygonFantasyCharacters/Prefabs/Character_Female_Gypsy_01.prefab"
+                "Assets/_External/Reference/_Reference/POLYGON/AD-038/PolygonSamurai/Prefabs/Characters/Character_Ninja_Black.prefab",
+                "Assets/_External/Reference/_Reference/POLYGON/AD-036/PolygonFantasyCharacters/Prefabs/Character_Female_Gypsy_01.prefab"
             },
             Water = null
         }

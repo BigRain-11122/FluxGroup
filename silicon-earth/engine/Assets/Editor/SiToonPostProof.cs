@@ -26,17 +26,17 @@ public static class SiToonPostProof
     const string OUT = "Assets/SiliconToon/Showcase/Post";
 
     static readonly string[] GROUND = {
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab",
     };
     static readonly string[] BUILDING = {
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Bld_Door_01.prefab",
-        "Assets/_Reference/POLYGON/AD-002/PolygonShops/Prefabs/Buildings/SM_Bld_Awning_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Bld_Door_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-002/PolygonShops/Prefabs/Buildings/SM_Bld_Awning_01.prefab",
     };
     static readonly string[] PROP = {
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Tree_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Tree_01.prefab",
     };
     static readonly string[] CHARACTER = {
-        "Assets/_Reference/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Biker_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Biker_01.prefab",
     };
 
     public static void Run()

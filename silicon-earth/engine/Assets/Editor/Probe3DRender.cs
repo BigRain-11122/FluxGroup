@@ -1,5 +1,5 @@
 #if UNITY_EDITOR
-// Probe3DRender · 把 Assets/Probe3D 下的生成模型按 PBR（Standard）装好，渲两张对比图。
+// Probe3DRender · 把 Assets/_External/Probes/Probe3D 下的生成模型按 PBR（Standard）装好，渲两张对比图。
 // 只做这几件事：贴图导入设置 → 建材质（Standard + MetallicGloss/Normal）→ 摆一排 → 打三灯 → 渲图 → 报面数。
 // 用法（无头）：
 //   Tuanjie.exe -batchmode -projectPath <proj> -executeMethod Probe3DRender.Run -logFile <log>
@@ -15,10 +15,10 @@ public static class Probe3DRender
     class Item { public string name; public string dir; }
 
     static readonly Item[] ITEMS = {
-        new Item { name = "kiosk",         dir = "Assets/Probe3D/kiosk" },
-        new Item { name = "roof-full",     dir = "Assets/Probe3D/roof-full" },
-        new Item { name = "roof-generator",dir = "Assets/Probe3D/roof-generator" },
-        new Item { name = "roof-fans",     dir = "Assets/Probe3D/roof-fans" },
+        new Item { name = "kiosk",         dir = "Assets/_External/Probes/Probe3D/kiosk" },
+        new Item { name = "roof-full",     dir = "Assets/_External/Probes/Probe3D/roof-full" },
+        new Item { name = "roof-generator",dir = "Assets/_External/Probes/Probe3D/roof-generator" },
+        new Item { name = "roof-fans",     dir = "Assets/_External/Probes/Probe3D/roof-fans" },
     };
 
     [MenuItem("Probe3D/Render hero (batch)")]
@@ -33,7 +33,7 @@ public static class Probe3DRender
     // 整场景"目标效果图"对齐：等角、暖主光、白底、软阴影
     static bool DoHero()
     {
-        const string dir = "Assets/Probe3D/scene";
+        const string dir = "Assets/_External/Probes/Probe3D/scene";
         Debug.Log("[Probe3D] hero start");
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -132,12 +132,12 @@ public static class Probe3DRender
         finally { EditorApplication.Exit(exit); }
     }
 
-    // 遍历 Assets/Probe3D 下每个模型目录：白底、暖主光、等角，各渲一张整体 + 一张近景看 PBR
+    // 遍历 Assets/_External/Probes/Probe3D 下每个模型目录：白底、暖主光、等角，各渲一张整体 + 一张近景看 PBR
     static bool DoGallery()
     {
         Debug.Log("[Probe3D] gallery start");
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-        string root = "Assets/Probe3D";
+        string root = "Assets/_External/Probes/Probe3D";
         var dirs = Directory.GetDirectories(root);
         Array.Sort(dirs);
         int n = 0;
@@ -384,7 +384,7 @@ public static class Probe3DRender
             m.EnableKeyword("_NORMALMAP");
             m.SetFloat("_BumpScale", 1f);
         }
-        var assetDir = "Assets/Probe3D/_materials";
+        var assetDir = "Assets/_External/Probes/Probe3D/_materials";
         if (!Directory.Exists(assetDir)) Directory.CreateDirectory(assetDir);
         AssetDatabase.CreateAsset(m, assetDir + "/" + name + "-pbr.mat");
         return m;

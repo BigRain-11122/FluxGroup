@@ -6,7 +6,7 @@ unitypackage 两种合法形态：gzip(tar)（魔数 1F 8B）或未压缩 tar。
 tar 内每个 GUID 目录含 asset / asset.meta / pathname；pathname 记目标路径，尾带杂质取首行。
 
 用法:
-  python unitypackage_unpack.py <pkg> <dest_project_root> [--prefix Assets/ThirdParty/<name>]
+  python unitypackage_unpack.py <pkg> <dest_project_root> [--prefix Assets/_External/Vendor/ThirdParty/<name>]
   python unitypackage_unpack.py --list <pkg>
   python unitypackage_unpack.py --self-test <pkg>
 """

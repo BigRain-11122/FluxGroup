@@ -55,7 +55,7 @@ error CS2001: Source file '.../_Reference/COZY/.../EditorUtilities.cs' could not
 error CS0006: Metadata file 'Library/PackageCache/cn.tuanjie.codely.bridge@1.0.96/...dll' could not be found
 ```
 
-两条都是**陈旧 Bee DAG 缓存**：`Assets/_Reference/COZY` 目录早已不存在，包清单已升到 `codely.bridge 1.0.97`，而 `Library/Bee/artifacts/1900b0aE.dag/*.rsp` 仍按旧快照抓文件。
+两条都是**陈旧 Bee DAG 缓存**：`Assets/_External/Reference/_Reference/COZY` 目录早已不存在，包清单已升到 `codely.bridge 1.0.97`，而 `Library/Bee/artifacts/1900b0aE.dag/*.rsp` 仍按旧快照抓文件。
 
 处置：删除 `Library/Bee`（可再生缓存，不动源码）→ 重编 → `error CS` = 0，5 条失败退回真实断言失败。
 

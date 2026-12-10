@@ -14,7 +14,7 @@ namespace SiliconEarth.EditorTools
     public static class SiliconEarthSceneBuilder
     {
         private const string ScenePath = "Assets/Scenes/SiliconEarth_Main.unity";
-        private const string WaterMatPath = "Assets/ThirdParty/Water/StylizedWater2/Materials/StylizedWater2_Toon.mat";
+        private const string WaterMatPath = "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Materials/StylizedWater2_Toon.mat";
         private const string GroundShader = "SiliconToon/Ground";
 
         [MenuItem("subsidiaries/cph4/tools/Silicon Earth/Build Main Scene")]

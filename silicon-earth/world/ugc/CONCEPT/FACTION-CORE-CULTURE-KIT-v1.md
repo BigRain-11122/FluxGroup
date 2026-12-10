@@ -435,6 +435,6 @@ person seated on the stool, no frame, no border, transparent background with rea
 
 支撑件（同目录）：`RESIDENT-VISUAL-SYSTEM-v1.md` §0 宿主三值、§1 七面、§3 八剪影族、§4 职能标识、§5 势力强调色、§6 记忆跨度载体；`ANIMAL-CITY-ANIMATION-TRANSFORM-COSTUME-MAKEUP-PROPS-DESIGN-v1.md` §1.1 四锚点公式、§2 表面处理五层、§3 道具四原则与三家道具清单、§4 设计感五条、§5 prompt 模板；`REGION-KEY-ART-v1.md` R01/R02/R04 §2 主剪影三件套、§3 价值结构、§5 接口、§8 prompt；`CANON-AUDIT-v1.md` §2 T01–T09 负控清单；`INDEX.md` §4 边界。
 
-上游正典（相对 `K:\Fluxgroup\FluxGroup\`）：`silicon-earth/modules/m-w1-regions/data/regions.json`、`silicon-earth/modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/docs/CHARTER.md`、`silicon-earth/docs/DECISIONS.md`（D10 / D12 / D15 / D18 / D24 / D25）、`silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/DESIGN/BUILDINGS/POWER-STATION-CONCEPT-v1.md`。
+上游正典（相对 `K:\Fluxgroup\FluxGroup\`）：`silicon-earth/modules/m-w1-regions/data/regions.json`、`silicon-earth/modules/m-p1-resident/src/census/assign_powers.py`、`silicon-earth/docs/CHARTER.md`、`silicon-earth/docs/DECISIONS.md`（D10 / D12 / D15 / D18 / D24 / D25）、`silicon-earth/docs/design/SILICON-WORLD-PLAY-v0.2.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/docs/design/BUILDINGS/POWER-STATION-CONCEPT-v1.md`。
 
 > 本件所有【INFERRED】与【DESIGN】条目均不进入正典。若要升格，须逐条带上上述证据引用并获得明确裁决；【NEEDS CEO】项不得自行选边或补造。

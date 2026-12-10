@@ -13,7 +13,7 @@ using Debug = UnityEngine.Debug;
 
 public static class PolygonToonize
 {
-    const string RefRoot = "Assets/_Reference/POLYGON";
+    const string RefRoot = "Assets/_External/Reference/_Reference/POLYGON";
     const string OutRoot = "Assets/Art/PolygonToon";
     const string ScenePath = "Assets/Scenes/PolygonToonShowcase.unity";
     const string ShotPath = @"D:\FluxGroup\subsidiaries\media\StylizedTerrain\_polygon_toon_showcase.png";

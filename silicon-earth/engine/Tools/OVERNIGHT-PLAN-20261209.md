@@ -9,9 +9,9 @@
 2. C1/C2/C3/C5、B1–B7、C7–C10 全部 batchmode 3/3 + 版权闸 PASS。
 3. 版权闸：`check_ip_originality.py` PASS（OWN 33 / THIRD 293 / 0 雷同 / 0 缺头）。
 4. **唯一红灯**：发布闸 FAIL——`build_release_filter.py --release` 命中 3 个排除目录仍在 Assets：
-   - `Assets/_Reference/POLYGON`（137744 文件）
-   - `Assets/ThirdParty/Shader/MISC-060`（403 文件）
-   - `Assets/ThirdParty/GUI`（50911 文件）
+   - `Assets/_External/Reference/_Reference/POLYGON`（137744 文件）
+   - `Assets/_External/Vendor/ThirdParty/Shader/MISC-060`（403 文件）
+   - `Assets/_External/Vendor/ThirdParty/GUI`（50911 文件）
 5. 外部会话占用：Tuanjie.exe PID 6532 正在跑 `CharacterFinal.Run`（另一会话 UGC 批处理）。
    - 红线：不杀别人进程、不删他人 Temp/TuanjieLockfile，按外部阻塞记录、排队等锁。
 

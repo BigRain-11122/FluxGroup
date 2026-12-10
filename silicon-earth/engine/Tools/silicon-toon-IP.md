@@ -23,7 +23,7 @@
 | 授权 | 包内无独立 LICENSE；渠道按 Asset Store EULA（背景说明）；范围／席位／再分发权 → **待 CEO 确认购买凭证** | 只读扫描 |
 | 作者姓名 | 仅邮箱可核；姓名 → **待 CEO 确认购买凭证** | 同上 |
 | 网络页面 | 抓取页 ID 与包对不上 → 不作依据、不引用 | 用户给定 |
-| 工程内 | `Assets/MK/MKToon/Shader/URP` 15 shader、`Shader/Lib` 37 HLSL；`Assets/ThirdParty/Shader/MISC-060/MK/` 残留 | 目录只读计数 |
+| 工程内 | `Assets/MK/MKToon/Shader/URP` 15 shader、`Shader/Lib` 37 HLSL；`Assets/_External/Vendor/ThirdParty/Shader/MISC-060/MK/` 残留 | 目录只读计数 |
 | 判例 | MISC-061（Toony Colors Pro 2 v2.9.21）2026-12-08 删除工程内文件、源包留 staging、目录留痕 | `subsidiaries/cph4/tools/asset_catalog.md:70` |
 
 ### COZY Stylized Weather 3（MISC-049）
@@ -35,13 +35,13 @@
 | 许可实读 | 包内**存在** `Packages/com.distantlands.cozy.core/LICENSE.md`（558 B），写明按 Unity Asset Store EULA 授权，另注音频来自 mixkit.co 并按其 license；与「包内无独立 LICENSE」的口头说法不一致，**以包内实读为准** | 只读 scan |
 | Read Me.pdf | 用户给定 36 页；本轮包内未见任何 PDF 成员（仅 README.md／README.txt）→ **待 CEO 确认购买凭证／源包核验** | 同上 |
 | 授权范围 | EULA 版本／购买主体／席位／再分发权 → **待 CEO 确认购买凭证**；不臆测已购授权 | 同上 |
-| 工程内 | `Assets/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core` | 目录只读 |
+| 工程内 | `Assets/_External/Vendor/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core` | 目录只读 |
 
 口径提醒：`asset_catalog.md` 抬头「48 包转售无商业授权」限定 AD-NNN POLYGON 包，不得据此推断 MISC-060／MISC-049 的授权范围；本文件也不对其作未证实的授权断言。
 
 ## 三、原创性核验：发布前硬闸
 
-- 比对对象：自有 `Assets/SiliconToon/**` 与 SiliconWeather 目录 vs `Assets/MK/**`、`Assets/ThirdParty/Shader/MISC-060/**`、`Assets/ThirdParty/VFX/MISC-049/**`；覆盖 `.shader/.hlsl/.cginc/.cs/.asset/.meta/.md`。
+- 比对对象：自有 `Assets/SiliconToon/**` 与 SiliconWeather 目录 vs `Assets/MK/**`、`Assets/_External/Vendor/ThirdParty/Shader/MISC-060/**`、`Assets/_External/Vendor/ThirdParty/VFX/MISC-049/**`；覆盖 `.shader/.hlsl/.cginc/.cs/.asset/.meta/.md`。
 - 文本：去注释空行后按 40 行滑窗算 `difflib.SequenceMatcher(None,a,b).ratio()`，并统计连续相同行。内部闸值（本方案自定、须实测校准）：连续 ≥20 行雷同或任一滑窗 ≥0.80 → FAIL；要求无大段雷同。
 - 资源：`.png/.psd/.wav/.ogg/.asset/.prefab` 做 SHA-256 与字节比对，GUID 集合求交；命中任一完全相同 → FAIL。
 - 处置：FAIL 禁止发布／提审，重写后复跑；PASS 把命令、日期、commit hash 附在本文件「核验记录」处。

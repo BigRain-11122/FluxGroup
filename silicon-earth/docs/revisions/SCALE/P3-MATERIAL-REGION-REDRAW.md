@@ -294,7 +294,7 @@ TextEncodeQwenImageEditPlus(正/负 prompt) → KSampler → VAEDecode → Image
 
 ## 7 参考与落点
 
-- 本报告输出：`K:\Fluxgroup\FluxGroup\silicon-earth\REVISION-20261205\SCALE\P3-MATERIAL-REGION-REDRAW.md`
+- 本报告输出：`K:\Fluxgroup\FluxGroup\silicon-earth\docs\revisions\SCALE\P3-MATERIAL-REGION-REDRAW.md`
 - 上游基准：`Q1-CELSHADED-MATERIAL-BENCH.md`（同目录）、`silicon-earth/world/ugc/UGC-ASSET-FRAMEWORK-v1.md`、`silicon-earth/world/ugc/style.json`、`silicon-earth/world/ugc/tools/{voxel-render2,palette}.mjs`
 - 本机探测：ComfyUI `/object_info`、`/history`、`D:\ComfyUI\ComfyUI\models\`、`D:\ComfyUI\python_embeded\Lib\site-packages\comfyui_workflow_templates_json\templates\`
 - 公开资料：https://comfyuitemplates.com/listings/qwen-image-edit-2511-multi-reference-photo-edits 、https://docs.cnaps.ai/controlnet-union-sdxl 、https://www.stablediffusiontutorials.com/2024/07/controlnet-union-sdxl.html

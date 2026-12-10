@@ -109,7 +109,7 @@ CLI 冒烟（`tests/test_cli.py`）盯整条命令面：帮助/错误码、censu
 
 2026-12-02 合并前的 `m-p1-census` / `m-p2-memory` / `m-p3-bonds` / `m-p4-behavior` /
 `m-b2-citizen`（后三者是空位）与散在 `tools/` 里的一次性生成脚本，
-统一收进 `silicon-earth/archive/2026-12-02-resident-consolidation/`。
+统一收进 `silicon-earth/docs/archive/2026-12-02-resident-consolidation/`。
 恢复办法见那里的 `MANIFEST.md`——**先读再恢复，不要直接覆盖现在的模块**。
 
 ## 八 三条最容易犯的错

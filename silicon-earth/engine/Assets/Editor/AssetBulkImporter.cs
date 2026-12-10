@@ -1,6 +1,6 @@
 // AssetBulkImporter — ThirdParty 资产入库刷新 + URP 材质转换 + 统计。
 // 用法（batchmode -executeMethod）：
-//   AssetBulkImporter.RefreshAll — 强制扫描 Assets/ThirdParty，等待导入完成并出统计
+//   AssetBulkImporter.RefreshAll — 强制扫描 Assets/_External/Vendor/ThirdParty，等待导入完成并出统计
 //   AssetBulkImporter.ConvertURP — 把 ThirdParty 下 Built-in 材质迁到 URP/Lit（幂等）
 //   AssetBulkImporter.Status     — 打印导入统计
 #if UNITY_EDITOR
@@ -13,7 +13,7 @@ using UnityEngine;
 
 public static class AssetBulkImporter
 {
-    public const string ThirdPartyRoot = "Assets/ThirdParty";
+    public const string ThirdPartyRoot = "Assets/_External/Vendor/ThirdParty";
 
     static string ProjectRoot { get { return Directory.GetParent(Application.dataPath).FullName; } }
 

@@ -2,7 +2,7 @@
 
 - 日期 2026-12-08｜工程 `D:\FluxGroup\silicon-earth\engine`｜团结 2022.3.62t19 + URP 14.2.0-t1。
 - 性质：**只读拆解 COZY 3.6.23 的架构思路，全部实现另起炉灶**。证据只用于说明"为什么这样分层"，不作为代码模板。
-- 引用前缀：`C/` = `Assets/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core/`；行号取自本轮实读。
+- 引用前缀：`C/` = `Assets/_External/Vendor/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core/`；行号取自本轮实读。
 - 美术约束：`ART-DIRECTION.md` 固定正交俯视、大轮廓、材质分区、发光独立、无硬烘焙日光。
 
 ---

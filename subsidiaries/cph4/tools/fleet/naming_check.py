@@ -52,7 +52,7 @@ EXEMPT = (
     "subsidiaries/cph4/docs/AI-KB/",
     # 旧线遗留与第三方副本
     "silicon-earth/world/", "silicon-earth/REVISION-",
-    "silicon-earth/DESIGN/", "silicon-earth/REPORTS/",
+    "silicon-earth/docs/design/", "silicon-earth/docs/reports/",
     "subsidiaries/gaming/", "subsidiaries/media/", ".codely-cli/memory/",
     # 本章程自身要引用退役名
     "subsidiaries/cph4/fleet/NAMING-v1.md", "subsidiaries/cph4/fleet/CONSOLIDATION-", "subsidiaries/cph4/fleet/REPO-REBUILD-",

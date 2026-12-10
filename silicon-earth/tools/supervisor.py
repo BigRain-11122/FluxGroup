@@ -154,7 +154,7 @@ def main():
         findings.append("车道看板判红（rc=2）：先收口再派活")
 
     # 5 他线在写（只记录）
-    p = subprocess.run(["git", "status", "--porcelain", "--", "silicon-earth/DESIGN"],
+    p = subprocess.run(["git", "status", "--porcelain", "--", "silicon-earth/docs/design"],
                        cwd=os.path.dirname(ROOT), capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     other = [x for x in (p.stdout or "").splitlines() if x.strip()]

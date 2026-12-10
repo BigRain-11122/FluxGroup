@@ -3,7 +3,7 @@
 ## 包身份
 - 源包：`MISC-049`，381MB，`COZY Stylized Weather 3 v3.6.23`。
 - 真身=UPM 包 `com.distantlands.cozy.core`（package.json 齐全，unity 2022.3，自带 URP samples）。
-- 落地现状：`Assets/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core/`（解包器按 `Packages/` 接受，绕过 manifest 直接落盘）。
+- 落地现状：`Assets/_External/Vendor/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core/`（解包器按 `Packages/` 接受，绕过 manifest 直接落盘）。
 
 ## 事实判定
 1. **URP 兼容=原生**：22 个 Runtime shader 全是 `RenderPipeline=UniversalPipeline`，include 全指向 URP 14.2.0-t1 官方 ShaderLibrary；`Samples~/Fog Cards (URP)` 是 URP 专用。无需自写转换。

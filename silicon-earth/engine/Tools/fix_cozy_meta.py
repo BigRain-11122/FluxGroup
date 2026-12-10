@@ -15,7 +15,7 @@ from unitypackage_unpack import scan
 
 PKG = r'D:\FluxGroup-store\staging\asset-import-20261208\loose\COZY Stylized Weather 3 v3.6.23 .unitypackage'
 ENGINE = r'D:\FluxGroup\silicon-earth\engine'
-PREFIX = 'Assets/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core'
+PREFIX = 'Assets/_External/Vendor/ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core'
 
 recs = scan(PKG)
 fixed = skipped = no_dir = no_meta = 0

@@ -1,7 +1,7 @@
 // ============================================================================
 // Silicon Earth - deterministic render-layer environment controller.
 // Scope: 24h sun/moon cycle, four seasons, four weather states.
-// Authority: silicon-earth/REVISION-20261205/SCALE/P2-DYNAMIC-ENV-SPEC.md
+// Authority: silicon-earth/docs/revisions/SCALE/P2-DYNAMIC-ENV-SPEC.md
 // Boundaries: render-layer only. Never writes time.json / events.jsonl /
 // memory.json / state.json. Never touches the pinned camera or cameraDigest.
 // Engine: Tuanjie 2022.3.62t15 built-in render pipeline.

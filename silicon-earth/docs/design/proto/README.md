@@ -38,7 +38,7 @@
 改完 `entry.template.html` 后：
 
 ```bash
-cd D:\FluxGroup\silicon-earth\DESIGN\proto
+cd D:\FluxGroup\silicon-earth\docs\design\proto
 python build_entry.py
 ```
 

@@ -1,7 +1,7 @@
 # UGC 工具重构（POLYGON 3D 版）
 
 > 2026-12-09。上一版 UGC 路线（体素草模 + 正交 60° 2D 六通道贴片）已按 CEO 12-08 令停线归库；
-> 现役资产为 `Assets/_Reference/POLYGON/AD-001…AD-048`（Synty POLYGON，3D 模块化）。
+> 现役资产为 `Assets/_External/Reference/_Reference/POLYGON/AD-001…AD-048`（Synty POLYGON，3D 模块化）。
 > 本文是重构的**面清单与验收**；产物是引擎内可跑的模块目录 + 建造窗口 + 地块校验，不是文档。
 
 ## 一、旧 → 新（逐面）

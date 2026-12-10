@@ -16,7 +16,7 @@ param(
 $ErrorActionPreference = "Continue"
 
 $root = "D:\FluxGroup"
-$dir  = Join-Path $root "silicon-earth\DESIGN\proto"
+$dir  = Join-Path $root "silicon-earth\docs\design\proto"
 $log  = Join-Path $dir "autopilot.log"
 $lock = Join-Path $dir ".autopilot.lock"
 $pidf = Join-Path $dir ".autopilot.pid"
@@ -70,15 +70,15 @@ $PID | Out-File -FilePath $pidf -Encoding ascii -Force
 $prompt = @'
 你是硅基世界玩法线的自动推进员。只做玩法，不碰其他线，不向用户请示。
 
-第一步：读 D:\FluxGroup\silicon-earth\DESIGN\proto\PROGRESS.md（边界、固定命令、待办、已否决路径、上一轮做到哪），并跑 git log -3 -- silicon-earth/DESIGN 与 git status 核对盘上现状。
+第一步：读 D:\FluxGroup\silicon-earth\docs\design\proto\PROGRESS.md（边界、固定命令、待办、已否决路径、上一轮做到哪），并跑 git log -3 -- silicon-earth/docs/design 与 git status 核对盘上现状。
 
-【硬边界】只许写 D:\FluxGroup\silicon-earth\DESIGN\ 之下（含 proto\）；禁改 modules\ 任何文件、TASKS.json、其他业务线目录；不引入依赖、不联网取数据；一轮只做一件事，改动不超过 3 个文件。
+【硬边界】只许写 D:\FluxGroup\silicon-earth\docs\design\ 之下（含 proto\）；禁改 modules\ 任何文件、TASKS.json、其他业务线目录；不引入依赖、不联网取数据；一轮只做一件事，改动不超过 3 个文件。
 
 【每轮做什么】从 PROGRESS.md 的「三 待办」取第一件没做完的；待办空了就按第四节找 3 个真实缺陷、修 1 个。做完打勾。
 
-【必做验证】①python D:\FluxGroup\silicon-earth\DESIGN\proto\build_entry.py 重新生成 entry.html；②按 PROGRESS.md 的无头 Chrome 命令截图，read_image 亲眼看（不许白屏、文字重叠、横向裁切）；③把「做了什么 / 怎么验的 / 下一轮第一件」追加到「六 轮次记录」，只追加不整篇重写。
+【必做验证】①python D:\FluxGroup\silicon-earth\docs\design\proto\build_entry.py 重新生成 entry.html；②按 PROGRESS.md 的无头 Chrome 命令截图，read_image 亲眼看（不许白屏、文字重叠、横向裁切）；③把「做了什么 / 怎么验的 / 下一轮第一件」追加到「六 轮次记录」，只追加不整篇重写。
 
-【收口】只 git add 与 commit D:\FluxGroup\silicon-earth\DESIGN\ 下的文件；截图在提交前删掉。最后只回三行：做了什么、怎么验的、下一轮做什么。
+【收口】只 git add 与 commit D:\FluxGroup\silicon-earth\docs\design\ 下的文件；截图在提交前删掉。最后只回三行：做了什么、怎么验的、下一轮做什么。
 
 【纪律】没有工具结果支撑一律写「未验证」。发现 .autopilot.paused 或文件正被他人修改时，先说明并只做只读工作。
 '@

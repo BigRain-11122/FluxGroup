@@ -20,8 +20,8 @@
 
 ## 2. 上游正典/约束（本轮不重写）
 
-- `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md`：世界观/势力/九系统理解件，明确正典、反推、待裁决。
-- `silicon-earth/DESIGN/AESTHETIC-DEFINITION-v1.md` 与 `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md`：美学定义及反例边界。
+- `silicon-earth/docs/design/WORLD-UNDERSTANDING-v1.md`：世界观/势力/九系统理解件，明确正典、反推、待裁决。
+- `silicon-earth/docs/design/AESTHETIC-DEFINITION-v1.md` 与 `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md`：美学定义及反例边界。
 - `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md`：Steam/ArtStation/GDC/80.lv 专业学习结论。
 - `silicon-earth/world/ugc/DESIGN/COLOR-DIRECTION-v2.md`：低饱和 70/20/10 色脚本与六面批判。
 - `silicon-earth/world/ugc/DESIGN/PIPELINE-LOCK-v1.md`：G-DESIGN→G-TECH→G-ART 管线锁。

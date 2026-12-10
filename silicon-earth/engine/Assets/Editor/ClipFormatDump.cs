@@ -9,7 +9,7 @@ public static class ClipFormatDump
     static void Run()
     {
         try {
-            string fbx = "Assets/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters/Scenes/DemoFiles/CharacterPose.fbx";
+            string fbx = "Assets/_External/Reference/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters/Scenes/DemoFiles/CharacterPose.fbx";
             var all = AssetDatabase.LoadAllAssetsAtPath(fbx);
             foreach (var a in all) {
                 var c = a as AnimationClip;

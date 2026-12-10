@@ -18,7 +18,7 @@ namespace SiliconEarth.Ugc.Editor
     /// 无头入口：PolygonCatalogueBuilder.RunBatch。</summary>
     public static class PolygonCatalogueBuilder
     {
-        public const string RefRoot = "Assets/_Reference/POLYGON";
+        public const string RefRoot = "Assets/_External/Reference/_Reference/POLYGON";
         public const string OutPath = "Assets/UGC/Catalog/polygon-catalog.json";
         const int GridMeters = 2;
         const int MaxSkippedNotes = 80;
@@ -326,7 +326,7 @@ namespace SiliconEarth.Ugc.Editor
         // ── 路径/命名解析 ───────────────────────────────────────────
         static void SplitPath(string path, out string pack, out string packName, out string sub)
         {
-            // Assets/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Buildings/SM_X.prefab
+            // Assets/_External/Reference/_Reference/POLYGON/AD-022/PolygonCity/Prefabs/Buildings/SM_X.prefab
             string rest = path.Substring(RefRoot.Length).TrimStart('/');
             string[] parts = rest.Split('/');
             pack = parts.Length > 0 ? parts[0] : "unknown";

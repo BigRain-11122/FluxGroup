@@ -6,10 +6,10 @@
 
 | 资产 | 版本 | 规模 | 位置 | 能力 |
 |---|---|---|---|---|
-| Stylized Water 2 | **1.7.1**（2026-05，最新 2.x） | 491 文件 | `Assets/_Reference/StylizedWater2` | 波浪、泡沫、焦散、折射、浮力、河流、水下、反射、交互涟漪、12 预设、5 个 demo 场景、完整 Runtime/Editor |
-| COZY Weather | **3.6.23** | 1852 文件 | `Assets/_Reference/COZY` | 24h 昼夜、天气状态机、云/雨/雪/雾/风、季节 demo、完整 Runtime/Editor/Profile |
-| MK Toon | 3.4.2B | — | `Assets/_Reference/MK-Toon/MKToon` + `Assets/ThirdParty/Shader/MISC-060` | 15 URP shader，卡通渲染 |
-| POLYGON 48 包 | AD-001~048 | — | `Assets/_Reference/POLYGON` | 城市/角色/植被模型 |
+| Stylized Water 2 | **1.7.1**（2026-05，最新 2.x） | 491 文件 | `Assets/_External/Reference/_Reference/StylizedWater2` | 波浪、泡沫、焦散、折射、浮力、河流、水下、反射、交互涟漪、12 预设、5 个 demo 场景、完整 Runtime/Editor |
+| COZY Weather | **3.6.23** | 1852 文件 | `Assets/_External/Reference/_Reference/COZY` | 24h 昼夜、天气状态机、云/雨/雪/雾/风、季节 demo、完整 Runtime/Editor/Profile |
+| MK Toon | 3.4.2B | — | `Assets/_External/Reference/_Reference/MK-Toon/MKToon` + `Assets/_External/Vendor/ThirdParty/Shader/MISC-060` | 15 URP shader，卡通渲染 |
+| POLYGON 48 包 | AD-001~048 | — | `Assets/_External/Reference/_Reference/POLYGON` | 城市/角色/植被模型 |
 
 ## 1. 决策（复用优先）
 

@@ -11,7 +11,7 @@
 - 原则一致：N:L12、F:L13/L21/L64 均为淘宝转售无商业授权、不进交付链。
 - 不一致：R:L12/L47-52 版权段不提 POLYGON；S:L19 留“待 CEO 裁”为回流入包开口；F:L13 引“见 §5”但全文只到 §4。
 - 交付链实证风险：L 声明 release 排除、商业资产不得进干净仓 git，但 SHA256 全“待回填”、reference_root 与工程内实际副本脱节；.gitignore 忽略 ThirdParty/_Reference，git ls-files 命中 0 → 干净仓无移植资产，发布依赖未记录未校验的带外挂载。
-- MK Toon 同类：均称不进交付链，实体却在 Assets/ThirdParty/Shader/MISC-060 会被 Unity 导入编译，无构建级排除规则。
+- MK Toon 同类：均称不进交付链，实体却在 Assets/_External/Vendor/ThirdParty/Shader/MISC-060 会被 Unity 导入编译，无构建级排除规则。
 
 ## 3 Steam 发布仍缺
 - AI 披露未填实（S:L7 按实际勾选、S:L32 要求项无一条实填）。

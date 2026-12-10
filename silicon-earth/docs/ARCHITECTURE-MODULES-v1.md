@@ -145,4 +145,4 @@ python silicon-earth/tools/engine_guard.py --selftest # 负控 8 项（越界 / 
 1. `engine/Assets/SiliconToon/` 有 8 个 Runtime `.cs`（水体/波浪/体积雾等）但**无 asmdef** → 落默认 Assembly-CSharp；`engine_module_health.py` 判硬缺口（rc=1）。补 asmdef 必须开引擎做「加 asmdef → 编译验证 → 红则修引用」闭环。
 2. `world/ugc`（1460 件）+ `ugc/*`（约 933 件）无主，占无主入库文件约 81% → 待 CEO 拍板归属。
 3. 相机两套 rig 实现并存：`Assets/Scripts/Camera/SiliconCameraRig.cs` 与 `Assets/Scripts/CameraRig/TopDownCameraRig.cs` → 待裁决废哪套。相机**参数**已由 `DESIGN/CAMERA-DECISION-v2.md` 定版（透视 56°/FOV 34°/建造正交），未决的只是两套实现的取舍。
-4. `engine/Assets/Probe3D/` 91 个 `.meta` 残骸已冻结，待裁决归档或清理。
+4. `engine/Assets/_External/Probes/Probe3D/` 91 个 `.meta` 残骸已冻结，待裁决归档或清理。

@@ -29,7 +29,7 @@ public static class SyntyHumanoidBridge
     static readonly string[] SampleCandidates =
     {
         "Assets/Art/CharacterPipeline/Hero_Toon.prefab",
-        "Assets/_Reference/POLYGON/AD-042/PolygonCityCharacters/Prefabs/Character_Biker_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-042/PolygonCityCharacters/Prefabs/Character_Biker_01.prefab",
     };
     const string OutAvatar    = "Assets/Art/CharacterPipeline/SyntyHumanoid.avatar";
 

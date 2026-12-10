@@ -18,7 +18,7 @@
 
 ## 一 边界
 
-- 只写 `D:\FluxGroup\silicon-earth\DESIGN\`（含 `proto\`）。
+- 只写 `D:\FluxGroup\silicon-earth\docs\design\`（含 `proto\`）。
 - 禁改：`modules\` 下任何文件、`TASKS.json`、其他业务线目录。
 - 不引入新依赖、不联网取数据；`entry.html` 必须自包含、`file://` 双击可用。
 - 一轮只做一件事，改动 ≤3 个文件。
@@ -26,12 +26,12 @@
 ## 二 固定命令
 
 ```powershell
-python D:\FluxGroup\silicon-earth\DESIGN\proto\build_entry.py
+python D:\FluxGroup\silicon-earth\docs\design\proto\build_entry.py
 
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --no-sandbox `
   --user-data-dir="$env:TEMP\chr-proto-<随机>" --window-size=1600,1000 `
   --virtual-time-budget=3000 --screenshot="...\shot.png" `
-  "file:///D:/FluxGroup/silicon-earth/DESIGN/proto/entry.html?r=R03&still=1"
+  "file:///D:/FluxGroup/silicon-earth/docs/design/proto/entry.html?r=R03&still=1"
 ```
 
 截图后 `read_image` 亲眼看；确认完删 png（不进 git）。
@@ -54,7 +54,7 @@ python D:\FluxGroup\silicon-earth\DESIGN\proto\build_entry.py
 （待办已清空 → 按「四 做完了怎么办」：下一轮先找 3 个真实缺陷，修其中 1 个。）
 
 > 注意：本目录有两条执行体（交互会话 + `autopilot.ps1` 15 分钟自动线）。
-> **每轮开工前先 `git log -3 -- silicon-earth/DESIGN` 与 `git status` 核对盘上现状**，
+> **每轮开工前先 `git log -3 -- silicon-earth/docs/design` 与 `git status` 核对盘上现状**，
 > 改 PROGRESS 时只做增量追加，不要整篇重写——否则会抹掉另一条线刚打的勾。
 
 ## 四 做完了怎么办
@@ -416,7 +416,7 @@ python D:\FluxGroup\silicon-earth\DESIGN\proto\build_entry.py
 
 ## 七 审查结论与暂停约定（2026-11-27 人工复核）
 
-- 全面审查见 `silicon-earth/DESIGN/REVIEW-v1-20261127.md`（七条问题 + 修法 + 剩余风险）。
+- 全面审查见 `silicon-earth/docs/design/REVIEW-v1-20261127.md`（七条问题 + 修法 + 剩余风险）。
 - **暂停约定**：人工要改本目录文件前，先建空文件 `.autopilot.paused`；改完提交后再删。
   自动线每轮开工看到它就跳过（300 秒后再看），避免两边抢同一批文件丢更新。
 - 自动线已是 v2：单轮 20 分钟硬超时、陈旧锁 30 分钟自愈、每轮自动清 `*.png`、日志带耗时。

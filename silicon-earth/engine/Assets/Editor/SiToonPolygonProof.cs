@@ -18,18 +18,18 @@ public static class SiToonPolygonProof
 
     // 路径来自 subsidiaries/cph4/tools/silicon-toon-scene-audit.md §6，已逐一核实存在。
     static readonly string[] GROUND = {
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab",
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_Flat_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_Flat_01.prefab",
     };
     static readonly string[] BUILDING = {
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Bld_Door_01.prefab",
-        "Assets/_Reference/POLYGON/AD-002/PolygonShops/Prefabs/Buildings/SM_Bld_Awning_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Bld_Door_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-002/PolygonShops/Prefabs/Buildings/SM_Bld_Awning_01.prefab",
     };
     static readonly string[] PROP = {
-        "Assets/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Tree_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Tree_01.prefab",
     };
     static readonly string[] CHARACTER = {
-        "Assets/_Reference/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Biker_01.prefab",
+        "Assets/_External/Reference/_Reference/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Biker_01.prefab",
     };
 
     static readonly float[] HOURS = { 0f, 6f, 12f, 18f };

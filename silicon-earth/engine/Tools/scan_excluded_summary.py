@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "Assets"
-EXCLUDED = ["Assets/_Reference/POLYGON", "Assets/ThirdParty/Shader/MISC-060", "Assets/ThirdParty/GUI"]
+EXCLUDED = ["Assets/_External/Reference/_Reference/POLYGON", "Assets/_External/Vendor/ThirdParty/Shader/MISC-060", "Assets/_External/Vendor/ThirdParty/GUI"]
 GUID_RE = re.compile(r"\b[0-9a-fA-F]{32}\b")
 TEXT_EXT = {".unity",".prefab",".mat",".asset",".anim",".controller",".meta",".cs",
             ".shader",".hlsl",".json",".txt",".physicMaterial",".renderTexture",".preset"}

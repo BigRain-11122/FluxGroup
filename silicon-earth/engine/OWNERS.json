@@ -26,9 +26,9 @@
   ],
   "frozen": [
     {"path": "engine/Assets/_Archive/", "why": "已退役材料：任何写者（含集成席）一律拒绝"},
-    {"path": "engine/Assets/_Reference/", "why": "参考素材：只读，禁写"},
-    {"path": "engine/Assets/ThirdParty/", "why": "vendor 资产：禁手改，升级走整包替换"},
-    {"path": "engine/Assets/Probe3D/", "why": "未入库且只剩 .meta 残骸（91 件）：待裁决归档或清理，裁决前冻结"}
+    {"path": "engine/Assets/_External/Reference/_Reference/", "why": "参考素材：只读，禁写"},
+    {"path": "engine/Assets/_External/Vendor/ThirdParty/", "why": "vendor 资产：禁手改，升级走整包替换"},
+    {"path": "engine/Assets/_External/Probes/Probe3D/", "why": "未入库且只剩 .meta 残骸（91 件）：待裁决归档或清理，裁决前冻结"}
   ],
   "features": [
     {"path": "engine/Assets/RegionView/", "owner": "公司生产力机", "module": "m-a4-engine", "scene": " additive", "status": "active", "note": "首街区域视图 v1（T13）；待拆到独立 asmdef"},

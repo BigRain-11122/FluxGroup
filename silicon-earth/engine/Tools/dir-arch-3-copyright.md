@@ -5,10 +5,10 @@
 
 ## 0. 现状（方案顺此而下）
 - 仓根是 `D:/FluxGroup`（monorepo），engine 只是 `silicon-earth/engine/` 子目录【实测】。
-- git 只跟踪 165 个 Assets 文件（VoxelForge 96 / UGC 35 / RegionView 15 / Editor 5 / Art 3 / Scenes 2 / StreamingAssets 2）；`Assets/MK`、`Assets/StylizedWater2`、`Assets/ThirdParty`、`Assets/SiliconToon`、`Assets/SiliconWeather` **全部未被跟踪，也没被 .gitignore 忽略**【实测】。
+- git 只跟踪 165 个 Assets 文件（VoxelForge 96 / UGC 35 / RegionView 15 / Editor 5 / Art 3 / Scenes 2 / StreamingAssets 2）；`Assets/MK`、`Assets/StylizedWater2`、`Assets/_External/Vendor/ThirdParty`、`Assets/SiliconToon`、`Assets/SiliconWeather` **全部未被跟踪，也没被 .gitignore 忽略**【实测】。
   → 现状不是"已隔离"，是"还没 add"；一次 `git add -A` 就把 7.4GB 商业资产写进历史【实测+推断】。
 - 体量：ThirdParty 7250.3MB / 190916 文件；StylizedWater2 88.2MB / 491；MK 1.3MB / 134；Art 124.4MB；Probe3D 66.7MB；SiliconToon 1.7MB【实测】。
-- 双份 MK：`Assets/MK`（134 文件，含 `.cs.bak` 手工补丁）与 `Assets/ThirdParty/Shader/MISC-060/MK`，同名文件 37 个【实测】。
+- 双份 MK：`Assets/MK`（134 文件，含 `.cs.bak` 手工补丁）与 `Assets/_External/Vendor/ThirdParty/Shader/MISC-060/MK`，同名文件 37 个【实测】。
 - COZY 已是 UPM 布局（`ThirdParty/VFX/MISC-049/Packages/com.distantlands.cozy.core`，含 `Samples~`、Runtime/Editor asmdef）【实测】。
 - **好消息**：自研侧 79 个 .unity/.prefab/.mat/.asset/.cs/.shader 文件里，对 MK+SW2 的 337 个 GUID **零引用**，对 MKToon/StylizedWater/Cozy/Polygon/Layer Lab 字样 **零命中**【实测】→ 今天做物理隔离，几乎不产生引用修复量。
 
@@ -36,12 +36,12 @@
 ```
 /Assets/MK/
 /Assets/StylizedWater2/
-/Assets/ThirdParty/
+/Assets/_External/Vendor/ThirdParty/
 /Packages/com.silicon.reference-*/
 ```
 
 现有生成物规则一条不动。注意：**忽略≠隔离**，还必须靠"目录不在盘上" + 发布闸双重兜底（否则只是眼不见）。
-`.gitattributes` 要点：保留现有 `*.meta whitespace=-blank-at-eol`（Tuanjie YAML 尾空格，实测已有）；对第三方显式 `-text -diff`，例 `/Assets/ThirdParty/** -text -diff`、`/Assets/StylizedWater2/** -text -diff`；场景可选 `*.unity merge=unityyamlmerge`；走 LFS 则 `Assets/ThirdParty/**/*.fbx filter=lfs diff=lfs merge=lfs -text`。
+`.gitattributes` 要点：保留现有 `*.meta whitespace=-blank-at-eol`（Tuanjie YAML 尾空格，实测已有）；对第三方显式 `-text -diff`，例 `/Assets/_External/Vendor/ThirdParty/** -text -diff`、`/Assets/StylizedWater2/** -text -diff`；场景可选 `*.unity merge=unityyamlmerge`；走 LFS 则 `Assets/_External/Vendor/ThirdParty/**/*.fbx filter=lfs diff=lfs merge=lfs -text`。
 
 ## 3. 开发/测试引用 vs 发布干净
 - 只在 development/staging 挂载：`Packages/manifest.dev.json` 或 Editor 启动脚本读 `SILICON_REF_ASSETS` 环境变量；未设置（CI/发布机）不建链接、不加包。

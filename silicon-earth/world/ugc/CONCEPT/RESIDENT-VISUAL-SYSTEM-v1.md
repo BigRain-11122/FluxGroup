@@ -430,8 +430,8 @@ EXCLUDE: text, letters, watermark, logo, signature, thought bubble, mind-reading
 
 1. `silicon-earth/modules/m-p1-resident/AGENT-DESIGN.md` §1–§2 定义与五公理；§3 七面与 P0101；§6 感知边界；§7 记忆跨度 / 模糊丢失 / 见证不写记忆；§9 七条行为规则；§11 不变量 I1–I12。
 2. `silicon-earth/modules/m-p1-resident/MODULE.md` 七面、铁律、规则版理由。
-3. `silicon-earth/DESIGN/WORLD-UNDERSTANDING-v1.md` §1 两公理；§4 九区；§5 九势力四阵营与反推声明；§6 七面；§7 九系统；§9 美术约束；§10 数据冲突。
-4. `silicon-earth/DESIGN/SILICON-WORLD-PLAY-v0.2.md` §二 盘上骨架（宿主三值、跨度四值）；§三 九系统；§四 三档时间；§五 三样资源；§十一 唯一的输。
+3. `silicon-earth/docs/design/WORLD-UNDERSTANDING-v1.md` §1 两公理；§4 九区；§5 九势力四阵营与反推声明；§6 七面；§7 九系统；§9 美术约束；§10 数据冲突。
+4. `silicon-earth/docs/design/SILICON-WORLD-PLAY-v0.2.md` §二 盘上骨架（宿主三值、跨度四值）；§三 九系统；§四 三档时间；§五 三样资源；§十一 唯一的输。
 5. `silicon-earth/world/ugc/style.json` camera / raster / paletteRoles / materials / edgeTreatment / detailDensity / prompt / gates。
 6. `silicon-earth/world/ugc/DESIGN/AESTHETIC-DEFINITION-v1.md` §0 标记与用词禁令；§1 方向词可执行定义；§3 形状与剪影；§4 色角色；§5 材质；§6 笔触；§7 光与影；§9 红线；§13 反例；§14 盲评。
 7. `silicon-earth/world/ugc/DESIGN/PROFESSIONAL-ART-STUDY-v1.md` §1 来源规则；§2 大形三件套 / 价值结构 / 细节层级；§4 验收增量。

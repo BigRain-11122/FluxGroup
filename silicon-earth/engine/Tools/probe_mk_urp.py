@@ -2,7 +2,7 @@ import sys, re
 sys.path.insert(0, r'D:\FluxGroup\silicon-earth\engine\Tools')
 from unitypackage_unpack import scan
 
-p = r'D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\Shader\MISC-060\MK\MKToon\ShadersURP.unitypackage'
+p = r'D:\FluxGroup\silicon-earth\engine\Assets\_External\Vendor\ThirdParty\Shader\MISC-060\MK\MKToon\ShadersURP.unitypackage'
 recs = scan(p)
 shaders = [(v['dest'], v['asset']) for v in recs.values()
            if v['dest'] and v['dest'].endswith('.shader')]

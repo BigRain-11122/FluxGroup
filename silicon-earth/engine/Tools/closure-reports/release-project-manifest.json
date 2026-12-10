@@ -5,13 +5,13 @@
   "include_selfdev_count": 248,
   "include_allow_count": 2343,
   "exclude_rules": [
-    "Assets/_Reference/POLYGON/**",
-    "Assets/ThirdParty/Shader/MISC-060/**",
-    "Assets/ThirdParty/GUI/**"
+    "Assets/_External/Reference/_Reference/POLYGON/**",
+    "Assets/_External/Vendor/ThirdParty/Shader/MISC-060/**",
+    "Assets/_External/Vendor/ThirdParty/GUI/**"
   ],
   "allow_note": [
-    "Assets/ThirdParty/Water/StylizedWater2/**  (EULA单实体授权，发布包保留署名)",
-    "Assets/ThirdParty/VFX/COZY/**  (EULA单实体授权，发布包保留署名)"
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/**  (EULA单实体授权，发布包保留署名)",
+    "Assets/_External/Vendor/ThirdParty/VFX/COZY/**  (EULA单实体授权，发布包保留署名)"
   ],
   "include_selfdev_sample": [
     "Assets/SiliconToon/ARCHITECTURE.md",
@@ -56,25 +56,25 @@
     "Assets/SiliconToon/Shaders/SiliconToon_Sky.shader"
   ],
   "include_allow_sample": [
-    "Assets/ThirdParty/Water/StylizedWater2/CHANGELOG.md",
-    "Assets/ThirdParty/Water/StylizedWater2/CHANGELOG.md.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Documentation.url",
-    "Assets/ThirdParty/Water/StylizedWater2/Documentation.url.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Editor.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Materials.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Models.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/package.json",
-    "Assets/ThirdParty/Water/StylizedWater2/package.json.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Prefabs.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Quickstart.pdf",
-    "Assets/ThirdParty/Water/StylizedWater2/Quickstart.pdf.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Runtime.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Shaders.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/_Demo.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Editor/AssetInfo.cs",
-    "Assets/ThirdParty/Water/StylizedWater2/Editor/AssetInfo.cs.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Editor/HelpWindow.cs",
-    "Assets/ThirdParty/Water/StylizedWater2/Editor/HelpWindow.cs.meta",
-    "Assets/ThirdParty/Water/StylizedWater2/Editor/Inspectors.meta"
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/CHANGELOG.md",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/CHANGELOG.md.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Documentation.url",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Documentation.url.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Editor.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Materials.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Models.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/package.json",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/package.json.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Prefabs.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Quickstart.pdf",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Quickstart.pdf.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Runtime.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Shaders.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/_Demo.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Editor/AssetInfo.cs",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Editor/AssetInfo.cs.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Editor/HelpWindow.cs",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Editor/HelpWindow.cs.meta",
+    "Assets/_External/Vendor/ThirdParty/Water/StylizedWater2/Editor/Inspectors.meta"
   ]
 }

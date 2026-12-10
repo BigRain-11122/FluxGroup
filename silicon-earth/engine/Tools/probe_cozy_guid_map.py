@@ -14,7 +14,7 @@
 import os
 import re
 
-COZY = r'D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\VFX\MISC-049\Packages\com.distantlands.cozy.core'
+COZY = r'D:\FluxGroup\silicon-earth\engine\Assets\_External\Vendor\ThirdParty\VFX\MISC-049\Packages\com.distantlands.cozy.core'
 for dp, _ds, fs in os.walk(os.path.join(COZY, 'Runtime')):
     for fn in fs:
         if not fn.endswith('.cs'):

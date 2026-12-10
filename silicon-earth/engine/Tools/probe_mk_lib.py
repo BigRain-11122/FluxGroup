@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from unitypackage_unpack import scan
-ROOT = r'D:\FluxGroup\silicon-earth\engine\Assets\ThirdParty\Shader\MISC-060\MK\MKToon'
+ROOT = r'D:\FluxGroup\silicon-earth\engine\Assets\_External\Vendor\ThirdParty\Shader\MISC-060\MK\MKToon'
 
 if len(sys.argv) > 1:
     targets = [sys.argv[1]]

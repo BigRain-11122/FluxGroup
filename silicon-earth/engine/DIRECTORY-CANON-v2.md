@@ -35,7 +35,7 @@
 - 拆 Scripts/Editor/建 _Core 会动程序集边界，**必须开引擎做「加 asmdef → 编译验证 → 红则修引用」闭环**，不得盲改把绿包搞崩。
 
 ## 四 版权与分离（硬边界）
-- 干净工程 git 只含自研；商业资产（MK Toon / StylizedWater2 / COZY / POLYGON 约 7G）在 `Assets/MK`、`Assets/StylizedWater2`、`Assets/ThirdParty`、`Assets/_Reference`，全部 .gitignore，不入库。
+- 干净工程 git 只含自研；商业资产（MK Toon / StylizedWater2 / COZY / POLYGON 约 7G）在 `Assets/MK`、`Assets/StylizedWater2`、`Assets/_External/Vendor/ThirdParty`、`Assets/_External/Reference/_Reference`，全部 .gitignore，不入库。
 - `check_ip_originality.py`：比对源含 _Reference/MK-Toon、ThirdParty/VFX/COZY、ThirdParty/Shader/MISC-060、ThirdParty/Water/StylizedWater2；源缺失即 rc=2 硬失败（防假绿）；`SILICON_REF_ROOT` 可重定向。新增 .cs 首行须带「硅基世界原创」声明头。
 - `verify_clean_build.py`（2026-12-09 版权席 FAIL 后补）：三闸 G1 git 索引无 POLYGON 渲染图/_Reference、G2 构建路径无商业 shader 特征、G3 产物无第三方 DLL；带负控自测；已接入 run_checks.ps1 硬闸。此前 4 张 `Showcase/Polygon/polygon_*.png` 已 git rm --cached + .gitignore，POLYGONToon 原型材质与旧 Build 商业 DLL 移隔离区。
 - 发布干净包前确认上述路径为空；参考资产仅在 dev/staging 挂入；SILICONVERSE 远程可用(HEAD faacedd9d)但当前 upload-ready=0（无闭环玩法项），按「闭环一个上传一个」不空推。

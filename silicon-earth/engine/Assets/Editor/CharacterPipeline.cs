@@ -12,7 +12,7 @@ using Debug = UnityEngine.Debug;
 
 public static class CharacterPipeline
 {
-    const string SrcPrefab = "Assets/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters/Prefabs/ModularCharacters.prefab";
+    const string SrcPrefab = "Assets/_External/Reference/_Reference/POLYGON/AD-011/PolygonFantasyHeroCharacters/Prefabs/ModularCharacters.prefab";
     const string OutRoot = "Assets/Art/CharacterPipeline";
     const string AnimDir = OutRoot + "/Animations";
     const string MatDir = OutRoot + "/Materials";

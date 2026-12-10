@@ -23,7 +23,7 @@ public static class SiAtmosphereSetup
     // 本工具改成"往它上面补 TJGI"，不再另立 Si_Runtime（两份 profile 抢 Tonemapping 会互相盖）。
     const string VolumeAsset = VolumeDir + "/Si_ToonBase.asset";
     const string ScenePath = "Assets/Scenes/SiliconEarth_Main.unity";
-    const string CozyPrefab = "Assets/ThirdParty/VFX/COZY/Packages/com.distantlands.cozy.core/Content/Prefabs/Cozy Weather Sphere.prefab";
+    const string CozyPrefab = "Assets/_External/Vendor/ThirdParty/VFX/COZY/Packages/com.distantlands.cozy.core/Content/Prefabs/Cozy Weather Sphere.prefab";
     const string UrpDir = "Assets/Settings/URP";
 
     public static void Run()

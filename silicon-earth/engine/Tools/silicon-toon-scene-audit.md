@@ -94,20 +94,20 @@
 
 ## 6. ⑥ POLYGON 测试素材建议（用户指定 2026-12-08 新增）
 
-`Assets/ThirdParty/POLYGON` 共 48 套（AD-001~AD-048），可直接作为卡通 shader 的 3D 测试素材。下表「材质数」=该 prefab 直接引用的唯一材质数；多数 prefab 为 1 renderer / 1 material，适合做最小 A/B。
+`Assets/_External/Vendor/ThirdParty/POLYGON` 共 48 套（AD-001~AD-048），可直接作为卡通 shader 的 3D 测试素材。下表「材质数」=该 prefab 直接引用的唯一材质数；多数 prefab 为 1 renderer / 1 material，适合做最小 A/B。
 
 | 类别 | Prefab 路径（相对 `engine/`） | Renderer | 材质数（材质文件） |
 |---|---|---:|---|
-| 建筑 | `Assets/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Bld_Door_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
-| 建筑 | `Assets/ThirdParty/POLYGON/AD-022/PolygonCity/Prefabs/Buildings/SM_Bld_Apartment_01.prefab` | 1 | 1 `PolygonCity_Mat_01_A.mat` |
-| 建筑 | `Assets/ThirdParty/POLYGON/AD-023/PolygonFarm/Prefabs/Buildings/SM_Bld_Barn_01.prefab` | 7 | 1 `PolygonFarm_01_A.mat` |
-| 建筑 | `Assets/ThirdParty/POLYGON/AD-021/PolygonTown/Prefabs/Buildings/SM_Bld_Church_01.prefab` | 4 | 2：`PolygonTown_01_A.mat` + `Materials/Misc/Window_Glass.mat`（名为玻璃但当前也是 Opaque） |
-| 地表 | `Assets/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
-| 地表 | `Assets/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_Flat_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
-| 道具 | `Assets/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Tree_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
-| 道具 | `Assets/ThirdParty/POLYGON/AD-025/PolygonPrototype/Prefabs/Buildings/Polygon/SM_Buildings_Block_1x1_01P.prefab` | 1 | 1 `PolygonPrototype_Global_Grid_01.mat`（shader GUID `d6f2a6aa53be2674580ae1599bb9a33e`，非 URP/Lit，适合测自定义/网格材质兼容） |
-| 道具 | `Assets/ThirdParty/POLYGON/AD-002/PolygonShops/Prefabs/Buildings/SM_Bld_Awning_01.prefab` | 1 | 1 `PolygonShops_Mat_01_A.mat` |
-| 角色 | `Assets/ThirdParty/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Biker_01.prefab` | 19 | 1 `Polygon_City_Characters_Mat_01_A.mat`（测多子网格共享材质的色阶一致性） |
+| 建筑 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Bld_Door_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
+| 建筑 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-022/PolygonCity/Prefabs/Buildings/SM_Bld_Apartment_01.prefab` | 1 | 1 `PolygonCity_Mat_01_A.mat` |
+| 建筑 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-023/PolygonFarm/Prefabs/Buildings/SM_Bld_Barn_01.prefab` | 7 | 1 `PolygonFarm_01_A.mat` |
+| 建筑 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-021/PolygonTown/Prefabs/Buildings/SM_Bld_Church_01.prefab` | 4 | 2：`PolygonTown_01_A.mat` + `Materials/Misc/Window_Glass.mat`（名为玻璃但当前也是 Opaque） |
+| 地表 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
+| 地表 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Ground_Flat_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
+| 道具 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-048/PolygonStarter/Prefabs/SM_Generic_Tree_01.prefab` | 1 | 1 `PolygonStarter_Mat_01.mat` |
+| 道具 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-025/PolygonPrototype/Prefabs/Buildings/Polygon/SM_Buildings_Block_1x1_01P.prefab` | 1 | 1 `PolygonPrototype_Global_Grid_01.mat`（shader GUID `d6f2a6aa53be2674580ae1599bb9a33e`，非 URP/Lit，适合测自定义/网格材质兼容） |
+| 道具 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-002/PolygonShops/Prefabs/Buildings/SM_Bld_Awning_01.prefab` | 1 | 1 `PolygonShops_Mat_01_A.mat` |
+| 角色 | `Assets/_External/Vendor/ThirdParty/POLYGON/AD-042/POLYGONCityCharacters/Prefabs/Character_Biker_01.prefab` | 19 | 1 `Polygon_City_Characters_Mat_01_A.mat`（测多子网格共享材质的色阶一致性） |
 
 - 包级规模参考：AD-048（11 `.mat`）、AD-022（25）、AD-021（25）、AD-023（29）、AD-025（37）、AD-042（12）；绝大多数 POLYGON 材质已是 URP/Lit（同一 GUID `933532a4…`），与 Showcase 场景材质同构，因此测试结论可迁移。
 - 排除项：粒子/FX 类 prefab（如 AD-022 `PolygonCity/FX/FX_Rain.prefab`、AD-003 粒子包）、天空/云/雾类 shader、UI 图标（AD-039 PolygonIcons）不参与首批卡通化验证。
