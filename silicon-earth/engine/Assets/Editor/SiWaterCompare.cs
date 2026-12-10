@@ -161,7 +161,7 @@ public static class SiWaterCompare
         m.SetColor("_SiBaseCol", new Color(0.02f, 0.18f, 0.44f, 1f));     // 夜班W2：补蓝（对标 -16B）
         m.SetColor("_SiHorizonCol", new Color(0.42f, 0.74f, 0.98f, 1f));  // 夜班W2：压红提蓝
         m.SetFloat("_HorizonDistance", 8f);                                // _HorizonDistance
-        m.SetFloat("_HorizonWeight", 0.08f);                               // _HorizonColor.a
+        m.SetFloat("_HorizonWeight", 0.05f);                               // _HorizonColor.a
         m.SetFloat("_DepthVertical", 8f);                                  // _DepthVertical
         m.SetFloat("_DepthHorizontal", 1f);                                // _DepthHorizontal
         m.SetFloat("_NormalStrength", 0.22f);                              // 替代法线贴图（对标用贴图）
