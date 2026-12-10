@@ -181,7 +181,6 @@ Shader "SiliconToon/WaterSimple"
 
             ENDHLSL
         }
-    }
 
         Pass
         {
@@ -200,5 +199,6 @@ Shader "SiliconToon/WaterSimple"
             half DepthFrag(V i) : SV_Target { return 0; }
             ENDHLSL
         }
+    }
     FallBack "Hidden/InternalErrorShader"   // 编译失败显示洋红，便于区分「白=fallback」
 }
