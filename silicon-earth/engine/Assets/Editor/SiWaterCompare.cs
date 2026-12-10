@@ -72,11 +72,10 @@ public static class SiWaterCompare
         {
             foreach (var mm in r.sharedMaterials)
             {
-                if (mm == null) continue;
-                string sn = mm.shader != null ? mm.shader.name : "";
-                if (sn.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0 || mm.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0)
-                    Debug.Log("[" + TAG + "] WATER-RENDERER obj=" + r.name + " layer=" + r.gameObject.layer +
-                              " mat=" + mm.name + " shader=" + sn + " enabled=" + r.enabled);
+                string sn = mm != null && mm.shader != null ? mm.shader.name : "null";
+                Debug.Log("[" + TAG + "] REN obj=" + r.name + " layer=" + r.gameObject.layer +
+                          " mat=" + (mm != null ? mm.name : "null") + " shader=" + sn +
+                          " y=" + r.bounds.center.y.ToString("F1"));
             }
         }
         if (swapped == 0) { Debug.LogError("[" + TAG + "] 没找到 SW2 水材质，场景结构可能不同"); return false; }
