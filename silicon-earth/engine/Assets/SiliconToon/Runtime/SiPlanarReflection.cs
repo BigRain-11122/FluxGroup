@@ -31,6 +31,7 @@ namespace SiliconEarth.Water
         private RenderTexture _rt;
         private static readonly int SID_Tex = Shader.PropertyToID("_SiReflectionTex");
         private static readonly int SID_Strength = Shader.PropertyToID("_SiReflectionStrength");
+        private static readonly int SID_VP = Shader.PropertyToID("_SiReflVP");
 
         private void OnEnable()
         {
@@ -128,11 +129,21 @@ namespace SiliconEarth.Water
 
             _mirrorCamera.enabled = false;
             _mirrorCamera.targetTexture = _rt;
+            // 2026-12-10 对拍修复：RT 尺寸（如 1024×1024）与屏幕比例不同时，Camera.aspect 会跟着 RT 走，
+            // 重建投影后画面被拉伸，水面按屏幕 UV 采样就对不上（表现为"有倒影但位置/形状都不对"）。
+            _mirrorCamera.aspect = src.aspect;
+            _mirrorCamera.ResetProjectionMatrix();
+            if (_rt.width != Mathf.RoundToInt(_rt.height * src.aspect))
+                Debug.LogWarning("[SiPlanarReflection] RT 比例与相机不符：" + _rt.width + "x" + _rt.height + " vs aspect " + src.aspect.ToString("F3"));
+            _mirrorCamera.projectionMatrix = _mirrorCamera.CalculateObliqueMatrix(camPlane);
             _mirrorCamera.Render();
             _mirrorCamera.targetTexture = null;
 
             Shader.SetGlobalTexture(SID_Tex, _rt);
             Shader.SetGlobalFloat(SID_Strength, reflectionStrength);
+            // 斜切近平面（oblique clip）后，投影不是对称的，屏幕 UV 采样必然错位；
+            // 交给 shader 用镜面 VP 重投影世界坐标（2026-12-10 实测：原来的 UV 方案倒影永远对不上）。
+            Shader.SetGlobalMatrix(SID_VP, _mirrorCamera.projectionMatrix * _mirrorCamera.worldToCameraMatrix);
         }
 
         private void LateUpdate()

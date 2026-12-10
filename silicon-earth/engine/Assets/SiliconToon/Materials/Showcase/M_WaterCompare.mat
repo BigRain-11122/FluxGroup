@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_WaterCompare
+  m_Shader: {fileID: 4800000, guid: 1bf215d5039ef054894427d30712a2d3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _SI_PLANAR_REFLECTION
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Cull: 2
+    - _SiRefractionScale: 0.45
+    - _SiRefractionStrength: 0.32
+    - _SiSurfDepthDeep: 1.6
+    - _SiSurfDepthShallow: 0.25
+    - _SiSurfDetailStrength: 0.3
+    - _SiSurfFoamBands: 2
+    - _SiSurfFoamWidth: 0.5
+    - _SiSurfFresnelPower: 5
+    - _SiSurfGlintPower: 420
+    - _SiSurfGlintStrength: 1.7
+    - _SiSurfNoiseScale: 2.6
+    - _SiSurfOpacity: 0.95
+    - _SiSurfRippleStrength: 1
+    - _SiSurfRoughness: 0.16
+    - _SiSurfSSSStrength: 0.55
+    - _SiUseVertexMask: 0
+    - _SiWhitecapStrength: 0.25
+    m_Colors:
+    - _SiSurfDeep: {r: 0.03, g: 0.16, b: 0.38, a: 1}
+    - _SiSurfFoam: {r: 0.95, g: 0.98, b: 1, a: 1}
+    - _SiSurfHorizon: {r: 0.6, g: 0.78, b: 0.92, a: 1}
+    - _SiSurfMid: {r: 0.1, g: 0.42, b: 0.62, a: 1}
+    - _SiSurfShallow: {r: 0.3, g: 0.72, b: 0.78, a: 1}
+  m_BuildTextureStacks: []

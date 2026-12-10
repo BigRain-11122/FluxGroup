@@ -63,8 +63,7 @@ Shader "SiliconToon/WaterSurface"
             #pragma multi_compile_fog
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
-            // 反射变体必须常驻：原先 shader_feature_local 只在 Editor 的临时材质里 EnableKeyword，构建期被剥离。
-            #pragma multi_compile_local _ _SI_PLANAR_REFLECTION
+            // 反射已改为常驻路径（见下方声明处注释），不再需要 keyword 变体。
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
@@ -111,10 +110,11 @@ Shader "SiliconToon/WaterSurface"
             float  _SW_WeatherStorm;
             float4 _SiRiverFlow;   // xy=dir, z=speed, w=enabled
             float  _SiRiverHeight;
-            #ifdef _SI_PLANAR_REFLECTION
-                sampler2D _SiReflectionTex;
-                float _SiReflectionStrength;
-            #endif
+            // 2026-12-10：反射不再挂 keyword（keyword 在材质/变体剥离上反复踩坑），
+            // 常驻声明，用 _SiReflectionStrength==0 关闭；调用方只需 SetGlobalTexture/Matrix/Float。
+            sampler2D _SiReflectionTex;
+            float _SiReflectionStrength;
+            float4x4 _SiReflVP;   // 镜面相机 VP：斜切投影下必须重投影，屏幕 UV 直接采样会错位
             // _SW_FogDensity / _SW_FogColor / _SW_SunDir / _SW_LightColor 在 SiliconToonCore.hlsl 内声明。
 
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -250,8 +250,9 @@ Shader "SiliconToon/WaterSurface"
                 // ---- 双层程序化法线（零贴图）：累计 xz 必须 clamp，否则法线被压到近平 → 菲涅尔饱和 ----
                 half2 gA = SurfNoiseGrad(i.rawWS.xz * 0.35 + float2(t * 0.030, t * 0.020));
                 half2 gB = SurfNoiseGrad(i.rawWS.xz * 0.90 - float2(t * 0.055, t * 0.040));
-                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.25h);
-                detail = clamp(detail, half2(-0.35h, -0.35h), half2(0.35h, 0.35h));
+                // 2026-12-10 对拍：0.25 系数下大水面几乎看不到波纹（SW2 的观感主要来自这层细节法线）
+                half2 detail = (gA + gB) * (_SiSurfDetailStrength * 0.9h);
+                detail = clamp(detail, half2(-0.45h, -0.45h), half2(0.45h, 0.45h));
                 normalWS = normalize(normalWS + half3(detail.x, 0, detail.y));
 
                 half3 viewDir = SafeNormalize(_WorldSpaceCameraPos.xyz - i.positionWS);
@@ -304,7 +305,9 @@ Shader "SiliconToon/WaterSurface"
 
                 // ---- 菲涅尔：art 指定 0.02 + 0.98*pow(1-dot(N,V),5) ----
                 half fres = 0.02h + 0.98h * pow(1.0h - saturate(dot(normalWS, viewDir)), max(1.0h, _SiSurfFresnelPower));
-                col = lerp(col, _SiSurfHorizon.rgb, fres * 0.75h);
+                // 2026-12-10 对拍修复：掠射角在水面上占绝大多数像素，原来 fres*0.75 直接压到地平线灰
+                // 把整片海刷成灰白。地平线色降为兜底色（0.30），真正的掠射亮面交给下面的平面倒影接管。
+                col = lerp(col, _SiSurfHorizon.rgb, fres * 0.30h);
 
                 // ---- 高光：Blinn 指数 + 强度，只落在波峰（art 配方 320~600 / 1.2~2.0 / rough 0.12~0.20）----
                 half3 halfV = normalize(viewDir + lightDir);
@@ -314,17 +317,24 @@ Shader "SiliconToon/WaterSurface"
                 half glint = glintCore * crestMask * _SiSurfGlintStrength;
                 col += min(lightCol, half3(1, 1, 1)) * glint;
 
-                // ---- 平面反射（keyword 常驻；无反射 RT 时 _SiReflectionStrength=0 → 该项为 0）----
-                #ifdef _SI_PLANAR_REFLECTION
-                    if (_SiReflectionStrength > 0.001)
-                    {
-                        float2 reflUV = uv + normalWS.xz * 0.02;
-                        reflUV.y = 1.0 - reflUV.y;
+                // ---- 平面反射（常驻路径；无反射时全局 _SiReflectionStrength=0 → 走地平线兜底）----
+                if (_SiReflectionStrength > 0.001)
+                {
+                        float4 rclip = mul(_SiReflVP, float4(i.positionWS, 1.0));
+                        float2 reflUV = rclip.xy / max(1e-5, rclip.w) * 0.5 + 0.5;
+                        reflUV += normalWS.xz * 0.02;
+                        #if UNITY_UV_STARTS_AT_TOP
+                            reflUV.y = 1.0 - reflUV.y;
+                        #endif
                         half3 refl = tex2D(_SiReflectionTex, saturate(reflUV)).rgb;
-                        half rw = saturate((half)_SiReflectionStrength) * fres * 0.85h;
-                        col = lerp(col, refl, rw);
-                    }
-                #endif
+                        // 掠射面 = 镜面：权重直接跟 fres，且不低于地平线兜底（0.30）
+                        half rw = saturate((half)_SiReflectionStrength) * saturate(fres * 1.2h);
+                        col = lerp(col, refl, max(rw, fres * 0.30h));
+                }
+                else
+                {
+                    col = lerp(col, _SiSurfHorizon.rgb, fres * 0.55h);
+                }
 
                 // ---- 次表面散射：必须乘主光颜色与阴影衰减，否则夜里泛白过曝 ----
                 half backLit = pow(saturate(dot(-viewDir, lightDir)), 4.0h);
