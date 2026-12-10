@@ -148,15 +148,20 @@ Shader "SiliconToon/WaterSimple"
                 g = clamp(g, float2(-0.6, -0.6), float2(0.6, 0.6));
                 float3 N = normalize(float3(g.x, 1.0, g.y));
 
-                // 泡沫：深度带 mask + 双频噪声 + smoothstep（对标结构）
-                float shore = saturate(1.0 - vDepth / max(0.01, _FoamWidth));
-                float2 fu1 = p * _FoamScale + float2(t * _FoamSpeed, -t * _FoamSpeed * 0.6);
-                float2 fu2 = p * _FoamScale * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed);
-                float foamTex = saturate(ValueNoise(fu1) * 0.7 + ValueNoise(fu2) * 0.55);
-                // 2026-12-10 夜班修复（白水根因）：原式 shore→0 时 smoothstep(0,0.35,noise) 仍对半屏出白，
-                // 深海整片被泡沫覆盖。正解=泡沫只在浅水出现。
-                float foamGate = saturate(shore * 2.0);
-                float foam = smoothstep(0.35, 0.80, foamGate * (0.55 + foamTex)) * _SiFoamCol.a;
+                // ==== 泡沫（抄 SW2 Foam.hlsl 结构，W4）====
+                // 对标：PackedUV 双 UV（主/次 + 各自速度）→ sample → 相加 → smoothstep(foamMask, foamMask+1, tex)
+                float2 foamUV = p * _FoamScale;
+                float2 uvMain = foamUV + float2(t * _FoamSpeed, t * _FoamSpeed * 0.35);
+                float2 uvSub  = foamUV * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed * 0.8);
+                float f1 = ValueNoise(uvMain);
+                float f2 = ValueNoise(uvSub);
+                // 斜坡泡沫：法线越倾斜泡沫越强（对标 slopeMask），这里用 1-|N.y| 近似
+                float slopeMask = saturate(1.0 - abs(N.y));
+                float foamTex = saturate(f1 * 0.75 + f2 * 0.55 + slopeMask * 0.25);
+                // 深度 mask：0=深水不封口，1=浅水满泡沫（对标 foamMask 语义）
+                float foamMask = saturate(1.0 - vDepth / max(0.01, _FoamWidth));
+                // 关键：用 mask 当阈值下界、mask+1 当上界（对标原式），深海 mask=0 时需 tex>1 才出沫 → 不出
+                float foam = smoothstep(foamMask, foamMask + 1.0, foamTex * (0.6 + 0.9 * foamMask)) * _SiFoamCol.a;
                 albedo = lerp(albedo, cFoam, foam);
 
                 if (_DebugDepth > 1.5h && _DebugDepth < 2.5h) return half4(albedo, 1);
