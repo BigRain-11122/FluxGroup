@@ -115,15 +115,38 @@ def selftest():
     return 0 if ok else 2
 
 
+def check_receipt(path):
+    """B4：读编辑器出包回执（VendorBuildGuard 写的 vendor-boundary-receipt.json）。"""
+    errs = []
+    if not os.path.isfile(path):
+        return ["B4 回执不存在：%s" % path]
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            r = json.load(fh)
+    except Exception as e:  # noqa: BLE001 - 回执坏了就要报出来
+        return ["B4 回执不是合法 JSON：%s" % e]
+    if int(r.get("rc", 1)) != 0:
+        errs.append("B4 回执 rc=%s（玩家包体含外部素材）" % r.get("rc"))
+    hits = r.get("vendor_hits") or []
+    if hits:
+        errs.append("B4 回执列出 %d 个外部素材入包，首个 %s" % (len(hits), hits[0]))
+    if int(r.get("used_assets", 0)) == 0:
+        errs.append("B4 used_assets=0：出包未开 DetailedBuildReport，回执不能作判据")
+    return errs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--receipt", default=None, help="编辑器出包回执 json（VendorBuildGuard 产出）")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     errs, warns, stat = check(root())
+    if a.receipt:
+        errs += check_receipt(a.receipt)
     if a.json:
         print(json.dumps({"errors": errs, "warnings": warns, "stats": stat}, ensure_ascii=False, indent=2))
     for e in errs:
