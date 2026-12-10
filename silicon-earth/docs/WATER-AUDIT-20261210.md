@@ -110,3 +110,4 @@ Tuanjie.exe -batchmode -executeMethod SiWaterShowcaseShots.Run ...
 | 21:45 | W3 深度 pass | **实测结论：水面不应写深度纹理**。探针 sceneEye≈98.8m > surfaceEye≈83.1m，说明深度纹理里是水面后的海底、深度差=水厚（泡沫/折射需要的正是它）。补的 DepthOnly 在 URP 透明队列下不进深度预通道，画面 Δ 未变（仍 10/−7/−3） | 进 W4 |
 | 21:58 | W4 泡沫结构 | 按 SW2 Foam.hlsl 重写：主/次双 UV 独立滚动 + 斜坡项 + smoothstep(foamMask, +1, tex)；实测全图近白像素 **0/12825**（无成片白斑），岸线泡沫可见；均值 Δ 仍 10/−7/−3 | 进 W5 边缘淡出 |
 | 22:40 | W5 边缘淡出 | 已实现：按网格 UV 到边界距离淡出 alpha（改用 UV 而非世界尺寸，避免依赖 mesh bounds）。验证受阻：compare 机位在水面内部，画面看不到水面网格边界，无法判定「边缘无直线切口」 | 下轮加一个能拍到水面外缘的机位再验收 |
+| 22:52 | W5 二次尝试 | 加了「边缘机位」（相机拉到水面外侧俯拍）。执行时 ShotEdge 内抛异常（log 指向 SiWaterCompare.cs:253 附近），边缘图未产出 → 仍未验收 | 下轮先修 ShotEdge（相机/材质引用），再判边缘 |
