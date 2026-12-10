@@ -102,6 +102,8 @@ Shader "SiliconToon/WaterSimple"
             half4 Frag(Varyings i) : SV_Target
             {
                 if (_DebugDepth > 8.5h) return half4(1, 0, 1, 1);   // 绑定验证
+                if (_DebugDepth > 3.5h && _DebugDepth < 4.5h) return half4(_SiBaseCol.rgb, 1);
+                if (_DebugDepth > 4.5h && _DebugDepth < 5.5h) return half4(_SiShallowCol.rgb, 1);
 
                 float t = _Time.y;
                 float2 uv = i.screenPos.xy / max(1e-5, i.screenPos.w);
