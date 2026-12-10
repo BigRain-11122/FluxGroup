@@ -152,7 +152,10 @@ Shader "SiliconToon/WaterSimple"
                 float2 fu1 = p * _FoamScale + float2(t * _FoamSpeed, -t * _FoamSpeed * 0.6);
                 float2 fu2 = p * _FoamScale * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed);
                 float foamTex = saturate(ValueNoise(fu1) * 0.7 + ValueNoise(fu2) * 0.55);
-                float foam = smoothstep(shore, shore + 0.35, foamTex) * _SiFoamCol.a;
+                // 2026-12-10 夜班修复（白水根因）：原式 shore→0 时 smoothstep(0,0.35,noise) 仍对半屏出白，
+                // 深海整片被泡沫覆盖。正解=泡沫只在浅水出现。
+                float foamGate = saturate(shore * 2.0);
+                float foam = smoothstep(0.35, 0.80, foamGate * (0.55 + foamTex)) * _SiFoamCol.a;
                 albedo = lerp(albedo, cFoam, foam);
 
                 if (_DebugDepth > 1.5h && _DebugDepth < 2.5h) return half4(albedo, 1);
