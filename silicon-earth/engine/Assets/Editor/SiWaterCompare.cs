@@ -158,10 +158,10 @@ public static class SiWaterCompare
         m.SetFloat("_SiSurfOpacity", 0.95f);
         // ==== WaterSimple 参数（逐项抄 StylizedWater2_Desktop.mat）====
         m.SetColor("_SiShallowCol", new Color(0f, 1f, 0.98f, 1f));        // _ShallowColor
-        m.SetColor("_SiBaseCol", new Color(0f, 0.165f, 0.34f, 1f));       // _BaseColor
-        m.SetColor("_SiHorizonCol", new Color(0.68f, 1f, 0.99f, 1f));     // _HorizonColor
+        m.SetColor("_SiBaseCol", new Color(0.02f, 0.18f, 0.44f, 1f));     // 夜班W2：补蓝（对标 -16B）
+        m.SetColor("_SiHorizonCol", new Color(0.42f, 0.74f, 0.98f, 1f));  // 夜班W2：压红提蓝
         m.SetFloat("_HorizonDistance", 8f);                                // _HorizonDistance
-        m.SetFloat("_HorizonWeight", 0.15f);                               // _HorizonColor.a
+        m.SetFloat("_HorizonWeight", 0.08f);                               // _HorizonColor.a
         m.SetFloat("_DepthVertical", 8f);                                  // _DepthVertical
         m.SetFloat("_DepthHorizontal", 1f);                                // _DepthHorizontal
         m.SetFloat("_NormalStrength", 0.22f);                              // 替代法线贴图（对标用贴图）
