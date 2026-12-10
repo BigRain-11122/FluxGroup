@@ -60,6 +60,9 @@ def run_cli(*args, timeout=180):
 def main():
     s = Suite("CLI 冒烟")
     tmp = fresh_dir("resident-cli-")
+    # 真值口径（STATE-CARD §三）：人数与公共日从数据文件读，禁写死快照数字
+    N_PEOPLE = len(load_json(os.path.join(MODULE, "data", "people.json"), {}).get("people", []))
+    DAY = int(load_json(os.path.join(os.path.dirname(MODULE), "m-w2-clock", "data", "time.json"), {}).get("day", 0))
     try:
         # ---------- 1 帮助与错误码 ----------
         rc, out = run_cli("--help")
@@ -124,16 +127,16 @@ def main():
         # ---------- 4 behavior 写临时目录 ----------
         real_dir = os.path.join(MODULE, "data", "behavior")
         before_files = set(os.listdir(real_dir)) if os.path.isdir(real_dir) else set()
-        out_path = os.path.join(tmp, "behavior", "685.json")
-        rc, out = run_cli("behavior", "--day", "685", "--out", out_path)
-        s.check("behavior --day 685 --out 临时目录 返回 0", rc == 0, "rc=%d" % rc)
+        out_path = os.path.join(tmp, "behavior", "%d.json" % DAY)
+        rc, out = run_cli("behavior", "--day", str(DAY), "--out", out_path)
+        s.check("behavior --day %d --out 临时目录 返回 0" % DAY, rc == 0, "rc=%d" % rc)
         s.check("临时目录里真生成了文件", os.path.exists(out_path))
         if os.path.exists(out_path):
             doc = json.load(open(out_path, encoding="utf-8"))
-            s.check("清单结构合法（day + 12661 条 behaviors）",
-                    doc.get("day") == 685 and len(doc.get("behaviors", [])) == 12661,
-                    "%d 条" % len(doc.get("behaviors", [])))
-        rc, _ = run_cli("behavior", "--day", "685", "--out", os.path.join(tmp, "bad.txt"))
+            s.check("清单结构合法（day + %d 条 behaviors）" % N_PEOPLE,
+                    doc.get("day") == DAY and len(doc.get("behaviors", [])) == N_PEOPLE,
+                    "day=%s · %d 条" % (doc.get("day"), len(doc.get("behaviors", []))))
+        rc, _ = run_cli("behavior", "--day", str(DAY), "--out", os.path.join(tmp, "bad.txt"))
         s.check("--out 非 .json 拒绝（返回 2）", rc == 2, "rc=%d" % rc)
         rc, _ = run_cli("behavior")
         s.check("behavior 缺 --day 返回 2", rc == 2, "rc=%d" % rc)
@@ -145,16 +148,16 @@ def main():
         # ---------- 5 list 限流 ----------
         rc, out = run_cli("list")
         body = [x for x in out.splitlines() if x.startswith("  P")]
-        s.check("list 默认只打 50 人（12661 人不再刷屏）",
+        s.check("list 默认只打 50 人（%d 人不再刷屏）" % N_PEOPLE,
                 rc == 0 and len(body) == 50, "%d 行" % len(body))
-        s.check("list 默认提示另有未显示的人", "另有 12611 人未显示" in out)
+        s.check("list 默认提示另有未显示的人", "另有 %d 人未显示" % (N_PEOPLE - 50) in out)
         rc, out = run_cli("list", "5")
         body5 = [x for x in out.splitlines() if x.startswith("  P")]
         s.check("list 5 只打 5 人", rc == 0 and len(body5) == 5, "%d 行" % len(body5))
         rc, out = run_cli("list", "--all")
         body_all = [x for x in out.splitlines() if x.startswith("  P")]
-        s.check("list --all 打全量 12661 人",
-                rc == 0 and len(body_all) == 12661, "%d 行" % len(body_all))
+        s.check("list --all 打全量 %d 人" % N_PEOPLE,
+                rc == 0 and len(body_all) == N_PEOPLE, "%d 行" % len(body_all))
 
         # ---------- 6 migrate-needs（T8 迁移脚本的安全闸门）----------
         # 只验「默认预演不写盘」和「缺 --yes 拒绝写盘」两条安全语义；
@@ -242,8 +245,8 @@ def main():
             rc_m2 = _parts.merge(["--parts-dir", r3, "--people-out", p3])
             merged = load_json(p3, {})
             orig = load_json(real_people, {})
-            s.check("真实分区 merge 返回 0 且人数 = 12661",
-                    rc_m2 == 0 and len(merged.get("people", [])) == 12661,
+            s.check("真实分区 merge 返回 0 且人数 = %d" % N_PEOPLE,
+                    rc_m2 == 0 and len(merged.get("people", [])) == N_PEOPLE,
                     "%d 人" % len(merged.get("people", [])))
             s.check("merge 结果与真实 people.json 逐人一致",
                     merged.get("people") == orig.get("people"))

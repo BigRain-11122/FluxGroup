@@ -18,6 +18,10 @@ namespace SiliconEarth.Weather
         public string regionId = "R01";
         [Min(1f)] public float snapshotRefreshSeconds = 30f;
 
+        [Header("天气过渡（世界权威，客户端只管好看）")]
+        [Tooltip("快照天气切换的 crossfade 秒数；0.1 秒以下按 0.1 处理")]
+        [Min(0.1f)] public float weatherTransitionSeconds = 12f;
+
         [Header("展示时钟（世界 day 不动，只有一天内的相位在走）")]
         [Min(30f)] public float dayLengthSeconds = 600f;
         [Range(0f, 24f)] public float startHour = 8f;
@@ -42,6 +46,8 @@ namespace SiliconEarth.Weather
         private SiliconChronos _chronos;
         private SiWeatherDay _weather;
         private SiWeatherRegion _region;
+        private readonly SiWeatherFrame _frame = new SiWeatherFrame();
+        private readonly SiWeatherFxBus _fx = new SiWeatherFxBus();
         private float _hour;
         private double _yearPhase;
         private float _nextReload;
@@ -51,6 +57,10 @@ namespace SiliconEarth.Weather
 
         public SiWeatherDay Weather => _weather;
         public SiWeatherRegion Region => _region;
+        /// <summary>当前呈现权重（快照目标的平滑结果）。FX 唯一输入，禁止另起一套。</summary>
+        public SiWeatherWeights Weights => _frame.Current;
+        /// <summary>FX 权重总线；粒子/音频/后处理只在这里注册。</summary>
+        public SiWeatherFxBus Fx => _fx;
         public float Hour => SiMathRepeat(_hour, 24f);
         public bool HasWorldWeather => _weather != null;
         public string SeasonName => _weather != null ? _weather.season : SeasonFromIndex(SeasonIndexOfDay(0));
@@ -80,13 +90,30 @@ namespace SiliconEarth.Weather
         public float FogAmount => _fogAmount;
 
         public event Action<SiWeatherDay> WeatherChanged;
+        /// <summary>主导天气目标态边沿；过渡中的中间态不重复上报。</summary>
+        public event Action<SiWeatherKind, SiWeatherKind> WeatherKindChanged;
 
         private void Awake()
         {
             InitGradients();
             EnsureChronos();
+            _frame.Configure(weatherTransitionSeconds);
+            _frame.DominantChanged += OnDominantChanged;
             _hour = Mathf.Repeat(startHour, 24f);
             Reload();
+            _frame.Snap(_region);
+        }
+
+        private void OnDestroy()
+        {
+            if (_frame != null) _frame.DominantChanged -= OnDominantChanged;
+        }
+
+        private void OnDominantChanged(SiWeatherKind previous, SiWeatherKind next)
+        {
+            Debug.Log(string.Format("[SI-FRAME] kind {0} -> {1} day={2} region={3}",
+                previous, next, WorldDay, regionId));
+            WeatherKindChanged?.Invoke(previous, next);
         }
 
         private void EnsureChronos()
@@ -107,6 +134,10 @@ namespace SiliconEarth.Weather
                 Reload();
             }
 
+            // 有序帧管线：Reset→Decide→Blend→Propagate 全在 Tick 内完成，
+            // 然后统一分发权重，最后由 Apply 独占 _SW_* 全局写入。
+            _frame.Tick(Time.deltaTime, _region);
+            _fx.Dispatch(_frame.Current);
             Apply();
         }
 
@@ -176,13 +207,16 @@ namespace SiliconEarth.Weather
             float elevation = (float)snap.SolarElevationDeg;
             float day = DaylightFactor;
 
+            // 快照只决定目标；画面读帧内核的平滑权重。天气切换不再 30 秒硬跳。
             SiWeatherRegion w = _region;
-            float cloud = w != null ? w.cloud : 0.3f;
-            float fog = w != null ? w.fog : 0f;
-            float rain = w != null ? w.rain : 0f;
-            float storm = w != null ? w.storm : 0f;
-            float snow = w != null ? w.snow : 0f;
-            float wind = w != null ? w.wind : 0f;
+            SiWeatherWeights bw = _frame.Current;
+            float cloud = bw.cloudy + bw.clear * 0.1f;
+            float fog = bw.fog;
+            float rain = bw.rain + bw.storm * 0.6f;
+            float storm = bw.storm;
+            float snow = bw.snow;
+            // 风通道也走 crossfade：只读帧内核平滑值，不瞬切 region.wind。
+            float wind = _frame.CurrentWind;
 
             // 太阳色：正午偏白、低角度偏暖、夜里切月光蓝。
             float warm = Mathf.Clamp01(1f - Mathf.Abs(elevation) / 18f);
@@ -227,8 +261,11 @@ namespace SiliconEarth.Weather
 
             // 季节/天气通道：与 SiliconToon 既有契约同名，换宿主不换 shader。
             Shader.SetGlobalFloat(SID_Season, _weather != null ? _weather.season_index : 0f);
-            Shader.SetGlobalFloat(SID_SnowCover, w != null ? Mathf.Clamp01(w.snow_cover) : 0f);
-            Shader.SetGlobalFloat(SID_Wetness, w != null ? Mathf.Clamp01(w.wetness) : 0f);
+            // 雪盖/湿度走同一条过渡：其次级量延后于通道权重，但不再瞬切。
+            float snowCover = w != null ? Mathf.Clamp01(w.snow_cover) : 0f;
+            float wetness = w != null ? Mathf.Clamp01(w.wetness) : 0f;
+            Shader.SetGlobalFloat(SID_SnowCover, Mathf.Lerp(0f, snowCover, Mathf.Clamp01(bw.snow + bw.rain * 0.4f + bw.storm * 0.3f)));
+            Shader.SetGlobalFloat(SID_Wetness, Mathf.Lerp(0f, wetness, Mathf.Clamp01(bw.rain + bw.storm * 0.8f)));
             Shader.SetGlobalFloat(SID_CloudCover, Mathf.Clamp01(cloud));
             Shader.SetGlobalFloat(SID_WeatherRain, Mathf.Clamp01(rain));
             Shader.SetGlobalFloat(SID_WeatherWind, Mathf.Clamp01(wind));
@@ -238,6 +275,9 @@ namespace SiliconEarth.Weather
         public void SetHour(float hour)
         {
             _hour = SiMathRepeat(hour, 24f);
+            // 手动设时也走同一帧管线，防止取证/剧情工具把时间改了而权重停在上一帧。
+            _frame.Tick(0f, _region);
+            _fx.Dispatch(_frame.Current);
             Apply();
         }
 
@@ -245,6 +285,8 @@ namespace SiliconEarth.Weather
         {
             regionId = id;
             if (_weather != null) _region = _weather.Find(id);
+            _frame.Tick(0f, _region);
+            _fx.Dispatch(_frame.Current);
             Apply();
         }
 

@@ -19,20 +19,27 @@ import weather as silicon_weather  # noqa: E402
 def read_view(modules=MODULES):
     clock_path = modules / CLOCK / "time.json"
     state_path = modules / SETTLEMENT
+    events_path = modules / CLOCK / "events.jsonl"
     clock_raw = clock_path.read_bytes()
     state_raw = state_path.read_bytes()
     clock = json.loads(clock_raw)
     settlement = json.loads(state_raw)
-    with (modules / CLOCK / "events.jsonl").open(encoding="utf-8-sig") as stream:
-        events = [json.loads(line) for line in stream if line.strip()]
+    events_raw = events_path.read_bytes()
+    events = [
+        json.loads(line) for line in events_raw.decode("utf-8-sig").split("\n")
+        if line.strip()
+    ]
 
     counts = Counter(event["region_id"] for event in events)
     regions = settlement["regions"]
     settled_counts = {region["id"]: region["events"] for region in regions}
-    last_seq = max((int(event["id"][1:]) for event in events), default=0)
+    sequences = {int(event["id"][1:]) for event in events}
+    last_seq = max(sequences, default=0)
     if (
         clock_path.read_bytes() != clock_raw
         or state_path.read_bytes() != state_raw
+        or events_path.read_bytes() != events_raw
+        or len(sequences) != len(events)
         or last_seq != clock["seq"]
         or settlement["day"] != clock["day"]
         or len(settled_counts) != len(regions)

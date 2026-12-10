@@ -19,9 +19,12 @@ namespace SiliconEarth.Weather
         [Min(10f)] public float dayLengthSeconds = 180f;
         [Tooltip("Starting hour of day, 0-24")]
         [Range(0f, 24f)] public float startHour = 9f;
-        [Tooltip("Write sun direction / light colour / ambient from the chronos kernel. " +
-                 "Disable when a COZY bridge already owns those globals.")]
-        public bool driveSunlight = true;
+        [Tooltip("Master gate for legacy global writes. SiWorldAtmosphere (ExecutionOrder -60) " +
+                 "is the authoritative writer; leave off unless explicitly re-authorised.")]
+        public bool publishGlobals = false;
+        [Tooltip("Opt-in for legacy sun direction / light colour / ambient. Ignored unless " +
+                 "publishGlobals is on; off by default so this host never races _SW_SunDir / _SW_LightColor.")]
+        public bool driveSunlight = false;
         [Tooltip("Leave empty to auto-find / auto-add SiClimateVisualBridge on this object")]
         public SiClimateVisualBridge visualBridge;
 
@@ -62,7 +65,8 @@ namespace SiliconEarth.Weather
             _chronos = new SiliconChronos();
             _chronos.Configure(dayLengthSeconds, SiTimeMode.Virtual, 31.2f, 121.5f);
             _chronos.SetPhase(startHour / 24.0, 0.0);
-            Shader.SetGlobalFloat(SID_Season, (float)_chronos.Season);
+            // Legacy writes are gated; the authoritative host owns the season channel by default.
+            if (publishGlobals) Shader.SetGlobalFloat(SID_Season, (float)_chronos.Season);
 
             if (visualBridge == null) visualBridge = GetComponent<SiClimateVisualBridge>();
             if (visualBridge == null) visualBridge = FindObjectOfType<SiClimateVisualBridge>();
@@ -79,11 +83,11 @@ namespace SiliconEarth.Weather
             {
                 _chronos.Tick(Time.deltaTime);
                 // Season index for SiliconSeasonTint() in the cel shaders.
-                Shader.SetGlobalFloat(SID_Season, (float)_chronos.Season);
+                if (publishGlobals) Shader.SetGlobalFloat(SID_Season, (float)_chronos.Season);
 
-                // 24h lighting: without this, scenes with no COZY fell back to the machine's
-                // wall clock, so in-game time-of-day was unrelated to the game clock.
-                if (driveSunlight)
+                // 24h lighting: double-gated so this legacy host cannot overwrite the
+                // authoritative _SW_SunDir / _SW_LightColor / _SW_AmbientMin implicitly.
+                if (publishGlobals && driveSunlight)
                 {
                     var snap = _chronos.Sample();
                     Vector3 d = snap.SunDirection;

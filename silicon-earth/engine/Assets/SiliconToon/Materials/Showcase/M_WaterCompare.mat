@@ -27,7 +27,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
-    - _DebugDepth: 0
+    - _DebugDepth: 9
     - _DepthHorizontal: 1
     - _DepthVertical: 8
     - _FoamScale: 0.1

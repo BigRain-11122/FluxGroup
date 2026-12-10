@@ -4,7 +4,7 @@ using UnityEngine;
 namespace SiliconEarth.Weather
 {
     [RequireComponent(typeof(SiliconWeatherSystem))]
-    public sealed class SiliconWeatherParticles : MonoBehaviour
+    public sealed class SiliconWeatherParticles : MonoBehaviour, ISiWeatherEffect
     {
         public float followHeight = 18f;
         public int maxRainParticles = 6000;
@@ -15,6 +15,8 @@ namespace SiliconEarth.Weather
         private ParticleSystem _snow;
 
         private SiliconAtmosphereHost _atmoHost;
+        private SiWorldAtmosphere _world;
+        private bool _busBound;
         private Camera _cam;
 
         private void Awake()
@@ -30,10 +32,37 @@ namespace SiliconEarth.Weather
         private void Start()
         {
             if (_atmoHost == null) _atmoHost = FindObjectOfType<SiliconAtmosphereHost>();
+            BindWorldBus();
+        }
+
+        private void OnDisable()
+        {
+            if (_world != null && _busBound) _world.Fx.Unregister(this);
+            _busBound = false;
+        }
+
+        private void BindWorldBus()
+        {
+            if (_busBound) return;
+            if (_world == null) _world = FindObjectOfType<SiWorldAtmosphere>();
+            if (_world == null) return;
+            _world.Fx.Register(this);
+            _busBound = true;
+        }
+
+        /// <summary>统一 FX 权重契约：总线给什么就表现什么，不自己读另一套天气源。</summary>
+        public void ApplyWeather(SiWeatherWeights weights)
+        {
+            SetRate(_rain, Mathf.RoundToInt((weights.rain + weights.storm * 0.8f) * 2200f));
+            SetRate(_snow, Mathf.RoundToInt(weights.snow * 900f));
         }
 
         private void Update()
         {
+            // 世界权威路径已由总线驱动；未接到权威时才回退旧宿主，避免两个源互相盖。
+            if (!_busBound) BindWorldBus();
+            FollowCamera();
+            if (_busBound) return;
             // Prefer the new SiliconAtmosphere kernel (what the main scene actually runs);
             // fall back to the legacy SiliconWeatherSystem for old scenes. Before this, the
             // particles only ever read the legacy system, which the main scene never had —
@@ -54,8 +83,11 @@ namespace SiliconEarth.Weather
 
             SetRate(_rain, Mathf.RoundToInt(rain * 2200f + storm * 1800f));
             SetRate(_snow, Mathf.RoundToInt(snow * 900f));
+        }
 
-            // Cache Camera.main: it is a tag lookup under the hood and was called every frame.
+        // Cache Camera.main: it is a tag lookup under the hood and was called every frame.
+        private void FollowCamera()
+        {
             if (_cam == null) _cam = Camera.main;
             if (_cam != null)
                 transform.position = _cam.transform.position + Vector3.up * followHeight;

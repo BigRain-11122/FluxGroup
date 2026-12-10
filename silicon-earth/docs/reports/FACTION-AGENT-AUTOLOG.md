@@ -1,0 +1,14 @@
+# 九势力居民智能体 · 夜班推进流水（FACTION-AGENT-AUTOLOG）
+
+> 夜窗 2026-12-10T20:19:25+08:00 → 2026-12-11T09:00:00+08:00；每轮实测 Get-Date，20min 一轮；本文件只追加不删改。
+
+| 时间戳 | 任务ID | layer | selftest | run_all --quick | test_cli | verify | 下一项 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-10T20:38:23+08:00 | FAC-13 | L1 | 0 | 0 | 0 | 0 | FAC-01 | done；run_all 需 PYTHONIOENCODING=utf-8（默认 GBK 管道下中文被重编码致假失败，非回归） |
+| 2026-12-10T20:58:08+08:00 | FAC-01 | L1 | 0 | 0 | 0 | 0 | FAC-14 | done；账本 v0.2 契约 note+5 defs 纯新增，version 仍 0.1；verify 20 项·5 类负控全红·元负控 0 拒；9/20 条既有哈希逐字节不变；首版只涨不减负控构造错自校验 FAIL 后修正 |
+| 2026-12-10T21:17:46+08:00 | FAC-14 | L1 | 0 | 0 | 0 | 0 | FAC-02 | done；账本—记忆接口契约：event_id ^E\\d{4}$+哨兵 __none__、四字段映射、五类坏锚（无锚/孤账/跨居民/未来日/重复账）各打红、元负控放水器 0 拒；派生重算逐字节一致 c53c7ca560e1；三新文件零改 data/ 与既有契约；首跑 sentinel 变量名笔误 rc=1 改 sentinel_doc 后全绿 |
+| 2026-12-10T21:38:14+08:00 | FAC-02 | L2 | 0 | 0 | 0 | 0 | FAC-10 | done；势力账本运行时纯函数 ledger.py（heat 半衰期 30 天单调不增/零半衰期抛错、make_entry 带 resident_id+event_id 双锚、reconcile 双方动作位+refuse 独立态、perceived=heat×kinship 不连坐、to_memory 四字段映射），verify test_ledger 32/0；负控探针 12 项全红（单调/零半衰期/heat0 越界/未知 kind/单方和解/拒绝独立/零感知/连坐吞掉/五类坏锚/重复账/元负控）跑完即删，正式 test_ledger 内建同类负控常驻；新 3 文件（ledger.py/test_ledger.py/LEDGER-v02.md）零改 data/ 与 CONTRACTS/ |
+| 2026-12-10T21:41:52+08:00 | FAC-10 | L2 | 0 | 0 | 0 | 0 | FAC-04 | done；llm_fill.py 新增输入净化纯函数层（6 类注入模式 detect/neutralize/wrap_untrusted/safe_prompt_value/apply_to_node），run() 两处 prompt 消费前对自由文本真实接入；gate() 输出判定未改；verify test_llm_sanitize 25/0；负控探针 17 项全红（6 类注入检出+净化零命中+普通不误伤+gate 放行+元负控放水器+不连坐）跑完即删；全节点消费前净化断言覆盖实测 59 节点（≥口径45）×3 字段；原有 data/（43/6564 行）零改 |
+| 2026-12-10T21:47:42+08:00 | FAC-04 | L3 | 0 | 0 | 0 | 0 | FAC-06 | done；签名标定：新增 faction_signature.py 工具+报告 FACTION-SIGNATURE-BASELINE-20261210.md（2618B·两次生成逐字节一致 SHA AE05B820）；全量 13977 人 day=885·适应率 0.1536→0.1500（≥10%）·九势力 S=TVD(vs全default) 逐势力落报告；最弱资本方(S=0/3124人) goal 1.1→0.5 使 S 0→0.5755；五闸全绿含 verify test_agent_core 26项无回归+FAC13 verify_profiles；负控探针 8 项全红（TVD 边界/回退旋钮 S=0/非恒正/元负控）跑完即删；仅改 faction-profiles.json 一数值+新工具+报告，src/与硬约束顺序零改。注：本轮执行前漏标 doing，收尾补 taken 轨迹（taken_at 用本轮开始实测 21:42:18） |
+| 2026-12-10T21:51:50+08:00 | FAC-06 | L3 | 0 | 0 | 0 | 0 | FAC-11 | done；agent_core 新增 W_GROUP_HELP=0.3，help_neighbor 乘数追加 (1+0.3×同区同势力互助比例)+理由码 group_help:，只放大已有 reciprocity、无受助史不无中生有；test_agent_core 追加 5 项断言（放大 0.0600→0.0740/外区外势力不放大/无受助史不生效用/理由码/硬约束顺序）；四闸全绿含 verify test_agent_core 无回归；负控探针 4 项全红（正控通道存在/外区外势力过滤/元负控非空转/Group逐位）跑完即删；两处断言 FAIL 均按实测修（比值硬编码改真值重建、round 误差改 round 重建）未放宽验收；FAC-04 签名报告复算逐字节一致无回归；social.py 零改 |
+| 2026-12-10T21:54:05+08:00 | FAC-11 | L3 | 0 | 0 | 0 | 0 | FAC-07 | done；social.py 新增跨区同势力弱互动纯函数（CROSS_REGION_FACTOR=0.3<同区1.0，cross_region_bias 只取同power跨区不含本人、与group_bias不双计，weak_mutual=系数×比例），test_agent_core 追加 6 项断言（跨区通道/系数严格小于同区/纯外势力零/同区不进跨区桶/混合只挑跨区/确定性）；四闸全绿含 verify test_agent_core；负控探针 7 项全红（正控通道/纯外势力零/同区不进桶/系数<1/打折/元负控非空转/确定性）跑完即删；FAC-04 签名报告复算逐字节一致无回归（弱互动未接进 decide）；agent_core 决策与 data/ 零改 |

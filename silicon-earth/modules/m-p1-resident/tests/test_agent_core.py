@@ -211,5 +211,71 @@ check(r_hd["action"] == "find_unrecognized", "硬约束顺序不变：八成群�
 out2 = core.evaluate(people, memories, bonds, events, day, regions, profiles, 300)
 check(out2["group_shift_rate"] is not None and core.evaluate(people, memories, bonds, events, day, regions, profiles, 300) == out2,
       "evaluate 接入群体项（两遍法）可复算：group_shift_rate=%.3f" % out2["group_shift_rate"])
+# ===== FAC-06：同区同势力互助对 help_neighbor 的放大（只进效用层，硬约束顺序不变） =====
+me6 = dict(base, region_id="R02", power="协议方")
+hb6 = [{"a": "P1", "b": "PX", "helped": 1, "last_day": day - 40}]   # 出了 30 天还债窗口 → 落到 help_neighbor 效用层
+pop6 = {"PX": dict(me6, id="PX")}
+for i in range(1, 6):
+    pop6["Q%d" % i] = dict(me6, id="Q%d" % i)
+pop6["FAR"] = dict(me6, id="FAR", region_id="R01")      # 同势力、外区
+pop6["OTHER"] = dict(me6, id="OTHER", power="资本方")   # 同区、外势力
+# 受助人是 PX（本人），必须把 b 指向 PX：pop 里用显式 id，事故避免 hb6 里 last_day 触发 repay 硬约束
+int_help80 = [{"person_id": "Q%d" % i, "code": "help_neighbor" if i <= 4 else "unfinished", "day": day} for i in range(1, 6)]
+int_nohelp = [{"person_id": "Q%d" % i, "code": "unfinished", "day": day} for i in range(1, 6)]
+int_outhelp = list(int_nohelp) + [
+    {"person_id": "FAR", "code": "help_neighbor", "day": day},
+    {"person_id": "OTHER", "code": "help_neighbor", "day": day},
+]
+me6 = dict(me6, id="PX")
+r_help80 = core.decide(me6, [], hb6, day, calm, [], profiles, people=pop6, intents=int_help80)
+r_nohelp = core.decide(me6, [], hb6, day, calm, [], profiles, people=pop6, intents=int_nohelp)
+r_outhelp = core.decide(me6, [], hb6, day, calm, [], profiles, people=pop6, intents=int_outhelp)
+h80, h0, hout = (r_help80["scores"]["help_neighbor"], r_nohelp["scores"]["help_neighbor"], r_outhelp["scores"]["help_neighbor"])
+hbias80 = soc.group_bias(me6, pop6, int_help80, day).get("help_neighbor", 0.0)
+# scores 返回时 round(v,3)，故用 round 后的 h0 重建期望值，避免比值放大 round 误差
+check(h0 > 0 and h80 > h0 and hbias80 > 0 and abs(h80 - round(h0 * (1 + 0.3 * hbias80), 3)) < 1e-9,
+      "同区同势力 %.0f%% 互助 → help_neighbor 效用 %.4f > 无互助 %.4f，放大因子 1+0.3×%.2f=%.3f（+group_help）" % (100 * hbias80, h80, h0, hbias80, 1 + 0.3 * hbias80))
+check("group_help:%.2f" % hbias80 in r_help80["reasons"] and not any(x.startswith("group_help:") for x in r_nohelp["reasons"]),
+      "理由码 group_help:%.2f 只在真放大时出现（无互助不挂码）" % hbias80)
+check(hout == h0,
+      "外区/外势力互助不放大：外区+外势力都去 help_neighbor 时 %.4f == 无互助 %.4f（不连坐）" % (hout, h0))
+check(core.decide(me6, [], [], day, calm, [], profiles, people=pop6, intents=int_help80)["scores"].get("help_neighbor", 0) == 0,
+      "无受助史者不无中生有：同区同势力互助也不凭空生出 help_neighbor 效用")
+# 原 14 项行为断言不回归：硬约束顺序仍压过互助群体项
+r_hard6 = core.decide(dict(me6, memory_span="三年"), [{"person_id": "PX", "kind": "lost", "unrecognized": "P1"}], hb6, day, calm, [], profiles, people=pop6, intents=int_help80)
+check(r_hard6["action"] == "find_unrecognized", "硬约束顺序不变：八成同势力互助 + 有信任，也压不过「去找认不出的人」")
+
+# ===== FAC-11：跨区同势力弱互动（关系型弱放大，系数严格小于同区；纯外势力零影响） =====
+me11 = {"id": "PX", "region_id": "R02", "power": "协议方"}
+F1 = dict(me11, id="F1", region_id="R01")    # 同势力、跨区
+F2 = dict(me11, id="F2", region_id="R03")    # 同势力、跨区
+N1 = dict(me11, id="N1", region_id="R02")    # 同势力、同区
+O1 = dict(me11, id="O1", region_id="R01", power="资本方")   # 外势力、跨区
+O2 = dict(me11, id="O2", region_id="R02", power="资本方")   # 外势力、同区
+pop11 = {p["id"]: p for p in (me11, F1, F2, N1, O1, O2)}
+int_far11 = [{"person_id": "F1", "code": "help_neighbor", "day": day},
+             {"person_id": "F2", "code": "help_neighbor", "day": day}]
+int_near11 = [{"person_id": "N1", "code": "help_neighbor", "day": day}]
+int_out11 = [{"person_id": "O1", "code": "help_neighbor", "day": day},
+             {"person_id": "O2", "code": "help_neighbor", "day": day}]
+cb_far = soc.cross_region_bias(me11, pop11, int_far11, day)
+weak_far = soc.weak_mutual(me11, pop11, int_far11, day)
+check(cb_far.get("help_neighbor", 0) > 0 and weak_far > 0,
+      "跨区同势力 2 人互助 → 跨区分布 %.2f·弱强度 %.3f（通道存在）" % (cb_far.get("help_neighbor", 0), weak_far))
+check(soc.CROSS_REGION_FACTOR < 1.0 and abs(weak_far - round(soc.CROSS_REGION_FACTOR * cb_far["help_neighbor"], 4)) < 1e-9,
+      "弱互动系数 %.2f 严格小于同区 1.0，弱强度=系数×跨区比例（严格小于同区放大）" % soc.CROSS_REGION_FACTOR)
+check(soc.weak_mutual(me11, pop11, int_out11, day) == 0.0 and soc.cross_region_bias(me11, pop11, int_out11, day) == {},
+      "负控：纯外势力（跨区+同区）零影响（可打红）")
+check(soc.cross_region_bias(me11, pop11, int_near11, day).get("help_neighbor", 0) == 0,
+      "同区同势力意图不进跨区桶（与 group_bias 不双计）")
+mixed = int_far11 + int_near11 + int_out11
+check(soc.cross_region_bias(me11, pop11, mixed, day) == cb_far,
+      "混合意图里只挑跨区同势力：外区外势力与同区都不混入")
+check(soc.weak_mutual(me11, pop11, mixed, day) == soc.weak_mutual(me11, pop11, mixed, day)
+      and soc.cross_region_bias(me11, pop11, mixed, day) == cb_far,
+      "确定性逐字节保持：同输入两次跨区信号完全相同")
+
 print("S1/S2 追加：检索分排序 · 反思触发 · 信任/名声 · 群体倾向已接入（300 人分布：%s）" % "，".join("%s=%d" % kv for kv in sorted(out2["distribution"].items())))
+print("FAC-06 追加：同区同势力互助放大 help_neighbor（外区/外势力不放大·无受助史不无中生有·硬约束顺序不变）")
+print("FAC-11 追加：跨区同势力弱互动（系数 0.3<1·纯外势力零·不双计·确定性）")
 sys.exit(0 if ok else 1)

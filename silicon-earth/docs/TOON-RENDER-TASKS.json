@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "scope": "silicon-earth 卡通 PBR 渲染线（唯一任务入口）",
+  "authority": "CEO 令：只管硅基宇宙卡通 PBR 渲染；列好任务，晚上逐步推进，科学推进，不要停，高效且科学，频率要高",
+  "night_window": {
+    "start": "2026-12-10T20:15:00+08:00",
+    "end": "2026-12-11T09:00:00+08:00",
+    "cadence_minutes": 20,
+    "worker_schedule_id": "27c4c56e-0d93-4a02-8b89-270c42f676aa",
+    "handoff_schedule_id": "13ec7e2c-5cc1-492f-913a-bc3691bded4b",
+    "note": "实测时间闸：>=end 即停手写交接；白天只读体检；收尾任务 09:00 出 TOON-RENDER-HANDOFF-20261211.md"
+  },
+  "rules": [
+    "一次只动一条任务，跑稳再动下一条（禁并发3路径引入竞态）",
+    "每项 verify 必须能被打红：故意破坏对应实现即 FAIL，否则不算验收",
+    "状态只有 todo/doing/done/blocked；blocked 必须写 blocked_on（谁/什么卡住）",
+    "真编译/GUI 取证需编辑器窗口；被并行线占用时禁开第二实例、禁杀他人进程，标 blocked_on=editor-busy",
+    "静态闸能过就先过静态，真编译待窗口补；不得用静态绿冒充真编译绿"
+  ],
+  "updated_at": "2026-12-10T20:15:00+08:00",
+  "tasks": [
+    {
+      "id": "TR-01",
+      "title": "NPR v2 五死函数真接线 + 静态闸 v3",
+      "status": "done",
+      "priority": "P0",
+      "acceptance": "RampLUT/Matcap/Dither/Aniso/Triplanar 真调用；负控打红；零回归默认关",
+      "verify": "python engine/Tools/verify_toon_static.py",
+      "evidence": "TOON-REFACTOR-20261210.md: 43项PASS + 负控calls=0",
+      "blocked_on": null
+    },
+    {
+      "id": "TR-02",
+      "title": "Terrain 补 ShadowCaster+DepthOnly + 契约闸扩6支",
+      "status": "done",
+      "priority": "P0",
+      "acceptance": "Terrain 三pass齐全、CBUFFER逐字一致、契约闸含Terrain",
+      "verify": "python engine/Tools/verify_toon_static.py",
+      "evidence": "静态闸 pass.shadow:Terrain + cbuffer.identical:Terrain PASS",
+      "blocked_on": null
+    },
+    {
+      "id": "TR-03",
+      "title": "真编译闸：SiToonVerifyAll(9支)+SiToonPostContract 跑出绿回执",
+      "status": "blocked",
+      "priority": "P0",
+      "acceptance": "SHADER_ERRORS=0；toon-contract.json fail=0；回执时间新于本轮改动",
+      "verify": "编辑器内 -executeMethod SiToonVerifyAll.Run 与 SiToonPostContract.Run",
+      "evidence": null,
+      "blocked_on": "editor-busy: 并行water线占编辑器(10 Tuanjie+25 ShaderCompiler)，禁开第二实例",
+      "unblock_when": "Get-Process TuanjieShaderCompiler 数=0 且 ILPP=0"
+    },
+    {
+      "id": "TR-04",
+      "title": "街角生产场景真生成 + 首街四相位定妆图",
+      "status": "blocked",
+      "priority": "P0",
+      "acceptance": "StreetCorner.unity落盘；回执verdict=PASS且polygonRefs=0；4张定妆图MAD/亮度带内",
+      "verify": "-executeMethod SiStreetCornerBuilder.RunBatch；再 SiToonPostProof",
+      "evidence": "静态闸 verify_street_corner.py 19项PASS（脚本层），真场景待生成",
+      "blocked_on": "editor-busy: 同TR-03；且依赖TR-03真编译绿",
+      "unblock_when": "TR-03 done"
+    },
+    {
+      "id": "TR-05",
+      "title": "ramp/matcap/aniso 逐个打开开关出像素对照",
+      "status": "todo",
+      "priority": "P1",
+      "acceptance": "每个开关 off/on 同机位截图 MAD>0；驱动参数真实接线",
+      "verify": "SiToonPostProof + 逐开关像素统计",
+      "evidence": null,
+      "blocked_on": "TR-04 done（需真实场景）",
+      "depends_on": ["TR-04"]
+    },
+    {
+      "id": "TR-06",
+      "title": "_SW_FogColor 桥接到后处理 _SiFogColor 修天气断链",
+      "status": "todo",
+      "priority": "P1",
+      "acceptance": "天气切雾色时后处理雾色随之变化；有像素对照",
+      "verify": "桥接后跑四天气截图对雾色取样",
+      "evidence": null,
+      "blocked_on": "TR-03 done（需真编译验C#改动）",
+      "depends_on": ["TR-03"]
+    },
+    {
+      "id": "TR-07",
+      "title": "变体预算口径对齐：用 stripper 后 effective 判据替代 raw 裸乘",
+      "status": "done",
+      "priority": "P1",
+      "acceptance": "真门禁用 effective≤768 判据；12支全绿；负控打红（删stripper关键字→FAIL）；dual口径raw/effective分开",
+      "verify": "python engine/Tools/verify_variant_budget.py",
+      "evidence": "worst_effective=38 budget=768 fails=0 PASS；负控 FAIL stripper.def:_SHADOWS_SOFT_LOW MISSING；calc_variants.py 双口径表",
+      "blocked_on": null
+    },
+    {
+      "id": "TR-08",
+      "title": "双水体合并：WaterSurface 为主、退役 WaterSimple、DepthOnly 契约",
+      "status": "todo",
+      "priority": "P2",
+      "acceptance": "三支并一支；四时刻像素对照无回归；Wave 函数共享",
+      "verify": "水面四时刻截图对照 + 静态闸",
+      "evidence": null,
+      "blocked_on": "TR-03 done",
+      "depends_on": ["TR-03"]
+    },
+    {
+      "id": "TR-09",
+      "title": "材质迁移：1811 张 URP/Lit 按分档迁 SiliconToon",
+      "status": "todo",
+      "priority": "P2",
+      "acceptance": "分批apply有JSON快照可回滚；SiliconToon材质占比上升；风格无回归",
+      "verify": "SiToonMaterialMigrator -apply + 占比统计",
+      "evidence": null,
+      "blocked_on": "TR-04 done（需先看真实场景风格）",
+      "depends_on": ["TR-04"]
+    }
+  ]
+}

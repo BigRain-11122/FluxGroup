@@ -81,6 +81,31 @@ namespace SiliconEarth.Weather
     {
         public const string FileName = "region-view.json";
 
+        /// <summary>
+        /// 纯校验：把 TryLoad 的拒收条件抽成无副作用入口，EditMode 可用内存视图覆盖边界，
+        /// 不必改写真实 region-view.json（世界快照只读）。
+        /// </summary>
+        public static bool Validate(SiSnapshotWeatherView view, out string error)
+        {
+            error = null;
+            if (view == null)
+            {
+                error = "区域快照为空";
+                return false;
+            }
+            if (view.weather == null || view.weather.regions == null || view.weather.regions.Length == 0)
+            {
+                error = "快照缺 weather 块（世界导出器版本过旧）";
+                return false;
+            }
+            if (view.weather.day != view.day)
+            {
+                error = "weather.day 与快照 day 不一致：" + view.weather.day + " vs " + view.day;
+                return false;
+            }
+            return true;
+        }
+
         public static bool TryLoad(out SiWeatherDay weather, out string path, out string error)
         {
             weather = null;
@@ -96,21 +121,7 @@ namespace SiliconEarth.Weather
             {
                 string json = File.ReadAllText(path);
                 var view = JsonUtility.FromJson<SiSnapshotWeatherView>(json);
-                if (view == null)
-                {
-                    error = "区域快照为空";
-                    return false;
-                }
-                if (view.weather == null || view.weather.regions == null || view.weather.regions.Length == 0)
-                {
-                    error = "快照缺 weather 块（世界导出器版本过旧）";
-                    return false;
-                }
-                if (view.weather.day != view.day)
-                {
-                    error = "weather.day 与快照 day 不一致：" + view.weather.day + " vs " + view.day;
-                    return false;
-                }
+                if (!Validate(view, out error)) return false;
                 weather = view.weather;
                 return true;
             }

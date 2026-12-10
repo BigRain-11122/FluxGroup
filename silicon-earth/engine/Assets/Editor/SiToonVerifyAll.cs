@@ -26,7 +26,7 @@ public static class SiToonVerifyAll
         string[] targets = {
             "SiliconToon/Ground", "SiliconToon/Building", "SiliconToon/Character",
             "SiliconToon/Simple", "SiliconToon/Sky", "SiliconToon/Particle",
-            "SiliconToon/Water"
+            "SiliconToon/Water", "SiliconToon/Foliage", "SiliconToon/Terrain"
         };
         int errs = 0, missing = 0;
         foreach (var n in targets)

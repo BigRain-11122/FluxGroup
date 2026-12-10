@@ -1,0 +1,360 @@
+{
+  "schema": "silicon-weather-tasks-v1",
+  "created_at": "2026-12-10T20:18:20+08:00",
+  "owner_job_id": "4",
+  "scope": "硅基宇宙天气线（仅天气呈现与自研 SiliconWeather，不改世界权威天气函数）",
+  "night_window": {
+    "start": "2026-12-10T20:18:00+08:00",
+    "end": "2026-12-11T09:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "rule": "每轮先 Get-Date 实测；>=2026-12-11T09:00 只出交接单不再推进；19:00-09:00 可写盘，其余只读体检"
+  },
+  "cadence_minutes": 15,
+  "schedules": {
+    "autopilot_id": "04059566-5e79-4579-88fe-4198cb9743be",
+    "handoff_id": "d0ece5c1-f208-4f46-ad2f-ff27789ac79e"
+  },
+  "state_machine": ["todo", "doing", "done", "blocked"],
+  "write_whitelist": [
+    "docs/SILICON-WEATHER-TASKS.json",
+    "docs/reports/WEATHER-*.md",
+    "engine/Assets/SiliconWeather/**",
+    "engine/Tools/verify_weather_static.py",
+    "engine/Logs/si-weather-*.log"
+  ],
+  "hard_redlines": [
+    "不碰 engine/Assets/SiliconToon、engine/Assets/Editor、engine/Assets/Art、engine/Assets/_External/Vendor/ThirdParty/VFX/COZY、modules/*、docs/design/*",
+    "不改 modules/m-w2-clock/weather.py；世界天气权威只读",
+    "不复制 COZY 代码/GUID/CZY_ ID/Profile/asset；只借鉴思路",
+    "不 push、不对外发布、不杀他人进程、不开第二个编辑器实例",
+    "静态绿不等于真编译绿；回执必须带命令、退出码、产物绝对路径"
+  ],
+  "external_blockers": [
+    {
+      "id": "EXT-01",
+      "title": "整工程 EditMode 被并行文件编译错误挡住",
+      "evidence": "engine/Assets/Editor/SiStreetCornerBuilder.cs:106 CS1503；该文件 19:58 为未跟踪并行件",
+      "policy": "天气线不修；监控其归零后解锁 SW-02"
+    },
+    {
+      "id": "EXT-02",
+      "title": "版权干净闸被既有 PolygonToon 资产挡住",
+      "evidence": "engine/Tools/verify_clean_build.py G2_HIT Assets/Art/PolygonToon/**",
+      "policy": "天气线不修；不把 clean build FAIL 说成天气线失败"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SW-01",
+      "priority": "P0",
+      "status": "done",
+      "title": "天气线静态闸 + 负控",
+      "scope": ["engine/Tools/verify_weather_static.py"],
+      "accept": "检查新类存在、40 行内无第三方标记、SiWeatherFrame.cs.meta 含 MonoImporter 且 GUID 长度 60、五阶段枚举顺序、FX 总线与 crossfade 测试名在场；--self-test 必须能故意破坏后判红",
+      "verify": ["python engine/Tools/verify_weather_static.py --self-test", "python engine/Tools/verify_weather_static.py"],
+      "blocked_on": [],
+      "evidence": [
+        {
+          "at": "2026-12-10T20:19:00+08:00",
+          "commands": ["python engine/Tools/verify_weather_static.py --self-test", "python engine/Tools/verify_weather_static.py"],
+          "exit_codes": [0, 0],
+          "key_lines": ["SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True", "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 VERDICT=PASS"],
+          "artifact": "D:\\FluxGroup\\silicon-earth\\engine\\Tools\\verify_weather_static.py"
+        }
+      ]
+    },
+    {
+      "id": "SW-02",
+      "priority": "P0",
+      "status": "blocked",
+      "title": "整工程 EditMode 真闭环",
+      "scope": ["engine/Logs/si-weather-*.log"],
+      "accept": "外部编译错归零且编辑器空闲后，Tuanjie -runTests -testPlatform EditMode 日志 OURS_CS_ERRORS=0 且 SiWeatherFrameTests 全绿；记录日志绝对路径",
+      "verify": ["Get-Process TuanjieShaderCompiler,Unity.ILPP.Runner 数量均为 0", "Tuanjie.exe -batchmode -nographics -quit -runTests -testPlatform EditMode"],
+      "blocked_on": ["EXT-01", "editor-idle"],
+      "evidence": []
+    },
+    {
+      "id": "SW-03",
+      "priority": "P0",
+      "status": "done",
+      "taken_by": "weather-autopilot",
+      "taken_at": "2026-12-10T20:34:36+08:00",
+      "title": "全局写入者审计",
+      "scope": ["docs/reports/WEATHER-GLOBAL-WRITERS-20261210.md"],
+      "accept": "列清 20 个 _SW_*/_Si* ID 的每个写入者、调用顺序、是否重复覆盖；标出可收敛的第一项，不改代码",
+      "verify": ["python engine/Tools/verify_weather_static.py", "报告文件存在且含 ID 表"],
+      "blocked_on": [],
+      "evidence": [
+        {
+          "at": "2026-12-10T20:36:25+08:00",
+          "commands": ["python engine/Tools/verify_weather_static.py --self-test", "python engine/Tools/verify_weather_static.py"],
+          "exit_codes": [0, 0],
+          "key_lines": ["SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True", "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 VERDICT=PASS", "ID_TABLE_ROWS=20 HAS_CONVERGE_SECTION=True", "可收敛的第一项=SiliconAtmosphereHost"],
+          "artifact": "D:\\FluxGroup\\silicon-earth\\docs\\reports\\WEATHER-GLOBAL-WRITERS-20261210.md"
+        }
+      ]
+    },
+    {
+      "id": "SW-04",
+      "priority": "P1",
+      "status": "done",
+      "taken_by": "weather-autopilot",
+      "taken_at": "2026-12-10T20:49:36+08:00",
+      "title": "风通道也走 crossfade",
+      "scope": ["engine/Assets/SiliconWeather/Runtime/SiWeatherFrame.cs", "engine/Assets/SiliconWeather/Runtime/SiWorldAtmosphere.cs", "engine/Assets/SiliconWeather/Tests/EditMode/SiWeatherFrameTests.cs"],
+      "accept": "SiWeatherFrame 输出 CurrentWind，Region.wind 不瞬切；新增断言证明风从旧值单调走到新值，故意破坏可打红",
+      "verify": ["dotnet run -c Release --project D:/FluxGroup-store/local/build/si-weather-frame-harness/Harness.csproj", "python engine/Tools/verify_weather_static.py"],
+      "blocked_on": ["SW-01"],
+      "evidence": [
+        {
+          "at": "2026-12-10T20:52:00+08:00",
+          "commands": [
+            "python engine/Tools/verify_weather_static.py --self-test",
+            "python engine/Tools/verify_weather_static.py",
+            "dotnet run -c Release --project D:/FluxGroup-store/local/build/si-weather-frame-harness/Harness.csproj",
+            "NEGCTRL: 临时把 _wind=Mathf.Lerp(..) 改为 _wind=_windTarget(瞬切) 后重跑 harness，应打红",
+            "RESTORE+REVERIFY: 恢复 _wind=Mathf.Lerp(..) 后重跑 self-test/static/harness，应回绿"
+          ],
+          "exit_codes": [0, 0, 0, 1, 0],
+          "key_lines": [
+            "SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True",
+            "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 VERDICT=PASS",
+            "PASS WindCrossfadeMonotonic PASS WindNotSnapOnFirstFrame PASS WindReachesTarget HARNESS=PASS failures=0",
+            "NEGCTRL(瞬切破坏): FAIL WindNotSnapOnFirstFrame / HARNESS=FAIL failures=1 / exit=1 -> 断言能打红已证",
+            "RESTORE: 三项复跑全绿 exit=0/0/0；宿主 Apply() 风源由 region.wind 改为 _frame.CurrentWind"
+          ],
+          "artifacts": [
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Runtime\\SiWeatherFrame.cs",
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Runtime\\SiWorldAtmosphere.cs",
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Tests\\EditMode\\SiWeatherFrameTests.cs",
+            "D:\\FluxGroup-store\\local\\build\\si-weather-frame-harness\\Program.cs"
+          ],
+          "note": "静态绿≠真编译绿：EXT-01 未解除，本轮未跑 Tuanjie EditMode 真编译；仅静态闸+离线 harness 取证。"
+        }
+      ]
+    },
+    {
+      "id": "SW-05",
+      "priority": "P1",
+      "status": "done",
+      "taken_by": "weather-autopilot",
+      "taken_at": "2026-12-10T21:05:13+08:00",
+      "title": "主导态事件转发与日志",
+      "scope": ["engine/Assets/SiliconWeather/Runtime/SiWorldAtmosphere.cs"],
+      "accept": "SiWorldAtmosphere 暴露 WeatherKindChanged，Subscribe 到 frame.DominantChanged，切换时打一行 [SI-FRAME]；同一目标重复 Tick 不重复报",
+      "verify": ["python engine/Tools/verify_weather_static.py", "隔离 harness 断言主导态边沿只发一次"],
+      "blocked_on": ["SW-01"],
+      "evidence": [
+        {
+          "at": "2026-12-10T21:06:43+08:00",
+          "commands": [
+            "python engine/Tools/verify_weather_static.py --self-test",
+            "python engine/Tools/verify_weather_static.py",
+            "dotnet run -c Release --project D:/FluxGroup-store/local/build/si-weather-frame-harness/Harness.csproj",
+            "NEGCTRL1: 临时删除 _frame.DominantChanged += OnDominantChanged 后重跑 harness，应打红",
+            "RESTORE1+REVERIFY: 恢复订阅并重跑 harness，应回绿",
+            "NEGCTRL2: 临时在 SiWeatherFrame.Tick 每帧发 DominantChanged 后重跑 harness，应打红",
+            "RESTORE2+REVERIFY: 恢复帧内核并重跑 self-test/static/harness，应回绿"
+          ],
+          "exit_codes": [0, 0, 0, 1, 0, 1, 0],
+          "key_lines": [
+            "SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True",
+            "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 VERDICT=PASS",
+            "PASS HostDominantForwardedOnce PASS HostDominantLogOnce PASS HostNoRepeatedForwardOrLog HARNESS=PASS failures=0",
+            "NEGCTRL1(断开订阅): FAIL HostDominantForwardedOnce / HostDominantLogOnce / HostNoRepeatedForwardOrLog; HARNESS=FAIL failures=3 exit=1 -> 断言能打红已证",
+            "NEGCTRL2(每帧发边沿): FAIL DominantEdgeOnce / NoRepeatedEdge / HostDominantForwardedOnce / HostDominantLogOnce / HostNoRepeatedForwardOrLog; HARNESS=FAIL failures=5 exit=1 -> 重复上报断言能打红已证",
+            "RESTORE: 两处临时破坏均已恢复；NEGCTRL-TEMP 全库零命中；最终 16 条 ASSERT 全绿 exit=0/0/0"
+          ],
+          "artifacts": [
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Runtime\\SiWorldAtmosphere.cs",
+            "D:\\FluxGroup-store\\local\\build\\si-weather-frame-harness\\Program.cs",
+            "D:\\FluxGroup-store\\local\\build\\si-weather-frame-harness\\UnityStubs.cs",
+            "D:\\FluxGroup-store\\local\\build\\si-weather-frame-harness\\Harness.csproj"
+          ],
+          "note": "静态绿≠真编译绿：EXT-01 未解除，本轮未跑 Tuanjie EditMode 真编译；新增断言用真实宿主文件进隔离 harness 取证。"
+        }
+      ]
+    },
+    {
+      "id": "SW-06",
+      "priority": "P1",
+      "status": "todo",
+      "title": "手动切区/设时的权重一致性测试",
+      "scope": ["engine/Assets/SiliconWeather/Tests/EditMode/SiWeatherFrameTests.cs"],
+      "accept": "新增 SetRegion/SetHour 后权重与 FX 分发同帧更新的可验证断言；不靠真实场景也能证明代码路径被调用",
+      "verify": ["python engine/Tools/verify_weather_static.py", "EXT-01 解除后跑 EditMode"],
+      "blocked_on": ["SW-01", "EXT-01"],
+      "evidence": []
+    },
+    {
+      "id": "SW-07",
+      "priority": "P1",
+      "status": "done",
+      "taken_by": "weather-autopilot",
+      "taken_at": "2026-12-10T21:20:03+08:00",
+      "title": "旧宿主写入收敛第一步",
+      "scope": ["engine/Assets/SiliconWeather/Runtime/SiliconAtmosphereHost.cs"],
+      "accept": "给旧宿主加 publishGlobals 开关并默认关；只写必要 season，不抢 _SW_SunDir/_SW_LightColor；静态闸检查默认关闭",
+      "verify": ["python engine/Tools/verify_weather_static.py", "若编辑器空闲跑 EditMode"],
+      "blocked_on": ["SW-03"],
+      "evidence": [
+        {
+          "at": "2026-12-10T21:21:28+08:00",
+          "commands": [
+            "python -m py_compile engine/Tools/verify_weather_static.py",
+            "python -c importlib.util 动态导入并确认 check_g4 存在",
+            "python engine/Tools/verify_weather_static.py --self-test (基线)",
+            "python engine/Tools/verify_weather_static.py (基线)",
+            "NEGCTRL1: publishGlobals=false -> true 后重跑 python verify_weather_static.py",
+            "NEGCTRL2: 恢复后把 if(publishGlobals && driveSunlight) -> if(driveSunlight) 重跑 python verify_weather_static.py",
+            "RESTORE: python engine/Tools/verify_weather_static.py --self-test",
+            "RESTORE: python engine/Tools/verify_weather_static.py",
+            "rg -n 临时破坏残留 (NEGCTRL-TEMP / publishGlobals = true / 裸 if(driveSunlight))"
+          ],
+          "exit_codes": [0, 0, 0, 0, 1, 1, 0, 0, 1],
+          "key_lines": [
+            "PYCOMPILE_EXIT=0 IMPORT_OK True IMPORT_EXIT=0",
+            "SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True g4_good=True g4_bad=True",
+            "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 G4_LEGACY_WRITER_HITS=0 VERDICT=PASS",
+            "NEGCTRL1(总闸默认开): G4_HITS=1 master-gate-not-default-off VERDICT=FAIL exit=1 -> 断言能打红已证",
+            "NEGCTRL2(去双重门控): G4_HITS=1 sunlight-not-double-gated VERDICT=FAIL exit=1 -> 断言能打红已证",
+            "RESTORE: 两处临时破坏均已恢复; self-test/static 复跑 exit=0/0; 残留扫描 exit=1(零命中)",
+            "EDITOR: SHADERCOMPILER=25 ILPP=1 EXT01_FILE_PRESENT=1 -> 未跑 Tuanjie EditMode; 静态绿≠真编译绿"
+          ],
+          "artifacts": [
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Runtime\\SiliconAtmosphereHost.cs",
+            "D:\\FluxGroup\\silicon-earth\\engine\\Tools\\verify_weather_static.py"
+          ],
+          "note": "取舍：driveSunlight 默认 true->false，开启 publishGlobals 后仍须显式 opt-in 才写 _SW_SunDir/_SW_LightColor/_SW_AmbientMin，避免只加总闸却继续争权威通道；季节写入两处均受总闸。世界权威 modules/m-w2-clock/weather.py 未碰；EXT-01/EXT-02 未碰；真编译闭环归 SW-02。"
+        }
+      ]
+    },
+    {
+      "id": "SW-08",
+      "priority": "P1",
+      "status": "done",
+      "taken_by": "weather-autopilot",
+      "taken_at": "2026-12-10T21:35:06+08:00",
+      "title": "COZY 桥写入收敛第二步",
+      "scope": ["engine/Assets/SiliconWeather/Runtime/CozySiliconBridge.cs", "engine/Tools/verify_weather_static.py"],
+      "accept": "桥接默认只观察/上报，不主动抢写；保留手动开启开关；静态闸证明 autoUpdate 默认关但字段仍在",
+      "verify": ["python engine/Tools/verify_weather_static.py"],
+      "blocked_on": ["SW-03", "SW-07"],
+      "evidence": [
+        {
+          "at": "2026-12-10T21:36:33+08:00",
+          "commands": [
+            "python -m py_compile engine/Tools/verify_weather_static.py",
+            "python -c importlib.util 动态导入并确认 check_g5 存在",
+            "python engine/Tools/verify_weather_static.py --self-test (基线)",
+            "python engine/Tools/verify_weather_static.py (基线)",
+            "python engine/Tools/verify_weather_static.py --self-test (改后)",
+            "python engine/Tools/verify_weather_static.py (改后)",
+            "NEGCTRL1: autoUpdate=false -> true 后重跑 python engine/Tools/verify_weather_static.py",
+            "RESTORE1: autoUpdate 恢复 false",
+            "NEGCTRL2: OnEnable 的 if(autoUpdate) Apply() -> 裸 Apply() 后重跑 python engine/Tools/verify_weather_static.py",
+            "RESTORE2: OnEnable 门控恢复",
+            "RESTORE: python engine/Tools/verify_weather_static.py --self-test",
+            "RESTORE: python engine/Tools/verify_weather_static.py",
+            "残留扫描: Select-String 'autoUpdate = true' / 'OnEnable() { Apply();' 于 CozySiliconBridge.cs",
+            "Get-Process TuanjieShaderCompiler / Unity.ILPP.Runner 数量"
+          ],
+          "exit_codes": [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+          "key_lines": [
+            "PYCOMPILE_EXIT=0 IMPORT_OK True IMPORT_EXIT=0",
+            "SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True g4_good=True g4_bad=True g5_good=True g5_bad=True g5_bad_gate=True",
+            "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 G4_LEGACY_WRITER_HITS=0 G5_COZY_BRIDGE_HITS=0 VERDICT=PASS",
+            "NEGCTRL1(autoUpdate 默认开): G5_COZY_BRIDGE_HITS=1 / G5_HIT ... <- autoupdate-not-default-off / VERDICT=FAIL / exit=1 -> 默认关断言能打红已证",
+            "NEGCTRL2(OnEnable 去门控): G5_COZY_BRIDGE_HITS=1 / G5_HIT ... <- apply-not-double-gated:1 / VERDICT=FAIL / exit=1 -> 双门控断言能打红已证",
+            "RESTORE: 两处临时破坏均已恢复；self-test/static 复跑 exit=0/0；RESIDUAL_HITS=0",
+            "EDITOR: SHADERCOMPILER=25 ILPP=1 -> EXT-01 未解除，未跑 Tuanjie EditMode；静态绿≠真编译绿"
+          ],
+          "artifacts": [
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Runtime\\CozySiliconBridge.cs",
+            "D:\\FluxGroup\\silicon-earth\\engine\\Tools\\verify_weather_static.py"
+          ],
+          "note": "取舍：autoUpdate true->false；OnEnable 原无条件 Apply() 一并纳入同一门控（否则默认关仍会在 OnEnable 抢写全局）；public Apply() 保留供闭环测试/剧情显式触发，属手动开启不算默认抢写。G5 写入静态闸（含 self-test 字符串负控对）。世界权威 modules/m-w2-clock/weather.py 未碰；EXT-01/EXT-02 未碰；真编译闭环归 SW-02。"
+        }
+      ]
+    },
+    {
+      "id": "SW-09",
+      "priority": "P2",
+      "status": "done",
+      "taken_by": "weather-autopilot",
+      "taken_at": "2026-12-10T21:51:11+08:00",
+      "title": "快照路径与缺块边界测试",
+      "scope": ["engine/Assets/SiliconWeather/Tests/EditMode/SiWeatherSnapshotTests.cs"],
+      "accept": "补 day 不一致、空 regions、未知 region 的负控断言；每条能被故意破坏打红",
+      "verify": ["python engine/Tools/verify_weather_static.py", "EditMode（EXT-01 解除后）"],
+      "blocked_on": ["SW-01"],
+      "evidence": [
+        {
+          "at": "2026-12-10T21:52:20+08:00",
+          "commands": [
+            "python engine/Tools/verify_weather_static.py --self-test (基线/改后/最终)",
+            "python engine/Tools/verify_weather_static.py (基线/改后/最终)",
+            "dotnet run -c Release --project D:/FluxGroup-store/local/build/si-weather-frame-harness/Harness.csproj (基线16条/改后21条/最终21条)",
+            "NEGCTRL1: Validate 的 day 比较改为 false && 后重跑 harness，应打红",
+            "RESTORE1+REVERIFY: 恢复 day 比较后重跑 harness",
+            "NEGCTRL2: 空 regions 条件去掉 Length==0 后重跑 harness，应打红",
+            "RESTORE2: 恢复 Length==0 条件",
+            "NEGCTRL3: SiWeatherDay.Find 首区回落改为 return null 后重跑 harness，应打红",
+            "RESTORE3: 恢复首区回落；全量复跑 + NEGCTRL-TEMP 残留扫描"
+          ],
+          "exit_codes": [0, 0, 0, 1, 0, 1, 0, 1, 0],
+          "key_lines": [
+            "SELFTEST=PASS negative=True clean=True enum_good=True enum_bad=True g4_good=True g4_bad=True g5_good=True g5_bad=True g5_bad_gate=True (三次 exit=0/0/0)",
+            "G1_CLEANROOM_HITS=0 G2_CONTRACT_HITS=0 G3_META_HITS=0 G4_LEGACY_WRITER_HITS=0 G5_COZY_BRIDGE_HITS=0 VERDICT=PASS (三次 exit=0/0/0)",
+            "基线 16 PASS；改后与最终 DayMismatchRejected/EmptyRegionsRejected/ValidSnapshotAccepted/UnknownRegionFallsBack/EmptyRegionsFindNull 全 PASS；HARNESS=PASS failures=0 exit=0",
+            "NEGCTRL1(去 day 比较): FAIL DayMismatchRejected / HARNESS=FAIL failures=1 / exit=1 -> 断言能打红已证",
+            "NEGCTRL2(去空 regions 拒收): FAIL EmptyRegionsRejected / HARNESS=FAIL failures=1 / exit=1 -> 断言能打红已证",
+            "NEGCTRL3(去首区回落): FAIL UnknownRegionFallsBack / HARNESS=FAIL failures=1 / exit=1 -> 断言能打红已证",
+            "RESTORE: NEGCTRL-TEMP 残留=0；21 条断言全绿 exit=0；self-test/static exit=0/0",
+            "EDITOR: SHADERCOMPILER=25 ILPP=1 EXT01_FILE_PRESENT=1 -> 未跑 Tuanjie EditMode；静态绿/harness绿≠真编译绿"
+          ],
+          "artifacts": [
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Tests\\EditMode\\SiWeatherSnapshotTests.cs",
+            "D:\\FluxGroup\\silicon-earth\\engine\\Assets\\SiliconWeather\\Runtime\\SiWeatherSnapshot.cs",
+            "D:\\FluxGroup-store\\local\\build\\si-weather-frame-harness\\Program.cs"
+          ],
+          "note": "取舍：SW-09 scope 只列测试文件，但 TryLoad 原先把 day/空 regions 拒收内联，且 ResolvePath 首选 engine/region-view.json（真实快照存在且不在写白名单），EditMode 无法确定性覆盖该分支；故在写白名单内的 SiWeatherSnapshot.cs 抽出 public static Validate 纯入口并由 TryLoad 委派，行为逐字不变。harness 用真实运行时源码编译，不读写真实世界快照。世界权威 modules/m-w2-clock/weather.py 未碰；EXT-01/EXT-02 未碰；真编译闭环归 SW-02。"
+        }
+      ]
+    },
+    {
+      "id": "SW-10",
+      "priority": "P2",
+      "status": "todo",
+      "title": "FX 消费端预算审计",
+      "scope": ["docs/reports/WEATHER-FX-BUDGET-20261210.md", "engine/Assets/SiliconWeather/Runtime/SiliconWeatherParticles.cs"],
+      "accept": "列清雨/雪粒子发射率上限、权重来源、相机跟随与雪雨互斥；断言无第二个天气源；报告带数值预算",
+      "verify": ["python engine/Tools/verify_weather_static.py"],
+      "blocked_on": ["SW-01"],
+      "evidence": []
+    },
+    {
+      "id": "SW-11",
+      "priority": "P2",
+      "status": "todo",
+      "title": "crossfade 时长数值标定",
+      "scope": ["docs/reports/WEATHER-CROSSFADE-CALIBRATION-20261210.md", "engine/Assets/SiliconWeather/Runtime/SiWorldAtmosphere.cs"],
+      "accept": "用 harness 跑 6/12/20 秒三档，给出画面节奏建议与默认档；不改世界权威；报告含实测数值",
+      "verify": ["dotnet run harness", "python engine/Tools/verify_weather_static.py"],
+      "blocked_on": ["SW-04"],
+      "evidence": []
+    },
+    {
+      "id": "SW-12",
+      "priority": "P0",
+      "status": "todo",
+      "title": "09:00 天气线交接",
+      "scope": ["docs/reports/WEATHER-HANDOFF-20261211.md"],
+      "accept": "实测时间；列 done/blocked/todo；三道验证结果；明早第一件事；不推进新任务",
+      "verify": ["文件存在且四节齐全", "engine/Logs/si-weather-autopilot.log 有 [HANDOFF] 行"],
+      "blocked_on": [],
+      "evidence": []
+    }
+  ]
+}

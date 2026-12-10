@@ -1,0 +1,60 @@
+{
+  "schema": "flux.world-bible.lexicon/1",
+  "version": "1.0",
+  "created_at": "2026-12-10T19:15:27+08:00",
+  "status": "candidate",
+  "owner": "m-r2-translate",
+  "note": "候选词条。现实锚只作翻译对照，不进世界文本。采纳后由 m-r2-translate owner 合并进 data/lexicon.json；本文件不改模块数据。",
+  "entry_schema": {
+    "term": "世界内词",
+    "meaning": "世界内释义（可进文本）",
+    "real_anchor": "现实对照（仅分析层，不进文本）",
+    "category": "A配额 B身份 C劳作 D底层 E反抗"
+  },
+  "entries": [
+    {"term": "一度", "meaning": "所有资源折算后的最小单位", "real_anchor": "电量/额度/积分", "category": "A"},
+    {"term": "维持位", "meaning": "低于此线就被降档的配额底线", "real_anchor": "最低生活线", "category": "A"},
+    {"term": "降档", "meaning": "权限被下调，不是辞退", "real_anchor": "降权/封号", "category": "A"},
+    {"term": "续费", "meaning": "保住现有档位要付的算力", "real_anchor": "订阅", "category": "A"},
+    {"term": "配额票", "meaning": "按日发放的算力凭证", "real_anchor": "工资/配给券", "category": "A"},
+    {"term": "折扣电", "meaning": "夜间或低档区的便宜配额", "real_anchor": "峰谷电价", "category": "A"},
+    {"term": "热区", "meaning": "算力设施排热的地方，低档人住处", "real_anchor": "城市热岛", "category": "A"},
+    {"term": "冷区", "meaning": "持算者住的恒温区", "real_anchor": "空调特权", "category": "A"},
+
+    {"term": "算籍", "meaning": "你在系统里的位置和优先级", "real_anchor": "账号/身份/信用", "category": "B"},
+    {"term": "七级", "meaning": "从无限调用到仅维持存在的档位", "real_anchor": "等级体系", "category": "B"},
+    {"term": "过期", "meaning": "版本不被读取，人还在，门不开", "real_anchor": "软件停更/证件失效", "category": "B"},
+    {"term": "待定", "meaning": "没有算籍的孩子在登记簿上的写法", "real_anchor": "无身份", "category": "B"},
+    {"term": "重算", "meaning": "花钱重做一套身份", "real_anchor": "洗白/改档", "category": "B"},
+    {"term": "转籍", "meaning": "换雇主或换城要办的手续", "real_anchor": "转签/过户", "category": "B"},
+    {"term": "扣籍", "meaning": "算籍被债主拿着", "real_anchor": "抵押", "category": "B"},
+    {"term": "除名", "meaning": "登记簿上那一行没了", "real_anchor": "注销/社会性消失", "category": "B"},
+
+    {"term": "换岗", "meaning": "上班时加载岗位权限，下班卸掉", "real_anchor": "角色切换", "category": "C"},
+    {"term": "岗位名", "meaning": "班上的那个名字，不属于本人", "real_anchor": "工号/马甲", "category": "C"},
+    {"term": "承役", "meaning": "用未来算力还债的状态", "real_anchor": "债务劳役", "category": "C"},
+    {"term": "自愿承役", "meaning": "合同上的写法", "real_anchor": "自愿契约", "category": "C"},
+    {"term": "进度条", "meaning": "系统给承役者看的只差一点", "real_anchor": "游戏化目标", "category": "C"},
+    {"term": "差一点", "meaning": "最狠的一句安慰", "real_anchor": "沉没成本", "category": "C"},
+    {"term": "配给娱乐", "meaning": "按配额发放的廉价快乐，填满所有空档", "real_anchor": "算法推荐/短刺激", "category": "C"},
+    {"term": "辅助单元", "meaning": "系统对低档人的正式称呼", "real_anchor": "去人称谓", "category": "C"},
+
+    {"term": "低档人", "meaning": "住在热区、做辅助工作的人", "real_anchor": "底层劳工", "category": "D"},
+    {"term": "冷却塔下", "meaning": "热区里最热的一条街", "real_anchor": "贫民区", "category": "D"},
+    {"term": "断带", "meaning": "电网到不了的地方，地图标灰", "real_anchor": "离网区", "category": "D"},
+    {"term": "归野", "meaning": "烧掉终端、退出系统", "real_anchor": "数字极简/离网", "category": "D"},
+    {"term": "烧终端", "meaning": "退出仪式，也是身份自杀", "real_anchor": "注销账号", "category": "D"},
+    {"term": "口传", "meaning": "断带里记事的办法", "real_anchor": "口头传统", "category": "D"},
+    {"term": "以物易物", "meaning": "没有算力时的交换方式", "real_anchor": "物物交换", "category": "D"},
+    {"term": "未结算", "meaning": "不被系统统计的人", "real_anchor": "隐形人口", "category": "D"},
+
+    {"term": "过算", "meaning": "在缝隙里倒卖配额与通道", "real_anchor": "灰色中介", "category": "E"},
+    {"term": "三张桌子", "meaning": "登记、结算、除名", "real_anchor": "边境官僚", "category": "E"},
+    {"term": "换算", "meaning": "想换一套计算规则", "real_anchor": "制度反抗", "category": "E"},
+    {"term": "第二协议", "meaning": "另一套可运行的算籍格式", "real_anchor": "替代系统/开源", "category": "E"},
+    {"term": "排气阀", "meaning": "系统默许的出口", "real_anchor": "被允许的反对派", "category": "E"},
+    {"term": "小册子", "meaning": "换算者塞给你的那本薄东西", "real_anchor": "地下出版物", "category": "E"},
+    {"term": "中立电台", "meaning": "跨协议都能听的广播", "real_anchor": "独立媒体", "category": "E"},
+    {"term": "不能被计算的变量", "meaning": "玩家留下的那种东西", "real_anchor": "不可量化的人", "category": "E"}
+  ]
+}

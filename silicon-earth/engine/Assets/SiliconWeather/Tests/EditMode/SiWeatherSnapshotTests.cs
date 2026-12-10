@@ -107,5 +107,37 @@ namespace SiliconEarth.Weather.Tests
                 Object.DestroyImmediate(go);
             }
         }
+
+        [Test]
+        public void DayMismatchIsRejectedWithoutTouchingWorldSnapshot()
+        {
+            var view = JsonUtility.FromJson<SiSnapshotWeatherView>(Sample);
+            view.day = view.weather.day + 1;
+            string error;
+            Assert.IsFalse(SiWeatherSnapshot.Validate(view, out error), "weather.day 与顶层 day 不一致必须拒收");
+            Assert.IsTrue(error.Contains("不一致"), "错误信息要点明 day 不一致，便于定位导出器版本");
+        }
+
+        [Test]
+        public void EmptyRegionsIsRejectedWithoutTouchingWorldSnapshot()
+        {
+            var view = JsonUtility.FromJson<SiSnapshotWeatherView>(Sample);
+            view.weather.regions = new SiWeatherRegion[0];
+            string error;
+            Assert.IsFalse(SiWeatherSnapshot.Validate(view, out error), "空 regions 必须拒收，不能静默给出空白天气");
+            Assert.IsTrue(error.Contains("缺 weather"), "错误信息要标出缺 weather 块");
+        }
+
+        [Test]
+        public void UnknownRegionFallsBackAndEmptyRegionsYieldsNull()
+        {
+            var view = JsonUtility.FromJson<SiSnapshotWeatherView>(Sample);
+            var fallback = view.weather.Find("R_NOT_EXIST");
+            Assert.IsNotNull(fallback, "未知区号必须回落首区，避免宿主空引用");
+            Assert.AreEqual("R01", fallback.region);
+
+            var empty = new SiWeatherDay { regions = new SiWeatherRegion[0] };
+            Assert.IsNull(empty.Find("R01"), "空 regions 时 Find 必须返回 null，不能编造区记录");
+        }
     }
 }

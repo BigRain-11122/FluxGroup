@@ -119,9 +119,10 @@ namespace SiliconEarth.Weather
             if (k == null) return;
 
             float day = atmosphere.DaylightFactor;
-            SiWeatherRegion w = atmosphere.Region;
-            float cloud = w != null ? Mathf.Clamp01(w.cloud) : 0.3f;
-            float precip = w != null ? Mathf.Clamp01(w.rain + w.snow + w.fog * 0.5f) : 0f;
+            // 与粒子/渲染共用权威宿主的平滑权重；不再直接读瞬变快照，避免后处理先跳、天空后跳。
+            SiWeatherWeights w = atmosphere.Weights;
+            float cloud = Mathf.Clamp01(w.cloudy + w.clear * 0.1f);
+            float precip = Mathf.Clamp01(w.rain + w.snow + w.fog * 0.5f + w.storm * 0.6f);
 
             if (_color != null)
             {

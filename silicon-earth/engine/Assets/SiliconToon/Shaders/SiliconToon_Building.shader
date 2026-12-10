@@ -150,7 +150,7 @@ Shader "SiliconToon/Building"
                 UNITY_SETUP_INSTANCE_ID(i);
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv) * _BaseColor;
                 #ifdef _ALPHATEST_ON
-                    clip(albedo.a - _Cutoff);
+                    SiliconToonAlphaClip(i.positionCS.xy, albedo.a, _Cutoff);
                 #endif
 
                 Light mainLight = GetMainLight(i.shadowCoord);
@@ -174,6 +174,9 @@ Shader "SiliconToon/Building"
                     _SiBands, _SiBandSoftness, _SiSpecBands,
                     _SiShadowTint.rgb, _SiMidTint.rgb, _SiLightTint.rgb,
                     _SiSpecTint.rgb, _SiAmbientMin);
+
+                // v2 边缘光（全局驱动，默认 _SiRimStrengthG=0 → 零回归）
+                lit += SiliconToonRimG(n, normalize(i.viewDirWS));
 
                 lit += SampleSH(n) * albedo.rgb * _SiAmbientMin;
 

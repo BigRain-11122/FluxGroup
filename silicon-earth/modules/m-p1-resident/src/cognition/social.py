@@ -162,3 +162,50 @@ def group_bias(person, people, intents, day=None):
     if callable(getattr(people, "bias", None)):    # Group 索引按鸭子类型认：别处另加载一份 social 副本也不会认不出
         return people.bias(person)
     return Group(people, intents, day).bias(person)
+
+
+# FAC-11：跨区同势力的关系型弱互动。只按势力关系（同 power、不同 region）取人，
+# 强度按 CROSS_REGION_FACTOR 严格小于同区群体项（0.3 < 1.0）；纯外势力一个人也不进桶 → 零影响。
+CROSS_REGION_FACTOR = 0.3
+
+
+def cross_region_bias(person, people, intents, day=None):
+    """跨区同势力居民今天的意图分布 {code: 比例}（同 power、region≠本人、不含本人）。
+
+    与 group_bias 互补：group_bias 只取同区同势力，本函数只取跨区同势力，两者不重叠、
+    不双计。people 为户籍；纯外势力或没有跨区同势力意图 → {}。
+    """
+    idx = _index(people)
+    own_region = person.get("region_id")
+    own_power = person.get("power")
+    pid = person.get("id")
+    n = 0
+    counts = collections.Counter()
+    for it in intents or []:
+        if not isinstance(it, dict) or not it.get("code"):
+            continue
+        if day is not None and "day" in it and _n(it.get("day")) != day:
+            continue
+        q = idx.get(it.get("person_id"))
+        if not q:
+            continue
+        if it["person_id"] == pid:
+            continue                                   # 本人不计，免得自己给自己加码
+        if q.get("power") != own_power:
+            continue                                   # 纯外势力：零影响（负控打红点）
+        if q.get("region_id") == own_region:
+            continue                                   # 同区归 group_bias，跨区桶不收（不双计）
+        n += 1
+        counts[it["code"]] += 1
+    if n <= 0:
+        return {}
+    return {c: round(k / float(n), 4) for c, k in sorted(counts.items())}
+
+
+def weak_mutual(person, people, intents, day=None, code="help_neighbor"):
+    """跨区同势力关系型弱互动强度 = CROSS_REGION_FACTOR × 该 code 的跨区比例（0–0.3）。
+
+    严格小于同区群体项（系数 0.3 < 1.0）；纯外势力、同区、无意图一律 0。纯函数、确定性。
+    """
+    bias = cross_region_bias(person, people, intents, day)
+    return round(CROSS_REGION_FACTOR * float(bias.get(code, 0.0)), 4)

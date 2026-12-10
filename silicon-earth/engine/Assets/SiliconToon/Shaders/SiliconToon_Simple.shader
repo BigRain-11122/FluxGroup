@@ -97,6 +97,7 @@ Shader "SiliconToon/Simple"
                 float2 uv : TEXCOORD1;
                 float4 shadowCoord : TEXCOORD2;
                 half fogFactor : TEXCOORD3;
+                float3 positionWS : TEXCOORD4;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -110,6 +111,7 @@ Shader "SiliconToon/Simple"
                 VertexPositionInputs p = GetVertexPositionInputs(input.positionOS.xyz);
                 o.positionCS = p.positionCS;
                 o.normalWS = TransformObjectToWorldNormal(input.normalOS);
+                o.positionWS = p.positionWS;
                 o.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 o.shadowCoord = GetShadowCoord(p);
                 o.fogFactor = ComputeFogFactor(p.positionCS.z);
@@ -121,7 +123,7 @@ Shader "SiliconToon/Simple"
                 UNITY_SETUP_INSTANCE_ID(i);
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv) * _BaseColor;
                 #ifdef _ALPHATEST_ON
-                    clip(albedo.a - _Cutoff);
+                    SiliconToonAlphaClip(i.positionCS.xy, albedo.a, _Cutoff);
                 #endif
 
                 Light mainLight = GetMainLight(i.shadowCoord);
@@ -130,6 +132,9 @@ Shader "SiliconToon/Simple"
                     albedo.rgb, normalize(i.normalWS), mainLight.direction, mainLight.color,
                     _SiBands, _SiBandSoftness,
                     _SiShadowTint.rgb, _SiMidTint.rgb, _SiLightTint.rgb, _SiAmbientMin);
+
+                // v2 边缘光（全局驱动，默认 _SiRimStrengthG=0 → 零回归）
+                lit += SiliconToonRimG(normalize(i.normalWS), normalize(_WorldSpaceCameraPos.xyz - i.positionWS));
 
                 #ifdef _EMISSION
                     lit += _EmissionColor.rgb;

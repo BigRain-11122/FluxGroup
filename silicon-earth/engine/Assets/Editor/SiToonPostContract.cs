@@ -54,7 +54,7 @@ namespace SiliconEarth.EditorTools
             {
                 "SiliconToon/Ground","SiliconToon/Building","SiliconToon/Character","SiliconToon/Simple",
                 "SiliconToon/Sky","SiliconToon/Particle","SiliconToon/Water","SiliconToon/Foliage",
-                "SiliconToon/Terrain","SiliconToon/Sprite","Hidden/SiliconToon/Post"
+                "SiliconToon/Terrain","Hidden/SiliconToon/Post"
             };
             foreach (var n in expectShaders)
             {
@@ -106,7 +106,7 @@ namespace SiliconEarth.EditorTools
             // 缺这两个 pass = 不投影、不进深度（软粒子/SSAO/雨湿/水面深度泡沫全部失效）。
             string[] shadowableShaders = { "SiliconToon_Ground.shader", "SiliconToon_Building.shader",
                                            "SiliconToon_Character.shader", "SiliconToon_Simple.shader",
-                                           "SiliconToon_Foliage.shader" };
+                                           "SiliconToon_Foliage.shader", "SiliconToon_Terrain.shader" };
             foreach (var f in shadowableShaders)
             {
                 string pp = Path.Combine(SHADER_DIR, f);

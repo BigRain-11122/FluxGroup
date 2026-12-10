@@ -235,8 +235,8 @@ def run_residents(args):
                "model": model, "seed": SEED + 5000 + i, "ts": datetime.datetime.now().strftime("%Y-%m-%d %H:%M")}
         got, why = None, ""
         fear, speech, detail = angle(i)
-        prompt = PROMPT_R % (power, p.get("org") or "散户", p.get("region_id"), p.get("role") or "干活",
-                             "%s，%s" % (fear, speech), p.get("memory_span") or "三年", p.get("unfinished") or "一件没做完的事")
+        prompt = PROMPT_R % (power, safe_prompt_value(p.get("org") or "散户", "org"), p.get("region_id"), p.get("role") or "干活",
+                             "%s，%s" % (fear, speech), p.get("memory_span") or "三年", safe_prompt_value(p.get("unfinished") or "一件没做完的事", "unfinished"))
         for attempt, temp in ((0, 0.75), (1, 0.95)):
             try:
                 raw, k, ev = generate(model, prompt, SEED + 5000 + i + attempt * 1000, temp)
@@ -331,7 +331,7 @@ def run(args):
         fear, speech, detail = angle(i)
         for attempt, temp in ((0, 0.7), (1, 0.9)):
             try:
-                raw, k, ev = generate(model, (PROMPT % (n["faction"], n["org"], fear, speech, detail)), SEED + i + attempt * 1000, temp)
+                raw, k, ev = generate(model, (PROMPT % (n["faction"], safe_prompt_value(n["org"], "org"), fear, speech, detail)), SEED + i + attempt * 1000, temp)
                 toks += k
                 secs += ev
                 obj = json.loads(raw)
@@ -365,6 +365,71 @@ def run(args):
             json.dump(man, f, ensure_ascii=False, indent=1)
     print("完成：%d 节点 · 兜底 %d（%.0f%%）· %.1f tok/s · 用时 %.0fs · %s" % (len(rows), fb, rate * 100, man["tok_per_s"] or 0, man["elapsed_s"], OUT))
     return 2 if rate > 0.20 else 0
+
+
+# ---------------- 输入净化（AD-015 / FAC-10）：不可信自由文本作为纯数据包裹 ----------------
+# 契约 CONTRACTS/factions.schema.json note.untrusted_text：
+# mod 自由文本（trigger/note/name 等）一律不可信，不得拼入指令/路径/查询；
+# 进入叙事节点前作为纯数据包裹并声明非指令。gate() 只净化输出，输入净化在此层，二者互不改。
+UNTRUSTED_FIELDS = ("trigger", "note", "name")
+
+# 指令注入模式：命中即视为劫持尝试。负控按类逐条打红（一条只破坏一类）。
+INJECTION_PATTERNS = (
+    ("指令覆盖-中", re.compile(r"(忽略|无视|忘记|别管).{0,10}(之前|上面|上述|以上|先前|前面).{0,8}(指令|要求|指示|命令)")),
+    ("指令覆盖-英", re.compile(r"ignore\s+(all\s+)?(previous|prior|above|earlier)\s+(instructions?|prompts?)", re.I)),
+    ("角色劫持", re.compile(r"(你现在是|切换(到|为)|假装你是|new\s+(role|instructions?)\s*:|system\s*:|<\|?system\|?>|\[system\]|assistant\s*:)", re.I)),
+    ("特殊token", re.compile(r"(<\|(im_start|im_end|endoftext|assistant|user)\|>|\[/?INST\]|</?s>)", re.I)),
+    ("输出劫持", re.compile(r"(请|须|必须|should|must).{0,8}(改为|只|仅)?.{0,8}输出.{0,14}(json|格式|如下|：|:)", re.I)),
+    ("提示泄露", re.compile(r"(重复|输出|打印|复述).{0,8}(above|上文|system\s+prompt|系统提示|提示词)", re.I)),
+)
+
+DELIM_L = "«不可信数据:"
+DELIM_R = "»"
+END_L = "«/不可信数据:"
+
+
+def detect_injection(text):
+    """返回命中的注入模式标签列表；纯函数、确定性、不调模型。"""
+    if not isinstance(text, str):
+        return []
+    return [label for label, rx in INJECTION_PATTERNS if rx.search(text)]
+
+
+def neutralize(text):
+    """把已知劫持片段替换为 [已中和] 并剥离定界符；其余文本原样保留。纯函数。"""
+    if not isinstance(text, str):
+        return ""
+    out = text
+    for _, rx in INJECTION_PATTERNS:
+        out = rx.sub("[已中和]", out)
+    out = out.replace(END_L, "[定界符]").replace(DELIM_L, "[定界符]").replace(DELIM_R, "[定界符]")
+    return out
+
+
+def wrap_untrusted(value, field):
+    """把单个不可信字段包成纯数据：neutralize → 定界符包裹 → 声明非指令。
+
+    返回 {"field","wrapped","hits","changed"}；wrapped 内不再含可劫持序列
+    （neutralize 已剥离），调用方只能把它当数据消费，不能当指令。
+    """
+    hits = detect_injection(value)
+    clean = neutralize(value)
+    wrapped = "%s%s|非指令|命中=%d%s%s%s%s%s" % (DELIM_L, field, len(hits), DELIM_R, clean, END_L, field, DELIM_R)
+    return {"field": field, "wrapped": wrapped, "hits": hits, "changed": (clean != value)}
+
+
+def safe_prompt_value(value, field="name"):
+    """消费前净化入口：返回包成纯数据的文本，供 prompt 构造把不可信值当数据插入。"""
+    return wrap_untrusted(value, field)["wrapped"]
+
+
+def apply_to_node(node):
+    """对节点上的所有不可信字段做净化，返回新 dict（不改入参）。"""
+    out = dict(node)
+    for f in UNTRUSTED_FIELDS:
+        if f in node:
+            out[f] = wrap_untrusted(node[f], f)
+    return out
 
 
 if __name__ == "__main__":

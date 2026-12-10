@@ -150,7 +150,7 @@ Shader "SiliconToon/Character"
                 UNITY_SETUP_INSTANCE_ID(i);
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv) * _BaseColor;
                 #ifdef _ALPHATEST_ON
-                    clip(albedo.a - _Cutoff);
+                    SiliconToonAlphaClip(i.positionCS.xy, albedo.a, _Cutoff);
                 #endif
 
                 half3 n = normalize(i.normalWS);
@@ -179,6 +179,12 @@ Shader "SiliconToon/Character"
                 half rim = 1.0h - saturate(dot(n, v));
                 rim = smoothstep(1.0h - _SiRimSize, 1.0h, rim);
                 lit += _SiRimColor.rgb * pow(rim, _SiRimPower) * _SiAmbientMin;
+
+                // 米哈游级 Aniso 拉丝高光（头发/石墨光学件）：沿 tangentWS 生成窄高光条。
+                // _SiAnisoStrength 默认 0 → 零回归；驱动打开后仅在金属/半金属上显现。
+                half aniso = SiliconToonAnisoSpec(n, normalize(i.tangentWS), v,
+                                                  mainLight.direction, max(1.0h, _SiAnisoPower));
+                lit += _SiSpecTint.rgb * aniso * saturate(_Metallic + 0.15h) * saturate(_SiAnisoStrength);
 
                 lit += SampleSH(n) * albedo.rgb * _SiAmbientMin;
 

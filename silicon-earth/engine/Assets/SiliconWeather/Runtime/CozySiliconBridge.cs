@@ -9,7 +9,8 @@ namespace SiliconEarth.Weather
     public sealed class CozySiliconBridge : MonoBehaviour
     {
         [Header("开关")]
-        public bool autoUpdate = true;
+        [Tooltip("默认关：桥接只观察/上报，不主动抢写我方全局；手动开启后才随时写回 COZY 映射")]
+        public bool autoUpdate = false;
         [Tooltip("找不到 COZY 全局时是否回退到系统时间；关掉则保持上一帧值")]
         public bool fallbackToSystemTime = true;
 
@@ -55,7 +56,7 @@ namespace SiliconEarth.Weather
         private static readonly int CID_WindTime = Shader.PropertyToID("CZY_WindTime");
 
         private void Awake() { InitGradients(); }
-        private void OnEnable() { Apply(); }
+        private void OnEnable() { if (autoUpdate) Apply(); }
         private void Update() { if (autoUpdate) Apply(); }
 
         /// <summary>由闭环测试/剧情手动触发；返回是否真的读到了 COZY 全局。</summary>

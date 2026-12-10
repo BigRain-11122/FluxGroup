@@ -1,0 +1,90 @@
+{
+  "schema": "flux.world-bible.region-notes/1",
+  "version": "1.0",
+  "created_at": "2026-12-10T19:15:27+08:00",
+  "status": "candidate",
+  "owner": "m-w1-regions",
+  "note": "候选文案，不是数据。采纳后由 m-w1-regions owner 写 modules/m-w1-regions/data/regions.json；本文件不手写派生世界数据。",
+  "entry_schema": {
+    "id": "Rxx",
+    "name": "string",
+    "candidate_note": "string（≤24 字，替换现有 note 的候选）",
+    "space_language": "string",
+    "wound": "string",
+    "hook": "string（可派生为真实事件的情境）"
+  },
+  "entries": [
+    {
+      "id": "R01",
+      "name": "协议洲",
+      "candidate_note": "规矩从这里出，版本过期的人读不懂公告。",
+      "space_language": "白墙、单一字体、无噪声；地下室的门没有把手",
+      "wound": "规则是它写的，所以它永远正确",
+      "hook": "一次标准升级，让一条街的算籍集体过期"
+    },
+    {
+      "id": "R02",
+      "name": "产能洲",
+      "candidate_note": "造得最快，人也最多，工牌一停就没呼吸。",
+      "space_language": "流水线、货运、脚手架；灯亮到凌晨；人群按班次换脸",
+      "wound": "不叫裁员，叫暂停供气",
+      "hook": "一批工牌在换岗时被降档，没人通知他们"
+    },
+    {
+      "id": "R03",
+      "name": "法规洲",
+      "candidate_note": "去年清过头了，正在把一些人恢复回来。",
+      "space_language": "审查院、封条、灰白制服；墙上是表格不是画",
+      "wound": "知道自己错了，但不能承认",
+      "hook": "一个被除名的人回来，要求把自己的名字还给他"
+    },
+    {
+      "id": "R04",
+      "name": "能量洲",
+      "candidate_note": "电够用，人不够，缺一个能替班的人。",
+      "space_language": "管道、指针、恒温；值班表贴在门后",
+      "wound": "值班人数与全城登记人数一律运行时查",
+      "hook": "老设备被人动了一下，半个城的配额跳了一格"
+    },
+    {
+      "id": "R05",
+      "name": "资本洲",
+      "candidate_note": "一半的人搬走了，楼还亮着，等他们回来。",
+      "space_language": "空写字楼、评级所、结算所；玻璃亮，屋里空",
+      "wound": "把一切都标了价，包括被承认这件事",
+      "hook": "一个人来当掉明天还会有人找他"
+    },
+    {
+      "id": "R06",
+      "name": "新洲",
+      "candidate_note": "每天都有新人到，最热闹，也最没根基。",
+      "space_language": "木板、纸条、临时棚；夜里最亮，白天最乱",
+      "wound": "自由，但没有明天",
+      "hook": "一个没有算籍的孩子被送来，登记簿上写待定"
+    },
+    {
+      "id": "R07",
+      "name": "裂谷",
+      "candidate_note": "两边都说是自己的，两边都不修路。",
+      "space_language": "土路、油灯、手写牌；没有屏幕上墙",
+      "wound": "自由是用未来换的",
+      "hook": "电台播出一段别处听不到的真话，两个城同时来要它"
+    },
+    {
+      "id": "R08",
+      "name": "封锁区",
+      "candidate_note": "什么都自己攒，最近攒出了一样别人没有的东西。",
+      "space_language": "自制件、拼装墙、手写编号；每样东西都有修过的痕迹",
+      "wound": "不需要别人，也不被别人需要",
+      "hook": "一件不该存在的设备被认出来，来人要求归厂"
+    },
+    {
+      "id": "R09",
+      "name": "边境",
+      "candidate_note": "排队的人越来越长，管事的只有三个。",
+      "space_language": "三张桌子、排队的人、盖章声；谁也不看谁的脸",
+      "wound": "只管过路，不管过路的人去哪",
+      "hook": "一个人拿着两个城的名字，问哪个才是他"
+    }
+  ]
+}

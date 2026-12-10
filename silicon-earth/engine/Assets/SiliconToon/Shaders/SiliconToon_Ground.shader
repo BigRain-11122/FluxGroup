@@ -169,11 +169,14 @@ Shader "SiliconToon/Ground"
 
                 float2 uv = i.uv;
                 if (_SiUseWorldUV > 0.5h)
-                    uv = i.positionWS.xz / max(0.01h, _SiWorldTile); // 世界投影，跨 12m 块不跳缝
+                    // 世界投影消 12m 块缝；用 TriplanarUV 按法线主轴选投影面，
+                    // 陡坡/立面不再被 XZ 拉成长条（此前死函数零调用，本轮接线）。
+                    uv = SiliconToonTriplanarUV(i.positionWS, normalize(i.normalWS),
+                                                1.0h / max(0.01h, _SiWorldTile));
 
                 half4 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv) * _BaseColor;
                 #ifdef _ALPHATEST_ON
-                    clip(albedo.a - _Cutoff);
+                    SiliconToonAlphaClip(i.positionCS.xy, albedo.a, _Cutoff);
                 #endif
 
                 half3 n = normalize(i.normalWS);
@@ -198,6 +201,9 @@ Shader "SiliconToon/Ground"
                     _SiBands, _SiBandSoftness, _SiSpecBands,
                     _SiShadowTint.rgb, _SiMidTint.rgb, _SiLightTint.rgb,
                     _SiSpecTint.rgb, _SiAmbientMin);
+
+                // v2 边缘光（全局驱动，默认 _SiRimStrengthG=0 → 零回归）
+                lit += SiliconToonRimG(n, normalize(i.viewDirWS));
 
                 #ifdef _ADDITIONAL_LIGHTS
                     uint count = GetAdditionalLightsCount();

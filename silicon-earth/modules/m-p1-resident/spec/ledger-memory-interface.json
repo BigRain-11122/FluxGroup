@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "silicon-earth/ledger-memory-interface.json",
+  "version": "0.1",
+  "note": {
+    "owner": "m-p1-resident / FAC-14",
+    "purpose": "定义势力账本的一笔账（ledger_entry）如何经 event_id 锚点落进一个具体居民的记忆（memory_sys 现有结构）。纯接口契约：只声明字段映射与坏锚规则，不写 data/、不改既有 memory.json 语义。",
+    "why": "FAC-01 的 ledger_entry 把 event_id 暂定为占位哨兵 __none__，注明真实格式归 FAC-14；本文件补齐格式、四字段对账口径与五类坏锚拒收规则，供 FAC-02 运行时与 FAC-03 机构记忆锚点引用。",
+    "derived_rebuild": "memory.json 仍为 seed.json + events.jsonl 的纯函数（memory.py derive v1.6）；账本只提供锚点格式，不新增派生写入路径。删 memory.json 重跑 derive 必须逐字节一致，验证在临时目录做，绝不写真实 data/。",
+    "no_omniscient": "账目 day 不得超世界公开日（m-w2-clock/data/time.json 的 day），账主必须是被锚事件的参与者——记账不能凭全知给没在场的人安记忆。"
+  },
+  "event_id": {
+    "source": "modules/m-w2-clock/data/events.jsonl#id",
+    "pattern": "^E\\d{4}$",
+    "sentinel": "__none__",
+    "sentinel_meaning": "无事件锚：种子记忆或纯状态账目不指向任何具体事件；占位哨兵只此一个，不许编造同形 id"
+  },
+  "field_map": {
+    "resident_id": {
+      "memory_field": "person_id",
+      "pattern": "^P\\d{4}$",
+      "rule": "账主 id；被锚事件为真实事件时，账主必须是该事件 actors 之一（跨居民拒收）"
+    },
+    "event_id": {
+      "memory_field": "event_id",
+      "pattern_ref": "event_id.pattern",
+      "rule": "必须是事件流中真实存在的 id，或唯一哨兵 __none__（无事件锚/孤账拒收）"
+    },
+    "day": {
+      "memory_field": "day",
+      "type": "integer",
+      "minimum": 0,
+      "rule": "记账发生的世界日；不得超过世界公开日 time.json.day（未来日拒收），与 memory_sys.memory_day 读取口径一致"
+    },
+    "kind": {
+      "memory_field": "kind",
+      "map": {
+        "grievance": "lost",
+        "repair": "kept",
+        "reconcile": "given",
+        "refuse": "taken"
+      },
+      "rule": "账本四 kind 各自映射到一个 memory_sys 合法 kind（given/taken/kept/lost）；refuse 独立成 taken，不得并入 reconcile"
+    }
+  },
+  "bad_anchors": {
+    "无事件锚": "event_id 缺失/为 null/空串/非 ^E\\d{4}$ 且非哨兵 __none__ —— 锚点根本不存在",
+    "孤账": "event_id 形如 ^E\\d{4}$ 但不在 events.jsonl 中 —— 锚点指向不存在的事件",
+    "跨居民": "事件真实存在但 resident_id 不在该事件 actors 中 —— 把账挂到没在场的人头上",
+    "未来日": "day > 世界公开日 time.json.day —— 记了还没发生的账",
+    "重复账": "同一 (resident_id, event_id, kind) 三元组出现两次 —— 同一笔账重复落记忆"
+  },
+  "validate_order": [
+    "无事件锚（短路：其余锚点规则跳过）",
+    "孤账（短路：跨居民查询跳过）",
+    "跨居民",
+    "未来日",
+    "重复账（独立遍历，不短路）"
+  ],
+  "rebuild": {
+    "derive": "seed.json + events.jsonl -> memory.json 纯函数（src/memory.py derive v1.6）",
+    "byte_identical": true,
+    "witness": "tests/selftest.py §4.5 已在临时目录验证 derive 幂等字节一致；本契约 verify 复验真实 memory.json 与临时重算逐字节相等"
+  }
+}

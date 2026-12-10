@@ -392,6 +392,111 @@ Shader "SiliconToon/Terrain"
             }
             ENDHLSL
         }
+
+        // 深度/阴影 pass：地表此前只有 ForwardLit，导致**完全不投影**（山丘不遮街）
+        // 且不进深度缓冲（软粒子/SSAO/雨湿/水面深度泡沫拿不到地面）。
+        // CBUFFER 与 ForwardLit 逐字一致（SRP Batcher 硬要求）；地表无顶点位移，直接采样位置。
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On ZTest LEqual ColorMask 0
+
+            HLSLPROGRAM
+            #pragma target 3.0
+            #pragma vertex ShadowVert
+            #pragma fragment ShadowFrag
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _ControlMap_ST;
+                float4 _Layer0Map_ST; half4 _Layer0Color; float _Layer0Tiling;
+                float4 _Layer1Map_ST; half4 _Layer1Color; float _Layer1Tiling;
+                float4 _Layer2Map_ST; half4 _Layer2Color; float _Layer2Tiling;
+                float4 _Layer3Map_ST; half4 _Layer3Color; float _Layer3Tiling;
+                float _SiTileMeters;
+                float _SiControlTiles;
+                half _SiNormalStrength;
+                half _SiControlSharpness;
+                half _SiBands; half _SiBandSoftness; half _SiSpecBands;
+                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
+                half _SiAmbientMin;
+                half _Metallic; half _Smoothness;
+                half _SiHeightBlend; half _SiAOStrength; half _SiSteepUV;
+            CBUFFER_END
+
+            float3 _LightDirection; float3 _LightPosition;
+
+            struct ShadowA { float4 positionOS : POSITION; float3 normalOS : NORMAL; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct ShadowV { float4 positionCS : SV_POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+
+            ShadowV ShadowVert(ShadowA input)
+            {
+                ShadowV o = (ShadowV)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, o);
+                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
+                float4 c = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, _LightDirection));
+                #if UNITY_REVERSED_Z
+                    c.z = min(c.z, UNITY_NEAR_CLIP_VALUE);
+                #else
+                    c.z = max(c.z, UNITY_NEAR_CLIP_VALUE);
+                #endif
+                o.positionCS = c;
+                return o;
+            }
+            half4 ShadowFrag(ShadowV i) : SV_Target { return 0; }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On ColorMask 0
+
+            HLSLPROGRAM
+            #pragma target 3.0
+            #pragma vertex DepthVert
+            #pragma fragment DepthFrag
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _ControlMap_ST;
+                float4 _Layer0Map_ST; half4 _Layer0Color; float _Layer0Tiling;
+                float4 _Layer1Map_ST; half4 _Layer1Color; float _Layer1Tiling;
+                float4 _Layer2Map_ST; half4 _Layer2Color; float _Layer2Tiling;
+                float4 _Layer3Map_ST; half4 _Layer3Color; float _Layer3Tiling;
+                float _SiTileMeters;
+                float _SiControlTiles;
+                half _SiNormalStrength;
+                half _SiControlSharpness;
+                half _SiBands; half _SiBandSoftness; half _SiSpecBands;
+                half4 _SiShadowTint; half4 _SiMidTint; half4 _SiLightTint;
+                half _SiAmbientMin;
+                half _Metallic; half _Smoothness;
+                half _SiHeightBlend; half _SiAOStrength; half _SiSteepUV;
+            CBUFFER_END
+
+            struct DepthA { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct DepthV { float4 positionCS : SV_POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+
+            DepthV DepthVert(DepthA input)
+            {
+                DepthV o = (DepthV)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, o);
+                o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                return o;
+            }
+            half4 DepthFrag(DepthV i) : SV_Target { return 0; }
+            ENDHLSL
+        }
     }
     FallBack "Universal Render Pipeline/Unlit"
 }

@@ -1,4 +1,5 @@
 ﻿# silicon-earth 运行时与生成物（不进 git）
+.codely-cli/
 modules/*/dist/
 **/__pycache__/
 *.pyc

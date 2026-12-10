@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "silicon-earth/m-p1-resident/faction-profiles.schema.json",
+  "version": "1.0",
+  "title": "九势力行为剖面数值契约（FAC-13）",
+  "note": {
+    "purpose": "把 spec/faction-profiles.json 从裸 JSON 升为有边界的数值：权重倍率、salience 乘数、street_base 三项都有可机检的范围，九势力名与 default 兜底都锁死。不做现实指涉（GEOPOLITICS B1），不绑任何叙事语义。",
+    "scope": "只约束结构合法与数值范围，不改既有 9 势力与 default 的任何数值；数值调参归 FAC-04 标定任务，本契约只保证调参不越界。",
+    "weight_range": "weights 四键 needs/goal/reciprocity/street 均为倍率，落在 [0.5, 2.0]；缺键或越界即拒。",
+    "salience_keys": "salience 只接受 drive_rules 的 8 个事件键：blackout/weather/slip/breach/help/teach/repair/build；未知键即拒（拼错事件名必然静默失效，必须挡在加载前）。空对象合法（default 即空）。",
+    "street_base_range": "street_base 为可选字段，出现时须落在 [0, 1]；缺失表示沿用 default。",
+    "factions": "九势力齐全：协议方/产能方/资本方/法规方/能量方/无主/封锁区/边境帮派/裂谷派系。少一个即拒，防止裁切后静默漏势力。",
+    "default": "default 兜底必须存在且结构合法；未知势力一律走 default，不得抛异常或零权重。",
+    "producer": "v1.0 尚无运行时加载器消费本 schema；由 tools/verify_profiles.py 从真实 spec/ 机检，证明契约可实现、正控通过、五类坏样本全拒。"
+  },
+  "definitions": {
+    "weight_value": { "type": "number", "minimum": 0.5, "maximum": 2.0 },
+    "salience_value": { "type": "number", "minimum": 0.1, "maximum": 3.0 },
+    "street_base_value": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "weights": {
+      "type": "object",
+      "required": ["needs", "goal", "reciprocity", "street"],
+      "additionalProperties": false,
+      "properties": {
+        "needs": { "$ref": "#/definitions/weight_value" },
+        "goal": { "$ref": "#/definitions/weight_value" },
+        "reciprocity": { "$ref": "#/definitions/weight_value" },
+        "street": { "$ref": "#/definitions/weight_value" }
+      }
+    },
+    "salience": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "blackout": { "$ref": "#/definitions/salience_value" },
+        "weather": { "$ref": "#/definitions/salience_value" },
+        "slip": { "$ref": "#/definitions/salience_value" },
+        "breach": { "$ref": "#/definitions/salience_value" },
+        "help": { "$ref": "#/definitions/salience_value" },
+        "teach": { "$ref": "#/definitions/salience_value" },
+        "repair": { "$ref": "#/definitions/salience_value" },
+        "build": { "$ref": "#/definitions/salience_value" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["weights", "salience"],
+      "additionalProperties": false,
+      "properties": {
+        "weights": { "$ref": "#/definitions/weights" },
+        "salience": { "$ref": "#/definitions/salience" },
+        "street_base": { "$ref": "#/definitions/street_base_value" }
+      }
+    }
+  },
+  "constraints": {
+    "factions": [
+      "协议方", "产能方", "资本方", "法规方", "能量方",
+      "无主", "封锁区", "边境帮派", "裂谷派系"
+    ],
+    "default_required": true
+  },
+  "type": "object",
+  "required": ["version", "profiles", "default"],
+  "properties": {
+    "version": { "type": "string" },
+    "profiles": {
+      "type": "object",
+      "required": [
+        "协议方", "产能方", "资本方", "法规方", "能量方",
+        "无主", "封锁区", "边境帮派", "裂谷派系"
+      ],
+      "properties": {
+        "协议方": { "$ref": "#/definitions/profile" },
+        "产能方": { "$ref": "#/definitions/profile" },
+        "资本方": { "$ref": "#/definitions/profile" },
+        "法规方": { "$ref": "#/definitions/profile" },
+        "能量方": { "$ref": "#/definitions/profile" },
+        "无主": { "$ref": "#/definitions/profile" },
+        "封锁区": { "$ref": "#/definitions/profile" },
+        "边境帮派": { "$ref": "#/definitions/profile" },
+        "裂谷派系": { "$ref": "#/definitions/profile" }
+      }
+    },
+    "default": { "$ref": "#/definitions/profile" }
+  }
+}

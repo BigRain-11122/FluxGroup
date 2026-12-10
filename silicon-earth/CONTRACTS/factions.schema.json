@@ -7,7 +7,8 @@
     "heat_ledger": "势力账本三原则（AD-010）待矩阵被 m-w2-clock 真正消费时升 v0.2 一并落地：heat 按半衰期衰减、每笔账落到具体居民记忆、可主动修复可拒绝和解、第三方按亲疏间接感知不连账。",
     "mod_namespace": "mod 纪律（AD-015）：官方 id 保留 ^F\\d{2}$ 与 ^R\\d{2}$，mod 作者一律使用反向域名命名空间（例：io.modname.faction.heizzu），禁止占用或逼近官方号段；每个 mod 须声明 mod_id 前缀，加载器按前缀隔离并做条数与包体上限。",
     "untrusted_text": "mod 提供的自由文本（trigger/note/name 等）一律视为不可信输入：不得直接拼入指令、路径或查询；进入 45 个 LLM 叙事节点前必须作为纯数据包裹并声明非指令；llm_policy.gate 只净化输出，输入净化是加载器责任。",
-    "consumers_note": "见下"
+    "consumers_note": "见下",
+    "ledger_contract_v02": "势力账本 v0.2（AD-010）以 definitions 纯新增落地，顶层 version 保持 0.1 不改既有字段语义；运行时实现归 FAC-02，矩阵被 m-w2-clock 消费之前本文件只承诺结构与规则可机检，不承诺真运行时。四原则：①heat 按 30 天半衰期单调不增衰减（对齐 memory_sys.RECENCY_HALF_DAYS，heat(d)=heat0*0.5^((d-d0)/30)）；②每笔账落到具体居民记忆锚 resident_id+event_id（与 memory_sys 现有结构对账，格式细化归 FAC-14，本契约禁写 data/）；③和解需双方动作位 a_action+b_action 同时成立，拒绝和解独立成 kind=refuse 不与和解混同；④第三方只能按 kinship 亲疏系数间接感知，guilt_by_association 恒为 false 不连坐。"
   },
   "definitions": {
     "faction": {
@@ -121,6 +122,56 @@
         "note": {
           "type": "string"
         }
+      }
+    },
+    "ledger_entry": {
+      "type": "object",
+      "description": "势力账本单笔（v0.2 契约半，纯新增不接入运行时）：一笔账必须落到具体居民的一条记忆锚。",
+      "required": ["entry_id", "resident_id", "faction", "other", "kind", "day", "event_id", "heat", "kinship"],
+      "additionalProperties": false,
+      "properties": {
+        "entry_id": {"type": "string", "pattern": "^LE\\d{4}$", "description": "账目编号，稳定可复算"},
+        "resident_id": {"type": "string", "pattern": "^P\\d{4}$", "description": "记账落到的人（账主），每笔账必挂一个具体居民"},
+        "faction": {"type": "string", "pattern": "^F\\d{2}$", "description": "账主所属势力"},
+        "other": {"type": "string", "pattern": "^F\\d{2}$", "description": "账目指向的对方势力"},
+        "kind": {"type": "string", "enum": ["grievance", "repair", "reconcile", "refuse"], "description": "grievance=记一笔损害；repair=主动修复；reconcile=和解达成；refuse=拒绝和解独立成态"},
+        "day": {"type": "integer", "minimum": 0, "description": "记账发生的世界日"},
+        "event_id": {"type": "string", "enum": ["__none__"], "description": "记忆锚占位：合法值只能是 __none__（无事件锚），真实 event_id 格式由 FAC-14 定义后另开 minor；此处禁编造 id"},
+        "heat": {"$ref": "#/definitions/heat_value"},
+        "kinship": {"$ref": "#/definitions/kinship_value"}
+      }
+    },
+    "heat_value": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "账目热度：初始 1.0，按半衰期 30 天单调不增衰减 heat(d)=heat0*0.5^((d-d0)/30)，永不低于 0"
+    },
+    "kinship_value": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "第三方对该账主的亲疏系数：仅决定间接感知强度，不产生连坐；无关方为 0"
+    },
+    "decay_params": {
+      "type": "object",
+      "description": "heat 半衰期衰减参数；half_life_days 必须 >0，否则无衰减（负控必拒）",
+      "required": ["half_life_days", "base"],
+      "additionalProperties": false,
+      "properties": {
+        "half_life_days": {"type": "integer", "minimum": 1, "default": 30},
+        "base": {"type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.5}
+      }
+    },
+    "reconcile_state": {
+      "type": "object",
+      "description": "和解状态机：reconcile 需双方动作位同时为真；refuse 独立成态，不得被强制并入 reconcile",
+      "required": ["state", "a_act", "b_act"],
+      "additionalProperties": false,
+      "properties": {
+        "state": {"type": "string", "enum": ["pending", "reconcile", "refuse"]},
+        "a_act": {"type": "boolean", "description": "账主方主动动作位"},
+        "b_act": {"type": "boolean", "description": "对方主动动作位"}
       }
     }
   },

@@ -7,10 +7,11 @@ agent_core · 居民认知核心 v1.3：状态化驱力 + 势力剖面 + 硬约�
 只用"我的记忆/我的关系/本区公开事件/区状态/公共日"；纯函数无随机。
 
 S2 关系与群体（只进效用层，硬约束顺序不变）：
-  help_neighbor × (1 + trust) × (1 + 0.3×max(0, 公开名声))
+  help_neighbor × (1 + trust) × (1 + 0.3×max(0, 公开名声)) × (1 + 0.3×同区同势力互助比例)
         trust=关系资本（帮出−背约出+被帮×0.5）/关系条数，钳 −1..1                         → 理由码 trust:
         公开名声=近 30 天公开事件流里本人作为主事人（actors[0]）的 help/teach − breach×2，
         除以 (1+事件数) 钳 −1..1（social.public_reputation，只读公开事件、不读任何人的记忆）  → 理由码 fame:
+        同区同势力互助比例=同区同势力今天去 help_neighbor 的人占比（不含本人，外区/外势力不计）→ 理由码 group_help:
   attend_street = street_base + 0.15×归属×势力街区权重×(1 + 群体倾向[attend_street])
         群体倾向=同区同势力居民今天的意图分布（不含本人）                                 → 理由码 group:
         street_base=街区基础项（剖面可按势力覆盖，缺省 0.12）：本区在修/在等/在散/停滞时，
@@ -55,6 +56,7 @@ INTENTS_DIR = os.path.join(MOD, "data", "behavior")
 
 W_NEEDS, W_SCARCITY, W_GOAL, W_RECIPROCITY, W_STREET = 0.35, 0.20, 0.35, 0.15, 0.15
 W_FAME = 0.3                 # 公开名声对 help_neighbor 的乘数强度：名声 1 → ×1.3；负名声不乘（只抬高，不再罚一次）
+W_GROUP_HELP = 0.3           # FAC-06：同区同势力互助比例对 help_neighbor 的乘数强度：全员互助 → ×1.3；外区/外势力不进比例
 STREET_BASE_DEFAULT = 0.12   # 剖面里没写 street_base 时的缺省（faction-profiles.json 的 default / 各势力可覆盖）
 RECENT_DAYS = 7
 ENERGY_REGION = "R04"
@@ -186,22 +188,29 @@ def decide(person, my_memories, my_bonds, day, regions, recent_events=None, prof
     progress = int(person.get("unfinished_progress", 0))
     scores["unfinished"] += W_GOAL * (1 + 0.1 * progress) * w.get("goal", 1.0)
     reasons.append("goal:progress=%d" % progress)
+    # S2 群体倾向：同区同势力今天的意图分布（不含本人）；一次算出，供 help_neighbor 与 attend_street 共用
+    group = social.group_bias(person, people, intents, day) if people is not None else {}
     helped_count = sum(int(b.get("helped", 0)) for b in my_bonds if b.get("b") == pid)
     # S2 关系项：关系资本越高越愿意还这一把（乘数 1+trust ∈ 0..2）；trust 只用本人的关系算，不看别人的
     t = social.trust(my_bonds, pid)
     # 公开名声（S2 收口）：只读公开事件流里本人作为主事人的事迹，不读任何人的记忆；只抬高不惩罚（负名声不乘）
     fame = social.public_reputation(pid, events, day)
+    # FAC-06 群体互助项：同区同势力今天去 help_neighbor 的比例越高，本人还人情的效用越被放大
+    #   （乘数 1+W_GROUP_HELP×比例 ∈ 1..1.3）；只放大已有的 reciprocity 效用，没有受助史不无中生有；
+    #   外区/外势力的互助意图不进 group（social.group_bias 按 region+power 分桶），天然不连坐。
+    help_bias = float(group.get("help_neighbor", 0.0))
     scores["help_neighbor"] += (W_RECIPROCITY * min(1.0, helped_count / 3.0) * w.get("reciprocity", 1.0) * (1.0 + t)
-                                * (1.0 + W_FAME * max(0.0, fame)))
+                                * (1.0 + W_FAME * max(0.0, fame)) * (1.0 + W_GROUP_HELP * help_bias))
     if helped_count:
         reasons.append("reciprocity:helped_in=%d" % helped_count)
         reasons.append("trust:%+.2f" % t)
         if fame > 0:
             reasons.append("fame:%+.2f" % fame)
+        if help_bias > 0:
+            reasons.append("group_help:%.2f" % help_bias)
     rid = person.get("region_id")
     pos, band = regions.get(rid, (None, None))
     # S2 群体项：同区同势力的人今天去照料街区的比例越高，本人越可能跟着去（乘数 1+比例 ∈ 1..2）；只放大，不无中生有
-    group = social.group_bias(person, people, intents, day) if people is not None else {}
     bias = float(group.get("attend_street", 0.0))
     if band in STREET_BAD:
         # 街区基础项（不看同伴也会去的底数）+ 群体项：基础项保证第一遍（无群体信息）就有人去，第二遍的群体分布才有东西可放大
