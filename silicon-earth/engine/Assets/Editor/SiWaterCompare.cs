@@ -115,8 +115,8 @@ public static class SiWaterCompare
     {
         // 2026-12-10 结论：极简版 SiliconWaterSimple 的 albedo 恒为白（怀疑 depth01 NaN/采样异常），
         // 未修好前不用于对拍，回退到已能正确出图的 WaterSurface。Simple 版留在仓里作下一步基线。
-        var sh = Shader.Find("SiliconToon/WaterSurface");
-        if (sh == null) throw new Exception("缺 SiliconToon/WaterSurface");
+        var sh = Shader.Find("SiliconToon/WaterSimple");
+        if (sh == null) throw new Exception("缺 SiliconToon/WaterSimple");
         var m = AssetDatabase.LoadAssetAtPath<Material>(MAT);
         if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, MAT); }
         m.shader = sh;

@@ -101,60 +101,69 @@ Shader "SiliconToon/WaterSimple"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                if (_DebugDepth > 8.5h) return half4(1, 0, 1, 1);   // 绑定验证
+
                 float t = _Time.y;
                 float2 uv = i.screenPos.xy / max(1e-5, i.screenPos.w);
 
-                // 1) 深度：垂直/水平两个尺度（对标 _DepthVertical/_DepthHorizontal + 指数）
+                // ===== 抄 ForwardPass.hlsl:433-446：GetWaterDensity + lerp(shallow, base, d) =====
                 float sceneEye = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams);
                 float surfaceEye = max(0.01, -TransformWorldToView(i.positionWS).z);
-                float depthDiff = max(0.0, sceneEye - surfaceEye);
-                half dV = saturate(depthDiff / max(0.01, _DepthVertical));
-                half dH = saturate(depthDiff / max(0.01, _DepthHorizontal));
-                half depth01 = pow(saturate(0.5h * (dV + dH)), 0.75h);
-                half3 albedo = lerp(_ShallowColor.rgb, _BaseColor.rgb, depth01);
-                // DEBUG-DEPTH（_DebugDepth=1）：R=depthDiff/8, G=sceneEye/200, B=surfaceEye/200
-                if (_DebugDepth > 0.5h && _DebugDepth < 1.5h)
-                    return half4(saturate(depthDiff / 8.0), saturate(sceneEye / 200.0), saturate(surfaceEye / 200.0), 1);
+                float vDepth = max(0.0, sceneEye - surfaceEye);
+                float3 toCam = _WorldSpaceCameraPos.xyz - i.positionWS;
+                float viewLen = max(1e-3, length(toCam));
+                // 垂直深度 ≈ 视线深度 × |视线方向·up|
+                float verticalDepth = vDepth * abs(toCam.y / viewLen);
 
-                // 2) 细节法线（自研程序化，替代对标法线贴图；两频叠加 + 距离淡出）
-                half2 g1 = NoiseGrad(i.positionWS.xz * _NormalScale + float2(t * 0.05, t * 0.03));
-                half2 g2 = NoiseGrad(i.positionWS.xz * _NormalScale * 2.7 - float2(t * 0.11, t * 0.07));
-                half2 g = (g1 + g2) * (_NormalStrength * 0.35h);
+                float depthAtten  = 1.0 - exp(-vDepth * _DepthHorizontal * 0.1);
+                float heightAtten = saturate(verticalDepth * _DepthVertical);   // _DepthExp=0 分支
+                float density = saturate(max(depthAtten, heightAtten));
+
+                float3 albedo = lerp(_ShallowColor.rgb, _BaseColor.rgb, density);
+                float alpha = _BaseColor.a;
+
+                if (_DebugDepth > 0.5h && _DebugDepth < 1.5h)
+                    return half4(density, saturate(vDepth / 20.0), saturate(verticalDepth), 1);
+
+                // 细节法线：全部 float，避免大坐标下 half 精度爆掉（之前白/albedo 异常的怀疑源）
                 float camDist = distance(_WorldSpaceCameraPos.xz, i.positionWS.xz);
-                half farFade = saturate(1.0h - camDist / 120.0h);
-                g *= lerp(0.25h, 1.0h, farFade);
+                float fade = saturate(1.0 - camDist / 120.0);
+                float2 p = i.positionWS.xz;
+                float2 g1 = NoiseGrad(p * _NormalScale + float2(t * 0.05, t * 0.03));
+                float2 g2 = NoiseGrad(p * _NormalScale * 2.7 - float2(t * 0.11, t * 0.07));
+                float2 g = (g1 + g2) * (_NormalStrength * 0.35) * lerp(0.25, 1.0, fade);
+                g = clamp(g, float2(-0.6, -0.6), float2(0.6, 0.6));
                 float3 N = normalize(float3(g.x, 1.0, g.y));
 
-                // 3) 泡沫：深度带 mask + 双频噪声（对标 _FoamTiling/_FoamSpeed + smoothstep）
-                half shore = saturate(1.0h - (half)(depthDiff / max(0.01, _FoamWidth)));
-                float2 fu1 = i.positionWS.xz * _FoamScale + float2(t * _FoamSpeed, -t * _FoamSpeed * 0.6);
-                float2 fu2 = i.positionWS.xz * _FoamScale * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed);
-                half foamTex = saturate(half(ValueNoise(fu1) * 0.7 + ValueNoise(fu2) * 0.55));
-                half foam = smoothstep(shore, shore + 0.35h, foamTex) * saturate(_FoamColor.a);
+                // 泡沫：深度带 mask + 双频噪声 + smoothstep（对标结构）
+                float shore = saturate(1.0 - vDepth / max(0.01, _FoamWidth));
+                float2 fu1 = p * _FoamScale + float2(t * _FoamSpeed, -t * _FoamSpeed * 0.6);
+                float2 fu2 = p * _FoamScale * 2.3 - float2(t * _FoamSpeed * 1.7, t * _FoamSpeed);
+                float foamTex = saturate(ValueNoise(fu1) * 0.7 + ValueNoise(fu2) * 0.55);
+                float foam = smoothstep(shore, shore + 0.35, foamTex) * _FoamColor.a;
                 albedo = lerp(albedo, _FoamColor.rgb, foam);
 
-                // DEBUG：2=albedo(泡沫后)，3=foam
                 if (_DebugDepth > 1.5h && _DebugDepth < 2.5h) return half4(albedo, 1);
-                if (_DebugDepth > 2.5h) return half4(foam, foam, foam, 1);
+                if (_DebugDepth > 2.5h && _DebugDepth < 3.5h) return half4(foam, foam, foam, 1);
 
-                // 4) 地平线色带（抄 _HorizonColor + _HorizonDistance）
-                half hz = saturate((half)((camDist - _HorizonDistance) / max(0.01, _HorizonDistance)));
+                // 地平线色带
+                float hz = saturate((camDist - _HorizonDistance) / max(0.01, _HorizonDistance));
                 albedo = lerp(albedo, _HorizonColor.rgb, hz * _HorizonWeight);
 
-                // 5) 反射：环境探针 + 对标菲涅尔式
-                float3 V = SafeNormalize(_WorldSpaceCameraPos.xyz - i.positionWS);
-                float3 Nref = normalize(lerp(N, normalize(N + float3(0,1,0)), _ReflectionDistortion));
+                // 环境反射 + 对标菲涅尔
+                float3 V = normalize(toCam);
+                float3 Nref = normalize(lerp(N, normalize(N + float3(0, 1, 0)), _ReflectionDistortion));
                 half3 refl = GlossyEnvironmentReflection(reflect(-V, Nref), i.positionWS, 0.02h, 1.0h, uv).rgb;
-                half cosV = saturate(dot(N, V));
-                half fres = pow(max(0.0h, 1.000293h - cosV), max(1.0h, _ReflectionFresnel));
-                half mask = saturate(_ReflectionStrength * fres);
+                float cosV = saturate(dot(N, V));
+                float fres = pow(max(0.0, 1.000293 - cosV), max(1.0, _ReflectionFresnel));
+                float mask = saturate(_ReflectionStrength * fres);
                 mask = saturate(mask - foam);
-                half3 col = lerp(albedo, refl, mask);
+                float3 col = lerp(albedo, refl, mask);
 
-                col = MixFog(col, i.fogFactor * 0.35h);
-                half alpha = lerp(_Opacity, 1.0h, foam);
-                return half4(col, alpha);
+                col = MixFog(col, i.fogFactor * 0.35);
+                return half4(col, lerp(alpha, 1.0, foam));
             }
+
             ENDHLSL
         }
     }
