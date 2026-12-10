@@ -71,10 +71,12 @@ public static class SiWaterCompare
 
         var fieldGo = new GameObject("SiWaveField");
         var field = fieldGo.AddComponent<SiliconWaveField>();
-        field.state.waveHeight = 0.30f;
+        // 抄 SW2 的关键判断：示例水几乎不做几何位移（_WaveHeight=0.1、_WaveSteepness=0），
+        // 水面感来自法线/反射/色带，不是靠把波做大。
+        field.state.waveHeight = 0.10f;
         field.state.waveSpan = 38f;
         field.state.waveSpeed = 0.9f;
-        field.state.waveSteepness = 0.5f;
+        field.state.waveSteepness = 0.0f;
         field.state.waveDirections = new Vector4(1f, 0.35f, -0.6f, 0.2f);
         foreach (var root in waterRoots)
         {
@@ -108,17 +110,21 @@ public static class SiWaterCompare
         m.SetColor("_SiSurfDeep", new Color(0.10f, 0.32f, 0.52f, 1f));
         m.SetColor("_SiSurfHorizon", new Color(0.60f, 0.78f, 0.92f, 1f));
         m.SetColor("_SiSurfFoam", new Color(0.95f, 0.98f, 1f, 1f));
-        m.SetFloat("_SiSurfDepthShallow", 0.25f);
-        m.SetFloat("_SiSurfDepthDeep", 1.6f);
-        m.SetFloat("_SiSurfFoamWidth", 0.5f);
-        m.SetFloat("_SiRefractionStrength", 0.32f);
+        // ==== 步骤②「先抄」：以下数值直接抄 SW2 StylizedWater2_Desktop.mat（见 WATER-PORT-MAP-v1.md）====
+        m.SetFloat("_SiSurfDepthShallow", 0.6f);      // 对应 _DepthHorizontal=1 / _DepthVertical=8 的比值
+        m.SetFloat("_SiSurfDepthDeep", 8.0f);         // _DepthVertical
+        m.SetFloat("_SiSurfFoamWidth", 0.5f);         // 对应 _FoamBaseAmount=0.297 的岸线宽度
+        m.SetFloat("_SiRefractionStrength", 0.105f);  // _RefractionStrength
         m.SetFloat("_SiRefractionScale", 0.45f);
-        m.SetFloat("_SiSurfDetailStrength", 0.30f);
+        m.SetFloat("_SiSurfDetailStrength", 0.34f);   // SW2 靠法线贴图，这里用程序化法线顶替
         m.SetFloat("_SiSurfNoiseScale", 2.6f);
-        m.SetFloat("_SiSurfSSSStrength", 0.55f);
-        m.SetFloat("_SiWhitecapStrength", 0.25f);
-        m.SetFloat("_SiSurfGlintPower", 420f);
-        m.SetFloat("_SiSurfGlintStrength", 1.7f);
+        m.SetFloat("_SiSurfSSSStrength", 1.0f);       // _TranslucencyStrength=1
+        m.SetFloat("_SiWhitecapStrength", 0.15f);
+        m.SetFloat("_SiSurfGlintPower", 520f);        // 对应 _SunReflectionSize（更窄）
+        m.SetFloat("_SiSurfGlintStrength", 6.0f);     // _SunReflectionStrength=10，先取 6 防过曝
+        m.SetColor("_SiSurfHorizon", new Color(0.68f, 1f, 0.99f, 1f));  // _HorizonColor
+        m.SetFloat("_SiSurfHorizonDist", 8f);                           // _HorizonDistance
+        m.SetFloat("_SiSurfHorizonAlpha", 0.42f);                       // 由 _HorizonColor.a=0.15 上调到可见
         m.SetFloat("_SiSurfOpacity", 0.95f);
         m.EnableKeyword("_SI_PLANAR_REFLECTION");
         EditorUtility.SetDirty(m);

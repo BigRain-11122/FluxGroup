@@ -21,6 +21,9 @@ Shader "SiliconToon/WaterSurface"
         [HDR] _SiSurfMid("Mid", Color) = (0.208, 0.435, 0.420, 1)
         [HDR] _SiSurfDeep("Deep", Color) = (0.090, 0.196, 0.184, 1)
         [HDR] _SiSurfHorizon("Fresnel Horizon", Color) = (0.560, 0.660, 0.640, 1)
+        // 移植 SW2 的 _HorizonColor/_HorizonDistance：远处水色向天空青白过渡（不是靠菲涅尔拉满）
+        _SiSurfHorizonDist("Horizon Distance (m)", Float) = 8
+        _SiSurfHorizonAlpha("Horizon Weight", Range(0,1)) = 0.35
         [HDR] _SiSurfFoam("Foam", Color) = (0.92, 0.97, 1, 1)
         _SiSurfDepthShallow("Shallow to Mid Depth (m)", Float) = 0.08
         _SiSurfDepthDeep("Mid to Deep Depth (m)", Float) = 0.30
@@ -78,6 +81,8 @@ Shader "SiliconToon/WaterSurface"
                 half4 _SiSurfMid;
                 half4 _SiSurfDeep;
                 half4 _SiSurfHorizon;
+                float _SiSurfHorizonDist;
+                half  _SiSurfHorizonAlpha;
                 half4 _SiSurfFoam;
                 float _SiSurfDepthShallow;
                 float _SiSurfDepthDeep;
@@ -279,6 +284,12 @@ Shader "SiliconToon/WaterSurface"
 
                 half3 col = SiWaterDepthColor(depthDiff);
                 half depth01 = saturate(depthDiff / max(0.02h, (half)_SiSurfDepthDeep));
+
+                // ---- 地平线色带（抄 SW2 _HorizonColor + _HorizonDistance）----
+                // 远处水面在真实光照下会趋近天空色；SW2 用独立的色带做这件事，而不是把菲涅尔权重拉满。
+                float camDistF = distance(_WorldSpaceCameraPos.xz, i.rawWS.xz);
+                half hz = saturate((camDistF - _SiSurfHorizonDist) / max(0.01, _SiSurfHorizonDist));
+                col = lerp(col, _SiSurfHorizon.rgb, hz * _SiSurfHorizonAlpha);
 
                 // ---- 岸线泡沫：直接用米宽做连续带（原色阶化实现要 shore>0.95 才出泡沫，等于没有）----
                 // 2026-12-10 审计修复：泡沫原来不随时间/流向动，浪在走、泡沫钉死 → 加流速平移

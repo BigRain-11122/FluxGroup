@@ -28,26 +28,28 @@ Material:
     m_Floats:
     - _Cull: 2
     - _SiRefractionScale: 0.45
-    - _SiRefractionStrength: 0.32
-    - _SiSurfDepthDeep: 1.6
-    - _SiSurfDepthShallow: 0.25
-    - _SiSurfDetailStrength: 0.3
+    - _SiRefractionStrength: 0.105
+    - _SiSurfDepthDeep: 8
+    - _SiSurfDepthShallow: 0.6
+    - _SiSurfDetailStrength: 0.34
     - _SiSurfFoamBands: 2
     - _SiSurfFoamWidth: 0.5
     - _SiSurfFresnelPower: 5
-    - _SiSurfGlintPower: 420
-    - _SiSurfGlintStrength: 1.7
+    - _SiSurfGlintPower: 520
+    - _SiSurfGlintStrength: 6
+    - _SiSurfHorizonAlpha: 0.42
+    - _SiSurfHorizonDist: 8
     - _SiSurfNoiseScale: 2.6
     - _SiSurfOpacity: 0.95
     - _SiSurfRippleStrength: 1
     - _SiSurfRoughness: 0.16
-    - _SiSurfSSSStrength: 0.55
+    - _SiSurfSSSStrength: 1
     - _SiUseVertexMask: 0
-    - _SiWhitecapStrength: 0.25
+    - _SiWhitecapStrength: 0.15
     m_Colors:
     - _SiSurfDeep: {r: 0.1, g: 0.32, b: 0.52, a: 1}
     - _SiSurfFoam: {r: 0.95, g: 0.98, b: 1, a: 1}
-    - _SiSurfHorizon: {r: 0.6, g: 0.78, b: 0.92, a: 1}
+    - _SiSurfHorizon: {r: 0.68, g: 1, b: 0.99, a: 1}
     - _SiSurfMid: {r: 0.16, g: 0.46, b: 0.62, a: 1}
     - _SiSurfShallow: {r: 0.38, g: 0.74, b: 0.78, a: 1}
   m_BuildTextureStacks: []
