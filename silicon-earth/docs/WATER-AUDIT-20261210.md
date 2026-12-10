@@ -99,3 +99,11 @@ Tuanjie.exe -batchmode -executeMethod SiWaterShowcaseShots.Run ...
 2. 泡沫按对标结构重做：\`smoothstep(foamMask, foamMask+1, foamTex)\` + 自研烘图、双 UV 滚动、斜坡拉伸。
 3. 复读 \`ForwardPass\` 雾/边缘衰减段（\`_EdgeFade 18.7\`），补水面边缘淡出。
 4. 以上「像」了才进步骤③。
+
+## 九、夜班进度（20 分钟节拍，自动追加）
+
+| 时间 | 任务 | 结果 | 下一步 |
+|---|---|---|---|
+| 20:57 | W1 白水根因 | **已定位并修复**：不是材质绑定，是泡沫公式——深海 shore→0 时 smoothstep(0,0.35,noise) 仍对半屏出白，整片被泡沫盖住。改为 foamGate=saturate(shore*2) 只在浅水出沫 | 观察岸线泡沫是否过强 |
+| 21:05 | W2 首轮量化 | 裸渲染均值 SW2=57,125,166 vs 自研=85,126,150（Δ +28R / +1G / −16B）；红偏高来自 horizon 色带权重 0.15 | 下调 horizon 权重、压红提蓝，目标单通道 ≤10 |
+| 21:10 | 附：渲染器普查 | SI 场景 345 个渲染器，只有 1 个用 SiliconToon/WaterSimple（obj=StylizedWater2, layer 4），**无白色覆盖层** | — |
