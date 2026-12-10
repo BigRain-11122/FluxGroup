@@ -182,5 +182,23 @@ Shader "SiliconToon/WaterSimple"
             ENDHLSL
         }
     }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode"="DepthOnly" }
+            ZWrite On
+            ColorMask 0
+            Cull[_Cull]
+            HLSLPROGRAM
+            #pragma vertex DepthVert
+            #pragma fragment DepthFrag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            struct A { float4 positionOS : POSITION; };
+            struct V { float4 positionCS : SV_POSITION; };
+            V DepthVert(A v) { V o; o.positionCS = TransformObjectToHClip(v.positionOS.xyz); return o; }
+            half DepthFrag(V i) : SV_Target { return 0; }
+            ENDHLSL
+        }
     FallBack "Hidden/InternalErrorShader"   // 编译失败显示洋红，便于区分「白=fallback」
 }
