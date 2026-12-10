@@ -117,3 +117,53 @@
 10. **入库卫生**：`git.exe`(6 KB)、15 个 `.mp4`、152 个 `.wav`、`Temp/`、`Logs/`、19.3 MB `ARCHIVE-LEDGER.jsonl` 移出或 LFS；`.gitattributes` 加禁止规则。
 11. **分支保护**：4 个公开仓开 main 保护（禁强推 + 要求 PR）；两个私有仓需 GitHub Pro 或把「可强推」写入风险台账。
 12. **模块契约补齐**（4 处）：`m-f1-contracts` 契约列全 11 份；`m-w2-clock` 写集补 `faction-trace.jsonl`/`intent-conversions.jsonl`；`m-a4-engine` verify 纯命令化 + 版本对齐 t19；`m-b1-output` 产出定文件名并实现 `--out`。
+
+---
+
+## 八、2026-12-10 执行回执（CEO 授权「自己科学决策」后落地）
+
+### 8.1 三条 P0 的裁定与落地
+
+| P0 | 裁定 | 落地证据 |
+|---|---|---|
+| ① engine 定性 | **主仓子目录**，不建独立仓；SILICONVERSE 归档只读 | `subsidiaries/cph4/docs/decisions/ADR-20261210-P0-TRIAGE.md` ADR-1；`GIT-GOVERNANCE-v1.json` 增 `engine` 块；新闸 `silicon-earth/tools/engine_state_check.py` 判 E1（出现 `.git` 即红） |
+| ② vendor 入库 | **付费资产零入库**；Cozy 适配层移入 `Assets/_External/Provided/Integrations/Cozy` | `git rm --cached` 4 件 + 磁盘移动；主工程零硬依赖（`Weather.Runtime` 本就无第三方引用） |
+| ③ tracked 缺失引用 | **改为「格式不一致」而非「缺资产」**（见 8.2），占位工厂默认拒绝执行 | `stub_external_refs.py`（`--apply` 需 `--force`）；E5 只告警 |
+| ④ UGC 产线 | 工具链落地，**首包未出** | `ugc_manifest.py` / `ugc_receipt_check.py` / `UgcBundleBuilder.cs` / `docs/UGC-PIPELINE-v1.md`；实测：1 个包（`low-power-wrench-001`）过校验，但缺 `entry` 指向的 prefab，构建会走失败分支 |
+
+### 8.2 新发现：GUID 格式不一致（推翻 P0-③ 的静态依据）
+
+- 实测（2026-12-10）：`engine/Assets` 下 **912 个 tracked `.meta` 全部是团结 1.11 的 60 字加密 GUID**；**432 个 tracked YAML 的 3608 处引用全是 hex32**；两套格式**零交集**。
+- 含义：静态扫描无法区分「资产落在忽略区」与「格式不同」；原报告「191 材质 + 1 prefab + 2 场景引用被忽略资产」的判断依据不成立（既可能真缺，也可能只是编码不同）。
+- 处置：`engine_state_check.py` 把它降为 **E5 告警**；`stub_external_refs.py --apply` 强制 `--force`（防盲改毁引用）；真判据只剩编辑器 Reimport 回执。
+
+### 8.3 编辑器实跑回执（唯一真判据，首次取得）
+
+- 命令：`Tuanjie.exe -batchmode -quit -projectPath silicon-earth/engine -logFile .../import-check-20261210.log`（t19，206 秒）
+- 结果：**`error CS` 0 条 · Tundra build success 1 条 · Missing 0 条 · `Exiting batchmode successfully` rc=0**
+- 限制：这次是普通批处理（Library 已有缓存），**不是 Reimport All**；「GUID 是否真丢引用」仍需一次完整 Reimport 才能定论。
+- 顺带：编辑器自动生成了 `UgcBundleBuilder.cs.meta` 与 `Assets/_External.meta`（后者按本机本地层忽略）。
+
+### 8.4 闸与入库卫生
+
+- 闸：11 道 → **12 道**（新增 `engine_state_check.py`）；`pre-commit` 缺 Python 由 SKIP 改 **fail-closed（exit 1）**，并接上 ENGINE-STATE-GATE。
+- `git_gov_check.py` 根结构闸修正：linked worktree 不再被判「根下多出」（`git worktree list` 注册过的路径跳过）。
+- 入库卫生：29 件 mp4/wav + `gitsilent/git.exe` + `MK_Toon_ReadMe.pdf` 出索引（磁盘保留）；`.gitignore` 补 `*.mp4/mov/wav/mp3/m4a` 与二进制规则，并用后置否定纠正 12-02 那条吞掉 `cangku` 的 `subsidiaries/media/`。
+- 12 闸全 PASS（`git_gov` 由不通过转通过）；主仓提交 `697a675` 已推，本地/远端 **0/0**。
+
+### 8.5 云端共享状态（本轮动了两处，均属可逆）
+
+- **BigMoney**：删除 63 条**已完全并入 main** 的远端分支（`machine/*`）；剩下 **537 条未合并分支保留**——它们含 main 里没有的提交，删除会丢数据，须写者本人裁决。
+- **分支保护**：5 个公开仓（FluxGroup / BigCompute / BigDomain / Biglife / BigMoney）开启 main 保护：**禁强推、禁删除**（不强制 PR，避免卡住单人工作流）。BigGame 为私有仓，免费账号仍 403，无保护。
+
+### 8.6 仍未完成（如实记账）
+
+1. **Reimport All 回执**：需完整重导一次（本次只是批处理冷启动）。
+2. **UGC 首包**：`world/ugc` 只有 1 个 `package.json`，且缺入口 prefab → 产线可用但无米下锅。
+3. **BigLife 29 件 / GimmeAll 248 件在飞**：属他人会话工作面，未动。
+4. **BigMoney 537 条未合并分支**：需写者裁决。
+5. **`.gitignore` 历史污染**：仍有 `subsidiaries/cph4/subsidiaries/cph4/...` 这类被早期批量替换写坏的路径（无害但误导），未清。
+
+### 8.7 裁定更新
+
+硅基宇宙由 **NO-GO** 调整为 **GO-WITH-DEBT**：①engine 定性 ②vendor 许可风险 两条 P0 已闭环；③降级为「待 Reimport All 判定」；④产线可用但无素材。v1.1 解锁条件收窄为：**Reimport All 回执 + UGC 首包**。
