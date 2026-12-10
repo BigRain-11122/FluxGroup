@@ -138,7 +138,7 @@ fi
 if command -v python >/dev/null 2>&1; then
   ROOTDIR=$(git rev-parse --show-toplevel)
   gate_fail=''
-  for g in "silicon-earth/tools/module_map.py --check"            "silicon-earth/tools/slices.py --check"            "silicon-earth/tools/plan_check.py" "silicon-earth/tools/world_health.py --check"            "subsidiaries/cph4/tools/fleet/arch_check.py --check"            "subsidiaries/cph4/tools/fleet/doc_map.py --check"; do
+  for g in "silicon-earth/tools/module_map.py --check"            "silicon-earth/tools/slices.py --check"            "silicon-earth/tools/plan_check.py" "silicon-earth/tools/world_health.py --check"            "subsidiaries/cph4/tools/fleet/arch_check.py --check"            "subsidiaries/cph4/tools/fleet/doc_map.py --check"            "silicon-earth/tools/canon_check.py --check"; do
     # shellcheck disable=SC2086
     if ! ( cd "$ROOTDIR" && python $g >/dev/null 2>&1 ); then
       gate_fail="$gate_fail\n  ✗ $g"

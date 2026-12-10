@@ -23,7 +23,7 @@
     "modules/m-w2-clock/tools/",
     "modules/m-w2-clock/MODULE.md",
     "modules/m-w2-clock/FACTION-MATRIX.md",
-    "modules/m-w2-clock/subsidiaries/cph4/docs/",
+    "modules/m-w2-clock/docs/",
     "modules/m-w2-clock/module.json",
     "modules/m-w2-clock/tests/"
   ],
@@ -57,7 +57,7 @@
       "paths": [
         "modules/m-w2-clock/MODULE.md",
         "modules/m-w2-clock/FACTION-MATRIX.md",
-        "modules/m-w2-clock/subsidiaries/cph4/docs/",
+        "modules/m-w2-clock/docs/",
         "modules/m-w2-clock/module.json"
       ]
     }

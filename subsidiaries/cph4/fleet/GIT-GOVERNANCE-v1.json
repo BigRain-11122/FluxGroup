@@ -199,7 +199,9 @@
     "subsidiaries/cph4/tools/fleet/doc_map.py --check",
     "subsidiaries/cph4/tools/fleet/subsidiary_dirs.py",
     "subsidiaries/cph4/tools/fleet/naming_check.py --staged",
-    "subsidiaries/cph4/tools/fleet/git_gov_check.py --check"
+    "subsidiaries/cph4/tools/fleet/git_gov_check.py --check",
+    "silicon-earth/tools/canon_check.py --check",
+    "silicon-earth/tools/gen_module_canon.py --check"
   ],
   "root_allow": [
     "silicon-earth",
