@@ -148,7 +148,12 @@ subsidiaries/cph4/fleet/mv-album-001-jay/research/refs-8mv/
 subsidiaries/media/drama-pilot-in/
 subsidiaries/media/logs/
 subsidiaries/media/meme-daily-v1/
-subsidiaries/cph4/fleet/meme-daily-v1/outbound/*/subsidiaries/media/
+subsidiaries/cph4/fleet/meme-daily-v1/outbound/*/# 自媒体：资产本体不入库，但仓管台账与 README 必须入库
+# 2026-12-09 修：原写成整目录忽略，把 cangku 的 README/RADAR/INDEX 一起吞了（整条线 0 件入库）
+subsidiaries/media/*
+!subsidiaries/media/README.md
+!subsidiaries/media/cangku/
+!subsidiaries/media/cangku/**
 subsidiaries/cph4/fleet/_archive-20261102/h3-local-test/outbound/
 # 全帧目录/候选图批/本地音轨（过程件，非交付物）
 subsidiaries/cph4/fleet/mv0001-handover/outbound/krea2/30s-reel-v1/frames_full/
