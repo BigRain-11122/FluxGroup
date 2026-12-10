@@ -134,6 +134,7 @@ Shader "SiliconToon/WaterSimple"
                 float3 albedo = lerp(cShallow, cBase, density);
                 float alpha = aBase;
 
+                if (_DebugDepth > 5.5h) return half4(saturate(sceneEye / 200.0), saturate(surfaceEye / 200.0), 0, 1);
                 if (_DebugDepth > 0.5h && _DebugDepth < 1.5h)
                     return half4(density, saturate(vDepth / 20.0), saturate(verticalDepth), 1);
 
