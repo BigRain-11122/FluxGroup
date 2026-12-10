@@ -48,13 +48,13 @@ UGC 契约齐全但 `StreamingAssets` 无包；`world/ugc` 1498 件素材的产�
 
 - 同时开两个 engine 实例
 - 跨模块直接改别人 writes 里的目录
-- 把第三方资产塞进生产目录（一律进 `engine/Assets/_External/` 并在 SOURCES.md 登记）
+- 把第三方资产塞进自研目录（一律进 `engine/Assets/_External/` 并在 SOURCES.md 登记；**允许入库暂存，出货面零 `_External`**，机检 `vendor_boundary_check.py`）
 - 用估算代替实测写"已完成"
 
 ## 八、下一步
 
 1. ~~给 engine 定性~~ → **已裁定：主仓子目录**（ADR-1，2026-12-10）
-2. ~~vendor 入库~~ → **已裁定：付费资产零入库、Cozy 适配层移入 `Assets/_External` 可选区**（ADR-2）
+2. ~~vendor 入库~~ → **已勘正：付费资产可入库暂存（本次提交最小集 382 件/1.85MB），硬红线=不得进游戏包体**（ADR-2 勘正）
 3. 跑一次编辑器 Reimport 取回执，用它判定 GUID 格式不一致是否真丢引用（唯一真判据）
 4. UGC 产线实跑首包：`world/ugc` → manifest → AssetBundle → `StreamingAssets/ugc/<id>/<version>/` + `receipt.json`
 

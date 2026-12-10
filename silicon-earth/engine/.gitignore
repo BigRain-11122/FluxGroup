@@ -23,10 +23,21 @@ crashlytics-build.properties
 
 # 参考/商业资产（版权干净工程不入库；席3 2026-12-08：自研对 MK+SW2 337 GUID 零引用，搬家安全）
 # 注意：Assets/SiliconToon 与 Assets/SiliconWeather 是自研，不得忽略、须入库保护。
-# 2026-12-09 外部素材统一入口（第三方面/参考面/探针面）：资产本体不入库，只留规则与来源清单
-Assets/_External/*
+# 2026-12-10 CEO 纠正：外部素材**可以入库暂存**（存储层与发行层分离）；
+# 硬红线只有一条——付费资产不得进自研游戏包体（Build / AssetBundle / StreamingAssets 出货面）。
+# 入库口径：只提交「编译/运行必需的最小集」（*.cs / *.asmdef / 说明与许可），
+# 大件素材与 >20MB 单件仍留盘（体积红线不因此放宽）。
+Assets/_External/**/*
+!Assets/_External/**/
 !Assets/_External/README.md
 !Assets/_External/SOURCES.md
+!Assets/_External/Vendor/**/*.cs
+!Assets/_External/Vendor/**/*.cs.meta
+!Assets/_External/Vendor/**/*.asmdef
+!Assets/_External/Vendor/**/*.asmdef.meta
+!Assets/_External/Vendor/**/*.txt
+!Assets/_External/Vendor/**/*.md
+!Assets/_External/Vendor/**/*.json
 Assets/_Archive/
 
 # 运行时快照（m-f2-service 导出；构建时拷到 exe 同级，工程根这份只给编辑器与取证用）

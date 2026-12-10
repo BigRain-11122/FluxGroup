@@ -185,7 +185,6 @@
     "*.mp3",
     "*.m4a",
     "git.exe",
-    "silicon-earth/engine/Assets/_External/**",
     "silicon-earth/engine/Library/**",
     "silicon-earth/engine/Temp/**",
     "silicon-earth/engine/Logs/**"
@@ -211,6 +210,7 @@
     "silicon-earth/tools/plan_check.py",
     "silicon-earth/tools/world_health.py --check",
     "silicon-earth/tools/engine_state_check.py --check",
+    "silicon-earth/tools/vendor_boundary_check.py --check",
     "subsidiaries/cph4/tools/fleet/arch_check.py --check",
     "subsidiaries/cph4/tools/fleet/doc_map.py --check",
     "subsidiaries/cph4/tools/fleet/subsidiary_dirs.py",

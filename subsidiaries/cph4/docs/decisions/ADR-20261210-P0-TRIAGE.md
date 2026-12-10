@@ -12,23 +12,23 @@
 - **落地**：`GIT-GOVERNANCE-v1.json` 增 `engine` 块（`independent_repo: false`）；SILICONVERSE 改 `archived: true`；新增闸 `silicon-earth/tools/engine_state_check.py`（E1：engine 出现 `.git` 即 FAIL）。
 - **回滚**：删掉 governance 的 engine 块与该闸即可；磁盘无迁移动作。
 
-## ADR-2　vendor = 付费资产零入库，Cozy 适配层移入可选区
+## ADR-2（2026-12-10 当日勘正）vendor = 可入库暂存，硬红线只有「不进游戏包体」
 
-- **事实**：唯一持有第三方类型的程序集是 `SiliconEarth.Weather.Cozy`（2 个文件），它引 `DistantLands.Cozy.Runtime`；`SiliconEarth.Weather.Runtime` 与 `SiliconAtmosphereHost` 零第三方依赖（只读 `CZY_*` 全局 shader 变量）。
-- **选项**：A 把 Cozy Runtime 133 个 `.cs` 入库 ｜ B 适配层与 Cozy 同放 `Assets/_External`（可选区），主工程零硬依赖 ｜ C asmdef 用 `versionDefines` 条件编译。
-- **判据**：①许可 ②新机 clone 能否编译 ③改动面积。
-- **裁定 B**，A/C 否决：
-  - A 违反「付费资产不得再分发」——主仓是公开仓（4 个公开仓），DistantLands Cozy / Synty POLYGON 属付费许可，入库即再分发，触发版权与账号风险（CEO 2026-10-14 账号安全令）。
-  - C 不可行：`versionDefines` 的 expression 只认 UPM 包版本，Cozy 落在 `Assets/` 下不是 UPM 包。
-  - B 的效果：新机 clone **不编译** Cozy 程序集、主工程照常编译；有素材的机器把适配层放回即恢复全部功能。
-- **落地**：`Assets/SiliconWeather/Integrations/Cozy` → `Assets/_External/Provided/Integrations/Cozy`（`git rm --cached` + 磁盘移动）；`silicon-earth/docs/EXTERNAL-ASSETS-v1.md` 写恢复步骤。
-- **回滚**：移动回来 + 重新 `git add`。
+- **勘正记录**：初版写成「付费资产零入库 / 适配层移入 ignore 区」，CEO 当日纠正——**「Public 仓里付费资产可以暂存啊大哥，只是不进我的自研游戏包体」**。本 ADR 以此为准，初版作废。
+- **事实**：唯一持有第三方类型的程序集是 `SiliconEarth.Weather.Cozy`（2 个文件），它引 `DistantLands.Cozy.Runtime`；`SiliconEarth.Weather.Runtime` 与 `SiliconAtmosphereHost` 零第三方依赖（只读 `CZY_*` 全局 shader 变量）。体量：COZY 512.8MB/1852 件（`.cs` 133）、Water 88.2MB/492、Shader 125.7MB/404、GUI 2.46GB/50911。
+- **三层裁定**：
+  1. **存储层**：`Assets/_External` 允许存在、允许入库，不再一刀切 ignore；
+  2. **入库层**：只提交「编译/运行必需的最小集」（`*.cs` / `*.asmdef` / 说明与许可）；素材与大件留盘，体积红线（单件 ≤20MB、单批 push ≤200MB、>95MB 禁入）不因此放宽；
+  3. **发行层（唯一硬红线）**：付费资产不得进 `Build` / `Builds` / `Assets/StreamingAssets` 出货面。
+- **落地**：`engine/.gitignore` 改「全忽略 + 白名单放行 Vendor 代码/说明」；Cozy 适配层回归自研树 `Assets/SiliconWeather/Integrations/Cozy`；本批实提交 **382 件 / 1.85MB**（COZY + Water + Shader + GUI 的 `.cs`/`.asmdef`）；新闸 `silicon-earth/tools/vendor_boundary_check.py`（B1 出货面零 `_External` / B2 入库白名单 / B3 来源登记）。
+- **副产品**：`versionDefines` 仍不适用于 `Assets/` 下插件（只认 UPM 包），但最小集入库后新机 clone 直接可编译，不再需要条件编译。
+- **回滚**：把白名单否定删掉即回到「整区不入库」。
 
 ## ADR-3　tracked 资产的缺失引用 = 自研占位 + GUID 重指向
 
 - **事实**：191 个 `.mat`（243 处）、`Hero_Toon.prefab`（732 处）、2 个场景引用了被 ignore 的外部资产。
 - **选项**：A 把被引用的那一小部分入库 ｜ B 换自研资产 ｜ C 保留原 GUID 的空占位 ｜ D 自研占位 + 把引用改指新 GUID。
-- **裁定 D**，A/B/C 否决：A 仍是付费资产入库；B 是美术重做，成本与本次目标不符；C 会在「有 _External 的美术机」上产生**同 GUID 双份**（Unity 随机取一个并报重复）。
+- **裁定 D**，A/B/C 否决：A 无必要（付费资产现已允许入库，问题不是许可而是 GUID 双份）；B 是美术重做，成本与本次目标不符；C 会在「有 _External 的美术机」上产生**同 GUID 双份**（Unity 随机取一个并报重复）。
 - **落地**：`silicon-earth/tools/stub_external_refs.py`（`--check` 干跑 / `--apply` 落地，确定性新 GUID = `md5(旧 guid)[:32]`），占位资产落 `engine/Assets/SiliconEarth/Art/Placeholders/<Kind>/`；支持 Texture2D / Sprite / Material 三类，Shader 与 Audio 只报不改（列债）。
 - **判据**：`--check` 报 0 缺失；`engine_state_check.py` E4 连续为绿；编辑器 Reimport 后无 missing 贴图。
 - **回滚**：`git checkout -- <改过的 YAML>` + 删占位目录。

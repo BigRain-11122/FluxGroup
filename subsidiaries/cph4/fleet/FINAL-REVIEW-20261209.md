@@ -127,7 +127,7 @@
 | P0 | 裁定 | 落地证据 |
 |---|---|---|
 | ① engine 定性 | **主仓子目录**，不建独立仓；SILICONVERSE 归档只读 | `subsidiaries/cph4/docs/decisions/ADR-20261210-P0-TRIAGE.md` ADR-1；`GIT-GOVERNANCE-v1.json` 增 `engine` 块；新闸 `silicon-earth/tools/engine_state_check.py` 判 E1（出现 `.git` 即红） |
-| ② vendor 入库 | **付费资产零入库**；Cozy 适配层移入 `Assets/_External/Provided/Integrations/Cozy` | `git rm --cached` 4 件 + 磁盘移动；主工程零硬依赖（`Weather.Runtime` 本就无第三方引用） |
+| ② vendor 入库 | **当日勘正（CEO）**：付费资产**可入库暂存**，硬红线只有「不得进游戏包体」 | `engine/.gitignore` 改「全忽略 + Vendor 代码白名单」；实提交 **382 件 / 1.85MB**；适配层回归 `Assets/SiliconWeather/Integrations/Cozy`；新闸 `vendor_boundary_check.py`（出货面零 `_External`） |
 | ③ tracked 缺失引用 | **改为「格式不一致」而非「缺资产」**（见 8.2），占位工厂默认拒绝执行 | `stub_external_refs.py`（`--apply` 需 `--force`）；E5 只告警 |
 | ④ UGC 产线 | 工具链落地，**首包未出** | `ugc_manifest.py` / `ugc_receipt_check.py` / `UgcBundleBuilder.cs` / `docs/UGC-PIPELINE-v1.md`；实测：1 个包（`low-power-wrench-001`）过校验，但缺 `entry` 指向的 prefab，构建会走失败分支 |
 
@@ -146,7 +146,7 @@
 
 ### 8.4 闸与入库卫生
 
-- 闸：11 道 → **12 道**（新增 `engine_state_check.py`）；`pre-commit` 缺 Python 由 SKIP 改 **fail-closed（exit 1）**，并接上 ENGINE-STATE-GATE。
+- 闸：11 道 → **13 道**（新增 `engine_state_check.py`、`vendor_boundary_check.py`）；`pre-commit` 缺 Python 由 SKIP 改 **fail-closed（exit 1）**，并接上 ENGINE-STATE-GATE。
 - `git_gov_check.py` 根结构闸修正：linked worktree 不再被判「根下多出」（`git worktree list` 注册过的路径跳过）。
 - 入库卫生：29 件 mp4/wav + `gitsilent/git.exe` + `MK_Toon_ReadMe.pdf` 出索引（磁盘保留）；`.gitignore` 补 `*.mp4/mov/wav/mp3/m4a` 与二进制规则，并用后置否定纠正 12-02 那条吞掉 `cangku` 的 `subsidiaries/media/`。
 - 12 闸全 PASS（`git_gov` 由不通过转通过）；主仓提交 `697a675` 已推，本地/远端 **0/0**。

@@ -176,6 +176,12 @@ if command -v python >/dev/null 2>&1; then
     echo "  -> 见 subsidiaries/cph4/docs/decisions/ADR-20261210-P0-TRIAGE.md" >&2
     exit 1
   fi
+  VB="$(git rev-parse --show-toplevel)/silicon-earth/tools/vendor_boundary_check.py"
+  if [ -f "$VB" ] && ! python "$VB" --check >/dev/null 2>&1; then
+    echo "[VENDOR-BOUNDARY-GATE] BLOCK: 付费资产进出货面，或 _External 有大件入库：" >&2
+    python "$VB" --check >&2
+    exit 1
+  fi
 fi
 
 exit 0

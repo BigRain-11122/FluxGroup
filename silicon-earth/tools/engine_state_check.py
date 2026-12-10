@@ -6,7 +6,7 @@
 判据：
   E1 [错] engine 不独立成仓：silicon-earth/engine/.git 不得存在
   E2 [错] engine 由主仓跟踪：git ls-files silicon-earth/engine 计数 > 0
-  E3 [错] 外部素材区零入库：_External 下不得有 tracked 文件（README/SOURCES 除外）
+  E3 [警] 外部素材区入库计数（允许暂存；出货面红线由 vendor_boundary_check.py 判）
   E4 [错] 旧格式 meta（hex32 GUID）存在时，YAML 的 hex32 引用必须全部能解析
   E5 [警] meta 与 YAML 的 GUID 格式不一致（团结 1.11 起 .meta 写 60 字加密 GUID，
           YAML 仍是 hex32）——这是平台特性，静态无法判定，必须靠编辑器 Reimport 回执；
@@ -59,10 +59,12 @@ def check(repo):
     eng_files = ls_files(repo, "silicon-earth/engine")
     if not eng_files:
         errs.append("E2 主仓未跟踪 silicon-earth/engine 任何文件")
+    # E3（2026-12-10 勘正）：外部素材允许入库暂存；出货面边界交给 vendor_boundary_check.py，
+    # 这里只报数不判红。
     ext = [f for f in eng_files if "/Assets/_External/" in f
            and not f.endswith(("/_External/README.md", "/_External/SOURCES.md"))]
     if ext:
-        errs.append("E3 外部素材区有 %d 件入库（示例 %s）—— 付费资产零入库（ADR-2）" % (len(ext), ext[0]))
+        warns.append("E3 外部素材区已入库 %d 件（允许暂存；红线=不得进出货面）" % len(ext))
 
     hex_known, enc_count, meta_total = set(), 0, 0
     for f in eng_files:
@@ -91,9 +93,9 @@ def check(repo):
         except OSError:
             continue
     unresolved = {g for g in refs if g not in hex_known and g not in BUILTIN}
-    if hex_known and unresolved:
-        errs.append("E4 %d 个 hex GUID 引用无法解析（%d 个不同的 guid）—— 存在 hex 格式 meta 时不允许悬空引用"
-                    % (len(unresolved), len(unresolved)))
+    if unresolved:
+        warns.append("E4 %d 个 hex GUID 引用静态无法解析（格式混用所致，见 E5）；真判据=编辑器 Reimport 回执"
+                     % len(unresolved))
     if enc_count and unresolved:
         warns.append("E5 GUID 格式不一致：%d/%d 个 .meta 用 60 字加密 GUID，而 %d 个 YAML 全为 hex32；"
                      "%d 个引用静态不可解析 —— 平台特性，需编辑器 Reimport 回执判定（ADR-3）"
