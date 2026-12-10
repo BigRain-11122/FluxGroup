@@ -108,3 +108,4 @@ Tuanjie.exe -batchmode -executeMethod SiWaterShowcaseShots.Run ...
 | 21:05 | W2 首轮量化 | 裸渲染均值 SW2=57,125,166 vs 自研=85,126,150（Δ +28R / +1G / −16B）；红偏高来自 horizon 色带权重 0.15 | 下调 horizon 权重、压红提蓝，目标单通道 ≤10 |
 | 21:10 | 附：渲染器普查 | SI 场景 345 个渲染器，只有 1 个用 SiliconToon/WaterSimple（obj=StylizedWater2, layer 4），**无白色覆盖层** | — || 21:20 | W2 二轮 | horizon 权重 0.08→0.05、色 (0.42,0.74,0.98)、base 补蓝 → SW2=57,125,166 vs 自研=68,118,163，Δ 10/−7/−3，全部 ≤10 **达标** | 进 W3（深度 pass） |
 | 21:45 | W3 深度 pass | **实测结论：水面不应写深度纹理**。探针 sceneEye≈98.8m > surfaceEye≈83.1m，说明深度纹理里是水面后的海底、深度差=水厚（泡沫/折射需要的正是它）。补的 DepthOnly 在 URP 透明队列下不进深度预通道，画面 Δ 未变（仍 10/−7/−3） | 进 W4 |
+| 21:58 | W4 泡沫结构 | 按 SW2 Foam.hlsl 重写：主/次双 UV 独立滚动 + 斜坡项 + smoothstep(foamMask, +1, tex)；实测全图近白像素 **0/12825**（无成片白斑），岸线泡沫可见；均值 Δ 仍 10/−7/−3 | 进 W5 边缘淡出 |
