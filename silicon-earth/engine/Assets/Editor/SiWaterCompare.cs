@@ -94,6 +94,13 @@ public static class SiWaterCompare
             var refl = root.GetComponent<SiPlanarReflection>();
             if (refl == null) refl = root.AddComponent<SiPlanarReflection>();
             refl.enabledReflection = false;
+            var mf = root.GetComponentInChildren<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null)
+            {
+                var sz = mf.sharedMesh.bounds.size;
+                Shader.SetGlobalVector("_WaterSize", new Vector4(sz.x, sz.z, 0f, 0f));
+                Debug.Log("[" + TAG + "] WATER-SIZE=" + sz.x.ToString("F1") + "x" + sz.z.ToString("F1"));
+            }
             refl.waterLevel = root.transform.position.y;
             refl.textureSize = new Vector2Int(1024, 576);
             // 抄对标：SW2 的 Desktop 材质 _PlanarReflectionsEnabled=0 —— 参考图压根不用平面反射，
@@ -176,6 +183,7 @@ public static class SiWaterCompare
         m.SetFloat("_FoamScale", 0.1f);                                     // _FoamTiling
         m.SetFloat("_FoamSpeed", 0.06f);                                    // _FoamSpeed
         m.SetFloat("_Opacity", 0.95f);
+        m.SetFloat("_EdgeFade", 18.7f);
         float dbg = 0f;
         float.TryParse(Environment.GetEnvironmentVariable("SI_WATER_DBG"), out dbg);
         m.SetFloat("_DebugDepth", dbg);

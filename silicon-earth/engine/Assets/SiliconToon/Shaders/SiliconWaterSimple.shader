@@ -28,6 +28,7 @@ Shader "SiliconToon/WaterSimple"
         _FoamScale("Foam Tiling", Float) = 0.1
         _FoamSpeed("Foam Speed", Float) = 0.06
         _Opacity("Opacity", Range(0,1)) = 0.95
+        _EdgeFade("Edge Fade (m)", Float) = 18.7
         _DebugDepth("Debug Depth", Float) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
     }
@@ -55,6 +56,7 @@ Shader "SiliconToon/WaterSimple"
             // 2026-12-10 夜班：材质 float4 颜色属性实测进不到 shader（float 能进），
             // 改用全局通道并在脚本里 SetGlobalColor；alpha>0.5 表示"全局已设置"。
             float4 _SiGBase; float4 _SiGShallow; float4 _SiGHorizon; float4 _SiGFoam;
+            float2 _WaterSize;   // 水面网格 XZ 尺寸（米），脚本按 mesh.bounds 写入
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _SiShallowCol; half4 _SiBaseCol; half4 _SiHorizonCol;
@@ -63,7 +65,7 @@ Shader "SiliconToon/WaterSimple"
                 half _NormalStrength; float _NormalScale;
                 half _ReflectionStrength; half _ReflectionFresnel; half _ReflectionDistortion;
                 half4 _SiFoamCol; float _FoamWidth; float _FoamScale; float _FoamSpeed;
-                half _Opacity; half _Cull; half _DebugDepth;
+                half _Opacity; half _Cull; half _DebugDepth; float _EdgeFade;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -74,6 +76,7 @@ Shader "SiliconToon/WaterSimple"
                 float4 screenPos : TEXCOORD1;
                 half fogFactor : TEXCOORD2;
                 float3 normalWS : TEXCOORD3;
+                float2 meshUV : TEXCOORD4;
             };
 
             float Hash2(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
@@ -100,6 +103,7 @@ Shader "SiliconToon/WaterSimple"
                 o.screenPos = ComputeScreenPos(o.positionCS);
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
                 o.normalWS = float3(0,1,0);
+                o.meshUV = v.positionOS.xz;   // 自定义水面网格是 XZ 平面坐标，用它算到边界距离
                 return o;
             }
 
@@ -182,7 +186,11 @@ Shader "SiliconToon/WaterSimple"
                 float3 col = lerp(albedo, refl, mask);
 
                 col = MixFog(col, i.fogFactor * 0.35);
-                return half4(col, lerp(alpha, 1.0, foam));
+                // W5 边缘淡出（对标 _EdgeFade 18.7m）：网格是 44m 见方的水面，到边距离 < fade 时淡出
+                float2 half2D = abs(i.meshUV);
+                float edgeDist = min(_WaterSize.x * 0.5 - half2D.x, _WaterSize.y * 0.5 - half2D.y);
+                float edge = saturate(edgeDist / max(0.01, _EdgeFade));
+                return half4(col, lerp(alpha, 1.0, foam) * edge);
             }
 
             ENDHLSL
