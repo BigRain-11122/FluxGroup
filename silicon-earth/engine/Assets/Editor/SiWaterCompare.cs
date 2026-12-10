@@ -9,6 +9,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using SiliconEarth.Water;
 
 public static class SiWaterCompare
@@ -67,6 +68,17 @@ public static class SiWaterCompare
             }
         }
         Debug.Log("[" + TAG + "] 自研版替换材质槽 " + swapped + " 个，水面根 " + waterRoots.Count + " 个");
+        foreach (var r in UnityEngine.Object.FindObjectsOfType<Renderer>(true))
+        {
+            foreach (var mm in r.sharedMaterials)
+            {
+                if (mm == null) continue;
+                string sn = mm.shader != null ? mm.shader.name : "";
+                if (sn.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0 || mm.name.IndexOf("Water", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Debug.Log("[" + TAG + "] WATER-RENDERER obj=" + r.name + " layer=" + r.gameObject.layer +
+                              " mat=" + mm.name + " shader=" + sn + " enabled=" + r.enabled);
+            }
+        }
         if (swapped == 0) { Debug.LogError("[" + TAG + "] 没找到 SW2 水材质，场景结构可能不同"); return false; }
 
         var fieldGo = new GameObject("SiWaveField");
@@ -92,14 +104,17 @@ public static class SiWaterCompare
         AssetDatabase.SaveAssets();
 
         Directory.CreateDirectory(OUT);
-        bool ok = Shot(DST_SW2, OUT + "/compare_sw2.png", false)
-               && Shot(DST_SI, OUT + "/compare_si.png", true);
+        string suffix = Environment.GetEnvironmentVariable("SI_WATER_BARE") == "1" ? "_bare" : "";
+        bool ok = Shot(DST_SW2, OUT + "/compare_sw2" + suffix + ".png", false)
+               && Shot(DST_SI, OUT + "/compare_si" + suffix + ".png", true);
         Debug.Log("[" + TAG + "] SUMMARY " + (ok ? "PASS" : "FAIL"));
         return ok;
     }
 
     static Material BuildCompareMaterial()
     {
+        // 2026-12-10 结论：极简版 SiliconWaterSimple 的 albedo 恒为白（怀疑 depth01 NaN/采样异常），
+        // 未修好前不用于对拍，回退到已能正确出图的 WaterSurface。Simple 版留在仓里作下一步基线。
         var sh = Shader.Find("SiliconToon/WaterSurface");
         if (sh == null) throw new Exception("缺 SiliconToon/WaterSurface");
         var m = AssetDatabase.LoadAssetAtPath<Material>(MAT);
@@ -123,7 +138,17 @@ public static class SiWaterCompare
         m.SetFloat("_SiSurfNoiseScale", 2.6f);
         // 对标 _TranslucencyStrength=1 但被曲率遮罩(_TranslucencyCurvatureMask)乘掉；
         // 我方没有该遮罩，直接照抄 1.0 会把浅水青加满整片海 → 灰白。按等效观感取 0.22。
-        m.SetFloat("_SiSurfSSSStrength", 0.22f);
+        bool bisect = Environment.GetEnvironmentVariable("SI_WATER_BISECT") == "1";
+        m.SetFloat("_SiSurfSSSStrength", bisect ? 0f : 0.22f);
+        if (bisect)
+        {
+            m.SetFloat("_SiSurfGlintStrength", 0f);
+            m.SetFloat("_SiSurfHorizonAlpha", 0f);
+            // 判据：三色全改洋红。若画面不变 → 这个材质根本没被渲染（替换没生效）
+            m.SetColor("_SiSurfShallow", Color.magenta);
+            m.SetColor("_SiSurfMid", Color.magenta);
+            m.SetColor("_SiSurfDeep", Color.magenta);
+        }
         m.SetFloat("_SiWhitecapStrength", 0f);   // 对标没有 whitecap 参数；之前的白斑就是它被小振幅打成满屏
         m.SetFloat("_SiSurfFresnelPower", 6f);        // _ReflectionFresnel=6
         m.SetFloat("_SiSurfGlintPower", 520f);        // 对应 _SunReflectionSize（更窄）
@@ -132,8 +157,35 @@ public static class SiWaterCompare
         m.SetFloat("_SiSurfHorizonDist", 8f);                           // _HorizonDistance
         m.SetFloat("_SiSurfHorizonAlpha", 0.15f);                       // _HorizonColor.a（对齐对标，不再自己拍权重）
         m.SetFloat("_SiSurfOpacity", 0.95f);
-        m.EnableKeyword("_SI_PLANAR_REFLECTION");
+        // ==== WaterSimple 参数（逐项抄 StylizedWater2_Desktop.mat）====
+        m.SetColor("_ShallowColor", new Color(0f, 1f, 0.98f, 1f));        // _ShallowColor
+        m.SetColor("_BaseColor", new Color(0f, 0.165f, 0.34f, 1f));       // _BaseColor
+        m.SetColor("_HorizonColor", new Color(0.68f, 1f, 0.99f, 1f));     // _HorizonColor
+        m.SetFloat("_HorizonDistance", 8f);                                // _HorizonDistance
+        m.SetFloat("_HorizonWeight", 0.15f);                               // _HorizonColor.a
+        m.SetFloat("_DepthVertical", 8f);                                  // _DepthVertical
+        m.SetFloat("_DepthHorizontal", 1f);                                // _DepthHorizontal
+        m.SetFloat("_NormalStrength", 0.22f);                              // 替代法线贴图（对标用贴图）
+        m.SetFloat("_NormalScale", 2.0f);
+        float reflStr = 1f;
+        float.TryParse(Environment.GetEnvironmentVariable("SI_WATER_STR"), out reflStr);
+        m.SetFloat("_ReflectionStrength", reflStr);
+        m.SetFloat("_ReflectionFresnel", 6f);                               // _ReflectionFresnel
+        m.SetFloat("_ReflectionDistortion", 0.146f);                        // _ReflectionDistortion
+        m.SetColor("_FoamColor", new Color(1f, 1f, 1f, 0.93f));            // _FoamColor
+        m.SetFloat("_FoamWidth", 0.35f);
+        m.SetFloat("_FoamScale", 0.1f);                                     // _FoamTiling
+        m.SetFloat("_FoamSpeed", 0.06f);                                    // _FoamSpeed
+        m.SetFloat("_Opacity", 0.95f);
+        float dbg = 0f;
+        float.TryParse(Environment.GetEnvironmentVariable("SI_WATER_DBG"), out dbg);
+        m.SetFloat("_DebugDepth", dbg);
+
         EditorUtility.SetDirty(m);
+        Debug.Log("[" + TAG + "] MAT-CHECK shader=" + m.shader.name
+            + " shallow=" + m.GetColor("_ShallowColor") + " base=" + m.GetColor("_BaseColor")
+            + " depthV=" + m.GetFloat("_DepthVertical") + " reflStr=" + m.GetFloat("_ReflectionStrength")
+            + " dbg=" + m.GetFloat("_DebugDepth"));
         return m;
     }
 
@@ -141,6 +193,15 @@ public static class SiWaterCompare
     {
         EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+        // SI_WATER_BARE=1：关掉所有 Volume 与场景雾，得到未被调色的基线图。
+        // 先比裸渲染色，再开 grade 复核——否则是在和后处理打架（见 WATER-AUDIT §七.6）。
+        if (Environment.GetEnvironmentVariable("SI_WATER_BARE") == "1")
+        {
+            foreach (var v in UnityEngine.Object.FindObjectsOfType<Volume>(true)) v.enabled = false;
+            RenderSettings.fog = false;
+        }
+
         var cam = Camera.main;
         if (cam == null)
         {

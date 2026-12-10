@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_WaterCompare
-  m_Shader: {fileID: 4800000, guid: 1bf215d5039ef054894427d30712a2d3, type: 3}
+  m_Shader: {fileID: 4800000, guid: 2d8d75ec3b6a91644a5253e471b9b059, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -27,6 +27,20 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cull: 2
+    - _DebugDepth: 0
+    - _DepthHorizontal: 1
+    - _DepthVertical: 8
+    - _FoamScale: 0.1
+    - _FoamSpeed: 0.06
+    - _FoamWidth: 0.35
+    - _HorizonDistance: 8
+    - _HorizonWeight: 0.15
+    - _NormalScale: 2
+    - _NormalStrength: 0.22
+    - _Opacity: 0.95
+    - _ReflectionDistortion: 0.146
+    - _ReflectionFresnel: 6
+    - _ReflectionStrength: 0
     - _SiRefractionScale: 0.45
     - _SiRefractionStrength: 0.105
     - _SiSurfDepthDeep: 8
@@ -47,6 +61,10 @@ Material:
     - _SiUseVertexMask: 0
     - _SiWhitecapStrength: 0
     m_Colors:
+    - _BaseColor: {r: 0, g: 0.165, b: 0.34, a: 1}
+    - _FoamColor: {r: 1, g: 1, b: 1, a: 0.93}
+    - _HorizonColor: {r: 0.68, g: 1, b: 0.99, a: 1}
+    - _ShallowColor: {r: 0, g: 1, b: 0.98, a: 1}
     - _SiSurfDeep: {r: 0.01, g: 0.13, b: 0.32, a: 1}
     - _SiSurfFoam: {r: 0.95, g: 0.98, b: 1, a: 1}
     - _SiSurfHorizon: {r: 0.68, g: 1, b: 0.99, a: 1}
