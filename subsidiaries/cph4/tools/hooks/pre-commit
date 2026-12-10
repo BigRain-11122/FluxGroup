@@ -118,7 +118,7 @@ fi
 # _apps 安装副本、FamilyBuild_CAR 2.7GB 工程产物，26 个顶层项里只有一半有主。
 # 白名单正身 = subsidiaries/cph4/fleet/FILE-MANAGEMENT-v1.md §一；这里只告警，避免误伤紧急提交。
 # 2026-12-09 同步现实：现役跟踪顶层 = silicon-earth(3D主线) / world(硅基世界UGC) / skills / agents / cangku。
-ALLOWED=".gitattributes .gitignore .codely-cli AI.md BRAND.md CANON-INDEX-20261020.md CODELY.md NOW.md README.md REPO-MAP.md RULES.md AI-KB Tools cph4 compute docs domain gaming life media quant silicon-earth world skills agents cangku _attic _data build FamilyBuild_CAR fleet-inbox"
+ALLOWED=".gitattributes .gitignore .codely-cli AI.md BRAND.md CODELY.md NOW.md README.md REPO-MAP.md RULES.md silicon-earth subsidiaries"
 newtop=''
 for p in $staged; do
   top=${p%%/*}

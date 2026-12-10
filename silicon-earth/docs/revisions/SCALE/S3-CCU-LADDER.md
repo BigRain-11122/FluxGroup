@@ -2,7 +2,7 @@
 
 > 席位：S3 规模路线席（job 23，`silicon-earth/docs/STATUS.md`「新北极星」表）。
 > 授权：**只调研 + 写本报告**。未改任何代码、契约、裁决、`STATUS.md`；未跑压测；未调用付费资源。
-> 依据：`silicon-earth/docs/DECISIONS.md` D26 §4–§6、`WORLD-CLASS-BARS-v1.md` §0/§1/§5/§8/§9、`STATUS.md`、`silicon-earth/world/ugc/REVISION-20261205/W2-ADOPTION-CHAIN.md`、`W7-QA-PERF.md`、`ROADMAP-7X24.md`。
+> 依据：`silicon-earth/docs/DECISIONS.md` D26 §4–§6、`WORLD-CLASS-BARS-v1.md` §0/§1/§5/§8/§9、`STATUS.md`、`silicon-earth/docs/revisions/W2-ADOPTION-CHAIN.md`、`W7-QA-PERF.md`、`ROADMAP-7X24.md`。
 > 生成：2026-12-06（Asia/Shanghai）。公开基准复核日：2026-12-06（第三方页面自报更新日期见 §3.1）。
 
 ---

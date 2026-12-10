@@ -183,12 +183,12 @@ def selftest():
         c(r == want, "%s（rc=%d）" % (label, want) + ("" if r == want else "  · " + " / ".join(buf)))
 
     try:
-        good = {"api": "silicon-earth/world/ugc/1", "id": "selftest-tool-001", "version": "1.0.0", "type": "tool",
+        good = {"api": "ugc/v1", "id": "selftest-tool-001", "version": "1.0.0", "type": "tool",
                 "title": "自测包", "author": "selftest", "entry": "Assets/UGC/Packages/selftest-tool-001/x.prefab",
                 "deps": [], "affects": {}, "sandbox": {"passed": True, "evidence": "selftest"},
                 "moderation": {"status": "approved"}}
         expect(put("good", good), 0, "合格清单放行（正控，不带 region）")
-        expect(put("bad-api", dict(good, api="silicon-earth/world/ugc/2")), 1, "坏 api 判红")
+        expect(put("bad-api", dict(good, api="ugc/v2")), 1, "坏 api 判红")
         expect(put("bad-version", dict(good, id="bad-version-001", version="1.0")), 1, "版本不一致判红（非 x.y.z）")
         pending = put("pending", dict(good, id="pending-tool-001", moderation={"status": "pending"}))
         expect(put("refs-pending", dict(good, id="refs-pending-001", deps=["pending-tool-001"])), 1, "引用未审包判红（已审包 deps→待审包）")

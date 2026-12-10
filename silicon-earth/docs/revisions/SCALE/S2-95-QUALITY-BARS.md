@@ -255,9 +255,9 @@
 - `silicon-earth/docs/DECISIONS.md` §D13（L112–）、§D26（L289–）
 - `silicon-earth/docs/DECISION-LOG.md`（D13/D22/D23/D24/D25 指针；W4=job16）
 - `silicon-earth/docs/WORLD-CLASS-BARS-v1.md`（§0 总门槛、§5 性能、§8 QA）
-- `silicon-earth/world/ugc/REVISION-20261205/ROADMAP-7X24.md`（§三证据链、§5.3 停线 S1–S10、§六边界）
-- `silicon-earth/world/ugc/REVISION-20261205/WORLD-CLASS-STYLE-BENCH.md`（W4；A0–A9，50% 缩略 NOT ASSESSED）
-- `silicon-earth/world/ugc/REVISION-20261205/W7-QA-PERF.md`（§五性能 NOT ASSESSED；§四 A1–A10 全缺）
+- `silicon-earth/docs/revisions/ROADMAP-7X24.md`（§三证据链、§5.3 停线 S1–S10、§六边界）
+- `silicon-earth/docs/revisions/WORLD-CLASS-STYLE-BENCH.md`（W4；A0–A9，50% 缩略 NOT ASSESSED）
+- `silicon-earth/docs/revisions/W7-QA-PERF.md`（§五性能 NOT ASSESSED；§四 A1–A10 全缺）
 - `silicon-earth/docs/STATUS.md`（门禁快照：judge PASS / 63 组；integration 30 PASS / 0 FAIL / 12 NOT ASSESSED / 8 MISSING；性能 NOT ASSESSED）
 
 ### 5.2 本轮只读文件存在性检查（PowerShell `Test-Path`，未复跑命令）

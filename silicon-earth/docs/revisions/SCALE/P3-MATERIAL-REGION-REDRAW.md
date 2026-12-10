@@ -21,7 +21,7 @@
 
 | ID | 证据 | 关键事实 |
 |---|---|---|
-| E1 | `silicon-earth/world/ugc/REVISION-20261205/SCALE/Q1-CELSHADED-MATERIAL-BENCH.md` | 标杆工艺（2–4 色阶、受控高光带、按材质分区、手修法线）；现状三缺陷：`mask` 只是覆盖率、`material` 灰度序号×9、`normal` 只有 4 轴；建议"多硬条件 + 程序化回写" |
+| E1 | `silicon-earth/docs/revisions/SCALE/Q1-CELSHADED-MATERIAL-BENCH.md` | 标杆工艺（2–4 色阶、受控高光带、按材质分区、手修法线）；现状三缺陷：`mask` 只是覆盖率、`material` 灰度序号×9、`normal` 只有 4 轴；建议"多硬条件 + 程序化回写" |
 | E2 | `silicon-earth/world/ugc/tools/voxel-render2.mjs` | `material.set([bm*9,...])`；`FACE_NORMAL` 四值；`albedo = brushColor × jit`，无 AO/面明暗；`beauty` 额外乘 AO/面明暗、加接触阴影、1px 暗描边、1px 亮边；2× 超采样后"最近样本"取材质/面/笔触档 |
 | E3 | `silicon-earth/world/ugc/tools/palette.mjs` | 9 家族 → 48 角色 ×4 笔触档 = 192 色；`BRUSH_LEVELS=[0.84,0.95,1.06,1.17]`；`MATERIAL_ROLE` 28 键固定映射；`PALETTE_DIGEST` 可追 |
 | E4 | `silicon-earth/world/ugc/style.json` | 正交 55/25/ortho13、96 px/m、12m 画幅；`alphaFeatherMaxPx=2`、`minIoU=0.9`、`maxBakedLightContrast=0.30`(p95)、`maxAssetBytes=4194304`；`localBatch` = DreamShaperXL_Lightning / steps8 / cfg2 / euler / normal；`at most 12 materials per asset`；笔触须经 50% 缩略 |

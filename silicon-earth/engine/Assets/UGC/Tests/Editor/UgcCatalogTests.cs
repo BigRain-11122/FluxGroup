@@ -25,7 +25,7 @@ namespace SiliconEarth.Ugc.Tests
         // 合成清单：status=pending/approved/rejected，passed=沙箱是否通过，extra=插在 deps 后的附加字段（如 ,"region":"x"）
         static string Manifest(string id, string status, bool passed, string extra)
         {
-            return "{\"api\":\"silicon-earth/world/ugc/1\",\"id\":\"" + id + "\",\"version\":\"1.0.0\",\"type\":\"sign\",\"title\":\"t\",\"author\":\"a\","
+            return "{\"api\":\"ugc/v1\",\"id\":\"" + id + "\",\"version\":\"1.0.0\",\"type\":\"sign\",\"title\":\"t\",\"author\":\"a\","
                    + "\"entry\":\"Assets/x.prefab\",\"deps\":[]" + (extra ?? "") + ","
                    + "\"sandbox\":{\"passed\":" + (passed ? "true" : "false") + ",\"evidence\":\"e\"},"
                    + "\"moderation\":{\"status\":\"" + status + "\"}}";
@@ -196,7 +196,7 @@ namespace SiliconEarth.Ugc.Tests
         [Test]
         public void RejectedModeration_Note_IsAppendedToReason()
         {
-            var json = Catalog("{\"api\":\"silicon-earth/world/ugc/1\",\"id\":\"sign-r-001\",\"version\":\"1.0.0\",\"type\":\"sign\",\"title\":\"t\",\"author\":\"a\","
+            var json = Catalog("{\"api\":\"ugc/v1\",\"id\":\"sign-r-001\",\"version\":\"1.0.0\",\"type\":\"sign\",\"title\":\"t\",\"author\":\"a\","
                                + "\"entry\":\"Assets/x.prefab\",\"deps\":[],\"sandbox\":{\"passed\":true,\"evidence\":\"e\"},"
                                + "\"moderation\":{\"status\":\"rejected\",\"note\":\"标题含他人商标\"}}");
             UgcCatalog c;

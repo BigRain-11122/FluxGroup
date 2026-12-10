@@ -4,7 +4,7 @@
 > 授权性质：**只做设计报告**。不写实现代码、不改 `CONTRACTS/`、不改任何既有契约或模块写集。
 > 状态：本文所有接口名、字段、枚举、状态机均为**草案**（标注 `draft`）；没有服务端、没有 netcode、没有压测、没有实机联调。
 > **不声称可运行**：S1–S5 阶段门一律 NOT ASSESSED，本文不构成任何验收回执。
-> 依据：`DECISIONS.md` D2/D3/D7/D8/D10/D15/D22/D25/D26；`silicon-earth/world/ugc/REVISION-20261205/{W1,W2,W3,RUNTIME-DATA-RECOVERY,ENGINE-INTERFACE}.md`；
+> 依据：`DECISIONS.md` D2/D3/D7/D8/D10/D15/D22/D25/D26；`silicon-earth/docs/revisions/{W1,W2,W3,RUNTIME-DATA-RECOVERY,ENGINE-INTERFACE}.md`；
 > `CONTRACTS/world.schema.json` 1.4；`modules/m-w2-clock/engine.py`、`m-w3-settle/settle.py`、`m-p1-resident/src/memory.py`、`m-f2-service/src/region_view.py`（只读）。
 
 ---

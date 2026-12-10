@@ -17,7 +17,7 @@
    - 尺寸 2048² / dark_ratio<0.15 / mean_sat∈[12,42] / 抽样色数>8000 / 底部std<55(纯底) / 中心边缘密度>1.5
    - 标定：CEIL2 好图 PASS(sat33)、QUAL-IMPASTO 负例 FAIL(sat55) — `--self-test` PASS
 6. **不过门**：换参数重试（variant 1=shift2.5, variant 2=DetailDaemon加强），最多3次，仍不过标 rejected。
-7. **过门入库**：图 → `silicon-earth/world/ugc/subsidiaries/media/silicon-art/art-line-out/`，参数/评分/路径写 manifest.jsonl，事件写 events.jsonl。
+7. **过门入库**：图 → `subsidiaries/media/silicon-art/art-line-out/`，参数/评分/路径写 manifest.jsonl，事件写 events.jsonl。
 8. **自动下一个**：回到 2，24 小时不停。
 
 ## 三、无人值守保障

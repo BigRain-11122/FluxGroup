@@ -12,7 +12,7 @@
 | `.../UgcPackageLoader.cs` | 改：禁字段递归词法扫描、候选内容 digest、相机/版本/单位规则、不可变快照装载器（解析与 IO 仍 fail-closed） |
 | `.../PlacementComposer.cs` | 改：五类几何→四类占用映射、3D 毫米格占用、跨块单实例登记、事务回滚、净空被占禁用能力并定位 blocker、块键 floor 除法与吸附 |
 | `.../EngineContractSupport.cs` | 新增：纯 C# canonical JSON 读写、SHA-256 包装、floor/snap 整数运算；无任何 `UnityEngine`/URP 符号 |
-| `silicon-earth/world/ugc/REVISION-20261205/W3-ENGINE-GATE.md` | 新增（本文件） |
+| `silicon-earth/docs/revisions/W3-ENGINE-GATE.md` | 新增（本文件） |
 
 未写：任何 `.meta`、`DECISIONS.md`、`silicon-earth/world/ugc/tools/`、`test/`、场景、schema、`module.json`；未执行 `git add`/`git commit`。
 新 `.cs` 无 `.meta`，导入器是否生成 NOT ASSESSED。

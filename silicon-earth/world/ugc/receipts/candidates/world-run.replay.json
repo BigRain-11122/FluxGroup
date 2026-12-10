@@ -35,11 +35,11 @@
   "replayDigest": "sha256:ee39de0ccbebc75730c8a3858d43c2496df58209c06f99471cbf863860f26f79",
   "runs": [
     {
-      "path": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/world-run/replay-a.json",
+      "path": "subsidiaries/media/w2-adoption/candidates/world-run/replay-a.json",
       "sha256": "sha256:437154ec98a3d2cb8e1b1a810232a6e059e8458dc396bad65c52517c7cb85986"
     },
     {
-      "path": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/world-run/replay-b.json",
+      "path": "subsidiaries/media/w2-adoption/candidates/world-run/replay-b.json",
       "sha256": "sha256:437154ec98a3d2cb8e1b1a810232a6e059e8458dc396bad65c52517c7cb85986"
     }
   ],

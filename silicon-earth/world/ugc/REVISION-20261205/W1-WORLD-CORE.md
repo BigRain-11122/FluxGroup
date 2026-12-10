@@ -1,6 +1,6 @@
 # W1 世界内核交付报告（job 13 · 2026-12-06）
 
-> 授权边界：只改 `silicon-earth/modules/m-w2-clock/**`、`m-w3-settle/**`、`m-p1-resident/**`、`tools/act.py` 及其测试；本报告是 `silicon-earth/world/ugc/REVISION-20261205/` 下唯一新增文件。未改 `silicon-earth/world/ugc/**` 其他文件、`DECISIONS.md`、`m-a4-engine`、`CONTRACTS/`、`tools/world_ops.py`。未手搓 `people.json`。
+> 授权边界：只改 `silicon-earth/modules/m-w2-clock/**`、`m-w3-settle/**`、`m-p1-resident/**`、`tools/act.py` 及其测试；本报告是 `silicon-earth/docs/revisions/` 下唯一新增文件。未改 `silicon-earth/world/ugc/**` 其他文件、`DECISIONS.md`、`m-a4-engine`、`CONTRACTS/`、`tools/world_ops.py`。未手搓 `people.json`。
 
 ## 1. 三动作可验证链（帮 / 问 / 记）
 

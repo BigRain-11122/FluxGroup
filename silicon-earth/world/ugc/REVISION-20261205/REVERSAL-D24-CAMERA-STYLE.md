@@ -109,7 +109,7 @@
 
 ### D24 草案文本（供直接采用）
 
-> **D24 机位维持定版、平色风格口径被推翻（2026-12-05，L1 翻案包 `silicon-earth/world/ugc/REVISION-20261205/REVERSAL-D24-CAMERA-STYLE.md`）**
+> **D24 机位维持定版、平色风格口径被推翻（2026-12-05，L1 翻案包 `silicon-earth/docs/revisions/REVERSAL-D24-CAMERA-STYLE.md`）**
 > CEO 原话「我的参考图机位和视角是错的，你后面的图要纠正和统一」，并给定新美术方向「废土轻科幻、欧美 3A 工作室游戏固定俯视角、带笔触的厚重贴图画法、卡通 PBR、配色偏二次元」。
 > 1. **D18/D23 机位与坐标定版不被推翻**：`art-world-v1.json` 的 `eulerDeg{55,25,0}`、`orthographicSize=13`、`distanceM=44`、`46.2222×26 m` 视口、`cameraDigest=sha256:db601ffa9609f16031dbc9393c0bb3f3b8493ab8107e484e87063e7b4336053a` 全部继续有效；参考图反解 63/26（`camera-check.json`, pass=false）按 CEO 判定为错图，不作为参数源。
 > 2. **推翻旧平色风格口径**：`REVISION-20261205/ART-OPT-REPAIR-SHOP-20261205.md` §四中的 "target 56 colours within 48–64…no gradients, no airbrush, no dither" 及 Reject Checklist 中对应的平色/禁渐变条目被本件限定；其几何骨架、55/25 机位、通道派生规则、净空与 alpha 要求继续有效。

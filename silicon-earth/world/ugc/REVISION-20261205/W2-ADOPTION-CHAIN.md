@@ -34,11 +34,11 @@ silicon-earth/world/ugc/rules/adopt.js          # 世界侧采用规则（Common
 候选产物（均非验收位）：
 
 ```
-silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/packages/memorial-ornament@1.0.0/{package.json,*.png}
-silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/packages/low-power-tool@1.0.0/{package.json,*.png}
-silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/negative/{bad-effects,bad-affects,bad-digest,bad-review-binding,bad-adoption.json}
-silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/{three-visits.json,three-visits.used.json,plan.draft.json,events-excerpt.jsonl}
-silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/world-run/{replay-a.json,replay-b.json}
+subsidiaries/media/w2-adoption/candidates/packages/memorial-ornament@1.0.0/{package.json,*.png}
+subsidiaries/media/w2-adoption/candidates/packages/low-power-tool@1.0.0/{package.json,*.png}
+subsidiaries/media/w2-adoption/candidates/negative/{bad-effects,bad-affects,bad-digest,bad-review-binding,bad-adoption.json}
+subsidiaries/media/w2-adoption/candidates/{three-visits.json,three-visits.used.json,plan.draft.json,events-excerpt.jsonl}
+subsidiaries/media/w2-adoption/candidates/world-run/{replay-a.json,replay-b.json}
 silicon-earth/world/ugc/receipts/candidates/accept-first-street.draft.json
 silicon-earth/world/ugc/receipts/candidates/world-run.replay.json
 ```

@@ -428,7 +428,7 @@ namespace SiliconEarth.Ugc.Tests
         static string ManifestJson(string id, string version)
         {
             return "{\n"
-                   + "  \"api\": \"silicon-earth/world/ugc/1\",\n"
+                   + "  \"api\": \"ugc/v1\",\n"
                    + "  \"id\": \"" + id + "\",\n"
                    + "  \"version\": \"" + version + "\",\n"
                    + "  \"type\": \"prop\",\n"

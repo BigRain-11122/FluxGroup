@@ -358,9 +358,9 @@
     }
   },
   "artifacts": {
-    "eventsExcerpt": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/events-excerpt.jsonl",
-    "planDraft": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/plan.draft.json",
-    "scriptUsed": "silicon-earth/world/ugc/subsidiaries/media/w2-adoption/candidates/three-visits.used.json",
+    "eventsExcerpt": "subsidiaries/media/w2-adoption/candidates/events-excerpt.jsonl",
+    "planDraft": "subsidiaries/media/w2-adoption/candidates/plan.draft.json",
+    "scriptUsed": "subsidiaries/media/w2-adoption/candidates/three-visits.used.json",
     "receiptDraft": "silicon-earth/world/ugc/receipts/candidates/accept-first-street.draft.json"
   },
   "events": [

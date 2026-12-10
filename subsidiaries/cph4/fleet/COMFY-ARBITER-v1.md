@@ -57,7 +57,7 @@ bm-c 只有一张 3070 / 一个 ComfyUI 8188。多个产线各自直接 `POST /p
 python subsidiaries/cph4/tools/fleet/comfy_arbiter.py --enqueue \
   --owner silicon-art --key v4-qwen-repair \
   --wf <wf.json> --prefix V4Q-REPAIR \
-  --outdir silicon-earth/world/ugc/subsidiaries/media/silicon-art/local-quality-test/v4-qwen-turbo \
+  --outdir subsidiaries/media/silicon-art/local-quality-test/v4-qwen-turbo \
   --priority 90
 # 3. 计划任务每分钟 --tick 自动补位并收图
 ```

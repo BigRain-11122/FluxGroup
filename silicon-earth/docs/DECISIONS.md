@@ -263,7 +263,7 @@ CEO 原话：「你现在做的很垃圾，尤其把正典和方向更新一下�
 
 ## D24 机位维持定版、旧平色风格口径被推翻（2026-12-05，CEO 全面授权·L1 翻案包）
 
-> 翻案包=`silicon-earth/world/ugc/REVISION-20261205/REVERSAL-D24-CAMERA-STYLE.md`（六席独立打分，权重开审前固定；B=8.87 > A=6.62 > D=5.39 > C=2.37；红队 5 条攻击全部回应）。CEO 原话「我的参考图机位和视角是错的，你后面的图要纠正和统一」+ 新美术方向「废土轻科幻、欧美 3A 工作室固定俯视、带笔触的厚重贴图画法、卡通 PBR、二次元配色」。
+> 翻案包=`silicon-earth/docs/revisions/REVERSAL-D24-CAMERA-STYLE.md`（六席独立打分，权重开审前固定；B=8.87 > A=6.62 > D=5.39 > C=2.37；红队 5 条攻击全部回应）。CEO 原话「我的参考图机位和视角是错的，你后面的图要纠正和统一」+ 新美术方向「废土轻科幻、欧美 3A 工作室固定俯视、带笔触的厚重贴图画法、卡通 PBR、二次元配色」。
 
 1. **D18/D23 机位与坐标定版不翻**：`art-world-v1.json` 的 euler(55,25,0)、orthoSize13、distance44、46.2222×26 m 视口、cameraDigest `sha256:db601ffa…` 继续有效。用户参考图反解 pitch≈63°/yaw≈26°、`silicon_camera_check.py` 判 FAIL，按 CEO 判定为错图，不作为参数源。
 2. **推翻旧平色风格口径**：`REVISION-20261205/ART-OPT-REPAIR-SHOP-20261205.md` §四中 "56 flat colours / no gradients / no airbrush / no dither" 及对应 Reject Checklist 条目被本件限定；其几何骨架、机位、通道、净空与 alpha 要求继续有效。
@@ -276,7 +276,7 @@ CEO 原话：「你现在做的很垃圾，尤其把正典和方向更新一下�
 
 ## D25 权威运行时数据部分恢复：day573 真实快照，day685 仍缺（2026-12-06，L2 回执）
 
-> 报告=`silicon-earth/world/ugc/REVISION-20261205/RUNTIME-DATA-RECOVERY.md`。本件**限定并修正 D22 的"全盘零备份"事实陈述**，不撤销 D22 的 C 方案裁决与"禁止造 day1"铁律。
+> 报告=`silicon-earth/docs/revisions/RUNTIME-DATA-RECOVERY.md`。本件**限定并修正 D22 的"全盘零备份"事实陈述**，不撤销 D22 的 C 方案裁决与"禁止造 day1"铁律。
 
 1. **FOUND**：git unreachable tree `91e5bf2e…` 含真实世界 `time.json`（blob `f65edfca…`，day=573/seq=573）与 `events.jsonl`（blob `03a6e6a6…`，204,557B、573 行、E0001–E0573）。已按原始字节恢复到 `modules/m-w2-clock/data/`。
 2. **重建成功**：`python modules/m-w3-settle/settle.py` rc=0（day573、9 区、state.json 1,272B）；`python modules/m-f2-service/src/region_view.py` rc=0（schema_version=1、day=573、seq=573、9 区）。这是从真实事件重建的派生结果，不是手写。

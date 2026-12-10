@@ -62,14 +62,14 @@
 
 | block | bar 段 | 本轮必跑（命令/回执指针） | 回执路径 |
 |---|---|---|---|
-| B1 世界内核 | §1 | `tools/act.py --verify`、`world_ops.py validate`、回放摘要 | `silicon-earth/world/ugc/REVISION-20261205/W1-WORLD-CORE.md` |
-| B2 玩家参与 | §2 | 三进三出回执、事件摘录、真人试玩记录 | `silicon-earth/world/ugc/REVISION-20261205/W2-ADOPTION-CHAIN.md` |
-| B3 UGC 采用 | §3 | `pkg-check.mjs`、`asset-check`、`art_world_check` | `silicon-earth/world/ugc/REVISION-20261205/W2-ADOPTION-CHAIN.md` |
-| B4 美术风格 | §4 | `style.json`、`art_world_check.py`、缩略图评审、实机截图 | `silicon-earth/world/ugc/REVISION-20261205/WORLD-CLASS-STYLE-BENCH.md` |
-| B5 团结引擎 | §5 | T 门实机截图、Profiler/Memory、Windows 包 | `silicon-earth/world/ugc/REVISION-20261205/W3-ENGINE-GATE.md` |
-| B6 3D/PBR | §6 | GLB + 五图 + 导入回执 | `silicon-earth/world/ugc/REVISION-20261205/W5-PBR-NORMALIZE.md` |
-| B7 本地批产 | §7 | `silicon_art_batch.py` 日志、manifest、通道 QC | `silicon-earth/world/ugc/REVISION-20261205/W6-CHANNELS.md` |
-| B8 QA/上线闸 | §8 | `tools/judge.mjs --json --level unit` pinOk、变异测试、`checkpoint.mjs`、integration | `silicon-earth/world/ugc/REVISION-20261205/W7-QA-PERF.md` |
+| B1 世界内核 | §1 | `tools/act.py --verify`、`world_ops.py validate`、回放摘要 | `silicon-earth/docs/revisions/W1-WORLD-CORE.md` |
+| B2 玩家参与 | §2 | 三进三出回执、事件摘录、真人试玩记录 | `silicon-earth/docs/revisions/W2-ADOPTION-CHAIN.md` |
+| B3 UGC 采用 | §3 | `pkg-check.mjs`、`asset-check`、`art_world_check` | `silicon-earth/docs/revisions/W2-ADOPTION-CHAIN.md` |
+| B4 美术风格 | §4 | `style.json`、`art_world_check.py`、缩略图评审、实机截图 | `silicon-earth/docs/revisions/WORLD-CLASS-STYLE-BENCH.md` |
+| B5 团结引擎 | §5 | T 门实机截图、Profiler/Memory、Windows 包 | `silicon-earth/docs/revisions/W3-ENGINE-GATE.md` |
+| B6 3D/PBR | §6 | GLB + 五图 + 导入回执 | `silicon-earth/docs/revisions/W5-PBR-NORMALIZE.md` |
+| B7 本地批产 | §7 | `silicon_art_batch.py` 日志、manifest、通道 QC | `silicon-earth/docs/revisions/W6-CHANNELS.md` |
+| B8 QA/上线闸 | §8 | `tools/judge.mjs --json --level unit` pinOk、变异测试、`checkpoint.mjs`、integration | `silicon-earth/docs/revisions/W7-QA-PERF.md` |
 
 - 机读字段：`BLOCK | BAR_REF | CMD | OUT | VERDICT | EVIDENCE`；`VERDICT ∈ {PASS, REVISE, FAIL, NOT_ASSESSED}`。
 - 缺 `CMD` 或 `OUT` 即 `NOT_ASSESSED`，不得记 `PASS`；agent 自报不算证据；回执文件不存在按缺证据处理。
